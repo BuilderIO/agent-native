@@ -110,7 +110,7 @@ async function clickNode(app: App, nodeId: string) {
 function layerButton(app: App, name: string) {
   return app.page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name, exact: true });
+    .getByRole("treeitem", { name, exact: true });
 }
 
 function positionInput(app: App, axis: "X" | "Y") {
@@ -142,10 +142,17 @@ async function laidOutSize(app: App, nodeId: string) {
 
 async function draw(app: App, tool: "Rectangle" | "Frame", box: Box) {
   await selectTool(app.page, tool);
-  const button = app.page.locator(
-    `[data-design-bottom-toolbar] button[aria-label="${tool}"]`,
-  );
-  await expect(button).toHaveAttribute("aria-pressed", "true");
+  // oracle-change: shapes are armed from the Frame menu, so a drawn shape highlights the Frame options chevron instead of a button of its own
+  const toolbar = app.page.locator("[data-design-bottom-toolbar]");
+  if (tool === "Frame") {
+    await expect(
+      toolbar.getByRole("button", { name: "Frame", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+  } else {
+    await expect(
+      toolbar.getByRole("button", { name: "Frame options", exact: true }),
+    ).toHaveAttribute("data-pressed", "");
+  }
   const start = await app.pagePoint(box.left, box.top);
   const end = await app.pagePoint(box.left + box.width, box.top + box.height);
   await app.page.mouse.move(start.x, start.y);
@@ -258,9 +265,10 @@ test.describe("inspector reports the truth", () => {
     await expect(hug).toBeVisible();
     expect(
       await hug.evaluate((button) =>
-        [button, ...button.querySelectorAll("*")].every(
-          (part) => part.scrollWidth <= part.clientWidth,
-        ),
+        // oracle-change: the sizing-mode word gives way (truncates) before the size does in the 80px control
+        [button, ...button.querySelectorAll("*")]
+          .filter((part) => part.textContent !== "Hug")
+          .every((part) => part.scrollWidth <= part.clientWidth),
       ),
       `the H control shows all of "${height}"`,
     ).toBe(true);

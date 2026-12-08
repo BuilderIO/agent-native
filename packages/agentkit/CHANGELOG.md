@@ -1,5 +1,149 @@
 # @agent-native/agentkit
 
+## 0.238.0
+
+### Patch Changes
+
+- 36f3c53: Add shared conversation and composer parts for AgentKit. Keep guided answers readable after submission, distinguish failed and skipped work, and wrap long structured answers on narrow screens.
+- Release all public npm packages with a patch version bump.
+- 76b2b6b: Keep one hidden context block when a host and the composer both attach context, so the markup no longer shows up in chat titles or reaches the model as message text.
+
+## 0.237.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.237.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.237.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.236.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.235.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- d70dc40: Switch workspace and `agent-native typecheck` CLI typechecking to native `tsgo` when available, falling back to `tsc`.
+
+## 0.235.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.234.0
+
+### Patch Changes
+
+- e466d90: Keep a chat alive when it reconnects after its run moved on: the client and event stream now skip events from a run other than the subscribed one, and reconnecting from a sequence the server already pruned resumes from the earliest retained event instead of failing with `run_stream_failed`.
+- Release all public npm packages with a patch version bump.
+
+## 0.233.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.232.0
+
+### Patch Changes
+
+- 6facea0: Keep the Thinking indicator visible after a chat message appears while its run is starting, including when a queued message starts immediately.
+- 4163448: Define typed action suggestions and receipts so hosts can execute the specific action a user selects.
+- Release all public npm packages with a patch version bump.
+- 88dad0f: Keep a stopped chat reply's text the same live and after reload: Stop tells the server the last part of the reply the browser showed, the server saves the reply only up to there, and a run whose Stop reached another server still saves its reply.
+
+## 0.231.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.230.0
+
+### Patch Changes
+
+- dce0894: A "Send now" queued message that its run ended without taking, or whose steer was refused because the run had already ended, is now sent as the thread's next turn instead of staying stuck in the queue.
+- Release all public npm packages with a patch version bump.
+
+## 0.229.0
+
+### Patch Changes
+
+- f152dfe: A message queued with Send now while a run is active is delivered as its own turn, and a row the server has already delivered no longer stays on screen until a reload.
+- Release all public npm packages with a patch version bump.
+
+## 0.228.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.228.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.228.0
+
+### Patch Changes
+
+- 8656de2: The README shows how to build custom renderers from the Trace and Code Block parts the default transcript uses.
+- Release all public npm packages with a patch version bump.
+
+## 0.227.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.226.0
+
+### Patch Changes
+
+- 5ee10e8: Separate app context from scoped workspace integration contributions in the shared composer, preserve references through app handoffs, and revalidate integration access before engine dispatch. Preserve bounded app-owned source identifiers in composer draft metadata. Support transport-owned binary uploads in AgentKit and provide the native file-storage upload lifecycle across shared composers.
+- Release all public npm packages with a patch version bump.
+
+## 0.225.1
+
+### Patch Changes
+
+- 1a62c08: Non-image chat attachments uploaded to Builder storage no longer fail the agent run with "An attachment has inline bytes but no durable file URL". Builder's file download URL (`/o/<object>?alt=media&token=…`) now counts as a durable reference, and the client, thread storage, and background dispatch all share one rule for it.
+- Release all public npm packages with a patch version bump.
+
+## 0.225.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.224.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.223.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.223.0
 
 ### Patch Changes

@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { getRequestUserEmail, buildDeepLink } from "@agent-native/core/server";
 import { getUserSetting } from "@agent-native/core/settings";
 import { track } from "@agent-native/core/tracking";
@@ -90,6 +90,12 @@ function latestPerThread(emails: any[]): any[] {
 }
 
 export default defineAction({
+  searchHints: [
+    "find emails",
+    "emails from a person",
+    "look up a message",
+    "received mail",
+  ],
   description: "Search emails across all views using Gmail search syntax.",
   schema: z.object({
     q: z
@@ -141,8 +147,10 @@ export default defineAction({
       view: "all",
     };
   },
+  mcpTool: "search",
   run: async (args, ctx) => {
-    if (!args.q) throw new Error("--q is required");
+    if (!args.q)
+      fail("--q is required", { errorCode: "action_invalid_parameters" });
     const view = args.view ?? "all";
     const limit = args.limit ?? 25;
     const includeCounts = args.includeCounts === true;

@@ -9,10 +9,16 @@ export {
 } from "./schema.js";
 
 export {
+  sharesTableMigrationSql,
+  ensureSharesTableColumns,
+} from "./share-columns.js";
+
+export {
   registerShareableResource,
   getShareableResource,
   requireShareableResource,
   listShareableResources,
+  MAX_PUBLIC_FOLLOWERS,
   type ShareableResourceRegistration,
   type ShareEmailExtras,
 } from "./registry.js";
@@ -20,6 +26,7 @@ export {
 export {
   accessFilter,
   resolveAccess,
+  resolveAccessMany,
   assertAccess,
   currentAccess,
   ForbiddenError,
@@ -32,6 +39,12 @@ export {
   type ResourceAccessState,
   type ResourceAccessStatus,
 } from "./access.js";
+
+export {
+  announceResourceAccessChange,
+  grantResourceAccess,
+  type GrantResourceAccessInput,
+} from "./grant.js";
 
 export {
   ACCESS_REQUEST_NOTE_MAX_LENGTH,

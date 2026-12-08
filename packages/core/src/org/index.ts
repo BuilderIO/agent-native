@@ -1,3 +1,9 @@
+import type { DbExec } from "../db/client.js";
+import {
+  assertIdentityColumnRows,
+  IDENTITY_SCHEMA_COLUMNS_QUERY,
+} from "../identity/rekey.js";
+
 function lazyFunction<TModule, TKey extends keyof TModule>(
   load: () => Promise<TModule>,
   name: TKey,
@@ -27,6 +33,7 @@ export type {
   OrgPendingRemoval,
   OrgInfo,
   OrgMember,
+  OrgDeactivatedMember,
   OrgPendingInvitation,
   RequiredAuthProvider,
   WorkspaceAppDefaultVisibility,
@@ -40,12 +47,24 @@ export {
 
 export {
   canInviteOrgMembers,
+  canInviteOrgMembersUnderPolicy,
   canManageOrg,
   canManageOrgA2ASecret,
   canManageOrgDomain,
   orgRoleAtLeast,
   orgRoleRank,
+  type OrgInvitationPolicy,
+  type OrgMemberInvitationMode,
 } from "./permissions.js";
+const loadOrgInvitationPolicy = () => import("./invitation-policy.js");
+export const canRoleInviteInOrg = lazyFunction(
+  loadOrgInvitationPolicy,
+  "canRoleInviteInOrg",
+);
+export const readOrgInvitationPolicy = lazyFunction(
+  loadOrgInvitationPolicy,
+  "readOrgInvitationPolicy",
+);
 
 export const getOrgContext = lazyFunction(loadOrgContext, "getOrgContext");
 export const getOrgDomain = lazyFunction(loadOrgContext, "getOrgDomain");
@@ -89,10 +108,14 @@ export type { AutoJoinDomainResult } from "./auto-join-domain.js";
 export { setActiveOrgId } from "./active-org.js";
 export { invalidateMemberOrgCaches } from "./request-org-cache.js";
 export { isMissingOrganizationTableError } from "./membership.js";
-export { offboardMember } from "../identity/offboard.js";
+export {
+  offboardMember,
+  registerOffboardPrepareHook,
+} from "../identity/offboard.js";
 export type {
   OffboardMemberOptions,
   OffboardMemberResult,
+  OffboardPrepareHook,
 } from "../identity/offboard.js";
 export { registerIdentityColumns } from "../identity/rekey.js";
 export type {
@@ -101,6 +124,15 @@ export type {
   IdentityOffboard,
   IdentityOrgScope,
 } from "../identity/rekey.js";
+
+/** Validate a migrated app database after its identity policies are registered. */
+export async function assertIdentityColumnsRegistered(
+  db: DbExec,
+): Promise<void> {
+  // raw-sql-ok: this imported fragment contains only the fixed schema query shared with rekey.
+  const { rows } = await db.execute(IDENTITY_SCHEMA_COLUMNS_QUERY);
+  assertIdentityColumnRows(rows);
+}
 export {
   checkWorkspaceAppAccess,
   claimWorkspaceAppForOrganization,
@@ -142,6 +174,10 @@ export {
   CROSS_APP_ORG_FEDERATION_SCOPE,
 } from "./feature-flags.js";
 
+export const withFederatedMembershipSnapshot = lazyFunction(
+  loadOrgFederation,
+  "withFederatedMembershipSnapshot",
+);
 export const addFederatedOrganizationMember = lazyFunction(
   loadOrgFederation,
   "addFederatedOrganizationMember",
@@ -270,9 +306,20 @@ export const listInvitationsHandler = lazyFunction(
 );
 export const createInvitationHandler: (typeof import("./handlers.js"))["createInvitationHandler"] =
   lazyFunction(loadOrgHandlers, "createInvitationHandler");
+export const inviteOrganizationAdmin: (typeof import("./invite-organization-admin.js"))["inviteOrganizationAdmin"] =
+  lazyFunction(
+    () => import("./invite-organization-admin.js"),
+    "inviteOrganizationAdmin",
+  );
+export const sendOrgInvitationEmail: (typeof import("./handlers.js"))["sendOrgInvitationEmail"] =
+  lazyFunction(loadOrgHandlers, "sendOrgInvitationEmail");
 export const acceptInvitationHandler = lazyFunction(
   loadOrgHandlers,
   "acceptInvitationHandler",
+);
+export const cancelInvitationHandler = lazyFunction(
+  loadOrgHandlers,
+  "cancelInvitationHandler",
 );
 export const setA2ASecretHandler = lazyFunction(
   loadOrgHandlers,
@@ -293,6 +340,10 @@ export const setRequiredAuthProviderHandler = lazyFunction(
 export const setWorkspaceAppDefaultVisibilityHandler = lazyFunction(
   loadOrgHandlers,
   "setWorkspaceAppDefaultVisibilityHandler",
+);
+export const setOrgInvitationPolicyHandler = lazyFunction(
+  loadOrgHandlers,
+  "setOrgInvitationPolicyHandler",
 );
 export const setOrgVisualIdentityHandler = lazyFunction(
   loadOrgHandlers,

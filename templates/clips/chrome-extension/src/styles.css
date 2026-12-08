@@ -110,8 +110,6 @@ svg {
   gap: 0;
   overflow: visible;
   padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 14px;
   background: var(--bg);
   color: var(--fg);
 }
@@ -648,8 +646,30 @@ svg {
   display: none;
 }
 
+.agent-capture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.agent-capture[hidden],
+.agent-capture-action[hidden] {
+  display: none;
+}
+
+.agent-capture[data-kind="error"] {
+  color: var(--danger);
+}
+
 .storage-help-open,
-.storage-help-why {
+.storage-help-why,
+.agent-capture-action {
   border: 0;
   background: transparent;
   color: var(--fg-muted);
@@ -660,7 +680,8 @@ svg {
   text-underline-offset: 3px;
 }
 
-.storage-help-open {
+.storage-help-open,
+.agent-capture-action {
   cursor: pointer;
 }
 
@@ -671,6 +692,8 @@ svg {
 
 .storage-help-open:hover,
 .storage-help-open:focus-visible,
+.agent-capture-action:hover,
+.agent-capture-action:focus-visible,
 .storage-help-why:hover,
 .storage-help-why:focus-visible {
   color: var(--fg);

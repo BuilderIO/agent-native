@@ -1,18 +1,20 @@
-import { IconFileStack, IconChevronDown } from "@tabler/icons-react";
-
-import { Button } from "@/components/ui/button";
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuLabel,
-  DropdownMenuItem,
-} from "@/components/ui/dropdown-menu";
+  Menu,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuPopup,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
 import {
   Tooltip,
+  TooltipPopup,
   TooltipTrigger,
-  TooltipContent,
-} from "@/components/ui/tooltip";
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import { IconFileStack, IconChevronDown } from "@tabler/icons-react";
+
 import { prettyScreenName } from "@/lib/screen-names";
 import { cn } from "@/lib/utils";
 
@@ -35,92 +37,95 @@ export function renderPendingNodeRewriteButton({
   const { pendingNodeRewriteProposals } = editorFilesAndSaving;
   const { handleReviewNodeRewrite } = editorModes;
 
+  const soleProposal =
+    pendingNodeRewriteProposals.length === 1
+      ? pendingNodeRewriteProposals[0]
+      : undefined;
+
   const pendingNodeRewriteLabel = t("designEditor.nodeRewrite.pendingReview", {
     count: pendingNodeRewriteProposals.length,
   });
 
   const pendingNodeRewriteButtonContent = (
     <>
-      {!compact ? (
-        <span className="size-1.5 shrink-0 rounded-full bg-primary" />
-      ) : null}
-      <IconFileStack className="size-3.5 shrink-0" />
+      {!compact ? <Badge dot color="accent" aria-hidden="true" /> : null}
+      <IconFileStack />
       {compact ? (
-        <span className="min-w-4 rounded bg-primary/10 px-1 text-center text-[10px] font-semibold tabular-nums text-primary">
+        <Badge color="accent" className="tabular-nums">
           {pendingNodeRewriteProposals.length}
-        </span>
+        </Badge>
       ) : (
         <span className="truncate">{pendingNodeRewriteLabel}</span>
       )}
     </>
   );
   const pendingNodeRewriteButtonClassName = cn(
-    "h-8 rounded-md border-primary/30 bg-primary/5 text-xs hover:bg-primary/10",
-    compact ? "min-w-10 gap-1 px-1.5" : "max-w-44 gap-1.5 px-2",
+    compact ? "min-w-10" : "max-w-44",
   );
   return pendingNodeRewriteProposals.length ===
     0 ? null : pendingNodeRewriteProposals.length === 1 ? (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className={pendingNodeRewriteButtonClassName}
-          aria-label={pendingNodeRewriteLabel}
-          onClick={() =>
-            handleReviewNodeRewrite(pendingNodeRewriteProposals[0]!)
+      <TooltipTrigger
+        render={
+          <Button
+            type="button"
+            variant="outline"
+            className={pendingNodeRewriteButtonClassName}
+            aria-label={pendingNodeRewriteLabel}
+            onClick={() =>
+              soleProposal && handleReviewNodeRewrite(soleProposal)
+            }
+            color="gray"
+          />
+        }
+      >
+        {pendingNodeRewriteButtonContent}
+      </TooltipTrigger>
+      {compact ? <TooltipPopup>{pendingNodeRewriteLabel}</TooltipPopup> : null}
+    </Tooltip>
+  ) : (
+    <Menu>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <MenuTrigger
+              render={
+                <Button
+                  type="button"
+                  variant="outline"
+                  className={pendingNodeRewriteButtonClassName}
+                  aria-label={pendingNodeRewriteLabel}
+                  color="gray"
+                />
+              }
+            />
           }
         >
           {pendingNodeRewriteButtonContent}
-        </Button>
-      </TooltipTrigger>
-      {compact ? (
-        <TooltipContent>{pendingNodeRewriteLabel}</TooltipContent>
-      ) : null}
-    </Tooltip>
-  ) : (
-    <DropdownMenu>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <DropdownMenuTrigger asChild>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className={pendingNodeRewriteButtonClassName}
-              aria-label={pendingNodeRewriteLabel}
-            >
-              {pendingNodeRewriteButtonContent}
-              {!compact ? (
-                <IconChevronDown className="size-3 shrink-0 opacity-70" />
-              ) : null}
-            </Button>
-          </DropdownMenuTrigger>
+          {!compact ? <IconChevronDown /> : null}
         </TooltipTrigger>
         {compact ? (
-          <TooltipContent>{pendingNodeRewriteLabel}</TooltipContent>
+          <TooltipPopup>{pendingNodeRewriteLabel}</TooltipPopup>
         ) : null}
       </Tooltip>
-      <DropdownMenuContent align="end" className="w-64">
-        <DropdownMenuLabel className="text-xs text-muted-foreground">
-          {t("designEditor.nodeRewrite.pendingReviewMenu")}
-        </DropdownMenuLabel>
-        {pendingNodeRewriteProposals.map((proposal) => (
-          <DropdownMenuItem
-            key={proposal.proposalId}
-            onClick={() => handleReviewNodeRewrite(proposal)}
-          >
-            <IconFileStack className="size-4" />
-            <span className="min-w-0 flex-1 truncate">
-              {prettyScreenName(proposal.filename)}
-            </span>
-            <span className="text-xs tabular-nums text-muted-foreground">
-              {proposal.variants.length}
-            </span>
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
+      <MenuPopup size="sm" align="end">
+        <MenuGroup>
+          <MenuGroupLabel>
+            {t("designEditor.nodeRewrite.pendingReviewMenu")}
+          </MenuGroupLabel>
+          {pendingNodeRewriteProposals.map((proposal) => (
+            <MenuItem
+              key={proposal.proposalId}
+              onClick={() => handleReviewNodeRewrite(proposal)}
+              trailing={proposal.variants.length}
+            >
+              <span className="min-w-0 flex-1 truncate">
+                {prettyScreenName(proposal.filename)}
+              </span>
+            </MenuItem>
+          ))}
+        </MenuGroup>
+      </MenuPopup>
+    </Menu>
   );
 }

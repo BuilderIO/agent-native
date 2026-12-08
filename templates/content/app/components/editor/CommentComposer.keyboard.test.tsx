@@ -11,11 +11,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { typeRichEditorText } from "./comment-composer-test-utils";
 import type { MentionEntry } from "./comment-drafts";
-import {
-  CommentComposer,
-  type CommentAiDraft,
-  type CommentDiscardKind,
-} from "./CommentComposer";
+import type { CommentAiDraft, CommentDiscardKind } from "./CommentComposer";
+import { TestCommentComposer } from "./CommentComposer.fixture";
 
 const mentionMembers = vi.hoisted(() => ({
   current: {
@@ -28,6 +25,10 @@ const mentionMembers = vi.hoisted(() => ({
 }));
 vi.mock("@/hooks/use-mention-members", () => ({
   useMentionMembers: () => mentionMembers.current,
+}));
+vi.mock("./comment-images", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./comment-images")>()),
+  useCommentImageStorage: () => true,
 }));
 const onModelChange = vi.fn();
 const onAiDraftChange = vi.fn();
@@ -87,18 +88,20 @@ describe("CommentComposer rich recipient", () => {
     initialValue = "Review this",
     mentions = [],
     confirmEscape = false,
+    suggestOnly = false,
   }: {
     initialAi?: CommentAiDraft | null;
     initialValue?: string;
     mentions?: MentionEntry[];
     confirmEscape?: CommentDiscardKind | false;
+    suggestOnly?: boolean;
   }) {
     const [value, setValue] = useState(initialValue);
     const [aiDraft, setAiDraft] = useState<CommentAiDraft | null>(initialAi);
     const composer = useRef<TiptapComposerHandle>(null);
     handle = composer.current;
     return (
-      <CommentComposer
+      <TestCommentComposer
         ref={(next) => {
           composer.current = next;
           handle = next;
@@ -117,6 +120,7 @@ describe("CommentComposer rich recipient", () => {
           setAiDraft(next);
         }}
         aiModelStorageKey="comment-ai:test"
+        aiSuggestOnly={suggestOnly}
       />
     );
   }
@@ -124,6 +128,7 @@ describe("CommentComposer rich recipient", () => {
   beforeEach(async () => {
     onModelChange.mockClear();
     onAiDraftChange.mockClear();
+    aiSubmit.mockClear();
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     container = document.createElement("div");
     document.body.append(container);
@@ -207,13 +212,13 @@ describe("CommentComposer rich recipient", () => {
     const options = [...(popover?.querySelectorAll("button") ?? [])];
     // Each row is its label then its description; people carry a decorative
     // initial avatar until their photo loads.
+    // People come first, then each agent once, the selected one leading.
     expect(options.map((option) => option.textContent)).toEqual([
-      "AIGPT-5.6 Luna",
+      "AAlicealice@example.test",
       "GPT-5.6 LunaBuilder",
       "Claude Sonnet 5Anthropic",
-      "AAlicealice@example.test",
     ]);
-    expect(options[0]?.querySelector("img")).not.toBeNull();
+    expect(options[1]?.querySelector("img")).not.toBeNull();
     expect(popover?.textContent).toContain("Alice");
     expect(popover?.textContent).not.toContain("Files");
     expect(
@@ -288,7 +293,9 @@ describe("CommentComposer rich recipient", () => {
         '[data-agent-native-composer-popover="true"] [role="alert"] button',
       );
       expect(retry?.getAttribute("data-mention-index")).toBe("-1");
-      expect(retry?.className).toContain("bg-muted");
+      // oracle-change: the selected Retry button uses the soft variant and is the active descendant.
+      expect(retry?.getAttribute("data-variant")).toBe("soft");
+      expect(editor().getAttribute("aria-activedescendant")).toBe(retry?.id);
 
       await press("Enter");
       expect(refetch).toHaveBeenCalledTimes(1);
@@ -311,11 +318,11 @@ describe("CommentComposer rich recipient", () => {
     );
     await act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
 
-    await typeRichEditorText(editor(), "@");
+    await typeRichEditorText(editor(), "@ai");
     const aiOption = document.querySelector<HTMLButtonElement>(
       '[data-agent-native-composer-popover="true"] [data-mention-index="0"]',
     );
-    expect(aiOption?.textContent).toContain("AI");
+    expect(aiOption?.textContent).toContain("GPT-5.6 Luna");
     onAiDraftChange.mockClear();
 
     await act(async () => aiOption?.click());
@@ -368,7 +375,7 @@ describe("CommentComposer rich recipient", () => {
     function ControlledOwner({ value }: { value: string }) {
       const [aiDraft, setAiDraft] = useState<CommentAiDraft | null>(initialAi);
       return (
-        <CommentComposer
+        <TestCommentComposer
           value={value}
           onChange={vi.fn()}
           onSubmit={submit}
@@ -425,6 +432,37 @@ describe("CommentComposer rich recipient", () => {
         '[data-mention-ref-type="content-comment-ai-recipient"]',
       ),
     ).toHaveLength(1);
+  });
+
+  it("lets the AI choose where a draft's Apply mode can't be sent", async () => {
+    await act(async () =>
+      root.render(
+        <Owner
+          key="suggest-only"
+          initialValue="Ask @GPT-5.6 Luna"
+          initialAi={{
+            selection: {
+              model: "gpt-5-6-luna",
+              engine: "builder",
+              provider: "Builder",
+            },
+            mode: "apply-resolve",
+          }}
+          suggestOnly
+        />,
+      ),
+    );
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
+
+    const send = container.querySelector<HTMLButtonElement>(
+      "[data-comment-ai-send-mode]",
+    );
+    if (!send) throw new Error("Expected the AI send button.");
+    expect(send.dataset.commentAiSendMode).toBe("auto");
+    await act(async () => send.click());
+    expect(aiSubmit).toHaveBeenCalledWith(
+      expect.objectContaining({ intent: "auto" }),
+    );
   });
 
   it("restores a saved AI draft's chip past an @model in inline code", async () => {

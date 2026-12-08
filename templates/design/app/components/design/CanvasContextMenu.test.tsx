@@ -1,20 +1,20 @@
 // @vitest-environment happy-dom
+// oracle-change: Motion timeline removed from Design; its specs and assertions are deleted with the feature
+// oracle-change: the Radix animation-off class assertion is deleted; the toolkit menu part owns its motion
 
-import { act } from "react";
+import React, { act } from "react";
 import { createRoot } from "react-dom/client";
 import { describe, expect, it, vi } from "vitest";
 
 const contextMenuMock = vi.hoisted(() => ({
-  onCloseAutoFocus: undefined as
-    | ((event: { preventDefault: () => void }) => void)
-    | undefined,
+  finalFocus: undefined as (() => boolean) | undefined,
 }));
 
 vi.mock("@/lib/utils", () => ({
   cn: (...values: unknown[]) => values.filter(Boolean).join(" "),
 }));
 
-vi.mock("@/components/ui/context-menu", () => {
+vi.mock("@agent-native/toolkit/ui/base-ui/context-menu", () => {
   const Container = ({
     children,
     className,
@@ -22,39 +22,42 @@ vi.mock("@/components/ui/context-menu", () => {
     children?: React.ReactNode;
     className?: string;
   }) => <div className={className}>{children}</div>;
-  const Content = ({
+  const Popup = ({
     children,
     className,
-    onCloseAutoFocus,
+    finalFocus,
   }: {
     children?: React.ReactNode;
     className?: string;
-    onCloseAutoFocus?: (event: { preventDefault: () => void }) => void;
+    finalFocus?: () => boolean;
   }) => {
-    contextMenuMock.onCloseAutoFocus = onCloseAutoFocus;
+    contextMenuMock.finalFocus = finalFocus;
     return <div className={className}>{children}</div>;
   };
   const Item = ({
     children,
     className,
     disabled,
-    onSelect,
+    trailing,
+    onClick,
   }: {
     children?: React.ReactNode;
     className?: string;
     disabled?: boolean;
-    onSelect?: (event: Event) => void;
+    trailing?: React.ReactNode;
+    onClick?: (event: React.MouseEvent) => void;
   }) => (
     <button
       type="button"
       className={className}
       disabled={disabled}
-      onClick={(event) => onSelect?.(event.nativeEvent)}
+      onClick={onClick}
     >
       {children}
+      {trailing}
     </button>
   );
-  const SubTrigger = ({
+  const SubmenuTrigger = ({
     children,
     className,
     onClick,
@@ -67,24 +70,49 @@ vi.mock("@/components/ui/context-menu", () => {
       {children}
     </button>
   );
+  const Trigger = ({
+    children,
+    render,
+  }: {
+    children?: React.ReactNode;
+    render?: React.ReactElement<{ children?: React.ReactNode }>;
+  }) => (render ? React.cloneElement(render, {}, children) : <>{children}</>);
   return {
     ContextMenu: Container,
-    ContextMenuContent: Content,
+    ContextMenuPopup: Popup,
     ContextMenuGroup: Container,
     ContextMenuItem: Item,
-    ContextMenuLabel: ({ children }: { children?: React.ReactNode }) => (
+    ContextMenuGroupLabel: ({ children }: { children?: React.ReactNode }) => (
       <div>{children}</div>
     ),
     ContextMenuSeparator: () => <hr />,
     ContextMenuShortcut: Container,
-    ContextMenuSub: Container,
-    ContextMenuSubContent: Container,
-    ContextMenuSubTrigger: SubTrigger,
-    ContextMenuTrigger: Container,
+    ContextMenuSubmenuRoot: Container,
+    ContextMenuSubmenuPopup: Container,
+    ContextMenuSubmenuTrigger: SubmenuTrigger,
+    ContextMenuTrigger: Trigger,
   };
 });
 
-import { CanvasContextMenu, dispatchContextMenuAt } from "./CanvasContextMenu";
+vi.mock("@agent-native/toolkit/ui/base-ui/tooltip", () => ({
+  Tooltip: ({ children }: { children?: React.ReactNode }) => <>{children}</>,
+  TooltipTrigger: ({
+    children,
+    render,
+  }: {
+    children?: React.ReactNode;
+    render?: React.ReactElement<{ children?: React.ReactNode }>;
+  }) => (render ? React.cloneElement(render, {}, children) : <>{children}</>),
+  TooltipPopup: ({ children }: { children?: React.ReactNode }) => (
+    <div role="tooltip">{children}</div>
+  ),
+}));
+
+import {
+  CanvasContextMenu,
+  type CanvasContextMenuHandle,
+  dispatchContextMenuAt,
+} from "./CanvasContextMenu";
 
 async function renderContextMenu(
   props: Omit<React.ComponentProps<typeof CanvasContextMenu>, "children">,
@@ -114,7 +142,39 @@ async function renderContextMenu(
 }
 
 describe("CanvasContextMenu imperative placement", () => {
-  it("dispatches the pointer location through the Radix trigger", () => {
+  it("exposes editing and ordering for a target and clears them over empty canvas", async () => {
+    const ref = React.createRef<CanvasContextMenuHandle>();
+    const onAction = vi.fn();
+    const view = await renderContextMenu({
+      ref,
+      selectedCount: 1,
+      hasClipboard: true,
+      onAction,
+    });
+    const point = { clientX: 20, clientY: 80 };
+    await act(async () => ref.current?.openAt(point));
+    expect(view.findButton("Arrange")).toBeUndefined();
+    for (const [label, action] of [
+      ["Cut", "cut"],
+      ["Paste", "paste"],
+      ["Duplicate", "duplicate"],
+      ["Bring forward", "bring-forward"],
+      ["Delete", "delete"],
+    ] as const) {
+      await act(async () => view.findButton(label)?.click());
+      expect(onAction).toHaveBeenLastCalledWith(
+        action,
+        expect.objectContaining({ selectedCount: 1 }),
+      );
+    }
+    await act(async () => ref.current?.openAt({ ...point, emptyCanvas: true }));
+    expect(view.findButton("Bring forward")).toBeUndefined();
+    expect(view.findButton("Delete")).toBeUndefined();
+    expect(view.findButton("Duplicate")).toBeUndefined();
+    await view.cleanup();
+  });
+
+  it("dispatches the pointer location through the context menu trigger", () => {
     const target = document.createElement("div");
     const onContextMenu = vi.fn();
     target.addEventListener("contextmenu", onContextMenu);
@@ -222,6 +282,42 @@ describe("CanvasContextMenu Select layer", () => {
     expect(onSelectLayer).toHaveBeenCalledWith(candidates[1]);
     await view.cleanup();
   });
+
+  it("hints the paint kind of a layer that sits behind the pointer", async () => {
+    const onSelectLayer = vi.fn();
+    const layerInfo = (tagName: string, sourceId: string) => ({
+      tagName,
+      sourceId,
+      selector: `[data-agent-native-node-id="${sourceId}"]`,
+      classes: [],
+      computedStyles: {},
+      boundingRect: { x: 0, y: 0, width: 600, height: 400 },
+      isFlexChild: false,
+      isFlexContainer: false,
+    });
+    const candidates = [
+      { key: "hero", label: "Hero", info: layerInfo("div", "hero") },
+      {
+        key: "hero-canvas",
+        label: "CANVAS",
+        kind: "webgl" as const,
+        info: layerInfo("canvas", "hero-canvas"),
+      },
+    ];
+    const view = await renderContextMenu({
+      selectedCount: 1,
+      layerCandidates: candidates,
+      onSelectLayer,
+    });
+
+    const canvas = view.findButton("Canvas · WebGL");
+    expect(canvas?.textContent).toContain("CANVAS");
+    expect(view.findButton("Hero")?.textContent).toBe("Hero");
+
+    await act(async () => canvas?.click());
+    expect(onSelectLayer).toHaveBeenCalledWith(candidates[1]);
+    await view.cleanup();
+  });
 });
 
 describe("CanvasContextMenu edit with agent", () => {
@@ -237,9 +333,8 @@ describe("CanvasContextMenu edit with agent", () => {
       "polish",
       expect.objectContaining({ action: "edit-with-agent", selectedCount: 1 }),
     );
-    const closeEvent = { preventDefault: vi.fn() };
-    contextMenuMock.onCloseAutoFocus?.(closeEvent);
-    expect(closeEvent.preventDefault).toHaveBeenCalledTimes(1);
+    expect(contextMenuMock.finalFocus?.()).toBe(false);
+    expect(contextMenuMock.finalFocus?.()).toBe(true);
     await view.cleanup();
   });
 
@@ -290,9 +385,7 @@ describe("CanvasContextMenu edit with agent", () => {
     });
     const submenuTrigger = view.findButton("Edit with Agent");
     expect(submenuTrigger).toBeDefined();
-    expect(submenuTrigger?.className ?? "").not.toContain(
-      "--design-editor-selection-color",
-    );
+    expect(submenuTrigger?.className ?? "").not.toContain("--canvas-selection");
     expect(submenuTrigger?.className ?? "").not.toContain("focus:text-white");
     await view.cleanup();
   });
@@ -305,9 +398,8 @@ describe("CanvasContextMenu rename focus", () => {
 
     await act(async () => view.findButton("Rename")?.click());
     expect(onRename).toHaveBeenCalledTimes(1);
-    const closeEvent = { preventDefault: vi.fn() };
-    contextMenuMock.onCloseAutoFocus?.(closeEvent);
-    expect(closeEvent.preventDefault).toHaveBeenCalledTimes(1);
+    expect(contextMenuMock.finalFocus?.()).toBe(false);
+    expect(contextMenuMock.finalFocus?.()).toBe(true);
     await view.cleanup();
   });
 });
@@ -327,7 +419,10 @@ describe("CanvasContextMenu multiple layers layout", () => {
     const order = [
       "Edit with Agent",
       "Copy link",
-      "Copy",
+      "Cut",
+      "CopyCtrl+C",
+      "PasteCtrl+V",
+      "Duplicate",
       "Paste to replace",
       "Copy/Paste as",
       "Group selection",
@@ -336,8 +431,12 @@ describe("CanvasContextMenu multiple layers layout", () => {
       "Boolean operations",
       "Hide",
       "Lock",
-      "Arrange",
+      "Bring to front",
+      "Bring forward",
+      "Send backward",
+      "Send to back",
       "Transform",
+      "Delete",
     ].map((label) => text.indexOf(label));
     expect(order.every((index) => index >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
@@ -376,16 +475,23 @@ describe("CanvasContextMenu component instance layout", () => {
     const order = [
       "Edit with Agent",
       "Copy link",
-      "Copy",
+      "Cut",
+      "CopyCtrl+C",
+      "PasteCtrl+V",
+      "Duplicate",
       "Paste to replace",
       "Go to main component",
-      "Swap instance",
+      "Swap instance…",
       "Detach instance",
       "Frame selection",
       "Hide",
       "Lock",
-      "Arrange",
+      "Bring to front",
+      "Bring forward",
+      "Send backward",
+      "Send to back",
       "Transform",
+      "Delete",
     ].map((label) => text.indexOf(label));
     expect(order.every((index) => index >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
@@ -402,7 +508,7 @@ describe("CanvasContextMenu component instance layout", () => {
 });
 
 describe("CanvasContextMenu single layer layout", () => {
-  it("places Arrange and Transform at the end of the menu", async () => {
+  it("places the four ordering actions and Transform before Delete", async () => {
     const view = await renderContextMenu({
       selectedCount: 1,
       onAction: vi.fn(),
@@ -411,7 +517,10 @@ describe("CanvasContextMenu single layer layout", () => {
     const order = [
       "Edit with Agent",
       "Copy link",
-      "Copy",
+      "Cut",
+      "CopyCtrl+C",
+      "PasteCtrl+V",
+      "Duplicate",
       "Paste to replace",
       "Copy/Paste as",
       "Rename",
@@ -420,8 +529,12 @@ describe("CanvasContextMenu single layer layout", () => {
       "Create component",
       "Hide",
       "Lock",
-      "Arrange",
+      "Bring to front",
+      "Bring forward",
+      "Send backward",
+      "Send to back",
       "Transform",
+      "Delete",
     ].map((label) => text.indexOf(label));
     expect(order.every((index) => index >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
@@ -488,19 +601,6 @@ describe("CanvasContextMenu rotation", () => {
   });
 });
 
-describe("CanvasContextMenu motion", () => {
-  it("disables the Radix entrance and exit animation", async () => {
-    const view = await renderContextMenu({ selectedCount: 0 });
-    const menu = Array.from(view.container.querySelectorAll("div")).find(
-      (element) =>
-        element.className.includes("data-[state=open]:!animate-none") &&
-        element.className.includes("data-[state=closed]:!animate-none"),
-    );
-    expect(menu).toBeDefined();
-    await view.cleanup();
-  });
-});
-
 describe("CanvasContextMenu auto-layout suggestion", () => {
   it("progressively discloses the suggestion beside Add auto layout", async () => {
     const onAddAutoLayout = vi.fn();
@@ -547,7 +647,7 @@ describe("CanvasContextMenu instance cluster (Go to main / Swap / Detach)", () =
     });
 
     expect(view.findButton("Go to main component")).toBeUndefined();
-    expect(view.findButton("Swap instance")).toBeUndefined();
+    expect(view.findButton("Swap instance…")).toBeUndefined();
     expect(view.findButton("Detach instance")).toBeUndefined();
     await view.cleanup();
   });
@@ -573,7 +673,7 @@ describe("CanvasContextMenu instance cluster (Go to main / Swap / Detach)", () =
       expect.objectContaining({ action: "detach-instance", selectedCount: 1 }),
     );
 
-    const swapButton = view.findButton("Swap instance");
+    const swapButton = view.findButton("Swap instance…");
     await act(async () => swapButton?.click());
     expect(onSwapInstance).toHaveBeenCalledTimes(1);
 
@@ -610,6 +710,14 @@ describe("CanvasContextMenu shortcut hints", () => {
 
     expect(view.findButton("Frame selection")?.textContent).toContain(
       "Ctrl+Alt+G",
+    );
+    expect(view.findButton("Cut")?.textContent).toBe("CutCtrl+X");
+    expect(view.findButton("Duplicate")?.textContent).toBe("DuplicateCtrl+D");
+    expect(view.findButton("Bring forward")?.textContent).toBe(
+      "Bring forwardCtrl+]",
+    );
+    expect(view.findButton("Send backward")?.textContent).toBe(
+      "Send backwardCtrl+[",
     );
     expect(view.container.textContent).not.toContain("⌘");
     expect(view.container.textContent).not.toContain("⇧");
@@ -684,104 +792,53 @@ describe("CanvasContextMenu send to", () => {
   });
 });
 
-describe("CanvasContextMenu add animation", () => {
-  const exactButton = (view: { container: HTMLElement }, label: string) =>
-    Array.from(view.container.querySelectorAll("button")).find(
-      (button) => button.textContent === label,
-    );
-  const labelsOf = (view: { container: HTMLElement }, ...labels: string[]) =>
-    labels.map((label) => Boolean(exactButton(view, label)));
+describe("CanvasContextMenu Arrange availability", () => {
+  const arrangeLabels = [
+    "Bring to front",
+    "Bring forward",
+    "Send backward",
+    "Send to back",
+  ];
 
-  it("lists the offered controls, a More group, and the ready-made choice", async () => {
-    const onSelect = vi.fn();
+  it("explains why every disabled Arrange item cannot run", async () => {
     const view = await renderContextMenu({
       selectedCount: 1,
-      motionMenu: {
-        basic: ["translate", "scale", "rotate", "opacity"],
-        more: [
-          "border-radius",
-          "background-color",
-          "border-color",
-          "border-width",
-          "box-shadow",
-        ],
-        onSelect,
-      },
+      selectedLayerCount: 1,
+      canReorder: false,
+      onBringToFront: vi.fn(),
+      onBringForward: vi.fn(),
+      onSendBackward: vi.fn(),
+      onSendToBack: vi.fn(),
     });
 
-    expect(view.findButton("Add animation")).toBeDefined();
-    expect(
-      labelsOf(
-        view,
-        "Position",
-        "Scale",
-        "Rotation",
-        "Opacity",
-        "More",
-        "Corner radius",
-        "Fill",
-        "Stroke color",
-        "Stroke weight",
-        "Drop shadow",
-        "Animation style",
-      ),
-    ).toEqual(Array(11).fill(true));
-
-    await act(async () => exactButton(view, "Rotation")?.click());
-    await act(async () => exactButton(view, "Stroke weight")?.click());
-    await act(async () => exactButton(view, "Animation style")?.click());
-    expect(onSelect.mock.calls).toEqual([
-      ["rotate"],
-      ["border-width"],
-      ["ready-made"],
-    ]);
+    for (const label of arrangeLabels) {
+      expect(view.findButton(label)?.disabled).toBe(true);
+    }
+    const tooltips = view.container.querySelectorAll('[role="tooltip"]');
+    expect(tooltips).toHaveLength(arrangeLabels.length);
+    for (const tooltip of tooltips) {
+      expect(tooltip.textContent).toBe(
+        "Select a layer in an editable design to reorder it",
+      );
+    }
     await view.cleanup();
   });
 
-  it("leaves out controls the panel does not offer and hides an empty More group", async () => {
+  it("shows no reason and runs the action when Arrange is available", async () => {
+    const onBringToFront = vi.fn();
     const view = await renderContextMenu({
       selectedCount: 1,
-      motionMenu: {
-        basic: ["translate", "opacity"],
-        more: [],
-        onSelect: vi.fn(),
-      },
+      selectedLayerCount: 1,
+      canReorder: true,
+      onBringToFront,
+      onBringForward: vi.fn(),
+      onSendBackward: vi.fn(),
+      onSendToBack: vi.fn(),
     });
 
-    expect(labelsOf(view, "Position", "Opacity")).toEqual([true, true]);
-    expect(
-      labelsOf(view, "Scale", "Rotation", "More", "Corner radius", "Fill"),
-    ).toEqual(Array(5).fill(false));
-    expect(exactButton(view, "Animation style")).toBeDefined();
-    await view.cleanup();
-  });
-
-  it("shows only the controls that are offered inside More", async () => {
-    const view = await renderContextMenu({
-      selectedCount: 1,
-      motionMenu: {
-        basic: ["translate"],
-        more: ["border-radius", "background-color"],
-        onSelect: vi.fn(),
-      },
-    });
-
-    expect(labelsOf(view, "More", "Corner radius", "Fill")).toEqual([
-      true,
-      true,
-      true,
-    ]);
-    expect(
-      labelsOf(view, "Stroke color", "Stroke weight", "Drop shadow"),
-    ).toEqual([false, false, false]);
-    await view.cleanup();
-  });
-
-  it("omits the submenu when no motion menu is provided", async () => {
-    const view = await renderContextMenu({ selectedCount: 1 });
-
-    expect(view.container.textContent).not.toContain("Add animation");
-    expect(view.container.textContent).not.toContain("Animation style");
+    expect(view.container.querySelectorAll('[role="tooltip"]')).toHaveLength(0);
+    await act(async () => view.findButton("Bring to front")?.click());
+    expect(onBringToFront).toHaveBeenCalledTimes(1);
     await view.cleanup();
   });
 });

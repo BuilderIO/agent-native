@@ -1,9 +1,36 @@
-import { toast } from "sonner";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("sonner", () => ({
-  toast: { error: vi.fn() },
+import { recordedToast as toast } from "@/test-support/sonner-shaped-toast";
+
+const sourceRead = vi.hoisted(() => ({
+  get: () => ({ files: [] as unknown[] }),
 }));
+vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/client/hooks")>()),
+  callAction: async (_name: string, params: { fileId?: string }) => {
+    const result = sourceRead.get();
+    return params.fileId
+      ? {
+          files: result.files.filter(
+            (file: unknown) =>
+              typeof file === "object" &&
+              file !== null &&
+              "id" in file &&
+              file.id === params.fileId,
+          ),
+        }
+      : result;
+  },
+}));
+
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: { error: vi.fn() },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 import { runRedo } from "@/pages/design-editor/commands/redo";
 
@@ -36,7 +63,7 @@ function sharedRefs() {
 }
 
 function commonArgs(refs: ReturnType<typeof sharedRefs>) {
-  return {
+  const args = {
     activeEditorDragRef: { current: false },
     activeFile: { id: "screen-b" },
     applyFileContentUpdate: vi.fn(),
@@ -128,6 +155,11 @@ function commonArgs(refs: ReturnType<typeof sharedRefs>) {
     writeFrameGeometrySnapshot: vi.fn(),
     ydoc: null,
   };
+  sourceRead.get = () =>
+    (args.queryClient.getQueryData() as { files: unknown[] } | undefined) ?? {
+      files: [],
+    };
+  return args;
 }
 
 beforeEach(() => {

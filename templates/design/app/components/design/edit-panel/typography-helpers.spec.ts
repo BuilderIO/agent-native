@@ -210,9 +210,23 @@ describe("line-height field values", () => {
     });
   });
 
-  it("uses computed pixels for Auto scrub steps and accepts pixel or percent input", () => {
+  it("shows an em line height as the percentage it equals, so a bare number still means px", () => {
+    const field = resolveLineHeightFieldValue("1.25em", "20px", "16px");
+    expect(field).toEqual({ text: "125%", value: 125, unit: "%" });
+    expect(parseLineHeightInput("130%", field)).toMatchObject({
+      cssValue: "130%",
+    });
+    expect(parseLineHeightInput("30", field)).toMatchObject({
+      cssValue: "30px",
+    });
+  });
+
+  it("shows normal and auto as Normal, scrubs from computed pixels, and accepts pixel or percent input", () => {
     const auto = resolveLineHeightFieldValue("normal", "19.2px", "16px");
-    expect(auto).toEqual({ text: "Auto", value: 19.2, unit: "px" });
+    expect(auto).toEqual({ text: "Normal", value: 19.2, unit: "px" });
+    expect(resolveLineHeightFieldValue("auto", "19.2px", "16px").text).toBe(
+      "Normal",
+    );
     expect(parseLineHeightInput("30", auto)).toMatchObject({
       text: "30",
       value: 30,
@@ -225,16 +239,16 @@ describe("line-height field values", () => {
       unit: "%",
       cssValue: "150%",
     });
-    expect(parseLineHeightInput("Auto", auto)).toMatchObject({
-      text: "Auto",
+    expect(parseLineHeightInput("Normal", auto)).toMatchObject({
+      text: "Normal",
       cssValue: "normal",
     });
   });
 
-  it("uses a measured normal line box when computed CSS remains Auto", () => {
+  it("uses a measured normal line box when computed CSS remains normal", () => {
     expect(
       resolveLineHeightFieldValue("normal", "normal", "16px", "19px"),
-    ).toEqual({ text: "Auto", value: 19, unit: "px" });
+    ).toEqual({ text: "Normal", value: 19, unit: "px" });
   });
 
   it("defaults bare input to pixels from percentage mode", () => {

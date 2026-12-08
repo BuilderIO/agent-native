@@ -5,7 +5,7 @@ import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { TooltipProvider } from "../ui/tooltip.js";
+import { TooltipProvider } from "../ui/base-ui/tooltip.js";
 import { createRealtimeVoiceAudioLevelStore } from "./realtime-voice-audio-level.js";
 import {
   ComposerRuntimeAdaptersProvider,
@@ -218,7 +218,7 @@ describe("TiptapComposer dictation", () => {
 
     const alert = container.querySelector('[role="alert"]');
     expect(alert?.textContent).toContain("Microphone access is blocked.");
-    expect(alert?.className).toContain("--agent-kit-warning");
+    expect(alert?.getAttribute("data-color")).toBe("warning");
     expect(alert?.querySelector("svg.tabler-icon-alert-triangle")).not.toBe(
       null,
     );
@@ -401,7 +401,7 @@ describe("TiptapComposer primary slot", () => {
     expect(trailing()).toEqual(["voice-button", "send-button"]);
     expect(send()?.dataset.composerPrimary).toBe("send");
     expect(send()?.disabled).toBe(true);
-    expect(send()?.className).toContain("disabled:opacity-30");
+    expect(send()?.hasAttribute("data-disabled")).toBe(true);
   });
 
   it("puts Stop in the primary slot while a run is active and the draft is empty", async () => {
@@ -414,7 +414,7 @@ describe("TiptapComposer primary slot", () => {
     expect(container.textContent).toContain("Stop run");
   });
 
-  it("keeps Send last, after Stop, once a draft exists during a run", async () => {
+  it("swaps Stop for Send once a draft exists during a run", async () => {
     await act(async () =>
       root.render(
         <Harness
@@ -426,6 +426,11 @@ describe("TiptapComposer primary slot", () => {
     );
 
     expect(trailing()).toEqual(["voice-button", "stop-slot", "send-button"]);
+    expect(
+      container.querySelector<HTMLElement>(
+        '[data-agent-composer-slot="stop-slot"]',
+      )?.hidden,
+    ).toBe(true);
     expect(send()?.dataset.composerPrimary).toBe("send");
   });
 
@@ -496,6 +501,24 @@ describe("TiptapComposer voice chat", () => {
     expect(realtime.end).toHaveBeenCalledTimes(1);
   });
 
+  it("keeps Stop beside End voice chat while a run is active", async () => {
+    activate("listening");
+    await act(async () =>
+      root.render(
+        <Harness
+          adapters={realtimeReady}
+          stopButton={<button type="button">Stop run</button>}
+        />,
+      ),
+    );
+
+    // End voice chat does not cancel the run, so Stop stays reachable.
+    expect(slot<HTMLElement>("stop-slot")?.hidden).toBe(false);
+    expect(
+      slot<HTMLButtonElement>("send-button")?.dataset.composerPrimary,
+    ).toBe("end-voice-chat");
+  });
+
   it("renders no floating dock", async () => {
     activate("speaking");
     await act(async () => root.render(<Harness adapters={realtimeReady} />));
@@ -532,6 +555,22 @@ describe("TiptapComposer voice chat", () => {
           shiftKey: true,
         }),
       );
+    });
+    expect(voice.start).not.toHaveBeenCalled();
+  });
+
+  it("leaves the dictation key to a page that has already used it", async () => {
+    await act(async () => root.render(<Harness />));
+
+    const event = new KeyboardEvent("keydown", {
+      key: "m",
+      metaKey: true,
+      shiftKey: true,
+      cancelable: true,
+    });
+    event.preventDefault();
+    act(() => {
+      window.dispatchEvent(event);
     });
     expect(voice.start).not.toHaveBeenCalled();
   });

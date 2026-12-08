@@ -1,6 +1,6 @@
+import { srgbToLinear } from "@agent-native/toolkit/ui/base-ui/color-spaces";
 import { describe, expect, it } from "vitest";
 
-import { srgbToLinear } from "./color-spaces";
 import { planEffectGraph } from "./effect-graph";
 import { LIQUID_METAL_V11_EFFECT } from "./native-effect-liquid-metal-v11";
 import {

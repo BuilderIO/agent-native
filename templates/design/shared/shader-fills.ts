@@ -2,6 +2,7 @@ import { parse, type DefaultTreeAdapterTypes } from "parse5";
 
 import { nativeShaderRuntimeBridgeScript } from "../.generated/bridge/native-shader-runtime.generated";
 import { shaderRuntimeBridgeScript } from "../.generated/bridge/shader-runtime.generated";
+import { memoizeByContent } from "./memoize-by-content";
 
 export type GlslUniformType = "float" | "vec2" | "color";
 
@@ -209,14 +210,30 @@ function isGeneratedShaderRuntime(source: string, native: boolean): boolean {
         body.endsWith("})();\n})();");
 }
 
-function inspectRuntimeScripts(html: string): RuntimeScript[] {
+// Every live editor re-checks its runtime when it mounts, and selecting a
+// screen mounts one; without the memo that is a full parse of the screen on
+// the click path. Sized to the board's live-editor pool.
+const runtimeScriptsByContent = memoizeByContent(32, parseRuntimeScripts);
+
+export function clearShaderRuntimeScriptCache(): void {
+  runtimeScriptsByContent.clear();
+}
+
+function inspectRuntimeScripts(html: string): readonly RuntimeScript[] {
   if (
     !html.includes(NATIVE_RUNTIME_ATTR) &&
     !html.includes(SHADER_RUNTIME_ATTR)
   )
     return [];
+  return runtimeScriptsByContent(html);
+}
+
+function parseRuntimeScripts(html: string): readonly RuntimeScript[] {
   const scripts: RuntimeScript[] = [];
-  const visit = (node: LocatedHtmlNode): void => {
+  const stack: LocatedHtmlNode[] = [
+    parse(html, { sourceCodeLocationInfo: true }),
+  ];
+  for (let node = stack.pop(); node; node = stack.pop()) {
     if (node.nodeName === "script") {
       const script = node as DefaultTreeAdapterTypes.Element;
       const native = script.attrs.some(
@@ -244,9 +261,15 @@ function inspectRuntimeScripts(html: string): RuntimeScript[] {
         });
       }
     }
-    if ("childNodes" in node) node.childNodes.forEach(visit);
-  };
-  visit(parse(html, { sourceCodeLocationInfo: true }));
+    if ("childNodes" in node) {
+      const childrenByIndex: ReadonlyArray<LocatedHtmlNode | undefined> =
+        node.childNodes;
+      for (let i = childrenByIndex.length - 1; i >= 0; i--) {
+        const child = childrenByIndex[i];
+        if (child) stack.push(child);
+      }
+    }
+  }
   return scripts;
 }
 
@@ -259,9 +282,24 @@ export function stripGeneratedShaderRuntimes(html: string): string {
   return compact;
 }
 
+function insertShaderRuntime(html: string, tag: string): string {
+  let bodyClose = -1;
+  let htmlClose = -1;
+  for (const match of html.matchAll(/<\/(body)>|<\/html>/gi)) {
+    if (match[1]) bodyClose = match.index;
+    else htmlClose = match.index;
+  }
+  const insertion = bodyClose === -1 ? htmlClose : bodyClose;
+  return insertion === -1
+    ? html + "\n" + tag + "\n"
+    : html.slice(0, insertion) + tag + "\n" + html.slice(insertion);
+}
+
 export function ensureNativeShaderRuntime(html: string): string {
   const tag = `<script ${NATIVE_RUNTIME_ATTR} data-runtime-version="2">\n${NATIVE_SHADER_RUNTIME_SOURCE}\n</script>`;
-  const scripts = inspectRuntimeScripts(html).filter((script) => script.native);
+  const scripts = html.includes(NATIVE_RUNTIME_ATTR)
+    ? inspectRuntimeScripts(html).filter((script) => script.native)
+    : [];
   if (scripts.length > 1 || scripts.some((script) => !script.verified))
     throw new Error("Native shader runtime marker has unrecognized content");
   const existing = scripts[0];
@@ -269,13 +307,7 @@ export function ensureNativeShaderRuntime(html: string): string {
     if (html.slice(existing.start, existing.end) === tag) return html;
     return html.slice(0, existing.start) + tag + html.slice(existing.end);
   }
-  const bodyClose = html.toLowerCase().lastIndexOf("</body>");
-  if (bodyClose !== -1)
-    return html.slice(0, bodyClose) + tag + "\n" + html.slice(bodyClose);
-  const htmlClose = html.toLowerCase().lastIndexOf("</html>");
-  if (htmlClose !== -1)
-    return html.slice(0, htmlClose) + tag + "\n" + html.slice(htmlClose);
-  return html + "\n" + tag + "\n";
+  return insertShaderRuntime(html, tag);
 }
 
 export function buildShaderRuntimeScriptTag(): string {
@@ -304,15 +336,7 @@ export function ensureShaderRuntime(html: string): string {
       html.slice(existing.index + existing[0].length)
     );
   }
-  const bodyClose = html.toLowerCase().lastIndexOf("</body>");
-  if (bodyClose !== -1) {
-    return html.slice(0, bodyClose) + tag + "\n" + html.slice(bodyClose);
-  }
-  const htmlClose = html.toLowerCase().lastIndexOf("</html>");
-  if (htmlClose !== -1) {
-    return html.slice(0, htmlClose) + tag + "\n" + html.slice(htmlClose);
-  }
-  return html + "\n" + tag + "\n";
+  return insertShaderRuntime(html, tag);
 }
 
 export function replaceForeignShaderRuntime(html: string): string {

@@ -37,6 +37,7 @@ export default defineAction({
   }),
   readOnly: true,
   grounding: true,
+  mcpTool: false,
   run: async (args) => {
     const credentials = await requireActionCredentials(
       ["GRAFANA_URL", "GRAFANA_API_TOKEN"],

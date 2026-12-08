@@ -15,7 +15,10 @@ import {
   runWithRequestContext,
 } from "@agent-native/core/server";
 import { getUserSetting, putUserSetting } from "@agent-native/core/settings";
-import { resolveWorkspaceConnectionForApp } from "@agent-native/core/workspace-connections";
+import {
+  reconcileGoogleSuiteAfterAppSignIn,
+  resolveWorkspaceConnectionForApp,
+} from "@agent-native/core/workspace-connections";
 import { decodeGmailSnippet } from "@shared/gmail-snippet.js";
 
 import type { BulkMarkReadResult } from "./bulk-mark-read.js";
@@ -125,6 +128,17 @@ async function resolveManagedGmailClientForOwner(
     );
   }
   return client;
+}
+
+/**
+ * The account of the workspace's shared Gmail connection for this owner, if
+ * Mail has one. Throws when the connection can't be reached.
+ */
+export async function getManagedGmailAccountEmail(
+  ownerEmail: string,
+): Promise<string | null> {
+  const client = await resolveManagedGmailClientForOwner(ownerEmail);
+  return client ? client.email : null;
 }
 
 async function resolveManagedGmailClientWithError(
@@ -435,6 +449,13 @@ export async function exchangeCode(
     tokens.expiry_date,
   );
   await clearSyncAccountReauth(owner ?? email, email);
+  const suite = await reconcileGoogleSuiteAfterAppSignIn({
+    accountId: email,
+    ownerEmail: owner ?? email,
+  });
+  if (!suite.ok) {
+    console.warn("[mail] Google suite connections not recorded:", suite.error);
+  }
 
   try {
     await startWatch(tokens.access_token);

@@ -7,8 +7,14 @@ import {
 import { parse } from "parse5";
 
 import { NATIVE_RENDER_CONTEXT_LEDGER_KEY } from "../shared/native-local-export";
+import { e2eBaseURL } from "./base-url";
 import { isEditorUrl, waitForEditorBoot } from "./editor-boot";
-import { appPath, gotoEditor } from "./helpers";
+import {
+  appPath,
+  ERROR_TOAST_SELECTOR,
+  gotoEditor,
+  postUiAction,
+} from "./helpers";
 
 const NODE_ID = "data-agent-native-node-id";
 const SAVE_REQUEST =
@@ -28,6 +34,34 @@ export type SavedNode = {
   attrs: Record<string, string>;
   text: string;
 };
+
+// Concurrent awareness posts can arrive out of order; the server answers the stale one 409 with the sequence the client resyncs to.
+function isAwarenessSequenceReset(response: {
+  status(): number;
+  url(): string;
+  headers(): Record<string, string>;
+}) {
+  return (
+    response.status() === 409 &&
+    /\/_agent-native\/collab\/[^/]+\/awareness$/.test(
+      new URL(response.url()).pathname,
+    ) &&
+    "x-awareness-client-sequence" in response.headers()
+  );
+}
+
+// Chromium's resource-load console line carries no URL in its text, only in its location.
+function isAwarenessResourceConflict(message: {
+  text(): string;
+  location(): { url: string };
+}) {
+  return (
+    message.text().includes("the server responded with a status of 409") &&
+    /\/_agent-native\/collab\/[^/]+\/awareness$/.test(
+      new URL(message.location().url || "http://invalid.test/").pathname,
+    )
+  );
+}
 
 export class App {
   private readonly failures: Failure[] = [];
@@ -114,7 +148,8 @@ export class App {
       if (
         this.recording &&
         message.type() === "error" &&
-        !isSandboxedFrameAutomationNoise(message.text())
+        !isSandboxedFrameAutomationNoise(message.text()) &&
+        !isAwarenessResourceConflict(message)
       ) {
         this.failures.push({ kind: "console.error", detail: message.text() });
       }
@@ -143,20 +178,16 @@ export class App {
       if (
         this.recording &&
         url.pathname.includes("/_agent-native/") &&
-        response.status() >= 400
+        response.status() >= 400 &&
+        !isAwarenessSequenceReset(response)
       ) {
-        const motionTimeline422 =
-          response.status() === 422 &&
-          url.pathname.endsWith("/_agent-native/actions/get-motion-timeline");
         this.failures.push({
           kind: `http ${response.status()}`,
-          detail: `${response.request().method()} ${url.pathname}${
-            motionTimeline422 ? ` ${await response.text()}` : ""
-          }`,
+          detail: `${response.request().method()} ${url.pathname}`,
         });
       }
     });
-    await page.addInitScript(() => {
+    await page.addInitScript((selector: string) => {
       const seen: string[] = [];
       const scriptedSandboxes: string[] = [];
       const recorder = window as unknown as {
@@ -166,9 +197,7 @@ export class App {
       recorder.__e2eErrorToasts = seen;
       recorder.__e2eScriptedSandboxes = scriptedSandboxes;
       new MutationObserver(() => {
-        for (const toast of document.querySelectorAll(
-          '[data-sonner-toast][data-type="error"]',
-        )) {
+        for (const toast of document.querySelectorAll(selector)) {
           const text = (toast.textContent ?? "").trim();
           if (text && !seen.includes(text)) seen.push(text);
         }
@@ -190,7 +219,7 @@ export class App {
         attributes: true,
         attributeFilter: ["sandbox", "srcdoc"],
       });
-    });
+    }, ERROR_TOAST_SELECTOR);
   }
 
   /** A failure the test expects; anything else fails the test at teardown. */
@@ -443,7 +472,9 @@ export class App {
         });
     }
     for (const id of this.designs)
-      await this.action("delete-design", { id }).catch(() => {});
+      await postUiAction(this.page.request, e2eBaseURL(), "delete-design", {
+        id,
+      }).catch(() => {});
     const unexpected = this.unexpectedFailures(toasts);
     if (unexpected.length && testInfo.status === testInfo.expectedStatus) {
       throw new Error(

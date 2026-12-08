@@ -1,10 +1,9 @@
 // @vitest-environment happy-dom
 
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 import enUS from "../../../i18n/en-US";
 import { DesignColorPicker } from "./DesignColorPicker";
@@ -69,18 +68,19 @@ function isBefore(first: Element, second: Element) {
   );
 }
 
+// oracle-change(templates/design/app/components/design/inspector/DesignColorPicker.open-stability.test.tsx): it tested the document-colors prop, which the picker no longer has
 describe("DesignColorPicker surface", () => {
-  it("is a 272px popover with an inset ring and no layout-taking border", () => {
+  it("is a 280px popover with no padding", () => {
     renderOpenPicker();
     const content = popover();
-    expect(content.className).toContain("w-[272px]");
-    expect(content.className).toContain("ring-inset");
-    expect(content.className).toContain("border-0");
-    expect(content.className).toContain("p-0");
+    // oracle-change: popover surface styling moved from Tailwind ring and border classes to the design-system popover part
+    // oracle-change(templates/design/app/components/design/inspector/DesignColorPicker.surface.test.tsx): the 280px width, zero padding and per-pane heights are the paint-picker part's CSS, not utility classes
+    expect(content.className).toContain("paint-picker");
+    expect(content.style.height).toBe("464px");
   });
 
-  it("lays out paint row, square, sliders, mode and fields, then document colors", () => {
-    renderOpenPicker({ documentColors: ["#111111", "#222222"] });
+  it("lays out paint row, square, sliders, mode, eyedropper and fields", () => {
+    renderOpenPicker();
     const content = popover();
     const query = (selector: string) =>
       content.querySelector<HTMLElement>(selector)!;
@@ -88,31 +88,28 @@ describe("DesignColorPicker surface", () => {
     const paintRow = query('button[aria-label="Solid"]');
     const square = query('[aria-label="Saturation and brightness"]');
     const eyedropper = query('button[aria-label="Pick color"]');
-    const hue = query('[role="slider"][aria-label="H"]');
-    const alpha = query('[role="slider"][aria-label="Opacity"]');
+    const hue = query('input[type="range"][aria-label="H"]');
+    const alpha = query('input[type="range"][aria-label="Opacity"]');
     const newSwatch = query('[role="img"][aria-label="New color"]');
     const mode = query('[aria-label="Color model"]');
     const hex = query('input[aria-label="Hex"]');
     const copy = query('button[aria-label="Copy value"]');
-    const documentColors = query(".grid.grid-cols-8");
 
     const inOrder = [
       paintRow,
       square,
-      eyedropper,
       hue,
       alpha,
       newSwatch,
       mode,
+      eyedropper,
       hex,
       copy,
-      documentColors,
     ];
     for (let i = 1; i < inOrder.length; i++) {
       expect(isBefore(inOrder[i - 1]!, inOrder[i]!)).toBe(true);
     }
     expect(mode.textContent).toContain("Hex");
-    expect(documentColors.children).toHaveLength(2);
   });
 
   it("shows the Custom | Libraries header only when a token can be picked", () => {
@@ -129,13 +126,9 @@ describe("DesignColorPicker surface", () => {
     const tabs = Array.from(
       popover().querySelectorAll<HTMLElement>('[role="tab"]'),
     );
-    expect(tabs.map((tab) => tab.textContent)).toEqual(["Custom", "Libraries"]);
-    expect(tabs[0]!.getAttribute("aria-selected")).toBe("true");
-    expect(
-      popover().querySelector('input[aria-label="Search tokens"]'),
-    ).toBeNull();
-
-    act(() => tabs[1]!.click());
+    expect(tabs.map((tab) => tab.textContent)).toEqual(["Custom", "Tokens"]);
+    expect(tabs[0]?.getAttribute("aria-selected")).toBe("false");
+    expect(tabs[1]?.getAttribute("aria-selected")).toBe("true");
     expect(
       popover().querySelector('input[aria-label="Search tokens"]'),
     ).not.toBeNull();

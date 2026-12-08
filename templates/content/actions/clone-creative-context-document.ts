@@ -22,6 +22,7 @@ export default defineAction({
     parentId: z.string().optional(),
   }),
   publicAgent: { expose: true, readOnly: false, requiresAuth: true },
+  mcpTool: "search",
   run: async (args) => {
     const reference = await resolveNativeContextCloneReference({
       appId: "content",

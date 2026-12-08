@@ -11,21 +11,35 @@ import type {
 import { useAgentChatContext } from "@agent-native/core/client/agent-chat";
 import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import {
-  isCallAgentToolCallShadowed,
+  isHiddenToolCall,
   isToolCallActive,
+  isUnknownToolCall,
   resolveToolCallRowContext,
   toolLabel,
 } from "@agent-native/core/client/tool-display";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
 import type { AgentMcpAppPayload } from "@agent-native/core/mcp-client";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
-import { Button } from "@agent-native/toolkit/ui/button";
-import { CubeLoader } from "@agent-native/toolkit/ui/cube-loader";
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Callout,
+  CalloutIcon,
+  CalloutText,
+} from "@agent-native/toolkit/ui/base-ui/callout";
+import {
+  Collapsible,
+  CollapsiblePanel,
+} from "@agent-native/toolkit/ui/base-ui/collapsible";
 import {
   Popover,
-  PopoverContent,
+  PopoverBody,
+  PopoverHeader,
+  PopoverPopup,
+  PopoverTitle,
   PopoverTrigger,
-} from "@agent-native/toolkit/ui/popover";
+} from "@agent-native/toolkit/ui/base-ui/popover";
+import { CubeLoader } from "@agent-native/toolkit/ui/cube-loader";
 import { cn } from "@agent-native/toolkit/utils";
 import type { ToolCallMessagePartProps } from "@assistant-ui/react";
 import {
@@ -51,6 +65,12 @@ import React, {
   useRef,
 } from "react";
 
+import {
+  CodeBlock,
+  CodeBlockContent,
+  CodeBlockHeader,
+  CodeBlockTitle,
+} from "../../agentkit/react/code-block.js";
 import { AgentKitDisclosureSummary } from "../../agentkit/react/components.js";
 import type { AgentChatDataChartLayout } from "../../agentkit/react/data-chart-layout.js";
 import {
@@ -76,10 +96,7 @@ import {
 import { ActionChatUiSurface } from "./action-chat-ui-surface.js";
 import { AgentActivityObject } from "./agent-activity-object.js";
 import { AgentApprovalCard } from "./agent-approval-card.js";
-import {
-  SmoothMarkdownText,
-  HighlightedCodeBlock,
-} from "./markdown-renderer.js";
+import { SmoothMarkdownText } from "./markdown-renderer.js";
 import {
   IntegrationToolBadge,
   resolveToolIntegration,
@@ -218,7 +235,7 @@ export function ToolActivityPresentation({
       <div className="agent-tool-call__content">
         {children}
         {isRunning && showLongRunningHint && (
-          <div className="agent-kit-caption-copy mt-0.5 px-2.5 pb-2 leading-snug text-muted-foreground/80">
+          <div className="agent-kit-caption-copy mt-0.5 px-2.5 pb-2 leading-snug text-fg-muted/80">
             {t("agentChat.tool.longRunning")}
           </div>
         )}
@@ -408,22 +425,16 @@ function SimpleCodeViewer({
   maxHeightClass?: string;
 }) {
   return (
-    <div
-      className={cn(
-        "agent-tool-code agent-kit-caption-copy overflow-auto rounded-md bg-muted/70 font-mono leading-relaxed text-foreground",
-        maxHeightClass,
-        className,
-      )}
-    >
+    <CodeBlock size="sm" className={cn("agent-tool-code", className)}>
       {lang !== "text" && (
-        <div className="sticky top-0 z-[1] flex items-center justify-between border-b border-border/40 bg-muted/90 px-2.5 py-1">
-          <span className="agent-kit-micro-copy font-mono uppercase tracking-wide text-muted-foreground/80">
-            {lang}
-          </span>
-        </div>
+        <CodeBlockHeader>
+          <CodeBlockTitle>{lang}</CodeBlockTitle>
+        </CodeBlockHeader>
       )}
-      <HighlightedCodeBlock code={text} lang={lang} />
-    </div>
+      <CodeBlockContent className={maxHeightClass} language={lang} wrap>
+        {text}
+      </CodeBlockContent>
+    </CodeBlock>
   );
 }
 
@@ -438,7 +449,7 @@ function ToolOutputPopover({
   onOpenChange: (open: boolean) => void;
   title: string;
   payload: ToolDetailPayload;
-  children: React.ReactNode;
+  children: React.ReactElement;
 }) {
   const t = useT();
   const [copied, setCopied] = useState(false);
@@ -464,33 +475,47 @@ function ToolOutputPopover({
 
   return (
     <Popover open={open} onOpenChange={onOpenChange}>
-      <PopoverTrigger asChild>{children}</PopoverTrigger>
-      <PopoverContent
+      <PopoverTrigger render={children} />
+      <PopoverPopup
         align="start"
         side="bottom"
         sideOffset={6}
         collisionPadding={12}
-        className="flex max-h-[min(calc(100vh-2rem),var(--radix-popover-content-available-height,75vh))] w-[min(calc(100vw-2rem),var(--radix-popover-content-available-width,760px),760px)] flex-col gap-0 overflow-hidden p-0"
+        aria-label={title}
+        width="min(calc(100vw - 2rem), var(--available-width), 760px)"
+        padding="none"
+        className="flex max-h-[min(calc(100vh-2rem),var(--available-height,75vh))] flex-col overflow-hidden"
       >
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border px-4 py-3">
-          <div className="truncate text-sm font-medium">{title}</div>
-          <button
-            type="button"
-            onClick={copyValue}
-            className="inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-xs text-muted-foreground hover:bg-accent hover:text-foreground"
-          >
-            {copied ? <IconCheck size={13} /> : <IconCopy size={13} />}
-            {copied ? t("agentChat.common.copied") : t("agentChat.common.copy")}
-          </button>
-        </div>
-        <div className="min-h-0 flex-1 overflow-hidden p-3">
+        <PopoverHeader
+          actions={
+            <Button
+              variant="ghost"
+              color="gray"
+              size="sm"
+              type="button"
+              onClick={() => void copyValue()}
+            >
+              {copied ? (
+                <IconCheck aria-hidden="true" />
+              ) : (
+                <IconCopy aria-hidden="true" />
+              )}
+              {copied
+                ? t("agentChat.common.copied")
+                : t("agentChat.common.copy")}
+            </Button>
+          }
+        >
+          <PopoverTitle>{title}</PopoverTitle>
+        </PopoverHeader>
+        <PopoverBody>
           <SimpleCodeViewer
             text={payload.text}
             lang={payload.lang}
-            maxHeightClass="max-h-[min(70vh,calc(var(--radix-popover-content-available-height,75vh)-4.5rem))]"
+            maxHeightClass="max-h-[min(70vh,calc(var(--available-height,75vh)-4.5rem))]"
           />
-        </div>
-      </PopoverContent>
+        </PopoverBody>
+      </PopoverPopup>
     </Popover>
   );
 }
@@ -504,32 +529,10 @@ export function AnimatedCollapse({
   open: boolean;
   children: React.ReactNode;
 }) {
-  const [mounted, setMounted] = useState(open);
-
-  useLayoutEffect(() => {
-    if (open) setMounted(true);
-  }, [open]);
-
-  const onTransitionEnd = useCallback(
-    (event: React.TransitionEvent<HTMLDivElement>) => {
-      if (event.propertyName !== "grid-template-rows" || open) return;
-      setMounted(false);
-    },
-    [open],
-  );
-
-  if (!mounted) return null;
-
   return (
-    <div
-      id={id}
-      className="agent-chat-collapse"
-      data-state={open ? "open" : "closed"}
-      aria-hidden={!open}
-      onTransitionEnd={onTransitionEnd}
-    >
-      <div className="agent-chat-collapse__content">{children}</div>
-    </div>
+    <Collapsible open={open}>
+      <CollapsiblePanel id={id}>{children}</CollapsiblePanel>
+    </Collapsible>
   );
 }
 
@@ -568,14 +571,14 @@ function ApprovalAffordance({
 
   if (resolution === "approved") {
     return (
-      <div className="mt-1.5 text-xs text-muted-foreground">
+      <div className="mt-1.5 text-xs text-fg-muted">
         {t("agentChat.approval.approved", { tool: toolName })}
       </div>
     );
   }
   if (resolution === "denied") {
     return (
-      <div className="mt-1.5 text-xs text-muted-foreground">
+      <div className="mt-1.5 text-xs text-fg-muted">
         {t("agentChat.approval.denied", { tool: toolName })}
       </div>
     );
@@ -725,7 +728,7 @@ export function ToolCallDisplay({
       {children}
     </ToolActivityPresentation>
   );
-  if (!isError && toolKind === "bash") {
+  if (toolKind === "bash") {
     return wrapToolDisplay(
       <BashCell
         meta={
@@ -733,6 +736,7 @@ export function ToolCallDisplay({
         }
         output={result}
         isRunning={effectiveIsRunning}
+        isError={isError}
       />,
     );
   }
@@ -939,7 +943,7 @@ function ToolCallDisplayGeneric({
     toolName,
     args,
     resultText: result,
-    resultJson: parsedResult,
+    resultJson: parsedResult ?? (chatUI && result ? result : null),
     status,
     isRunning,
     isActiveTail,
@@ -1030,7 +1034,7 @@ function ToolCallDisplayGeneric({
           </div>
         )}
       <AgentKitDisclosureSummary
-        rowClassName="agentkit-activity-row agent-kit-density text-muted-foreground"
+        rowClassName="agentkit-activity-row agent-kit-density text-fg-muted"
         open={isExpanded}
         onToggle={() => setExpanded(!isExpanded)}
         expandable={canExpand}
@@ -1044,7 +1048,7 @@ function ToolCallDisplayGeneric({
           ) : isUnknownOutcome || isError ? (
             <IconAlertTriangle
               aria-hidden="true"
-              className="agentkit-icon text-[hsl(var(--agent-kit-warning))]"
+              className="agentkit-icon text-status-warning-fg"
             />
           ) : (
             <ToolIcon aria-hidden="true" className="agentkit-icon" />
@@ -1074,17 +1078,19 @@ function ToolCallDisplayGeneric({
               />
             ) : null}
             {repeatCount && repeatCount > 1 ? (
-              <span
-                className="agent-kit-micro-copy shrink-0 rounded border border-border/60 px-1.5 py-0.5 leading-none text-muted-foreground"
+              <Badge
+                color="gray"
+                variant="soft"
+                className="shrink-0"
                 title={t("agentChat.tool.repeated", { count: repeatCount })}
               >
                 {repeatCount}x
-              </span>
+              </Badge>
             ) : null}
             {integration && isUnknownOutcome ? (
               <IconAlertTriangle
                 aria-hidden="true"
-                className="agentkit-icon text-[hsl(var(--agent-kit-warning))]"
+                className="agentkit-icon text-status-warning-fg"
               />
             ) : null}
           </>
@@ -1106,12 +1112,17 @@ function ToolCallDisplayGeneric({
             />
           )}
           {isError ? (
-            <div
-              {...SESSION_REPLAY_MASK_PROPS}
-              className="max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-md bg-muted/70 px-2.5 py-1 text-xs text-muted-foreground"
-            >
-              {result || t("agentChat.tool.failedWithoutDetails")}
-            </div>
+            <Callout color="warning" variant="soft">
+              <CalloutIcon>
+                <IconAlertTriangle />
+              </CalloutIcon>
+              <CalloutText
+                {...SESSION_REPLAY_MASK_PROPS}
+                className="max-h-56 overflow-auto whitespace-pre-wrap break-words"
+              >
+                {result || t("agentChat.tool.failedWithoutDetails")}
+              </CalloutText>
+            </Callout>
           ) : resultPayload ? (
             <ToolOutputPopover
               open={outputOpen}
@@ -1119,15 +1130,17 @@ function ToolCallDisplayGeneric({
               title={outputTitle}
               payload={resultPayload}
             >
-              <button
+              <IconButton
                 type="button"
+                size="md"
+                variant="ghost"
+                color="gray"
                 aria-label={t("agentChat.tool.viewOutput", {
                   tool: toolName,
                 })}
-                className="inline-flex size-6 items-center justify-center rounded-md text-muted-foreground/70 transition-colors hover:bg-accent hover:text-foreground"
               >
-                <IconCode className="size-3.5" />
-              </button>
+                <IconCode aria-hidden="true" />
+              </IconButton>
             </ToolOutputPopover>
           ) : null}
         </div>
@@ -1136,7 +1149,7 @@ function ToolCallDisplayGeneric({
         <p
           role="status"
           className={cn(
-            "text-xs text-muted-foreground",
+            "text-xs text-fg-muted",
             !embeddedInWorkSummary && "ps-6",
           )}
         >
@@ -1284,7 +1297,7 @@ function AgentCallCell({
   return (
     <div className="group/tool my-0.5 w-full">
       <AgentKitDisclosureSummary
-        className="agent-kit-density text-muted-foreground"
+        className="agent-kit-density text-fg-muted"
         open={open}
         onToggle={() => setOpen((value) => !value)}
         controls={open ? contentId : undefined}
@@ -1294,7 +1307,7 @@ function AgentCallCell({
           ) : isError ? (
             <IconAlertTriangle
               aria-hidden="true"
-              className="agentkit-icon text-[hsl(var(--agent-kit-warning))]"
+              className="agentkit-icon text-status-warning-fg"
             />
           ) : (
             <IconArrowFork aria-hidden="true" className="agentkit-icon" />
@@ -1327,7 +1340,7 @@ function AgentCallCell({
             ))}
           {progressText && (
             <p
-              className="pb-1 text-xs text-muted-foreground"
+              className="pb-1 text-xs text-fg-muted"
               data-testid="agent-call-progress"
               aria-live="polite"
             >
@@ -1347,7 +1360,7 @@ function AgentCallCell({
           {isError && errorText ? (
             <div
               {...SESSION_REPLAY_MASK_PROPS}
-              className="max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-md bg-muted/70 px-2.5 py-1 text-xs text-muted-foreground"
+              className="max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-md bg-fill-neutral/70 px-2.5 py-1 text-xs text-fg-muted"
             >
               {errorText}
             </div>
@@ -1404,9 +1417,12 @@ function ToolActivityList({
       ))}
       {hiddenCount ? (
         <li>
-          <button
+          <Button
             type="button"
-            className="agentkit-disclosure-summary agent-kit-density text-muted-foreground"
+            size="sm"
+            variant="ghost"
+            color="gray"
+            className="agentkit-disclosure-summary agent-kit-density"
             onClick={() => {
               revealFocusRef.current = true;
               setExpanded(true);
@@ -1419,7 +1435,7 @@ function ToolActivityList({
             <span className="agentkit-disclosure-label">
               {t("agentChat.activity.showMore", { count: hiddenCount })}
             </span>
-          </button>
+          </Button>
         </li>
       ) : null}
     </ol>
@@ -1459,7 +1475,7 @@ function AgentActivityToolCallRow({
     >
       <div className="my-0.5">
         <AgentKitDisclosureSummary
-          className="agent-kit-density text-muted-foreground"
+          className="agent-kit-density text-fg-muted"
           open={open}
           onToggle={() => setOpen((value) => !value)}
           expandable={failed}
@@ -1473,7 +1489,7 @@ function AgentActivityToolCallRow({
             ) : failed ? (
               <IconAlertTriangle
                 aria-hidden="true"
-                className="agentkit-icon text-[hsl(var(--agent-kit-warning))]"
+                className="agentkit-icon text-status-warning-fg"
               />
             ) : (
               <ToolIcon aria-hidden="true" className="agentkit-icon" />
@@ -1494,7 +1510,7 @@ function AgentActivityToolCallRow({
           <AnimatedCollapse id={contentId} open={open}>
             <div
               {...SESSION_REPLAY_MASK_PROPS}
-              className="ms-6 max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-md bg-muted/70 px-2.5 py-1 text-xs text-muted-foreground"
+              className="ms-6 max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-md bg-fill-neutral/70 px-2.5 py-1 text-xs text-fg-muted"
             >
               {failureDetails}
             </div>
@@ -1527,8 +1543,17 @@ export function ToolCallFallback({
   repeatCount?: number;
   isLatestRunning?: boolean;
   isActiveTail?: boolean;
+  errorCode?: string;
 }) {
   const chatRunning = React.useContext(ChatRunningContext);
+  if (
+    isUnknownToolCall({
+      type: "tool-call",
+      ...(rest.errorCode ? { errorCode: rest.errorCode } : {}),
+    })
+  ) {
+    return null;
+  }
   const isRunning =
     rest.outcome !== "unknown" &&
     ((result === undefined && chatRunning) ||
@@ -1590,7 +1615,7 @@ export function ReconnectStreamMessage({
     (latestIndex, part, index) =>
       part.type === "tool-call" &&
       !part.isError &&
-      !isCallAgentToolCallShadowed(content, index) &&
+      !isHiddenToolCall(content, index) &&
       (chatRunning || (allowActivitySpinner && part.activity === true))
         ? index
         : latestIndex,
@@ -1598,7 +1623,7 @@ export function ReconnectStreamMessage({
   );
 
   const renderPart = (part: ContentPart, i: number) => {
-    if (isCallAgentToolCallShadowed(content, i)) return null;
+    if (isHiddenToolCall(content, i)) return null;
     if (part.type === "text") {
       const partStreaming = chatRunning && i === streamingTextPartIndex;
       return (
@@ -1671,7 +1696,7 @@ export function ReconnectStreamMessage({
 
   for (let i = 0; i < content.length; i++) {
     const part = content[i]!;
-    if (isCallAgentToolCallShadowed(content, i)) continue;
+    if (isHiddenToolCall(content, i)) continue;
     const isOlderToolWork =
       toolSummary.startIndex >= 0 &&
       i < toolSummary.startIndex &&
@@ -1688,7 +1713,7 @@ export function ReconnectStreamMessage({
 
   return (
     <div className="flex justify-start">
-      <div className="agent-kit-tool-content-boundary w-full text-sm leading-relaxed text-foreground">
+      <div className="agent-kit-tool-content-boundary w-full text-sm leading-relaxed text-fg">
         <ToolCallStackMotion className="space-y-1">
           {renderedParts}
         </ToolCallStackMotion>
@@ -1701,7 +1726,7 @@ function getReconnectToolSummaryInfo(content: readonly ContentPart[]) {
   const toolCallIndices = content.reduce<number[]>((indices, part, index) => {
     if (
       part.type === "tool-call" &&
-      !isCallAgentToolCallShadowed(content, index) &&
+      !isHiddenToolCall(content, index) &&
       isReconnectSummarizablePart(part)
     ) {
       indices.push(index);
@@ -1737,7 +1762,7 @@ function isReconnectToolSummaryPart(
 ): boolean {
   if (startIndex < 0 || index >= startIndex) return false;
   if (
-    isCallAgentToolCallShadowed(content, index) ||
+    isHiddenToolCall(content, index) ||
     !isReconnectSummarizablePart(content[index]!)
   ) {
     return false;
@@ -1746,7 +1771,7 @@ function isReconnectToolSummaryPart(
   let segmentStart = index;
   while (
     segmentStart > 0 &&
-    !isCallAgentToolCallShadowed(content, segmentStart - 1) &&
+    !isHiddenToolCall(content, segmentStart - 1) &&
     isReconnectSummarizablePart(content[segmentStart - 1]!)
   ) {
     segmentStart--;
@@ -1755,7 +1780,7 @@ function isReconnectToolSummaryPart(
   let segmentEnd = index + 1;
   while (
     segmentEnd < startIndex &&
-    !isCallAgentToolCallShadowed(content, segmentEnd) &&
+    !isHiddenToolCall(content, segmentEnd) &&
     isReconnectSummarizablePart(content[segmentEnd]!)
   ) {
     segmentEnd++;
@@ -1821,7 +1846,7 @@ export function ReasoningCell({
   if (!trimmed && !isStreaming) return null;
   if (inline) {
     return trimmed ? (
-      <div className="agent-reasoning-markdown agent-kit-density leading-relaxed text-muted-foreground">
+      <div className="agent-reasoning-markdown agent-kit-density leading-relaxed text-fg-muted">
         <SmoothMarkdownText
           text={trimmed}
           streaming={isStreaming}
@@ -1845,7 +1870,7 @@ export function ReasoningCell({
   return (
     <div className={cn("w-full", embeddedInWorkSummary ? "my-0" : "my-0.5")}>
       <AgentKitDisclosureSummary
-        className="agent-kit-density text-muted-foreground"
+        className="agent-kit-density text-fg-muted"
         open={open}
         onToggle={() => setOpen((v) => !v)}
         controls={open ? contentId : undefined}
@@ -1867,7 +1892,7 @@ export function ReasoningCell({
           )}
         >
           {trimmed ? (
-            <div className="agent-reasoning-markdown agent-kit-density leading-relaxed text-muted-foreground">
+            <div className="agent-reasoning-markdown agent-kit-density leading-relaxed text-fg-muted">
               <SmoothMarkdownText
                 text={trimmed}
                 streaming={isStreaming}
@@ -1877,7 +1902,7 @@ export function ReasoningCell({
               />
             </div>
           ) : (
-            <div className="agent-kit-density leading-relaxed text-muted-foreground">
+            <div className="agent-kit-density leading-relaxed text-fg-muted">
               {isStreaming ? "…" : ""}
             </div>
           )}
@@ -1974,7 +1999,7 @@ export function WorkedForSummary({
   return (
     <div className="my-1 w-full">
       <AgentKitDisclosureSummary
-        className="agent-kit-density text-muted-foreground"
+        className="agent-kit-density text-fg-muted"
         open={open}
         onToggle={() => setOpen((v) => !v)}
         controls={open ? contentId : undefined}
@@ -2022,7 +2047,7 @@ export function RanToolsSummary({
       data-agent-tool-summary={motionKey}
     >
       <AgentKitDisclosureSummary
-        className="agent-kit-density text-muted-foreground"
+        className="agent-kit-density text-fg-muted"
         open={open}
         onToggle={() => setOpen((v) => !v)}
         controls={open ? contentId : undefined}

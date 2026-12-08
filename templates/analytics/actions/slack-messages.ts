@@ -78,6 +78,7 @@ export default defineAction({
   }),
   readOnly: true,
   grounding: true,
+  mcpTool: false,
   run: async (args) => {
     const workspace = parseWorkspace(args.workspace);
     const key =

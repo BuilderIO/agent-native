@@ -23,7 +23,7 @@ function isSourceFile(file: string): boolean {
   return (
     SOURCE_EXTENSIONS.some((ext) => file.endsWith(ext)) &&
     !file.endsWith(".d.ts") &&
-    !/\.(?:spec|test)\.tsx?$/.test(file)
+    !/(?:\.(?:spec|test)\.tsx?|\/vitest\.config\.ts)$/.test(file)
   );
 }
 

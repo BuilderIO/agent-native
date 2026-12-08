@@ -7,6 +7,7 @@ import {
   type AttachmentAdapter,
 } from "@assistant-ui/react";
 import { Editor } from "@tiptap/core";
+import { EditorView } from "@tiptap/pm/view";
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { toast } from "sonner";
@@ -17,7 +18,7 @@ vi.mock("sonner", () => ({
 }));
 
 import { AssistantUiStaleIndexErrorBoundary } from "../app/chat/composer/assistant-ui-recovery.js";
-import { TooltipProvider } from "../ui/tooltip.js";
+import { TooltipProvider } from "../ui/base-ui/tooltip.js";
 import { getComposerDraftKey } from "./draft-key.js";
 import { PromptComposer } from "./PromptComposer.js";
 import { ComposerRuntimeAdaptersProvider } from "./runtime-adapters.js";
@@ -42,6 +43,7 @@ import {
   hasConfiguredCloudProvider,
   MODEL_SELECTOR_POPOVER_STYLE,
   mentionItemMatchesQuery,
+  mentionItemsForQuery,
   modelProviderGroupLabel,
   resolveContextChipBackspaceAction,
   shouldRenderModelSelector,
@@ -58,9 +60,21 @@ const emptyChatModelAdapter: ChatModelAdapter = {
 let container: HTMLDivElement;
 let root: Root;
 
+/**
+ * A draft written by this tab session: the composer stores it in localStorage
+ * and marks the browser-tab session, which is what lets a reload restore it.
+ * Seeding only localStorage models a draft left behind by an earlier session.
+ */
+function seedDraftForThisSession(scope: string | undefined, html: string) {
+  const key = getComposerDraftKey(scope);
+  localStorage.setItem(key, html);
+  sessionStorage.setItem(`an-composer-draft-session:${key}`, "1");
+}
+
 beforeEach(() => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   localStorage.clear();
+  sessionStorage.clear();
   container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);
@@ -345,7 +359,7 @@ describe("createTiptapComposerExtensions", () => {
       extensions: createTiptapComposerExtensions(() => "Message agent..."),
     });
     draftEditor.commands.setContent("<p>Saved prompt</p>");
-    localStorage.setItem(getComposerDraftKey(scope), draftEditor.getHTML());
+    seedDraftForThisSession(scope, draftEditor.getHTML());
     draftEditor.destroy();
     expect(localStorage.getItem(getComposerDraftKey(scope))).toContain(
       "Saved prompt",
@@ -385,7 +399,7 @@ describe("createTiptapComposerExtensions", () => {
     }
 
     await act(async () => {
-      localStorage.setItem(getComposerDraftKey(), "<p>Legacy prompt</p>");
+      seedDraftForThisSession(undefined, "<p>Legacy prompt</p>");
       root.render(React.createElement(Harness, { currentScope: undefined }));
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
@@ -456,7 +470,7 @@ describe("createTiptapComposerExtensions", () => {
     });
     act(() => {
       Array.from(document.querySelectorAll<HTMLElement>('[role="menuitem"]'))
-        .find((button) => button.textContent?.trim() === "Add context")
+        .find((button) => button.textContent?.trim() === "Commands")
         ?.dispatchEvent(
           new KeyboardEvent("keydown", {
             key: "ArrowRight",
@@ -496,7 +510,7 @@ describe("createTiptapComposerExtensions", () => {
 
   it("lets a first-paint handoff override a saved prompt when requested", async () => {
     const scope = "draft-recovery:first-paint";
-    localStorage.setItem(getComposerDraftKey(scope), "<p>Saved prompt</p>");
+    seedDraftForThisSession(scope, "<p>Saved prompt</p>");
     const focusRef = React.createRef<TiptapComposerHandle>();
 
     function Harness() {
@@ -568,7 +582,7 @@ describe("createTiptapComposerExtensions", () => {
 
   it("does not restore a stale draft after the composer is cleared", async () => {
     const scope = "draft-recovery:clear";
-    localStorage.setItem(getComposerDraftKey(scope), "<p>d</p>");
+    seedDraftForThisSession(scope, "<p>d</p>");
     const focusRef = React.createRef<TiptapComposerHandle>();
 
     function Harness({ initialText }: { initialText: string }) {
@@ -606,7 +620,7 @@ describe("createTiptapComposerExtensions", () => {
     ).toBe("");
 
     // Model the debounced draft write still holding the final character.
-    localStorage.setItem(getComposerDraftKey(scope), "<p>d</p>");
+    seedDraftForThisSession(scope, "<p>d</p>");
     await act(async () => {
       root.render(React.createElement(Harness, { initialText: "" }));
       await new Promise((resolve) => setTimeout(resolve, 0));
@@ -614,6 +628,124 @@ describe("createTiptapComposerExtensions", () => {
     expect(
       container.querySelector(".agent-composer-prosemirror")?.textContent,
     ).toBe("");
+  });
+
+  it("focuses, fills, and selects without scrolling when the caller prevents it", async () => {
+    const focusRef = React.createRef<TiptapComposerHandle>();
+    const dispatch = vi.spyOn(EditorView.prototype, "dispatch");
+    const scrollRequests = () =>
+      dispatch.mock.calls.filter(
+        ([transaction]) => transaction.scrolledIntoView,
+      ).length;
+    function Harness() {
+      const runtime = useLocalRuntime(emptyChatModelAdapter);
+      return React.createElement(
+        AssistantRuntimeProvider,
+        { runtime },
+        React.createElement(
+          TooltipProvider,
+          null,
+          React.createElement(TiptapComposer, {
+            focusRef,
+            draftScope: "focus-without-scroll",
+            includeDefaultSlashSkills: false,
+            plusMenuMode: "hidden",
+            voiceEnabled: false,
+          }),
+        ),
+      );
+    }
+    const nextFrame = () =>
+      act(
+        async () =>
+          new Promise<void>((resolve) =>
+            window.requestAnimationFrame(() => resolve()),
+          ),
+      );
+    const editable = () =>
+      container.querySelector<HTMLElement>(".agent-composer-prosemirror");
+    const blur = () => act(() => editable()?.blur());
+
+    try {
+      act(() => root.render(React.createElement(Harness)));
+      await vi.waitFor(() => expect(editable()).not.toBeNull());
+      await nextFrame();
+      dispatch.mockClear();
+
+      act(() => focusRef.current?.focus({ preventScroll: true }));
+      await nextFrame();
+      expect(document.activeElement).toBe(editable());
+      blur();
+      act(() =>
+        focusRef.current?.setText("Reply text", undefined, {
+          preventScroll: true,
+        }),
+      );
+      await nextFrame();
+      blur();
+      act(() =>
+        focusRef.current?.setSelection(1, 3, "forward", {
+          preventScroll: true,
+        }),
+      );
+      await nextFrame();
+      expect(document.activeElement).toBe(editable());
+      expect(scrollRequests()).toBe(0);
+
+      blur();
+      act(() => focusRef.current?.focus());
+      await nextFrame();
+      expect(scrollRequests()).toBeGreaterThan(0);
+    } finally {
+      dispatch.mockRestore();
+    }
+  });
+
+  it("does not hand a draft from another session to a fresh composer", async () => {
+    // a previous run's draft appeared in the agent composer on
+    // first open, in a new tab of the same signed-in profile. A draft belongs to
+    // the browser-tab session that wrote it: restore within that session (a
+    // reload), never into a new one.
+    const scope = "draft-recovery:another-session";
+    const key = getComposerDraftKey(scope);
+    localStorage.setItem(key, "<p>QA-m5-624 probe draft - not sent</p>");
+    // No session marker: this text was written by a tab that no longer exists.
+    const focusRef = React.createRef<TiptapComposerHandle>();
+
+    function Harness() {
+      const runtime = useLocalRuntime(emptyChatModelAdapter);
+      return React.createElement(
+        AssistantRuntimeProvider,
+        { runtime },
+        React.createElement(
+          TooltipProvider,
+          null,
+          React.createElement(TiptapComposer, {
+            focusRef,
+            draftScope: scope,
+            includeDefaultSlashSkills: false,
+            plusMenuMode: "hidden",
+            voiceEnabled: false,
+          }),
+        ),
+      );
+    }
+
+    await act(async () => {
+      root.render(React.createElement(Harness));
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    expect(
+      container.querySelector(".agent-composer-prosemirror")?.textContent,
+    ).toBe("");
+
+    // Typing here marks this tab session, so a reload of this tab can restore it
+    // (the scoped-draft test above covers the restore itself).
+    act(() => focusRef.current?.setText("Typed in this tab"));
+    expect(localStorage.getItem(key)).toContain("Typed in this tab");
+    expect(sessionStorage.getItem(`an-composer-draft-session:${key}`)).toBe(
+      "1",
+    );
   });
 
   it("applies handle calls a host makes from its mount effects", async () => {
@@ -819,10 +951,6 @@ describe("createTiptapComposerExtensions", () => {
       );
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
-    const addContextItem = Array.from(
-      document.querySelectorAll<HTMLElement>('[role="menuitem"]'),
-    ).find((item) => item.textContent?.trim() === "Add context");
-    await act(async () => addContextItem?.click());
     const clickMenuItem = async (label: string) => {
       const item = Array.from(
         document.querySelectorAll<HTMLElement>('[role^="menuitem"]'),
@@ -2459,7 +2587,7 @@ describe("createTiptapComposerExtensions", () => {
     ).toBe(false);
   });
 
-  it("puts Stop in Send's place until a draft exists, then beside Send", async () => {
+  it("shows one primary control: Stop while empty, Send once a draft exists", async () => {
     const stop = vi.fn();
     const focusRef: React.MutableRefObject<TiptapComposerHandle | null> = {
       current: null,
@@ -2518,15 +2646,15 @@ describe("createTiptapComposerExtensions", () => {
     expect(stopButton()).not.toBeNull();
     expect(send()).toBeNull();
 
+    // oracle-change: a draft now swaps Stop for Send, so there is no Stop-before-Send order to check.
     act(() => focusRef.current?.setText("Follow-up while it runs"));
-    expect(stopButton()).not.toBeNull();
+    expect(
+      container.querySelector<HTMLElement>(
+        '[data-agent-composer-slot="stop-slot"]',
+      )?.hidden,
+    ).toBe(true);
     expect(send()?.disabled).toBe(false);
     expect(send()?.getAttribute("aria-label")).toBe("Queue message");
-    // Stop precedes Send, so Send keeps the trailing position.
-    expect(
-      stopButton()!.compareDocumentPosition(send()!) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
 
     await pressEscape();
     expect(stop).toHaveBeenCalledOnce();
@@ -2750,6 +2878,33 @@ describe("createTiptapComposerExtensions", () => {
     ).toBeNull();
   });
 
+  it("sends only on Mod+Enter when plain Enter is set to a new line", () => {
+    const enter = {
+      key: "Enter",
+      shiftKey: false,
+      metaKey: false,
+      ctrlKey: false,
+    };
+
+    expect(
+      getComposerSubmitIntentForEnterKey(enter, true, "newline"),
+    ).toBeNull();
+    expect(
+      getComposerSubmitIntentForEnterKey(
+        { ...enter, metaKey: true },
+        true,
+        "newline",
+      ),
+    ).toBe("immediate");
+    expect(
+      getComposerSubmitIntentForEnterKey(
+        { ...enter, ctrlKey: true },
+        false,
+        "newline",
+      ),
+    ).toBe("immediate");
+  });
+
   it("scrolls the composer caret into view for Shift+Enter line breaks", () => {
     const editor = new Editor({
       element: document.createElement("div"),
@@ -2838,7 +2993,7 @@ describe("createTiptapComposerExtensions", () => {
         },
         1,
       ),
-    ).toEqual({ top: 180, left: 24, width: 640 });
+    ).toEqual({ top: 180, bottom: 260, left: 24, width: 640, caretLeft: 96 });
 
     root.remove();
   });
@@ -2947,8 +3102,7 @@ describe("createTiptapComposerExtensions", () => {
 
   it("caps the model picker height without forcing empty vertical space", () => {
     expect(MODEL_SELECTOR_POPOVER_STYLE).toMatchObject({
-      maxHeight:
-        "min(500px, var(--radix-dropdown-menu-content-available-height, 500px))",
+      maxHeight: "min(500px, var(--available-height, 500px))",
     });
     expect(MODEL_SELECTOR_POPOVER_STYLE).not.toHaveProperty("height");
   });
@@ -2996,6 +3150,54 @@ describe("createTiptapComposerExtensions", () => {
     expect(shouldRenderModelSelector([], () => {})).toBe(true);
     expect(shouldRenderModelSelector(unconfigured, undefined)).toBe(false);
     expect(shouldRenderModelSelector(undefined, () => {})).toBe(false);
+  });
+
+  it("can drop the chevron when the host's trigger carries no glyph", () => {
+    // A host can render the control as a bare "Auto" (aria-label "Chosen model:
+    // Auto", zero svg children). The default stays a chevron so other hosts are
+    // untouched.
+    function Harness({ chevron }: { chevron?: boolean }) {
+      const runtime = useLocalRuntime(emptyChatModelAdapter);
+      return React.createElement(
+        AssistantRuntimeProvider,
+        { runtime },
+        React.createElement(
+          TooltipProvider,
+          null,
+          React.createElement(TiptapComposer, {
+            availableModels: [
+              {
+                engine: "openai",
+                label: "OpenAI",
+                models: ["gpt-5.6-luna"],
+                configured: true,
+              },
+            ],
+            modelSelectorChevron: chevron,
+            selectedModel: "auto",
+            onModelChange: vi.fn(),
+            agentOnly: false,
+            includeDefaultSlashSkills: false,
+            plusMenuMode: "hidden",
+            providerConnectStatusEnabled: false,
+            voiceEnabled: false,
+          }),
+        ),
+      );
+    }
+
+    act(() => root.render(React.createElement(Harness, { chevron: false })));
+    const bare = container.querySelector<HTMLButtonElement>(
+      '[data-agent-composer-slot="model-button"]',
+    );
+    expect(bare?.textContent).toContain("Auto");
+    expect(bare?.querySelectorAll("svg").length).toBe(0);
+
+    act(() => root.render(React.createElement(Harness, { chevron: true })));
+    const withChevron = container.querySelector<HTMLButtonElement>(
+      '[data-agent-composer-slot="model-button"]',
+    );
+    expect(withChevron?.querySelectorAll("svg").length).toBe(1);
   });
 
   it("shows friendly selected names and full versioned model names", () => {
@@ -3386,7 +3588,7 @@ describe("createTiptapComposerExtensions", () => {
 });
 
 describe("TiptapComposer storage gate", () => {
-  it("opens storage setup from Upload File without exposing a file picker", async () => {
+  it("opens storage setup from Files and images without exposing a file picker", async () => {
     const onAttachmentRequest = vi.fn();
 
     function Harness() {
@@ -3431,14 +3633,75 @@ describe("TiptapComposer storage gate", () => {
     const uploadItem = Array.from(
       document.querySelectorAll<HTMLElement>("[role=menuitem]"),
     ).at(0);
-    expect(uploadItem).toBeDefined();
+    expect(uploadItem?.textContent).toBe("Files and images");
     await act(async () => uploadItem?.click());
-    expect(onAttachmentRequest).toHaveBeenCalledOnce();
+    await act(async () =>
+      vi.waitFor(() => expect(onAttachmentRequest).toHaveBeenCalledOnce()),
+    );
     expect(container.querySelector('input[type="file"]')).toBeNull();
   });
 });
 
 describe("TiptapComposer paste handling", () => {
+  it.each([
+    [true, ""],
+    [false, "Pasted words"],
+  ])(
+    "lets the app claim a paste as context (claimed: %s)",
+    async (claimed, expectedText) => {
+      const onPasteContext = vi.fn(() => claimed);
+
+      function Harness() {
+        const runtime = useLocalRuntime(emptyChatModelAdapter);
+        return React.createElement(
+          AssistantRuntimeProvider,
+          { runtime },
+          React.createElement(
+            TooltipProvider,
+            null,
+            React.createElement(TiptapComposer, {
+              attachmentsEnabled: false,
+              includeDefaultSlashSkills: false,
+              plusMenuMode: "hidden",
+              providerConnectStatusEnabled: false,
+              voiceEnabled: false,
+              onPasteContext,
+            }),
+          ),
+        );
+      }
+
+      await act(async () => {
+        root.render(React.createElement(Harness));
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+
+      const editor = container.querySelector<HTMLElement>(
+        ".agent-composer-prosemirror",
+      );
+      const clipboardData = {
+        files: [],
+        getData: (type: string) =>
+          type === "text/plain" ? "Pasted words" : "",
+      };
+      const pasteEvent = new Event("paste", {
+        bubbles: true,
+        cancelable: true,
+      });
+      Object.defineProperty(pasteEvent, "clipboardData", {
+        value: clipboardData,
+      });
+
+      await act(async () => {
+        editor?.dispatchEvent(pasteEvent);
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+
+      expect(onPasteContext).toHaveBeenCalledWith(clipboardData);
+      expect(editor?.textContent).toBe(expectedText);
+    },
+  );
+
   it("keeps text from a mixed text and image paste when uploads are disabled", async () => {
     const pastedText = "Keep this text";
 
@@ -3708,6 +3971,61 @@ describe("TiptapComposer references", () => {
 });
 
 describe("TiptapComposer slash commands", () => {
+  it("submits literal paths when the slash menu has no match", async () => {
+    const onSubmit = vi.fn();
+    function Harness() {
+      const runtime = useLocalRuntime(emptyChatModelAdapter);
+      return React.createElement(
+        AssistantRuntimeProvider,
+        { runtime },
+        React.createElement(
+          TooltipProvider,
+          null,
+          React.createElement(TiptapComposer, {
+            onSubmit,
+            includeDefaultSlashSkills: false,
+            plusMenuMode: "hidden",
+            voiceEnabled: false,
+          }),
+        ),
+      );
+    }
+    act(() => root.render(React.createElement(Harness)));
+    const dom = container.querySelector(
+      ".agent-composer-prosemirror",
+    ) as HTMLElement;
+    const tiptap = (dom as HTMLElement & { editor: Editor }).editor;
+    const prompt =
+      "Please open /analytics/project/prj_example/latest and describe it.";
+    dom.focus();
+    for (const key of prompt) {
+      act(() => {
+        dom.dispatchEvent(
+          new KeyboardEvent("keydown", {
+            bubbles: true,
+            cancelable: true,
+            key,
+          }),
+        );
+        tiptap.commands.insertContent(key);
+      });
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+    }
+    await act(async () => {
+      dom.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          bubbles: true,
+          cancelable: true,
+          key: "Enter",
+        }),
+      );
+    });
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(onSubmit.mock.calls[0][0]).toBe(prompt);
+  });
+
   it("locks submission without blurring the editable surface", () => {
     const focusRef = React.createRef<TiptapComposerHandle>();
 
@@ -5604,6 +5922,37 @@ describe("mentionItemMatchesQuery", () => {
   });
 });
 
+describe("mentionItemsForQuery", () => {
+  const person = {
+    id: "member:sam@gmail.example",
+    label: "Sam Lee",
+    description: "sam@gmail.example",
+    source: "content",
+    refType: "content-comment-member",
+  };
+  const agent = {
+    id: "ai:anthropic:claude-sonnet-5",
+    label: "Claude Sonnet 5",
+    description: "Anthropic",
+    aliases: ["Sonnet", "AI"],
+    source: "content",
+    refType: "content-comment-ai-recipient",
+  };
+
+  it("keeps the given order when nothing is named exactly", () => {
+    expect(mentionItemsForQuery([person, agent], "")).toEqual([person, agent]);
+    expect(mentionItemsForQuery([person, agent], "s")).toEqual([person, agent]);
+  });
+
+  it("puts the item a whole name or alias names ahead of partial matches", () => {
+    expect(mentionItemsForQuery([person, agent], "ai")).toEqual([
+      agent,
+      person,
+    ]);
+    expect(mentionItemsForQuery([person, agent], "Sam Lee")).toEqual([person]);
+  });
+});
+
 describe("modelProviderGroupLabel", () => {
   it("drops the Builder.io suffix when the family name is unique", () => {
     const builder = { engine: "builder", label: "OpenAI · Builder.io" };
@@ -5659,4 +6008,86 @@ describe("voice composer insertion", () => {
       }),
     ).toBe(false);
   });
+});
+
+describe("TiptapComposer editor updates", () => {
+  it.each(["draft scope switch", "insertText"])(
+    "reports an identical inline reference after a silent clear via %s",
+    async (clearMethod) => {
+      const onReferencesChange = vi.fn();
+      const onTextChange = vi.fn();
+      const focusRef = React.createRef<TiptapComposerHandle>();
+      const reference = {
+        label: "Document",
+        refType: "file",
+        refId: "one",
+      };
+
+      function Harness({ scope }: { scope: string }) {
+        const runtime = useLocalRuntime(emptyChatModelAdapter);
+        return React.createElement(
+          AssistantRuntimeProvider,
+          { runtime },
+          React.createElement(
+            TooltipProvider,
+            null,
+            React.createElement(TiptapComposer, {
+              focusRef,
+              draftScope: scope,
+              onReferencesChange,
+              onTextChange,
+              includeDefaultSlashSkills: false,
+              plusMenuMode: "hidden",
+              voiceEnabled: false,
+            }),
+          ),
+        );
+      }
+
+      await act(async () => {
+        root.render(React.createElement(Harness, { scope: "scope-a" }));
+      });
+      await act(async () => focusRef.current?.insertReference(reference));
+      expect(onReferencesChange).toHaveBeenLastCalledWith([
+        expect.objectContaining({ name: "Document", refId: "one" }),
+      ]);
+      onReferencesChange.mockClear();
+      onTextChange.mockClear();
+
+      if (clearMethod === "draft scope switch") {
+        await act(async () => {
+          root.render(React.createElement(Harness, { scope: "scope-b" }));
+        });
+        expect(onTextChange).toHaveBeenLastCalledWith("");
+      } else {
+        const execCommand = Object.getOwnPropertyDescriptor(
+          document,
+          "execCommand",
+        );
+        Object.defineProperty(document, "execCommand", {
+          configurable: true,
+          value: vi.fn(() => false),
+        });
+        try {
+          await act(async () => focusRef.current?.insertText("Replacement"));
+        } finally {
+          if (execCommand)
+            Object.defineProperty(document, "execCommand", execCommand);
+          else Reflect.deleteProperty(document, "execCommand");
+        }
+        expect(onTextChange).toHaveBeenLastCalledWith("Replacement");
+      }
+      expect(focusRef.current?.getDraftSnapshot?.().referenceKeys).toEqual([]);
+      const afterClear = [...onReferencesChange.mock.calls];
+      await act(async () => focusRef.current?.insertReference(reference));
+
+      expect(afterClear).toEqual([[[]]]);
+      expect(onReferencesChange).toHaveBeenLastCalledWith([
+        expect.objectContaining({ name: "Document", refId: "one" }),
+      ]);
+      expect(onReferencesChange).toHaveBeenCalledTimes(2);
+      await act(async () => focusRef.current?.setSelection(1));
+      expect(onReferencesChange).toHaveBeenCalledTimes(2);
+    },
+  );
 });

@@ -1,3 +1,5 @@
+import { createServer } from "node:http";
+
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 import * as captureErrorModule from "../../server/capture-error.js";
@@ -8,6 +10,7 @@ import {
 } from "../../tracking/registry.js";
 import type { TrackingEvent } from "../../tracking/types.js";
 import { BUILDER_CLAUDE_SONNET_MODEL_ID } from "../model-config.js";
+import { normalizeModelForEngine } from "../model-version.js";
 import {
   BUILDER_CAPABILITIES,
   BUILDER_DEFAULT_MODEL,
@@ -80,7 +83,6 @@ vi.mock("../../server/credential-provider.js", async (importOriginal) => {
     }),
     recordBuilderGatewayAuthFailure:
       credentialState.recordBuilderGatewayAuthFailure,
-    getBuilderGatewayBaseUrl: original.getBuilderGatewayBaseUrl,
   };
 });
 
@@ -200,6 +202,17 @@ describe("createBuilderEngine", () => {
     vi.restoreAllMocks();
   });
 
+  it("runs a model its list lacks as itself, and still upgrades a retired one", () => {
+    const engine = createBuilderEngine();
+    expect(engine.supportedModels).not.toContain("gemini-5-nova");
+    expect(normalizeModelForEngine(engine, "gemini-5-nova")).toBe(
+      "gemini-5-nova",
+    );
+    expect(normalizeModelForEngine(engine, "claude-sonnet-5")).toBe(
+      "claude-sonnet-5-5",
+    );
+  });
+
   it("exposes metadata matching the gateway catalog", () => {
     const engine = createBuilderEngine();
     expect(engine.name).toBe("builder");
@@ -210,14 +223,23 @@ describe("createBuilderEngine", () => {
     expect(engine.supportedModels).toContain("claude-haiku-5-5");
     expect(engine.supportedModels).toContain("claude-sonnet-5-5");
     expect(engine.supportedModels).toContain("claude-opus-5-5");
-    expect(engine.supportedModels).toContain("gpt-6-1-sol");
+    expect(engine.supportedModels).toContain("gpt-6-2-sol");
     expect(engine.supportedModels).toContain("gpt-5-4");
     expect(engine.supportedModels).toContain("gpt-5-5");
     expect(engine.supportedModels).toContain("gpt-5-4-mini");
-    expect(engine.supportedModels).toContain("gpt-5-1-codex-mini");
-    expect(engine.supportedModels).toContain("gpt-5-6-terra");
+    expect(engine.supportedModels).toContain("gpt-6-1-terra");
     expect(engine.supportedModels).toContain("gpt-6-luna");
-    expect(engine.supportedModels).toContain("gemini-3-8-flash");
+    for (const gemini4 of [
+      "gemini-4-hydrogen",
+      "gemini-4-neon",
+      "gemini-4-argon",
+      "gemini-4-carbon",
+    ]) {
+      expect(engine.supportedModels).toContain(gemini4);
+    }
+    expect(engine.supportedModels).not.toContain("gemini-3-1-pro");
+    expect(engine.supportedModels).not.toContain("gemini-3-8-flash");
+    expect(engine.supportedModels).not.toContain("gpt-6-1-sol");
     expect(engine.supportedModels).not.toContain("claude-opus-4-7");
     expect(engine.supportedModels).not.toContain("gpt-5-6-luna");
     expect(engine.supportedModels).not.toContain("claude-opus-4-8");
@@ -268,7 +290,7 @@ describe("createBuilderEngine", () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
-  it("preserves optional action schemas in GPT gateway requests", async () => {
+  it("sends GPT gateway tools out of strict mode with optional schemas intact", async () => {
     const inputSchema = {
       type: "object",
       properties: {
@@ -298,6 +320,30 @@ describe("createBuilderEngine", () => {
     );
     const body = JSON.parse(requestFetch.mock.calls[0][1]!.body as string);
     expect(body.tools[0].input_schema).toEqual(inputSchema);
+    expect(body.tools[0].strict).toBe(false);
+  });
+
+  it("leaves the strict flag off Claude gateway tools", async () => {
+    const requestFetch = vi.fn<typeof fetch>().mockResolvedValue(
+      jsonlResponse([
+        { type: "text", text: "Done" },
+        { type: "stop", stop_reason: "end_turn" },
+      ]),
+    );
+    vi.stubGlobal("fetch", requestFetch);
+    await collectEvents(
+      createBuilderEngine().stream({
+        ...BASE_OPTS,
+        tools: [
+          {
+            name: "list-events",
+            description: "List events",
+            inputSchema: { type: "object", properties: {} },
+          },
+        ],
+      }),
+    );
+    const body = JSON.parse(requestFetch.mock.calls[0][1]!.body as string);
     expect(body.tools[0]).not.toHaveProperty("strict");
   });
 
@@ -308,9 +354,28 @@ describe("createBuilderEngine", () => {
     const events = await collectEvents(engine.stream(BASE_OPTS));
     const stop = events.find((e) => e.type === "stop");
     expect(stop?.reason).toBe("error");
+    // Changed on purpose: a run with no
+    // signed-in member reports that reason; a signed-in run with nothing
+    // connected still reports missing credentials (next test).
+    expect(stop?.errorCode).toBe("missing_credentials");
+    expect(stop?.error).toContain("no signed-in workspace member");
+    expect(stop?.error).not.toContain("BUILDER_PRIVATE_KEY");
+    expect(stop?.error).not.toMatch(/free tier/i);
+  });
+
+  it("reports missing credentials, not the run reason, when a signed-in member has nothing connected", async () => {
+    credentialState.builderPrivateKey = null;
+    oauthState.ownerEmail = "person@example.com";
+    oauthState.stored = false;
+    oauthState.accessToken = null;
+    vi.unstubAllEnvs();
+    const events = await collectEvents(createBuilderEngine().stream(BASE_OPTS));
+    const stop = events.find((e) => e.type === "stop");
+    expect(stop?.reason).toBe("error");
     expect(stop?.errorCode).toBe("missing_credentials");
     expect(stop?.error).toContain("Settings > Agent > AI providers");
-    expect(stop?.error).not.toContain("BUILDER_PRIVATE_KEY");
+    expect(stop?.error).not.toContain("no signed-in workspace member");
+    expect(stop?.error).not.toMatch(/free tier/i);
   });
 
   it("uses per-user Builder OAuth without legacy space credentials", async () => {
@@ -435,6 +500,8 @@ describe("createBuilderEngine", () => {
 
     const stop = events.find((e) => e.type === "stop");
     expect(stop?.reason).toBe("error");
+    // No signed-in member on this run: the code is unchanged, the reason is
+    // the run's own.
     expect(stop?.errorCode).toBe("missing_credentials");
     expect(fetchSpy).not.toHaveBeenCalled();
   });
@@ -484,6 +551,8 @@ describe("createBuilderEngine", () => {
 
     const stop = events.find((e) => e.type === "stop");
     expect(stop?.reason).toBe("error");
+    // No signed-in member on this run: the code is unchanged, the reason is
+    // the run's own.
     expect(stop?.errorCode).toBe("missing_credentials");
     expect(fetchSpy).not.toHaveBeenCalled();
   });
@@ -1041,8 +1110,10 @@ describe("createBuilderEngine", () => {
       credentialState.recordBuilderGatewayAuthFailure,
     ).toHaveBeenCalledWith({
       status: 401,
-      code: "unauthorized",
-      message: "Invalid key",
+      code: "builder_auth_error",
+      provider: "builder",
+      message:
+        "Builder authentication failed. Sign in to Builder.io again in Settings (free tier available).",
     });
     expect(oauthState.markReconnect).not.toHaveBeenCalled();
   });
@@ -1448,8 +1519,10 @@ describe("createBuilderEngine", () => {
       credentialState.recordBuilderGatewayAuthFailure,
     ).toHaveBeenCalledWith({
       status: 403,
-      code: "http_403",
-      message: "Invalid token",
+      code: "builder_auth_error",
+      provider: "builder",
+      message:
+        "Builder authentication failed. Sign in to Builder.io again in Settings (free tier available).",
     });
   });
 
@@ -1857,7 +1930,7 @@ describe("createBuilderEngine", () => {
       expect(stop?.retryAfterMs).toBe(5_000);
     });
 
-    it("shows one visitor line for an in-stream invalid_request", async () => {
+    it("masks detail and retains the request ID at the invalid_request stream boundary for visitors", async () => {
       vi.stubGlobal(
         "fetch",
         vi.fn().mockResolvedValue(
@@ -1865,8 +1938,8 @@ describe("createBuilderEngine", () => {
             {
               type: "stop",
               reason: "invalid_request",
-              error:
-                "messages.3: tool_use block must have a corresponding tool_result",
+              requestId: "req_visitor_example",
+              detail: "Invalid tool result",
             },
           ]),
         ),
@@ -1878,6 +1951,8 @@ describe("createBuilderEngine", () => {
       const stop = events.find((e) => e.type === "stop");
       expect(stop?.error).toBe(GATEWAY_UNAVAILABLE_VISITOR_MESSAGE);
       expect(stop?.errorCode).toBe("invalid_request");
+      expect(stop?.providerRetryable).toBe(false);
+      expect(stop?.requestId).toBe("req_visitor_example");
     });
 
     it("shows one visitor line for an unknown in-stream stop reason", async () => {
@@ -1942,8 +2017,10 @@ describe("createBuilderEngine", () => {
       credentialState.recordBuilderGatewayAuthFailure,
     ).toHaveBeenCalledWith({
       status: 403,
-      code: "http_403",
-      message: "Invalid or inactive personal access token",
+      code: "builder_auth_error",
+      provider: "builder",
+      message:
+        "Builder authentication failed. Sign in to Builder.io again in Settings (free tier available).",
     });
   });
 
@@ -1968,12 +2045,19 @@ describe("createBuilderEngine", () => {
     const stop = events.find((e) => e.type === "stop");
     expect(stop?.reason).toBe("error");
     expect(stop?.errorCode).toBe("builder_auth_error");
-    expect(stop?.error).toBe("Invalid or inactive personal access token");
+    expect(stop?.error).toBe(
+      "Builder authentication failed. Sign in to Builder.io again in Settings (free tier available).",
+    );
+    expect(stop?.error).not.toContain(
+      "Invalid or inactive personal access token",
+    );
     expect(
       credentialState.recordBuilderGatewayAuthFailure,
     ).toHaveBeenCalledWith({
       code: "builder_auth_error",
-      message: "Invalid or inactive personal access token",
+      provider: "builder",
+      message:
+        "Builder authentication failed. Sign in to Builder.io again in Settings (free tier available).",
     });
   });
 
@@ -2663,6 +2747,162 @@ describe("createBuilderEngine", () => {
     expect(stop?.providerRetryable).toBeUndefined();
   });
 
+  it.each([
+    {
+      name: "object detail",
+      event: { detail: { message: "invalid" } },
+      error: "Builder gateway returned an invalid error detail.",
+    },
+    {
+      name: "array detail",
+      event: { detail: ["invalid"] },
+      error: "Builder gateway returned an invalid error detail.",
+    },
+    {
+      name: "numeric detail",
+      event: { detail: 42 },
+      error: "Builder gateway returned an invalid error detail.",
+    },
+    {
+      name: "invalid error with valid detail",
+      event: { error: { toString: null }, detail: "Invalid request detail" },
+      error: "Invalid request detail",
+    },
+  ])(
+    "handles non-string invalid_request stream fields ($name)",
+    async ({ event, error }) => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue(
+          jsonlResponse([
+            {
+              type: "stop",
+              reason: "invalid_request",
+              requestId: "req_untrusted_example",
+              ...event,
+            },
+          ]),
+        ),
+      );
+
+      const events = await collectEvents(
+        createBuilderEngine().stream(BASE_OPTS),
+      );
+      expect(events.find((item) => item.type === "stop")).toMatchObject({
+        reason: "error",
+        error,
+        errorCode: "invalid_request",
+        providerRetryable: false,
+        requestId: "req_untrusted_example",
+      });
+    },
+  );
+
+  it("retains the request ID at the invalid_request stream boundary", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        jsonlResponse([
+          {
+            type: "stop",
+            reason: "invalid_request",
+            requestId: "req_example",
+            error: "Invalid request",
+          },
+        ]),
+      ),
+    );
+
+    const events = await collectEvents(createBuilderEngine().stream(BASE_OPTS));
+    expect(events.find((event) => event.type === "stop")).toMatchObject({
+      reason: "error",
+      error: "Invalid request",
+      errorCode: "invalid_request",
+      providerRetryable: false,
+      requestId: "req_example",
+    });
+  });
+
+  it.each([
+    {
+      name: "detail only",
+      event: { detail: "Invalid tool result; temporarily unavailable" },
+      error: "Invalid tool result; temporarily unavailable",
+      errorCode: "invalid_request",
+      providerRetryable: false,
+    },
+    {
+      name: "message takes precedence over detail",
+      event: { message: "Invalid message", detail: "Ignored detail" },
+      error: "Invalid message",
+      errorCode: "invalid_request",
+      providerRetryable: false,
+    },
+    {
+      name: "error takes precedence over message and detail",
+      event: {
+        error: "Invalid error",
+        message: "Ignored message",
+        detail: "Ignored detail",
+      },
+      error: "Invalid error",
+      errorCode: "invalid_request",
+      providerRetryable: false,
+    },
+    {
+      name: "no detail",
+      event: {},
+      error: "Builder gateway rejected the request as malformed.",
+      errorCode: "invalid_request",
+      providerRetryable: false,
+    },
+    {
+      name: "uncoded internal error detail",
+      event: {
+        detail:
+          "Sorry, this was caused by an internal error. ERROR ID: 12345678",
+      },
+      error: "Sorry, this was caused by an internal error. ERROR ID: 12345678",
+      errorCode: "builder_gateway_internal_error",
+      providerRetryable: false,
+    },
+    {
+      name: "coded internal error detail",
+      event: {
+        errorCode: "provider_internal_error",
+        detail:
+          "Sorry, this was caused by an internal error. ERROR ID: 12345678",
+      },
+      error: "Sorry, this was caused by an internal error. ERROR ID: 12345678",
+      errorCode: "builder_gateway_internal_error",
+      providerRetryable: true,
+    },
+  ])(
+    "uses message fallback and preserves classification at the invalid_request stream boundary ($name)",
+    async ({ event, error, errorCode, providerRetryable }) => {
+      vi.stubGlobal(
+        "fetch",
+        vi
+          .fn()
+          .mockResolvedValue(
+            jsonlResponse([
+              { type: "stop", reason: "invalid_request", ...event },
+            ]),
+          ),
+      );
+
+      const events = await collectEvents(
+        createBuilderEngine().stream(BASE_OPTS),
+      );
+      expect(events.find((item) => item.type === "stop")).toMatchObject({
+        reason: "error",
+        error,
+        errorCode,
+        providerRetryable,
+      });
+    },
+  );
+
   it("keeps invalid_request stop reasons terminal when the message looks transient", async () => {
     const privateProviderMessage =
       "The request timed out while the upstream provider was temporarily unavailable.";
@@ -2698,7 +2938,190 @@ describe("createBuilderEngine", () => {
     );
   });
 
-  it("marks unclassified no-detail gateway stop errors as retryable", async () => {
+  it.each([
+    ["invalid_request", "errorCode"],
+    ["error", "errorCode"],
+    ["error", "code"],
+  ] as const)(
+    "keeps a request_not_read stop (reason %s, %s) terminal when the message looks transient",
+    async (reason, codeField) => {
+      vi.spyOn(console, "warn").mockImplementation(() => {});
+      vi.spyOn(console, "error").mockImplementation(() => {});
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue(
+          jsonlResponse([
+            {
+              type: "stop",
+              reason,
+              requestId: "req_unread",
+              error:
+                'Model "gpt-6-luna" did not read the request; the upstream provider timed out.',
+              [codeField]: "request_not_read",
+            },
+          ]),
+        ),
+      );
+
+      const events = await collectEvents(
+        createBuilderEngine().stream(BASE_OPTS),
+      );
+
+      const stop = events.find((e) => e.type === "stop");
+      expect(stop?.reason).toBe("error");
+      expect(stop?.errorCode).toBe("request_not_read");
+      expect(stop?.providerRetryable).toBe(false);
+    },
+  );
+
+  it("treats an uncoded masked envelope on invalid_request as a non-retryable internal error", async () => {
+    const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        jsonlResponse([
+          {
+            type: "stop",
+            reason: "invalid_request",
+            requestId: "req_masked_envelope",
+            error:
+              "Sorry, this was caused by an internal error. ERROR ID: ee0d523bbb22473387d71fd97da220ea",
+          },
+        ]),
+      ),
+    );
+
+    const events = await collectEvents(createBuilderEngine().stream(BASE_OPTS));
+
+    const stop = events.find((e) => e.type === "stop");
+    expect(stop?.errorCode).toBe("builder_gateway_internal_error");
+    expect(stop?.providerRetryable).toBe(false);
+    const logged = warning.mock.calls.flat().join(" ");
+    expect(logged).toContain("requestId=req_masked_envelope");
+    expect(logged).toContain("providerMessagePresent=true");
+    expect(logged).toContain("code=builder_gateway_internal_error");
+    expect(logged).toContain(
+      `requestShape=${JSON.stringify(stop?.requestShape)}`,
+    );
+    expect(stop?.requestShape).toMatchObject({
+      payloadBytes: expect.any(Number),
+      toolCount: 0,
+      messageCount: 1,
+      toolBytes: 0,
+      systemBytes: expect.any(Number),
+      maxOutputTokens: DEFAULT_BUILDER_MAX_OUTPUT_TOKENS,
+      reasoningEffort: null,
+    });
+    expect(logged).not.toContain("Sorry, this was caused by an internal error");
+  });
+
+  it.each([
+    {
+      name: "only error",
+      event: { error: "x" },
+      expected: "providerMessagePresent=true",
+    },
+    {
+      name: "only message",
+      event: { message: "x" },
+      expected: "providerMessagePresent=true",
+    },
+    {
+      name: "only detail",
+      event: { detail: "x" },
+      expected: "providerMessagePresent=true",
+    },
+    {
+      name: "none of them",
+      event: {},
+      expected: "providerMessagePresent=false",
+    },
+  ])(
+    "logs whether the gateway sent a message ($name)",
+    async ({ event, expected }) => {
+      const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
+      vi.stubGlobal(
+        "fetch",
+        vi
+          .fn()
+          .mockResolvedValue(
+            jsonlResponse([
+              { type: "stop", reason: "invalid_request", ...event },
+            ]),
+          ),
+      );
+
+      await collectEvents(createBuilderEngine().stream(BASE_OPTS));
+
+      const logged = warning.mock.calls.flat().join(" ");
+      expect(logged).toContain(expected);
+      expect(logged).toContain("requestId=(none)");
+    },
+  );
+
+  it("keeps a provider_internal_error envelope on invalid_request retryable", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        jsonlResponse([
+          {
+            type: "stop",
+            reason: "invalid_request",
+            requestId: "req_coded_envelope",
+            errorCode: "provider_internal_error",
+            error:
+              "Sorry, we ran into an issue processing your request. ERROR ID: bebaeb5da13441539790834b63ff955a",
+          },
+        ]),
+      ),
+    );
+
+    const events = await collectEvents(createBuilderEngine().stream(BASE_OPTS));
+
+    const stop = events.find((e) => e.type === "stop");
+    expect(stop?.errorCode).toBe("builder_gateway_internal_error");
+    expect(stop?.providerRetryable).toBe(true);
+  });
+
+  it("keeps an uncoded invalid_request terminal and carries its request ID", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        jsonlResponse([
+          {
+            type: "stop",
+            reason: "invalid_request",
+            requestId: "req_plain_invalid",
+            error:
+              "messages.3: tool_use block must have a corresponding tool_result",
+          },
+        ]),
+      ),
+    );
+
+    const events = await collectEvents(createBuilderEngine().stream(BASE_OPTS));
+
+    const stop = events.find((e) => e.type === "stop");
+    expect(stop?.errorCode).toBe("invalid_request");
+    expect(stop?.providerRetryable).toBe(false);
+    expect(stop?.requestId).toBe("req_plain_invalid");
+  });
+
+  it.each([
+    { reason: "refusal" },
+    { reason: "content-filter" },
+    { reason: "error", errorCode: "content_filter" },
+  ])("preserves a typed gateway refusal ($reason)", async (stop) => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(jsonlResponse([{ type: "stop", ...stop }])),
+    );
+
+    const events = await collectEvents(createBuilderEngine().stream(BASE_OPTS));
+    expect(events.at(-1)).toEqual({ type: "stop", reason: "refusal" });
+  });
+
+  it("keeps unclassified no-detail gateway stop errors as failures", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue(
@@ -2853,6 +3276,106 @@ describe("createBuilderEngine", () => {
     }
   });
 
+  it.each([
+    { code: "overloaded_error", classification: "overloaded_error" },
+    { code: "  OvErLoAdEd_ErRoR  ", classification: "overloaded_error" },
+    { code: "rate_limited", classification: "rate_limited" },
+    { code: "rate_limit_exceeded", classification: "rate_limit_exceeded" },
+    {
+      code: "too_many_concurrent_requests",
+      classification: "too_many_concurrent_requests",
+    },
+    { code: "invalid_request", classification: "invalid_request" },
+    { code: "invalid_request_error", classification: "invalid_request_error" },
+    {
+      code: "provider_internal_error",
+      classification: "provider_internal_error",
+    },
+    {
+      code: "builder_gateway_internal_error",
+      classification: "builder_gateway_internal_error",
+    },
+    {
+      code: "context_length_exceeded",
+      classification: "context_length_exceeded",
+    },
+    { code: "input_too_long", classification: "input_too_long" },
+    { code: undefined, classification: undefined },
+    { code: "private_canary_code_4c7d1e", classification: undefined },
+    { code: "  private_canary_Unknown_4c7d1e  ", classification: undefined },
+    {
+      code: "overloaded_error_private_canary_4c7d1e",
+      classification: undefined,
+    },
+  ])(
+    "captures only a known no-detail provider classification for $code",
+    async ({ code, classification }) => {
+      const events: TrackingEvent[] = [];
+      const contexts: captureErrorModule.CaptureErrorContext[] = [];
+      registerTrackingProvider({
+        name: "gateway-no-detail-classification",
+        track: (event) => events.push(event),
+      });
+      const unregister = captureErrorModule.registerErrorCaptureProvider(
+        "gateway-no-detail-classification",
+        (error, context) => {
+          contexts.push(context);
+          captureException(error, context);
+        },
+      );
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue(
+          jsonlResponse([
+            {
+              type: "stop",
+              reason: "error",
+              code,
+              requestId: "req_no_detail",
+              providerNote: "private_canary_note_4c7d1e",
+            },
+          ]),
+        ),
+      );
+      try {
+        const streamEvents = await collectEvents(
+          createBuilderEngine().stream(BASE_OPTS),
+        );
+        expect(
+          streamEvents.find((event) => event.type === "stop"),
+        ).toMatchObject({
+          reason: "error",
+          error: "Gateway error (no detail)",
+          errorCode: code ?? "builder_gateway_error",
+        });
+        expect(contexts).toHaveLength(1);
+        expect(contexts[0].tags?.providerErrorCode).toBe(classification);
+        expect(contexts[0].contexts?.builderGateway?.providerErrorCode).toBe(
+          classification,
+        );
+        const exceptions = events.filter(
+          (event) => event.name === "$exception",
+        );
+        expect(exceptions).toHaveLength(1);
+        expect(exceptions[0].properties?.exceptionTags).toMatchObject({
+          errorCode: "builder_gateway_error",
+          ...(classification ? { providerErrorCode: classification } : {}),
+        });
+        if (!classification) {
+          expect(exceptions[0].properties?.exceptionTags).not.toHaveProperty(
+            "providerErrorCode",
+          );
+        }
+        expect(JSON.stringify([contexts, exceptions])).not.toContain(
+          "private_canary",
+        );
+      } finally {
+        unregister();
+        unregisterTrackingProvider("gateway-no-detail-classification");
+      }
+    },
+  );
+
   it("captures no-detail gateway stop errors to Sentry with model + requestId tags", async () => {
     const captureSpy = vi
       .spyOn(captureErrorModule, "captureError")
@@ -2938,6 +3461,44 @@ describe("createBuilderEngine", () => {
     expect(stop?.requestShape?.payloadBytes).toBe(
       new TextEncoder().encode(sentBody).length,
     );
+    const body = JSON.parse(sentBody);
+    expect(stop?.requestShape?.toolBytes).toBe(
+      new TextEncoder().encode(JSON.stringify(body.tools)).length,
+    );
+    expect(stop?.requestShape?.systemBytes).toBe(
+      new TextEncoder().encode(JSON.stringify(body.system)).length,
+    );
+  });
+
+  it("diagnoses a reasoning-only stop without logging its content", async () => {
+    const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        jsonlResponse([
+          { type: "thinking-delta", text: "Private reasoning content" },
+          { type: "usage", inputTokens: 900, outputTokens: 64_000 },
+          { type: "stop", reason: "max_tokens" },
+        ]),
+      ),
+    );
+
+    const events = await collectEvents(
+      createBuilderEngine().stream({
+        ...BASE_OPTS,
+        model: "gpt-6-luna",
+        maxOutputTokens: 64_000,
+        reasoningEffort: "low",
+      }),
+    );
+
+    expect(events.at(-1)).toEqual({ type: "stop", reason: "max_tokens" });
+    const logged = warning.mock.calls.flat().join(" ");
+    expect(logged).toContain("empty stop reason=max_tokens");
+    expect(logged).toContain('"maxOutputTokens":64000');
+    expect(logged).toContain('"reasoningEffort":"low"');
+    expect(logged).toContain("outputTokens=64000");
+    expect(logged).not.toContain("Private reasoning content");
   });
 
   it("caps Builder provider tools at 128 and keeps tool-search", async () => {
@@ -3174,35 +3735,99 @@ describe("createBuilderEngine", () => {
     expect(body).not.toHaveProperty("reasoning_effort");
   });
 
-  it("sends the real reasoning_effort for a GPT model when tools are present", async () => {
-    const fetchSpy = vi
-      .fn()
-      .mockResolvedValue(
-        jsonlResponse([
-          { type: "stop", reason: "end_turn", requestId: "req_1" },
-        ]),
+  it.each(["high", "low"] as const)(
+    "sends %s GPT reasoning effort and includes the configured budget with tools",
+    async (reasoningEffort) => {
+      const fetchSpy = vi
+        .fn()
+        .mockResolvedValue(
+          jsonlResponse([
+            { type: "stop", reason: "end_turn", requestId: "req_1" },
+          ]),
+        );
+      vi.stubGlobal("fetch", fetchSpy);
+
+      const engine = createBuilderEngine();
+      await collectEvents(
+        engine.stream({
+          ...BASE_OPTS,
+          model: "gpt-6-2-sol",
+          maxOutputTokens: 128_000,
+          reasoningEffort,
+          tools: [
+            {
+              name: "list_items",
+              description: "List items",
+              inputSchema: { type: "object", properties: {} },
+            },
+          ],
+        }),
       );
-    vi.stubGlobal("fetch", fetchSpy);
 
-    const engine = createBuilderEngine();
-    await collectEvents(
-      engine.stream({
-        ...BASE_OPTS,
-        model: "gpt-5-6-luna",
-        reasoningEffort: "high",
-        tools: [
-          {
-            name: "list_items",
-            description: "List items",
-            inputSchema: { type: "object", properties: {} },
-          },
-        ],
-      }),
-    );
+      const body = JSON.parse(fetchSpy.mock.calls[0][1].body);
+      expect(body.max_tokens).toBe(128_000);
+      expect(body.reasoning_effort).toBe(reasoningEffort);
+      expect(body.tools).toHaveLength(1);
+    },
+  );
 
-    const body = JSON.parse(fetchSpy.mock.calls[0][1].body);
-    expect(body.reasoning_effort).toBe("high");
-    expect(body.tools).toHaveLength(1);
+  it("omits unsupported reasoning_effort from tool requests", async () => {
+    const requestBodies: Record<string, unknown>[] = [];
+    const server = createServer((request, response) => {
+      const chunks: Buffer[] = [];
+      request.on("data", (chunk: Buffer) => chunks.push(chunk));
+      request.on("end", () => {
+        requestBodies.push(
+          JSON.parse(Buffer.concat(chunks).toString()) as Record<
+            string,
+            unknown
+          >,
+        );
+        response.writeHead(200, { "content-type": "application/jsonl" });
+        response.end(
+          '{"type":"stop","reason":"end_turn","requestId":"local"}\n',
+        );
+      });
+    });
+    await new Promise<void>((resolve, reject) => {
+      server.once("error", reject);
+      server.listen(0, "127.0.0.1", resolve);
+    });
+
+    try {
+      const address = server.address();
+      if (!address || typeof address === "string") {
+        throw new Error("Local gateway did not bind to a TCP port");
+      }
+      vi.stubEnv(
+        "BUILDER_GATEWAY_BASE_URL",
+        `http://127.0.0.1:${address.port}/v1`,
+      );
+
+      const engine = createBuilderEngine();
+      await collectEvents(
+        engine.stream({
+          ...BASE_OPTS,
+          model: "gpt-6-luna",
+          reasoningEffort: "high",
+          tools: [
+            {
+              name: "list_items",
+              description: "List items",
+              inputSchema: { type: "object", properties: {} },
+            },
+          ],
+        }),
+      );
+
+      expect(requestBodies).toHaveLength(1);
+      expect(requestBodies[0].tools).toHaveLength(1);
+      expect(requestBodies[0]).not.toHaveProperty("reasoning_effort");
+    } finally {
+      await new Promise<void>((resolve, reject) => {
+        server.close((error) => (error ? reject(error) : resolve()));
+      });
+    }
   });
 
   it("omits reasoning_effort for a GPT model when explicit effort is none", async () => {

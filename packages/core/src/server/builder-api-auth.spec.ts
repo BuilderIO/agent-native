@@ -82,6 +82,7 @@ vi.mock("../mcp-client/oauth-client.js", () => ({
   readMcpOAuthCredentials: readMcpOAuthCredentialsMock,
 }));
 vi.mock("./request-context.js", () => ({
+  getRequestContext: () => undefined,
   getRequestUserEmail: getRequestUserEmailMock,
   getRequestOrgId: getRequestOrgIdMock,
   getRequestBuilderStorageCredentialOrgId:
@@ -214,6 +215,24 @@ describe("resolveBuilderApiAuthorization", () => {
       resolveBuilderApiAuthorization(ASSETS_WRITE),
     ).rejects.toBeInstanceOf(CredentialStoreUnavailableErrorMock);
   });
+
+  it.each(["ECONNREFUSED", "EAI_AGAIN", "CONNECT_TIMEOUT", "ETIMEDOUT"])(
+    "classifies stored custody transport %s without reclassifying provider refresh",
+    async (code) => {
+      const cause = Object.assign(new Error("Fake transport failure"), {
+        code,
+      });
+      hasBuilderOAuthSessionMock.mockRejectedValue(cause);
+      await expect(
+        resolveBuilderApiAuthorization(ASSETS_WRITE),
+      ).rejects.toBeInstanceOf(CredentialStoreUnavailableErrorMock);
+      hasBuilderOAuthSessionMock.mockResolvedValue(true);
+      getBuilderOAuthSessionMock.mockRejectedValue(cause);
+      await expect(resolveBuilderApiAuthorization(ASSETS_WRITE)).rejects.toBe(
+        cause,
+      );
+    },
+  );
 
   it("reports a retryable error when the OAuth custody read is unavailable", async () => {
     hasBuilderOAuthSessionMock.mockRejectedValue({

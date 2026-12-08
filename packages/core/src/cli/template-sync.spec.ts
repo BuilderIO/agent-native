@@ -9,6 +9,7 @@ import {
   _appTitleForScaffold,
   _fixPackageJsonName,
   _fixWebManifestName,
+  _getAgentKitDependencyVersion,
   _getCoreDependencyVersion,
   _getDispatchDependencyVersion,
   _getGitHubTemplateRefCandidates,
@@ -482,6 +483,7 @@ describe("materializeTemplate", () => {
       coreDependencyVersion: _getCoreDependencyVersion(),
       dispatchDependencyVersion: _getDispatchDependencyVersion(),
       toolkitDependencyVersion: _getToolkitDependencyVersion(),
+      agentKitDependencyVersion: _getAgentKitDependencyVersion(),
       otelDependencyVersion: _getOtelDependencyVersion(),
     });
     _fixPackageJsonName(appDir, "crm", "chat", {
@@ -570,13 +572,15 @@ describe("materializeTemplate", () => {
     ).not.toBe(
       fs.readFileSync(path.join(materialized.dir, "CLAUDE.md"), "utf-8"),
     );
-    for (const removed of [
-      "app/routes/settings.tsx",
-      "app/i18n",
-      "CHANGELOG.md",
-    ]) {
+    for (const removed of ["app/routes/settings.tsx", "CHANGELOG.md"]) {
       expect(fs.existsSync(path.join(materialized.dir, removed))).toBe(false);
     }
+    const enUS = fs.readFileSync(
+      path.join(materialized.dir, "app/i18n/en-US.ts"),
+      "utf-8",
+    );
+    expect(enUS).toContain("composerSources");
+    expect(enUS).toContain("agentChat");
     fs.rmSync(materialized.dir, { recursive: true, force: true });
   }, 120_000);
 

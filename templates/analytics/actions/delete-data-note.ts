@@ -17,5 +17,6 @@ export default defineAction({
   schema: z.object({
     id: z.string().min(1).describe("Id of the data note to delete"),
   }),
+  mcpTool: false,
   run: async ({ id }) => deleteDataNote(requireDataNoteScope(), id),
 });

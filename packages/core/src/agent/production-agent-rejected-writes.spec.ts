@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
 const currentTurnEvents = vi.hoisted(() =>
@@ -32,9 +32,11 @@ import {
   defineAction,
   fail,
   NoWriteError,
+  noteExternalWrite,
 } from "../action.js";
 import { MCP_ACTION_RESULT_MARKER } from "../mcp-client/app-result.js";
 import { attachmentFailureToError } from "../private-blob/attachment-errors.js";
+import { deployedAction } from "../server/lazy-actions.harness.js";
 import type {
   AgentEngine,
   EngineEvent,
@@ -82,12 +84,40 @@ function scriptedEngine(
   };
 }
 
+let serve: (name: string, entry: ActionEntry) => ActionEntry = (_name, entry) =>
+  entry;
+
+function describeEachForm(name: string, body: () => void) {
+  for (const [form, served] of [
+    ["defined", (_name: string, entry: ActionEntry) => entry],
+    [
+      "deployed",
+      (actionName: string, entry: ActionEntry) => ({
+        ...deployedAction(actionName, entry),
+      }),
+    ],
+  ] as const) {
+    describe(`${name} (${form})`, () => {
+      beforeEach(() => {
+        serve = served;
+      });
+      afterEach(() => {
+        serve = (_name, entry) => entry;
+      });
+      body();
+    });
+  }
+}
+
 async function runCalls(
   actions: Record<string, ActionEntry>,
   calls: Array<{ name: string; input: Record<string, unknown> }>,
   resumed?: { threadId: string; history?: EngineMessage[] },
 ): Promise<AgentChatEvent[]> {
   const events: AgentChatEvent[] = [];
+  actions = Object.fromEntries(
+    Object.entries(actions).map(([name, entry]) => [name, serve(name, entry)]),
+  );
   await runAgentLoop({
     ...(resumed
       ? { threadId: resumed.threadId, internalContinuation: true }
@@ -146,7 +176,7 @@ beforeEach(() => {
   currentTurnEvents.mockResolvedValue([]);
 });
 
-describe("a write rejected before it wrote", () => {
+describeEachForm("a write rejected before it wrote", () => {
   it("runs the corrected import after a file path that is not an upload reference", async () => {
     const imported: string[] = [];
     const importFile = defineAction({
@@ -324,12 +354,93 @@ describe("a write rejected before it wrote", () => {
   });
 });
 
-describe("a NoWriteError the framework cannot vouch for", () => {
-  it("stays unknown when a nested write entered first", async () => {
+describeEachForm("a write that failed before it saved anything", () => {
+  it("runs the corrected retry after a plain rejection, with no label on it", async () => {
+    const created: string[] = [];
+    const createFile = defineAction({
+      description: "Create a file.",
+      schema: z.object({ content: z.string() }),
+      run: async ({ content }) => {
+        if (content.includes("<meta")) {
+          fail("The file must not contain a meta tag.");
+        }
+        noteExternalWrite("test");
+        created.push(content);
+        return { ok: true };
+      },
+    }) as unknown as ActionEntry;
+
+    const events = await runCalls({ "create-file": createFile }, [
+      { name: "create-file", input: { content: "<meta charset>" } },
+      { name: "create-file", input: { content: "<p>Hello</p>" } },
+    ]);
+
+    expect(created).toEqual(["<p>Hello</p>"]);
+    const [rejected, saved] = toolDones(events);
+    expect(rejected).toMatchObject({
+      isError: true,
+      completedSideEffect: false,
+      errorClass: "rejected",
+    });
+    expect(saved).toMatchObject({ completedSideEffect: true });
+    expectNoUnknownStop(events);
+  });
+
+  it("lets the exact rejected call run again, since nothing was saved", async () => {
+    const run = vi.fn(async () => {
+      fail("Rejected before saving.");
+    });
+    const action = defineAction({
+      description: "Save.",
+      schema: z.object({ id: z.string() }),
+      run,
+    }) as unknown as ActionEntry;
+    const events = await runCalls({ save: action }, [
+      { name: "save", input: { id: "a" } },
+      { name: "save", input: { id: "a" } },
+    ]);
+
+    expect(run).toHaveBeenCalledTimes(2);
+    expectNoUnknownStop(events);
+  });
+
+  it("still stops the turn when the write was seen before it failed", async () => {
+    const run = vi.fn(async () => {
+      noteExternalWrite("test");
+      fail("Failed after saving.");
+    });
+    const action = defineAction({
+      description: "Save.",
+      schema: z.object({ id: z.string() }),
+      run,
+    }) as unknown as ActionEntry;
+    const events = await runCalls({ save: action }, [
+      { name: "save", input: { id: "a" } },
+      { name: "save", input: { id: "a" } },
+    ]);
+
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(toolDones(events)[0]).toMatchObject({ outcomeUnknown: true });
+    expect(events).toContainEqual(
+      expect.objectContaining({
+        type: "error",
+        errorCode: "write_tool_outcome_unknown",
+        blockedTool: "save",
+        blockedBy: "rejection",
+      }),
+    );
+  });
+});
+
+describeEachForm("a NoWriteError the framework cannot vouch for", () => {
+  it("stays unknown when a nested write was seen first", async () => {
     const save = defineAction({
       description: "Save.",
       schema: z.object({}),
-      run: async () => "saved",
+      run: async () => {
+        noteExternalWrite("test");
+        return "saved";
+      },
     });
     const run = vi.fn(async (_args: unknown, ctx: unknown) => {
       await save.run({}, ctx as never);
@@ -370,6 +481,7 @@ describe("a NoWriteError the framework cannot vouch for", () => {
       },
     });
     const run = vi.fn(async (_args: unknown, ctx: unknown) => {
+      noteExternalWrite("test");
       await lookup.run({}, ctx as never);
       return "unreachable";
     });
@@ -386,7 +498,7 @@ describe("a NoWriteError the framework cannot vouch for", () => {
   });
 });
 
-describe("a write whose outcome is really unknown", () => {
+describeEachForm("a write whose outcome is really unknown", () => {
   function timingOutWrite(run: () => Promise<unknown>): ActionEntry {
     return {
       tool: {
@@ -1129,8 +1241,9 @@ describe("a write whose outcome is really unknown", () => {
     );
   });
 
-  it("still reads a plain handler failure as possibly written", async () => {
+  it("still reads a plain handler failure after a write as possibly written", async () => {
     const run = vi.fn(async () => {
+      noteExternalWrite("test");
       fail("Upstream rejected the request.");
     });
     const action = defineAction({

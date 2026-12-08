@@ -32,6 +32,30 @@ const base = {
 };
 
 describe("Design generation output receipts", () => {
+  it("confirms an image edit from the Assets service's completed call", () => {
+    const events = completedTurn({
+      type: "tool_done",
+      tool: "mcp__org_org-1_assets__edit-asset",
+      input: { assetId: "asset-1", prompt: "remove the background" },
+      completedSideEffect: true,
+    });
+    expect(classifyDesignGenerationOutput({ ...base, events })).toBe(
+      "has_output",
+    );
+  });
+
+  it("does not confirm an image edit whose call did not complete", () => {
+    const events = completedTurn({
+      type: "tool_done",
+      tool: "mcp__org_org-1_assets__edit-asset",
+      input: { assetId: "asset-1", prompt: "remove the background" },
+      completedSideEffect: false,
+    });
+    expect(classifyDesignGenerationOutput({ ...base, events })).toBe(
+      "no_output",
+    );
+  });
+
   it("confirms output from a receipt scoped to the requested design", () => {
     expect(
       classifyDesignGenerationOutput({
@@ -45,6 +69,50 @@ describe("Design generation output receipts", () => {
         }),
       }),
     ).toBe("has_output");
+  });
+
+  it("counts screens a run saved before it failed, so it is not retried", () => {
+    const saved = {
+      type: "tool_done",
+      tool: "place-figma-frames",
+      input: { ref: "attachment:v1:abc", designId: "design-1" },
+      completedSideEffect: true,
+      receipt: designOutputWriteReceipt("design-1", 24),
+    };
+    expect(
+      classifyDesignGenerationOutput({
+        ...base,
+        runStatus: "failed",
+        events: [{ runId: "run-1", seq: 0, event: saved }],
+      }),
+    ).toBe("has_output");
+    expect(
+      classifyDesignGenerationOutput({
+        ...base,
+        runStatus: "failed",
+        events: [
+          {
+            runId: "run-1",
+            seq: 0,
+            event: {
+              ...saved,
+              receipt: designOutputWriteReceipt("design-2", 3),
+            },
+          },
+        ],
+      }),
+    ).toBe("unknown");
+    // Deleting or renaming a screen before failing is not the requested output.
+    for (const tool of ["delete-file", "rename-screen"]) {
+      expect(
+        classifyDesignGenerationOutput({
+          ...base,
+          runStatus: "failed",
+          events: [{ runId: "run-1", seq: 0, event: { ...saved, tool } }],
+        }),
+        tool,
+      ).toBe("unknown");
+    }
   });
 
   it("recognizes output receipts for every registered writer", () => {

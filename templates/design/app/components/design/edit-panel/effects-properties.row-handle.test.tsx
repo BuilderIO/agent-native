@@ -15,13 +15,6 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: unknown }) => children as never,
-  TooltipTrigger: ({ children }: { children?: unknown }) => children as never,
-  TooltipContent: () => null,
-  TooltipProvider: ({ children }: { children?: unknown }) => children as never,
-}));
-
 vi.mock("./field-primitives", async (importOriginal) => {
   const actual = await importOriginal<typeof import("./field-primitives")>();
   return {
@@ -78,9 +71,7 @@ describe("EffectsProperties shadow row", () => {
       ),
     );
 
-    const rows = container.querySelectorAll<HTMLElement>(
-      '[data-inspector-layout="drag-paint-row"]',
-    );
+    const rows = container.querySelectorAll<HTMLElement>("div.group.grid");
     expect(rows).toHaveLength(2);
     for (const row of rows) {
       const handle = row.querySelector<HTMLElement>(
@@ -94,5 +85,46 @@ describe("EffectsProperties shadow row", () => {
       expect(row.children[0]!.contains(handle)).toBe(true);
       expect(row.children[1]!.contains(field)).toBe(true);
     }
+  });
+
+  it("uses the shadow controls supported by the selected layer", async () => {
+    const client = new QueryClient();
+    const box = shadowElement("0px 4px 8px 0px rgba(0, 0, 0, 0.25)");
+    const text: ElementInfo = {
+      ...box,
+      tagName: "p",
+      computedStyles: { textShadow: "0px 4px 8px rgba(0, 0, 0, 0.25)" },
+    };
+    async function openShadow(element: ElementInfo) {
+      await act(async () =>
+        root.render(
+          <QueryClientProvider client={client}>
+            <EffectsProperties
+              key={element.tagName}
+              element={element}
+              onStyleChange={vi.fn()}
+            />
+          </QueryClientProvider>,
+        ),
+      );
+      const trigger = Array.from(container.querySelectorAll("button")).find(
+        (button) => button.textContent === "editPanel.labels.dropShadow",
+      );
+      expect(trigger).toBeDefined();
+      await act(async () => trigger?.click());
+    }
+
+    await openShadow(box);
+    const spread = 'input[aria-label="editPanel.labels.spread value"]';
+    const shadowType = 'button[aria-label="Change shadow type"]';
+    expect(document.body.querySelector(spread)).not.toBeNull();
+    expect(document.body.querySelector(shadowType)).not.toBeNull();
+
+    await openShadow(text);
+    expect(
+      document.body.querySelector('input[aria-label="X value"]'),
+    ).not.toBeNull();
+    expect(document.body.querySelector(spread)).toBeNull();
+    expect(document.body.querySelector(shadowType)).toBeNull();
   });
 });

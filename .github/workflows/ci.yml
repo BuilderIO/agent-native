@@ -4,7 +4,7 @@ on:
   # No `branches` filter: a stacked PR targets its parent PR's branch, and the
   # required checks must report on it too.
   pull_request:
-    types: [opened, edited, synchronize, reopened]
+    types: [opened, synchronize, reopened]
 
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
@@ -20,12 +20,14 @@ jobs:
     timeout-minutes: 15
     outputs:
       docs_only: ${{ steps.scope.outputs.docs_only }}
+      changelog_only: ${{ steps.scope.outputs.changelog_only }}
       full: ${{ steps.scope.outputs.full }}
       lint: ${{ steps.scope.outputs.lint }}
       has_reports: ${{ steps.feedback.outputs.has_reports }}
       typecheck: ${{ steps.scope.outputs.typecheck }}
       workspace_filters: ${{ steps.scope.outputs.workspace_filters }}
       test_workspace_filters: ${{ steps.scope.outputs.test_workspace_filters }}
+      visual_test_candidate: ${{ steps.scope.outputs.visual_test_candidate }}
       fast_tests: ${{ steps.scope.outputs.fast_tests }}
       content: ${{ steps.scope.outputs.content }}
       content_db: ${{ steps.scope.outputs.content_db }}
@@ -46,6 +48,7 @@ jobs:
       ssr_boot_apps: ${{ steps.scope.outputs.ssr_boot_apps }}
       guards: ${{ steps.scope.outputs.guards }}
       qa_static: ${{ steps.scope.outputs.qa_static }}
+      qa_static_apps: ${{ steps.scope.outputs.qa_static_apps }}
       neon_query_budget: ${{ steps.scope.outputs.neon_query_budget }}
       query_budget_matrix: ${{ steps.scope.outputs.query_budget_matrix }}
       neon_connection_budget: ${{ steps.scope.outputs.neon_connection_budget }}
@@ -64,19 +67,19 @@ jobs:
       slides_authoring_e2e: ${{ steps.scope.outputs.slides_authoring_e2e }}
       slides_authoring_matrix: ${{ steps.scope.outputs.slides_authoring_matrix }}
       slides_oracle: ${{ steps.scope.outputs.slides_oracle }}
+      storybook_tests: ${{ steps.scope.outputs.storybook_tests }}
       changeset: ${{ steps.scope.outputs.changeset }}
       verify_execution_lease: ${{ steps.scope.outputs.verify_execution_lease }}
       core_mutation: ${{ steps.scope.outputs.core_mutation }}
       script_tests: ${{ steps.scope.outputs.script_tests }}
-      lanes_matrix: ${{ steps.lanes.outputs.matrix }}
-      has_tests: ${{ steps.lanes.outputs.has_tests }}
-      core_test_files: ${{ steps.lanes.outputs.core_test_files }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
           filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -88,9 +91,6 @@ jobs:
           scripts/ci-change-scope.test.ts
           scripts/ci-change-scope-renames.test.ts
           scripts/ci-build-workspaces.test.ts
-
-      - name: Test fast-test lane planner
-        run: node --experimental-strip-types --test scripts/ci-test-lanes.test.ts
 
       - name: Classify changed paths
         id: scope
@@ -115,21 +115,62 @@ jobs:
           fi
           node --experimental-strip-types --no-warnings "$RUNNER_TEMP/feedback-proof-gate/feedback-fix-proof.ts" --has-reports >> "$GITHUB_OUTPUT"
 
+  test-plan:
+    name: Plan fast-test lanes
+    needs: change-scope
+    if: needs.change-scope.outputs.full == 'true' || needs.change-scope.outputs.fast_tests == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      lanes_matrix: ${{ steps.lanes.outputs.matrix }}
+      visual_consumers: ${{ steps.lanes.outputs.visual_consumers }}
+      has_tests: ${{ steps.lanes.outputs.has_tests }}
+      catalog_contract_apps: ${{ steps.lanes.outputs.catalog_contract_apps }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+
+      - name: Test fast-test lane planner
+        run: node --experimental-strip-types --test scripts/ci-test-lanes.test.ts
+
       # Full planning only reads manifests and counts files. Targeted planning
       # runs `pnpm list` and `vitest list --changed`, so it needs an install.
       - name: Install dependencies for targeted lane planning
-        if: steps.scope.outputs.full != 'true' && steps.scope.outputs.fast_tests == 'true'
+        if: needs.change-scope.outputs.full != 'true'
         uses: ./.github/actions/setup-pnpm
         with:
           install: no-scripts
 
+      - name: Build Actions for targeted lane planning
+        if: needs.change-scope.outputs.full != 'true'
+        run: pnpm --filter @agent-native/actions build
+
+      # Written by the nightly full run; newest wins. Missing timings make the
+      # planner warn and balance by file count.
+      - name: Restore fast-test timings
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .tmp/test-timings.json
+          key: fast-test-timings-${{ github.run_id }}
+          restore-keys: fast-test-timings-
+
       - name: Partition test packages into sharded lanes
         id: lanes
-        if: steps.scope.outputs.full == 'true' || steps.scope.outputs.fast_tests == 'true'
         env:
-          CI_FULL: ${{ steps.scope.outputs.full }}
-          TARGETED_WORKSPACE_FILTERS: ${{ steps.scope.outputs.test_workspace_filters }}
-          LANES: 8
+          CI_TEST_TIMINGS: .tmp/test-timings.json
+          CI_FULL: ${{ needs.change-scope.outputs.full }}
+          TARGETED_WORKSPACE_FILTERS: ${{ needs.change-scope.outputs.test_workspace_filters }}
+          LANES: 20
+          CI_MIN_PACKAGE_SHARDS: '{"@agent-native/toolkit":2}'
         run: |
           set -euo pipefail
           if [ "$CI_FULL" = "true" ]; then
@@ -137,7 +178,7 @@ jobs:
           else
             base_sha="$(git rev-parse HEAD^1)"
             CI_WORKSPACE_FILTERS="$TARGETED_WORKSPACE_FILTERS" CI_BASE_SHA="$base_sha" \
-              node --experimental-strip-types scripts/ci-test-lanes.ts
+              node --experimental-strip-types scripts/ci-test-lanes.ts --verify-visual=${{ needs.change-scope.outputs.visual_test_candidate }}
           fi
 
   lint:
@@ -148,6 +189,9 @@ jobs:
     if: ${{ !cancelled() && (needs.change-scope.result != 'success' || needs.change-scope.outputs.lint == 'true' || needs.change-scope.outputs.has_reports == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: read
     steps:
       - name: Require a successful change scope
         env:
@@ -161,8 +205,10 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
           filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
 
       - id: setup
         uses: ./.github/actions/setup-pnpm
@@ -201,7 +247,7 @@ jobs:
                 lint_files+=("$file")
                 ;;
             esac
-          done < <(git diff --name-only -z "$CI_BASE_SHA...$CI_HEAD_SHA")
+          done < <(git diff --name-only --no-renames -z "$CI_BASE_SHA...$CI_HEAD_SHA")
 
           if ((${#format_files[@]} > 0)); then
             pnpm exec oxfmt --check --no-error-on-unmatched-pattern "${format_files[@]}"
@@ -219,6 +265,34 @@ jobs:
       - name: Enforce package bump policy
         if: ${{ !cancelled() && needs.change-scope.result == 'success' && steps.setup.outcome == 'success' && needs.change-scope.outputs.changeset == 'true' && github.event.pull_request.head.ref != 'changeset-release/main' }}
         run: node scripts/guard-no-major-changeset.mjs
+
+      - name: Start PostgreSQL for navigation proof
+        if: needs.change-scope.outputs.has_reports == 'true' && contains(github.event.pull_request.body, 'query-content-database-items.navigation.postgres.integration.test.ts')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          export DOCKER_CONFIG="$(mktemp -d "$RUNNER_TEMP/feedback-proof-docker.XXXXXX")"
+          trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker pull ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
+          docker logout ghcr.io
+          rm -rf "$DOCKER_CONFIG"
+          trap - EXIT
+          unset DOCKER_CONFIG GH_TOKEN
+          docker run --pull=never -d --name feedback-proof-postgres \
+            -e POSTGRES_DB=content_navigation_test -e POSTGRES_HOST_AUTH_METHOD=trust \
+            -p 127.0.0.1:5432:5432 ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
+          for attempt in {1..30}; do
+            if docker exec feedback-proof-postgres pg_isready -h 127.0.0.1 -U postgres -d content_navigation_test; then
+              echo 'CONTENT_NAVIGATION_POSTGRES_URL=postgres://postgres@127.0.0.1:5432/content_navigation_test' >> "$GITHUB_ENV"
+              echo 'CONTENT_NAVIGATION_POSTGRES_REQUIRED=1' >> "$GITHUB_ENV"
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs feedback-proof-postgres
+          exit 1
 
       - name: Re-run feedback fix proofs
         if: needs.change-scope.outputs.has_reports == 'true'
@@ -240,23 +314,33 @@ jobs:
   typecheck:
     name: Typecheck
     needs: change-scope
-    if: needs.change-scope.outputs.typecheck == 'true'
+    if: >-
+      needs.change-scope.outputs.typecheck == 'true' ||
+      (needs.change-scope.outputs.typecheck == 'false' && needs.change-scope.outputs.changelog_only == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Verify Typecheck is outside the changelog-only scope
+        if: needs.change-scope.outputs.typecheck == 'false' && needs.change-scope.outputs.changelog_only == 'true'
+        run: echo 'Complete Git diff contains only changelog Markdown entries.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        if: needs.change-scope.outputs.typecheck == 'true'
         with:
           persist-credentials: false
 
       - uses: ./.github/actions/setup-pnpm
+        if: needs.change-scope.outputs.typecheck == 'true'
         with:
           restore-dist-cache: "true"
 
       - name: Build core declarations before dependent typechecks
-        if: needs.change-scope.outputs.full == 'true' || contains(needs.change-scope.outputs.test_workspace_filters, '{packages/core}')
+        if: >-
+          needs.change-scope.outputs.typecheck == 'true' &&
+          (needs.change-scope.outputs.full == 'true' || contains(needs.change-scope.outputs.test_workspace_filters, '{packages/core}'))
         run: pnpm --filter @agent-native/core run build
 
       - name: Typecheck affected workspaces
+        if: needs.change-scope.outputs.typecheck == 'true'
         env:
           CI_FULL: ${{ needs.change-scope.outputs.full }}
           CI_WORKSPACE_FILTERS: ${{ needs.change-scope.outputs.test_workspace_filters }}
@@ -264,16 +348,21 @@ jobs:
           if [ "$CI_FULL" = "true" ]; then
             pnpm typecheck
           else
-            filters=()
-            while IFS= read -r filter; do
-              filters+=(--filter "$filter")
-            done < <(node -e 'for (const filter of JSON.parse(process.env.CI_WORKSPACE_FILTERS)) console.log(filter)')
-            pnpm -r --no-bail --if-present "${filters[@]}" run typecheck
+            selectors=$(node -e 'const filters = JSON.parse(process.env.CI_WORKSPACE_FILTERS); if (filters.some((filter) => !filter.startsWith("!"))) console.log(filters.join("\n"))')
+            if [ -z "$selectors" ]; then
+              echo 'No affected workspaces to typecheck.' >> "$GITHUB_STEP_SUMMARY"
+            else
+              filters=()
+              while IFS= read -r filter; do
+                filters+=(--filter "$filter")
+              done <<< "$selectors"
+              pnpm -r --no-bail --if-present "${filters[@]}" run typecheck
+            fi
           fi
 
   test-rest:
     name: Fast tests ${{ matrix.lane }}
-    needs: change-scope
+    needs: [change-scope, test-plan]
     if: needs.change-scope.outputs.full == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -282,7 +371,7 @@ jobs:
       VITEST_CONCURRENCY: "100%"
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(needs.change-scope.outputs.lanes_matrix) }}
+      matrix: ${{ fromJSON(needs.test-plan.outputs.lanes_matrix) }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
@@ -293,36 +382,56 @@ jobs:
           restore-dist-cache: "true"
 
       - name: Restore Playwright browser cache
+        id: pw_cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: playwright-${{ runner.os }}-
+          key: playwright-unit-v2-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: playwright-unit-v2-${{ runner.os }}-
 
       - name: Install Playwright Chromium for browser-backed unit tests
+        if: steps.pw_cache.outputs.cache-hit != 'true'
         run: |
-          pnpm exec playwright install --only-shell --force chromium
-          pnpm --filter @agent-native/creative-context exec playwright install --only-shell --force chromium
+          pnpm exec playwright install --only-shell chromium
+          pnpm --filter @agent-native/creative-context exec playwright install --only-shell chromium
 
       - name: Allow the downloaded Chromium sandbox
         uses: ./.github/actions/allow-playwright-sandbox
 
       - name: Run core fast-test shard
         if: matrix.coreShard != ''
-        run: >-
-          pnpm --filter @agent-native/core exec vitest run --dir src
-          --shard=${{ matrix.coreShard }}
-          --exclude "**/*.db.test.ts"
-          --exclude "**/*.integration.spec.ts"
-          --exclude "**/*.integration.test.ts"
-          --exclude "**/*.e2e.spec.ts"
-          --exclude "**/*.e2e.test.ts"
-          --exclude "**/e2e/**"
-          --exclude "**/*.live.spec.ts"
-          --exclude "**/*.live.test.ts"
-          --exclude "**/*.perf.spec.ts"
-          --exclude "**/*.perf.test.ts"
-          --exclude "**/create-e2e.spec.ts"
+        env:
+          CORE_FILES: ${{ toJSON(matrix.coreFiles) }}
+        run: |
+          set -euo pipefail
+          mapfile -t core_test_files < <(
+            node -e 'for (const file of JSON.parse(process.env.CORE_FILES)) console.log(file)'
+          )
+          if ((${#core_test_files[@]} == 0)); then
+            echo "::error::Planner emitted a Core shard with no test files"
+            exit 1
+          fi
+          pnpm --filter @agent-native/core exec vitest run --dir src "${core_test_files[@]}" \
+            --exclude "**/*.db.test.ts" \
+            --exclude "**/*.integration.spec.ts" \
+            --exclude "**/*.integration.test.ts" \
+            --exclude "**/*.e2e.spec.ts" \
+            --exclude "**/*.e2e.test.ts" \
+            --exclude "**/e2e/**" \
+            --exclude "**/*.live.spec.ts" \
+            --exclude "**/*.live.test.ts" \
+            --exclude "**/*.perf.spec.ts" \
+            --exclude "**/*.perf.test.ts" \
+            --exclude "**/create-e2e.spec.ts"
+
+      - name: Upload action conformance measurements
+        if: always() && hashFiles('.tmp/action-conformance/*.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: action-conformance-${{ github.job }}-${{ matrix.lane }}
+          path: .tmp/action-conformance/*.json
+          include-hidden-files: true
+          retention-days: 14
 
       - name: Run package fast tests for lane
         if: matrix.filters != ''
@@ -360,13 +469,13 @@ jobs:
             --exclude "**/create-e2e.spec.ts"
           )
           status=0
-          while IFS=$'\t' read -r name shard; do
+          for i in $(seq 0 $(($(jq length <<<"$PACKAGE_SHARDS") - 1))); do
+            name="$(jq -r ".[$i].name" <<<"$PACKAGE_SHARDS")"
+            shard="$(jq -r ".[$i].shard" <<<"$PACKAGE_SHARDS")"
             echo "::group::$name ($shard)"
             pnpm --filter "$name" run test --shard="$shard" "${excludes[@]}" || status=1
             echo "::endgroup::"
-          done < <(
-            node -e 'for (const { name, shard } of JSON.parse(process.env.PACKAGE_SHARDS)) console.log(name + "\t" + shard)'
-          )
+          done
           exit "$status"
 
       - name: Run isolated Design HTML integrity performance checks
@@ -381,8 +490,8 @@ jobs:
 
   test-targeted:
     name: Fast tests targeted ${{ matrix.lane }}
-    needs: change-scope
-    if: needs.change-scope.outputs.fast_tests == 'true' && needs.change-scope.outputs.full != 'true' && needs.change-scope.outputs.has_tests == 'true'
+    needs: [change-scope, test-plan]
+    if: needs.change-scope.outputs.fast_tests == 'true' && needs.change-scope.outputs.full != 'true' && needs.test-plan.outputs.has_tests == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -390,7 +499,7 @@ jobs:
       VITEST_CONCURRENCY: "100%"
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(needs.change-scope.outputs.lanes_matrix) }}
+      matrix: ${{ fromJSON(needs.test-plan.outputs.lanes_matrix) }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
@@ -401,16 +510,18 @@ jobs:
           restore-dist-cache: "true"
 
       - name: Restore Playwright browser cache
+        id: pw_cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: playwright-${{ runner.os }}-
+          key: playwright-unit-v2-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: playwright-unit-v2-${{ runner.os }}-
 
       - name: Install Playwright Chromium for browser-backed unit tests
+        if: steps.pw_cache.outputs.cache-hit != 'true'
         run: |
-          pnpm exec playwright install --only-shell --force chromium
-          pnpm --filter @agent-native/creative-context exec playwright install --only-shell --force chromium
+          pnpm exec playwright install --only-shell chromium
+          pnpm --filter @agent-native/creative-context exec playwright install --only-shell chromium
 
       - name: Allow the downloaded Chromium sandbox
         uses: ./.github/actions/allow-playwright-sandbox
@@ -418,25 +529,18 @@ jobs:
       - name: Run core fast-test shard
         if: matrix.coreShard != ''
         env:
-          CORE_SHARD: ${{ matrix.coreShard }}
-          CORE_TEST_MODE: ${{ matrix.coreMode }}
-          CORE_TEST_FILES: ${{ needs.change-scope.outputs.core_test_files }}
+          CORE_FILES: ${{ toJSON(matrix.coreFiles) }}
+          CATALOG_CONTRACT_APPS: ${{ needs.test-plan.outputs.catalog_contract_apps }}
         run: |
           set -euo pipefail
-          args=(run --dir src --shard="$CORE_SHARD" --passWithNoTests)
-          if [ "$CORE_TEST_MODE" = changed ]; then
-            core_test_files=()
-            while IFS= read -r -d '' file; do
-              core_test_files+=("$file")
-            done < <(
-              node -e 'for (const file of JSON.parse(process.env.CORE_TEST_FILES)) process.stdout.write(file + "\0")'
-            )
-            if ((${#core_test_files[@]} == 0)); then
-              echo "::error::Planner emitted a changed Core shard with no test files"
-              exit 1
-            fi
-            args+=("${core_test_files[@]}")
+          mapfile -t core_test_files < <(
+            node -e 'for (const file of JSON.parse(process.env.CORE_FILES)) console.log(file)'
+          )
+          if ((${#core_test_files[@]} == 0)); then
+            echo "::error::Planner emitted a Core shard with no test files"
+            exit 1
           fi
+          args=(run --dir src "${core_test_files[@]}")
           args+=(
             --exclude "**/*.db.test.ts"
             --exclude "**/*.integration.spec.ts"
@@ -451,6 +555,15 @@ jobs:
             --exclude "**/create-e2e.spec.ts"
           )
           pnpm --filter @agent-native/core exec vitest "${args[@]}"
+
+      - name: Upload action conformance measurements
+        if: always() && hashFiles('.tmp/action-conformance/*.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: action-conformance-${{ github.job }}-${{ matrix.lane }}
+          path: .tmp/action-conformance/*.json
+          include-hidden-files: true
+          retention-days: 14
 
       - name: Run package fast tests for lane
         if: matrix.filters != ''
@@ -488,14 +601,26 @@ jobs:
             --exclude "**/create-e2e.spec.ts"
           )
           status=0
-          while IFS=$'\t' read -r name shard; do
+          for i in $(seq 0 $(($(jq length <<<"$PACKAGE_SHARDS") - 1))); do
+            name="$(jq -r ".[$i].name" <<<"$PACKAGE_SHARDS")"
+            shard="$(jq -r ".[$i].shard" <<<"$PACKAGE_SHARDS")"
             echo "::group::$name ($shard)"
             pnpm --filter "$name" run test --shard="$shard" "${excludes[@]}" || status=1
             echo "::endgroup::"
-          done < <(
-            node -e 'for (const { name, shard } of JSON.parse(process.env.PACKAGE_SHARDS)) console.log(name + "\t" + shard)'
-          )
+          done
           exit "$status"
+
+      - name: Exercise shared styles in Design
+        if: matrix.lane == 'lane-1' && needs.test-plan.outputs.visual_consumers == 'design-content-slides'
+        run: |
+          pnpm --fail-if-no-match --filter design run test app/components/design/bridge/bridge.guard.spec.ts -t "embeds the current shared part styles"
+          pnpm --fail-if-no-match --filter design run test app/components/layout/DesignSidebarSearch.test.tsx
+
+      - name: Exercise shared styles in Content and Slides
+        if: matrix.lane == 'lane-1' && needs.test-plan.outputs.visual_consumers != ''
+        run: |
+          pnpm --fail-if-no-match --filter content run test app/components/sidebar/DocumentTreeItem.test.tsx
+          pnpm --fail-if-no-match --filter slides run test app/components/layout/Sidebar.test.tsx
 
       - name: Run isolated Design HTML integrity performance checks
         if: >-
@@ -556,6 +681,15 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: playwright-${{ runner.os }}-
+
+      - name: Restore Vite dependency cache
+        timeout-minutes: 3
+        continue-on-error: true
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: templates/design/node_modules/.vite
+          key: vite-design-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'templates/design/package.json', 'templates/design/vite.config.ts') }}
+          restore-keys: vite-design-${{ runner.os }}-
 
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --only-shell chromium
@@ -645,7 +779,7 @@ jobs:
     needs: change-scope
     if: needs.change-scope.outputs.design_canvas_broad_workflows == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ matrix.shard == 'home-system-selection' && 40 || (matrix.shard == 'music-app-workflow' || matrix.shard == 'landing-page-build') && 35 || 30 }}
+    timeout-minutes: ${{ (matrix.shard == 'music-app-workflow' || matrix.shard == 'landing-page-build') && 35 || 30 }}
     strategy:
       fail-fast: false
       matrix:
@@ -667,6 +801,15 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: playwright-${{ runner.os }}-
+
+      - name: Restore Vite dependency cache
+        timeout-minutes: 3
+        continue-on-error: true
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: templates/design/node_modules/.vite
+          key: vite-design-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'templates/design/package.json', 'templates/design/vite.config.ts') }}
+          restore-keys: vite-design-${{ runner.os }}-
 
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --only-shell chromium
@@ -748,15 +891,6 @@ jobs:
             exit 2
           fi
           pnpm exec playwright test "$landing_page_spec" --workers=1 --retries=0 --trace on
-
-      - name: Run Home design-system selection regressions
-        if: matrix.shard == 'home-system-selection'
-        working-directory: templates/design
-        timeout-minutes: 28
-        env:
-          E2E_RUN_ID: design-dnd-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.shard }}
-          E2E_AI_SIDEBAR_LOOPBACK: "1"
-        run: pnpm exec playwright test e2e/home-system-selection.spec.ts --project=home-system-selection --workers=1 --retries=0 --trace on
 
       - name: Run vertical auto-layout held-guide regression
         if: ${{ matrix.shard == 'autolayout-vertical-center-trailing' && contains(fromJSON(needs.change-scope.outputs.design_canvas_e2e_specs), 'templates/design/e2e/autolayout-drag-drop-matrix.spec.ts') }}
@@ -852,6 +986,15 @@ jobs:
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: playwright-${{ runner.os }}-
 
+      - name: Restore Vite dependency cache
+        timeout-minutes: 3
+        continue-on-error: true
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: templates/design/node_modules/.vite
+          key: vite-design-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'templates/design/package.json', 'templates/design/vite.config.ts') }}
+          restore-keys: vite-design-${{ runner.os }}-
+
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --only-shell chromium
 
@@ -877,7 +1020,16 @@ jobs:
           fi
           changed_shard="${{ matrix.shard }}"
           changed_shard="${changed_shard#changed-}"
-          pnpm exec playwright test "${existing_changed_specs[@]}" --workers=1 --fully-parallel --shard="${changed_shard}/${{ strategy.job-total }}" --grep-invert '(a drawn empty Frame refreshes its inspector after auto layout|sizing mode actions survive the selected layer route update)$|vertical center and trailing insertion keep held guides and exact reload geometry$'
+          dedicated_lane_tests='(a drawn empty Frame refreshes its inspector after auto layout|sizing mode actions survive the selected layer route update)$|vertical center and trailing insertion keep held guides and exact reload geometry$'
+          listed_tests_file="$RUNNER_TEMP/design-changed-spec-list.json"
+          shard_tests_file="$RUNNER_TEMP/design-changed-shard-tests.txt"
+          pnpm exec playwright test "${existing_changed_specs[@]}" --list --reporter=json --grep-invert "$dedicated_lane_tests" > "$listed_tests_file"
+          node --experimental-strip-types ../../scripts/playwright-balanced-shard.ts --shard="${changed_shard}/${{ strategy.job-total }}" --durations=../../scripts/design-e2e-test-durations.json < "$listed_tests_file" > "$shard_tests_file"
+          if [[ ! -s "$shard_tests_file" ]]; then
+            echo "Shard ${changed_shard}/${{ strategy.job-total }} has no tests after balancing."
+            exit 0
+          fi
+          pnpm exec playwright test "${existing_changed_specs[@]}" --test-list "$shard_tests_file" --workers=1 --fully-parallel --grep-invert "$dedicated_lane_tests"
 
       - name: Detect retried Design test failures
         id: retry-artifacts
@@ -963,6 +1115,7 @@ jobs:
     needs:
       [
         change-scope,
+        test-plan,
         docs,
         test-rest,
         test-targeted,
@@ -980,7 +1133,8 @@ jobs:
           DOCS_ONLY: ${{ needs.change-scope.outputs.docs_only }}
           CI_FULL: ${{ needs.change-scope.outputs.full }}
           FAST_TESTS: ${{ needs.change-scope.outputs.fast_tests }}
-          HAS_TESTS: ${{ needs.change-scope.outputs.has_tests }}
+          TEST_PLAN_RESULT: ${{ needs.test-plan.result }}
+          HAS_TESTS: ${{ needs.test-plan.outputs.has_tests }}
           DOCS_RESULT: ${{ needs.docs.result }}
           TEST_REST_RESULT: ${{ needs.test-rest.result }}
           TEST_TARGETED_RESULT: ${{ needs.test-targeted.result }}
@@ -1031,6 +1185,10 @@ jobs:
             require_boolean "Fast tests" "$FAST_TESTS"
             require_boolean "docs-only" "$DOCS_ONLY"
 
+            if [[ "$CI_FULL" == "true" || "$FAST_TESTS" == "true" ]] && [[ "$DOCS_ONLY" != "true" ]]; then
+              require_success "Plan fast-test lanes" "$TEST_PLAN_RESULT"
+            fi
+
             if [[ "$PRE_AUTH_REPLAY_E2E" == "true" ]]; then
               require_success "Pre-auth session replay smoke" "$PRE_AUTH_REPLAY_RESULT"
             elif [[ "$PRE_AUTH_REPLAY_E2E" == "false" ]]; then
@@ -1064,7 +1222,7 @@ jobs:
               require_skipped "Docs checks" "$DOCS_RESULT" "ran outside its selected paths"
               if [[ "$CI_FULL" == "true" ]]; then
                 if [[ "$HAS_TESTS" != "true" ]]; then
-                  record_failure "Determine change scope" "full fast-test lanes were selected without test lanes (has_tests=$HAS_TESTS)"
+                  record_failure "Plan fast-test lanes" "full fast-test lanes were selected without test lanes (has_tests=$HAS_TESTS)"
                 fi
                 require_success "Fast tests (test-rest matrix)" "$TEST_REST_RESULT"
                 require_skipped "Fast tests targeted (test-targeted matrix)" "$TEST_TARGETED_RESULT" "ran outside its selected paths"
@@ -1085,7 +1243,7 @@ jobs:
                       success_message="No affected workspace has a test script; targeted fast tests were skipped."
                       ;;
                     *)
-                      record_failure "Determine change scope" "targeted lanes were not planned (has_tests='$HAS_TESTS')"
+                      record_failure "Plan fast-test lanes" "targeted lanes were not planned (has_tests='$HAS_TESTS')"
                       ;;
                   esac
                 fi
@@ -1180,6 +1338,7 @@ jobs:
         run: |
           psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d content_migration_test -c "CREATE DATABASE content_row_mutation_test"
           psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d content_migration_test -c "CREATE DATABASE content_block_action_test"
+          psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d content_migration_test -c "CREATE DATABASE content_navigation_test"
 
       - name: Run Content DB tests
         run: pnpm test:content-db
@@ -1208,15 +1367,22 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           pnpm test:content-db-postgres
+          pnpm --filter content exec vitest run actions/query-content-database-items.navigation.postgres.integration.test.ts
           pnpm --filter content exec vitest --run actions/upsert-database-item-by-key.db.test.ts --config vitest.config.ts
+          pnpm --filter content exec vitest --run actions/patch-database-items.db.test.ts --config vitest.config.ts
           pnpm test:content-db-two-connections
         env:
           CONTENT_MIGRATION_POSTGRES_URL: postgres://postgres@127.0.0.1:5432/content_migration_test
+          CONTENT_NAVIGATION_POSTGRES_URL: postgres://postgres@127.0.0.1:5432/content_navigation_test
+          CONTENT_NAVIGATION_POSTGRES_REQUIRED: "1"
           CONTENT_ROW_MUTATION_POSTGRES_URL: postgres://postgres@127.0.0.1:5432/content_row_mutation_test
           CONTENT_BLOCK_ACTION_POSTGRES_URL: postgres://postgres@127.0.0.1:5432/content_block_action_test
 
-  content-convergence-tests:
-    name: Content convergence
+  # The convergence steps run as three isolated groups in parallel; each group
+  # has its own Postgres, build and server, so no group's pages or flags leak
+  # into another's. The Content convergence job below merges their reports.
+  content-convergence-groups:
+    name: Content convergence (${{ matrix.label }})
     needs: change-scope
     if: needs.change-scope.outputs.content_convergence == 'true'
     runs-on: ubuntu-latest
@@ -1224,6 +1390,16 @@ jobs:
     permissions:
       contents: read
       packages: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: regular-off
+            label: regular, gate off
+          - group: regular-on
+            label: regular, gate on
+          - group: known-loss
+            label: known loss, not blocking
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
@@ -1271,7 +1447,7 @@ jobs:
 
       - name: Run Content two-tab convergence lane
         id: convergence
-        if: ${{ !cancelled() && steps.convergence-build.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.convergence-build.outcome == 'success' && matrix.group == 'regular-off' }}
         working-directory: templates/content
         run: |
           BETTER_AUTH_SECRET="$(openssl rand -hex 32)" pnpm exec playwright test \
@@ -1285,14 +1461,14 @@ jobs:
           CONTENT_BASE_URL: http://127.0.0.1:8090
           CONTENT_LIVE_BODY_GATE: "off"
           CONTENT_CONVERGENCE_BUILD: ${{ github.sha }}
-          CONTENT_CONVERGENCE_REPORT: ${{ runner.temp }}/content-convergence/convergence.jsonl
-          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/content-convergence/gate-off.json
+          CONTENT_CONVERGENCE_REPORT: ${{ runner.temp }}/content-convergence/${{ matrix.group }}/convergence.jsonl
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/content-convergence/${{ matrix.group }}/gate-off.json
           DATABASE_URL: postgres://postgres@127.0.0.1:5432/content_convergence
 
       # Main still loses text in these. They report every run without failing
       # the PR until the fix that drops their @known-loss tag lands.
       - name: Run Content two-tab scenarios main still loses text in
-        if: ${{ !cancelled() && steps.convergence-build.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.convergence-build.outcome == 'success' && matrix.group == 'known-loss' }}
         continue-on-error: true
         working-directory: templates/content
         run: |
@@ -1304,15 +1480,15 @@ jobs:
           CONTENT_BASE_URL: http://127.0.0.1:8090
           CONTENT_LIVE_BODY_GATE: "off"
           CONTENT_CONVERGENCE_BUILD: ${{ github.sha }}
-          CONTENT_CONVERGENCE_REPORT: ${{ runner.temp }}/content-convergence/convergence.jsonl
-          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/content-convergence/gate-off-known-loss.json
+          CONTENT_CONVERGENCE_REPORT: ${{ runner.temp }}/content-convergence/${{ matrix.group }}/convergence.jsonl
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/content-convergence/${{ matrix.group }}/gate-off-known-loss.json
           DATABASE_URL: postgres://postgres@127.0.0.1:5432/content_convergence
 
       # The same scenarios on pages switched to the live-body writer (decision
       # D2). Each one skips, with its reason, until the build has the writer
       # flag and the per-page switch; a skip is reported, never counted a pass.
       - name: Run Content two-tab convergence lane with the live-body gate on
-        if: ${{ !cancelled() && steps.convergence-build.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.convergence-build.outcome == 'success' && matrix.group == 'regular-on' }}
         working-directory: templates/content
         run: |
           BETTER_AUTH_SECRET="$(openssl rand -hex 32)" pnpm exec playwright test \
@@ -1325,12 +1501,12 @@ jobs:
           CONTENT_E2E_EMAIL: e2e+autoz-live-body-gate@content.test
           AGENT_NATIVE_FEATURE_FLAG_ADMIN_EMAILS: e2e+autoz-live-body-gate@content.test
           CONTENT_CONVERGENCE_BUILD: ${{ github.sha }}
-          CONTENT_CONVERGENCE_REPORT: ${{ runner.temp }}/content-convergence/convergence.jsonl
-          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/content-convergence/gate-on.json
+          CONTENT_CONVERGENCE_REPORT: ${{ runner.temp }}/content-convergence/${{ matrix.group }}/convergence.jsonl
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/content-convergence/${{ matrix.group }}/gate-on.json
           DATABASE_URL: postgres://postgres@127.0.0.1:5432/content_convergence
 
       - name: Run Content two-tab scenarios main still loses text in, with the live-body gate on
-        if: ${{ !cancelled() && steps.convergence-build.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.convergence-build.outcome == 'success' && matrix.group == 'known-loss' }}
         continue-on-error: true
         working-directory: templates/content
         run: |
@@ -1344,14 +1520,14 @@ jobs:
           CONTENT_E2E_EMAIL: e2e+autoz-live-body-gate@content.test
           AGENT_NATIVE_FEATURE_FLAG_ADMIN_EMAILS: e2e+autoz-live-body-gate@content.test
           CONTENT_CONVERGENCE_BUILD: ${{ github.sha }}
-          CONTENT_CONVERGENCE_REPORT: ${{ runner.temp }}/content-convergence/convergence.jsonl
-          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/content-convergence/gate-on-known-loss.json
+          CONTENT_CONVERGENCE_REPORT: ${{ runner.temp }}/content-convergence/${{ matrix.group }}/convergence.jsonl
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/content-convergence/${{ matrix.group }}/gate-on-known-loss.json
           DATABASE_URL: postgres://postgres@127.0.0.1:5432/content_convergence
 
       # The stored-form acceptance checks (SF-02 to SF-12), on both sides of
       # the gate. Each creates its own pages, so two workers share the server.
       - name: Run Content stored-form acceptance checks
-        if: ${{ !cancelled() && steps.convergence-build.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.convergence-build.outcome == 'success' && matrix.group == 'regular-off' }}
         working-directory: templates/content
         run: |
           BETTER_AUTH_SECRET="$(openssl rand -hex 32)" pnpm exec playwright test \
@@ -1361,11 +1537,11 @@ jobs:
           CONTENT_E2E_SERVE_BUILD: "1"
           CONTENT_BASE_URL: http://127.0.0.1:8090
           CONTENT_LIVE_BODY_GATE: "off"
-          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/content-convergence/stored-form-gate-off.json
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/content-convergence/${{ matrix.group }}/stored-form-gate-off.json
           DATABASE_URL: postgres://postgres@127.0.0.1:5432/content_convergence
 
       - name: Run Content stored-form checks main still fails
-        if: ${{ !cancelled() && steps.convergence-build.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.convergence-build.outcome == 'success' && matrix.group == 'known-loss' }}
         continue-on-error: true
         working-directory: templates/content
         run: |
@@ -1376,11 +1552,11 @@ jobs:
           CONTENT_E2E_SERVE_BUILD: "1"
           CONTENT_BASE_URL: http://127.0.0.1:8090
           CONTENT_LIVE_BODY_GATE: "off"
-          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/content-convergence/stored-form-gate-off-known-loss.json
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/content-convergence/${{ matrix.group }}/stored-form-gate-off-known-loss.json
           DATABASE_URL: postgres://postgres@127.0.0.1:5432/content_convergence
 
       - name: Run Content stored-form acceptance checks with the live-body gate on
-        if: ${{ !cancelled() && steps.convergence-build.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.convergence-build.outcome == 'success' && matrix.group == 'regular-on' }}
         working-directory: templates/content
         run: |
           BETTER_AUTH_SECRET="$(openssl rand -hex 32)" pnpm exec playwright test \
@@ -1392,11 +1568,11 @@ jobs:
           CONTENT_LIVE_BODY_GATE: "on"
           CONTENT_E2E_EMAIL: e2e+autoz-live-body-gate@content.test
           AGENT_NATIVE_FEATURE_FLAG_ADMIN_EMAILS: e2e+autoz-live-body-gate@content.test,e2e+autoz-live-body-gate-landing@content.test
-          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/content-convergence/stored-form-gate-on.json
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/content-convergence/${{ matrix.group }}/stored-form-gate-on.json
           DATABASE_URL: postgres://postgres@127.0.0.1:5432/content_convergence
 
       - name: Run Content stored-form checks main still fails, with the live-body gate on
-        if: ${{ !cancelled() && steps.convergence-build.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.convergence-build.outcome == 'success' && matrix.group == 'known-loss' }}
         continue-on-error: true
         working-directory: templates/content
         run: |
@@ -1409,33 +1585,191 @@ jobs:
           CONTENT_LIVE_BODY_GATE: "on"
           CONTENT_E2E_EMAIL: e2e+autoz-live-body-gate@content.test
           AGENT_NATIVE_FEATURE_FLAG_ADMIN_EMAILS: e2e+autoz-live-body-gate@content.test,e2e+autoz-live-body-gate-landing@content.test
-          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/content-convergence/stored-form-gate-on-known-loss.json
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/content-convergence/${{ matrix.group }}/stored-form-gate-on-known-loss.json
           DATABASE_URL: postgres://postgres@127.0.0.1:5432/content_convergence
 
+      - name: Collect the group's Playwright output
+        if: ${{ always() }}
+        env:
+          GROUP_DIR: ${{ runner.temp }}/content-convergence/${{ matrix.group }}
+        run: |
+          mkdir -p "$GROUP_DIR"
+          if [ -d templates/content/test-results ]; then
+            cp -R templates/content/test-results "$GROUP_DIR/test-results"
+          fi
+
+      - name: Upload Content convergence group report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: content-convergence-${{ matrix.group }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/content-convergence/
+          if-no-files-found: error
+          retention-days: 14
+
+  content-convergence-tests:
+    name: Content convergence
+    needs: [change-scope, content-convergence-groups]
+    if: ${{ !cancelled() && needs.change-scope.outputs.content_convergence == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+          sparse-checkout: templates/content/e2e
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      # Absent artifacts are reported by the merge step, group by group.
+      - name: Download Content convergence group reports
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: content-convergence-*-attempt-*
+          path: .tmp/content-convergence-groups
+          merge-multiple: false
+
+      # Earlier attempts' artifacts stay downloadable, so the run's job list,
+      # not the newest artifact, names the attempt whose report counts. A rerun
+      # of failed jobs copies each job it does not rerun into the new attempt,
+      # with the new run_attempt but the original started_at; that copy never
+      # uploaded anything. So the job with the latest start time ran the group,
+      # and among equal start times the lowest attempt is the one that ran it.
+      # A page that fails mid-pagination would leave a list that can miss the
+      # newest attempts, so only a complete list reaches the merge. Keep
+      # per_page=25 because GitHub's jobs endpoint returns HTTP 502 on
+      # per_page=100 once a full run accumulates multiple attempts.
+      - name: Read the attempt that last ran each group
+        id: jobs
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOBS_FILE: .tmp/content-convergence-jobs.tsv
+        run: |
+          mkdir -p .tmp
+          for attempt in 1 2 3 4; do
+            if gh api --paginate \
+              "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?filter=all&per_page=25" \
+              --jq '.jobs[] | select(.name | startswith("Content convergence (")) | [.name, .run_attempt, (.started_at // ""), (.conclusion // "none")] | @tsv' \
+              > "$JOBS_FILE.partial" 2> "$JOBS_FILE.err"; then
+              mv "$JOBS_FILE.partial" "$JOBS_FILE"
+              exit 0
+            fi
+            cat "$JOBS_FILE.err" >&2
+            if [ "$attempt" -lt 4 ] && grep -qE 'HTTP 5[0-9]{2}' "$JOBS_FILE.err"; then
+              sleep $((attempt * 5))
+              continue
+            fi
+            exit 1
+          done
+
+      - name: Merge Content convergence group reports
+        id: merge
+        env:
+          JOBS_FILE: .tmp/content-convergence-jobs.tsv
+          GROUPS_DIR: .tmp/content-convergence-groups
+          REPORT_DIR: .tmp/content-convergence
+        run: |
+          mkdir -p "$REPORT_DIR"
+          : > "$REPORT_DIR/convergence.jsonl"
+          failed=""
+          {
+            echo "## Content convergence groups"
+            echo ""
+            echo "| Group | Attempt | Result |"
+            echo "| --- | --: | --- |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          for entry in "regular-off:regular, gate off" "regular-on:regular, gate on" "known-loss:known loss, not blocking"; do
+            group="${entry%%:*}"
+            # A newest attempt that never started has no start time to compare,
+            # so it must not let an older attempt's start time win.
+            latest="$(awk -F '\t' -v name="Content convergence (${entry#*:})" '
+              $1 != name { next }
+              { a = $2 + 0 }
+              a > maxAttempt { maxAttempt = a; maxStart = $3 }
+              !seen || $3 > start || ($3 == start && a < attempt) { seen = 1; start = $3; attempt = a; result = $4 }
+              END {
+                if (!seen) exit
+                if (maxStart == "") print maxAttempt, "not started"
+                else print attempt, result
+              }' "$JOBS_FILE" 2>/dev/null || true)"
+            attempt="${latest%% *}"
+            result="${latest#* }"
+            src="$GROUPS_DIR/content-convergence-$group-attempt-$attempt/$group"
+            if [ -z "$latest" ]; then
+              attempt="none"
+              result="no job found"
+            elif [ ! -d "$src" ]; then
+              result="$result, report missing"
+            else
+              if [ -f "$src/convergence.jsonl" ]; then
+                cat "$src/convergence.jsonl" >> "$REPORT_DIR/convergence.jsonl"
+              fi
+              for report in "$src"/*.json; do
+                [ -f "$report" ] && cp "$report" "$REPORT_DIR/"
+              done
+            fi
+            echo "| $group | $attempt | $result |" >> "$GITHUB_STEP_SUMMARY"
+            case "$group:$result" in
+              known-loss:*|*:success) ;;
+              *) failed="$failed $group" ;;
+            esac
+          done
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          [ -s "$REPORT_DIR/convergence.jsonl" ] || rm "$REPORT_DIR/convergence.jsonl"
+          echo "failed=${failed# }" >> "$GITHUB_OUTPUT"
+
       - name: Summarize Content two-tab convergence
-        if: ${{ !cancelled() && steps.convergence-build.outcome == 'success' }}
+        if: ${{ !cancelled() }}
         working-directory: templates/content
+        env:
+          REPORT_DIR: ${{ github.workspace }}/.tmp/content-convergence
         run: >-
           node --experimental-strip-types e2e/convergence-summary.ts
-          "$RUNNER_TEMP/content-convergence/convergence.jsonl"
-          "$RUNNER_TEMP/content-convergence/gate-off.json"
-          "$RUNNER_TEMP/content-convergence/gate-off-known-loss.json"
-          "$RUNNER_TEMP/content-convergence/gate-on.json"
-          "$RUNNER_TEMP/content-convergence/gate-on-known-loss.json"
-          "$RUNNER_TEMP/content-convergence/stored-form-gate-off.json"
-          "$RUNNER_TEMP/content-convergence/stored-form-gate-off-known-loss.json"
-          "$RUNNER_TEMP/content-convergence/stored-form-gate-on.json"
-          "$RUNNER_TEMP/content-convergence/stored-form-gate-on-known-loss.json"
+          "$REPORT_DIR/convergence.jsonl"
+          --required "$REPORT_DIR/gate-off.json"
+          "$REPORT_DIR/gate-off-known-loss.json"
+          --required "$REPORT_DIR/gate-on.json"
+          "$REPORT_DIR/gate-on-known-loss.json"
+          --required "$REPORT_DIR/stored-form-gate-off.json"
+          "$REPORT_DIR/stored-form-gate-off-known-loss.json"
+          --required "$REPORT_DIR/stored-form-gate-on.json"
+          "$REPORT_DIR/stored-form-gate-on-known-loss.json"
           >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Require the regular groups to pass
+        if: ${{ !cancelled() }}
+        env:
+          JOBS_OUTCOME: ${{ steps.jobs.outcome }}
+          MERGE_OUTCOME: ${{ steps.merge.outcome }}
+          FAILED_GROUPS: ${{ steps.merge.outputs.failed }}
+        run: |
+          if [ "$JOBS_OUTCOME" != "success" ]; then
+            echo "::error::The run's job list could not be read in full, so no group's latest attempt is known"
+            exit 1
+          fi
+          if [ "$MERGE_OUTCOME" != "success" ]; then
+            echo "::error::The group reports could not be merged"
+            exit 1
+          fi
+          if [ -n "$FAILED_GROUPS" ]; then
+            echo "::error::Content convergence groups did not pass: $FAILED_GROUPS"
+            exit 1
+          fi
+
       - name: Upload Content two-tab convergence report
-        if: ${{ !cancelled() && steps.convergence-build.outcome == 'success' }}
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: content-convergence-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/content-convergence/
-            templates/content/test-results/
+          path: .tmp/content-convergence/
           if-no-files-found: warn
           retention-days: 14
 
@@ -1645,12 +1979,43 @@ jobs:
           pnpm exec tsx scripts/edit-fidelity/run.ts --text-surface-qa
           ${{ matrix.browser == 'webkit' && '--browser webkit' || '' }}
 
+  storybook-tests:
+    name: Storybook story tests
+    needs: change-scope
+    if: needs.change-scope.outputs.storybook_tests == 'true'
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/storybook-tests.yml
+    secrets:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      STORYBOOK_NETLIFY_SITE_ID: ${{ secrets.STORYBOOK_NETLIFY_SITE_ID }}
+
   brain-evals:
     name: Brain evals
     needs: change-scope
     if: needs.change-scope.outputs.brain_evals == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: read
+    services:
+      postgres:
+        image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
+        credentials:
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          POSTGRES_DB: brain_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d brain_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
@@ -1667,10 +2032,17 @@ jobs:
         if: ${{ !cancelled() }}
         run: pnpm test:brain-privacy-evals
 
+      - name: Run Brain PostgreSQL write and locking tests
+        if: ${{ !cancelled() }}
+        run: pnpm --filter brain test:db-postgres
+        env:
+          BRAIN_POSTGRES_URL: postgres://postgres@127.0.0.1:5432/brain_test
+          BRAIN_POSTGRES_REQUIRED: "1"
+
   build:
     name: Build artifacts
     needs: change-scope
-    if: needs.change-scope.result == 'success' && (needs.change-scope.outputs.docs_only == 'true' || needs.change-scope.outputs.build == 'true')
+    if: needs.change-scope.result == 'success' && needs.change-scope.outputs.build == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -1716,13 +2088,31 @@ jobs:
           CI_WORKSPACE_FILTERS: ${{ needs.change-scope.outputs.workspace_filters }}
         run: node --experimental-strip-types scripts/ci-build-workspaces.ts
 
+  docs-build:
+    name: Build docs site
+    needs: change-scope
+    if: needs.change-scope.result == 'success' && needs.change-scope.outputs.docs_only == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pnpm
+        with:
+          restore-dist-cache: "true"
+
+      - name: Generate isolated build auth secret
+        run: echo "BETTER_AUTH_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+
       - name: Build docs site
-        if: needs.change-scope.outputs.docs_only == 'true'
         run: pnpm --filter @agent-native/docs build
 
   build-gate:
     name: Build
-    needs: [change-scope, build, typecheck, guards]
+    needs: [change-scope, build, docs-build, typecheck, guards, storybook-tests]
+    permissions: {}
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -1731,12 +2121,16 @@ jobs:
         env:
           CHANGE_SCOPE_RESULT: ${{ needs.change-scope.result }}
           DOCS_ONLY: ${{ needs.change-scope.outputs.docs_only }}
+          DOCS_BUILD_RESULT: ${{ needs.docs-build.result }}
           BUILD_REQUIRED: ${{ needs.change-scope.outputs.build }}
           BUILD_RESULT: ${{ needs.build.result }}
           TYPECHECK_REQUIRED: ${{ needs.change-scope.outputs.typecheck }}
+          CHANGELOG_ONLY: ${{ needs.change-scope.outputs.changelog_only }}
           TYPECHECK_RESULT: ${{ needs.typecheck.result }}
           GUARDS_REQUIRED: ${{ needs.change-scope.outputs.guards }}
           GUARDS_RESULT: ${{ needs.guards.result }}
+          EDITOR_REVIEW_REQUIRED: ${{ needs.change-scope.outputs.storybook_tests }}
+          EDITOR_REVIEW_CHANGES: ${{ needs.storybook-tests.outputs.editor-changes }}
         run: |
           set -euo pipefail
 
@@ -1773,15 +2167,26 @@ jobs:
           require_selector "Docs build" "$DOCS_ONLY" || status=1
           require_selector "Build artifacts" "$BUILD_REQUIRED" || status=1
           require_selector "Typecheck" "$TYPECHECK_REQUIRED" || status=1
+          require_selector "Changelog-only" "$CHANGELOG_ONLY" || status=1
           require_selector "Security guards" "$GUARDS_REQUIRED" || status=1
 
-          build_selected=false
-          if [[ "$DOCS_ONLY" == "true" || "$BUILD_REQUIRED" == "true" ]]; then
-            build_selected=true
+          require_result "Docs build" "$DOCS_ONLY" "$DOCS_BUILD_RESULT" || status=1
+          require_result "Build artifacts" "$BUILD_REQUIRED" "$BUILD_RESULT" || status=1
+          typecheck_selected=false
+          if [[ "$TYPECHECK_REQUIRED" == "true" || ( "$TYPECHECK_REQUIRED" == "false" && "$CHANGELOG_ONLY" == "true" ) ]]; then
+            typecheck_selected=true
           fi
-          require_result "Build artifacts" "$build_selected" "$BUILD_RESULT" || status=1
-          require_result "Typecheck" "$TYPECHECK_REQUIRED" "$TYPECHECK_RESULT" || status=1
+          require_result "Typecheck" "$typecheck_selected" "$TYPECHECK_RESULT" || status=1
           require_result "Security guards" "$GUARDS_REQUIRED" "$GUARDS_RESULT" || status=1
+          require_selector "Editor workflows" "$EDITOR_REVIEW_REQUIRED" || status=1
+          if [[ "$EDITOR_REVIEW_REQUIRED" == true ]]; then
+            if [[ "$EDITOR_REVIEW_CHANGES" =~ ^(0|[1-9][0-9]*)$ ]]; then
+              echo "Editor workflows passed. New or changed captures in the editor-review artifact: $EDITOR_REVIEW_CHANGES"
+            else
+              echo "::error::Missing editor workflow evidence. Check the Storybook job."
+              status=1
+            fi
+          fi
           exit "$status"
 
   neon-query-budget:
@@ -2051,12 +2456,14 @@ jobs:
         with:
           install: no-scripts
 
-      - name: Build recap CLI, AgentKit, core, OTel, Toolkit, and creative context
+      - name: Build Actions, recap CLI, AgentKit, core, OTel, Toolkit, and creative context
         run: |
+          pnpm --filter @agent-native/actions build
           pnpm --filter @agent-native/recap-cli build
           pnpm --filter @agent-native/agentkit build
           pnpm --filter @agent-native/core build
           pnpm --filter @agent-native/otel build
+          pnpm --filter @agent-native/design-system build
           pnpm --filter @agent-native/toolkit build
           pnpm --filter @agent-native/creative-context build
 
@@ -2110,16 +2517,22 @@ jobs:
         with:
           install: no-scripts
 
-      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: "21"
+
+      - name: Compute TLA+ tool cache key
+        id: tla-tools
+        run: >-
+          node -e 'const m = JSON.parse(require("node:fs").readFileSync("verification/execution-lease/manifest.json", "utf8"));
+          console.log("key=" + m.tlaTools.version + "-" + m.tlaTools.sha256.slice(0, 16));' >> "$GITHUB_OUTPUT"
 
       - name: Restore TLA+ tools
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .tmp/tla
-          key: tla2tools-${{ hashFiles('verification/execution-lease/manifest.json') }}
+          key: tla2tools-${{ steps.tla-tools.outputs.key }}
 
       - name: Model-check the execution lease
         run: pnpm verify:execution-lease
@@ -2137,7 +2550,11 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
+          filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
+
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "24"
@@ -2161,11 +2578,15 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
+          filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
+
       - uses: ./.github/actions/setup-pnpm
         with:
           restore-dist-cache: "true"
-      - name: Run owned mutants with the complete original test scope
+      - name: Run this worker's mutants against every spec selected for their files
         env:
           GITHUB_BASE_REF: ${{ github.base_ref }}
         run: pnpm mutation:changed --shard '${{ matrix.index }}' '${{ matrix.count }}'
@@ -2204,7 +2625,11 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
+          filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
+
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "24"
@@ -2231,56 +2656,100 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
+          filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
 
       - uses: ./.github/actions/setup-pnpm
         with:
           install: no-scripts
+          restore-dist-cache: "true"
 
       - name: Test production deploy concurrency guard
+        if: needs.change-scope.outputs.full == 'true'
         run: pnpm test:netlify-prebuilt-workflow
 
       - name: Test serverless function size baseline guard
+        if: needs.change-scope.outputs.full == 'true'
         run: pnpm test:function-size-baseline
 
       - name: Test AgentKit stream ownership guard
+        if: needs.change-scope.outputs.full == 'true'
         run: pnpm test:agentkit-stream-ownership
 
       - name: Test untracked-imports guard
+        if: needs.change-scope.outputs.full == 'true'
         run: pnpm test:no-untracked-imports
 
       - name: Test deferred server counts guard
+        if: needs.change-scope.outputs.full == 'true'
         run: pnpm test:no-deferred-server-counts
 
       - name: Test mobile build path guard
+        if: needs.change-scope.outputs.full == 'true'
         run: pnpm test:mobile-build-paths
 
       - name: Test bare pnpm spawn guard
+        if: needs.change-scope.outputs.full == 'true'
         run: pnpm test:no-bare-pnpm-spawn
 
+      - name: Test recursive copy links guard
+        if: needs.change-scope.outputs.full == 'true'
+        run: pnpm test:recursive-copy-links
+
       - name: Test single S3 signer guard
+        if: needs.change-scope.outputs.full == 'true'
         run: pnpm test:single-s3-signer
 
       - name: Test source-reading tests guard
+        if: needs.change-scope.outputs.full == 'true'
         run: pnpm test:no-source-reading-tests
 
       - name: Test legacy MCP hint baseline guard
+        if: needs.change-scope.outputs.full == 'true'
         run: pnpm test:no-new-legacy-mcp-hints
 
+      - name: Test DB tool scoping guard
+        if: needs.change-scope.outputs.full == 'true'
+        run: pnpm test:db-tool-scoping
+
+      - name: Test MCP parity baseline guard
+        if: needs.change-scope.outputs.full == 'true'
+        run: pnpm test:no-new-mcp-parity-gaps
+
+      - name: Test read app view baseline guard
+        if: needs.change-scope.outputs.full == 'true'
+        run: pnpm test:no-new-read-app-views
+
+      - name: Test blocker-safe module names guard
+        if: needs.change-scope.outputs.full == 'true'
+        run: pnpm test:blocker-safe-module-names
+
       - name: Test strictness ratchet guards
+        if: needs.change-scope.outputs.full == 'true'
         run: pnpm test:strictness-guards
 
       - name: Test Neon transfer alert and offline backtest
+        if: needs.change-scope.outputs.full == 'true'
         run: pnpm test:neon-transfer-alert
 
+      - name: Test model drift comparison
+        if: needs.change-scope.outputs.full == 'true'
+        run: pnpm test:model-drift
+
       - name: Build packages for source-backed guards
-        run: |
-          pnpm --filter @agent-native/recap-cli build
-          pnpm --filter @agent-native/agentkit build
-          pnpm --filter @agent-native/core build
-          pnpm --filter @agent-native/toolkit build
-          pnpm --filter @agent-native/creative-context build
-          pnpm --filter @agent-native/otel build
+        run: >-
+          pnpm
+          --filter @agent-native/actions
+          --filter @agent-native/recap-cli
+          --filter @agent-native/agentkit
+          --filter @agent-native/core
+          --filter @agent-native/design-system
+          --filter @agent-native/toolkit
+          --filter @agent-native/creative-context
+          --filter @agent-native/otel
+          build
 
       - name: Test unbounded read guards
         run: >-
@@ -2288,6 +2757,23 @@ jobs:
           scripts/guard-no-unbounded-table-reads.test.ts
           scripts/guard-no-unscoped-queries.test.ts
           scripts/guard-no-heavy-dashboard-list-reads.test.ts
+
+      - name: Test live QA sign-in guards
+        run: node --test e2e/labs/qa-sign-in-selectors.test.ts e2e/labs/qa-email-link.test.ts e2e/labs/qa-read-only.test.ts e2e/labs/labs-qa-users.test.ts
+
+      - name: Restore fast-guards Rust binary cache
+        id: fast-guards-cache
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: tools/fast-guards/target/release/fast-guards
+          key: fast-guards-${{ runner.os }}-${{ hashFiles('tools/fast-guards/Cargo.toml', 'tools/fast-guards/Cargo.lock', 'tools/fast-guards/src/**') }}
+
+      - name: Build fast-guards Rust binary
+        if: steps.fast-guards-cache.outputs.cache-hit != 'true'
+        run: cargo build --release --manifest-path tools/fast-guards/Cargo.toml
+
+      - name: Test fast-guards parity
+        run: node --import tsx --test scripts/fast-guards.test.ts
 
       - name: Run security guards
         env:
@@ -2305,34 +2791,26 @@ jobs:
         if: ${{ !cancelled() && needs.change-scope.outputs.script_tests != '[]' && needs.change-scope.outputs.script_tests != '' }}
         env:
           SCRIPT_TESTS: ${{ needs.change-scope.outputs.script_tests }}
-        run: |
-          set -euo pipefail
-          node_tests=()
-          vitest_tests=()
-          while IFS= read -r file; do
-            if grep -q -E "from ['\"]vitest['\"]" "$file"; then
-              vitest_tests+=("$file")
-            else
-              node_tests+=("$file")
-            fi
-          done < <(node -e 'for (const file of JSON.parse(process.env.SCRIPT_TESTS)) console.log(file)')
-          status=0
-          if ((${#node_tests[@]} > 0)); then
-            pnpm exec tsx --test "${node_tests[@]}" || status=1
-          fi
-          if ((${#vitest_tests[@]} > 0)); then
-            pnpm exec vitest run "${vitest_tests[@]}" || status=1
-          fi
-          exit "$status"
+        run: node --experimental-strip-types scripts/ci-run-script-tests.ts
 
       # Source-only template checks: no DB, browser, network, or secrets.
       - name: Template route matrix (fails on drift)
         if: ${{ !cancelled() && needs.change-scope.outputs.qa_static == 'true' }}
-        run: pnpm qa:template-routes
+        env:
+          QA_STATIC_APPS: ${{ needs.change-scope.outputs.qa_static_apps }}
+        run: |
+          set -euo pipefail
+          mapfile -t apps < <(jq -r '.[]' <<< "${QA_STATIC_APPS:-[]}")
+          pnpm qa:template-routes "${apps[@]}"
 
       - name: Template action audit (advisory)
         if: ${{ !cancelled() && needs.change-scope.outputs.qa_static == 'true' }}
-        run: pnpm actions:audit
+        env:
+          QA_STATIC_APPS: ${{ needs.change-scope.outputs.qa_static_apps }}
+        run: |
+          set -euo pipefail
+          mapfile -t apps < <(jq -r '.[]' <<< "${QA_STATIC_APPS:-[]}")
+          pnpm actions:audit "${apps[@]}"
 
   standalone-chat:
     name: Generate + run standalone Chat

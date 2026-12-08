@@ -14,6 +14,7 @@ import {
   appPath,
   frameworkRoutePrefix,
 } from "@agent-native/core/client/api-path";
+import { commercialSurfacesHidden } from "@agent-native/core/client/app-config";
 import {
   readClientAppState,
   setClientAppState,
@@ -24,12 +25,14 @@ import {
   isTrustedFrameMessage,
   tryDelegateBuildRequestToBuilder,
 } from "@agent-native/core/client/host";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import { useOrg } from "@agent-native/core/client/org";
 import {
   isMcpIntegrationCatalogAvailable,
   useCreateMcpServer,
 } from "@agent-native/core/client/resources";
+import { buildSettingsRoute } from "@agent-native/core/navigation";
 import {
   FRAMEWORK_INTERNAL_ROUTE_PREFIX,
   matchesPathPrefix,
@@ -41,15 +44,15 @@ import {
   type ComposerRuntimeAdapters,
 } from "@agent-native/toolkit/composer/runtime-adapters";
 import { useMemo, type ReactNode } from "react";
+import { Link } from "react-router";
 
-import { McpIntegrationDialogDeferred } from "../../resources/index.js";
-import {
-  BuilderConnectPopover as DeferredBuilderConnectPopover,
-  useBuilderConnectFlow,
-} from "../../settings/index.js";
+import { McpIntegrationDialogDeferred } from "../../resources/McpIntegrationDialogDeferred.js";
+import { DeferredBuilderConnectPopover } from "../../settings/deferred-builder-connect-popover.js";
+import { useBuilderConnectFlow } from "../../settings/useBuilderStatus.js";
 import { BuilderSetupCard, BuilderSetupContent } from "../chat/run-recovery.js";
 import { AssistantUiStaleIndexErrorBoundary } from "./assistant-ui-recovery.js";
 import { coreComposerModelAdapters } from "./model-runtime-adapters.js";
+import { useWorkspaceComposerMenu } from "./use-workspace-composer-menu.js";
 
 const REALTIME_VOICE_REQUEST_SOURCE = "realtime-voice";
 
@@ -78,15 +81,33 @@ function subscribeSidebarState(
 
 type CoreComposerRuntimeAdapters = Omit<ComposerRuntimeAdapters, "translate">;
 
+function ProviderSettingsLink() {
+  const t = useT();
+  return (
+    <Link
+      to={buildSettingsRoute("model")}
+      className="font-medium underline underline-offset-2"
+    >
+      {t("agentChat.common.settings")}
+    </Link>
+  );
+}
+
+function useComposerHostChat(): boolean {
+  return useHostChat() !== null;
+}
+
 export const coreComposerAdapters: CoreComposerRuntimeAdapters = {
   resolvePath: resolveComposerPath,
   models: {
     ...coreComposerModelAdapters,
     BuilderSetupCard,
     BuilderSetupContent,
+    ProviderSettingsLink,
   },
   agentChat: {
     sendToAgentChat,
+    useHostChat: useComposerHostChat,
     setContextItem: setAgentChatContextItem,
     requestThreadOpen: requestAgentChatThreadOpen,
     formatContextItems: (items) =>
@@ -97,11 +118,13 @@ export const coreComposerAdapters: CoreComposerRuntimeAdapters = {
   builder: {
     useConnectFlow: useBuilderConnectFlow,
     BuilderConnectPopover: DeferredBuilderConnectPopover,
+    creditsOffered: () => !commercialSurfacesHidden(),
     tryDelegateBuildRequest: tryDelegateBuildRequestToBuilder,
     isTrustedBuilderMessage,
     isTrustedFrameMessage,
   },
   resources: {
+    useWorkspaceMenu: useWorkspaceComposerMenu,
     useOrg,
     isMcpIntegrationAvailable: isMcpIntegrationCatalogAvailable,
     useCreateMcpServer,

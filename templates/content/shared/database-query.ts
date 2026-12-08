@@ -11,6 +11,7 @@ import {
   documentPropertyDateKey,
   documentPropertyDatePart,
   formulaValueText,
+  readContentFormResponse,
   type DocumentPropertyType,
 } from "./properties.js";
 
@@ -57,6 +58,7 @@ const FILTER_OPERATORS_BY_TYPE: Partial<
   id: TEXT_FILTER_OPERATORS,
   created_by: TEXT_FILTER_OPERATORS,
   last_edited_by: TEXT_FILTER_OPERATORS,
+  form_response: OPTION_FILTER_OPERATORS,
   checkbox: ["is_checked", "is_unchecked"],
   select: OPTION_FILTER_OPERATORS,
   status: OPTION_FILTER_OPERATORS,
@@ -704,15 +706,67 @@ function addMonths(day: string, months: number) {
   return target.toISOString().slice(0, 10);
 }
 
+/**
+ * The order an ascending sort puts a property's values in, which the sort
+ * controls name each direction after ("A → Z", "Old → new"). It follows
+ * `itemSortValue`: text and option names sort alphabetically with digit runs
+ * compared as numbers ("Step 2" before "Step 10"), numbers by value, ISO dates
+ * by time, and checkboxes unchecked first. "other" covers values with no
+ * order a person would name: a formula can return text, a number or a date,
+ * and relations and files sort by stored IDs and links.
+ */
+export type ContentDatabaseSortOrder =
+  | "text"
+  | "number"
+  | "date"
+  | "checkbox"
+  | "other";
+
+const SORT_ORDER_BY_TYPE = {
+  text: "text",
+  number: "number",
+  select: "text",
+  multi_select: "text",
+  status: "text",
+  date: "date",
+  person: "text",
+  place: "text",
+  files_media: "other",
+  checkbox: "checkbox",
+  url: "text",
+  email: "text",
+  phone: "text",
+  relation: "other",
+  blocks: "text",
+  formula: "other",
+  rollup: "number",
+  id: "number",
+  created_time: "date",
+  created_by: "text",
+  last_edited_time: "date",
+  last_edited_by: "text",
+  form_response: "text",
+} as const satisfies Record<DocumentPropertyType, ContentDatabaseSortOrder>;
+
+/** How a sort orders a column: the title sorts as text, and a missing type as "other". */
+export function contentDatabaseSortOrder(
+  key: string,
+  type: DocumentPropertyType | null | undefined,
+): ContentDatabaseSortOrder {
+  if (key === "name") return "text";
+  return type ? SORT_ORDER_BY_TYPE[type] : "other";
+}
+
 export function applyContentDatabaseTableQuery(
   items: ContentDatabaseItem[],
   properties: DocumentProperty[],
   query: ContentDatabaseTableQuery,
   options: {
     /** The caller's time zone; defaults to this machine's. */
-    timeZone?: string;
+    timeZone?: string | undefined;
     /** The day relative date filters count from; defaults to today in `timeZone`. */
     today?: string;
+    viewerEmail?: string | null | undefined;
   } = {},
 ) {
   const search = query.search.trim().toLowerCase();
@@ -750,7 +804,14 @@ export function applyContentDatabaseTableQuery(
     ? searched.filter((item) =>
         reduceContentDatabaseFilterTree(
           filterTree,
-          (filter) => itemMatchesFilter(item, properties, filter, dateMatches),
+          (filter) =>
+            itemMatchesFilter(
+              item,
+              properties,
+              filter,
+              dateMatches,
+              options.viewerEmail,
+            ),
           combineMatches,
         ),
       )
@@ -1001,6 +1062,7 @@ function itemMatchesFilter(
     current: string,
     filter: ContentDatabaseDateComparisonFilter,
   ) => boolean,
+  viewerEmail: string | null | undefined,
 ) {
   const value = itemFilterValue(item, properties, filter.key);
   const property = itemFilterProperty(item, properties, filter.key);
@@ -1032,16 +1094,20 @@ function itemMatchesFilter(
     properties,
     filter.key,
   ).map((candidate) => candidate.trim().toLowerCase());
-  const selectedValues = selectedFilterValues(filter.value).map((candidate) =>
-    candidate.trim().toLowerCase(),
-  );
+  const selectedValues =
+    property?.definition.type === "person"
+      ? contentDatabasePersonFilterValues(filter.value, viewerEmail)
+      : selectedFilterValues(filter.value).map((candidate) =>
+          candidate.trim().toLowerCase(),
+        );
   const normalizedValue = value.trim().toLowerCase();
   const normalizedFilter = selectedValues[0] ?? "";
   const usesDiscreteValues =
     property?.definition.type === "select" ||
     property?.definition.type === "status" ||
     property?.definition.type === "multi_select" ||
-    property?.definition.type === "person";
+    property?.definition.type === "person" ||
+    property?.definition.type === "form_response";
   if (
     usesDiscreteValues &&
     (filter.operator === "equals" || filter.operator === "contains")
@@ -1133,7 +1199,29 @@ function compareDateToBound(
   );
 }
 
-function selectedFilterValues(value: string) {
+export const CONTENT_DATABASE_FILTER_ME = "@me";
+
+export function contentDatabaseFilterValueIsMe(value: string) {
+  return value.trim().toLowerCase() === CONTENT_DATABASE_FILTER_ME;
+}
+
+export function contentDatabasePersonFilterValues(
+  value: string,
+  viewerEmail: string | null | undefined,
+) {
+  const viewer = viewerEmail?.trim().toLowerCase() ?? "";
+  const people = new Set<string>();
+  for (const selected of selectedFilterValues(value)) {
+    if (contentDatabaseFilterValueIsMe(selected)) {
+      if (viewer) people.add(viewer);
+      continue;
+    }
+    people.add(selected.trim().toLowerCase());
+  }
+  return [...people];
+}
+
+export function selectedFilterValues(value: string) {
   const trimmed = value.trim();
   if (!trimmed) return [];
   try {
@@ -1174,11 +1262,17 @@ function itemSortValue(
   sort: ContentDatabaseSort,
 ) {
   if (sort.key === "name") return item.document.title || "";
-  return propertyValueText(
+  const property =
     item.properties.find((candidate) => candidate.definition.id === sort.key) ??
-      properties.find((candidate) => candidate.definition.id === sort.key) ??
-      null,
-  );
+    properties.find((candidate) => candidate.definition.id === sort.key) ??
+    null;
+  // An unset checkbox is unchecked, so it sorts with the unchecked rows, and
+  // ascending runs unchecked → checked as the sort controls say. Its text
+  // would sort unset rows apart and "Checked" before "Unchecked".
+  if (property?.definition.type === "checkbox") {
+    return property.value ? "1" : "0";
+  }
+  return propertyValueText(property);
 }
 
 function itemFilterValue(
@@ -1240,6 +1334,10 @@ function itemFilterCandidateValues(
 function propertyValueText(property: DocumentProperty | null | undefined) {
   if (!property || property.value === null || property.value === undefined) {
     return "";
+  }
+  if (property.definition.type === "form_response") {
+    const response = readContentFormResponse(property.value);
+    return response ? `${response.form} ${response.sender}` : "";
   }
   if (Array.isArray(property.value)) {
     return property.value

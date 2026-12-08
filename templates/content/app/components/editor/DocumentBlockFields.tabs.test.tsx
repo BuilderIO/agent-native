@@ -18,12 +18,16 @@ const mocks = vi.hoisted(() => ({
   ),
   configurePending: false,
   remove: vi.fn(async (_request: Record<string, unknown>) => ({})),
+  freeze: vi.fn((_request: Record<string, unknown>) => {}),
   toastError: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string, options?: { count?: number }) =>
     options?.count === undefined ? key : `${key}:${options.count}`,
+  useFormatters: () => ({
+    formatList: (items: string[]) => items.join(" or "),
+  }),
 }));
 vi.mock("@/hooks/use-document-properties", () => ({
   documentPropertiesPlaceholder: () => undefined,
@@ -32,6 +36,7 @@ vi.mock("@/hooks/use-document-properties", () => ({
     databaseId: string | null,
     data: { documentId?: string; databaseId?: string | null } | undefined,
   ) => data?.documentId === documentId && data?.databaseId === databaseId,
+  documentPropertiesReadFailed: () => false,
   useDocumentProperties: () => mocks.query,
   useConfigureDocumentProperty: () => ({
     mutateAsync: mocks.configure,
@@ -39,6 +44,7 @@ vi.mock("@/hooks/use-document-properties", () => ({
   }),
   useDeleteDocumentProperty: () => ({ mutateAsync: mocks.remove }),
   useReorderDocumentProperty: () => ({ mutateAsync: mocks.reorder }),
+  useSetBlocksFieldFreezeRule: () => ({ mutate: mocks.freeze }),
   useSetDocumentProperty: () => ({ mutateAsync: mocks.save }),
 }));
 vi.mock("sonner", () => ({ toast: { error: mocks.toastError } }));
@@ -187,9 +193,53 @@ function notes(options: FieldOptions = {}) {
   });
 }
 
+/** A Status column with Draft and Approved, holding `value` on this row. */
+function status(value: string | null) {
+  return {
+    definition: {
+      id: "status",
+      databaseId: "db-1",
+      name: "Status",
+      type: "status",
+      visibility: "always_show",
+      options: {
+        options: [
+          { id: "draft", name: "Draft", color: "gray" },
+          { id: "approved", name: "Approved", color: "green" },
+        ],
+      },
+      position: 5,
+      createdAt: "2026-10-18T00:00:00.000Z",
+      updatedAt: "2026-10-18T00:00:00.000Z",
+    },
+    value,
+    editable: true,
+  };
+}
+
+/** The Notes tab, frozen while Status is any of `optionIds`. */
+function frozenNotes(optionIds = ["approved"]) {
+  const tab = notes();
+  return {
+    ...tab,
+    definition: {
+      ...tab.definition,
+      options: {
+        blocks: {
+          primary: false,
+          freezeWhen: { propertyId: "status", optionIds },
+        },
+      },
+    },
+  };
+}
+
 function setFields(
   fields: unknown[],
-  permissions: { canManageSchema?: boolean } = {},
+  permissions: {
+    canManageSchema?: boolean;
+    canManageColumnRules?: boolean;
+  } = {},
 ) {
   mocks.query = {
     data: {
@@ -197,6 +247,7 @@ function setFields(
       databaseId: "db-1",
       canEditValues: true,
       canManageSchema: permissions.canManageSchema ?? true,
+      canManageColumnRules: permissions.canManageColumnRules ?? true,
       properties: fields,
     },
     isError: false,
@@ -228,6 +279,7 @@ describe("DocumentBlockFields tabs", () => {
     mocks.configurePending = false;
     mocks.remove.mockReset();
     mocks.remove.mockImplementation(async () => ({}));
+    mocks.freeze.mockReset();
     mocks.toastError.mockReset();
     primaryLifecycle.mounts = 0;
     primaryLifecycle.unmounts = 0;
@@ -418,6 +470,31 @@ describe("DocumentBlockFields tabs", () => {
         container.querySelector('[data-block-fields-state="solo"]'),
       ).not.toBeNull();
       expect(container.querySelector("[data-primary-editor]")).not.toBeNull();
+    });
+
+    it("lets every layout's column shrink below its widest line", async () => {
+      const layouts: [string, () => void][] = [
+        ["multi", () => setFields([content(), notes()])],
+        ["solo", () => setFields([content()])],
+        ["empty", () => setFields([])],
+        [
+          "loading",
+          () => {
+            mocks.query = { data: undefined, isError: false };
+          },
+        ],
+      ];
+      for (const [layout, arrange] of layouts) {
+        arrange();
+        await render();
+        const state = container.querySelector(
+          `[data-block-fields-state="${layout}"]`,
+        );
+        expect({
+          layout,
+          shrinks: state?.classList.contains("grid-cols-[minmax(0,1fr)]"),
+        }).toEqual({ layout, shrinks: true });
+      }
     });
   });
 
@@ -1170,6 +1247,7 @@ describe("DocumentBlockFields tabs", () => {
         documentId: "doc-1",
         name: "Margins",
         type: "blocks",
+        expectedType: "blocks",
       });
       // The tab shows the new name before the next read carries it.
       expect(nameInput()).toBeNull();
@@ -1202,6 +1280,7 @@ describe("DocumentBlockFields tabs", () => {
         documentId: "doc-1",
         name: "Poem",
         type: "blocks",
+        expectedType: "blocks",
       });
       // Clicking away leaves focus where the click put it.
       expect(document.activeElement).toBe(elsewhere);
@@ -1230,6 +1309,25 @@ describe("DocumentBlockFields tabs", () => {
         "editor.renameBlockFieldFailed",
         { description: "Offline" },
       );
+    });
+
+    it("leaves a field someone changed to another type since the read as it is", async () => {
+      mocks.configure.mockRejectedValueOnce(
+        Object.assign(new Error('"Notes" changed since it was read.'), {
+          errorCode: "PROPERTY_CHANGED",
+        }),
+      );
+      await render();
+      await key(tab("notes"), "F2");
+      await typeName("Margins");
+      const input = nameInput();
+      if (!input) throw new Error("The name input isn't open.");
+      await key(input, "Enter");
+      expect(mocks.configure).toHaveBeenCalledWith(
+        expect.objectContaining({ id: "notes", expectedType: "blocks" }),
+      );
+      expect(tab("notes").textContent).toContain("Notes");
+      expect(mocks.toastError).not.toHaveBeenCalled();
     });
 
     it("deletes a field only after confirming (TABS-12)", async () => {
@@ -1405,6 +1503,32 @@ describe("DocumentBlockFields tabs", () => {
       );
     });
 
+    it("gives a refused delete's own reason, without the action's name", async () => {
+      mocks.remove.mockRejectedValueOnce(
+        Object.assign(
+          new Error(
+            "Action delete-document-property failed: The Notes tab has a rule that freezes it, so it can't be deleted.",
+          ),
+          {
+            errorCode: "COLUMN_RULE_IN_USE",
+            actionMessage:
+              "The Notes tab has a rule that freezes it, so it can't be deleted.",
+          },
+        ),
+      );
+      await render();
+      await rightClick(tab("notes"));
+      await choose("[data-block-field-delete]");
+      await confirmDelete();
+      expect(mocks.toastError).toHaveBeenCalledWith(
+        "editor.deleteBlockFieldFailed",
+        {
+          description:
+            "The Notes tab has a rule that freezes it, so it can't be deleted.",
+        },
+      );
+    });
+
     it("stays on a tab whose delete failed", async () => {
       mocks.remove.mockRejectedValueOnce(new Error("Offline"));
       entry = "/page/doc-1?field=notes";
@@ -1461,6 +1585,169 @@ describe("DocumentBlockFields tabs", () => {
       await key(tab("content"), "F2");
       expect(menu()).toBeNull();
       expect(nameInput()).toBeNull();
+    });
+  });
+
+  describe("freeze", () => {
+    function menu() {
+      return document.querySelector<HTMLElement>("[data-block-field-menu]");
+    }
+
+    function note() {
+      return panel("notes").querySelector<HTMLElement>(
+        "[data-block-field-frozen-note]",
+      );
+    }
+
+    async function openFreezeMenu() {
+      await click(tab("notes"));
+      await click(tab("notes"));
+      const trigger = document.querySelector<HTMLElement>(
+        "[data-block-field-freeze]",
+      );
+      if (!trigger) throw new Error("No freeze item");
+      await act(async () => {
+        trigger.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+        );
+      });
+      await click(trigger);
+    }
+
+    function menuItem(selector: string) {
+      const element = document.querySelector<HTMLElement>(selector);
+      if (!element) throw new Error(`No menu item ${selector}`);
+      return element;
+    }
+
+    function option(id: string) {
+      return menuItem(`[data-block-field-freeze-option="${id}"]`);
+    }
+
+    it("shows a frozen tab's lock and why, and keeps its text read-only", async () => {
+      setFields([content(), frozenNotes(), status("approved")]);
+      await render();
+
+      expect(
+        tab("notes").querySelector("[data-block-field-frozen]"),
+      ).not.toBeNull();
+      expect(tab("notes").textContent).toContain("editor.blockFieldFrozen");
+      expect(
+        tab("content").querySelector("[data-block-field-frozen]"),
+      ).toBeNull();
+      expect(note()?.textContent).toContain("editor.blockFieldFrozen");
+      expect(note()?.textContent).toContain(
+        "editor.blockFieldFrozenDescription",
+      );
+      expect(mocks.editors.get("Notes text")?.editable).toBe(false);
+      expect(mocks.editors.get("one two three")).toBeUndefined();
+    });
+
+    it("opens the tab again when Status moves off the frozen value", async () => {
+      setFields([content(), frozenNotes(), status("approved")]);
+      await render();
+      expect(mocks.editors.get("Notes text")?.editable).toBe(false);
+
+      setFields([content(), frozenNotes(), status("draft")]);
+      await render();
+      expect(note()).toBeNull();
+      expect(
+        tab("notes").querySelector("[data-block-field-frozen]"),
+      ).toBeNull();
+      expect(mocks.editors.get("Notes text")?.editable).toBe(true);
+
+      setFields([content(), frozenNotes(), status(null)]);
+      await render();
+      expect(mocks.editors.get("Notes text")?.editable).toBe(true);
+    });
+
+    it("lets someone with full access freeze a tab from its menu", async () => {
+      setFields([content(), notes(), status("draft")]);
+      await render();
+      await openFreezeMenu();
+      expect(
+        document.querySelector("[data-block-field-freeze]")?.textContent,
+      ).toBe("editor.freezeBlockField");
+      expect(option("approved").getAttribute("aria-checked")).toBe("false");
+
+      await click(option("approved"));
+      expect(mocks.freeze).toHaveBeenCalledWith({
+        databaseId: "db-1",
+        propertyId: "notes",
+        rule: { propertyId: "status", optionIds: ["approved"] },
+      });
+    });
+
+    it("adds a value to a rule, and lifts it", async () => {
+      setFields([content(), frozenNotes(), status("draft")]);
+      await render();
+      await openFreezeMenu();
+      expect(option("approved").getAttribute("aria-checked")).toBe("true");
+
+      await click(option("draft"));
+      expect(mocks.freeze).toHaveBeenLastCalledWith({
+        databaseId: "db-1",
+        propertyId: "notes",
+        rule: { propertyId: "status", optionIds: ["approved", "draft"] },
+      });
+
+      await click(menuItem("[data-block-field-unfreeze]"));
+      expect(mocks.freeze).toHaveBeenLastCalledWith({
+        databaseId: "db-1",
+        propertyId: "notes",
+        rule: null,
+      });
+    });
+
+    it("shows the rule to editors without letting them change it", async () => {
+      setFields([content(), frozenNotes(), status("draft")], {
+        canManageColumnRules: false,
+      });
+      await render();
+      await click(tab("notes"));
+      await click(tab("notes"));
+      expect(menu()).not.toBeNull();
+      expect(document.querySelector("[data-block-field-freeze]")).toBeNull();
+      expect(
+        document.querySelector("[data-block-field-freeze-summary]")
+          ?.textContent,
+      ).toContain("editor.blockFieldFrozenByManagers");
+    });
+
+    it("offers no freeze on the page body", async () => {
+      setFields([content(), notes(), status("draft")]);
+      await render();
+      await click(tab("content"));
+      expect(menu()).not.toBeNull();
+      expect(document.querySelector("[data-block-field-freeze]")).toBeNull();
+    });
+
+    it("says a save was refused because the tab froze", async () => {
+      mocks.save.mockRejectedValue(
+        Object.assign(
+          new Error(
+            "Action set-document-property failed: The Notes tab can't change.",
+          ),
+          {
+            errorCode: "COLUMN_RULE_FROZEN",
+            actionMessage: "The Notes tab can't change.",
+          },
+        ),
+      );
+      setFields([content(), notes(), status("approved")]);
+      await render();
+      await click(tab("notes"));
+      await type("Notes text", "Typed as it froze");
+
+      await act(async () => {
+        await expect(
+          flushAllBlockFieldSaveControllersForDocument("doc-1"),
+        ).rejects.toThrow();
+      });
+      expect(mocks.toastError).toHaveBeenCalledWith(
+        "editor.blockFieldFrozenSaveRefused",
+        { description: "The Notes tab can't change." },
+      );
     });
   });
 

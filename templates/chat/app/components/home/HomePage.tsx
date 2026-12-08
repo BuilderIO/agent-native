@@ -6,6 +6,7 @@ import { createAgentNativeAgentKitTransport } from "@agent-native/core/client/ag
 import { useT } from "@agent-native/core/client/i18n";
 import { AgentKitComposer } from "@agent-native/toolkit/app/agentkit/react/components";
 import { useAgentKitControl } from "@agent-native/toolkit/app/agentkit/react/context";
+import { ConnectToYourAgentPill } from "@agent-native/toolkit/app/chat";
 import { CoreComposerRuntimeProvider } from "@agent-native/toolkit/app/chat/agentkit-chat/composer";
 import { CoreAgentKitRoot } from "@agent-native/toolkit/app/chat/agentkit-chat/index";
 import { useRealtimeVoiceModeOptional } from "@agent-native/toolkit/app/chat/composer";
@@ -20,6 +21,7 @@ import {
 import { useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 
+import { useChatComposerMenuItems } from "@/components/ChatComposerContext";
 import { Button } from "@/components/ui/button";
 import {
   Item,
@@ -99,6 +101,7 @@ function HomeAgentComposer() {
             onSubmit={openChat}
             onVoiceChatStart={startVoiceChat}
           />
+          <ConnectToYourAgentPill variant="sidebar-empty" />
         </CoreAgentKitRoot>
       </CoreComposerRuntimeProvider>
     </div>
@@ -120,14 +123,15 @@ function HomeAgentComposerInput({
 }) {
   const t = useT();
   const control = useAgentKitControl(threadId);
+  const contextMenuItems = useChatComposerMenuItems();
 
   return (
     <AgentKitComposer
       threadId={threadId}
       requireAgentEngine
       placeholder={t("chat.composerPlaceholder")}
-      plusMenuMode="hidden"
-      attachmentsEnabled={false}
+      plusMenuMode="full"
+      contextMenuItems={contextMenuItems}
       voiceEnabled
       onVoiceChatStart={onVoiceChatStart}
       onSubmit={async (text, files, references, options) => {

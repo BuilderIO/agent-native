@@ -1,8 +1,9 @@
-import { defineAction, fail } from "@agent-native/core/action";
 import {
-  createFusionAgentFeed,
-  sendFusionBranchMessage,
-} from "@agent-native/core/server";
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
+import { createFusionAgentFeed } from "@agent-native/core/server";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
 import { and, eq, inArray } from "drizzle-orm";
@@ -10,6 +11,7 @@ import { nanoid } from "nanoid";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { runFusionAgent } from "../server/lib/app-runs.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import "../server/db/index.js";
 import { readFusionApp } from "../shared/full-app.js";
@@ -77,6 +79,8 @@ export default defineAction({
           "checking the app shows they did not land.",
       ),
   }),
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async ({ designId, editIds, retryUnconfirmed }, ctx) => {
     if (!(await isFullAppBuildingEnabled(ctx))) {
       fail("Full app building is not enabled", {
@@ -169,15 +173,18 @@ export default defineAction({
       agent: "Builder",
       agentCallId: `fusion-${nanoid(10)}`,
     });
-    const result = await sendFusionBranchMessage({
-      projectId: fusionApp.projectId,
-      branchName: fusionApp.branchName,
-      prompt,
-      userEmail: ownerEmail ?? undefined,
-      fireAndForget: false,
-      timeoutMs: 15 * 60_000,
-      onEvent: feed.onEvent,
-    });
+    const result = await runFusionAgent(
+      { designId, kind: "build", buildBatchId: batchId },
+      {
+        projectId: fusionApp.projectId,
+        branchName: fusionApp.branchName,
+        prompt,
+        ...(ownerEmail ? { userEmail: ownerEmail } : {}),
+        fireAndForget: false,
+        timeoutMs: 15 * 60_000,
+        onEvent: feed.onEvent,
+      },
+    );
     const summary = feed.finish(result);
 
     const now = new Date().toISOString();
