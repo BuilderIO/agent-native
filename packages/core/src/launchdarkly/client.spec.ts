@@ -1,22 +1,23 @@
-import { fileURLToPath } from "node:url";
+import path from "node:path";
 
 import { build } from "vite";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const getAppConfigMock = vi.fn();
-const loadSdkMock = vi.fn();
+import { closeLaunchDarklyClient, getLaunchDarklyClient } from "./client.js";
+
+const { getAppConfigMock, initMock, loadSdkMock } = vi.hoisted(() => ({
+  getAppConfigMock: vi.fn(),
+  initMock: vi.fn(),
+  loadSdkMock: vi.fn(),
+}));
 vi.mock("../app-config/index.js", () => ({
   getAppConfig: () => getAppConfigMock(),
 }));
 
-const initMock = vi.fn();
 vi.mock("@launchdarkly/node-server-sdk", () => {
   loadSdkMock();
   return { init: (...args: unknown[]) => initMock(...args) };
 });
-
-const { getLaunchDarklyClient, closeLaunchDarklyClient } =
-  await import("./client.js");
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -122,7 +123,7 @@ describe("closeLaunchDarklyClient", () => {
 
 describe("LaunchDarkly SSR bundle", () => {
   it("bundles the installed optional SDK into server output", async () => {
-    const entry = fileURLToPath(new URL("./client.ts", import.meta.url));
+    const entry = path.resolve("src/launchdarkly/client.ts");
     const result = await build({
       configFile: false,
       root: process.cwd(),
@@ -149,7 +150,7 @@ describe("LaunchDarkly SSR bundle", () => {
   });
 
   it("keeps the SDK as an external import for apps that do not install it", async () => {
-    const entry = fileURLToPath(new URL("./client.ts", import.meta.url));
+    const entry = path.resolve("src/launchdarkly/client.ts");
     const result = await build({
       configFile: false,
       root: process.cwd(),
