@@ -22,7 +22,6 @@ import { extractAgentImagesFromActionResult } from "../agent/tool-result-images.
 import { ServicePrincipalRefusedError } from "../org/service-principal-guard.js";
 import { writeActionChangeMarker } from "../server/action-change-marker-write.js";
 import { captureError } from "../server/capture-error.js";
-import { toWebOpenUrl } from "../server/deep-link.js";
 import { getEmbedSessionOrigin } from "../server/embed-request-origin.js";
 import {
   getRequestContext,
@@ -832,20 +831,14 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
                 args,
                 result: { ...record, embed: false },
               });
-              if (
-                linked?.url &&
-                linked.url !== HIDDEN_EMBED_URL &&
-                toWebOpenUrl(linked.url, requestMeta?.origin) &&
-                !isEmbedStartUrl(linked.url)
-              )
-                return linked;
+              const isOffered = (value: unknown): value is string =>
+                typeof value === "string" &&
+                value.trim().length > 0 &&
+                value !== HIDDEN_EMBED_URL &&
+                !isEmbedStartUrl(value);
+              if (linked && isOffered(linked.url)) return linked;
               const url = [record.deepLinkUrl, record.url, record.path].find(
-                (value): value is string =>
-                  typeof value === "string" &&
-                  value.trim().length > 0 &&
-                  value !== HIDDEN_EMBED_URL &&
-                  toWebOpenUrl(value, requestMeta?.origin) !== null &&
-                  !isEmbedStartUrl(value),
+                isOffered,
               );
               return {
                 url: url ?? `${requestMeta?.basePath ?? ""}/`,
@@ -931,7 +924,7 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
             embedProducedNothing && isWrite
               ? `${name} completed; its change was saved, but it produced no widget content.`
               : fullAppNotOpened
-                ? `${name} completed${isWrite ? "; its change was saved" : ""}, but ${fullAppOptedOut ? "it opens as a link, not here" : "its app could not open here"}. Use the link to open it. ${text}`
+                ? `${name} completed${isWrite ? "; its change was saved" : ""}, but ${fullAppOptedOut ? "it opens as a link, not here" : "its app could not open here"}. ${block ? "Use the link to open it." : "There is no link to open it with."} ${text}`
                 : upstream === "unknown"
                   ? `${upstreamStatusText(name, upstream)} ${text}`
                   : opensFullApp

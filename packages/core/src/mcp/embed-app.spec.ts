@@ -244,7 +244,7 @@ describe("embedApp", () => {
     expect(html).toContain("app.requestDisplayMode");
     expect(html).toContain('rpcRequest("ui/open-link"');
     expect(html).toContain("function openLinkRecordFrom(value)");
-    expect(html).toContain("return withChatBridgeParam(value)");
+    expect(html).toContain("return withChatBridgeParam(url)");
     expect(html).not.toContain("shouldDirectRenderEmbed");
     expect(html).toContain("claudemcpcontent\\.com");
     expect(html).toContain("isClaudeMcpContentHost()");
@@ -1026,13 +1026,13 @@ describe("embedApp", () => {
     )?.[1];
     expect(pickerSource).toBeDefined();
 
-    const isWebUrlSource = html.match(
-      /(function isWebUrl\(value\) \{[\s\S]*?\n    \})/,
+    const webUrlSource = html.match(
+      /(function webUrl\(value\) \{[\s\S]*?\n    \})/,
     )?.[1];
     const firstNonEmbedStartUrl = new Function(
       "hiddenEmbedUrl",
       "isEmbedStartUrl",
-      `${isWebUrlSource}; ${pickerSource}; return firstNonEmbedStartUrl;`,
+      `${webUrlSource}; ${pickerSource}; return firstNonEmbedStartUrl;`,
     )(HIDDEN_EMBED_URL, (value: string) =>
       value.includes("/_agent-native/embed/start"),
     ) as (values: unknown[]) => string;
@@ -1062,7 +1062,7 @@ describe("embedApp", () => {
       typeof resource.html === "function"
         ? resource.html({ actionName: "open_app", appId: "analytics" })
         : resource.html;
-    const source = ["function isWebUrl", "async function openHostLink"].map(
+    const source = ["function webUrl", "async function openHostLink"].map(
       (name) =>
         html.slice(
           html.indexOf(`    ${name}(`),
@@ -1083,7 +1083,13 @@ describe("embedApp", () => {
     }) as (data: { url: string }) => Promise<unknown>;
 
     await openHostLink({ url: "https://accounts.example.test/oauth" });
-    for (const url of ["javascript:alert(1)", "file:///etc/hosts"]) {
+    for (const url of [
+      "javascript:alert(1)",
+      "file:///etc/hosts",
+      "https://app.example.test@other.example.test/",
+      "https://app.example.test\\x",
+      `https://app.example.test/${"a".repeat(8192)}`,
+    ]) {
       expect(await openHostLink({ url })).toEqual({ isError: true });
     }
     expect(opened).toEqual(["https://accounts.example.test/oauth"]);

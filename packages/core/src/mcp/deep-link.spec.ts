@@ -99,6 +99,11 @@ describe("toWebOpenUrl", () => {
   ])("resolves %j to %j", (link, expected) => {
     expect(toWebOpenUrl(link, "https://app.example.com")).toBe(expected);
   });
+
+  it("refuses a link over the length limit", () => {
+    const link = `/inbox?q=${"a".repeat(8192)}`;
+    expect(toWebOpenUrl(link, "https://app.example.com")).toBeNull();
+  });
 });
 
 describe("toAbsoluteOpenUrl", () => {

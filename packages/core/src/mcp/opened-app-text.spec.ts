@@ -14,7 +14,7 @@ describe("openedAppText", () => {
     const text = openedAppText("", url, agent);
     expect(text).toMatch(/^Not open: nothing is on screen/);
     expect(text).toContain("pass the link to your browser tool");
-    expect(text).toContain(`give them the link to open it: ${url}`);
+    expect(text).toContain(`give them the link to open it:\n${url}`);
   });
 
   it("sends an agent running in T3 Code to its browser pane", () => {
@@ -32,7 +32,7 @@ describe("openedAppText", () => {
     (agent) => {
       const text = openedAppText("Draft ready.", url, agent);
       expect(text).toMatch(
-        /^Draft ready\. If an app panel appeared for this call, the app is on screen there: do not open it anywhere else\. If no panel appeared, it is not open\. To show it then, pass the link/,
+        /^Draft ready\.\n\nIf an app panel appeared for this call, the app is on screen there: do not open it anywhere else\. If no panel appeared, it is not open\. To show it then, pass the link/,
       );
       expect(text.endsWith(url)).toBe(true);
     },
@@ -48,7 +48,7 @@ describe("openedAppText", () => {
       const link = `${url}${query}`;
       const text = openedAppText("", link, agent);
       expect(text.split(link)).toHaveLength(2);
-      expect(text.endsWith(`give them the link to open it: ${link}`)).toBe(
+      expect(text.endsWith(`give them the link to open it:\n${link}`)).toBe(
         true,
       );
       expect(text).not.toMatch(SHELL_OPEN);

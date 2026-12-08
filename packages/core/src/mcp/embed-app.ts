@@ -433,24 +433,17 @@ export function embedApp(
     // A field whose embed URL MCP hid holds the placeholder, which opens nothing.
     function firstNonEmbedStartUrl(values) {
       for (const value of values) {
-        if (
-          typeof value === "string" &&
-          value &&
-          value !== hiddenEmbedUrl &&
-          isWebUrl(value) &&
-          !isEmbedStartUrl(value)
-        ) {
-          return value;
-        }
+        if (value === hiddenEmbedUrl || isEmbedStartUrl(value)) continue;
+        const url = webUrl(value);
+        if (url) return url;
       }
       return "";
     }
 
     function firstEmbedStartUrl(values) {
       for (const value of values) {
-        if (isWebUrl(value) && isEmbedStartUrl(value)) {
-          return withChatBridgeParam(value);
-        }
+        const url = webUrl(value);
+        if (url && isEmbedStartUrl(url)) return withChatBridgeParam(url);
       }
       return "";
     }
@@ -689,15 +682,19 @@ export function embedApp(
         : { url: value, chrome };
     }
 
-    function isWebUrl(value) {
-      if (typeof value !== "string" || !value) return false;
-      try {
-        const url = new URL(value, "https://agent-native.invalid");
-        return url.protocol === "https:" || url.protocol === "http:";
-        // coercion-ok: a value that does not parse is not a web link
-      } catch {
-        return false;
-      }
+    // The link's parsed spelling, or "" when it is not one a person may be sent to.
+    function webUrl(value) {
+      if (typeof value !== "string" || !value || value.length > 8192) return "";
+      if (value.includes("\\\\")) return "";
+      for (const char of value) if (char < " " || char === "\\u007f") return "";
+      const base = "https://agent-native.invalid";
+      if (!URL.canParse(value, base)) return "";
+      const url = new URL(value, base);
+      if (url.protocol !== "https:" && url.protocol !== "http:") return "";
+      if (url.username || url.password) return "";
+      if (url.origin !== base) return url.href;
+      const path = url.pathname + url.search + url.hash;
+      return path.startsWith("//") ? "" : path;
     }
 
     function isEmbedStartUrl(value) {
@@ -2261,8 +2258,8 @@ export function embedApp(
     }
 
     async function openHostLink(data) {
-      const url = typeof (data && data.url) === "string" ? data.url : "";
-      if (!isWebUrl(url)) return { isError: true };
+      const url = webUrl(data && data.url);
+      if (!url) return { isError: true };
       if (openAiBridge && typeof openAiBridge.openExternal === "function") {
         return await openAiBridge.openExternal({ href: url, redirectUrl: false });
       }

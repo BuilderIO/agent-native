@@ -97,10 +97,13 @@ export function toAbsoluteOpenUrl(
   return `${origin.replace(/\/+$/, "")}${path.startsWith("/") ? "" : "/"}${path}`;
 }
 
+const MAX_WEB_OPEN_URL_LENGTH = 8192;
+
 /**
  * An action's link as agents may be shown it: http(s) on one line, or null.
- * It sits in the same text as our instructions, so it cannot hold words of its
- * own. Other origins stay allowed for links that leave the app on purpose.
+ * Returns the parsed URL's own spelling, so what was checked is what is opened.
+ * Other origins stay allowed for links that leave the app on purpose. Without
+ * an origin, an app path stays a path.
  */
 export function toWebOpenUrl(
   urlOrPath: string,
@@ -108,10 +111,21 @@ export function toWebOpenUrl(
 ): string | null {
   const value = urlOrPath.trim();
   const base = "https://agent-native.invalid";
-  if (!value || /[\p{Cc}\u2028\u2029]/u.test(value)) return null;
-  if (!URL.canParse(value, base)) return null;
-  if (!["https:", "http:"].includes(new URL(value, base).protocol)) return null;
-  return toAbsoluteOpenUrl(value.replace(/\s/g, encodeURIComponent), origin);
+  if (!value || value.length > MAX_WEB_OPEN_URL_LENGTH) return null;
+  if (/[\p{Cc}\u2028\u2029\\]/u.test(value)) return null;
+  const isWeb = (candidate: string) =>
+    URL.canParse(candidate, base) &&
+    ["https:", "http:"].includes(new URL(candidate, base).protocol);
+  if (!isWeb(value)) return null;
+  const absolute = toAbsoluteOpenUrl(value, origin);
+  if (!isWeb(absolute)) return null;
+  const url = new URL(absolute, base);
+  if (url.username || url.password) return null;
+  const link =
+    url.origin === base ? `${url.pathname}${url.search}${url.hash}` : url.href;
+  return link.startsWith("//") || link.length > MAX_WEB_OPEN_URL_LENGTH
+    ? null
+    : link;
 }
 
 function withBasePath(urlOrPath: string, basePath: string): string {

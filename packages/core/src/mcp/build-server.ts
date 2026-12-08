@@ -2433,11 +2433,10 @@ async function renewMcpDirectoryWidgetEmbedSession(
 
 function markdownLink(label: string, url: string): string {
   const text = label.replace(/\s+/g, " ").replace(/[\\[\]`<>]/g, "\\$&");
-  const destination = url.replace(
-    /[\u0000-\u0020()<>\\]/g,
-    (char) =>
-      `%${char.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0")}`,
-  );
+  const destination = url
+    .replace(/\(/g, "%28")
+    .replace(/\)/g, "%29")
+    .replace(/(&#?[a-z0-9]+);/gi, "$1%3B");
   return `[${text}](${destination})`;
 }
 
@@ -3573,13 +3572,15 @@ export function conciseToolResultText(
   if (result === true || result == null) return `${name} completed.`;
   if (result && typeof result === "object" && !Array.isArray(result)) {
     const record = result as Record<string, unknown>;
-    const link = firstShownField(record, "url", "webUrl", "urlPath", "path");
+    const rawLink = firstShownField(record, "url", "webUrl", "urlPath", "path");
+    const hasLink = typeof rawLink === "string" && rawLink.trim().length > 0;
+    const link = hasLink ? toWebOpenUrl(rawLink, undefined) : null;
     const nextAction = firstShownField(record, "nextRequiredAction");
     const next =
       typeof nextAction === "string" && nextAction.trim()
         ? ` Next: ${nextAction.trim()}`
         : "";
-    const tail = `${typeof link === "string" && link.trim() ? ` ${shortenLinkText(link.trim())}` : ""}${next}`;
+    const tail = `${link ? ` ${shortenLinkText(link)}` : ""}${next}`;
     const message = firstShownField(record, "message", "summary");
     if (typeof message === "string" && message.trim()) {
       return `${truncateToolText(message.trim(), maxTextLength, paging)}${tail}`;
@@ -3595,9 +3596,7 @@ export function conciseToolResultText(
     if (typeof id === "string" && id.trim()) {
       return `${name} completed for ${id.trim()}.${tail}`;
     }
-    if (typeof link === "string" && link.trim()) {
-      return `${name} completed:${tail}`;
-    }
+    if (hasLink) return `${name} completed${link ? ":" : "."}${tail}`;
     if (isSuccessOnlyResult(record)) return `${name} completed.${next}`;
   }
   const text = JSON.stringify(result);
