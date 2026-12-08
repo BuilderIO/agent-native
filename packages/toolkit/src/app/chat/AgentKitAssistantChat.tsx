@@ -6943,7 +6943,7 @@ function AgentKitApproval({
   };
   return (
     <AgentApprovalCard
-      toolName={toolName}
+      toolName={metadata?.actionQuestion === true ? "" : toolName}
       question={value.title}
       approveLabel={t("agentChat.approval.approve")}
       denyLabel={t("agentChat.approval.deny")}
