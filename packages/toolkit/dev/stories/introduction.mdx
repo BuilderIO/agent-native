@@ -1,10 +1,24 @@
-import { Meta } from "@storybook/addon-docs/blocks";
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+
+import * as Dimensions from "./patterns/layout-properties.stories";
 
 <Meta title="Introduction" />
 
 # Build a design editor
 
-[Try the dockable workspace](?path=/story/patterns-editor-workspace--dockable) or [choose a control by task](?path=/docs/patterns-design-controls--docs). The same selection drives the layers, canvas and inspector. Your app keeps its document model, renderer and history.
+Edit two frames at once. Enter a width in **W** and press Enter to resize both. Choose **Undo** to restore each original width.
+
+<div className="ds-sample">
+  <Canvas
+    of={Dimensions.MixedSelection}
+    meta={Dimensions}
+    withToolbar={false}
+    sourceState="none"
+    layout="fullscreen"
+  />
+</div>
+
+[Open the workspace](?path=/story/patterns-editor-workspace--dockable) or [choose a control by task](?path=/docs/patterns-design-controls--docs). Your app keeps its document model, renderer and history.
 
 | I want to                  | Start here                                                                                                                                                  |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -13,6 +27,10 @@ import { Meta } from "@storybook/addon-docs/blocks";
 | Edit a fill on the canvas  | [Paint Editor](?path=/docs/patterns-paint-editor--docs) · [Gradient handles](?path=/story/patterns-paint-editor--canvas-handles)                            |
 | Embed tools in another app | [Themed inspectors](?path=/story/patterns-themed-inspector--two-applications) · [Canvas Selection](?path=/docs/components-canvas-selection--docs)           |
 | Find an individual part    | [Component index](?path=/docs/components-overview--docs) · [Theme Provider](?path=/docs/components-theme-provider--docs)                                    |
+
+## Build with a coding agent
+
+[Browse executable recipes](?path=/docs/patterns-editor-recipes--docs) or open the [versioned Markdown index](./llms.txt). Each entry links to a focused component guide and its public declarations. For offline use, run `npx an-design search "mixed opacity"` in a project with the React package installed.
 
 ## Start with a width field
 

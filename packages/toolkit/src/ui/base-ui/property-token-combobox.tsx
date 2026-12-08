@@ -592,7 +592,15 @@ export function PropertyTokenCombobox({
           style={{ maxHeight: "min(var(--available-height), 360px)" }}
         >
           {rows.length === 0 ? (
-            <div className="autocomplete-empty">{message}</div>
+            <div
+              className="autocomplete-empty"
+              role="option"
+              aria-disabled="true"
+              aria-selected="false"
+              aria-live="polite"
+            >
+              {message}
+            </div>
           ) : null}
           {detachRow && rows[0]?.kind === "detach" ? (
             <OptionRow {...rowProps(rows[0], 0)}>
