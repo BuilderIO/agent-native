@@ -2,6 +2,7 @@ import { fail } from "@agent-native/core/action";
 import {
   canAuthorizeBuilderApiRequest,
   isAnStudioFlagEnabled,
+  type AnStudioOwner,
 } from "@agent-native/core/server";
 import {
   getRequestOrgId,
@@ -49,19 +50,39 @@ export async function isAnStudioEnabled(designId?: string): Promise<boolean> {
     });
     return flagOn && (!userEmail || (await isRecordedNewUser(userEmail)));
   }
+  return (await getAnStudioOwner(designId)) !== null;
+}
+
+/** The design's owner when AN Studio is on for that design, else null. */
+export async function getAnStudioOwner(
+  designId: string,
+): Promise<AnStudioOwner | null> {
   const rows = await getDb()
     .select({
-      userEmail: schema.designs.ownerEmail,
+      email: schema.designs.ownerEmail,
       orgId: schema.designs.orgId,
     })
     .from(schema.designs)
     .where(eq(schema.designs.id, designId))
     .limit(1);
   const owner = rows.pop();
-  return owner
-    ? (await isAnStudioFlagEnabled(owner)) &&
-        (await isOwnerRecordedNew(owner.userEmail))
-    : false;
+  if (!owner) return null;
+  const enabled =
+    (await isAnStudioFlagEnabled({
+      userEmail: owner.email,
+      orgId: owner.orgId,
+    })) && (await isOwnerRecordedNew(owner.email));
+  return enabled ? owner : null;
+}
+
+/** An owner who already had a Builder account keeps today's Design. */
+export async function markAnStudioOwnerExisting(email: string): Promise<void> {
+  await putUserSetting(email, NEW_USER_KEY, { isNew: false });
+}
+
+/** A successor who received a Studio key takes over the departed owner's apps. */
+export async function markAnStudioOwnerNew(email: string): Promise<void> {
+  await putUserSetting(email, NEW_USER_KEY, { isNew: true });
 }
 
 export async function requireAnStudio(designId?: string): Promise<void> {

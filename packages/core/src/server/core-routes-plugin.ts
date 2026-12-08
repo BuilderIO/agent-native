@@ -197,7 +197,6 @@ import {
   readBrowserSessionIdHeader,
   readBrowserTabIdHeader,
 } from "./agent-run-context.js";
-import { getAnStudioServiceAccountEmail } from "./an-studio-service-account.js";
 import { isAnonymousWaitlistSessionEmail } from "./anonymous-identity.js";
 import { getConfiguredAppBasePath, stripAppBasePath } from "./app-base-path.js";
 import { readAnalyticsSessionId } from "./attribution.js";
@@ -270,7 +269,6 @@ import {
   deleteBuilderOAuthSession,
   exchangeBuilderOAuthAuthorization,
   getBuilderOAuthGrants,
-  AN_STUDIO_SERVICE_ACCOUNT_SCOPES,
   getBuilderOAuthStoredScope,
   hasUsableBuilderOAuthSessionForReadiness,
   hasStoredBuilderOAuthGrant,
@@ -5083,10 +5081,6 @@ export function createCoreRoutesPlugin(
               ownerEmail,
               redirectUri: callbackUrl,
               state,
-              ...(ownerEmail.toLowerCase() ===
-              getAnStudioServiceAccountEmail()?.toLowerCase()
-                ? { scopes: AN_STUDIO_SERVICE_ACCOUNT_SCOPES }
-                : {}),
             });
             oauthFlow = started.pending;
             authorizationUrl = withBuilderConnectTrackingParams(
@@ -6317,9 +6311,7 @@ export function createCoreRoutesPlugin(
             const statusStartedAt = Date.now();
             const { userEmail, orgId, orgScope } =
               await resolveAgentEngineStatusIdentity(event);
-            const authUserId = getAnStudioServiceAccountEmail()
-              ? (await getSession(event))?.authUserId
-              : undefined;
+            const authUserId = (await getSession(event))?.authUserId;
             const directLoopbackRequest = isDirectLoopbackRequest(event);
             const requestOrigin = directLoopbackRequest
               ? `http://${getHeader(event, "host")}`

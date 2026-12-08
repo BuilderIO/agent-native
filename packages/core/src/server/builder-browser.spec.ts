@@ -267,6 +267,50 @@ describe("Builder account provisioning", () => {
     });
   });
 
+  it("signs a Studio request with the space and the AN user id", async () => {
+    const secret = "test-builder-sso-secret-with-at-least-32-chars";
+    vi.stubEnv(BUILDER_ACCOUNT_PROVISIONING_SECRET_ENV, secret);
+    const fetchSpy = vi.fn(
+      async () =>
+        new Response(JSON.stringify({ message: "no" }), { status: 401 }),
+    );
+    vi.stubGlobal("fetch", fetchSpy);
+    await expect(
+      provisionBuilderAccount({
+        email: "new@example.com",
+        name: "New",
+        studio: { agentNativeUserId: "an_user_1", spaceId: "space-1" },
+      }),
+    ).rejects.toThrow();
+    const init = fetchSpy.mock.calls[0]?.[1] as RequestInit;
+    const headers = init.headers as Record<string, string>;
+    expect(headers["x-agent-native-account-signature"]).toBe(
+      createHmac("sha256", secret)
+        .update(
+          [
+            "agent-native-account-v4",
+            headers["x-agent-native-account-timestamp"],
+            headers["x-agent-native-account-request-id"],
+            "new@example.com",
+            "New",
+            "",
+            "",
+            "studio",
+            "space-1",
+            "an_user_1",
+          ].join("\n"),
+        )
+        .digest("base64url"),
+    );
+    expect(JSON.parse(String(init.body))).toEqual({
+      email: "new@example.com",
+      name: "New",
+      studio: true,
+      agentNativeUserId: "an_user_1",
+      spaceId: "space-1",
+    });
+  });
+
   it("only advertises account provisioning for a valid deploy secret", () => {
     expect(isBuilderAccountProvisioningEnabled()).toBe(false);
 

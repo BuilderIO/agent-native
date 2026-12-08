@@ -956,9 +956,13 @@ export {
 export {
   isAnStudioFlagEnabled,
   registerAnStudioChatHooks,
-  registerAnStudioServiceAccountRefresh,
-  runAsAnStudioServiceAccount,
 } from "./an-studio-service-account.js";
+export {
+  AnStudioAccountError,
+  getAnStudioKey,
+  removeAnStudioMember,
+  type AnStudioOwner,
+} from "./an-studio-account.js";
 
 export {
   sendEmail,
