@@ -19652,6 +19652,71 @@ describe("runAgentLoop", () => {
     );
   });
 
+  it("stops blocked peer calls without repeating their diagnostics or suggesting credentials", async () => {
+    let streamCalls = 0;
+    const diagnostic = "Peer call failed (SSRF blocked: private address)";
+    const run = vi.fn(async () => {
+      throw new Error(diagnostic);
+    });
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: false,
+      },
+      async *stream(): AsyncIterable<EngineEvent> {
+        streamCalls += 1;
+        yield {
+          type: "assistant-content",
+          parts: [
+            {
+              type: "tool-call" as const,
+              id: `peer-${streamCalls}`,
+              name: "call-agent",
+              input: { agent: "example" },
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+      },
+    };
+    const events: AgentChatEvent[] = [];
+
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {
+        "call-agent": { ...actionEntry({}), run },
+      },
+      send: (event) => events.push(event),
+      signal: new AbortController().signal,
+    });
+
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(streamCalls).toBe(1);
+    expect(events).toContainEqual(
+      expect.objectContaining({
+        type: "error",
+        errorCode: "peer_endpoint_blocked",
+        recoverable: false,
+        error:
+          "The configured peer address was blocked by the server's network policy.",
+        details: expect.stringContaining(diagnostic),
+      }),
+    );
+    const done = events.find((event) => event.type === "tool_done");
+    expect(done?.result.split(diagnostic)).toHaveLength(2);
+  });
+
   it.each([
     {
       label:
@@ -28611,7 +28676,9 @@ describe("runAgentLoop model fallback", () => {
 });
 
 describe("runAgentLoop endsTurn", () => {
-  const yieldEngine = (): {
+  const yieldEngine = (
+    options = "[]",
+  ): {
     engine: AgentEngine;
     streamCalls: () => number;
   } => {
@@ -28638,13 +28705,13 @@ describe("runAgentLoop endsTurn", () => {
                 type: "tool-call" as const,
                 id: "ask-1",
                 name: "ask-question",
-                input: { question: "Which range?", options: "[]" },
+                input: { question: "Which range?", options },
               },
               {
                 type: "tool-call" as const,
                 id: "ask-2",
                 name: "ask-question",
-                input: { question: "Which grain?", options: "[]" },
+                input: { question: "Which grain?", options },
               },
             ],
           };
@@ -28778,7 +28845,7 @@ describe("runAgentLoop endsTurn", () => {
   });
 
   it("keeps the turn running when the endsTurn action fails", async () => {
-    const { engine, streamCalls } = yieldEngine();
+    const { engine, streamCalls } = yieldEngine("{}");
     const ask = createUrlTools()["ask-question"]!;
     const events: AgentChatEvent[] = [];
     const outcomes: AgentLoopOutcome[] = [];
@@ -28804,7 +28871,7 @@ describe("runAgentLoop endsTurn", () => {
         (event) =>
           event.isError &&
           !event.outcomeUnknown &&
-          event.result.includes("non-empty JSON array"),
+          event.result.includes("'options' must be a JSON array"),
       ),
     ).toBe(true);
     expect(streamCalls()).toBe(2);

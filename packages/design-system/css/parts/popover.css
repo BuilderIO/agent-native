@@ -200,16 +200,26 @@
     border-top: 0;
     border-left: 0;
   }
-  .popover-arrow[data-side="left"],
-  .popover-arrow[data-side="inline-start"]:where(:dir(ltr)),
-  .popover-arrow[data-side="inline-end"]:where(:dir(rtl)) {
+  .popover-arrow[data-side="inline-start"],
+  .popover-arrow[data-side="inline-end"] {
+    rotate: calc(45deg * var(--_inline-direction, 1));
+  }
+  .popover-arrow[data-side="inline-start"] {
+    inset-inline-end: calc(var(--_size) / -2 - 1px);
+    border-bottom: 0;
+    border-inline-start: 0;
+  }
+  .popover-arrow[data-side="inline-end"] {
+    inset-inline-start: calc(var(--_size) / -2 - 1px);
+    border-top: 0;
+    border-inline-end: 0;
+  }
+  .popover-arrow[data-side="left"] {
     right: calc(var(--_size) / -2 - 1px);
     border-bottom: 0;
     border-left: 0;
   }
-  .popover-arrow[data-side="right"],
-  .popover-arrow[data-side="inline-end"]:where(:dir(ltr)),
-  .popover-arrow[data-side="inline-start"]:where(:dir(rtl)) {
+  .popover-arrow[data-side="right"] {
     left: calc(var(--_size) / -2 - 1px);
     border-top: 0;
     border-right: 0;

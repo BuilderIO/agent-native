@@ -24,6 +24,27 @@ export type OffboardMemberResult = {
   revokedSessions: number;
 };
 
+export type OffboardPrepareHook = (input: {
+  email: string;
+  transferTo: string;
+  orgId: string | null;
+}) => Promise<void>;
+
+const prepareHooks = new Set<OffboardPrepareHook>();
+
+/**
+ * Runs before offboarding starts, for work outside the database such as an
+ * external account. Throwing refuses the offboard.
+ */
+export function registerOffboardPrepareHook(
+  hook: OffboardPrepareHook,
+): () => void {
+  prepareHooks.add(hook);
+  return () => {
+    prepareHooks.delete(hook);
+  };
+}
+
 const quote = (identifier: string) => `"${identifier.replaceAll('"', '""')}"`;
 
 const ATTRIBUTION_COLUMNS = new Set([
@@ -92,6 +113,12 @@ export async function offboardMember(
     throw new Error("Deactivating a member requires an organization");
 
   await ensureAuditTables();
+  for (const hook of prepareHooks)
+    await hook({
+      email: oldEmail,
+      transferTo,
+      orgId: options.orgId?.trim() || null,
+    });
 
   const run = async (tx: DbExec): Promise<OffboardMemberResult> => {
     const orgId = options.orgId?.trim() || null;

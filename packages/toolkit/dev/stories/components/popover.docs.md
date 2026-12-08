@@ -7,13 +7,13 @@ Use a `className` callback to style a part from its current state. For example, 
 The root accepts `open` and `onOpenChange` when selection or navigation controls its visibility. `OverlayScope` supplies a themed portal target, and `container` on the popup overrides that target. Keep field values outside the popup when edits should survive dismissal. Inside a dialog, Escape closes the popover and returns focus to its trigger. A second Escape closes the dialog.
 
 ```tsx
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Popover,
   PopoverTrigger,
   PopoverPopup,
   PopoverTitle,
 } from "@agent-native/toolkit/ui/base-ui/popover";
-import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import { Switch } from "@agent-native/toolkit/ui/base-ui/switch";
 
 export function GridSettings() {

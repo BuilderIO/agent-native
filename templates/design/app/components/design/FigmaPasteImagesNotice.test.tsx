@@ -165,7 +165,7 @@ describe("FigmaPasteImagesNotice file picker", () => {
       )
         .find((button) =>
           button.textContent?.includes(
-            "designEditor.import.figmaHydrationChooseFig",
+            "designEditor.import.figmaHydrationChooseFig…",
           ),
         )
         ?.click();

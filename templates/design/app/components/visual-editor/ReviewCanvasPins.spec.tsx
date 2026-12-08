@@ -950,7 +950,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       await openThreadMenu();
       await act(async () => {
         Array.from(document.querySelectorAll<HTMLElement>('[role="menuitem"]'))
-          .find((item) => item.textContent?.trim() === "review.deleteThread")
+          .find((item) => item.textContent.trim() === "review.deleteThread…")
           ?.click();
       });
       expect(document.querySelector('[role="alertdialog"]')).not.toBeNull();
@@ -1032,7 +1032,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
     });
     const deleteItem = Array.from(
       document.querySelectorAll<HTMLElement>('[role="menuitem"]'),
-    ).find((item) => item.textContent?.trim() === "review.deleteThread");
+    ).find((item) => item.textContent.trim() === "review.deleteThread…");
     await act(async () => deleteItem?.click());
 
     const dialog = document.querySelector('[role="alertdialog"]');
@@ -2769,7 +2769,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
     });
     const deleteAction = Array.from(
       document.querySelectorAll<HTMLElement>('[role="menuitem"]'),
-    ).find((item) => item.textContent?.includes("review.deleteThread"));
+    ).find((item) => item.textContent.includes("review.deleteThread…"));
     expect(deleteAction).not.toBeUndefined();
     await act(async () => deleteAction?.click());
 
@@ -3468,7 +3468,11 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       await act(async () => pin()?.focus());
       expect(peek()?.textContent).toContain("This is another comment");
       await act(async () => pin()?.blur());
-      expect(peek()).toBeNull();
+      expect(peek()?.hasAttribute("data-open")).toBe(false);
+      await vi.waitFor(async () => {
+        await act(async () => {});
+        expect(peek()).toBeNull();
+      });
     });
 
     it("stays closed while the pointer is down, as when dragging", async () => {
@@ -5814,7 +5818,8 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         "review.applyChangesAndResolve",
         "---",
         "review.copyLink",
-        "review.deleteThread",
+        "---",
+        "review.deleteThread…",
       ]);
       // Marking as unread stays off the card menu even though the viewer may
       // set preferences. Editing belongs to each comment's own menu.
@@ -5839,7 +5844,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       await renderPins({ currentUserEmail: "reviewer@example.com" });
       await openFirstThread();
       await openCardMenu();
-      expect(menuItem("review.deleteThread")).toBeUndefined();
+      expect(menuItem("review.deleteThread…")).toBeUndefined();
     });
 
     it("keeps the agent items away from viewers who cannot edit the design", async () => {
@@ -5850,14 +5855,22 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       });
       await openFirstThread();
       await openCardMenu();
-      expect(menuLayout()).toEqual(["review.copyLink", "review.deleteThread"]);
+      expect(menuLayout()).toEqual([
+        "review.copyLink",
+        "---",
+        "review.deleteThread…",
+      ]);
     });
 
     it("keeps the agent items away when the host offers no agent hand-off", async () => {
       await renderPins({ currentUserEmail: "reviewer@example.com" });
       await openFirstThread();
       await openCardMenu();
-      expect(menuLayout()).toEqual(["review.copyLink", "review.deleteThread"]);
+      expect(menuLayout()).toEqual([
+        "review.copyLink",
+        "---",
+        "review.deleteThread…",
+      ]);
     });
 
     it("hides the agent items once the thread is resolved", async () => {
@@ -5868,7 +5881,11 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       });
       await openFirstThread();
       await openCardMenu();
-      expect(menuLayout()).toEqual(["review.copyLink", "review.deleteThread"]);
+      expect(menuLayout()).toEqual([
+        "review.copyLink",
+        "---",
+        "review.deleteThread…",
+      ]);
     });
 
     it("offers Edit to the comment's author", async () => {
@@ -5884,7 +5901,11 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       // Nothing is left in the first comment's menu, so it has no button.
       expect(commentMenuButton("comment-1")).toBeNull();
       await openCardMenu();
-      expect(menuLayout()).toEqual(["review.copyLink", "review.deleteThread"]);
+      expect(menuLayout()).toEqual([
+        "review.copyLink",
+        "---",
+        "review.deleteThread…",
+      ]);
     });
 
     it("matches the author's email without regard to case or spaces", async () => {
@@ -5921,7 +5942,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         expect(menuLayout()).toEqual([
           "review.editComment",
           "---",
-          "review.deleteComment",
+          "review.deleteComment…",
         ]);
       });
 
@@ -5978,7 +5999,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         await renderPins({ currentUserEmail: "reviewer@example.com" });
         await openFirstThread();
         await openCommentMenu("agent-reply");
-        expect(menuLayout()).toEqual(["review.deleteComment"]);
+        expect(menuLayout()).toEqual(["review.deleteComment…"]);
       });
 
       it("hides Delete from a reply the viewer is not allowed to delete", async () => {
@@ -5996,7 +6017,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         await renderPins({ currentUserEmail: "reviewer@example.com" });
         await openFirstThread();
         await openCommentMenu("reply-1");
-        await act(async () => menuItem("review.deleteComment")?.click());
+        await act(async () => menuItem("review.deleteComment…")?.click());
         await act(async () => {
           // fixed-sleep-ok: Delete waits for the closed menu's zero-delay focus timer
           await new Promise((resolve) => setTimeout(resolve, 0));
@@ -6031,7 +6052,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         await renderPins({ currentUserEmail: "reviewer@example.com" });
         await openFirstThread();
         await openCardMenu();
-        await act(async () => menuItem("review.deleteThread")?.click());
+        await act(async () => menuItem("review.deleteThread…")?.click());
         await act(async () =>
           Array.from(
             document.querySelectorAll<HTMLButtonElement>(
@@ -7191,7 +7212,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         await renderPins();
         await openFromPin();
         await openCardMenu();
-        await act(async () => menuItem("review.deleteThread")?.click());
+        await act(async () => menuItem("review.deleteThread…")?.click());
         await act(async () =>
           Array.from(
             document.querySelectorAll<HTMLButtonElement>(
@@ -7328,7 +7349,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
           target?.focus();
           await act(async () => target?.click());
           await openCardMenu();
-          await act(async () => menuItem("review.deleteThread")?.click());
+          await act(async () => menuItem("review.deleteThread…")?.click());
           await act(async () => confirmButton()?.click());
           await act(async () => confirmButton()?.focus());
           reviewComments = remaining;

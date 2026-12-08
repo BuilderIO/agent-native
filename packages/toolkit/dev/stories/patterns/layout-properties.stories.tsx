@@ -390,6 +390,7 @@ function ValidatedDimension() {
         <InspectorSection>
           <InspectorSectionHeader>
             <h3 className="type-label">Dimensions</h3>
+            <span className="text-xs text-fg-muted">Max {frameWidth} px</span>
           </InspectorSectionHeader>
           <InspectorContent>
             <PropertyNumber
@@ -480,7 +481,7 @@ function LocalizedPosition() {
   const [position, setPosition] = useState(-12.5);
   const [preview, setPreview] = useState<number | null>(null);
   return (
-    <div className="max-w-72">
+    <div className="grid max-w-72 gap-2">
       <PropertyNumber
         label="Horizontal position"
         prefix="X"
@@ -495,7 +496,9 @@ function LocalizedPosition() {
           }
         }}
       />
-      <output aria-label="Committed position">{position}</output>
+      <output className="text-xs text-fg-muted" aria-label="Committed position">
+        Stored value · {position}
+      </output>
     </div>
   );
 }
@@ -544,7 +547,9 @@ function ExpressionFields() {
         }}
         onRelativeEdit={() => setRadius(8)}
       />
-      <output aria-label="Committed width">{width}</output>
+      <output className="text-xs text-fg-muted" aria-label="Committed width">
+        Width · {width} px · Try *2 or +10
+      </output>
     </div>
   );
 }

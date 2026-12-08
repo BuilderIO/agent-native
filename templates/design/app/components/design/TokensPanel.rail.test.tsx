@@ -12,6 +12,7 @@ import { TokensPanel } from "./TokensPanel";
 const mocks = vi.hoisted(() => ({
   applyMutateAsync: vi.fn(),
   renameMutateAsync: vi.fn(),
+  reorder: vi.fn(),
   importMutateAsync: vi.fn(),
   tokensData: {
     designId: "design-1",
@@ -64,11 +65,13 @@ vi.mock("@agent-native/core/client/hooks", () => ({
     refetch: vi.fn(),
   }),
   useActionMutation: (action: string) =>
-    action === "import-design-tokens"
-      ? { mutateAsync: mocks.importMutateAsync, isPending: false }
-      : action === "rename-design-token"
-        ? { mutateAsync: mocks.renameMutateAsync, isPending: false }
-        : { mutateAsync: mocks.applyMutateAsync, isPending: false },
+    action === "reorder-design-tokens"
+      ? { mutate: mocks.reorder, isPending: false }
+      : action === "import-design-tokens"
+        ? { mutateAsync: mocks.importMutateAsync, isPending: false }
+        : action === "rename-design-token"
+          ? { mutateAsync: mocks.renameMutateAsync, isPending: false }
+          : { mutateAsync: mocks.applyMutateAsync, isPending: false },
 }));
 
 vi.mock("@agent-native/core/client/i18n", () => ({
@@ -312,6 +315,18 @@ describe("Tokens panel editing", () => {
 });
 
 describe("Tokens panel sort", () => {
+  it("moves a token to its group's boundary without changing other groups", async () => {
+    const accent = row("accent");
+    if (!accent) throw new Error("Missing accent token");
+    await act(() => key(accent, "["));
+    expect(mocks.reorder).not.toHaveBeenCalled();
+    await act(() => key(accent, "]"));
+    expect(mocks.reorder).toHaveBeenCalledWith({
+      designId: "design-1",
+      cssVars: ["--surface", "--accent", "--gap"],
+    });
+  });
+
   it("sorts a group by name, descending", async () => {
     await openMenu("designEditor.tokens.sort.label");
     await act(async () =>

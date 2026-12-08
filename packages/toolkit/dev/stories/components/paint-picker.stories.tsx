@@ -32,7 +32,13 @@ import guide from "./paint-picker.docs.md?raw";
 const meta = {
   title: "Components/Paint Picker",
   component: PaintPickerPopup,
-  parameters: { layout: "padded", docs: { description: { component: guide } } },
+  parameters: {
+    layout: "padded",
+    docs: {
+      story: { inline: false, height: "640px" },
+      description: { component: guide },
+    },
+  },
 } satisfies Meta<typeof PaintPickerPopup>;
 
 export default meta;
@@ -53,6 +59,8 @@ function Picker({ initial }: { initial: PaintPickerPane }) {
   const [tab, setTab] = React.useState<PaintPickerTab>("custom");
   const [value, setValue] = React.useState(gradient);
   const [stop, setStop] = React.useState("a");
+  const [shader, setShader] = React.useState("Mesh Gradient");
+  const [query, setQuery] = React.useState("");
   const types = [
     { id: "solid", label: "Solid", icon: <PaintIconSolid />, panes: ["solid"] },
     {
@@ -71,10 +79,13 @@ function Picker({ initial }: { initial: PaintPickerPane }) {
   ];
   return (
     <Popover defaultOpen>
-      <PopoverTrigger render={<Button variant="surface" color="gray" />}>
-        Fill
-      </PopoverTrigger>
+      <div className="flex justify-center">
+        <PopoverTrigger render={<Button variant="surface" color="gray" />}>
+          Fill
+        </PopoverTrigger>
+      </div>
       <PaintPickerPopup
+        align="center"
         pane={tab === "tokens" ? "tokens" : pane}
         tab={tab}
         onTabChange={setTab}
@@ -104,10 +115,32 @@ function Picker({ initial }: { initial: PaintPickerPane }) {
             <ImagePanel makeDisabled />
           </PaintPickerImagePane>
         ) : (
-          <ShaderCatalog>
+          <ShaderCatalog query={query} onQueryChange={setQuery}>
             <ShaderCatalogSection heading="Presets">
-              <ShaderCatalogItem name="Mesh Gradient" />
-              <ShaderCatalogItem name="Glowing Wave" />
+              {[
+                {
+                  name: "Mesh Gradient",
+                  background:
+                    "radial-gradient(ellipse at 25% 20%, var(--accent-4), transparent 65%), linear-gradient(135deg, var(--accent-10), var(--accent-6))",
+                },
+                {
+                  name: "Glowing Wave",
+                  background:
+                    "linear-gradient(165deg, var(--gray-12) 30%, var(--accent-9) 47%, var(--accent-2) 50%, var(--accent-9) 53%, var(--gray-12) 70%)",
+                },
+              ]
+                .filter(({ name }) =>
+                  name.toLowerCase().includes(query.toLowerCase()),
+                )
+                .map(({ name, background }) => (
+                  <ShaderCatalogItem
+                    key={name}
+                    name={name}
+                    previewBackground={background}
+                    selected={shader === name}
+                    onClick={() => setShader(name)}
+                  />
+                ))}
             </ShaderCatalogSection>
           </ShaderCatalog>
         )}

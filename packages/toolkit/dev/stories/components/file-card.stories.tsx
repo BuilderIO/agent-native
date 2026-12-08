@@ -27,9 +27,18 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const cover = new URL(
+  "../../../../../templates/assets/public/library-presets/prismatic-paper-cut/kirigami.webp",
+  import.meta.url,
+).href;
+const onboarding = new URL(
+  "../../../../../templates/assets/public/library-presets/prismatic-paper-cut/paper-rainbow.webp",
+  import.meta.url,
+).href;
 const files = [
   {
     id: "a",
+    preview: cover,
     title: "Landing page",
     edited: "Edited 6 minutes ago",
     people: ["A", "M"],
@@ -40,7 +49,13 @@ const files = [
     edited: "Edited yesterday",
     people: [],
   },
-  { id: "c", title: "Onboarding", edited: "Edited 3 weeks ago", people: ["J"] },
+  {
+    id: "c",
+    preview: onboarding,
+    title: "Onboarding",
+    edited: "Edited 3 weeks ago",
+    people: ["J"],
+  },
 ];
 
 function Files() {
@@ -56,7 +71,15 @@ function Files() {
     >
       {files.map((file) => (
         <FileCard key={file.id} fileId={file.id}>
-          <FileCardMedia />
+          <FileCardMedia>
+            {file.preview && (
+              <img
+                src={file.preview}
+                alt=""
+                className="h-full w-full object-cover"
+              />
+            )}
+          </FileCardMedia>
           <FileCardFooter>
             <FileCardText>
               <FileCardTitle>{file.title}</FileCardTitle>

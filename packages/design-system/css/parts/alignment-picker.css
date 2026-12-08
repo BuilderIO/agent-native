@@ -184,6 +184,12 @@
     background-color: currentColor;
   }
 
+  .alignment-picker[data-mixed]
+    .alignment-picker-cell[data-row="2"][data-column="2"]
+    .alignment-picker-mark {
+    width: calc(4 * var(--_mark));
+  }
+
   /* ---- unselected: dots ---- */
 
   .alignment-picker-cell:not([data-checked])

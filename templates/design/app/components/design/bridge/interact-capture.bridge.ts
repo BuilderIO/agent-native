@@ -38,6 +38,25 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var CANCEL = "agent-native:interact-select-cancel";
   var CAPTURE_RESULT = "agent-native:interact-capture-result";
   var REVIEW_WATCH = "agent-native:interact-review-watch";
+  var PIN_STYLE = "agent-native:interact-pin-style";
+  var PIN_TEXT = "agent-native:interact-pin-text";
+  var PIN_TEXT_RESULT = "agent-native:interact-pin-text-result";
+  var PIN_CLEAR = "agent-native:interact-pin-clear";
+  var PIN_FOCUS = "agent-native:interact-pin-focus";
+  var PIN_RECTS = "agent-native:interact-pin-rects";
+  var MARK_STYLE = "agent-native:interact-mark-style";
+  var PIN_STYLE_PROPERTIES = [
+    "fontFamily",
+    "fontWeight",
+    "fontSize",
+    "textAlign",
+    "color",
+    "lineHeight",
+    "letterSpacing",
+    "backgroundColor",
+    "borderRadius",
+    "gap",
+  ];
   var NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
   var CAPTURE_ROOT = "data-agent-native-capture-root";
   var OVERLAY = "data-agent-native-interact-capture-overlay";
@@ -55,6 +74,13 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var reviewWatching = false;
   var reviewLayoutFrame = 0;
   var reviewObserver: MutationObserver | null = null;
+  var pins = new Map<
+    string,
+    { el: Element; styles: Record<string, string>; text: string | null }
+  >();
+  var pinRectsFrame = 0;
+  var pinObserver: MutationObserver | null = null;
+  var editing: { pin: string; el: HTMLElement; before: string } | null = null;
 
   function post(message: Record<string, unknown>): void {
     window.parent.postMessage(message, "*");
@@ -127,6 +153,10 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     swallow(event);
     var target = pickTarget(event);
     if (!target) return;
+    pickElement(target);
+  }
+
+  function pickElement(target: Element): void {
     chain = [];
     for (
       var node: Element | null = target;
@@ -153,6 +183,17 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   }
 
   function onKeyDown(event: KeyboardEvent): void {
+    if (editing) {
+      if (event.key === "Escape") {
+        swallow(event);
+        editing.el.textContent = editing.before;
+        finishTextEdit(false);
+      } else if (event.key === "Enter" && !event.shiftKey) {
+        swallow(event);
+        finishTextEdit(true);
+      }
+      return;
+    }
     if (event.key !== "Escape") return;
     swallow(event);
     stopSelecting();
@@ -189,6 +230,200 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     marked = next;
     markBox = markBox ?? box("mark");
     onViewportChange();
+    postMarkStyle();
+  }
+
+  function kebab(property: string): string {
+    return property.replace(/[A-Z]/g, function (letter) {
+      return "-" + letter.toLowerCase();
+    });
+  }
+
+  function leafText(el: Element): string | null {
+    if (el.children.length > 0) return null;
+    var text = el.textContent;
+    return text.trim() ? text : null;
+  }
+
+  function postMarkStyle(): void {
+    if (!marked) return;
+    var computed = window.getComputedStyle(marked);
+    var styles: Record<string, string> = {};
+    PIN_STYLE_PROPERTIES.forEach(function (property) {
+      styles[property] = computed.getPropertyValue(kebab(property));
+    });
+    var display = computed.display;
+    post({
+      type: MARK_STYLE,
+      styles: styles,
+      text: leafText(marked),
+      layout: /grid/.test(display)
+        ? "grid"
+        : /flex/.test(display)
+          ? "flex"
+          : "block",
+    });
+  }
+
+  function pinElement(pin: string, selector: unknown): Element | null {
+    var bound = pins.get(pin);
+    if (bound && bound.el.isConnected) return bound.el;
+    if (typeof selector === "string" && selector) {
+      var found: Element | null = null;
+      try {
+        found = document.querySelector(selector);
+      } catch {
+        found = null;
+      }
+      if (found) return found;
+    }
+    return bound ? null : marked;
+  }
+
+  function bindPin(pin: string, el: Element) {
+    var entry = pins.get(pin);
+    if (!entry || entry.el !== el) {
+      entry = { el: el, styles: {}, text: null };
+      pins.set(pin, entry);
+      watchPins();
+    }
+    return entry;
+  }
+
+  function applyPinStyle(
+    pin: string,
+    selector: unknown,
+    styles: unknown,
+  ): void {
+    if (typeof pin !== "string" || !styles || typeof styles !== "object")
+      return;
+    var found = pinElement(pin, selector);
+    if (!(found instanceof HTMLElement)) return;
+    var el: HTMLElement = found;
+    var entry = bindPin(pin, el);
+    Object.entries(styles as Record<string, unknown>).forEach(function ([
+      property,
+      value,
+    ]) {
+      if (PIN_STYLE_PROPERTIES.indexOf(property) === -1) return;
+      var name = kebab(property);
+      if (!(property in entry.styles)) {
+        entry.styles[property] = el.style.getPropertyValue(name);
+      }
+      if (typeof value === "string" && value) {
+        el.style.setProperty(name, value);
+      } else {
+        el.style.setProperty(name, entry.styles[property] ?? "");
+      }
+    });
+    if (el === marked) postMarkStyle();
+    schedulePinRects();
+  }
+
+  function startTextEdit(pin: unknown, selector: unknown): void {
+    if (typeof pin !== "string" || editing) return;
+    var el = pinElement(pin, selector);
+    if (!(el instanceof HTMLElement) || leafText(el) === null) return;
+    var entry = bindPin(pin, el);
+    if (entry.text === null) entry.text = el.textContent;
+    editing = { pin: pin, el: el, before: el.textContent };
+    el.setAttribute("contenteditable", "plaintext-only");
+    el.addEventListener("blur", onEditBlur);
+    el.focus();
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var selection = window.getSelection();
+    selection?.removeAllRanges();
+    selection?.addRange(range);
+  }
+
+  function onEditBlur(): void {
+    finishTextEdit(true);
+  }
+
+  function finishTextEdit(commit: boolean): void {
+    var current = editing;
+    if (!current) return;
+    editing = null;
+    current.el.removeEventListener("blur", onEditBlur);
+    current.el.removeAttribute("contenteditable");
+    window.getSelection()?.removeAllRanges();
+    if (commit) {
+      post({
+        type: PIN_TEXT_RESULT,
+        pin: current.pin,
+        text: current.el.textContent,
+      });
+    }
+    if (current.el === marked) postMarkStyle();
+    schedulePinRects();
+  }
+
+  function clearPins(ids: unknown): void {
+    var wanted = Array.isArray(ids) ? ids : Array.from(pins.keys());
+    wanted.forEach(function (id) {
+      var entry = typeof id === "string" ? pins.get(id) : undefined;
+      if (!entry) return;
+      if (entry.el instanceof HTMLElement) {
+        var el = entry.el;
+        Object.entries(entry.styles).forEach(function ([property, before]) {
+          if (before) el.style.setProperty(kebab(property), before);
+          else el.style.removeProperty(kebab(property));
+        });
+        if (!el.getAttribute("style")) el.removeAttribute("style");
+        if (entry.text !== null) el.textContent = entry.text;
+      }
+      pins.delete(id as string);
+    });
+    if (marked) postMarkStyle();
+    watchPins();
+    schedulePinRects();
+  }
+
+  function focusPin(pin: unknown, selector: unknown): void {
+    if (typeof pin !== "string") return;
+    var el = pinElement(pin, selector);
+    if (!el) return;
+    el.scrollIntoView({ block: "center", inline: "nearest" });
+    pickElement(el);
+  }
+
+  function schedulePinRects(): void {
+    if (pinRectsFrame) return;
+    pinRectsFrame = window.requestAnimationFrame(function () {
+      pinRectsFrame = 0;
+      var rects: Record<string, unknown> = {};
+      pins.forEach(function (entry, id) {
+        rects[id] = entry.el.isConnected ? rectOf(entry.el) : null;
+      });
+      post({ type: PIN_RECTS, rects: rects });
+    });
+  }
+
+  function watchPins(): void {
+    var active = pins.size > 0;
+    if (active === Boolean(pinObserver)) return;
+    if (active) {
+      window.addEventListener("scroll", schedulePinRects, {
+        capture: true,
+        passive: true,
+      });
+      window.addEventListener("resize", schedulePinRects, { passive: true });
+      pinObserver =
+        typeof MutationObserver === "function"
+          ? new MutationObserver(schedulePinRects)
+          : null;
+      pinObserver?.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+      });
+      return;
+    }
+    window.removeEventListener("scroll", schedulePinRects, { capture: true });
+    window.removeEventListener("resize", schedulePinRects);
+    pinObserver?.disconnect();
+    pinObserver = null;
   }
 
   function clearMark(): void {
@@ -218,6 +453,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
 
   function stopSelecting(): void {
     if (!selecting) return;
+    finishTextEdit(true);
     selecting = false;
     window.removeEventListener("pointermove", onPointerMove, true);
     window.removeEventListener("click", onClick, true);
@@ -800,6 +1036,10 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       mode?: unknown;
       inlineResources?: unknown;
       codeLocations?: unknown;
+      pin?: unknown;
+      pins?: unknown;
+      selector?: unknown;
+      styles?: unknown;
     } | null;
     if (!data || typeof data.type !== "string") return;
     if (data.type.indexOf("agent-native:review-") === 0) {
@@ -821,6 +1061,22 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     }
     if (data.type === MARK) {
       if (typeof data.index === "number") setMark(data.index);
+      return;
+    }
+    if (data.type === PIN_STYLE) {
+      applyPinStyle(data.pin as string, data.selector, data.styles);
+      return;
+    }
+    if (data.type === PIN_TEXT) {
+      startTextEdit(data.pin, data.selector);
+      return;
+    }
+    if (data.type === PIN_CLEAR) {
+      clearPins(data.pins);
+      return;
+    }
+    if (data.type === PIN_FOCUS) {
+      focusPin(data.pin, data.selector);
       return;
     }
     if (data.type === CAPTURE) {

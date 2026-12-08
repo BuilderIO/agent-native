@@ -102,7 +102,6 @@ import type {
   PromptTemplateOption,
   UploadedFile,
 } from "@/components/editor/PromptDialog";
-import { DesignFileMenu } from "@/components/home/DesignFileMenu";
 import {
   DesignHomeLibrary,
   type DesignHomeLibraryTab,
@@ -123,7 +122,11 @@ import {
 } from "@/home-suggestions";
 import { useDesignArchive } from "@/hooks/use-design-archive";
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
-import { anStudioLimitNotice } from "@/lib/an-studio-limit";
+import {
+  anStudioLimitNotice,
+  DELETE_OLD_APP_CONTEXT,
+  isAnStudioAppLimit,
+} from "@/lib/an-studio-limit";
 import {
   parseDesignFilter,
   readStoredDesignFilter,
@@ -481,7 +484,8 @@ export default function Index() {
     window.dispatchEvent(new Event("agent-engine:configured-changed"));
   }, []);
   const quickActionsEnabled = agentEngineConfigured;
-  const { session: suggestionSession } = useSession();
+  const { session: suggestionSession, isLoading: suggestionSessionLoading } =
+    useSession();
   const greetingName = homeGreetingName(suggestionSession?.name);
   const homeSuggestionsIdentity = [
     suggestionSession?.authUserId ??
@@ -546,6 +550,7 @@ export default function Index() {
     "get-user-profile",
     {},
     {
+      enabled: !suggestionSessionLoading,
       queryKeyScope: [homeSuggestionsIdentityScope],
       staleTime: 0,
     },
@@ -1110,8 +1115,10 @@ export default function Index() {
               sendToDesignAgentChat({
                 message: prompt,
                 context:
-                  `Design ${id} could not start its app. Tell the user exactly ` +
-                  `this and nothing else: "${limitNotice}" Do not retry, and do not offer an upgrade.`,
+                  `Design ${id} could not start its app. ` +
+                  (isAnStudioAppLimit(error)
+                    ? `Tell the user: "${limitNotice}" ${DELETE_OLD_APP_CONTEXT} Only then retry create-builder-app.`
+                    : `Tell the user exactly this and nothing else: "${limitNotice}" Do not retry, and do not offer an upgrade.`),
                 submit: true,
               });
               return;
@@ -1616,25 +1623,23 @@ export default function Index() {
                         onOpen={(id) => void navigate(`/design/${id}`)}
                         onIntent={warmDesignOpen}
                         presence={designPresence.data?.presence}
-                        renderMenu={(targets) => (
-                          <DesignFileMenu
-                            targets={targets}
-                            onOpen={(id) => void navigate(`/design/${id}`)}
-                            onRename={(design) => startRename(design as Design)}
-                            renamingIds={renamingDesignIds.filter(
-                              (id): id is string => id !== undefined,
-                            )}
-                            onDuplicate={handleDuplicate}
-                            onArchive={(ids) => {
-                              ids.forEach((id) => designArchive.archive(id));
-                              clearSelection();
-                            }}
-                            onDelete={(ids) => {
-                              if (ids.length > 1) setBulkDeleteOpen(true);
-                              else setDeleteId(ids[0] ?? null);
-                            }}
-                          />
-                        )}
+                        actions={{
+                          onRename: (design) => startRename(design as Design),
+                          renamingIds: renamingDesignIds.filter(
+                            (id): id is string => id !== undefined,
+                          ),
+                          onDuplicate: handleDuplicate,
+                          onArchive: (ids) => {
+                            ids.forEach((id) => designArchive.archive(id));
+                            clearSelection();
+                          },
+                          onDelete: (ids) => {
+                            if (ids.length > 1) {
+                              setSelectedDesignIds(new Set(ids));
+                              setBulkDeleteOpen(true);
+                            } else setDeleteId(ids[0] ?? null);
+                          },
+                        }}
                       />
                       {totalPages > 1 ? (
                         <nav

@@ -5,7 +5,11 @@ The value accepts a CSS color, including a token or translucent color. A swatch 
 ```tsx
 import { ColorSwatch } from "@agent-native/toolkit/ui/base-ui/color-swatch";
 
-<ColorSwatch value="var(--brand-9)" role="img" aria-label="Brand accent" />;
+export function Example() {
+  return (
+    <ColorSwatch value="var(--brand-9)" role="img" aria-label="Brand accent" />
+  );
+}
 ```
 
 [Radix Themes · Color](https://www.radix-ui.com/themes/docs/theme/color)

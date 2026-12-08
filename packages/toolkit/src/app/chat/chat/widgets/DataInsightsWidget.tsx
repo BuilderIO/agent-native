@@ -27,11 +27,11 @@ function SummaryPill({
 }) {
   if (value === undefined || value === null || value === "") return null;
   return (
-    <div className="rounded-md border border-border bg-muted/30 px-2 py-1">
-      <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
+    <div className="rounded-md border border-line bg-fill-neutral/30 px-2 py-1">
+      <div className="text-[10px] uppercase tracking-wide text-fg-muted">
         {label}
       </div>
-      <div className="text-xs font-medium text-foreground">
+      <div className="text-xs font-medium text-fg">
         {formatSummaryPillValue(value, locale)}
       </div>
     </div>
@@ -54,13 +54,13 @@ export function DataInsightsWidget({
 
   return (
     <div className="my-1.5 space-y-2">
-      <div className="rounded-lg border border-border bg-background p-3 text-foreground shadow-sm">
+      <div className="rounded-lg border border-line bg-surface-canvas p-3 text-fg shadow-sm">
         <div className="mb-2 flex items-center gap-2">
-          <IconDatabase className="h-4 w-4 shrink-0 text-muted-foreground" />
+          <IconDatabase className="h-4 w-4 shrink-0 text-fg-muted" />
           <div className="min-w-0">
             <div className="truncate text-sm font-medium">{title}</div>
             {result.display?.description ? (
-              <div className="text-xs text-muted-foreground">
+              <div className="text-xs text-fg-muted">
                 {result.display.description}
               </div>
             ) : null}

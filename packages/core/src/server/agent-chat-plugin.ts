@@ -340,7 +340,6 @@ import {
   reconcileStaleAgentTeamRuns,
   reconcileAgentTeamRunsForOwner,
 } from "./agent-teams.js";
-import { getAnStudioServiceAccountEmail } from "./an-studio-service-account.js";
 import {
   getSession,
   isLoopbackRequest,
@@ -7488,7 +7487,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           });
           const titleRequestContext = {
             userEmail: ownerEmail,
-            ...(titleOwnerContext.authUserId && getAnStudioServiceAccountEmail()
+            ...(titleOwnerContext.authUserId
               ? { authUserId: titleOwnerContext.authUserId }
               : {}),
             ...orgScope,

@@ -61,9 +61,10 @@ function Live(props: FontPickerProps) {
         documentFonts={["Playfair Display", "Inter"]}
         onUpload={() => setUploads((count) => count + 1)}
       />
-      <code className="text-xs text-fg-muted">
-        font-family: {value}; uploads {uploads}×
-      </code>
+      <code className="text-xs text-fg-muted">font-family: {value}</code>
+      {uploads > 0 && (
+        <output className="text-xs text-fg-muted">Uploads: {uploads}</output>
+      )}
     </div>
   );
 }
@@ -87,6 +88,9 @@ export const Playground: Story = {
 
 /** Open on Fonts: search, the sources menu, Add font, and the list. */
 export const Open: Story = {
+  parameters: {
+    docs: { story: { inline: false, autoplay: true, height: "640px" } },
+  },
   render: (args) => <Live {...args} />,
   play: async ({ canvas, canvasElement, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Font" }));
@@ -99,6 +103,9 @@ export const Open: Story = {
 
 /** A token value opens on Tokens with its token checked. */
 export const Tokens: Story = {
+  parameters: {
+    docs: { story: { inline: false, autoplay: true, height: "640px" } },
+  },
   args: { value: "var(--font-heading)" },
   render: (args) => <Live {...args} />,
   play: async ({ canvas, canvasElement, userEvent }) => {
@@ -114,12 +121,15 @@ export const Tokens: Story = {
 export const TokenStates: Story = {
   render: (args) => (
     <div className="flex w-60 flex-col gap-2">
+      <span className="text-xs text-fg-muted">Loading tokens</span>
       <FontPicker
         {...args}
         aria-label="Loading"
         tokens={{ status: "loading" }}
       />
+      <span className="mt-2 text-xs text-fg-muted">Token request failed</span>
       <FontPicker {...args} aria-label="Error" tokens={{ status: "error" }} />
+      <span className="mt-2 text-xs text-fg-muted">No tokens defined</span>
       <FontPicker
         {...args}
         aria-label="Empty"

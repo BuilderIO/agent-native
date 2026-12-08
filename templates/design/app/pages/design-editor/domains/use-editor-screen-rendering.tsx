@@ -954,6 +954,7 @@ export function useEditorScreenRendering({
           onBootStart={renderOptions?.onBootStart}
           onBootReady={renderOptions?.onBootReady}
           onRuntimeReload={renderOptions?.onRuntimeReload}
+          onReviewPanToReveal={renderOptions?.onReviewPanToReveal}
           onExternalContentSnapshot={
             screenSnapshotOnly
               ? undefined

@@ -146,6 +146,7 @@ import {
   isCanvasOverlayInteractionTarget,
   isReviewForwardedWheel,
 } from "./canvas-interactions/review-overlay-interaction";
+import { animateReviewReveal } from "./canvas-interactions/review-reveal";
 import {
   canvasPrimitiveReactStyle,
   canvasVectorPaint,
@@ -11094,6 +11095,43 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     [canvasZoom, chromeInsetLeft, chromeInsetRight, releaseWidgetFit],
   );
 
+  const reviewRevealCancelRef = useRef<(() => void) | null>(null);
+  const panBoardReviewBy = useCallback(
+    (overflow: Point) => {
+      const surface = surfaceRef.current;
+      if (!surface) return;
+      reviewRevealCancelRef.current?.();
+      releaseWidgetFit();
+      const from = panRef.current;
+      reviewRevealCancelRef.current = animateReviewReveal(
+        surface,
+        () => panRef.current,
+        (next) => {
+          panRef.current = next;
+          applyViewToDomRef.current();
+        },
+        { x: from.x - overflow.x, y: from.y - overflow.y },
+        () => {
+          reviewRevealCancelRef.current = null;
+          lineupRecenterCameraRef.current = {
+            ...panRef.current,
+            zoom: canvasZoom,
+          };
+          setPan(panRef.current);
+          scheduleViewCommitRef.current();
+        },
+      );
+    },
+    [canvasZoom, releaseWidgetFit],
+  );
+  useEffect(() => () => reviewRevealCancelRef.current?.(), []);
+  const panBoardReviewByRef = useRef(panBoardReviewBy);
+  panBoardReviewByRef.current = panBoardReviewBy;
+  const panReviewToReveal = useCallback(
+    (overflow: Point) => panBoardReviewByRef.current(overflow),
+    [],
+  );
+
   useEffect(() => {
     if (!cameraCommand) {
       pendingCameraCommandZoomRevisionRef.current = null;
@@ -13026,6 +13064,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
             onBootReady: getScreenBootReadyCallback(screen.id),
             onBootStart: getScreenBootStartCallback(screen.id),
             onRuntimeReload: getScreenRuntimeReloadCallback(screen.id),
+            onReviewPanToReveal: panReviewToReveal,
             cacheKey: screenContentRenderKey,
           },
         ),
@@ -13044,6 +13083,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     getScreenBootReadyCallback,
     getScreenBootStartCallback,
     getScreenRuntimeReloadCallback,
+    panReviewToReveal,
     renderScreenContent,
     screenContentRenderKey,
     retainedEditorScreenIds,
@@ -13621,6 +13661,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
                   reviewTargetId={reviewTargetId ?? null}
                   reviewBoardGeometry={boardGeo}
                   onReviewFocusBoardPoint={focusBoardReviewPoint}
+                  onReviewPanToReveal={panReviewToReveal}
                   reviewCurrentUserEmail={reviewCurrentUserEmail}
                   reviewFocusRequest={reviewFocusRequest}
                   onReviewActiveThreadChange={onReviewActiveThreadChange}
@@ -13668,6 +13709,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
               focusRequest={reviewFocusRequest}
               onActiveThreadChange={onReviewActiveThreadChange}
               onFocusBoardPoint={focusBoardReviewPoint}
+              onPanToReveal={panReviewToReveal}
               onDispatchCommentToAgent={onDispatchCommentToAgent}
               onSendThreadToAgent={onSendThreadToAgent}
               sendingThreadId={reviewSendingThreadId}
