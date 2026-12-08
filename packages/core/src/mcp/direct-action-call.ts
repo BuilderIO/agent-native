@@ -858,12 +858,29 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
         ...handoffMeta,
       };
       const guard = produced(block?.text, responseMeta);
+      const opensFullApp =
+        mcpAppResource &&
+        metadataObject(projectedRawResult).embed === true &&
+        "agent-native/embedStart" in responseMeta;
+      const serverOpenLink = responseMeta["agent-native/openLink"];
+      const validatedWebUrl = metadataObject(serverOpenLink).webUrl;
       // Text and `structuredContent` read `visible`, the result without its
       // images, redacted against the whole call. Images are checked whole
       // with the rest of the response. Only the embed start in `_meta` comes
       // from the unredacted result. A field that held an embed URL stays,
       // masked, which an opted-in action's contract may require.
       const visible = redactEmbedCredentials(actionResultForClient, guard);
+      if (opensFullApp) {
+        delete metadataObject(visible).openLink;
+        if (typeof validatedWebUrl === "string") {
+          const checked = metadataObject(
+            redactEmbedCredentials({ openLink: serverOpenLink }, guard),
+          );
+          if (metadataObject(checked.openLink).webUrl !== validatedWebUrl) {
+            delete responseMeta["agent-native/openLink"];
+          }
+        }
+      }
       const textResultForClient =
         returned.text !== undefined ? projectedResultForClient : visible;
       const wantsStructuredResult =
@@ -894,10 +911,6 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
         entry.tool.parameters,
         entry.readOnly === true,
       );
-      const opensFullApp =
-        mcpAppResource &&
-        metadataObject(projectedRawResult).embed === true &&
-        "agent-native/embedStart" in responseMeta;
       const openedAppUrl = metadataObject(structuredContent?.openLink).webUrl;
       const text = mcpAppResource
         ? conciseMcpAppToolText(
@@ -928,7 +941,8 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
                   : opensFullApp
                     ? openedAppText(
                         text === `${name} completed.` ? "" : text,
-                        typeof openedAppUrl === "string",
+                        typeof validatedWebUrl === "string" &&
+                          openedAppUrl === validatedWebUrl,
                         requestMeta?.clientName,
                       )
                     : text,
