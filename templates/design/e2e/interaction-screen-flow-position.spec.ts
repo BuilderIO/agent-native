@@ -187,17 +187,20 @@ test("turning off absolute positioning clears authored inset and restores flow",
     exact: true,
   });
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
-  const widthSizing = page.getByRole("button", {
-    name: "W sizing mode — Fixed",
-    exact: true,
-  });
+  const widthSizing = page.getByRole("combobox", { name: "W size in pixels" });
+  // oracle-change: W is a token field whose list holds the sizing modes, so the list replaces the sizing mode menu
+  await expect(widthSizing).toHaveValue(/^\d+$/);
   await widthSizing.click();
-  await expect(page.getByRole("menu")).toBeVisible();
+  const sizingList = page.getByRole("listbox");
+  await expect(sizingList).toBeVisible();
   await expect(
-    page.getByRole("menuitem", { name: "Fill container", exact: true }),
+    sizingList.getByRole("option", { name: "Fixed", exact: true }),
+  ).toBeVisible();
+  await expect(
+    sizingList.getByRole("option", { name: "Fill container", exact: true }),
   ).toHaveCount(0);
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("menu")).toHaveCount(0);
+  await expect(sizingList).toHaveCount(0);
 
   const before = await target.evaluate((element) => {
     const rectangle = element.getBoundingClientRect();
