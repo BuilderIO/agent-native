@@ -1671,7 +1671,10 @@ function appRecordTimestamp(value: string | null | undefined): number {
 
 async function ensureWorkspaceAppRecords(
   apps: WorkspaceAppSummary[],
-  options: { persist?: boolean } = {},
+  options: {
+    persist?: boolean;
+    recordOrgIds?: Map<string, string | null>;
+  } = {},
 ): Promise<WorkspaceAppSummary[]> {
   const readyApps = apps.filter(
     (app) => app.status !== "pending" && !app.isDispatch,
@@ -1849,6 +1852,10 @@ async function ensureWorkspaceAppRecords(
     return apps;
   }
 
+  for (const [id, record] of records) {
+    options.recordOrgIds?.set(id, record.orgId);
+  }
+
   return apps.map((app) => {
     const record = records.get(app.id);
     const owner = record?.ownerEmail.trim() || null;
@@ -1865,6 +1872,7 @@ async function ensureWorkspaceAppRecords(
 
 async function filterWorkspaceAppsByAccess(
   apps: WorkspaceAppSummary[],
+  recordOrgIds: ReadonlyMap<string, string | null> = new Map(),
 ): Promise<WorkspaceAppSummary[]> {
   let userEmail: string;
   try {
@@ -1877,6 +1885,7 @@ async function filterWorkspaceAppsByAccess(
   }
   const orgId = currentOrgId() ?? undefined;
   const visibleIds = new Set<string>();
+  const sharedFromAnotherOrgIds = new Set<string>();
   const candidates: WorkspaceAppSummary[] = [];
   for (const app of apps) {
     if (app.orgEnabled === false) {
@@ -1923,9 +1932,38 @@ async function filterWorkspaceAppsByAccess(
     } catch (error) {
       console.warn("[dispatch] workspace app access lookup failed", error);
     }
+
+    const admittedByAppGate = await Promise.all(
+      candidates
+        .filter((app) => {
+          const recordOrgId = recordOrgIds.get(app.id);
+          return (
+            !visibleIds.has(app.id) && !!recordOrgId && recordOrgId !== orgId
+          );
+        })
+        .map(async (app) =>
+          (await isWorkspaceAppAccessAllowed(app.id, {
+            email: userEmail,
+            orgId,
+          })) === true
+            ? app.id
+            : null,
+        ),
+    );
+    for (const id of admittedByAppGate) {
+      if (!id) continue;
+      visibleIds.add(id);
+      sharedFromAnotherOrgIds.add(id);
+    }
   }
 
-  return apps.filter((app) => visibleIds.has(app.id));
+  return apps
+    .filter((app) => visibleIds.has(app.id))
+    .map((app) =>
+      sharedFromAnotherOrgIds.has(app.id)
+        ? { ...app, owner: null, createdBy: null }
+        : app,
+    );
 }
 
 async function filterOrganizationVisibleWorkspaceApps(
@@ -2617,8 +2655,10 @@ async function listWorkspaceAppsWithPrincipal(
     { persist = true }: FinalizeWorkspaceAppsOptions = {},
   ) => {
     const annotated = await applyArchivedAndPending(apps);
+    const recordOrgIds = new Map<string, string | null>();
     const recorded = await ensureWorkspaceAppRecords(annotated, {
       persist: persist && currentOrgId() !== null,
+      recordOrgIds,
     });
     const listed = options.includeArchived
       ? recorded
@@ -2630,7 +2670,7 @@ async function listWorkspaceAppsWithPrincipal(
             candidates,
             requireWorkspaceAppOrgId(),
           )
-        : await filterWorkspaceAppsByAccess(candidates);
+        : await filterWorkspaceAppsByAccess(candidates, recordOrgIds);
     return maybeIncludeAgentCards(visible, options);
   };
   let gatewayDenial: WorkspaceAppsGatewayAuthorizationError | null = null;
