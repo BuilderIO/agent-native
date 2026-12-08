@@ -255,7 +255,7 @@ const messages = {
     noSpaces: "Bringt eure Clips an einem Ort zusammen",
     noSpacesAdminCta:
       "Bitte einen Organisationsadmin, den ersten Bereich anzulegen.",
-    desktopCta: "Desktop-App laden",
+    desktopCta: "Agent-Native-Desktop-App",
     desktopTitle: "Hol dir die Clips-Desktop-App.",
     desktopBody:
       "Nimm über die Menüleiste auf, nutze ein globales Tastenkürzel und automatische Updates.",
@@ -1006,36 +1006,10 @@ const messages = {
     saved: "Gespeichert",
   },
   downloadRoute: {
-    pageTitle: "Laden Sie Clips Desktop herunter",
-    description:
-      "Zeichnen Sie Ihren Bildschirm über die Systemleiste auf. Automatisch aktualisierende Desktop-App für macOS, Windows und Linux.",
-    macSublabel: "Universell (Apple Silicon + Intel)",
-    windowsSublabel: "64-Bit-MSI-Installationsprogramm",
-    downloadFor: "Herunterladen für {{platform}}",
-    downloadStarted: "Download gestartet",
-    downloadAgain: "Hat es nicht funktioniert? Erneut herunterladen",
-    alsoFor: "Auch verfügbar für {{platform}}",
+    pageTitle: "Agent-Native-Desktop-App herunterladen",
+    downloadFor: "Download für {{platform}}",
     backToLibrary: "Zurück zur Bibliothek",
-    clipsDesktop: "Clips herunterladen",
-    stable: "Stabil",
-    nightly: "Nightly",
-    allPlatforms: "Alle Plattformen",
-    releaseChannel: "Release-Kanal",
-    switchToNightly: "Zu Nightly-Builds wechseln",
-    switchToStable: "Zu stabilen Builds wechseln",
-    retry: "Erneut versuchen",
-    mountError:
-      "Clips konnte seinen Pfad im Workspace nicht ermitteln. Bitte den Workspace-Administrator, die App-Pfadkonfiguration zu prüfen.",
-    heroDescription:
-      "Ein Menüleisten-Recorder für Bildschirm, Kamera und Bildschirm + Kamera. Ein-Klick-Start, verschiebbare Kamerablase, Link zum sofortigen Teilen, wenn Sie anhalten.",
-    versionReleased: "Version {{version}} – veröffentlicht {{date}}",
-    version: "Übersetzt: Version {{version}}",
-    manifestError:
-      "Das Release-Manifest konnte nicht geladen werden. Versuchen Sie es erneut.",
-    loadingRelease: "Neueste Version wird geladen…",
     chromeTitle: "Chrome-Erweiterung für Browserprotokolle",
-    chromeDescription:
-      "Verwenden Sie die Erweiterung, wenn Sie eine Aufzeichnung sowie eine redigierte Konsole und Fetch/XHR-Diagnose von der Registerkarte wünschen, von der aus Sie starten. Die Desktop-App ist immer noch der flüssigste Alltagsrekorder.",
     installChrome: "Installieren Sie die Erweiterung Chrome",
     chromePending: "Chrome Web Store URL ausstehend",
   },
@@ -1863,8 +1837,7 @@ const messages = {
     chromeDescription: "Nimm Browser-Tabs mit der Chrome-Erweiterung auf.",
     chromePendingDescription:
       "Browser logs option is ready, pending the Chrome Web Store URL. (Lokalisiert)",
-    desktopTitle: "Desktop app (Lokalisiert)",
-    desktopDescription: "Nimm mit globalen Tastenkürzeln und Systemaudio auf.",
+    desktopTitle: "Agent-Native-Desktop-App",
     openDesktopApp: "Open desktop app (Lokalisiert)",
   },
   editableTitle: {

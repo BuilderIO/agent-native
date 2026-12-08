@@ -54,13 +54,25 @@ describe("apps domain cutover", () => {
     ).toBe(true);
   });
 
-  it("uses clean app routes for renamed tiles", () => {
-    expect(appsDomainUrl("dispatch")).toBe(
-      "https://apps.agent-native.com/slack",
-    );
-    expect(appsDomainUrl("clips")).toBe(
-      "https://apps.agent-native.com/meeting-notes",
-    );
-    expect(appsDomainUrl("slides")).toBe("https://apps.agent-native.com/decks");
+  // oracle-change: The route matrix replaces three renamed-tile assertions and covers every workspace link.
+  it.each([
+    ["mail", "mail-2"],
+    ["calendar", "calendar-2"],
+    ["content", "content-2"],
+    ["chat", "slack-2"],
+    ["slides", "decks-2"],
+    ["analytics", "analytics-2"],
+    ["forms", "forms-2"],
+    ["clips", "clips"],
+    ["design", "design"],
+    ["dispatch", "dispatch"],
+    ["tasks", "tasks-2"],
+    ["brain", "brain-2"],
+  ])("opens %s at the workspace path %s", (slug, path) => {
+    expect(appsDomainUrl(slug)).toBe(`https://apps.agent-native.com/${path}`);
+  });
+
+  it.each(["plan", "assets"])("keeps the legacy %s host", (slug) => {
+    expect(appsDomainUrl(slug)).toBe(`https://${slug}.agent-native.com`);
   });
 });

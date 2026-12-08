@@ -620,6 +620,7 @@ const deDE = {
     },
   },
   templatesPage: {
+    previewBadge: "Vorschau",
     title: "Open-Source-Agent-Native Apps, die Sie besitzen",
     eyebrow:
       "Starte mit einer funktionierenden App und lass sie vom Agenten weiterentwickeln.",
