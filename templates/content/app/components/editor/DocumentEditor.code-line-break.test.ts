@@ -40,8 +40,13 @@ function savedLineBreakRemoval(): ResourceSuggestion {
     status: "pending",
     revision: 1,
     baseRevision: "revision",
-    operations: [operation],
+    operations: [defined(operation)],
   } as ResourceSuggestion;
+}
+
+function defined<T>(value: T | null | undefined): T {
+  if (value === null || value === undefined) throw new Error("Missing value");
+  return value;
 }
 
 describe("a saved suggestion removing a line break inside a code block", () => {
@@ -66,12 +71,14 @@ describe("a saved suggestion removing a line break inside a code block", () => {
         transitions: new Map(),
       });
       expect(presentations).toHaveLength(1);
-      const spec = suggestionHighlightSpec(editor.state.doc, presentations[0]!);
-      expect(spec).toMatchObject({ kind: "delete" });
       const { doc } = editor.state;
-      expect(doc.textBetween(spec!.from, spec!.to)).toBe("\n");
-      expect(doc.resolve(spec!.from).parent.type.name).toBe("codeBlock");
-      expect(doc.textBetween(spec!.from - 7, spec!.from)).toBe('"team";');
+      const spec = defined(
+        suggestionHighlightSpec(doc, defined(presentations[0])),
+      );
+      expect(spec.kind).toBe("delete");
+      expect(doc.textBetween(spec.from, spec.to)).toBe("\n");
+      expect(doc.resolve(spec.from).parent.type.name).toBe("codeBlock");
+      expect(doc.textBetween(spec.from - 7, spec.from)).toBe('"team";');
     } finally {
       editor.destroy();
     }
