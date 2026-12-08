@@ -320,6 +320,7 @@ test("Typography applies to a selected range after focus moves to its controls",
     .filter({ has: fillHeading })
     .first();
   await fillSection.getByRole("button", { name: "Open color picker" }).click();
+  await page.getByRole("tab", { name: "Custom" }).click();
   const hexInput = page.getByRole("textbox", { name: "Hex", exact: true });
   await expect
     .poll(() =>
@@ -338,6 +339,7 @@ test("Typography applies to a selected range after focus moves to its controls",
   });
   await fillPickerButton.click();
   await fillPickerButton.click();
+  await page.getByRole("tab", { name: "Custom" }).click();
   await expect(hexInput).toHaveValue("3366FF");
   // oracle-change: the color picker is a floating window that stays open until dismissed, and its outside press swallows the next click
   await hexInput.press("Escape");
@@ -658,6 +660,7 @@ test("a mouse-dragged range takes line-height and colour on a saved span, leaves
     .filter({ has: page.getByRole("heading", { name: "Fill", exact: true }) })
     .first();
   await fillSection.getByRole("button", { name: "Open color picker" }).click();
+  await page.getByRole("tab", { name: "Custom" }).click();
   const hexInput = page.getByRole("textbox", { name: "Hex", exact: true });
   await hexInput.fill("3366FF");
   await hexInput.press("Enter");
