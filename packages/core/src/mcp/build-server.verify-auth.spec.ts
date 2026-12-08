@@ -1831,9 +1831,7 @@ describe("verifyAuth — organization-member delegation for MCP", () => {
       event,
     });
     expect(res.authed).toBe(true);
-    if (res.authed) {
-      expect(res.identity).not.toHaveProperty("mcpCredentialIssuedAtMs");
-    }
+    expect(res.identity).not.toHaveProperty("mcpCredentialIssuedAtMs");
     expect(checkCredentialEmailRetirementMock).not.toHaveBeenCalled();
   });
 
