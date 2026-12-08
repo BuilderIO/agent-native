@@ -53,12 +53,27 @@ export interface LazyActionLink {
 }
 
 export class LazyActionNotLoadedError extends Error {
-  constructor(name: string, path: readonly string[]) {
+  constructor(name: string, path: readonly string[], loadFailure?: unknown) {
     super(
-      `Action "${name}" is not loaded yet, so its ${path.join(".")} cannot be read synchronously. Await ensureActionEntryLoaded(entry) or loadAllLazyActions() before using it.`,
+      loadFailure === undefined
+        ? `Action "${name}" is not loaded yet, so its ${path.join(".")} cannot be read synchronously. Await ensureActionEntryLoaded(entry) or loadAllLazyActions() before using it.`
+        : `Action "${name}" failed to load, so its ${path.join(".")} cannot be read: ${
+            loadFailure instanceof Error
+              ? loadFailure.message
+              : String(loadFailure)
+          }`,
+      loadFailure === undefined ? undefined : { cause: loadFailure },
     );
     this.name = "LazyActionNotLoadedError";
   }
+}
+
+/**
+ * Rethrows a lazy action's not-loaded error, so a fallback for an action's own
+ * failing code never answers for an action that has not loaded.
+ */
+export function rethrowLazyActionNotLoaded(error: unknown): void {
+  if (error instanceof LazyActionNotLoadedError) throw error;
 }
 
 function lazyActionLink(entry: object): LazyActionLink | undefined {

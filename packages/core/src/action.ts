@@ -36,6 +36,7 @@ import {
   holdInvocationEvidence,
   noteObservedWrite,
   resolvedActionSchema,
+  rethrowLazyActionNotLoaded,
   currentInvocationEvidence,
   runOutsideActionInvocation,
   takeVouchedEvidence,
@@ -3127,7 +3128,8 @@ export function semanticInputSchema(schema: unknown): unknown {
       return plainJsonSnapshot(zodDefToJsonSchema(zod.def));
     }
     return undefined;
-  } catch {
+  } catch (error) {
+    rethrowLazyActionNotLoaded(error);
     // coercion-ok: a schema that cannot be emitted leaves the declaration to
     // the parameters every caller already sees.
     return undefined;
@@ -4079,7 +4081,8 @@ export function preparedCallApprovalLabel(
     );
     // coercion-ok: anything but text, a promise included, keeps the generic question.
     return typeof label === "string" ? label.trim() || undefined : undefined;
-  } catch {
+  } catch (error) {
+    rethrowLazyActionNotLoaded(error);
     // coercion-ok: the approval still runs, with the generic question.
     return undefined;
   }
