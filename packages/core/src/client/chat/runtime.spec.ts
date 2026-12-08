@@ -6354,6 +6354,39 @@ describe("createAgentNativeChatRuntime", () => {
     expect(session.continueTurn).toBeTypeOf("function");
   });
 
+  it("marks an approval question only when the action wrote it", async () => {
+    const request = async (label?: string) => {
+      const runtime = createAgentNativeChatRuntime({
+        apiUrl: "/_agent-native/agent-chat",
+        threadId: "thread-approval-question",
+        fetch: vi.fn().mockResolvedValue(
+          sseResponse([
+            { type: "tool_start", id: "call-1", tool: "publish", input: {} },
+            {
+              type: "approval_required",
+              tool: "publish",
+              input: {},
+              approvalKey: "publish:{}",
+              toolCallId: "call-1",
+              ...(label ? { label } : {}),
+            },
+            { type: "done" },
+          ]),
+        ) as typeof fetch,
+      });
+      const session = await runtime.createSession();
+      const turn = await session.startTurn({ prompt: "run it" });
+      return (await drain(turn.events)).find(
+        (event) => event.type === "approval-request",
+      );
+    };
+    expect(await request("Publish 2 pages?")).toMatchObject({
+      message: "Publish 2 pages?",
+      actionQuestion: true,
+    });
+    expect(await request()).not.toHaveProperty("actionQuestion");
+  });
+
   it("matches an id-less approval to the unique same-name call with matching input", async () => {
     const approvalInput = {
       to: "second@example.test",
