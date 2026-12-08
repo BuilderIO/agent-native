@@ -2317,7 +2317,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("resumes the same campaign turn and closes one native progress surface", async () => {
-    // An earlier chunk reached its boundary and saved the request to history.
     getThreadMock.mockResolvedValueOnce({
       threadData: JSON.stringify({
         messages: [
@@ -2396,9 +2395,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("sends the request again when a reclaimed chunk finds no saved history for it", async () => {
-    // The first chunk died before its boundary, so it saved nothing and the
-    // reclaim counted a second chunk. Without the request, the model has no
-    // question to continue and can answer something else entirely.
     getThreadMock.mockResolvedValueOnce({ threadData: "{}" });
     claimIntegrationCampaignMock.mockResolvedValueOnce({
       kind: "claimed",

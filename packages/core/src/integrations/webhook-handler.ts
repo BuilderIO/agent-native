@@ -276,6 +276,7 @@ function threadDataHasMessage(
       )
     );
   } catch {
+    // coercion-ok: unreadable history reaches the model as no history, so the question must be sent again
     return false;
   }
 }
@@ -1132,9 +1133,6 @@ async function processIncomingMessage(
       : providerContext + incoming.text;
 
   const messages: EngineMessage[] = [...existingMessages];
-  // A reclaimed chunk counts as a later chunk even when the earlier one died
-  // before saving anything, so continue only from history that holds this
-  // request. Otherwise the model gets no question and may answer another one.
   if (
     campaign &&
     campaign.row.chunkCount > 1 &&
