@@ -91,9 +91,15 @@ export function dispatchLinkedComponentStructure(args: {
 }
 
 export function linkedComponentSelectionContent(args: {
-  sourceState?: "unloaded" | "loading" | "deferred" | "ready" | "error";
+  sourceState:
+    | "unloaded"
+    | "loading"
+    | "deferred"
+    | "ready"
+    | "error"
+    | undefined;
   currentContent: string;
-  hydratedContent?: string;
+  hydratedContent: string | undefined;
 }): string {
   return args.sourceState !== "ready" && args.hydratedContent !== undefined
     ? args.hydratedContent

@@ -1,5 +1,6 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import { DesignFileSection } from "@agent-native/toolkit/ui/base-ui/design-file-panel";
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import { Component1Icon } from "@radix-ui/react-icons";
@@ -23,6 +24,7 @@ export function ComponentsPanel({
     { designId },
     { enabled: expanded },
   );
+  const components = query.data?.components ?? [];
 
   return (
     <DesignFileSection
@@ -43,15 +45,17 @@ export function ComponentsPanel({
           <Skeleton className="h-8 w-full" />
           <Skeleton className="h-8 w-full" />
         </div>
-      ) : query.data?.components.length ? (
+      ) : components.length ? (
         <nav
           aria-label={t("layersPanel.components")}
           className="design-file-panel-pages max-h-48 overflow-y-auto"
         >
-          {query.data.components.map((component) => (
-            <button
+          {components.map((component) => (
+            <Button
               key={component.name}
               type="button"
+              variant="ghost"
+              color="gray"
               className="design-file-panel-page"
               aria-current={
                 selectedIds.includes(component.sampleLayerId)
@@ -69,7 +73,7 @@ export function ComponentsPanel({
                 <Component1Icon />
               </span>
               {component.name}
-            </button>
+            </Button>
           ))}
         </nav>
       ) : (

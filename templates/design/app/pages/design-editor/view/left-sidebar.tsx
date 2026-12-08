@@ -316,7 +316,9 @@ export function renderLeftSidebar({
                 <ComponentsPanel
                   designId={id}
                   selectedIds={layerPanelSelectedIds}
-                  onSelectComponent={handleSelectComponentFromLibrary}
+                  onSelectComponent={(target) => {
+                    void handleSelectComponentFromLibrary(target);
+                  }}
                 />
               ) : null}
               <div className="min-h-0 flex-1">
