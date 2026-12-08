@@ -279,9 +279,6 @@ export function PropertyTokenCombobox({
     setQuery("");
     setActive(-1);
   };
-  const searchFocused = () =>
-    searchRef.current !== null &&
-    searchRef.current.ownerDocument.activeElement === searchRef.current;
   const finish = () => {
     apiRef.current?.resetDraft();
     closeList();
@@ -295,7 +292,7 @@ export function PropertyTokenCombobox({
     apiRef.current?.focus();
   }, [refocusKey]);
 
-  const useTyped = () => {
+  const commitTyped = () => {
     const text = query;
     const typedInField = queryFromField.current;
     closeList();
@@ -312,7 +309,7 @@ export function PropertyTokenCombobox({
     const row = rows.at(index);
     if (!row) return;
     if (row.kind === "use") {
-      useTyped();
+      commitTyped();
       return;
     }
     if (row.kind === "create") {
@@ -397,7 +394,7 @@ export function PropertyTokenCombobox({
     } else if (event.key === "Enter") {
       event.preventDefault();
       if (activeIndex >= 0) pick(activeIndex);
-      else if (typed?.use) useTyped();
+      else if (typed?.use) commitTyped();
     } else if (event.key === "Escape") {
       event.preventDefault();
       event.stopPropagation();
@@ -649,7 +646,7 @@ export function PropertyTokenCombobox({
             >
               {groupIndex === 0 &&
               (rows[0]?.kind !== "option" || firstRows.length > 0) ? (
-                <div role="separator" className="autocomplete-separator" />
+                <div role="none" className="autocomplete-separator" />
               ) : null}
               {group.label ? (
                 <div
@@ -661,7 +658,7 @@ export function PropertyTokenCombobox({
                   {group.label}
                 </div>
               ) : groupIndex > 0 ? (
-                <div role="separator" className="autocomplete-separator" />
+                <div role="none" className="autocomplete-separator" />
               ) : null}
               {group.options.map((option) => optionRow(option))}
             </div>

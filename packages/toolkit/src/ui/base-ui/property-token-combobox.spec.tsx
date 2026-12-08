@@ -358,7 +358,7 @@ it("lists an equal token, then Use, and offers Create only when nothing equals t
   expect(optionIds()).toEqual(["use", "create", "space-1"]);
   expect(highlighted()).toEqual(["use"]);
   expect(
-    within(screen.getByRole("listbox")).getAllByRole("separator"),
+    screen.getByRole("listbox").querySelectorAll(".autocomplete-separator"),
   ).toHaveLength(1);
 });
 
