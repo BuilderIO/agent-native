@@ -15,6 +15,7 @@ import {
 import {
   buildBuilderCmsExecutionPlan,
   builderCmsExecutionIntentMarker,
+  builderCmsAutosaveRequestWithLiveData,
   builderCmsExecutionIdempotencyKey,
   builderCmsPayloadForLivePublication,
   resolveBuilderCmsExecutionPushMode,
@@ -363,6 +364,42 @@ describe("Builder CMS write adapter plan", () => {
     );
     expect(builderCmsPayloadForLivePublication(plan.payload, null)).toBe(
       plan.payload,
+    );
+  });
+
+  it("lays an autosave's changes over the live entry's data", () => {
+    const plan = buildBuilderCmsExecutionPlan({
+      source: source(true, BUILDER_CMS_SAFE_WRITE_MODEL, {
+        writeMode: "stage_only",
+        pushMode: "autosave",
+        allowedWriteModes: ["autosave"],
+      }),
+      changeSet: approvedChangeSet(),
+      pushModeConfirmation: "autosave",
+    });
+    const request = plan.payload.request;
+    const live = { title: "Live title", handle: "live-handle", readTime: 3 };
+
+    const sent = builderCmsAutosaveRequestWithLiveData(request, live);
+    expect(sent.query).toMatchObject({ autoSaveOnly: "true" });
+    expect(sent.body.data).toEqual({
+      ...live,
+      ...(request.body.data as Record<string, unknown>),
+    });
+    expect(request.body.data).not.toHaveProperty("handle");
+    expect(
+      builderCmsAutosaveRequestWithLiveData(
+        { ...request, body: { data: { blocks: [] } } },
+        { title: "Live title", blocksString: "[]" },
+      ).body.data,
+    ).toEqual({ title: "Live title", blocks: [] });
+    expect(() => builderCmsAutosaveRequestWithLiveData(request, null)).toThrow(
+      "current fields",
+    );
+
+    const asDraft = builderCmsPayloadForLivePublication(plan.payload, "draft");
+    expect(builderCmsAutosaveRequestWithLiveData(asDraft.request, live)).toBe(
+      asDraft.request,
     );
   });
 
