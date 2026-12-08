@@ -26,7 +26,7 @@ export function splitSkillArguments(input: string): string[] {
   let inToken = false;
   let quote: '"' | "'" | null = null;
   for (let index = 0; index < input.length; index += 1) {
-    const char = input[index];
+    const char = input.charAt(index);
     if (quote) {
       if (char === quote) {
         quote = null;

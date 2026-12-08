@@ -17712,13 +17712,17 @@ export function createProductionAgentHandler(
       requestMode === "plan"
         ? createPlanModeActionRegistry(surfacedRequestActions)
         : surfacedRequestActions;
-    const requestActions = withoutSkillDisallowedActions(
-      await filterActionsForAgentDiscovery(surfacedActionRegistry, {
+    const discoverableActions = await filterActionsForAgentDiscovery(
+      surfacedActionRegistry,
+      {
         caller: "tool",
         userEmail: ownerEmail ?? undefined,
         orgId: getRequestOrgId() ?? null,
         appId: options.appId,
-      }),
+      },
+    );
+    const requestActions = withoutSkillDisallowedActions(
+      discoverableActions,
       skillRunSettings.disallowedTools,
     );
     const availableRequestTools = getEngineTools(requestActions);

@@ -225,7 +225,7 @@ function FrontmatterBar({
             <Switch
               id={useAutomaticallyId}
               checked={usesAutomatically}
-              disabled={readOnly}
+              disabled={readOnly === true}
               onChange={setUsesAutomatically}
             />
             <label

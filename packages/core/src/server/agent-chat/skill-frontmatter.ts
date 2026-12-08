@@ -154,10 +154,8 @@ function frontmatterKeyBlock(content: string, key: string): string | undefined {
   );
   if (start === -1) return undefined;
   let end = start + 1;
-  while (
-    end < lines.length &&
-    (lines[end].trim() === "" || /^(\s|-\s|-$)/.test(lines[end]))
-  ) {
+  for (const line of lines.slice(start + 1)) {
+    if (line.trim() !== "" && !/^(\s|-\s|-$)/.test(line)) break;
     end += 1;
   }
   return lines.slice(start, end).join("\n");

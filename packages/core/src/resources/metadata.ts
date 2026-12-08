@@ -190,8 +190,11 @@ export function setFrontmatterField(
     if (value !== undefined) fields.push({ key, value });
     return { ...frontmatter, raw: serializeFrontmatter(fields), fields };
   }
-  const eol = match[1].endsWith("\r\n") ? "\r\n" : "\n";
-  const lines = match[2] === "" ? [] : match[2].split(/\r?\n/);
+  const opening = match[1] ?? "";
+  const body = match[2] ?? "";
+  const closing = match[3] ?? "";
+  const eol = opening.endsWith("\r\n") ? "\r\n" : "\n";
+  const lines = body === "" ? [] : body.split(/\r?\n/);
   const start = lines.findIndex(
     (line) => line.match(/^(\w[\w-]*):/)?.[1] === key,
   );
@@ -204,16 +207,14 @@ export function setFrontmatterField(
     nextLines = value === undefined ? lines : [...lines, ...replacement];
   } else {
     let end = start + 1;
-    while (
-      end < lines.length &&
-      (lines[end].trim() === "" || /^(\s|-\s|-$)/.test(lines[end]))
-    ) {
+    for (const line of lines.slice(start + 1)) {
+      if (line.trim() !== "" && !/^(\s|-\s|-$)/.test(line)) break;
       end += 1;
     }
-    while (end > start + 1 && lines[end - 1].trim() === "") end -= 1;
+    while (end > start + 1 && lines[end - 1]?.trim() === "") end -= 1;
     nextLines = [...lines.slice(0, start), ...replacement, ...lines.slice(end)];
   }
-  const raw = `${match[1]}${nextLines.join(eol)}${match[3]}`;
+  const raw = `${opening}${nextLines.join(eol)}${closing}`;
   return {
     raw,
     body: frontmatter.body,

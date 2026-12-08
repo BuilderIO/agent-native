@@ -16,7 +16,7 @@ import {
  * way Claude Code applies a skill's `model`, `effort` and `disallowed-tools`.
  */
 export interface SkillRunSettings {
-  model?: string;
+  model?: string | undefined;
   effort?: SkillFrontmatter["effort"];
   disallowedTools: string[];
 }
