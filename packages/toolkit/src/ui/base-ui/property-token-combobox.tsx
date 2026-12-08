@@ -7,7 +7,6 @@ import {
 } from "@tabler/icons-react";
 import * as React from "react";
 
-import { IconButton } from "./button.js";
 import type { PropertyNumberApi } from "./layout-properties.js";
 import { Popover, PopoverPopup } from "./popover.js";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "./tooltip.js";

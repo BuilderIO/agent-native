@@ -300,12 +300,8 @@ export function useDesignEditorView(editor: {
     tweakMutationsEnabled,
     handleTokensApplied,
   } = editorFilesAndSaving;
-  const {
-    activeFile,
-    activeScreenSnapshotOnly,
-    activeOverviewScreen,
-    activeCanvasSourceType,
-  } = editorActiveScreenAndGeometry;
+  const { activeFile, activeScreenSnapshotOnly, activeOverviewScreen } =
+    editorActiveScreenAndGeometry;
   const {
     currentUser,
     runtimeLayerSnapshotReadiness,
