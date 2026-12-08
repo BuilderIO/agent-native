@@ -884,6 +884,30 @@ describe.skipIf(!RUN_HEADLESS_INSTALL_E2E)(
   },
 );
 
+// oracle-change: new install e2e, gated on a built local core like the headless one above
+describe.skipIf(!RUN_HEADLESS_INSTALL_E2E)(
+  "chat onboarding — install + typecheck",
+  { timeout: 600000 },
+  () => {
+    it("a freshly created chat app passes pnpm typecheck", async () => {
+      await createApp("chat-e2e", { template: "chat" });
+      const appDir = path.join(tmpDir, "chat-e2e");
+
+      const install = runPnpm(["install", "--prefer-offline"], appDir);
+      expect(
+        install.status,
+        `pnpm install failed:\n${install.stdout}\n${install.stderr}`,
+      ).toBe(0);
+
+      const typecheck = runPnpm(["typecheck"], appDir);
+      expect(
+        typecheck.status,
+        `pnpm typecheck failed:\n${typecheck.stdout}\n${typecheck.stderr}`,
+      ).toBe(0);
+    });
+  },
+);
+
 describe("workspace scaffold — required packages", { timeout: 60000 }, () => {
   it("merges workspace entries only within their own YAML section", () => {
     const yaml = [
