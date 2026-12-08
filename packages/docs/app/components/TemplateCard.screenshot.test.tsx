@@ -69,10 +69,11 @@ describe("TemplateCard copy", () => {
 
 describe("TemplateCard cutover", () => {
   it.each([
-    ["mail", "https://apps.agent-native.com/mail-2", "Mail"],
-    ["clips", "https://clips.agent-native.com", "Clipsbeta"],
-    ["slides", "https://slides.agent-native.com", "SlidesPreview"],
-    ["assets", "https://assets.agent-native.com", "AssetsPreview"],
+    // oracle-change: every app but Clips and Design reads Alpha on both link targets.
+    ["mail", "https://apps.agent-native.com/mail-2", "Mailalpha"],
+    ["clips", "https://clips.agent-native.com", "Clips"],
+    ["design", "https://design.agent-native.com", "Design"],
+    ["slides", "https://slides.agent-native.com", "Slidesalpha"],
   ])(
     "uses the cutover destination and status for %s",
     (slug, href, heading) => {
