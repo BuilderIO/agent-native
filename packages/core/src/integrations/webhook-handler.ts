@@ -75,6 +75,7 @@ import {
   clearIntegrationAwaitingInput,
   setIntegrationAwaitingInput,
 } from "./awaiting-input-store.js";
+import { continuesFromSavedHistory } from "./integration-campaign-continuation.js";
 import {
   claimIntegrationCampaignDeliveryForTask,
   claimIntegrationCampaign,
@@ -260,25 +261,6 @@ function buildEventDedupKey(incoming: IncomingMessage): string {
       ? String(candidate)
       : String(incoming.timestamp);
   return `${incoming.platform}:${incoming.externalThreadId}:${eventReference}`;
-}
-
-function threadDataHasMessage(
-  threadData: string | null | undefined,
-  messageId: string,
-): boolean {
-  if (!threadData) return false;
-  try {
-    const repo = JSON.parse(threadData) as { messages?: unknown };
-    return (
-      Array.isArray(repo.messages) &&
-      repo.messages.some(
-        (message) => (message as { id?: unknown } | null)?.id === messageId,
-      )
-    );
-  } catch {
-    // coercion-ok: unreadable history reaches the model as no history, so the question must be sent again
-    return false;
-  }
 }
 
 function buildDeliveryHistoryMessageIds(incoming: IncomingMessage): {
@@ -1135,11 +1117,11 @@ async function processIncomingMessage(
   const messages: EngineMessage[] = [...existingMessages];
   if (
     campaign &&
-    campaign.row.chunkCount > 1 &&
-    threadDataHasMessage(
-      thread?.threadData,
-      buildDeliveryHistoryMessageIds(incoming).userMessageId,
-    )
+    continuesFromSavedHistory({
+      chunkCount: campaign.row.chunkCount,
+      threadData: thread?.threadData,
+      userMessageId: buildDeliveryHistoryMessageIds(incoming).userMessageId,
+    })
   ) {
     await appendDurableContinuationContext(
       messages,
