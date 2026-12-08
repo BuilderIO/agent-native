@@ -70,8 +70,8 @@ describe("TemplateCard copy", () => {
 describe("TemplateCard cutover", () => {
   it.each([
     ["mail", "https://apps.agent-native.com/mail-2", "Mail"],
-    ["clips", "https://clips.agent-native.com", "Clipsbeta"],
-    ["slides", "https://slides.agent-native.com", "SlidesPreview"],
+    ["clips", "https://apps.agent-native.com/clips", "Clipsbeta"],
+    ["slides", "https://apps.agent-native.com/decks-2", "SlidesPreview"],
     ["assets", "https://assets.agent-native.com", "AssetsPreview"],
   ])(
     "uses the cutover destination and status for %s",
