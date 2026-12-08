@@ -316,26 +316,6 @@ describeEachForm("a write rejected before it wrote", () => {
     });
   });
 
-  it("records a call its schema refuses through the action's own identity", async () => {
-    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
-    const action = defineAction({
-      description: "Save.",
-      schema: z.object({ kind: z.enum(["slider", "toggle"]) }),
-      run: async () => ({ ok: true }),
-    });
-    try {
-      await runCalls({ save: action as unknown as ActionEntry }, [
-        { name: "save", input: { kind: "color" } },
-      ]);
-
-      expect(JSON.stringify(errors.mock.calls)).not.toContain(
-        "carries no action identity",
-      );
-    } finally {
-      errors.mockRestore();
-    }
-  });
-
   it("treats an MCP tool's isError result as a known failure", async () => {
     const callTool = vi.fn(async (args: { title: string }) => ({
       [MCP_ACTION_RESULT_MARKER]: true as const,

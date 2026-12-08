@@ -354,26 +354,44 @@ describe("lazy action entries", () => {
     });
   });
 
-  it("loads the action to record a refused call through its identity", async () => {
+  it("records a refused call through a loaded entry's identity, and never throws for one that has not loaded", async () => {
     const errors = vi.spyOn(console, "error").mockImplementation(() => {});
     try {
-      const { entry } = lazyRegistry();
+      const ctx = { caller: "tool" as const, actionName: "save-note" };
+      const { entry: unloaded } = lazyRegistry();
+      const { entry: loaded } = lazyRegistry();
+      await ensureActionEntryLoaded(loaded);
 
-      await recordInvalidActionCall(
-        entry,
-        {},
-        { caller: "tool", actionName: "save-note" },
-        new Error("invalid"),
-      );
-
-      expect(JSON.stringify(errors.mock.calls)).not.toContain(
-        "carries no action identity",
-      );
+      await expect(
+        recordInvalidActionCall(unloaded, {}, ctx, new Error("invalid")),
+      ).resolves.toBe(false);
+      await expect(
+        recordInvalidActionCall(loaded, {}, ctx, new Error("invalid")),
+      ).resolves.toBe(true);
     } finally {
       errors.mockRestore();
     }
   });
 
+  it("returns a module that fails to load as an invalid call", async () => {
+    let broken = true;
+    const module = makeModule().module;
+    const entry = deployedAction("save-note", module, async () => {
+      if (broken) throw new Error("Cannot find module");
+      return module;
+    });
+    try {
+      const prepared = await actionCallIntent(entry, { title: "Plan" });
+
+      expect(prepared.valid).toBe(false);
+      expect(String(!prepared.valid && prepared.error)).toContain(
+        "Cannot find module",
+      );
+    } finally {
+      broken = false;
+      await ensureActionEntryLoaded(entry);
+    }
+  });
   it("refuses to serialize a symbol on a function the manifest would drop", () => {
     const needsApproval = Object.assign(async () => true, {
       [Symbol("approval.marker")]: true,

@@ -179,8 +179,12 @@ export async function recordInvalidActionCall(
   ctx: ActionRunContext,
   error: unknown,
 ): Promise<boolean> {
-  const loading = pendingActionEntryLoad(entry);
-  if (loading) await loading;
+  if (actionEntryNotLoaded(entry)) {
+    console.error(
+      `[action] ${ctx.actionName ?? "An action"} refused invalid arguments before its run, but its action has not loaded: its audit and tracking have no record of the call.`,
+    );
+    return false;
+  }
   const key = actionExecutionKey(entry);
   const record = key
     ? (key as Record<symbol, unknown>)[ACTION_INVALID_CALL_RECORDER]
@@ -3581,6 +3585,7 @@ export async function runActionWithExecutionOutcome(
   delete outcome.navigationKeys;
   delete outcome.evidence;
   delete outcome.keyed;
+  const vouched = takeVouchedEvidence(outcome);
   const loading = entry ? pendingActionEntryLoad(entry) : undefined;
   if (loading) {
     try {
@@ -3590,7 +3595,6 @@ export async function runActionWithExecutionOutcome(
       throw error;
     }
   }
-  const vouched = takeVouchedEvidence(outcome);
   // A mutable async stack cannot safely attribute overlapping invocations,
   // so without one no row records the evidence vouched for this one.
   if (!actionExecutionStorage) return run(args, ctx);
@@ -3890,7 +3894,13 @@ export async function actionCallIntent(
   input: unknown,
 ): Promise<ActionCallIntent> {
   const loading = pendingActionEntryLoad(entry);
-  if (loading) await loading;
+  if (loading) {
+    try {
+      await loading;
+    } catch (error) {
+      return { valid: false, error };
+    }
+  }
   let args = input;
   const entrySchema = resolvedActionSchema(entry.schema);
   const schema =
