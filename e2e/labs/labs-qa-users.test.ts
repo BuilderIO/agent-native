@@ -6,7 +6,14 @@ process.env.MAILOSAUR_SERVER_ID = "fixture";
 process.env.QA_SLOTS = "1";
 const { prepareUser } = await import("./labs-qa-users.ts");
 
-function stubLabs(options: { userExists: boolean }) {
+function stubLabs(options: {
+  userExists: boolean;
+  fetchError?: Error;
+  failHost?: string;
+  failPath?: string;
+  requireEmailVerification?: boolean;
+  verificationLink?: string;
+}) {
   const requests: string[] = [];
   let signedIn = false;
   let signedUp = false;
@@ -16,6 +23,13 @@ function stubLabs(options: { userExists: boolean }) {
     init?: RequestInit,
   ) => {
     const url = new URL(String(input instanceof Request ? input.url : input));
+    if (
+      options.fetchError &&
+      (!options.failHost || url.hostname === options.failHost) &&
+      (!options.failPath || url.pathname === options.failPath)
+    ) {
+      throw options.fetchError;
+    }
     const method = init?.method ?? "GET";
     requests.push(`${method} ${url.pathname.split("/_agent-native/auth")[1]}`);
     const json = (status: number, body: unknown) =>
@@ -26,13 +40,27 @@ function stubLabs(options: { userExists: boolean }) {
     }
     if (url.pathname.endsWith("/sign-up/email")) {
       signedUp = true;
-      signedIn = true;
+      signedIn = !options.requireEmailVerification;
       return json(200, {});
     }
     if (url.pathname.endsWith("/session")) {
       return signedIn
         ? json(200, { email: "qa-fleet-1@fixture.mailosaur.net" })
         : json(401, {});
+    }
+    if (url.hostname === "mailosaur.com") {
+      const message = {
+        id: "fixture-message",
+        subject: "Sign-in link",
+        to: [{ email: "qa-fleet-1@fixture.mailosaur.net" }],
+        received: new Date().toISOString(),
+      };
+      return url.pathname.endsWith("/messages/fixture-message")
+        ? json(200, {
+            ...message,
+            html: { links: [{ href: options.verificationLink }] },
+          })
+        : json(200, [message]);
     }
     return json(404, {});
   }) as typeof fetch;
@@ -72,6 +100,75 @@ await test("writing runs still provision a missing QA user", async () => {
   try {
     await prepareUser("1", { readOnly: false });
     assert.equal(signUps(labs.requests).length, 1);
+  } finally {
+    labs.restore();
+  }
+});
+
+await test("QA sign-in transport failures identify the request endpoint", async () => {
+  const cause = Object.assign(new Error("connection reset"), {
+    code: "ECONNRESET",
+  });
+  const labs = stubLabs({
+    userExists: true,
+    fetchError: new TypeError("fetch failed", { cause }),
+  });
+  try {
+    await assert.rejects(
+      prepareUser("1", { readOnly: true }),
+      /QA request POST labs\.agent-native\.com\/forms-2\/_agent-native\/auth\/ba\/sign-in\/email failed: fetch failed \(ECONNRESET\)/,
+    );
+  } finally {
+    labs.restore();
+  }
+});
+
+await test("verification-mail transport failures identify the Mailosaur endpoint", async () => {
+  const cause = Object.assign(new Error("connection reset"), {
+    code: "ECONNRESET",
+  });
+  const labs = stubLabs({
+    userExists: false,
+    failHost: "mailosaur.com",
+    requireEmailVerification: true,
+    fetchError: new TypeError("fetch failed", { cause }),
+  });
+  try {
+    await assert.rejects(
+      prepareUser("1", { readOnly: false }),
+      /Mailosaur request GET mailosaur\.com\/api\/messages failed: fetch failed \(ECONNRESET\)/,
+    );
+  } finally {
+    labs.restore();
+  }
+});
+
+await test("verification-link transport failures redact the message URL", async () => {
+  const cause = Object.assign(new Error("connection reset"), {
+    code: "ECONNRESET",
+  });
+  const verificationLink =
+    "https://labs.agent-native.com/forms-2/_agent-native/auth/email-link/landing?token=fixture-token";
+  const labs = stubLabs({
+    userExists: false,
+    failHost: "labs.agent-native.com",
+    failPath: "/forms-2/_agent-native/auth/email-link/landing",
+    requireEmailVerification: true,
+    verificationLink,
+    fetchError: new TypeError("fetch failed", { cause }),
+  });
+  try {
+    await assert.rejects(
+      prepareUser("1", { readOnly: false }),
+      (error: unknown) => {
+        assert.equal(
+          (error as Error).message,
+          "QA request GET labs.agent-native.com/verification-link failed: fetch failed (ECONNRESET)",
+        );
+        assert.equal((error as Error).message.includes("fixture-token"), false);
+        return true;
+      },
+    );
   } finally {
     labs.restore();
   }

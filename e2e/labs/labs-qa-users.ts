@@ -57,6 +57,32 @@ function absorb(jar: Jar, res: Response) {
 function cookieHeader(jar: Jar): string {
   return [...jar].map(([k, v]) => `${k}=${v}`).join("; ");
 }
+function requestFailure(method: string, url: string, error: unknown): Error {
+  const endpoint = new URL(url);
+  const message =
+    error instanceof Error ? error.message.split("\n")[0] : "request failed";
+  const safeMessage = message
+    .replace(/https?:\/\/\S+/g, "[url]")
+    .replace(/[^\s@]+@[^\s@]+/g, "[email]")
+    .slice(0, 200);
+  const cause = error instanceof Error ? error.cause : undefined;
+  const code =
+    cause &&
+    typeof cause === "object" &&
+    "code" in cause &&
+    typeof cause.code === "string" &&
+    /^[A-Z0-9_]+$/.test(cause.code)
+      ? ` (${cause.code})`
+      : "";
+  const authPath = endpoint.pathname.match(
+    /^(\/[a-z0-9-]+\/_agent-native\/auth\/(?:ba\/sign-in\/email|ba\/sign-up\/email|session))$/,
+  )?.[1];
+  return new Error(
+    `QA request ${method} ${endpoint.host}${authPath ?? "/verification-link"} failed: ${safeMessage}${code}`,
+    { cause: error },
+  );
+}
+
 async function call(
   jar: Jar,
   method: string,
@@ -64,21 +90,25 @@ async function call(
   body?: unknown,
   extraHeaders: Record<string, string> = {},
 ): Promise<{ status: number; text: string }> {
-  const res = await fetch(url, {
-    method,
-    redirect: "manual",
-    headers: {
-      Accept: "application/json",
-      Origin: origin,
-      ...(body === undefined ? {} : { "Content-Type": "application/json" }),
-      ...(jar.size ? { Cookie: cookieHeader(jar) } : {}),
-      ...extraHeaders,
-    },
-    body: body === undefined ? undefined : JSON.stringify(body),
-    signal: AbortSignal.timeout(45_000),
-  });
-  absorb(jar, res);
-  return { status: res.status, text: await res.text() };
+  try {
+    const res = await fetch(url, {
+      method,
+      redirect: "manual",
+      headers: {
+        Accept: "application/json",
+        Origin: origin,
+        ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+        ...(jar.size ? { Cookie: cookieHeader(jar) } : {}),
+        ...extraHeaders,
+      },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(45_000),
+    });
+    absorb(jar, res);
+    return { status: res.status, text: await res.text() };
+  } catch (error) {
+    throw requestFailure(method, url, error);
+  }
 }
 
 const authBase = `${origin}/${probeApp}/_agent-native/auth`;
@@ -129,20 +159,25 @@ async function followLink(jar: Jar, link: string) {
   let url = link;
   let init: RequestInit = { method: "GET" };
   for (let i = 0; i < 6; i++) {
-    const res = await fetch(url, {
-      ...init,
-      redirect: "manual",
-      headers: {
-        ...(init.method === "POST"
-          ? {
-              "Content-Type": "application/x-www-form-urlencoded",
-              Origin: origin,
-            }
-          : {}),
-        ...(jar.size ? { Cookie: cookieHeader(jar) } : {}),
-      },
-      signal: AbortSignal.timeout(45_000),
-    });
+    let res: Response;
+    try {
+      res = await fetch(url, {
+        ...init,
+        redirect: "manual",
+        headers: {
+          ...(init.method === "POST"
+            ? {
+                "Content-Type": "application/x-www-form-urlencoded",
+                Origin: origin,
+              }
+            : {}),
+          ...(jar.size ? { Cookie: cookieHeader(jar) } : {}),
+        },
+        signal: AbortSignal.timeout(45_000),
+      });
+    } catch (error) {
+      throw requestFailure(init.method ?? "GET", url, error);
+    }
     absorb(jar, res);
     const next = res.headers.get("location");
     if (res.status >= 300 && res.status < 400 && next) {
@@ -150,9 +185,17 @@ async function followLink(jar: Jar, link: string) {
       init = { method: "GET" };
       continue;
     }
+    let html = "";
+    if (init.method === "GET" && res.status === 200) {
+      try {
+        html = await res.text();
+      } catch (error) {
+        throw requestFailure("GET", url, error);
+      }
+    }
     const form =
       init.method === "GET" && res.status === 200
-        ? landingForm(await res.text(), url)
+        ? landingForm(html, url)
         : undefined;
     if (!form) return res.status;
     url = form.action;

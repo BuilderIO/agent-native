@@ -62,14 +62,46 @@ function authorizationHeader(): string {
   return `Basic ${Buffer.from(`${apiKey}:`).toString("base64")}`;
 }
 
+function requestFailure(url: string, error: unknown): Error {
+  const endpoint = new URL(url);
+  const message =
+    error instanceof Error ? error.message.split("\n")[0] : "request failed";
+  const safeMessage = message
+    .replace(/https?:\/\/\S+/g, "[url]")
+    .replace(/[^\s@]+@[^\s@]+/g, "[email]")
+    .slice(0, 200);
+  const cause = error instanceof Error ? error.cause : undefined;
+  const code =
+    cause &&
+    typeof cause === "object" &&
+    "code" in cause &&
+    typeof cause.code === "string" &&
+    /^[A-Z0-9_]+$/.test(cause.code)
+      ? ` (${cause.code})`
+      : "";
+  const requestPath = endpoint.pathname.replace(
+    /^\/api\/messages\/[^/]+$/,
+    "/api/messages/:id",
+  );
+  return new Error(
+    `Mailosaur request GET ${endpoint.host}${requestPath} failed: ${safeMessage}${code}`,
+    { cause: error },
+  );
+}
+
 async function getJson<T>(url: string): Promise<T> {
-  const response = await fetch(url, {
-    headers: {
-      Accept: "application/json",
-      Authorization: authorizationHeader(),
-    },
-    signal: AbortSignal.timeout(15_000),
-  });
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      headers: {
+        Accept: "application/json",
+        Authorization: authorizationHeader(),
+      },
+      signal: AbortSignal.timeout(15_000),
+    });
+  } catch (error) {
+    throw requestFailure(url, error);
+  }
   if (!response.ok) {
     const message = `Mailosaur API returned HTTP ${response.status}.`;
     if (response.status === 429) {
@@ -77,8 +109,14 @@ async function getJson<T>(url: string): Promise<T> {
     }
     throw new Error(message);
   }
+  let text: string;
   try {
-    return (await response.json()) as T;
+    text = await response.text();
+  } catch (error) {
+    throw requestFailure(url, error);
+  }
+  try {
+    return JSON.parse(text) as T;
   } catch {
     throw new Error("Mailosaur API returned invalid JSON.");
   }
