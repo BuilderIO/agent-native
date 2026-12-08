@@ -1016,7 +1016,10 @@ export function DesignColorPicker({
   const showHeader = onPickToken !== undefined;
   const activeTab: PaintPickerTab = showHeader
     ? (pickedTab ??
-      (boundVar && effectivePaintType === "solid" ? "tokens" : "custom"))
+      (effectivePaintType === "solid" &&
+      (boundVar || (tokens?.status === "ready" && tokens.tokens.length > 0))
+        ? "tokens"
+        : "custom"))
     : "custom";
   const pane =
     activeTab === "tokens"
