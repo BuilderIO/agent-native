@@ -10,14 +10,7 @@ const APP_ROUTES = new Map([
   ["calendar", "calendar-2"],
   ["content", "content-2"],
   ["chat", "slack-2"],
-  ["slides", "decks-2"],
-  ["analytics", "analytics-2"],
-  ["forms", "forms-2"],
-  ["clips", "clips"],
-  ["design", "design"],
   ["dispatch", "dispatch"],
-  ["tasks", "tasks-2"],
-  ["brain", "brain-2"],
 ]);
 
 export const LEGACY_APP_SLUGS = [
