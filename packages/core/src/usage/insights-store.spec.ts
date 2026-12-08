@@ -681,7 +681,7 @@ describe("getUsageRun", () => {
       threadId: "thread-unpriced-cost",
       owner,
       model: "unlisted-model",
-      costX100: 0,
+      costX100: 250,
       costSource: "unavailable",
       input: 1_000,
       output: 100,
@@ -706,10 +706,11 @@ describe("getUsageRun", () => {
     const insights = await getUsageInsights({ sinceDays: 30 }, access);
 
     expect(unpriced?.cost.costUnavailable).toBe(true);
+    expect(unpriced?.cost.totalCents).toBe(2.5);
     expect(priced?.cost.costUnavailable).toBe(false);
     expect(priced?.cost.totalCents).toBe(5);
     expect(insights.current.cost.costUnavailable).toBe(true);
-    expect(insights.current.cost.totalCents).toBe(5);
+    expect(insights.current.cost.totalCents).toBe(7.5);
   });
 
   it("reports an unknown outcome when the run has no trace", async () => {

@@ -259,9 +259,7 @@ function recordedBreakdown(
   turns: UsageRunTurn[] = [],
 ): UsageCostBreakdown {
   const unpriced = numberField(row, "unpriced") > 0;
-  const recordedCents = unpriced
-    ? 0
-    : numberField(row, "cost_cents_x100") / 100;
+  const recordedCents = numberField(row, "cost_cents_x100") / 100;
   const split = aggregateSplit(
     tokensFromRow(row),
     stringField(row, "model"),
@@ -277,9 +275,13 @@ function recordedBreakdown(
       costUnavailable: unpriced,
     };
   }
-  return unpriced
-    ? { ...split, costUnavailable: true }
-    : { ...split, totalCents: recordedCents, costUnavailable: false };
+  return {
+    ...split,
+    totalCents: unpriced
+      ? Math.max(recordedCents, split.totalCents)
+      : recordedCents,
+    costUnavailable: unpriced || split.costUnavailable,
+  };
 }
 
 const UNPRICED = `CASE WHEN cost_source = 'unavailable' THEN 1 ELSE 0 END`;

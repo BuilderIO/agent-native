@@ -497,7 +497,7 @@ describe("recordUsage", () => {
     expect(row).toEqual({ cost_cents_x100: 123, cost_source: "estimated" });
   });
 
-  it("records a run with any unpriced call as unavailable, not as its priced part", async () => {
+  it("preserves known per-call spend when a run has unpriced calls", async () => {
     await recordUsage({
       ownerEmail: "a@example.com",
       inputTokens: 1_000,
@@ -509,7 +509,13 @@ describe("recordUsage", () => {
     const row = (await pglite
       .prepare(`SELECT cost_cents_x100, cost_source FROM token_usage`)
       .get()) as { cost_cents_x100: number; cost_source: string };
-    expect(row).toEqual({ cost_cents_x100: 0, cost_source: "unavailable" });
+    expect(row).toEqual({ cost_cents_x100: 50, cost_source: "unavailable" });
+
+    const summary = await getUsageSummary({ ownerEmail: "a@example.com" });
+    const partial = { status: "partial", knownCents: 0.5, unavailableCalls: 1 };
+    expect(summary.totalCost).toEqual(partial);
+    expect(summary.byModel[0]?.cost).toEqual(partial);
+    expect(summary.byDay[0]?.cost).toEqual(partial);
   });
 
   it("supports the legacy positional 4-arg signature", async () => {

@@ -210,6 +210,7 @@ vi.mock("./awaiting-input-store.js", () => ({
 vi.mock("../usage/store.js", () => ({
   calculateCost: vi.fn(() => 25),
   hasModelPricing: vi.fn(() => true),
+  hasRequestSizePricing: vi.fn(() => false),
   recordUsage: recordUsageMock,
 }));
 

@@ -1580,15 +1580,15 @@ export async function instrumentAgentLoop(opts: {
       let costCentsX100 = 0;
       let costUnavailable = false;
       try {
-        const { calculateCost, hasRequestSizePricing } =
-          await import("../usage/store.js");
+        const pricing = await import("../usage/store.js");
+        calculateCost = pricing.calculateCost;
         if (usage?.unpricedCalls) {
           costCentsX100 = usage.estimatedCostCentsX100 ?? 0;
           costUnavailable = true;
         } else if (usage) {
           if (usage.estimatedCostCentsX100 != null) {
             costCentsX100 = usage.estimatedCostCentsX100;
-          } else if (hasRequestSizePricing(usage.model)) {
+          } else if (pricing.hasRequestSizePricing(usage.model)) {
             costUnavailable = true;
           } else {
             costCentsX100 = calculateCost(

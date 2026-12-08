@@ -806,7 +806,7 @@ export async function getUsageSummary(
       calls: 0,
     };
     if (row.cost_source === "unavailable") prev.unavailableCalls += 1;
-    else prev.knownCentsX100 += Number(row.cost_cents_x100 ?? 0);
+    prev.knownCentsX100 += Number(row.cost_cents_x100 ?? 0);
     prev.calls += 1;
     dayMap.set(date, prev);
   }
