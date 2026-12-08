@@ -568,14 +568,14 @@ describe("integration webhook handler engine resolution", () => {
           principalType,
         });
 
-        const systemPrompt = runAgentLoopMock.mock.calls[0]?.[0]?.systemPrompt;
+        const systemPrompt = String(
+          runAgentLoopMock.mock.calls[0]?.[0]?.systemPrompt,
+        );
         expect(systemPrompt).toContain("## What you can reach");
         expect(systemPrompt).toContain("name the repositories you searched");
-        if (sharedAccount) {
-          expect(systemPrompt).toContain("shared integration account");
-        } else {
-          expect(systemPrompt).not.toContain("shared integration account");
-        }
+        expect(systemPrompt.includes("shared integration account")).toBe(
+          sharedAccount,
+        );
       },
     );
   }
