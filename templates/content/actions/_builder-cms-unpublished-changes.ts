@@ -221,7 +221,7 @@ export function readBuilderCmsUnpublishedChanges(
   };
 }
 
-function hasBodyRecord(changes: BuilderCmsUnpublishedChanges) {
+export function hasBodyRecord(changes: BuilderCmsUnpublishedChanges) {
   return (
     !!changes.liveBlocksHash ||
     !!changes.liveBodyEmpty ||
