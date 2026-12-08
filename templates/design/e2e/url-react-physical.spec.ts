@@ -872,6 +872,7 @@ test("React URL-backed drag/drop emits semantic handoff and survives coding-agen
         "style-change message had no receive timestamp",
       ).toBeDefined();
       const deliveryMs = receivedAt! - editStartedAt;
+      console.log(`[delivery-ms] ${deliveryMs}`);
       expect(
         deliveryMs,
         `style-change delivery to screen ${liveFrameIds[frameIndex]} took ${deliveryMs}ms`,
