@@ -1136,11 +1136,8 @@ export function useEditorContentAndComponents({
   );
 
   const handleSelectComponentFromLibrary = useCallback(
-    (target: { fileId: string; layerId: string }) =>
-      selectLinkedComponentNode({
-        fileId: target.fileId,
-        nodeId: target.layerId,
-      }),
+    (target: { fileId: string; nodeId: string }) =>
+      selectLinkedComponentNode(target),
     [selectLinkedComponentNode],
   );
 

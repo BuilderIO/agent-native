@@ -22,7 +22,7 @@ DOM/code layers for the active screen. Stable human-readable layer names should
 be stored in `data-agent-native-layer-name`; selector ids such as
 `data-code-layer-id` remain implementation anchors. Reusable components live in
 a separate collapsible Components section in the File panel, not in the page's
-layer hierarchy, and selecting one targets its main layer.
+layer hierarchy, and selecting one targets its stable source node.
 
 The toolbar search button and Cmd/Ctrl+K open the same command menu. Group
 commands by editing task, show platform shortcuts, and keep unavailable

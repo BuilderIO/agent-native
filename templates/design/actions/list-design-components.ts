@@ -14,7 +14,7 @@ import { designSourceTypeFromData } from "../shared/source-mode.js";
 export default defineAction({
   description:
     "List reusable components across an inline design's HTML files, with " +
-    "instance counts and a sample layer id for navigation or swapping.",
+    "instance counts and sample node and layer ids for navigation or swapping.",
   schema: z.object({
     designId: z.string().describe("Design project ID"),
     excludeName: z

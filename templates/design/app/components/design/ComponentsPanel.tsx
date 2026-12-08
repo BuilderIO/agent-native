@@ -14,7 +14,7 @@ export function ComponentsPanel({
 }: {
   designId: string;
   selectedIds: readonly string[];
-  onSelectComponent: (target: { fileId: string; layerId: string }) => void;
+  onSelectComponent: (target: { fileId: string; nodeId: string }) => void;
 }) {
   const t = useT();
   const [expanded, setExpanded] = useState(false);
@@ -61,7 +61,7 @@ export function ComponentsPanel({
               onClick={() =>
                 onSelectComponent({
                   fileId: component.sampleFileId,
-                  layerId: component.sampleLayerId,
+                  nodeId: component.sampleNodeId,
                 })
               }
             >

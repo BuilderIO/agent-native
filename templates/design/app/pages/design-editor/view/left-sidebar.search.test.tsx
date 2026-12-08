@@ -171,7 +171,7 @@ describe("left column component library", () => {
 
     expect(onSelectComponent).toHaveBeenCalledWith({
       fileId: "file-login",
-      layerId: "layer-login",
+      nodeId: "node-login",
     });
   });
 });
