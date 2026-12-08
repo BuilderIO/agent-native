@@ -15,7 +15,6 @@ import {
   expectEditorReady,
   postAction,
   presentUiCapability,
-  READ_RETRIES,
   signInAccount,
 } from "../helpers";
 import { enterGateArm, leaveGateArm } from "../live-body-gate";
@@ -415,9 +414,7 @@ test.describe(
  * gate arm gets its own. CI's gate-on steps allowlist it as a flag admin.
  */
 async function landingAccountEmail(page: Page): Promise<string> {
-  const session = await page.request.get("/_agent-native/auth/session", {
-    maxRetries: READ_RETRIES,
-  });
+  const session = await page.request.get("/_agent-native/auth/session");
   const { email } = (await session.json()) as { email?: string };
   expect(email, "the shared account's session has no email").toBeTruthy();
   return email!.replace("@", "-landing@");

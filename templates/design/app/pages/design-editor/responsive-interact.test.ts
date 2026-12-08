@@ -1,6 +1,9 @@
+// oracle-change(templates/design/app/components/design/editor/InteractZoomControl.test.tsx): the Interact zoom menu is removed because the preview always fits
+// oracle-change(templates/design/app/pages/design-editor/interact-zoom.test.ts): the zoom choices went with the Interact zoom menu; the fit zoom is covered by computeInteractZoomToFit here
 import { describe, expect, it } from "vitest";
 
 import {
+  canRotateInteractDevice,
   computeInteractZoomToFit,
   DEFAULT_INTERACT_DEVICE_PRESET,
   DEFAULT_INTERACT_FORMAT,
@@ -9,6 +12,7 @@ import {
   resolveInteractDeviceForScreen,
   resolveInteractFixedSize,
   resolveInteractPreviewSize,
+  rotateInteractDevice,
   SELECTABLE_INTERACT_DEVICE_PRESETS,
 } from "./responsive-interact";
 
@@ -133,55 +137,49 @@ describe("Interact device choices", () => {
 describe("Interact format", () => {
   const available = { width: 1104, height: 848 };
 
-  it("defaults to Fixed, the device's exact size, as Interact did before Format", () => {
-    expect(DEFAULT_INTERACT_FORMAT).toBe("fixed");
+  it("defaults to Responsive, and uses the device's exact size in Fixed", () => {
+    expect(DEFAULT_INTERACT_FORMAT).toBe("responsive");
     expect(
       resolveInteractPreviewSize({
         format: "fixed",
-        category: "phone",
         device: { width: 402, height: 874 },
         available,
       }),
     ).toEqual({ width: 402, height: 874 });
   });
 
-  it("fills the space in Responsive Desktop and for a Custom screen", () => {
-    for (const category of ["desktop", "custom"] as const) {
+  it("fills the space in Responsive whatever the last device was", () => {
+    for (const device of [
+      { width: 1440, height: 900 },
+      { width: 402, height: 874 },
+    ]) {
       expect(
-        resolveInteractPreviewSize({
-          format: "responsive",
-          category,
-          device: { width: 1440, height: 900 },
-          available,
-        }),
+        resolveInteractPreviewSize({ format: "responsive", device, available }),
       ).toEqual(available);
     }
   });
 
-  it("keeps the device's width in Responsive Tablet and Mobile, never wider than the space, and fills the height", () => {
+  it("rotates a phone in place and turns the iPad into its other orientation", () => {
     expect(
-      resolveInteractPreviewSize({
-        format: "responsive",
-        category: "phone",
-        device: { width: 402, height: 874 },
-        available,
-      }),
-    ).toEqual({ width: 402, height: 848 });
+      rotateInteractDevice({ name: "iPhone 17", width: 402, height: 874 }),
+    ).toEqual({ name: "iPhone 17", width: 874, height: 402 });
     expect(
-      resolveInteractPreviewSize({
-        format: "responsive",
-        category: "tablet",
-        device: { width: 1194, height: 834 },
-        available,
+      rotateInteractDevice({
+        name: 'iPad Pro 11" Portrait',
+        width: 834,
+        height: 1194,
       }),
-    ).toEqual({ width: 1104, height: 848 });
+    ).toEqual({ name: 'iPad Pro 11" Landscape', width: 1194, height: 834 });
+    expect(canRotateInteractDevice("phone")).toBe(true);
+    expect(canRotateInteractDevice("tablet")).toBe(true);
+    expect(canRotateInteractDevice("desktop")).toBe(false);
+    expect(canRotateInteractDevice("custom")).toBe(false);
   });
 
   it("uses the device size in Responsive until the space is measured", () => {
     expect(
       resolveInteractPreviewSize({
         format: "responsive",
-        category: "desktop",
         device: { width: 1440, height: 900 },
         available: null,
       }),

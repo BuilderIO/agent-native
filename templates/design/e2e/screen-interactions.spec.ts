@@ -511,6 +511,7 @@ test("editing a screen fill changes its body without changing child fills", asyn
     .locator("xpath=ancestor::section");
   await expect(fillSection).toBeVisible();
   await fillSection.getByRole("button", { name: "Open color picker" }).click();
+  await page.getByRole("tab", { name: "Custom" }).click();
   const hexInput = page.getByRole("textbox", { name: "Hex", exact: true });
   await expect(hexInput).toHaveValue("0F1115");
   await hexInput.fill("3B82F6");

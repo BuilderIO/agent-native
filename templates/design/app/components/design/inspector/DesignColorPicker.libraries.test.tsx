@@ -180,8 +180,13 @@ describe("Libraries pane", () => {
     expect(active[0]!.querySelector(".tabler-icon-check")).not.toBeNull();
   });
 
-  it("opens on Custom when the fill is not bound to a token", () => {
+  it("opens on Libraries when the design has tokens", () => {
     renderPicker();
+    expect(librariesTab().getAttribute("aria-selected")).toBe("true");
+  });
+
+  it("opens on Custom when the design has no tokens", () => {
+    renderPicker({ tokens: ready() });
     expect(librariesTab().getAttribute("aria-selected")).toBe("false");
     expect(popover().querySelector('input[aria-label="Hex"]')).not.toBeNull();
   });

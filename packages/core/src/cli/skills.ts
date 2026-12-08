@@ -53,7 +53,7 @@ import {
 } from "./setup-agents.js";
 import {
   ASSETS_SKILL_MD,
-  AN_COMMAND_MD,
+  AN_COMMANDS,
   AN_SKILL_MD,
   CANVAS_REFERENCE_MD,
   CONNECTION_REFERENCE_MD,
@@ -1507,10 +1507,15 @@ export function builtInCommandsRootForAgent(
   return path.join(home, ".claude", "commands");
 }
 
+function slashCommandsForBuiltInSkill(
+  skillName: string,
+): readonly (readonly [name: string, content: string])[] {
+  if (skillName === "an") return Object.entries(AN_COMMANDS);
+  const command = slashCommandForBuiltInSkill(skillName);
+  return command ? [[skillName, command]] : [];
+}
+
 function slashCommandForBuiltInSkill(skillName: string): string | null {
-  if (skillName === "an") {
-    return AN_COMMAND_MD;
-  }
   if (skillName === "visual-plan") {
     return `---
 description: Create an interactive Agent-Native visual plan for the current task.
@@ -1583,10 +1588,8 @@ function builtInInstructionPaths(
     for (const bundle of bundles) {
       const dir = path.join(root, bundle.skillName);
       written.push(dir);
-      const command = slashCommandForBuiltInSkill(bundle.skillName);
-      if (command) {
-        const commandPath = path.join(commandsRoot, `${bundle.skillName}.md`);
-        written.push(commandPath);
+      for (const [name] of slashCommandsForBuiltInSkill(bundle.skillName)) {
+        written.push(path.join(commandsRoot, `${name}.md`));
       }
     }
   }
@@ -1617,9 +1620,10 @@ function installBuiltInInstructions(
     );
     for (const bundle of bundles) {
       writeSkillFolder(path.join(root, bundle.skillName), bundle);
-      const command = slashCommandForBuiltInSkill(bundle.skillName);
-      if (command) {
-        const commandPath = path.join(commandsRoot, `${bundle.skillName}.md`);
+      for (const [name, command] of slashCommandsForBuiltInSkill(
+        bundle.skillName,
+      )) {
+        const commandPath = path.join(commandsRoot, `${name}.md`);
         fs.mkdirSync(path.dirname(commandPath), { recursive: true });
         fs.writeFileSync(commandPath, command, "utf-8");
       }

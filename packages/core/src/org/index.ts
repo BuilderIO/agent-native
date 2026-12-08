@@ -108,10 +108,14 @@ export type { AutoJoinDomainResult } from "./auto-join-domain.js";
 export { setActiveOrgId } from "./active-org.js";
 export { invalidateMemberOrgCaches } from "./request-org-cache.js";
 export { isMissingOrganizationTableError } from "./membership.js";
-export { offboardMember } from "../identity/offboard.js";
+export {
+  offboardMember,
+  registerOffboardPrepareHook,
+} from "../identity/offboard.js";
 export type {
   OffboardMemberOptions,
   OffboardMemberResult,
+  OffboardPrepareHook,
 } from "../identity/offboard.js";
 export { registerIdentityColumns } from "../identity/rekey.js";
 export type {

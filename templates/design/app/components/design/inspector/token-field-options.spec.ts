@@ -4,9 +4,14 @@ import type { DesignToken } from "../edit-panel/design-color-tokens";
 import {
   boundTokenVar,
   buildTokenFieldGroups,
+  createdTokenName,
+  createdTokenValue,
   isNumericDraft,
+  normalizeCreatedTokenName,
   resolveTokenValue,
-  tokenGroupShowsTier,
+  tokenLibraries,
+  tokenLibrary,
+  tokenOptionMatchesDraft,
   unitlessTokenValue,
 } from "./token-field-options";
 
@@ -76,16 +81,102 @@ describe("buildTokenFieldGroups", () => {
     expect(groups).toEqual([]);
   });
 
-  it("says primitives only when the type also has semantic tokens", () => {
-    const mixed = buildTokenFieldGroups(TOKENS, ["spacing"]);
-    expect(mixed.map((group) => tokenGroupShowsTier(group, mixed))).toEqual([
-      false,
-      true,
+  it("groups by library, then type and tier, this file first", () => {
+    const groups = buildTokenFieldGroups(
+      [
+        {
+          cssVar: "--text-sm",
+          value: "14px",
+          type: "font-size",
+          source: "starter-tokens.dtcg.json",
+        },
+        {
+          cssVar: "--font-size-hero",
+          value: "var(--text-sm)",
+          type: "font-size",
+          source: "brand.tokens.json",
+        },
+        {
+          cssVar: "--font-size-1",
+          value: "12px",
+          type: "font-size",
+          source: "Tweaks",
+        },
+        {
+          cssVar: "--font-size-2",
+          value: "13px",
+          type: "font-size",
+          source: "index.html",
+        },
+      ],
+      ["font-size"],
+    );
+    expect(
+      groups.map((group) => [
+        group.library.kind,
+        group.library.name,
+        group.tier,
+        group.options.map((o) => o.name),
+      ]),
+    ).toEqual([
+      ["file", "", "primitive", ["font-size-1", "font-size-2"]],
+      ["starter", "", "primitive", ["text-sm"]],
+      ["named", "brand", "semantic", ["font-size-hero"]],
     ]);
-    const plain = buildTokenFieldGroups(TOKENS, ["container"]);
-    expect(plain.map((group) => tokenGroupShowsTier(group, plain))).toEqual([
-      false,
-    ]);
+  });
+});
+
+describe("token libraries", () => {
+  it("reads tweaks, unknown and screen sources as this file and drops extensions", () => {
+    expect(tokenLibrary(undefined).kind).toBe("file");
+    expect(tokenLibrary("Unknown").kind).toBe("file");
+    expect(tokenLibrary("Tweaks").kind).toBe("file");
+    expect(tokenLibrary("index.html").kind).toBe("file");
+    expect(tokenLibrary("starter-tokens.dtcg.json")).toMatchObject({
+      kind: "starter",
+      source: "starter-tokens.dtcg.json",
+    });
+    expect(tokenLibrary("brand.tokens.json")).toMatchObject({
+      kind: "named",
+      name: "brand",
+      source: "brand.tokens.json",
+    });
+    expect(tokenLibrary("Pasted tokens").name).toBe("Pasted tokens");
+  });
+
+  it("lists this file first, then each source once", () => {
+    expect(
+      tokenLibraries([
+        { cssVar: "--a", value: "1px", type: "spacing", source: "b.json" },
+        { cssVar: "--b", value: "1px", type: "spacing", source: "b.json" },
+      ]).map((library) => library.key),
+    ).toEqual(["file", "named:b"]);
+  });
+});
+
+describe("tokens from a typed value", () => {
+  it("matches a token whose value equals the typed number", () => {
+    const option = { cssVar: "--x", name: "x", value: "36", resolved: "36px" };
+    expect(tokenOptionMatchesDraft(option, "36")).toBe(true);
+    expect(tokenOptionMatchesDraft(option, "36.0")).toBe(true);
+    expect(tokenOptionMatchesDraft(option, "3")).toBe(false);
+    expect(tokenOptionMatchesDraft(option, "size")).toBe(false);
+  });
+
+  it("names a created token by type and value, with dots as dashes", () => {
+    expect(createdTokenName("font-size", "45")).toBe("font-size-45");
+    expect(createdTokenName("line-height", "1.5")).toBe("line-height-1-5");
+    expect(normalizeCreatedTokenName("--Font Size 45")).toBe("font-size-45");
+  });
+
+  it("writes the created value in each kind's unit", () => {
+    expect(createdTokenValue("font-size", "45")).toBe("45px");
+    expect(createdTokenValue("opacity", "60", "%")).toBe("0.6");
+    expect(createdTokenValue("line-height", "150", "%")).toBe("1.5");
+    expect(createdTokenValue("line-height", "1.5", "")).toBe("1.5");
+    expect(createdTokenValue("letter-spacing", "0.02", "em")).toBe("0.02em");
+    expect(createdTokenValue("letter-spacing", "2", "px")).toBe("2px");
+    expect(createdTokenValue("font-size", "(8+8)")).toBeNull();
   });
 });
 

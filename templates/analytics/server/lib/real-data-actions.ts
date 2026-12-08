@@ -1,4 +1,3 @@
-import { loadActionsFromStaticRegistry } from "@agent-native/core/server";
 import {
   appendAgentChatContextToMessage,
   splitAgentChatContextFromMessage,
@@ -90,9 +89,9 @@ function isDbtSemanticMetricActionName(name: string): boolean {
 let groundingActionNames: ReadonlySet<string> | null = null;
 
 export function deriveGroundingActionNames(
-  registry: Record<string, unknown>,
+  actions: Record<string, { readonly grounding?: boolean }>,
 ): string[] {
-  return Object.entries(loadActionsFromStaticRegistry(registry))
+  return Object.entries(actions)
     .filter(([, action]) => action.grounding === true)
     .map(([name]) => name);
 }

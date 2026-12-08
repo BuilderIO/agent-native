@@ -79,7 +79,7 @@ describe("isAnStudioEnabled", () => {
 
   it("asks about the design's owner, not the viewer", async () => {
     mocks.rows.mockReturnValue([
-      { userEmail: "owner@example.com", orgId: "owner-org" },
+      { email: "owner@example.com", orgId: "owner-org" },
     ]);
     mocks.getSetting.mockResolvedValue({ isNew: true });
     await expect(isAnStudioEnabled("design-1")).resolves.toBe(true);

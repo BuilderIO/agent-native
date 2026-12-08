@@ -205,6 +205,12 @@
       "checksum": null
     }
   ],
+  "an_studio_spaces": [
+    {
+      "name": "baseline",
+      "checksum": null
+    }
+  ],
   "app_resource_changes": [
     {
       "name": "baseline",

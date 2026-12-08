@@ -100,6 +100,8 @@ export type PropertyTextCommit =
 export interface PropertyNumberApi {
   /** Drops an uncommitted draft and shows the field's value again. */
   resetDraft: () => void;
+  /** Commits `text` as if it were typed into the field and Enter pressed. */
+  commitText: (text: string) => void;
   focus: () => void;
   blur: () => void;
 }
@@ -143,10 +145,10 @@ export interface PropertyNumberProps extends Pick<
   /** Runs before the field's own keys; call `preventDefault` to skip them. */
   onKeyDown?: React.KeyboardEventHandler<HTMLInputElement>;
   /** Attributes for the input itself, such as the ARIA of a combobox. */
-  inputProps?: React.AriaAttributes & { role?: React.AriaRole } & Record<
-      `data-${string}`,
-      string | undefined
-    >;
+  inputProps?: React.AriaAttributes & {
+    role?: React.AriaRole;
+    title?: string | undefined;
+  } & Record<`data-${string}`, string | undefined>;
   apiRef?: React.MutableRefObject<PropertyNumberApi | null>;
   /** Steppers after the text, named by these labels. */
   steppers?: { decrement: string; increment: string };
@@ -187,7 +189,7 @@ export function PropertyNumber({
   const pending = React.useRef(false);
   const typing = React.useRef(false);
   const [revision, reset] = React.useReducer((n: number) => n + 1, 0);
-  const [draft, setDraft] = React.useState<string | null>(null);
+  const [draftText, setDraft] = React.useState<string | null>(null);
   const [held, setHeld] = React.useState<string | null>(null);
   const [scrubbed, setScrubbed] = React.useState<number | null>(null);
   const input = React.useRef<HTMLInputElement>(null);
@@ -303,9 +305,10 @@ export function PropertyNumber({
         ? "keyboard"
         : "commit";
   }
-  function applyText(delta?: number, altKey = false) {
+  function applyText(delta?: number, altKey = false, typed?: string) {
     if (!math) return;
     const keyboard = delta !== undefined;
+    const draft = typed ?? draftText;
     if (draft === null && !keyboard) return;
     const text = draft ?? held;
     const hasDraft = draft !== null && draft !== currentText;
@@ -373,6 +376,8 @@ export function PropertyNumber({
       commit(next, keyboard ? "keyboard" : "commit", altKey);
     else setHeld(show(next));
   }
+  const applyTextRef = React.useRef(applyText);
+  applyTextRef.current = applyText;
   React.useImperativeHandle(
     apiRef,
     () => ({
@@ -381,6 +386,7 @@ export function PropertyNumber({
         setHeld(null);
         typing.current = false;
       },
+      commitText: (text) => applyTextRef.current(undefined, false, text),
       focus: () => input.current?.focus(),
       blur: () => input.current?.blur(),
     }),
@@ -396,7 +402,7 @@ export function PropertyNumber({
         ? {
             smallStep: baseStep / 10,
             largeStep: baseStep * 10,
-            inputValue: draft ?? held ?? currentText,
+            inputValue: draftText ?? held ?? currentText,
           }
         : {})}
       id={props.id ?? fieldId}

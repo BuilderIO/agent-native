@@ -416,6 +416,7 @@ export function useEditorCore() {
           (status.kind === "unavailable" ||
             (previous.kind === "ready" &&
               previous.scheme === status.scheme &&
+              previous.authored === status.authored &&
               previous.darkStyles === status.darkStyles))
         ) {
           return current;

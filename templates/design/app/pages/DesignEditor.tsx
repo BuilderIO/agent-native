@@ -11,6 +11,7 @@ import {
 } from "@/components/design/design-canvas/linked-stylesheets";
 import { DesignBootingContext } from "@/components/design/DesignBootingContext";
 import { DesignEditorLoading } from "@/components/design/DesignEditorLoading";
+import { sourceChipLabel } from "@/components/design/edit-panel/code-section";
 import { useContainHorizontalOverscroll } from "@/hooks/use-contain-horizontal-overscroll";
 import { useSelectAllOnFocus } from "@/hooks/use-select-all-on-focus";
 import { trackAppEventRelay } from "@/lib/app-events";
@@ -50,6 +51,7 @@ import { useEditorScreenRendering } from "./design-editor/domains/use-editor-scr
 import { useEditorSelectionAndStyles } from "./design-editor/domains/use-editor-selection-and-styles";
 import { useEditorSourceAndSync } from "./design-editor/domains/use-editor-source-and-sync";
 import { useEditorToolsAndVectors } from "./design-editor/domains/use-editor-tools-and-vectors";
+import { useSelectionSourceChip } from "./design-editor/effects/selection-source-chip";
 import type { EditorMode } from "./design-editor/types";
 import { useAppEvents } from "./design-editor/use-app-events";
 import { useEditorPreviewCache } from "./design-editor/use-editor-preview-cache";
@@ -320,6 +322,21 @@ function DesignEditor() {
     applyFileContentUpdate: editorContentAndComponents.applyFileContentUpdate,
   });
   useAppEvents(editorLiveEditsAndPresence.anStudioEnabled, pendingChanges);
+  const sourceChipScreenId =
+    editorLiveEditsAndPresence.anStudioEnabled &&
+    editorLiveEditsAndPresence.fullAppBuildingEnabled &&
+    editorCore.mode === "edit"
+      ? (editorActiveScreenAndGeometry.activeFile?.id ?? null)
+      : null;
+  const sourceChipNodeId = editorCore.selectedElement?.sourceId;
+  const sourceChipAnchor =
+    sourceChipScreenId && sourceChipNodeId
+      ? pendingChanges.anchorOf(sourceChipScreenId, sourceChipNodeId)
+      : null;
+  useSelectionSourceChip({
+    screenId: sourceChipScreenId,
+    label: sourceChipAnchor ? sourceChipLabel(sourceChipAnchor) : null,
+  });
   const { data: designRole } = useActionQuery<{
     role: AppEventProperties["app_review_commented"]["role"] | null;
   }>(
