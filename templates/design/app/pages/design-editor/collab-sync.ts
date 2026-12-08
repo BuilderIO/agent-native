@@ -15,7 +15,7 @@ export function subscribeDesignOutputSync(
       event as CustomEvent<{ tool?: unknown; completedSideEffect?: unknown }>
     ).detail;
     if (
-      detail?.completedSideEffect !== true ||
+      detail.completedSideEffect !== true ||
       typeof detail.tool !== "string" ||
       !DESIGN_OUTPUT_ACTIONS.has(detail.tool)
     )
