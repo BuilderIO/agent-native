@@ -31,6 +31,8 @@ import { nanoid } from "nanoid";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 
+import { navigateToDesignEditor } from "@/lib/design-open-prefetch";
+
 import {
   DesignShare,
   type DesignShareHandle,
@@ -138,7 +140,7 @@ export function DesignTemplateLibrary({
       void queryClient.invalidateQueries({
         queryKey: ["action", "list-designs"],
       });
-      void navigate(`/design/${result.id}`);
+      navigateToDesignEditor(navigate, `/design/${result.id}`);
     } catch (error) {
       toast.add({
         type: "error",

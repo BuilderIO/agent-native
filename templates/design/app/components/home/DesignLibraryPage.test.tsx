@@ -11,6 +11,7 @@ const mocks = vi.hoisted(() => ({
   archive: vi.fn(),
   restore: vi.fn(),
   navigate: vi.fn(),
+  rememberRouteChunkRecoveryNavigation: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/client/i18n", () => ({
@@ -48,7 +49,18 @@ vi.mock("@/components/design/DesignThumbnail", () => ({
 vi.mock("react-router", () => ({
   useNavigate: () => mocks.navigate,
 }));
-vi.mock("@/lib/design-open-prefetch", () => ({ warmDesignOpen: vi.fn() }));
+vi.mock("@/lib/design-open-prefetch", () => ({
+  warmDesignOpen: vi.fn(),
+  navigateToDesignEditor: (
+    navigate: (path: string, options?: unknown) => unknown,
+    path: string,
+    options?: unknown,
+  ) => {
+    mocks.rememberRouteChunkRecoveryNavigation(path);
+    if (options) void navigate(path, options);
+    else void navigate(path);
+  },
+}));
 
 let host: HTMLElement;
 let root: Root;
@@ -59,6 +71,7 @@ beforeEach(() => {
   mocks.archive.mockClear();
   mocks.restore.mockClear();
   mocks.navigate.mockClear();
+  mocks.rememberRouteChunkRecoveryNavigation.mockClear();
   host = document.createElement("div");
   document.body.append(host);
   root = createRoot(host);
@@ -169,13 +182,23 @@ describe("DesignLibraryPage", () => {
     await act(async () => {
       card().dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
     });
+    expect(mocks.rememberRouteChunkRecoveryNavigation).toHaveBeenCalledWith(
+      "/design/d-1",
+    );
     expect(mocks.navigate).toHaveBeenCalledWith("/design/d-1");
+    expect(
+      mocks.rememberRouteChunkRecoveryNavigation.mock.invocationCallOrder[0],
+    ).toBeLessThan(mocks.navigate.mock.invocationCallOrder[0]);
     mocks.navigate.mockClear();
+    mocks.rememberRouteChunkRecoveryNavigation.mockClear();
     await act(async () => {
       card().dispatchEvent(
         new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
       );
     });
+    expect(mocks.rememberRouteChunkRecoveryNavigation).toHaveBeenCalledWith(
+      "/design/d-1",
+    );
     expect(mocks.navigate).toHaveBeenCalledWith("/design/d-1");
   });
 

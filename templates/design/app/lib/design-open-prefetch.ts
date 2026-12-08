@@ -1,5 +1,7 @@
-import { appBasePath } from "@agent-native/core/client/api-path";
+import { appBasePath, appPath } from "@agent-native/core/client/api-path";
 import { callAction } from "@agent-native/core/client/hooks";
+import { rememberRouteChunkRecoveryNavigation } from "@agent-native/core/client/route-chunk-recovery";
+import type { NavigateFunction, NavigateOptions } from "react-router";
 
 import type { DesignFileMetadata } from "@/pages/design-editor/types";
 
@@ -13,6 +15,16 @@ export interface WarmDesignMetadata {
 export interface WarmSource {
   content: string;
   updatedAt: string;
+}
+
+export function navigateToDesignEditor(
+  navigate: NavigateFunction,
+  path: string,
+  options?: NavigateOptions,
+): void {
+  rememberRouteChunkRecoveryNavigation(appPath(path));
+  if (options) void navigate(path, options);
+  else void navigate(path);
 }
 
 const started = new Map<string, number>();

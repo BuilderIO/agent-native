@@ -16,6 +16,7 @@ import {
   importResultNotification,
   type ImportResult,
 } from "@/lib/design-import";
+import { navigateToDesignEditor } from "@/lib/design-open-prefetch";
 import { FIGMA_ACCESS_TOKEN_SECRET_KEY } from "@/lib/figma-connection";
 import type { FigmaLink } from "@/lib/figma-url";
 
@@ -82,7 +83,7 @@ export function HomeFigmaLinkBubble({ link }: { link: FigmaLink }) {
         title: notification.title,
         description: notification.description,
       });
-      void navigate(`/design/${result.designId}`);
+      navigateToDesignEditor(navigate, `/design/${result.designId}`);
     } catch (cause) {
       setError(
         actionErrorMessage(cause) ??

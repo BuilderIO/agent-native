@@ -10,6 +10,7 @@ import { MAX_FIG_FRAME_HTML_BYTES } from "@shared/import-limits";
 import type { QueryClient } from "@tanstack/react-query";
 import type { NavigateFunction } from "react-router";
 
+import { navigateToDesignEditor } from "@/lib/design-open-prefetch";
 import type { DesignTool, DesignToolPaste } from "@/lib/design-tool-paste";
 import { hostRemoteImages } from "@/lib/design-tool-paste/images";
 import { pushWarning } from "@/lib/design-tool-paste/ir";
@@ -320,7 +321,8 @@ export async function runImportDesignToolPasteIntoDesign(
       await queryClient.invalidateQueries({ queryKey: ["action"] });
       const overviewPath = `/design/${id}?editorView=overview`;
       const firstFileId = createdIds[0];
-      void navigate(
+      navigateToDesignEditor(
+        navigate,
         firstFileId
           ? `${overviewPath}&screen=${encodeURIComponent(firstFileId)}`
           : overviewPath,

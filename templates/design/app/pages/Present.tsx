@@ -66,6 +66,7 @@ import {
   ReviewCanvasPins,
   type ReviewFocusRequest,
 } from "@/components/visual-editor/ReviewCanvasPins";
+import { navigateToDesignEditor } from "@/lib/design-open-prefetch";
 import { prettyScreenName } from "@/lib/screen-names";
 
 import { withLocalRuntimes } from "../components/design/design-canvas/local-runtime";
@@ -291,7 +292,8 @@ export default function Present() {
           reviewEmbed,
         );
         if (action === "close-comments") setCommentsOpen(false);
-        if (action === "exit-presentation") void navigate(`/design/${id}`);
+        if (action === "exit-presentation")
+          navigateToDesignEditor(navigate, `/design/${id}`);
         return;
       }
       if (shouldBlockPresentPageNavigation({ commentsOpen, commentMode }))

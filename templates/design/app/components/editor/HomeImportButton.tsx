@@ -23,6 +23,7 @@ import {
   importFormatsAccept,
   requestImportFile,
 } from "@/lib/design-import-file-picker";
+import { navigateToDesignEditor } from "@/lib/design-open-prefetch";
 import type { PreparedFigImport } from "@/lib/fig-client-import";
 import {
   claimFigImportToast,
@@ -134,7 +135,7 @@ export function HomeImportButton() {
       if (!result.id) throw new Error(t("home.failedToCreateDesign"));
       setPendingDesignImport(result.id, { kind: "file", file, prepared });
       prepared = undefined;
-      void navigate(`/design/${result.id}`);
+      navigateToDesignEditor(navigate, `/design/${result.id}`);
     } catch (cause) {
       releaseFigImportToast(toastOwner);
       const actionMessage = actionErrorMessage(cause);

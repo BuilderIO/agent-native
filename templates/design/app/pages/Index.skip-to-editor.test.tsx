@@ -56,6 +56,7 @@ const mocks = vi.hoisted(() => ({
   requireAgentEngineConfiguredForDispatch: vi.fn(async () => {}),
   starterPrompt: "Un panel de análisis con cuatro indicadores clave.",
   trackDesignRelay: vi.fn(),
+  rememberRouteChunkRecoveryNavigation: vi.fn(),
 }));
 
 vi.mock("../lib/an-studio", () => ({ useAnStudioEnabled: () => false }));
@@ -72,6 +73,17 @@ vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => ({
   useAgentEngineConfigured: () => mocks.agentEngine,
   requireAgentEngineConfiguredForDispatch:
     mocks.requireAgentEngineConfiguredForDispatch,
+}));
+
+vi.mock("@agent-native/core/client/route-chunk-recovery", () => ({
+  rememberRouteChunkRecoveryNavigation: (path: string) =>
+    mocks.rememberRouteChunkRecoveryNavigation(path),
+}));
+vi.mock("@agent-native/core/client/api-path", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/core/client/api-path")
+  >()),
+  appPath: (path: string) => path,
 }));
 
 vi.mock("@agent-native/core/client/analytics", async (importOriginal) => ({
@@ -623,6 +635,12 @@ describe("Index skip to editor", () => {
 
     expect(mocks.navigate).toHaveBeenCalledTimes(1);
     expect(mocks.navigate).toHaveBeenCalledWith("/design/design-1");
+    expect(mocks.rememberRouteChunkRecoveryNavigation).toHaveBeenCalledWith(
+      "/design/design-1",
+    );
+    expect(
+      mocks.rememberRouteChunkRecoveryNavigation.mock.invocationCallOrder[0],
+    ).toBeLessThan(mocks.navigate.mock.invocationCallOrder[0]);
   });
 
   it("keeps template adaptation in the home composer until AI is connected", async () => {
