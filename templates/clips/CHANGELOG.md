@@ -3,6 +3,12 @@
 All notable user-facing changes to Clips are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-08
+
+### Improved
+
+- Clips links to the Agent-Native desktop app for macOS.
+
 ## 2026-11-30
 
 ### Improved
@@ -1293,31 +1299,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 - Meeting microphone transcription works reliably from the first start.
 - Workflow generation now stops retrying after repeated failures instead of remaining active indefinitely.
-
-## 2026-07-29
-
-### Added
-
-- Comments can now be edited after posting.
-
-### Improved
-
-- Clip share emails now open with who shared the clip, add a Summarize with AI button, and include a copyable agent link with reply-to the sender.
-- Download actions now use a shorter, clearer label.
-- Embedded bug reports now return a temporary agent-readable link with transcript, timestamped frames, and diagnostics.
-- Finished meeting pills now have a clear close button.
-- Organization name, logo, brand color, and default visibility now live in Settings → Organization alongside members, and the duplicate Profile box was removed from General.
-- Sidebar footers now keep Feedback, Search, and Collapse together without a separate language shortcut.
-- When a meeting wraps up, the recording pill now shows a green 'Meeting finished' banner with a button to open the meeting notes.
-
-### Fixed
-
-- Clearing all recording edits no longer leaves the editor unresponsive.
-- Edited clips now start after trimmed intros and recover instead of getting stuck when a browser cannot start the video.
-- Fixed system-audio recordings picking up your microphone in their transcript.
-- Meeting cards no longer flicker or disappear when hovered in Chrome.
-- Meeting notes no longer transcribe the other side twice when you are on speakers instead of headphones
-- The desktop camera preview now closes after a recording finishes instead of lingering as a black circle.
-- Transcript lines on the meeting page no longer jump to the recording when clicked.
 
 For the full list of updates, see the [changelog folder](./changelog/).
