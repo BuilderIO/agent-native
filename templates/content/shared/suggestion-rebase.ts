@@ -152,9 +152,10 @@ function resolveCanonicalizedRange(
   before: string,
   current: string,
   anchor: Range,
+  replacement?: string,
 ) {
   return canonicalFormOf(before).canonical === current
-    ? placeInCanonicalForm(before, current, anchor)
+    ? placeInCanonicalForm(before, current, anchor, replacement)
     : null;
 }
 
@@ -163,6 +164,7 @@ export function placeInCanonicalForm(
   before: string,
   canonical: string,
   anchor: Range,
+  replacement?: string,
 ) {
   const target = before.slice(anchor.from, anchor.to);
   if (!target)
@@ -170,10 +172,21 @@ export function placeInCanonicalForm(
       resolveCanonicalizedInsertion(before, canonical, anchor.from) ??
       resolveAlignedRange(before, canonical, anchor)
     );
-  if (!target.trim())
-    return suggestionSourceAlignment(before)?.withinText(anchor, "stored")
-      ? resolveAlignedRange(before, canonical, anchor)
+  if (!target.trim()) {
+    if (
+      replacement === undefined ||
+      !suggestionSourceAlignment(before)?.withinText(anchor, "stored")
+    )
+      return null;
+    const range = resolveAlignedRange(before, canonical, anchor);
+    return range &&
+      canonicalizeNfm(
+        before.slice(0, anchor.from) + replacement + before.slice(anchor.to),
+      ) ===
+        canonical.slice(0, range.from) + replacement + canonical.slice(range.to)
+      ? range
       : null;
+  }
   const range = resolveUnchangedCanonicalRange(
     before,
     canonical,
@@ -325,6 +338,7 @@ export function resolveMarkdownSuggestionRange(
     before.markdown,
     currentMarkdown,
     anchor,
+    after.changedText,
   );
   if (canonicalRange) return canonicalRange;
 
@@ -332,7 +346,12 @@ export function resolveMarkdownSuggestionRange(
     resolveOutsideChange(before.markdown, currentMarkdown, anchor) ??
     resolveParagraphRange(before.markdown, currentMarkdown, anchor) ??
     resolveAcrossSiblingRanges(before.markdown, currentMarkdown, anchor) ??
-    resolveThroughCanonicalForm(before.markdown, currentMarkdown, anchor) ??
+    resolveThroughCanonicalForm(
+      before.markdown,
+      currentMarkdown,
+      anchor,
+      after.changedText,
+    ) ??
     resolveAcrossListNumbers(before.markdown, currentMarkdown, anchor)
   );
 }
@@ -411,10 +430,11 @@ function resolveThroughCanonicalForm(
   before: string,
   current: string,
   anchor: MarkdownAnchor,
+  replacement: string,
 ) {
   const { canonical: context } = canonicalFormOf(before);
   if (context === before) return null;
-  const range = placeInCanonicalForm(before, context, anchor);
+  const range = placeInCanonicalForm(before, context, anchor, replacement);
   if (!range) return null;
   const prefix = context.slice(Math.max(0, range.from - 32), range.from);
   const index = locateUnrepeatedContext(
@@ -460,6 +480,7 @@ export function resolveMarkdownSuggestionRangeInContext(
   if (!resolveMarkdownSuggestionRange(currentMarkdown, operation)) return null;
   // A moved exact quote is enough to review, but not to confirm application.
   const before = operation.before as { markdown: string };
+  const { changedText } = operation.after as { changedText: string };
   const anchor = operation.anchor as MarkdownAnchor;
   if (currentMarkdown === before.markdown)
     return { from: anchor.from, to: anchor.to };
@@ -467,7 +488,12 @@ export function resolveMarkdownSuggestionRangeInContext(
   const contextualRange =
     context === before.markdown
       ? anchor
-      : resolveCanonicalizedRange(before.markdown, context, anchor);
+      : resolveCanonicalizedRange(
+          before.markdown,
+          context,
+          anchor,
+          changedText,
+        );
   if (!contextualRange) return null;
   if (
     blockRanges(context).some(
@@ -482,7 +508,12 @@ export function resolveMarkdownSuggestionRangeInContext(
       ...contextualRange,
     });
   return (
-    resolveCanonicalizedRange(before.markdown, currentMarkdown, anchor) ??
+    resolveCanonicalizedRange(
+      before.markdown,
+      currentMarkdown,
+      anchor,
+      changedText,
+    ) ??
     resolveOutsideChange(before.markdown, currentMarkdown, anchor) ??
     resolveParagraphRange(before.markdown, currentMarkdown, anchor) ??
     resolveAcrossSiblingRanges(before.markdown, currentMarkdown, anchor)

@@ -423,8 +423,11 @@ describe("resolveMarkdownSuggestionRange", () => {
       const from = saved.indexOf(";\ny") + 1;
       const expected = canonical.indexOf(";\ny") + 1;
       expect(
-        placeInCanonicalForm(saved, canonical, { from, to: from + 1 }),
+        placeInCanonicalForm(saved, canonical, { from, to: from + 1 }, ""),
       ).toEqual({ from: expected, to: expected + 1 });
+      expect(
+        placeInCanonicalForm(saved, canonical, { from, to: from + 1 }),
+      ).toBeNull();
     });
 
     it.each([
@@ -446,12 +449,43 @@ describe("resolveMarkdownSuggestionRange", () => {
     ])("does not place a line break in markup %s", (_label, saved, before) => {
       const from = saved.indexOf(before) + 1;
       expect(
-        placeInCanonicalForm(saved, canonicalizeNfm(saved), {
-          from,
-          to: from + 1,
-        }),
+        placeInCanonicalForm(
+          saved,
+          canonicalizeNfm(saved),
+          { from, to: from + 1 },
+          "",
+        ),
       ).toBeNull();
     });
+
+    it.each([
+      [
+        "joins code lines into a closing fence",
+        "Intro.\n\n```js\n`\n``\nkeep me\n```\n\nOutro.",
+        "`\n``",
+      ],
+      [
+        "turns a paragraph's text into a line break",
+        "abc < br> def\n\nTail.",
+        "< br",
+      ],
+      [
+        "turns a table cell's text into a line break",
+        "Intro.\n\n|a|b|\n|---|---|\n|< br>|y|\n\nOutro.",
+        "< br",
+      ],
+    ])(
+      "does not place a removal that reads differently once canonical: it %s",
+      (_label, saved, before) => {
+        const from = saved.indexOf(before) + 1;
+        expect(
+          resolveMarkdownSuggestionRange(
+            canonicalizeNfm(saved),
+            change(saved, from, from + 1, ""),
+          ),
+        ).toBeNull();
+      },
+    );
   });
 
   it.each([
