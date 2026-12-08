@@ -13,7 +13,9 @@ vi.mock("@agent-native/core/server", () => ({
   getRequestOrgId: vi.fn(() => null),
   getRequestRunContext: vi.fn(() => null),
   getRequestUserEmail: vi.fn(() => null),
-  loadActionsFromStaticRegistry: vi.fn(() => ({})),
+  loadActionsFromStaticRegistry: vi.fn(
+    (registry: Record<string, unknown>) => registry,
+  ),
 }));
 vi.mock("../../.generated/actions-registry.js", () => ({
   default: {
