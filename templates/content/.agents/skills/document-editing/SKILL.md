@@ -726,7 +726,11 @@ the page, has Analytics run the panel as you, and returns
 block, exactly as returned; never write or change an `AnalyticsChart` tag's
 data by hand. To refresh a chart, call it again with `purpose: "refresh"` and
 the chart's `id` from `get-document` as `blockId`, then replace the old tag
-with the new one.
+with the new one. Charts also refresh themselves: when someone who can edit
+the page opens it, each chart whose copy is over an hour old asks Analytics
+again, at most once an hour, and the page changes only when the numbers did
+or the copy's day moved on.
+So refresh a chart only when the person asks, not to keep it current.
 
 Saving the page records which dashboards its charts come from, so each
 dashboard's Cited in list in Analytics shows the page.
