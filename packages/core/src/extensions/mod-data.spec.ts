@@ -18,7 +18,9 @@ vi.mock("../db/client.js", async (importOriginal) => ({
 
 vi.mock("./store.js", () => ({
   ensureExtensionsTables: async () => {
+    // raw-sql-ok: constant fixture DDL from schema.ts with no interpolated values
     await fixtureDb.execute(EXTENSION_DATA_CREATE_SQL);
+    // raw-sql-ok: constant fixture DDL from schema.ts with no interpolated values
     await fixtureDb.execute(EXTENSION_DATA_ITEM_INDEX_SQL);
   },
 }));
