@@ -14,7 +14,7 @@ import {
   propAttribute,
   propAttributes,
   RADII,
-  CONTROL_SIZES,
+  BAR_SIZES,
   sizeProp,
   TEXT_SIZES,
   VARIANTS,
@@ -78,7 +78,7 @@ describe("the catalog's props", () => {
     variant: VARIANTS,
     color: COLORS,
     radius: RADII,
-    size: [...TEXT_SIZES, ...CONTROL_SIZES],
+    size: [...TEXT_SIZES, ...BAR_SIZES],
   };
   const defsOf = (part: (typeof PARTS)[number]) => [
     ...(part.props ? [["", part.props] as const] : []),
