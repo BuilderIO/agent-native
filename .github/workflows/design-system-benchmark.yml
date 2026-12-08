@@ -71,11 +71,11 @@ jobs:
         id: score
         working-directory: packages/design-system-react
         env:
-          PRIOR_RUN: ${{ steps.prior.outputs.run }}
+          PRIOR_RUN_ID: ${{ steps.prior.outputs.run }}
         run: |
           set -euo pipefail
           args=()
-          if [ -n "$PRIOR_RUN" ]; then
+          if [ -n "$PRIOR_RUN_ID" ]; then
             args+=(--previous ../../.tmp/prior-benchmark/report.json)
           fi
           trial="benchmark/reviews/$(node -p "require('./package.json').version").json"

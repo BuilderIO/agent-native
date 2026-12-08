@@ -7,7 +7,7 @@ description: >-
   property edits in a standalone app.
 ---
 
-# Agent Native Design System
+# Agent-Native Design System
 
 ## Find the smallest public composition
 

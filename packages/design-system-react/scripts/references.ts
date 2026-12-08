@@ -95,7 +95,7 @@ export function docs(
   }[],
 ) {
   const index = [
-    "# Agent Native Design System for React " + pkg.version,
+    "# Agent-Native Design System for React " + pkg.version,
     "",
     "> Standalone editor components built on Base UI. The linked files describe this release.",
     "",

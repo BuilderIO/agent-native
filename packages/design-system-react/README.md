@@ -45,7 +45,7 @@ The host stores committed snapshots separately from previews. It applies `evalua
 
 ## Find a component by task
 
-Search the installed catalog from a development script. Discovery runs locally without a browser, network service or Agent Native runtime. Keep it out of your application bundle.
+Search the installed catalog from a development script. Discovery runs locally without a browser, network service or Agent-Native runtime. Keep it out of your application bundle.
 
 ```js
 import { searchDesignSystem } from "@agent-native/design-system-react/discovery";
