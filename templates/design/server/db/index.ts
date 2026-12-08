@@ -6,7 +6,9 @@ import {
   DESIGN_AGENT_CONTEXT_ENDPOINT,
   DESIGN_AGENT_RESOURCE_KIND,
 } from "../../shared/agent-readable.js";
+import { readFusionApp } from "../../shared/full-app.js";
 import { designSharePath } from "../../shared/visual-edit-preview.js";
+import { isBuilderIdentityEnabled } from "../lib/builder-identity-enabled.js";
 import { capabilityDesignAccessRole } from "../lib/design-data-access.js";
 import * as schema from "./schema.js";
 
@@ -79,7 +81,11 @@ registerShareableResource({
   getDb,
   capabilityAccessRole: capabilityDesignAccessRole,
   ownerAccessIgnoresOrg: true,
-  accessRequests: true,
+  accessRequests: (design) => {
+    if (!isBuilderIdentityEnabled()) return true;
+    const app = readFusionApp(design.data);
+    return !app || app.projectId === "local";
+  },
 });
 
 registerShareableResource({

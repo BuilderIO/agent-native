@@ -6,7 +6,7 @@ import { ResourceAccessScreen } from "@agent-native/toolkit/app/sharing";
 import { Button, ButtonLink } from "@agent-native/toolkit/ui/base-ui/button";
 import { Heading } from "@agent-native/toolkit/ui/base-ui/heading";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
-import { useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { Link as RouterLink } from "react-router";
 
 export function DesignAccessScreen({
@@ -24,15 +24,23 @@ export function DesignAccessScreen({
 }) {
   const t = useT();
   const { session } = useSession();
+  const [awaitingAccessFor, setAwaitingAccessFor] = useState<string | null>(
+    null,
+  );
   const [reloadedFor, setReloadedFor] = useState<string | null>(null);
   const gate = useResourceAccessGate({
     resourceType: "design",
     resourceId: designId,
     onAccessGranted: () => {
+      if (awaitingAccessFor !== designId) return;
       setReloadedFor(designId);
       onReload();
     },
   });
+  const seenState = gate.status?.state;
+  if (seenState && seenState !== "allowed" && awaitingAccessFor !== designId) {
+    setAwaitingAccessFor(designId);
+  }
 
   if (gate.isError) {
     return (
@@ -40,6 +48,7 @@ export function DesignAccessScreen({
         description={t("designEditor.accessCheckFailed")}
         retrying={reloading}
         onRetry={() => void gate.refetch()}
+        landmark={landmark}
       />
     );
   }
@@ -83,12 +92,15 @@ export function DesignAccessScreen({
   }
 
   if (state === "allowed") {
-    if (reloading || reloadedFor !== designId) return <>{loading}</>;
+    const reloadDue =
+      awaitingAccessFor === designId && reloadedFor !== designId;
+    if (reloading || reloadDue) return <>{loading}</>;
     return (
       <DesignAccessError
         description={t("designEditor.designLoadFailed")}
         retrying={reloading}
         onRetry={onReload}
+        landmark={landmark}
       />
     );
   }
@@ -108,18 +120,33 @@ function DesignAccessError({
   description,
   retrying,
   onRetry,
+  landmark,
 }: {
   description?: string;
   retrying: boolean;
   onRetry: () => void;
+  landmark: boolean;
 }) {
   const t = useT();
+  const headingId = useId();
+  const Root = landmark ? "main" : "div";
+
+  useEffect(() => {
+    document.getElementById(headingId)?.focus({ preventScroll: true });
+  }, [headingId]);
+
   return (
-    <div className="flex min-h-dvh flex-1 items-center justify-center bg-surface-canvas px-6 py-12">
+    <Root className="flex min-h-dvh flex-1 items-center justify-center bg-surface-canvas px-6 py-12">
       <div className="flex w-full max-w-sm flex-col items-center gap-5 text-center">
         <AgentNativeIcon size={40} aria-hidden="true" />
         <div className="flex flex-col items-center gap-2">
-          <Heading as="h1" textStyle="title">
+          <Heading
+            as="h1"
+            id={headingId}
+            textStyle="title"
+            tabIndex={-1}
+            className="outline-none"
+          >
             {t("common.genericError")}
           </Heading>
           {description ? (
@@ -142,6 +169,6 @@ function DesignAccessError({
           </ButtonLink>
         </div>
       </div>
-    </div>
+    </Root>
   );
 }

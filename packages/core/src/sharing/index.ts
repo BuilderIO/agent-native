@@ -62,6 +62,7 @@ export {
   type ResourceLinkStatus,
   type ViewerAccessRequest,
 } from "./access-requests.js";
+export { deleteAccessRequestsForResource } from "./access-request-store.js";
 
 export {
   filterRecipientsByResourceAccess,

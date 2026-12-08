@@ -211,6 +211,35 @@ describe("DesignAccessScreen", () => {
     expect(onReload).toHaveBeenCalledTimes(2);
   });
 
+  it("doesn't read the design again on its own when it comes back after a failed reload", () => {
+    mocks.gateStatus = { state: "denied", canRequest: true };
+    mount();
+    mocks.gateStatus = { state: "allowed", role: "viewer" };
+    act(() => mocks.onAccessGranted?.());
+    expect(onReload).toHaveBeenCalledTimes(1);
+
+    act(() => root.render(<p>editor skeleton</p>));
+    mount();
+    act(() => mocks.onAccessGranted?.());
+
+    expect(onReload).toHaveBeenCalledTimes(1);
+    expect(screen()).toMatchObject({
+      heading: enUS.common.genericError,
+      loading: false,
+    });
+    expect(container.textContent).toContain(enUS.designEditor.designLoadFailed);
+  });
+
+  it("keeps Present's main landmark and focus on the error screen", () => {
+    mocks.gateError = true;
+    mount({ landmark: true });
+    expect(screen()).toMatchObject({
+      heading: enUS.common.genericError,
+      main: 1,
+    });
+    expect(document.activeElement?.tagName).toBe("H1");
+  });
+
   it("offers a retry when the access check fails", () => {
     mocks.gateError = true;
     mount();

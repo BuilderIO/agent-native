@@ -124,6 +124,12 @@ export async function resolveLinkStatus(
   if (status.state !== "denied" || !reg.accessRequests || !email) {
     return status;
   }
+  if (
+    typeof reg.accessRequests === "function" &&
+    !takesAccessRequests(reg, await loadResource(reg, resourceId))
+  ) {
+    return status;
+  }
   const request = openRequestFor(
     await findAccessRequest(resourceType, resourceId, email),
     Date.now(),
@@ -148,6 +154,16 @@ async function loadResource(
     .from(reg.resourceTable)
     .where(eq(reg.resourceTable.id, resourceId));
   return resource;
+}
+
+function takesAccessRequests(
+  reg: ShareableResourceRegistration,
+  resource: any,
+): boolean {
+  if (typeof reg.accessRequests !== "function") {
+    return Boolean(reg.accessRequests);
+  }
+  return resource ? reg.accessRequests(resource) : false;
 }
 
 function resourceTitle(
@@ -400,6 +416,12 @@ export async function requestResourceAccess(input: {
       errorCode: "resource_missing",
       statusCode: 404,
     });
+  }
+  if (!takesAccessRequests(reg, resource)) {
+    fail(
+      `This ${reg.displayName.toLowerCase()} doesn't take access requests.`,
+      { errorCode: "access_requests_unsupported" },
+    );
   }
 
   const profile = await getUserProfile(requesterEmail);
