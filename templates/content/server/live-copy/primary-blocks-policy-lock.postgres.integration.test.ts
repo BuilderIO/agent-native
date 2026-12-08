@@ -105,6 +105,7 @@ beforeAll(async () => {
     throw new Error(`${POSTGRES_ENV} must name an isolated test database.`);
   }
   process.env.DATABASE_URL = POSTGRES_URL;
+  process.env.AGENT_NATIVE_SYNC_EVENTS_ENABLE_IN_TESTS = "1";
   const database = await import("../db/index.js");
   getDb = database.getDb;
   schema = database.schema;
@@ -152,6 +153,7 @@ beforeAll(async () => {
 afterAll(() => {
   if (!POSTGRES_URL) return;
   delete process.env.DATABASE_URL;
+  delete process.env.AGENT_NATIVE_SYNC_EVENTS_ENABLE_IN_TESTS;
 });
 
 type PidRow = { pid: unknown };
@@ -1609,6 +1611,37 @@ describe.skipIf(!POSTGRES_URL)(
             kind: "live",
             text: before,
           });
+          const repairCommittedOutcome = {
+            attachFailures: ["LIVE_BODY_WRITER_UNSUPPORTED"],
+            sources: 0,
+            memberships: 1,
+            writerRefusals: [],
+            hydrated: [],
+            queue: [],
+          };
+          const attachedFirstOutcome = {
+            attachFailures: [],
+            sources: 1,
+            memberships: 1,
+            writerRefusals: [
+              {
+                code: "LIVE_BODY_WRITER_UNSUPPORTED",
+                operation: "Builder body hydration",
+              },
+            ],
+            hydrated: [
+              {
+                status: "fulfilled",
+                value: expect.objectContaining({
+                  processed: 1,
+                  succeeded: 0,
+                  failed: 1,
+                  remaining: 1,
+                }),
+              },
+            ],
+            queue: [expect.objectContaining({ attempts: 1 })],
+          };
           expect({
             attachFailures: failures(attached),
             sources: sources.length,
@@ -1618,37 +1651,8 @@ describe.skipIf(!POSTGRES_URL)(
             queue,
           }).toEqual(
             schedule === "repair-committed"
-              ? {
-                  attachFailures: ["LIVE_BODY_WRITER_UNSUPPORTED"],
-                  sources: 0,
-                  memberships: 1,
-                  writerRefusals: [],
-                  hydrated: [],
-                  queue: [],
-                }
-              : {
-                  attachFailures: [],
-                  sources: 1,
-                  memberships: 1,
-                  writerRefusals: [
-                    {
-                      code: "LIVE_BODY_WRITER_UNSUPPORTED",
-                      operation: "Builder body hydration",
-                    },
-                  ],
-                  hydrated: [
-                    {
-                      status: "fulfilled",
-                      value: expect.objectContaining({
-                        processed: 1,
-                        succeeded: 0,
-                        failed: 1,
-                        remaining: 1,
-                      }),
-                    },
-                  ],
-                  queue: [expect.objectContaining({ attempts: 1 })],
-                },
+              ? repairCommittedOutcome
+              : attachedFirstOutcome,
           );
         }),
       120_000,
@@ -2167,18 +2171,15 @@ describe.skipIf(!POSTGRES_URL)(
             ).comments;
           }
           expect(finalRich).toEqual(firstRich);
-          expect(videoComments).toEqual(
-            rich
-              ? expect.arrayContaining([
-                  expect.objectContaining({
-                    id: videoThreadId,
-                    block_id: videoId,
-                    block_type: "video",
-                    quoted_text: null,
-                  }),
-                ])
-              : null,
-          );
+          const videoThreadKept = expect.arrayContaining([
+            expect.objectContaining({
+              id: videoThreadId,
+              block_id: videoId,
+              block_type: "video",
+              quoted_text: null,
+            }),
+          ]);
+          expect(videoComments).toEqual(rich ? videoThreadKept : null);
           const afterHistory = await db
             .select()
             .from(schema.documentVersions)
