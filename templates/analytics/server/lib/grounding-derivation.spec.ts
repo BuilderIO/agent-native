@@ -1,6 +1,7 @@
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { lazyActionModule } from "@agent-native/core/server";
 import { describe, expect, it } from "vitest";
 
 import getDataProgram from "../../actions/get-data-program";
@@ -47,7 +48,35 @@ describe("grounding derivation", () => {
     );
     expect(() => registerGroundingActions([])).not.toThrow();
     expect(() => hasDataQueryAttempt([{ name: "gong-calls" }])).toThrow(
-      /cannot carry the flag/,
+      /no action grounding metadata was found/,
     );
+  });
+
+  it("derives grounding metadata from deploy-generated lazy action modules", () => {
+    const registry = {
+      "grounded-query": lazyActionModule(
+        "grounded-query",
+        {
+          tool: { description: "Query a dataset", parameters: {} },
+          grounding: true,
+          run: { __agentNativeLazyFunction: true },
+        },
+        async () => ({}),
+      ),
+      "get-data-program": lazyActionModule(
+        "get-data-program",
+        {
+          tool: { description: "Read a cached program", parameters: {} },
+          run: { __agentNativeLazyFunction: true },
+        },
+        async () => ({}),
+      ),
+    };
+
+    const groundingNames = deriveGroundingActionNames(registry);
+    registerGroundingActions(groundingNames);
+
+    expect(hasDataQueryAttempt([{ name: "grounded-query" }])).toBe(true);
+    expect(groundingNames).toEqual(["grounded-query"]);
   });
 });

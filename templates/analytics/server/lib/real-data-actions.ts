@@ -1,3 +1,4 @@
+import { loadActionsFromStaticRegistry } from "@agent-native/core/server";
 import {
   appendAgentChatContextToMessage,
   splitAgentChatContextFromMessage,
@@ -91,15 +92,8 @@ let groundingActionNames: ReadonlySet<string> | null = null;
 export function deriveGroundingActionNames(
   registry: Record<string, unknown>,
 ): string[] {
-  return Object.entries(registry)
-    .filter(([, module]) => {
-      const candidate = module as
-        | { grounding?: boolean; default?: { grounding?: boolean } }
-        | undefined;
-      return (
-        candidate?.grounding === true || candidate?.default?.grounding === true
-      );
-    })
+  return Object.entries(loadActionsFromStaticRegistry(registry))
+    .filter(([, action]) => action.grounding === true)
     .map(([name]) => name);
 }
 
@@ -107,14 +101,9 @@ export function registerGroundingActions(names: Iterable<string>): void {
   groundingActionNames = new Set(
     [...names].map((name) => normalizeActionToolName(name)),
   );
-  // An empty set is never a real deployment: it means the installed core build
-  // predates `grounding` and dropped it from every definition. Registration
-  // runs at plugin module scope, so throwing here would take the whole server
-  // down for a response-guard heuristic; the failure is raised at first use
-  // instead, where it costs one turn.
   if (groundingActionNames.size === 0) {
     console.error(
-      "[analytics] no action declares grounding: true; the installed @agent-native/core cannot carry the flag, so the response guard is unusable",
+      "[analytics] no action grounding metadata was found; the response guard will fail closed on data turns",
     );
   }
 }
@@ -127,7 +116,7 @@ function isGroundingActionName(name: string): boolean {
   }
   if (groundingActionNames.size === 0) {
     throw new Error(
-      "no action declares grounding: true; the installed @agent-native/core cannot carry the flag",
+      "no action grounding metadata was found; the Analytics response guard cannot verify a data query",
     );
   }
   return groundingActionNames.has(normalizeActionToolName(name));
