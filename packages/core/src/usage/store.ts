@@ -582,15 +582,17 @@ export async function recordUsage(
   if (
     resolvedCostSource === "estimated" &&
     costCentsX100 == null &&
-    (perCallEstimate ? (unpricedCalls ?? 0) > 0 : !hasModelPricing(modelName))
+    (perCallEstimate
+      ? (unpricedCalls ?? 0) > 0
+      : !hasModelPricing(modelName) || hasRequestSizePricing(modelName))
   ) {
     resolvedCostSource = "unavailable";
   }
   const costX100 =
-    resolvedCostSource === "unavailable"
-      ? 0
-      : (costCentsX100 ??
-        estimatedCostCentsX100 ??
+    costCentsX100 ??
+    (resolvedCostSource === "unavailable"
+      ? (estimatedCostCentsX100 ?? 0)
+      : (estimatedCostCentsX100 ??
         calculateCost(
           inTok,
           outTok,
@@ -598,7 +600,7 @@ export async function recordUsage(
           cacheReadTokens,
           cacheWriteTokens,
           cacheWrite1hTokens,
-        ));
+        )));
   const id = Date.now() * 1000 + Math.floor(Math.random() * 1000);
   const insertArgs = [
     id,
@@ -736,7 +738,7 @@ export async function getUsageSummary(
 
   const totalRow = await client.execute({
     sql: `SELECT
-      COALESCE(SUM(CASE WHEN cost_source = 'unavailable' THEN 0 ELSE cost_cents_x100 END), 0) AS known_cents,
+      COALESCE(SUM(cost_cents_x100), 0) AS known_cents,
       COALESCE(SUM(CASE WHEN cost_source = 'unavailable' THEN 1 ELSE 0 END), 0) AS unavailable_calls,
       COUNT(*) AS calls,
       COALESCE(SUM(input_tokens), 0) AS in_tok,
@@ -750,7 +752,7 @@ export async function getUsageSummary(
 
   const bucketSql = (col: string) => ({
     sql: `SELECT ${col} AS k,
-        COALESCE(SUM(CASE WHEN cost_source = 'unavailable' THEN 0 ELSE cost_cents_x100 END), 0) AS known_cents,
+        COALESCE(SUM(cost_cents_x100), 0) AS known_cents,
         COALESCE(SUM(CASE WHEN cost_source = 'unavailable' THEN 1 ELSE 0 END), 0) AS unavailable_calls,
         COUNT(*) AS calls,
         COALESCE(SUM(input_tokens), 0) AS in_tok,

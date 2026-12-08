@@ -2034,23 +2034,24 @@ async function settleApplicableIntegrationBudgets(
   if (!reservations.length) return;
   let actualCostMicros: number | undefined = 0;
   if (usage) {
-    const { calculateCost, hasModelPricing } =
+    const { calculateCost, hasModelPricing, hasRequestSizePricing } =
       await import("../usage/store.js");
     if (usage.estimatedCostCentsX100 != null) {
       actualCostMicros = usage.unpricedCalls
         ? undefined
         : usage.estimatedCostCentsX100 * 100;
     } else {
-      actualCostMicros = hasModelPricing(usage.model)
-        ? calculateCost(
+      actualCostMicros =
+        hasModelPricing(usage.model) && !hasRequestSizePricing(usage.model)
+          ? calculateCost(
             usage.inputTokens,
             usage.outputTokens,
             usage.model,
             usage.cacheReadTokens,
             usage.cacheWriteTokens,
             usage.cacheWrite1hTokens,
-          ) * 100
-        : undefined;
+            ) * 100
+          : undefined;
     }
   }
   await Promise.all(

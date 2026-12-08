@@ -1580,13 +1580,18 @@ export async function instrumentAgentLoop(opts: {
       let costCentsX100 = 0;
       let costUnavailable = false;
       try {
-        ({ calculateCost } = await import("../usage/store.js"));
+        const { calculateCost, hasRequestSizePricing } =
+          await import("../usage/store.js");
         if (usage?.unpricedCalls) {
+          costCentsX100 = usage.estimatedCostCentsX100 ?? 0;
           costUnavailable = true;
         } else if (usage) {
-          costCentsX100 =
-            usage.estimatedCostCentsX100 ??
-            calculateCost(
+          if (usage.estimatedCostCentsX100 != null) {
+            costCentsX100 = usage.estimatedCostCentsX100;
+          } else if (hasRequestSizePricing(usage.model)) {
+            costUnavailable = true;
+          } else {
+            costCentsX100 = calculateCost(
               usage.inputTokens,
               usage.outputTokens,
               usage.model,
@@ -1594,6 +1599,7 @@ export async function instrumentAgentLoop(opts: {
               usage.cacheWriteTokens,
               usage.cacheWrite1hTokens,
             );
+          }
         }
       } catch {
         costUnavailable = true;
