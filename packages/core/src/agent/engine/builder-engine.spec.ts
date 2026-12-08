@@ -753,6 +753,36 @@ describe("createBuilderEngine", () => {
     expect(stop?.reason).toBe("end_turn");
   });
 
+  it("includes 1h cache creation in the normalized cache write total", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        jsonlResponse([
+          {
+            type: "usage",
+            inputTokens: 5,
+            outputTokens: 3,
+            cacheInputTokens: 2,
+            cacheCreatedTokens: 1,
+            cacheCreated1hTokens: 2,
+          },
+          { type: "stop", reason: "end_turn", requestId: "req_1" },
+        ]),
+      ),
+    );
+
+    const usage = (
+      await collectEvents(createBuilderEngine().stream(BASE_OPTS))
+    ).find((event) => event.type === "usage");
+
+    expect(usage).toMatchObject({
+      inputTokens: 5,
+      cacheReadTokens: 2,
+      cacheWriteTokens: 3,
+      cacheWrite1hTokens: 2,
+    });
+  });
+
   it("rejects malformed Builder credit usage instead of recording an estimate", async () => {
     vi.stubGlobal(
       "fetch",

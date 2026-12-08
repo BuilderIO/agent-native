@@ -282,10 +282,11 @@ function withCostStatus(
   t: Translation,
   amount: string,
   entry: { unavailableCalls?: number; calls: number },
+  knownAmount: number,
 ): string {
   const unavailable = entry.unavailableCalls ?? 0;
   if (unavailable === 0) return amount;
-  if (unavailable >= entry.calls) {
+  if (unavailable >= entry.calls && knownAmount <= 0) {
     return t("agentChat.observability.insights.costUnavailable");
   }
   return t("agentChat.usage.costAtLeast", { amount });
@@ -542,6 +543,7 @@ function DriverList({
                         row.otherCostCents,
                       ),
                       row,
+                      amount,
                     )}
                   </span>
                 </div>
@@ -1237,6 +1239,12 @@ export function UsageSection({
                   false,
                 ),
                 data.totals,
+                usageAmount(
+                  data.totals.costCents,
+                  billing,
+                  data.totals.builderCredits,
+                  data.totals.estimatedBuilderCredits,
+                ) + (data.totals.otherCostCents ?? 0),
               )}
               detail={`${sinceDays} day lookback`}
               accent
@@ -1250,6 +1258,7 @@ export function UsageSection({
                   t,
                   formatUsdCost(data.totals.otherCostCents ?? 0),
                   data.totals,
+                  data.totals.otherCostCents ?? 0,
                 )}
                 detail={t("agentChat.usage.providerSpendDetail", {
                   defaultValue:
@@ -1288,6 +1297,12 @@ export function UsageSection({
                       false,
                     ),
                     data.currentDay,
+                    usageAmount(
+                      data.currentDay.costCents,
+                      billing,
+                      data.currentDay.credits,
+                      data.currentDay.estimatedBuilderCredits,
+                    ),
                   )}{" "}
                   used today · {data.currentDay.calls.toLocaleString()} calls
                 </p>

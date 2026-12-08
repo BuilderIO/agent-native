@@ -297,12 +297,16 @@ export function UsagePage({ context }: { context: SettingsPageContext }) {
   );
   const amountText = useCallback(
     (entry: UsageAmounts & { calls?: number; costUnavailable?: boolean }) => {
-      const amount = formatMoney(usageAmount(entry, billing));
+      const knownAmount = usageAmount(entry, billing);
+      const amount = formatMoney(knownAmount);
       const unavailable = entry.costUnavailable
         ? 1
         : (entry.unavailableCalls ?? 0);
       if (unavailable === 0) return amount;
-      if (entry.costUnavailable || unavailable >= (entry.calls ?? 0)) {
+      if (
+        (entry.costUnavailable || unavailable >= (entry.calls ?? 0)) &&
+        knownAmount <= 0
+      ) {
         return t("agentChat.observability.insights.costUnavailable");
       }
       return t("agentChat.usage.costAtLeast", { amount });

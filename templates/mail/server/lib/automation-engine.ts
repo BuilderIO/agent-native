@@ -1164,14 +1164,31 @@ async function callModel(
 
     if (usage) {
       try {
-        const { recordUsage } = await import("@agent-native/core/usage");
+        const { calculateCost, hasRequestSizePricing, recordUsage } =
+          await import("@agent-native/core/usage");
+        const cacheReadTokens = usage.cacheReadTokens ?? 0;
+        const cacheWriteTokens = usage.cacheWriteTokens ?? 0;
+        const cacheWrite1hTokens = usage.cacheWrite1hTokens ?? 0;
+        const estimatedCostCentsX100 = hasRequestSizePricing(model)
+          ? calculateCost(
+              usage.inputTokens,
+              usage.outputTokens,
+              model,
+              cacheReadTokens,
+              cacheWriteTokens,
+              cacheWrite1hTokens,
+            )
+          : undefined;
         await recordUsage({
           ownerEmail,
           inputTokens: usage.inputTokens,
           outputTokens: usage.outputTokens,
-          cacheReadTokens: usage.cacheReadTokens ?? 0,
-          cacheWriteTokens: usage.cacheWriteTokens ?? 0,
-          cacheWrite1hTokens: usage.cacheWrite1hTokens ?? 0,
+          cacheReadTokens,
+          cacheWriteTokens,
+          cacheWrite1hTokens,
+          ...(estimatedCostCentsX100 === undefined
+            ? {}
+            : { estimatedCostCentsX100, unpricedCalls: 0 }),
           model,
           label: "automation",
           app: "mail",
@@ -1237,11 +1254,20 @@ async function recordDecisionUsage(
 ): Promise<void> {
   if (!result.usage) return;
   try {
-    const { recordUsage } = await import("@agent-native/core/usage");
+    const { calculateCost, hasRequestSizePricing, recordUsage } =
+      await import("@agent-native/core/usage");
+    const inputTokens = result.usage.inputTokens ?? 0;
+    const outputTokens = result.usage.outputTokens ?? 0;
+    const estimatedCostCentsX100 = hasRequestSizePricing(result.model)
+      ? calculateCost(inputTokens, outputTokens, result.model)
+      : undefined;
     await recordUsage({
       ownerEmail,
-      inputTokens: result.usage.inputTokens ?? 0,
-      outputTokens: result.usage.outputTokens ?? 0,
+      inputTokens,
+      outputTokens,
+      ...(estimatedCostCentsX100 === undefined
+        ? {}
+        : { estimatedCostCentsX100, unpricedCalls: 0 }),
       model: result.model,
       engineName: result.provider,
       label: "automation",

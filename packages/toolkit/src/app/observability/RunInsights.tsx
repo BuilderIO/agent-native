@@ -400,9 +400,10 @@ function costText(
   cost: CostBreakdown,
   cents: number = cost.totalCents,
 ): string {
-  return cost.costUnavailable
-    ? t("agentChat.observability.insights.costUnavailable")
-    : formatUsd(cents);
+  if (!cost.costUnavailable) return formatUsd(cents);
+  return cents > 0
+    ? t("agentChat.usage.costAtLeast", { amount: formatUsd(cents) })
+    : t("agentChat.observability.insights.costUnavailable");
 }
 
 function buildInsights(t: T, runs: RunListItem[]): Insight[] {
@@ -1363,10 +1364,14 @@ export function RunInsightsOverview({
           )}
         </div>
         <p className="mt-1 text-sm text-muted-foreground">
-          {current.cost.costUnavailable
+          {current.cost.costUnavailable && current.cost.totalCents <= 0
             ? t("agentChat.observability.insights.spentUnavailable", { days })
             : t("agentChat.observability.insights.spentSummary", {
-                amount: formatUsd(current.cost.totalCents),
+                amount: current.cost.costUnavailable
+                  ? t("agentChat.usage.costAtLeast", {
+                      amount: formatUsd(current.cost.totalCents),
+                    })
+                  : formatUsd(current.cost.totalCents),
                 count: current.runs,
                 days,
               })}

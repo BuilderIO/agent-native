@@ -34,7 +34,11 @@ import {
 import type { AgentEngine } from "../agent/engine/types.js";
 import { getRequestContext } from "../server/request-context.js";
 import { createTtlCache } from "../shared/ttl-cache.js";
-import type { UsageRecord } from "../usage/store.js";
+import {
+  calculateCost,
+  hasRequestSizePricing,
+  type UsageRecord,
+} from "../usage/store.js";
 
 const CONDITION_EVAL_VERSION = "v4";
 const CONDITION_EVALUATION_TIMEOUT_MS = 15_000;
@@ -331,13 +335,19 @@ Does the event payload satisfy the condition above? Respond with ONLY "yes" or "
 
   let text = "";
   let streamErrorMessage: string | undefined;
-  const usage = {
+  const requestSizePricing = hasRequestSizePricing(model);
+  const usage: Omit<UsageRecord, keyof ClassifierUsageScope> = {
     inputTokens: 0,
     outputTokens: 0,
     cacheReadTokens: 0,
     cacheWriteTokens: 0,
     cacheWrite1hTokens: 0,
-    builderCreditsUsed: undefined as number | undefined,
+    ...(requestSizePricing
+      ? { estimatedCostCentsX100: 0, unpricedCalls: 0 }
+      : {}),
+    builderCreditsUsed: undefined,
+    engineName: engine.name,
+    model,
   };
   try {
     const stream = engine.stream({
@@ -360,6 +370,18 @@ Does the event payload satisfy the condition above? Respond with ONLY "yes" or "
         usage.cacheReadTokens += event.cacheReadTokens ?? 0;
         usage.cacheWriteTokens += event.cacheWriteTokens ?? 0;
         usage.cacheWrite1hTokens += event.cacheWrite1hTokens ?? 0;
+        if (requestSizePricing) {
+          usage.estimatedCostCentsX100 =
+            (usage.estimatedCostCentsX100 ?? 0) +
+            calculateCost(
+              event.inputTokens,
+              event.outputTokens,
+              model,
+              event.cacheReadTokens ?? 0,
+              event.cacheWriteTokens ?? 0,
+              event.cacheWrite1hTokens ?? 0,
+            );
+        }
         if (event.builderCreditsUsed !== undefined) {
           usage.builderCreditsUsed =
             (usage.builderCreditsUsed ?? 0) + event.builderCreditsUsed;
@@ -390,6 +412,12 @@ Does the event payload satisfy the condition above? Respond with ONLY "yes" or "
         ...(usage.builderCreditsUsed === undefined
           ? {}
           : { builderCreditsUsed: usage.builderCreditsUsed }),
+        ...(requestSizePricing
+          ? {
+              estimatedCostCentsX100: usage.estimatedCostCentsX100,
+              unpricedCalls: usage.unpricedCalls,
+            }
+          : {}),
         engineName: engine.name,
         model,
       }),

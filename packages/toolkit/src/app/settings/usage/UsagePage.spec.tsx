@@ -261,6 +261,13 @@ describe("UsagePage", () => {
       expected: ["Unavailable", "no known price"],
       absent: ["$0.00", "At least"],
     },
+    {
+      name: "all calls partially priced",
+      unavailableCalls: 3,
+      costCents: 150,
+      expected: ["At least $1.50", "no known price"],
+      absent: ["Unavailable"],
+    },
   ])(
     "shows $name spend without implying a complete amount",
     ({ unavailableCalls, costCents, expected, absent }) => {

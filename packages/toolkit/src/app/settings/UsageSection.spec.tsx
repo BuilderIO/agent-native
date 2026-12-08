@@ -167,6 +167,13 @@ describe("UsageSection unpriced spend", () => {
       ],
       absent: ["$0.00", "costAtLeast"],
     },
+    {
+      name: "all calls partially priced",
+      unavailableCalls: 3,
+      costCents: 150,
+      expected: ["agentChat.usage.costAtLeast", "agentChat.usage.unpricedNote"],
+      absent: ["agentChat.observability.insights.costUnavailable"],
+    },
   ])(
     "shows $name spend without implying a complete amount",
     ({ unavailableCalls, costCents, expected, absent }) => {

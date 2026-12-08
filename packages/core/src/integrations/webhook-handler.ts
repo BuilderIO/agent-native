@@ -2033,23 +2033,23 @@ async function settleApplicableIntegrationBudgets(
 ): Promise<void> {
   if (!reservations.length) return;
   let actualCostMicros: number | undefined = 0;
+  let knownCostFloorMicros: number | undefined;
   if (usage) {
     const { calculateCost, hasModelPricing, hasRequestSizePricing } =
       await import("../usage/store.js");
     if (usage.estimatedCostCentsX100 != null) {
-      actualCostMicros = usage.unpricedCalls
-        ? undefined
-        : usage.estimatedCostCentsX100 * 100;
+      knownCostFloorMicros = usage.estimatedCostCentsX100 * 100;
+      actualCostMicros = usage.unpricedCalls ? undefined : knownCostFloorMicros;
     } else {
       actualCostMicros =
         hasModelPricing(usage.model) && !hasRequestSizePricing(usage.model)
           ? calculateCost(
-            usage.inputTokens,
-            usage.outputTokens,
-            usage.model,
-            usage.cacheReadTokens,
-            usage.cacheWriteTokens,
-            usage.cacheWrite1hTokens,
+              usage.inputTokens,
+              usage.outputTokens,
+              usage.model,
+              usage.cacheReadTokens,
+              usage.cacheWriteTokens,
+              usage.cacheWrite1hTokens,
             ) * 100
           : undefined;
     }
@@ -2060,7 +2060,12 @@ async function settleApplicableIntegrationBudgets(
         {
           budgetId: reservation.budgetId,
           reservationId: reservation.reservationId,
-          actualCostMicros: actualCostMicros ?? reservation.estimatedCostMicros,
+          actualCostMicros:
+            actualCostMicros ??
+            Math.max(
+              knownCostFloorMicros ?? 0,
+              reservation.estimatedCostMicros,
+            ),
         },
         reservation.access,
       ).catch((err) => {

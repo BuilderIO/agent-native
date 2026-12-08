@@ -669,6 +669,8 @@ async function billingByRun(
   let incomplete = false;
 
   for (const row of rows as Array<Record<string, unknown>>) {
+    const unpriced = row.cost_source === "unavailable";
+    if (unpriced) incomplete = true;
     const missingBuilderCredits =
       numberField(row, "missing_builder_credits") === 1;
     const engineName =
@@ -684,7 +686,7 @@ async function billingByRun(
         continue;
       }
       const estimatedCents = recordedBreakdown(row).totalCents;
-      if (row.cost_source === "unavailable" && estimatedCents <= 0) {
+      if (unpriced && estimatedCents <= 0) {
         incomplete = true;
         continue;
       }
@@ -700,7 +702,7 @@ async function billingByRun(
     }
 
     const costCents = recordedBreakdown(row).totalCents;
-    if (row.cost_source === "unavailable" && costCents <= 0) {
+    if (unpriced && costCents <= 0) {
       incomplete = true;
       continue;
     }

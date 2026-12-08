@@ -542,9 +542,10 @@ describe("integration webhook handler engine resolution", () => {
   );
 
   it(
-    "records and settles usage carried by an incomplete agent run error",
+    "settles an incomplete run at its known cost floor when it exceeds the reservation",
     { timeout: 15_000 },
     async () => {
+      vi.stubEnv("INTEGRATION_RUN_RESERVATION_MICROS", "100");
       const { IncompleteAgentRunError } =
         await import("../agent/run-errors.js");
       listIntegrationUsageBudgetsMock.mockResolvedValue([
@@ -559,6 +560,8 @@ describe("integration webhook handler engine resolution", () => {
         outputTokens: 1,
         cacheReadTokens: 0,
         cacheWriteTokens: 0,
+        estimatedCostCentsX100: 5_000,
+        unpricedCalls: 1,
         model: "test-model",
       };
       runAgentLoopMock.mockRejectedValueOnce(
@@ -591,7 +594,7 @@ describe("integration webhook handler engine resolution", () => {
       expect(settleIntegrationUsageBudgetMock).toHaveBeenCalledWith(
         expect.objectContaining({
           budgetId: "budget-org",
-          actualCostMicros: 2_500,
+          actualCostMicros: 500_000,
         }),
         expect.anything(),
       );

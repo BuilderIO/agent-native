@@ -38,7 +38,7 @@ export interface UsageMetricBucket {
   key: string;
   label: string;
   costCents: number;
-  /** Calls whose cost could not be priced; `costCents` leaves them out. */
+  /** Calls whose full cost could not be priced; `costCents` includes any known floor. */
   unavailableCalls: number;
   calls: number;
   inputTokens: number;
@@ -76,7 +76,7 @@ export interface UsageRecentMetric {
   cacheReadTokens: number;
   cacheWriteTokens: number;
   costCents: number;
-  /** The cost could not be priced; `costCents` is then not a known amount. */
+  /** The full cost could not be priced; `costCents` is the known floor, or 0. */
   costUnavailable: boolean;
   builderCredits?: number;
   estimatedBuilderCredits?: number;

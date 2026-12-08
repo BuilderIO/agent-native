@@ -25,6 +25,8 @@ const mocks = vi.hoisted(() => ({
   resolveTextAutomationModelSettings: vi.fn(),
   decide: vi.fn(),
   getDecisionsStatus: vi.fn(),
+  calculateCost: vi.fn(() => 654),
+  hasRequestSizePricing: vi.fn((model: string) => model === "claude-haiku-5-5"),
   recordUsage: vi.fn(),
 }));
 
@@ -39,6 +41,8 @@ vi.mock("@agent-native/core/decisions", async (importOriginal) => ({
   getDecisionsStatus: mocks.getDecisionsStatus,
 }));
 vi.mock("@agent-native/core/usage", () => ({
+  calculateCost: mocks.calculateCost,
+  hasRequestSizePricing: mocks.hasRequestSizePricing,
   recordUsage: mocks.recordUsage,
 }));
 vi.mock("@agent-native/core/credentials", () => ({
@@ -667,8 +671,11 @@ describe("Mail decision automation routing", () => {
       }: {
         questions: Array<{ name: string; type: string }>;
       }) => ({
-        ...decisionResult(questions, { provider: "openai" }),
-        usage: { inputTokens: 12, outputTokens: 4 },
+        ...decisionResult(questions, {
+          provider: "openai",
+          model: "claude-haiku-5-5",
+        }),
+        usage: { inputTokens: 100_001, outputTokens: 10 },
       }),
     );
 
@@ -687,9 +694,11 @@ describe("Mail decision automation routing", () => {
 
     expect(mocks.recordUsage).toHaveBeenCalledWith({
       ownerEmail: "owner@example.com",
-      inputTokens: 12,
-      outputTokens: 4,
-      model: "gpt-6-luna",
+      inputTokens: 100_001,
+      outputTokens: 10,
+      estimatedCostCentsX100: 654,
+      unpricedCalls: 0,
+      model: "claude-haiku-5-5",
       engineName: "openai",
       label: "automation",
       app: "mail",
@@ -1043,6 +1052,44 @@ describe("Mail decision automation routing", () => {
       ),
     ).resolves.toBe("Invoices from the finance team");
     expect(mocks.decide).not.toHaveBeenCalled();
+  });
+
+  it("prices a direct Haiku 5.5 text automation call per request", async () => {
+    mocks.resolveTextAutomationModelSettings.mockResolvedValue({
+      engine: "anthropic",
+      model: "claude-haiku-5-5",
+    });
+    mocks.resolveCredential.mockResolvedValue("test-key");
+    mocks.readDeployCredentialEnv.mockReturnValue(undefined);
+    mocks.resolveEngine.mockResolvedValue({
+      defaultModel: "claude-haiku-5-5",
+      stream: async function* () {
+        yield { type: "usage", inputTokens: 100_001, outputTokens: 10 };
+        yield { type: "text-delta", text: "Invoices from finance" };
+      },
+    });
+
+    await rewriteAutomationRuleCondition(
+      "owner@example.com",
+      { id: "rule-1", name: "Important", condition: "Old rule", actions: [] },
+      [],
+    );
+
+    expect(mocks.calculateCost).toHaveBeenCalledWith(
+      100_001,
+      10,
+      "claude-haiku-5-5",
+      0,
+      0,
+      0,
+    );
+    expect(mocks.recordUsage).toHaveBeenCalledWith(
+      expect.objectContaining({
+        estimatedCostCentsX100: 654,
+        unpricedCalls: 0,
+        model: "claude-haiku-5-5",
+      }),
+    );
   });
 
   it("reports unavailable decision status during automation polling", async () => {
