@@ -203,6 +203,7 @@ export function buildSignupsQuery(
 )
 SELECT f.*, r.kind, r.handle, r.day, r.new_visitors, r.signups, r.source_signups, r.app, r.no_visitor
 FROM fresh f LEFT JOIN results r ON TRUE`;
+  // raw-sql-ok: BigQuery SQL built only from regex-checked table names, source and ISO dates, never sent to the app database.
   return { sql, startDate, endDate, signupsFrom, countsFrom };
 }
 
