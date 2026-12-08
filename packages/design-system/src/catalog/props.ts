@@ -117,6 +117,10 @@ export function booleanProp(description: string): BooleanPropDef {
 export const CONTROL_SIZES = ["sm", "md"] as const;
 export type ControlSize = (typeof CONTROL_SIZES)[number];
 
+/** Larger controls used in page-level forms and bars. */
+export const BAR_SIZES = ["sm", "md", "lg"] as const;
+export type BarSize = (typeof BAR_SIZES)[number];
+
 /** The step of the `--control-height-*` tokens each control size draws from. */
 export const CONTROL_SIZE_STEPS: Readonly<
   Record<ControlSize, ControlHeightStep>

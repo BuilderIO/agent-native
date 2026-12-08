@@ -212,10 +212,10 @@ export interface BlockquoteOwnProps {
 
 export interface ButtonLinkOwnProps {
   /**
-   * Control height: sm is 20px, md is 24px.
+   * Control height: sm is 20px, md is 24px, lg is undefinedpx.
    * @default "md"
    */
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
   /**
    * How the component applies its color.
    * @default "solid"
@@ -238,10 +238,10 @@ export interface ButtonLinkOwnProps {
 
 export interface ButtonOwnProps {
   /**
-   * Control height: sm is 20px, md is 24px.
+   * Control height: sm is 20px, md is 24px, lg is undefinedpx.
    * @default "md"
    */
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
   /**
    * How the component applies its color.
    * @default "solid"
@@ -560,10 +560,10 @@ export interface HeadingOwnProps {
 
 export interface IconButtonOwnProps {
   /**
-   * Control height: sm is 20px, md is 24px.
+   * Control height: sm is 20px, md is 24px, lg is undefinedpx.
    * @default "md"
    */
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
   /**
    * How the component applies its color.
    * @default "solid"
@@ -591,15 +591,15 @@ export interface IconButtonOwnProps {
 
 export interface InputOwnProps {
   /**
-   * Control height: sm is 20px, md is 24px.
+   * Control height: sm is 20px, md is 24px, lg is undefinedpx.
    * @default "md"
    */
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
   /**
    * How the component applies its color.
    * @default "surface"
    */
-  variant?: "surface" | "soft";
+  variant?: "surface" | "soft" | "ghost";
   /**
    * The scale the component draws from. Unset, it inherits the nearest color, and the theme's accent at the root.
    */
@@ -615,6 +615,11 @@ export interface InputSlotOwnProps {
    * The side it sits on; unset, the first slot goes left and the next right.
    */
   side?: "left" | "right";
+  /**
+   * A unit that belongs to the number before it, such as %: it sits against the text with no gap.
+   * @default false
+   */
+  unit?: boolean;
 }
 
 export interface InsetOwnProps {
