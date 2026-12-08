@@ -1,9 +1,13 @@
 import assert from "node:assert/strict";
 import { rmSync } from "node:fs";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runWithRequestContext } from "@agent-native/core/server";
+import {
+  loadActionsFromStaticRegistry,
+  runWithRequestContext,
+} from "@agent-native/core/server";
 import { eq, inArray } from "drizzle-orm";
 import {
   afterAll,
@@ -14,6 +18,17 @@ import {
   it,
   vi,
 } from "vitest";
+
+import { createMCPServerForRequest } from "../../../packages/core/src/mcp/build-server.js";
+import type { ImportContentResult } from "../shared/import/api.js";
+
+const requireFromCore = createRequire(
+  new URL("../../../packages/core/package.json", import.meta.url),
+);
+const [{ Client }, { InMemoryTransport }] = await Promise.all([
+  import(requireFromCore.resolve("@modelcontextprotocol/client")),
+  import(requireFromCore.resolve("@modelcontextprotocol/server")),
+]);
 
 const writeAppStateMock = vi.hoisted(() => vi.fn(async () => undefined));
 const listContentOrganizationMembershipsMock = vi.hoisted(() =>
@@ -1954,5 +1969,114 @@ describe("wiki links", () => {
     ).resolves.toMatchObject({
       receipt: { idempotency: { result: "replayed" } },
     });
+  });
+});
+
+describe("import-content over MCP", () => {
+  // MCP sends a write's whole result only when the action declares it, so an
+  // outside agent sees the notes, skipped files and import ID the dialog does.
+  async function connectOwner() {
+    const actions = loadActionsFromStaticRegistry({
+      "import-content": await import("./import-content.js"),
+    });
+    const server = await createMCPServerForRequest(
+      {
+        name: "Content",
+        appId: "content",
+        description: "Agent-Native Content",
+        version: "1.0.0-test",
+        actions,
+        productionActions: actions,
+        builtinCrossAppTools: false,
+        externalAgents: { writes: "allowlisted" },
+      },
+      {
+        userEmail: OWNER,
+        orgId: null,
+        orgDomain: undefined,
+        oauthScopes: ["mcp:read", "mcp:write"],
+      },
+      {
+        origin: "http://content.test",
+        transport: "http",
+        inlineMcpApps: false,
+      },
+    );
+    const [clientTransport, serverTransport] =
+      InMemoryTransport.createLinkedPair();
+    const client = new Client({
+      name: "import-content-test",
+      version: "1.0.0",
+    });
+    await Promise.all([
+      client.connect(clientTransport),
+      server.connect(serverTransport),
+    ]);
+    return {
+      client,
+      close: () => Promise.all([client.close(), server.close()]),
+    };
+  }
+
+  it("returns each page's notes, the skipped files and the import ID that undo takes", async () => {
+    const { client, close } = await connectOwner();
+    try {
+      const { tools } = await client.listTools();
+      expect(
+        tools.find((tool: { name: string }) => tool.name === "import-content")
+          ?.outputSchema,
+      ).toMatchObject({ type: "object" });
+
+      const files = [
+        { name: "notes.md", text: "# Notes\n\nSee [the FAQ](./faq.md).\n" },
+        { name: "notes.docx" },
+      ];
+      const call = async (dryRun: boolean) => {
+        const result = await client.callTool({
+          name: "import-content",
+          arguments: { files, parentId: PARENT_ID, dryRun },
+        });
+        expect(result.isError, JSON.stringify(result.content)).not.toBe(true);
+        return result.structuredContent as unknown as ImportContentResult;
+      };
+      const expectReport = (report: ImportContentResult) => {
+        expect(report.importId).toMatch(/^import-/);
+        expect(report.pages).toHaveLength(1);
+        expect(report.pages[0].notes).toEqual(
+          expect.arrayContaining([
+            expect.objectContaining({
+              kind: "link-target-not-imported",
+              samples: ["faq.md"],
+            }),
+          ]),
+        );
+        expect(report.pages[0].coverage).toMatchObject({
+          sourceCharacters: expect.any(Number),
+        });
+        expect(report.skipped).toEqual([
+          { name: "notes.docx", reason: "unsupported-format", format: "docx" },
+        ]);
+      };
+
+      const preview = await call(true);
+      expectReport(preview);
+      expect(preview.pages[0].id).toBeNull();
+      expect(await importedChildren()).toEqual([]);
+
+      const applied = await call(false);
+      expectReport(applied);
+      const pageId = applied.pages[0].id;
+      expect(pageId).toEqual(expect.any(String));
+      expect((await importedChildren()).map((page) => page.id)).toEqual([
+        pageId,
+      ]);
+
+      const undone = await asOwner(() =>
+        undoContentImport.run({ importId: applied.importId }),
+      );
+      expect(undone.trashedIds).toEqual([pageId]);
+    } finally {
+      await close();
+    }
   });
 });

@@ -3,7 +3,12 @@ import { buildDeepLink } from "@agent-native/core/server";
 import { z } from "zod";
 
 import { runContentImport } from "../server/lib/content-import.js";
+import type { ImportContentResult } from "../shared/import/api.js";
 import { MAX_IMPORT_FILES } from "../shared/import/plan.js";
+import {
+  contentOutputContract,
+  importContentOutputSchema,
+} from "./_content-output-contracts.js";
 
 export default defineAction({
   description:
@@ -71,6 +76,10 @@ export default defineAction({
         "Stable key for one import of these files into this destination. Retrying with the same key returns the pages already created instead of duplicating them, and finishes an import that stopped partway (IMPORT_INCOMPLETE).",
       ),
   }),
+  outputSchema: contentOutputContract<ImportContentResult>(
+    importContentOutputSchema,
+  ),
+  mcpOutputSchema: true,
   mcpAnnotations: {
     readOnlyHint: false,
     destructiveHint: false,

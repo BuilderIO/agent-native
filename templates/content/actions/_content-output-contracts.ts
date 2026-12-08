@@ -203,3 +203,65 @@ export const patchDatabaseItemsOutputSchema = z.looseObject({
     ),
   }),
 });
+
+const importNoteSchema = z.looseObject({
+  kind: z.string(),
+  severity: z.enum(["converted", "kept", "lost"]),
+  count,
+  samples: z.array(z.string()),
+});
+
+/** Everything an import reports, so an MCP caller gets the page notes,
+ *  skipped files and import ID the dialog shows, not just the message. */
+export const importContentOutputSchema = z.looseObject({
+  importId: z.string().min(1),
+  dryRun: z.boolean(),
+  destination: z.looseObject({
+    parentId: z.string().nullable(),
+    spaceId: z.string(),
+    title: z.string().nullable(),
+  }),
+  storageReady: z.boolean(),
+  pages: z.array(
+    z.looseObject({
+      id: z.string().nullable(),
+      urlPath: z.string().nullable(),
+      sourceName: z.string(),
+      parentSourceName: z.string().nullable(),
+      alreadyImportedAt: z.string().nullable(),
+      title: z.string(),
+      titleSource: z.enum(["frontmatter", "heading", "filename"]),
+      status: z.enum(["preserved", "converted", "lost"]),
+      notes: z.array(importNoteSchema),
+      coverage: z.looseObject({
+        sourceCharacters: count,
+        missingCharacters: count,
+        missingSample: z.array(z.string()),
+      }),
+    }),
+  ),
+  skipped: z.array(
+    z.looseObject({
+      name: z.string(),
+      reason: z.string(),
+      format: z.string().nullable(),
+    }),
+  ),
+  databases: z.array(
+    z.looseObject({
+      name: z.string(),
+      sourceName: z.string(),
+      rows: count,
+      csvKept: z.boolean(),
+    }),
+  ),
+  uploads: z.array(z.string()),
+  counts: z.looseObject({
+    pages: count,
+    preserved: count,
+    converted: count,
+    lost: count,
+    skipped: count,
+  }),
+  message: z.string(),
+});
