@@ -85,14 +85,13 @@ async function selectedNodeId(page: Page, selector: string): Promise<string> {
 }
 
 async function selectLayerByName(page: Page, name: string) {
-  const button = page
+  // oracle-change: Layers rows are single treeitem elements, not buttons inside a treeitem
+  const row = page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name, exact: true });
-  await expect(button).toBeVisible();
-  await button.click();
-  await expect(
-    button.locator("xpath=ancestor::*[@role='treeitem']"),
-  ).toHaveAttribute("aria-selected", "true");
+    .getByRole("treeitem", { name, exact: true });
+  await expect(row).toBeVisible();
+  await row.click();
+  await expect(row).toHaveAttribute("aria-selected", "true");
 }
 
 function sourceStyleValue(source: string, nodeId: string, property: string) {
@@ -177,9 +176,12 @@ test("line-height Auto, px, percent, and legacy unitless values round-trip", asy
   await fontSearch.fill("Lato");
   await page.getByRole("option", { name: "Lato", exact: true }).click();
 
-  const weight = typography.getByRole("combobox").first();
+  const weight = typography.getByRole("button", {
+    name: "Weight",
+    exact: true,
+  });
   await weight.click();
-  await page.getByRole("option", { name: "Bold", exact: true }).click();
+  await page.getByRole("option", { name: "Bold 700", exact: true }).click();
 
   const size = typography.locator('input[aria-label="Size" i]');
   await size.fill("16");
@@ -212,7 +214,7 @@ test("line-height Auto, px, percent, and legacy unitless values round-trip", asy
   expect(sourceStyleValue(initialSource, headingId, "line-height")).toBe(
     "normal",
   );
-  await expect(lineHeightInput(page)).toHaveValue("Auto");
+  await expect(lineHeightInput(page)).toHaveValue("Normal");
   await expectSourceAndRender(
     page,
     designId,

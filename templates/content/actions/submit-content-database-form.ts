@@ -462,6 +462,7 @@ async function normalizeSubmittedPropertyValue(
       ? null
       : validateRelationWrite(getDb(), {
           definition,
+          documentId: null,
           nextValue: normalized,
           previousValue: null,
         });
@@ -809,6 +810,7 @@ export async function writeCollectionFormRecord<TInserted>(input: {
       if (definition?.type !== "relation" || value === null) continue;
       await validateRelationWrite(lockedDb, {
         definition,
+        documentId: null,
         nextValue: value,
         previousValue: null,
       });

@@ -598,10 +598,12 @@ const messages = {
     },
   },
   templatesPage: {
+    previewBadge: "預覽",
     title: "您擁有的開放原始碼、Agent-Native 應用程式",
     eyebrow: "從一個可執行的 app 開始，讓 agent 繼續改進它。",
     body: "你可以自訂一切。",
     firstPartyTitle: "Agent-Native 官方應用程式",
+    viewLegacyApps: "查看舊版應用程式",
     community: "想要空白應用？從框架指南開始從零建置。",
     createYourOwn: "從零開始",
     communityTitle: "社群應用程式",

@@ -31,6 +31,7 @@ export {
   APP_STATUS,
   DEFAULT_APP_STATUS,
   getAppStatus,
+  getWorkspaceAppStatus,
   type AppStatus,
 } from "./app-status.js";
 export {
@@ -142,6 +143,10 @@ export {
   type EmbedAudienceVerdict,
   type EmbedVisibility,
 } from "./embed-audience.js";
+export {
+  EMBED_COPY_REFRESH_INTERVAL_MS,
+  isEmbedCopyDue,
+} from "./embed-refresh.js";
 export {
   MAX_USER_REGEX_INPUT_LENGTH,
   MAX_USER_REGEX_LENGTH,
@@ -302,6 +307,7 @@ export {
   AGENT_SIDEBAR_QUERY_PARAM,
   AGENT_SIDEBAR_QUERY_VALUE_CLOSED,
   AGENT_SIDEBAR_QUERY_VALUE_OPEN,
+  AGENT_THREAD_QUERY_PARAM,
   isAgentNativeOpenDeepLink,
   withCollapsedAgentSidebarParam,
 } from "./agent-sidebar-url.js";

@@ -24,7 +24,9 @@ import { resolveEmbedRequestOrigin } from "../server/embed-request-origin.js";
 import { getH3App } from "../server/framework-request-handler.js";
 import { getOrigin } from "../server/google-oauth.js";
 import { readBody } from "../server/h3-helpers.js";
+import { loadAllLazyActions } from "../server/lazy-actions.js";
 import { isDirectLoopbackRequest } from "../server/loopback.js";
+import { describeRefusedBearer, trackMcpAuthRefused } from "./analytics.js";
 import { warnIfRetiredInlineEnvSet } from "./app-cards.js";
 import { mcpApprovalRoute, mountMcpApprovalRoute } from "./approval-route.js";
 import { mcpApprovalAppId } from "./approval-store.js";
@@ -456,6 +458,20 @@ async function handleMcpRequestInternal(
     };
   }
   if (!authResult.authed) {
+    if (authHeader) {
+      try {
+        trackMcpAuthRefused(
+          {
+            source: "http",
+            serverName: config.name,
+            appId: mcpApprovalAppId(config),
+          },
+          describeRefusedBearer(authHeader, authResult.refusal),
+        );
+      } catch (error) {
+        console.error("[mcp-analytics] Failed to record auth refusal:", error);
+      }
+    }
     setResponseStatus(event, 401);
     setResponseHeader(
       event,
@@ -551,6 +567,7 @@ export async function handleMcpRequest(
   let status = 500;
 
   try {
+    await loadAllLazyActions();
     const result = await handleMcpRequestInternal(
       event,
       config,

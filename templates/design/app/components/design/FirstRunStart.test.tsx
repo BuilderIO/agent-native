@@ -1,10 +1,10 @@
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 // @vitest-environment happy-dom
 import { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { renderLeftSidebar } from "@/pages/design-editor/view/left-sidebar";
 
 const mocks = vi.hoisted(() => ({

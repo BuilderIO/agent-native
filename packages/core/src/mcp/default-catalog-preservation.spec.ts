@@ -13,6 +13,14 @@ import type { MCPConfig } from "./build-server.js";
 // off the production MCP catalog for other reasons remain; each says why.
 const CARDS_WITHOUT_A_TARGET: Record<string, { why: string; tools: string[] }> =
   {
+    analytics: {
+      why: "Seeding demo and starter dashboards stays in the app, so the actions set mcpTool: false.",
+      tools: [
+        "ensure-demo-dashboards",
+        "ensure-native-v2-dashboards",
+        "ensure-risk-meeting-dashboard",
+      ],
+    },
     design: {
       why: "The action sets mcpTool: false.",
       tools: ["show-design-questions"],

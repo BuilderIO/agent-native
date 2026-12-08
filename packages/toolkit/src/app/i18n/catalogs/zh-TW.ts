@@ -3,6 +3,9 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "只有管理員可以邀請其他人。請向管理員尋求邀請協助，或請管理員也將你設為管理員。",
+  "settingsOrg.onlyAdminsCanInvite": "僅管理員可以邀請成員",
+  "settingsOrg.invitationPolicyInvalid":
+    "已儲存的邀請設定無效，因此只有管理員可以邀請。請選擇一個設定來修復。",
   "settingsApiKeys.approvedOrigins": "已核准的來源",
   "settingsApiKeys.originsHint":
     "每行填寫一個確切的 HTTPS 來源。留空會封鎖轉送。允許本機 HTTP。",
@@ -66,6 +69,24 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "已超出時限",
   "agent.failureReason.response": "沒有可用的結果",
   "agent.closed": "已關閉",
+  "approvals.noApprovals": "無需核准",
+  "approvals.noApprovalsDescription":
+    "在此應用程式的聊天中，以及你從外部連接的代理中，不經詢問即可執行動作。已鎖定的動作仍會詢問；若動作要求，外部代理仍需經過審查頁面。",
+  "approvals.actionsTitle": "可能詢問的動作",
+  "approvals.actionsDescription":
+    "選擇哪些動作在此應用程式的聊天中執行前詢問。你從外部連接的代理（例如 Claude Code）仍會詢問，除非已開啟「無需核准」。",
+  "approvals.ask": "詢問",
+  "approvals.dontAsk": "不詢問",
+  "approvals.someCalls": "部分呼叫時詢問",
+  "approvals.locked": "已鎖定",
+  "approvals.lockedReason":
+    "此應用程式不允許關閉此項。每當此動作需要核准時都會詢問。",
+  "approvals.coveredByNoApprovals": "「無需核准」開啟期間不詢問。",
+  "approvals.saveError": "無法儲存此選擇。請再試一次。",
+  "approvals.loadError": "無法載入動作。",
+  "approvals.retry": "重試",
+  "approvals.empty": "此應用程式中沒有需要核准的動作。",
+  "approvals.askLabel": "執行 {{action}} 前詢問",
   "approval.alwaysAllow": "一律允許",
   "approval.alwaysAllowHint": "核准並一律允許這個完全相同的命令",
   "approval.alwaysAllowAction": "一律允許此動作",
@@ -236,6 +257,7 @@ const messages: ToolkitAgentChatTranslation = {
     "使用 Builder.io（免費）或設定自己的相容 S3 物件儲存空間。",
   "onboarding.fileStorage.reconnectBuilder": "使用 Builder.io",
   "onboarding.fileStorage.custom": "使用自訂金鑰",
+  "onboarding.fileStorage.setUp": "設定儲存空間",
   "onboarding.fileStorage.customDescription":
     "設定具有穩定公開 URL 的相容 S3 儲存桶。",
   "onboarding.capability.voiceInput.label": "語音輸入",
@@ -279,6 +301,10 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "代理",
   "common.you": "你",
   "agentPanel.mode": "模式",
+  "agentPanel.hostChatFailed": "無法傳送到聊天。請再試一次。",
+  "agentPanel.hostChatDraft": "此聊天無法保留草稿。請在聊天中輸入你的請求。",
+  "agentPanel.hostChatAttachments": "此聊天無法接收這些附件。",
+  "agentPanel.hostChatTextOnly": "僅傳送了文字。此聊天無法接收附件。",
   "agentPanel.uiMode": "介面",
   "agentPanel.keyScope": "金鑰範圍",
   "agentPanel.personalKeyScope": "個人",
@@ -577,6 +603,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "已連線的代理",
   "mentions.sections.files": "檔案",
   "mentions.sections.other": "其他",
+  "mentions.keyHintClose": "esc 關閉",
+  "mentions.keyHintMove": "↑↓ 移動",
+  "mentions.keyHintPick": "↵ 標記",
   "mentions.skills": "技能",
   "mentions.typeToSearch": "輸入以搜尋...",
   "pastedText.characters": "{{formattedCount}} 個字元",
@@ -1224,6 +1253,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "正在建立分支...",
   "recovery.newChatHint":
     "如果重試後仍出現相同錯誤，請開始新的聊天工作階段，並從已完成的變更繼續。",
+  "recovery.peerEndpointBlocked": "與其他代理的連線遭到封鎖",
+  "recovery.peerEndpointBlockedHint":
+    "網路原則封鎖了為其他代理設定的位址。工作區管理員可以檢查此連線。",
+  "recovery.timeoutHistory": "逾時記錄",
   "recovery.backgroundTimeout":
     "上一次代理背景執行在完成前達到時間限制。部分工作已保留；請繼續或重試以從這裡接續。",
   "recovery.noProgress":
@@ -2615,6 +2648,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "開啟設定選單",
   "settingsShell.page.apiKeys": "API 金鑰",
   "settingsShell.page.appGeneral": "一般",
+  "settingsShell.page.approvals": "核准",
   "settingsShell.page.apps": "應用程式",
   "settingsShell.page.audit": "稽核記錄",
   "settingsShell.page.auth": "驗證",
@@ -3288,6 +3322,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "顯示前面的 {{count}} 行",
   "toolCells.showMoreLines": "再顯示 {{count}} 行",
   "toolCells.partial": "部分",
+  "toolCells.callPeer": "呼叫 {{agent}}",
+  "toolCells.notRun": "未執行",
   "toolCells.timedOut": "已逾時",
   "toolCells.exitCode": "結束代碼 {{code}}",
   "toolCells.copyOutput": "複製輸出",
@@ -3800,7 +3836,6 @@ const messages: ToolkitAgentChatTranslation = {
   "connectAgent.copiedToast":
     "已複製提示詞 — 貼到 Claude、ChatGPT、Codex 或你的代理程式中",
   "connectAgent.pillAriaLabel": "複製提示詞以將此應用程式連線到你的代理程式",
-  "approvalsTab.noApprovals": "無需核准",
   "approvalsTab.askBeforeRowChanges": "代理程式變更資料列前先詢問",
   "approvalsTab.askBeforeRowChangesDescription":
     "代理程式在變更集合中的資料列之前會先詢問你。",

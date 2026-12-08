@@ -46,6 +46,7 @@ export default defineAction({
     environmentId: z.string(),
     semanticLayerBaseUrl: z.string(),
   }),
+  mcpTool: false,
   run: async (input, ctx) => {
     const admin = await requireAnalyticsAdminContext({
       userEmail: getRequestUserEmail() || ctx?.userEmail,

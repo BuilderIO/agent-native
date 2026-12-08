@@ -46,6 +46,7 @@ const UNRELATED = [
   "get-agentkit-capabilities",
   "get-localization-preference",
   "get-native-shader-approvals",
+  "get-nav-preferences",
   "get-user-profile",
   "get-view-settings",
   "list-design-native-assets",
@@ -248,5 +249,25 @@ describe("design sync invalidation", () => {
     expect(
       shouldInvalidateDesignQueryForSync({ queryKey: ["designs"] }, [fileSave]),
     ).toBe(false);
+  });
+
+  it("refetches only the spotlight read for spotlight actions", () => {
+    const events = [
+      {
+        source: "action",
+        key: "respond-design-spotlight",
+        resourceType: "design",
+        resourceId: "d1",
+        requestSource: "tab-b",
+      },
+    ];
+    expect(
+      shouldInvalidateDesignQueryForSync(query("get-design-spotlight"), events),
+    ).toBe(true);
+    for (const name of ["get-design", "list-designs", "get-view-settings"]) {
+      expect(shouldInvalidateDesignQueryForSync(query(name), events)).toBe(
+        false,
+      );
+    }
   });
 });

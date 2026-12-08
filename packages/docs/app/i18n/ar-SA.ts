@@ -619,10 +619,12 @@ const arSA = {
     },
   },
   templatesPage: {
+    previewBadge: "معاينة",
     title: "تطبيقات الوكيل الأصلية مفتوحة المصدر التي تمتلكها",
     eyebrow: "ابدأ من app جاهز ودع الوكيل يطوره.",
     body: "يمكنك تخصيص كل شيء.",
     firstPartyTitle: "من إنشاء Agent-Native",
+    viewLegacyApps: "عرض التطبيقات القديمة",
     community: "تريد تطبيقا فارغا؟ ابدأ من الصفر مع دليل إطار العمل.",
     createYourOwn: "ابدأ من الصفر",
     communityTitle: "تطبيقات المجتمع",

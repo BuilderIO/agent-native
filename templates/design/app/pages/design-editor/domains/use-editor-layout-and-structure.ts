@@ -1,4 +1,5 @@
 import { openAgentSidebar } from "@agent-native/toolkit/app/shared";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { type CanvasFrameGeometry } from "@shared/canvas-frames";
 import {
   buildCodeLayerProjection,
@@ -8,7 +9,6 @@ import type { SourceNodeProvenance } from "@shared/preview-source-provenance";
 import { getResponsiveBreakpointHeightPx } from "@shared/responsive-frame-layout";
 import { sourceContentHash } from "@shared/source-workspace";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
-import { toast } from "sonner";
 
 import type { CanvasAgentPreset } from "@/components/design/CanvasContextMenu";
 import { trace } from "@/components/design/design-trace";
@@ -68,7 +68,8 @@ import { runDistributeSelection } from "../commands/distribute-selection";
 import { collectLiveSizeHints } from "../commands/frame-selection";
 import { runRemoveAutoLayout } from "../commands/remove-auto-layout";
 import { runSuggestAutoLayout } from "../commands/suggest-auto-layout";
-import { runTidyUp } from "../commands/tidy-up";
+import { runTidyUp, tidyUpAvailable } from "../commands/tidy-up";
+import { runToggleAbsolutePosition } from "../commands/toggle-absolute-position";
 import {
   BOARD_SURFACE_SIZE,
   DESIGN_EDITOR_DEBUG_LOGS,
@@ -221,8 +222,12 @@ export function useEditorLayoutAndStructure({
     boardFileId,
     overviewScreens,
   } = editorFilesAndSaving;
-  const { handleGeometryCommit, activeFile, activeCanvasSourceType } =
-    editorActiveScreenAndGeometry;
+  const {
+    handleGeometryCommit,
+    activeFile,
+    activeCanvasSourceType,
+    exportCanvasFrameGeometryById,
+  } = editorActiveScreenAndGeometry;
   const { getScreenContent, sendRuntimeLayerMoveSemanticHandoff } =
     editorCanvasAndScreens;
   const { activeCodeLayerProjection, canEditLiveScreen } =
@@ -539,6 +544,7 @@ export function useEditorLayoutAndStructure({
           getFreshActiveContent,
           handleGeometryCommit,
           measureSelection: measureAlignSelection,
+          overviewScreenGeometryById: exportCanvasFrameGeometryById,
           overviewScreens,
           overviewSelectedScreenIds,
           selectedElement,
@@ -555,6 +561,7 @@ export function useEditorLayoutAndStructure({
       boardFrameGeometry,
       canEditDesign,
       commitNodePositions,
+      exportCanvasFrameGeometryById,
       getActiveFileSelectedNodeIds,
       getFreshActiveContent,
       handleGeometryCommit,
@@ -570,6 +577,33 @@ export function useEditorLayoutAndStructure({
   const alignAvailability = useMemo(
     () =>
       alignSelectionAvailability({
+        canEditDesign,
+        fileIds: files.map((file) => file.id),
+        measureSelection: measureAlignSelection,
+        overviewSelectedScreenIds,
+        resolveNodesById: () =>
+          new Map(
+            activeCodeLayerProjection.nodes.map((node) => [node.id, node]),
+          ),
+        selectedElement,
+        selectedLayerIds: selectedLayerIdsState,
+        viewMode,
+      }),
+    [
+      activeCodeLayerProjection,
+      canEditDesign,
+      files,
+      measureAlignSelection,
+      overviewSelectedScreenIds,
+      selectedElement,
+      selectedLayerIdsState,
+      viewMode,
+    ],
+  );
+
+  const canTidyUp = useMemo(
+    () =>
+      tidyUpAvailable({
         canEditDesign,
         fileIds: files.map((file) => file.id),
         measureSelection: measureAlignSelection,
@@ -617,6 +651,7 @@ export function useEditorLayoutAndStructure({
           getFreshActiveContent,
           handleGeometryCommit,
           measureSelection: measureAlignSelection,
+          overviewScreenGeometryById: exportCanvasFrameGeometryById,
           overviewScreens,
           overviewSelectedScreenIds,
           selectedElement,
@@ -633,6 +668,7 @@ export function useEditorLayoutAndStructure({
       boardFrameGeometry,
       canEditDesign,
       commitNodePositions,
+      exportCanvasFrameGeometryById,
       getActiveFileSelectedNodeIds,
       getFreshActiveContent,
       handleGeometryCommit,
@@ -676,6 +712,42 @@ export function useEditorLayoutAndStructure({
       );
     },
     [overviewScreens],
+  );
+
+  const handleToggleAbsolutePosition = useCallback(
+    (absolute: boolean) => {
+      if (
+        selectionIncludesLockedLayer(
+          selectedLayerIdsState,
+          effectiveCodeLayerStateRef.current.lockedIds,
+        )
+      )
+        return;
+      runToggleAbsolutePosition(
+        {
+          activeFile,
+          canEditDesign,
+          commitNodePositions,
+          getActiveFileSelectedNodeIds,
+          getFreshActiveContent,
+          liveElementForNode,
+          selectedElement,
+          t,
+        },
+        absolute,
+      );
+    },
+    [
+      activeFile,
+      canEditDesign,
+      commitNodePositions,
+      getActiveFileSelectedNodeIds,
+      getFreshActiveContent,
+      liveElementForNode,
+      selectedElement,
+      selectedLayerIdsState,
+      t,
+    ],
   );
 
   const handleTidyUp = useCallback(() => {
@@ -808,7 +880,10 @@ export function useEditorLayoutAndStructure({
       !currentContent ||
       sourceContentHash(currentContent) !== preview.contentHash
     ) {
-      toast.error(t("designEditor.autoLayoutSuggestion.stale"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.autoLayoutSuggestion.stale"),
+      });
       setAutoLayoutSuggestionPreview(null);
       return;
     }
@@ -831,7 +906,10 @@ export function useEditorLayoutAndStructure({
       codeLayerSourceForScreen(preview.screenId),
     );
     if (result.status !== "applied") {
-      toast.error(t("designEditor.autoLayoutSuggestion.stale"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.autoLayoutSuggestion.stale"),
+      });
       setAutoLayoutSuggestionPreview(null);
       return;
     }
@@ -1243,7 +1321,10 @@ export function useEditorLayoutAndStructure({
           transactionId,
         );
         cancelPendingStructureVerification("conflict");
-        toast.error(t("designEditor.pendingVisualStyles.conflictToast"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.pendingVisualStyles.conflictToast"),
+        });
         return false;
       }
       if (DESIGN_EDITOR_DEBUG_LOGS) {
@@ -1277,15 +1358,21 @@ export function useEditorLayoutAndStructure({
               : current,
           );
         }
-        toast.error(t("designEditor.toasts.layerMoveFailed"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.layerMoveFailed"),
+          timeout: 4000,
         });
         return Boolean(
           recovery.rollbackRequest ||
           recovery.sourceDeleteRequest?.cancelRequested,
         );
       }
-      toast.error(t("designEditor.toasts.layerMoveFailed"), { duration: 4000 });
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
+      });
       return false;
     },
     [
@@ -1512,8 +1599,10 @@ export function useEditorLayoutAndStructure({
           request.transactionId,
         );
         if (request.rollbackSelector) {
-          toast.error(t("designEditor.toasts.layerMoveFailed"), {
-            duration: 4000,
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.layerMoveFailed"),
+            timeout: 4000,
           });
         }
         return;
@@ -1550,8 +1639,10 @@ export function useEditorLayoutAndStructure({
         console.warn("[design] runtime structure delete rejected", details);
       }
       if (details.reason !== "cancelled") {
-        toast.error(t("designEditor.toasts.layerMoveFailed"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.layerMoveFailed"),
+          timeout: 4000,
         });
       }
     },
@@ -1613,6 +1704,8 @@ export function useEditorLayoutAndStructure({
     alignAvailability,
     handleDistributeSelection,
     handleTidyUp,
+    handleToggleAbsolutePosition,
+    canTidyUp,
     canSuggestAutoLayout,
     handleSuggestAutoLayout,
     handleApplyAutoLayoutSuggestion,

@@ -51,7 +51,6 @@ This is a pnpm monorepo. Workspaces are defined in `pnpm-workspace.yaml`.
 | ------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `core`              | Core framework library (`@agent-native/core`) -- CLI, server plugins, agent tools, Vite plugin                      |
 | `code-agents-ui`    | Reusable React UI for Agent-Native Code surfaces                                                                    |
-| `desktop-app`       | Electron desktop app                                                                                                |
 | `dispatch`          | Workspace control plane -- vault, integrations, destinations, scheduled jobs, and cross-app delegation as a drop-in |
 | `docs`              | Documentation site                                                                                                  |
 | `embedding`         | Embed Agent-Native apps, pickers, and agents inside other apps                                                      |

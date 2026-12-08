@@ -612,10 +612,12 @@ const jaJP = {
     },
   },
   templatesPage: {
+    previewBadge: "プレビュー",
     title: "あなたが所有するオープンソースのエージェントネイティブ アプリ",
     eyebrow: "動く app から始め、agent に進化させます。",
     body: "すべてをカスタマイズできます。",
     firstPartyTitle: "Agent-Native が作成",
+    viewLegacyApps: "旧アプリを表示",
     community:
       "空のアプリから始めたい場合は、フレームワークガイドでゼロから始められます。",
     createYourOwn: "ゼロから始める",

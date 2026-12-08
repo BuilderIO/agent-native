@@ -334,6 +334,13 @@ vi.mock("./database-cell-comments", async (importOriginal) => ({
     );
     return null;
   },
+  DatabaseCellCommentButtons: ({ item }: { item: ContentDatabaseItem }) => {
+    cellRendersByItemId.set(
+      item.id,
+      (cellRendersByItemId.get(item.id) ?? 0) + 1,
+    );
+    return null;
+  },
 }));
 
 const pageSurfaces = vi.hoisted(() => ({

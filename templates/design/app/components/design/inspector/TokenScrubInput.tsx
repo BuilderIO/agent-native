@@ -1,40 +1,32 @@
 import { useT } from "@agent-native/core/client/i18n";
-import type { ScrubInputApi } from "@agent-native/toolkit/design-tweaks";
+import {
+  PropertyTokenCombobox,
+  type PropertyTokenCreateFormApi,
+  type PropertyTokenOptionGroup,
+} from "@agent-native/toolkit/ui/base-ui/property-token-combobox";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { DesignTokenType } from "@shared/design-token-types";
-import { IconChevronDown, IconUnlink } from "@tabler/icons-react";
-import {
-  useEffect,
-  useId,
-  useMemo,
-  useRef,
-  useState,
-  type KeyboardEvent,
-  type ReactNode,
-} from "react";
-
-import {
-  designMenuContentClass,
-  designMenuItemClass,
-  designMenuLabelClass,
-} from "@/components/ui/menu-classes";
-import {
-  Popover,
-  PopoverAnchor,
-  PopoverContent,
-} from "@/components/ui/popover";
-import { cn } from "@/lib/utils";
+import { useMemo, type ReactNode } from "react";
 
 import { useDesignTokenSource } from "../edit-panel/design-color-tokens";
+import { useInspectorEdit } from "../edit-panel/inspector-edit-context";
+import type { UndoableEdit } from "../edit-panel/style-change-types";
 import { ScrubInput, type ScrubInputProps } from "./ScrubInput";
 import {
   boundTokenVar,
   buildTokenFieldGroups,
+  createdTokenName,
+  createdTokenValue,
   isNumericDraft,
   resolveTokenValue,
   tokenFieldName,
-  tokenGroupShowsTier,
+  tokenLibraries,
+  tokenLibraryName,
+  tokenOptionMatchesDraft,
   type TokenFieldGroup,
+  type TokenLibrary,
 } from "./token-field-options";
+import { TokenCreateForm, type TokenWrites } from "./TokenCreateForm";
 
 export interface TokenFieldExtraItem {
   key: string;
@@ -58,24 +50,9 @@ export interface TokenFieldBinding {
   onBind: (cssVar: string, resolved: string) => void;
   onDetach: (resolved: string | null) => void;
   extraGroups?: TokenFieldExtraGroup[];
-}
-
-type Row =
-  | { kind: "detach"; id: string }
-  | {
-      kind: "token";
-      id: string;
-      cssVar: string;
-      name: string;
-      value: string;
-      resolved: string;
-    }
-  | { kind: "extra"; id: string; item: TokenFieldExtraItem };
-
-interface Section {
-  key: string;
-  label?: string | undefined;
-  rows: Row[];
+  leadingRows?: TokenFieldExtraItem[];
+  property?: string;
+  mixedTokens?: boolean;
 }
 
 const TYPE_LABEL_KEY: Partial<Record<DesignTokenType, string>> = {
@@ -92,6 +69,8 @@ const TYPE_LABEL_KEY: Partial<Record<DesignTokenType, string>> = {
   shadow: "designEditor.tokens.types.shadow",
   opacity: "designEditor.tokens.types.opacity",
 };
+
+const TOKEN_UNDO_TOAST = "token-undo";
 
 export interface TokenMenuGroup {
   key: string;
@@ -112,8 +91,8 @@ export function useTokenFieldMenu(
       tokens && binding ? buildTokenFieldGroups(tokens, binding.accepts) : [];
     const byVar = new Map((tokens ?? []).map((token) => [token.cssVar, token]));
     const menuGroups: TokenMenuGroup[] = groups.map((group) => ({
-      key: `${group.type}:${group.tier}`,
-      label: groups.length > 1 ? tokenGroupLabel(t, group, groups) : undefined,
+      key: `${group.library.key}:${group.type}:${group.tier}`,
+      label: groups.length > 1 ? tokenGroupLabel(t, group) : undefined,
       options: group.options,
     }));
     return {
@@ -129,20 +108,64 @@ export function useTokenFieldMenu(
   }, [tokens, binding, boundVar, source, t]);
 }
 
+function tokenTypeLabel(t: ReturnType<typeof useT>, type: DesignTokenType) {
+  const key = TYPE_LABEL_KEY[type];
+  return key ? t(key) : type;
+}
+
 function tokenGroupLabel(
   t: ReturnType<typeof useT>,
   group: TokenFieldGroup,
-  groups: readonly TokenFieldGroup[],
 ): string {
-  const key = TYPE_LABEL_KEY[group.type];
-  const label = key ? t(key) : group.type;
-  return tokenGroupShowsTier(group, groups)
-    ? t("designEditor.tokens.field.primitives", { group: label })
-    : label;
+  const type = tokenTypeLabel(t, group.type);
+  return t("designEditor.tokens.field.heading", {
+    library: tokenLibraryName(t, group.library),
+    group:
+      group.tier === "primitive"
+        ? t("designEditor.tokens.field.primitives", { group: type })
+        : type,
+  });
 }
 
-function rowAt(rows: readonly Row[], index: number): Row | undefined {
-  return index >= 0 && index < rows.length ? rows[index] : undefined;
+export function showTokenUndoToast(
+  t: ReturnType<typeof useT>,
+  {
+    title,
+    description,
+    edit,
+    afterUndo,
+  }: {
+    title: string;
+    description?: string;
+    edit: UndoableEdit | null;
+    afterUndo?: () => void;
+  },
+) {
+  toast.add({
+    id: TOKEN_UNDO_TOAST,
+    title,
+    ...(description ? { description } : {}),
+    ...(edit
+      ? {
+          actionProps: {
+            children: t("designEditor.tokens.field.undo"),
+            onClick: () => {
+              toast.close(TOKEN_UNDO_TOAST);
+              if (edit.undo()) afterUndo?.();
+            },
+          },
+        }
+      : {}),
+  });
+}
+
+export function useTrackUndoableEdit() {
+  const inspector = useInspectorEdit();
+  return (edit: () => void): UndoableEdit | null => {
+    if (inspector.trackUndoableEdit) return inspector.trackUndoableEdit(edit);
+    edit();
+    return null;
+  };
 }
 
 export function TokenScrubInput({
@@ -178,407 +201,331 @@ function TokenCombobox({
 }) {
   const t = useT();
   const source = useDesignTokenSource();
-  const listId = useId();
-  const apiRef = useRef<ScrubInputApi | null>(null);
-  const anchorRef = useRef<HTMLDivElement>(null);
-  const editedRef = useRef(false);
-  const refocusRef = useRef(false);
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const [active, setActive] = useState(0);
-
-  const boundVar = props.mixed ? null : boundTokenVar(binding.authored);
+  const inspector = useInspectorEdit();
+  const mixedTokens = Boolean(binding.mixedTokens);
+  const mixed = Boolean(props.mixed) || mixedTokens;
+  const boundVar = mixed ? null : boundTokenVar(binding.authored);
   const boundName = boundVar ? tokenFieldName(boundVar) : null;
   const tokens =
     source?.tokens.status === "ready" ? source.tokens.tokens : undefined;
+  const byVar = useMemo(
+    () => new Map((tokens ?? []).map((token) => [token.cssVar, token])),
+    [tokens],
+  );
   const boundResolved = useMemo(
     () =>
-      boundVar && tokens
-        ? resolveTokenValue(
-            `var(${boundVar})`,
-            new Map(tokens.map((token) => [token.cssVar, token])),
-          )
-        : null,
-    [boundVar, tokens],
+      boundVar && tokens ? resolveTokenValue(`var(${boundVar})`, byVar) : null,
+    [boundVar, tokens, byVar],
   );
+  const libraries = useMemo(() => tokenLibraries(tokens ?? []), [tokens]);
+  const propertyName = props.ariaLabel ?? props.label;
+  const createType =
+    binding.accepts.length > 0 ? binding.accepts[0] : undefined;
 
-  const sections = useMemo<Section[]>(() => {
-    const groups: TokenFieldGroup[] = tokens
-      ? buildTokenFieldGroups(tokens, binding.accepts, query, props.unit)
-      : [];
-    const withTokens: Section[] = groups.map((group) => ({
-      key: `${group.type}:${group.tier}`,
-      label: tokenGroupLabel(t, group, groups),
-      rows: group.options.map((option) => ({
-        kind: "token" as const,
-        id: `${listId}-${option.cssVar}`,
-        ...option,
-      })),
-    }));
-    const hasTokens = withTokens.length > 0;
-    const extra: Section[] = query
-      ? []
-      : (binding.extraGroups ?? [])
-          .filter((group) => group.show !== "empty" || !hasTokens)
-          .map((group) => ({
-            key: group.key,
-            label: group.label,
-            rows: group.items.map((item) => ({
-              kind: "extra" as const,
-              id: `${listId}-${group.key}-${item.key}`,
-              item,
-            })),
-          }));
-    const detach: Section[] =
-      boundVar && !query
-        ? [
-            {
-              key: "detach",
-              rows: [{ kind: "detach", id: `${listId}-detach` }],
-            },
-          ]
-        : [];
-    const labelled = [...withTokens, ...extra];
-    const showHeadings = labelled.length > 1;
-    return [
-      ...detach,
-      ...labelled.map((section) =>
-        showHeadings ? section : { ...section, label: undefined },
-      ),
-    ];
-  }, [
-    tokens,
-    binding.accepts,
-    props.unit,
-    binding.extraGroups,
-    query,
-    boundVar,
-    listId,
-    t,
-  ]);
+  const track = useTrackUndoableEdit();
 
-  const rows = useMemo(
-    () => sections.flatMap((section) => section.rows),
-    [sections],
-  );
-  const activeIndex = rows.length ? Math.min(active, rows.length - 1) : -1;
-  const activeRow = rowAt(rows, activeIndex);
-  const activeRowId = open ? activeRow?.id : undefined;
-  useEffect(() => {
-    if (!activeRowId) return;
-    document.getElementById(activeRowId)?.scrollIntoView({ block: "nearest" });
-  }, [activeRowId]);
-
-  const openList = () => {
-    source?.request();
-    const current = boundVar
-      ? rows.findIndex((row) => row.kind === "token" && row.cssVar === boundVar)
-      : -1;
-    setActive(current >= 0 ? current : 0);
-    setOpen(true);
-  };
-
-  const closeList = () => {
-    setOpen(false);
-    setQuery("");
-  };
-
-  const finish = () => {
-    apiRef.current?.resetDraft();
-    closeList();
-    editedRef.current = false;
-    apiRef.current?.blur();
-  };
-
-  useEffect(() => {
-    if (!refocusRef.current) return;
-    refocusRef.current = false;
-    apiRef.current?.focus();
-  }, [binding.authored]);
-
-  const pick = (index: number) => {
-    const row = rowAt(rows, index);
-    if (!row) return;
-    finish();
-    if (row.kind === "detach") {
-      refocusRef.current = true;
-      binding.onDetach(boundResolved);
-    } else if (row.kind === "token") {
-      if (row.cssVar === boundVar) {
-        apiRef.current?.focus();
-        return;
-      }
-      refocusRef.current = true;
-      binding.onBind(row.cssVar, row.resolved);
-    } else if (!row.item.disabled) {
-      if (row.item.active) {
-        apiRef.current?.focus();
-        return;
-      }
-      refocusRef.current = true;
-      row.item.onSelect();
+  const detach = () => {
+    const name = boundName;
+    const edit = track(() => binding.onDetach(boundResolved));
+    if (name) {
+      showTokenUndoToast(t, {
+        title: t("designEditor.tokens.field.detached", { name }),
+        edit,
+      });
     }
   };
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    const plain = !event.metaKey && !event.ctrlKey && !event.shiftKey;
-    if (!open) {
-      const listHasSomethingToShow =
-        rows.length > 0 || source?.tokens.status === "error";
-      if (event.key === "ArrowDown" && plain && listHasSomethingToShow) {
-        event.preventDefault();
-        openList();
-        return true;
-      }
-      if (
-        (event.key === "Backspace" || event.key === "Delete") &&
-        boundVar &&
-        !editedRef.current
-      ) {
-        event.preventDefault();
-        finish();
-        refocusRef.current = true;
-        binding.onDetach(boundResolved);
-        return true;
-      }
-      return false;
-    }
-    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      if (!rows.length) {
-        closeList();
-        return false;
-      }
-      event.preventDefault();
-      const step = event.key === "ArrowDown" ? 1 : rows.length - 1;
-      setActive((activeIndex + step) % rows.length);
-      return true;
-    }
-    if (event.key === "Enter" && activeIndex >= 0) {
-      event.preventDefault();
-      pick(activeIndex);
-      return true;
-    }
-    if (
-      (event.key === "Backspace" || event.key === "Delete") &&
-      boundVar &&
-      !editedRef.current
-    ) {
-      event.preventDefault();
-      pick(0);
-      return true;
-    }
-    if (
-      event.key === "Escape" ||
-      event.key === "Tab" ||
-      event.key === "Enter"
-    ) {
-      closeList();
-    }
-    return false;
-  };
-
-  const handleDraftChange = (draft: string) => {
-    editedRef.current = true;
-    if (isNumericDraft(draft)) {
-      closeList();
+  const detachEachLayer = () => {
+    const property = binding.property;
+    const commit = inspector.commitByTarget;
+    if (!property || !commit) return;
+    const patches = inspector.targets.map((target) => {
+      const cssVar = boundTokenVar(target.elementInfo.inlineStyles?.[property]);
+      const resolved = cssVar
+        ? resolveTokenValue(`var(${cssVar})`, byVar)
+        : null;
+      return {
+        fileId: target.fileId,
+        layerId: target.layerId,
+        styles: resolved ? { [property]: resolved } : null,
+      };
+    });
+    if (patches.some((patch) => patch.styles === null)) {
+      toast.add({
+        type: "error",
+        title: t("designEditor.tokens.field.detachFailed"),
+      });
       return;
     }
-    source?.request();
-    setQuery(draft);
-    setActive(0);
-    setOpen(true);
+    const outcome = { applied: false };
+    const edit = track(() => {
+      outcome.applied = commit(
+        patches.map((patch) => ({ ...patch, styles: patch.styles ?? {} })),
+      );
+    });
+    if (!outcome.applied) {
+      toast.add({
+        type: "error",
+        title: t("designEditor.tokens.field.detachFailed"),
+      });
+      return;
+    }
+    showTokenUndoToast(t, {
+      title: t("designEditor.tokens.field.detachedFromLayers", {
+        property: propertyName.toLowerCase(),
+        count: String(patches.length),
+      }),
+      edit,
+    });
   };
 
-  const bound = boundName !== null;
+  const createToken = async (
+    {
+      name,
+      value,
+      library,
+    }: {
+      name: string;
+      value: string;
+      library: TokenLibrary;
+    },
+    writes: TokenWrites,
+  ) => {
+    if (!source || !createType) return;
+    const cssVar = `--${name}`;
+    const designId = source.designId;
+    const result = (await writes.apply({
+      designId,
+      edits: [
+        {
+          cssVar,
+          value,
+          type: createType,
+          ...(library.source ? { source: library.source } : {}),
+        },
+      ],
+    })) as { resolvedCssVars?: Record<string, string> } | undefined;
+    if (result?.resolvedCssVars) {
+      inspector.onTokensApplied?.(result.resolvedCssVars);
+    }
+    const edit = track(() => binding.onBind(cssVar, value));
+    showTokenUndoToast(t, {
+      title: t("designEditor.tokens.field.created", { name }),
+      description: t("designEditor.tokens.field.createdIn", {
+        library: tokenLibraryName(t, library),
+        property: propertyName,
+      }),
+      edit,
+      afterUndo: () => {
+        writes
+          .remove({ designId, cssVar, force: true })
+          .catch((error: unknown) =>
+            toast.add({
+              type: "error",
+              title: t("designEditor.tokens.deleteFailed", {
+                message: error instanceof Error ? error.message : String(error),
+              }),
+            }),
+          );
+      },
+    });
+  };
+
+  const defaultLibrary = (groups: readonly TokenFieldGroup[]) =>
+    groups.find(
+      (group) => group.type === createType && group.library.kind !== "file",
+    )?.library ??
+    groups.find((group) => group.type === createType)?.library ??
+    libraries.find((library) => library.kind !== "file") ??
+    libraries[0];
+
+  const groupsFor = (query: string): PropertyTokenOptionGroup[] => {
+    const tokenGroups: TokenFieldGroup[] = tokens
+      ? buildTokenFieldGroups(tokens, binding.accepts, query, props.unit)
+      : [];
+    const numeric = query.trim() !== "" && isNumericDraft(query);
+    const toOption = (option: TokenFieldGroup["options"][number]) => ({
+      id: option.name,
+      label: option.name,
+      detail: option.value,
+      selected: option.cssVar === boundVar,
+      onSelect: () => binding.onBind(option.cssVar, option.resolved),
+    });
+    const exact = numeric
+      ? tokenGroups.flatMap((group) =>
+          group.options.filter((option) =>
+            tokenOptionMatchesDraft(option, query),
+          ),
+        )
+      : [];
+    const exactVars = new Set(exact.map((option) => option.cssVar));
+    const withTokens: PropertyTokenOptionGroup[] = tokenGroups
+      .map((group) => ({
+        id: `${group.library.key}:${group.type}:${group.tier}`,
+        label: tokenGroupLabel(t, group),
+        options: group.options
+          .filter((option) => !exactVars.has(option.cssVar))
+          .map(toOption),
+      }))
+      .filter((group) => group.options.length > 0);
+    const extra = query
+      ? []
+      : (binding.extraGroups ?? [])
+          .filter((group) => group.show !== "empty" || withTokens.length === 0)
+          .map((group) => ({
+            id: group.key,
+            label: group.label,
+            options: group.items.map((item) => ({
+              id: `${group.key}-${item.key}`,
+              label: item.label,
+              icon: item.icon,
+              selected: Boolean(item.active),
+              ...(item.disabled !== undefined && { disabled: item.disabled }),
+              onSelect: item.onSelect,
+            })),
+          }));
+    return [
+      ...(exact.length > 0
+        ? [
+            {
+              id: "matches-draft",
+              matchesDraft: true,
+              options: exact.map(toOption),
+            },
+          ]
+        : []),
+      ...withTokens,
+      ...extra,
+    ];
+  };
+
+  const draftRows = (query: string) => {
+    const typed = query.trim();
+    if (!typed || !isNumericDraft(typed)) return null;
+    const value =
+      createType && tokens && Number.isFinite(Number(typed))
+        ? createdTokenValue(createType, typed, props.unit)
+        : null;
+    return {
+      use: t("designEditor.tokens.field.use", { value: typed }),
+      ...(value && createType && libraries.length > 0
+        ? {
+            create: {
+              label: t("designEditor.tokens.field.createFrom", {
+                value: typed,
+              }),
+              form: (api: PropertyTokenCreateFormApi) => (
+                <TokenCreateForm
+                  type={createType}
+                  initialName={createdTokenName(createType, typed)}
+                  value={value}
+                  libraries={libraries}
+                  defaultLibrary={defaultLibrary(
+                    tokens
+                      ? buildTokenFieldGroups(
+                          tokens,
+                          binding.accepts,
+                          "",
+                          props.unit,
+                        )
+                      : [],
+                  )}
+                  taken={
+                    new Set(
+                      (tokens ?? []).map((token) =>
+                        tokenFieldName(token.cssVar),
+                      ),
+                    )
+                  }
+                  onCancel={api.cancel}
+                  onCreate={async (name, library, writes) => {
+                    await createToken({ name, value, library }, writes);
+                    api.done();
+                  }}
+                />
+              ),
+            },
+          }
+        : {}),
+    };
+  };
 
   return (
-    <Popover
-      open={open}
-      onOpenChange={(next) => {
-        if (!next) closeList();
+    <PropertyTokenCombobox
+      groups={groupsFor}
+      status={source?.tokens.status ?? "ready"}
+      bound={boundName ? { label: boundName, detach } : null}
+      mixed={mixed}
+      mixedDetach={
+        mixedTokens && binding.property && inspector.commitByTarget
+          ? {
+              label: t("designEditor.tokens.field.detachFromLayers", {
+                count: String(inspector.targets.length),
+              }),
+              detach: detachEachLayer,
+            }
+          : null
+      }
+      leadingRows={(binding.leadingRows ?? []).map((item) => ({
+        id: item.key,
+        label: item.label,
+        icon: item.icon,
+        selected: Boolean(item.active),
+        ...(item.disabled !== undefined && { disabled: item.disabled }),
+        onSelect: item.onSelect,
+      }))}
+      draftRows={draftRows}
+      disabled={props.disabled ?? false}
+      onOpen={() => source?.request()}
+      refocusKey={binding.authored}
+      showChevron={showChevron}
+      chevronClassName={chevronClassName}
+      popupProps={{
+        "data-design-chrome-region": "right-panel",
+        "data-design-canvas-passthrough": "",
+      }}
+      labels={{
+        open: t("designEditor.tokens.field.open"),
+        detach: t("designEditor.tokens.field.detach"),
+        loading: t("designEditor.tokens.field.loading"),
+        error: t("editPanel.colorPicker.tokensFailed"),
+        empty: t("designEditor.tokens.field.empty"),
+        noMatches: (query) =>
+          t("designEditor.tokens.field.noMatches", {
+            label: propertyName,
+            query,
+          }),
+        search: t("designEditor.tokens.field.search"),
+        searchLabel: t("designEditor.tokens.field.searchLabel"),
       }}
     >
-      <PopoverAnchor asChild>
-        <div
-          ref={anchorRef}
-          className="min-w-0 w-full"
-          onFocusCapture={() => {
-            editedRef.current = false;
-            source?.request();
+      {(field) => (
+        <ScrubInput
+          {...props}
+          mixed={mixed}
+          {...(mixedTokens
+            ? { mixedLabel: t("designEditor.tokens.field.mixedTokens") }
+            : {})}
+          textValue={field.textValue ?? props.textValue}
+          apiRef={field.apiRef}
+          onInputKeyDown={(event) => {
+            field.onKeyDown(event);
+            return event.defaultPrevented;
           }}
-          onBlurCapture={(event) => {
-            const next = event.relatedTarget as Node | null;
-            if (!next || !anchorRef.current?.contains(next)) closeList();
-          }}
-        >
-          <ScrubInput
-            {...props}
-            textValue={bound ? boundName : props.textValue}
-            apiRef={apiRef}
-            onInputKeyDown={handleKeyDown}
-            onDraftChange={handleDraftChange}
-            inputAriaProps={{
-              role: "combobox",
-              "aria-expanded": open,
-              "aria-controls": open ? listId : undefined,
-              "aria-autocomplete": "list",
-              "aria-activedescendant": open ? activeRow?.id : undefined,
-            }}
-            className={cn(
-              props.className,
-              "rounded-md focus-within:ring-1 focus-within:ring-[var(--design-editor-accent-color)]",
-            )}
-            inputClassName={cn(
-              props.inputClassName,
-              "rounded-r-none border-r-0 focus-visible:ring-0",
-              bound && "truncate text-[var(--design-brand-ink)]",
-            )}
-            trailing={
-              showChevron ? (
-                <button
-                  type="button"
-                  tabIndex={-1}
-                  aria-label={t("designEditor.tokens.field.open")}
-                  aria-haspopup="listbox"
-                  aria-expanded={open}
-                  disabled={props.disabled}
-                  data-token-field-chevron=""
-                  onMouseDown={(event) => event.preventDefault()}
-                  onClick={() => {
-                    if (open) {
-                      closeList();
-                      return;
-                    }
-                    apiRef.current?.focus();
-                    openList();
-                  }}
-                  className={cn(
-                    "flex h-6 w-5 shrink-0 items-center justify-center rounded-r-md border border-l-0 border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] text-muted-foreground hover:text-foreground disabled:pointer-events-none disabled:opacity-50",
-                    chevronClassName,
-                  )}
-                >
-                  <IconChevronDown className="size-3" aria-hidden />
-                </button>
-              ) : null
-            }
-          />
-        </div>
-      </PopoverAnchor>
-      <PopoverContent
-        align="start"
-        sideOffset={4}
-        data-design-chrome-region="right-panel"
-        onOpenAutoFocus={(event) => event.preventDefault()}
-        onCloseAutoFocus={(event) => event.preventDefault()}
-        onInteractOutside={(event) => {
-          if (anchorRef.current?.contains(event.target as Node)) {
-            event.preventDefault();
+          onDraftChange={field.onDraftChange}
+          inputAriaProps={field.inputProps}
+          trailing={
+            field.suffix && props.trailing ? (
+              <>
+                {field.suffix}
+                {props.trailing}
+              </>
+            ) : (
+              (field.suffix ?? props.trailing)
+            )
           }
-        }}
-        className={cn(
-          designMenuContentClass,
-          "max-h-[min(var(--radix-popover-content-available-height),360px)] min-w-[200px] w-[var(--radix-popover-trigger-width)] overflow-y-auto",
-        )}
-      >
-        <div
-          id={listId}
-          role="listbox"
-          aria-label={t("designEditor.tokens.field.open")}
-        >
-          {rows.length === 0 ? (
-            <div className={cn(designMenuLabelClass, "text-muted-foreground")}>
-              {source?.tokens.status === "loading"
-                ? t("designEditor.tokens.field.loading")
-                : source?.tokens.status === "error"
-                  ? t("editPanel.colorPicker.tokensFailed")
-                  : query
-                    ? t("designEditor.tokens.noMatches")
-                    : t("designEditor.tokens.empty")}
-            </div>
-          ) : null}
-          {sections.map((section, sectionIndex) => (
-            <div key={section.key} role="group" aria-label={section.label}>
-              {!section.label && sectionIndex > 0 ? (
-                <div role="separator" className="-mx-1 my-1 h-px bg-border" />
-              ) : null}
-              {section.label ? (
-                <div
-                  role="presentation"
-                  className={cn(designMenuLabelClass, "text-muted-foreground")}
-                >
-                  {section.label}
-                </div>
-              ) : null}
-              {section.rows.map((row) => {
-                const index = rows.indexOf(row);
-                const highlighted = index === activeIndex;
-                const selected =
-                  row.kind === "token"
-                    ? row.cssVar === boundVar
-                    : row.kind === "extra"
-                      ? Boolean(row.item.active)
-                      : false;
-                const disabled = row.kind === "extra" && row.item.disabled;
-                return (
-                  <div
-                    key={row.id}
-                    id={row.id}
-                    role="option"
-                    aria-selected={selected}
-                    aria-disabled={disabled || undefined}
-                    data-highlighted={highlighted ? "" : undefined}
-                    data-token-field-option={
-                      row.kind === "token" ? row.name : row.kind
-                    }
-                    onPointerDown={(event) => {
-                      event.preventDefault();
-                      if (!disabled) pick(index);
-                    }}
-                    onPointerMove={() => {
-                      if (!highlighted) setActive(index);
-                    }}
-                    className={cn(
-                      designMenuItemClass,
-                      "relative flex cursor-default select-none items-center outline-none",
-                      disabled && "pointer-events-none opacity-50",
-                    )}
-                  >
-                    {row.kind === "detach" ? (
-                      <>
-                        <IconUnlink className="size-3.5 shrink-0" aria-hidden />
-                        <span className="min-w-0 flex-1 truncate">
-                          {t("designEditor.tokens.field.detach")}
-                        </span>
-                        <span className="text-muted-foreground">⌫</span>
-                      </>
-                    ) : row.kind === "token" ? (
-                      <>
-                        <span className="min-w-0 flex-1 truncate">
-                          {row.name}
-                        </span>
-                        <span className="shrink-0 tabular-nums text-muted-foreground">
-                          {row.value}
-                        </span>
-                      </>
-                    ) : (
-                      <>
-                        {row.item.icon ? (
-                          <span className="flex size-4 shrink-0 items-center justify-center text-muted-foreground">
-                            {row.item.icon}
-                          </span>
-                        ) : null}
-                        <span className="min-w-0 flex-1 truncate">
-                          {row.item.label}
-                        </span>
-                      </>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-      </PopoverContent>
-    </Popover>
+        />
+      )}
+    </PropertyTokenCombobox>
   );
 }

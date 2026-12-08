@@ -1,4 +1,5 @@
 // oracle-change: Annotate and the Draw tool were removed from Design, so their assertions are gone
+// oracle-change: the Frame and Shapes groups merged into one "frame" group
 import { describe, expect, it } from "vitest";
 
 import {
@@ -12,8 +13,8 @@ import {
 import type { DesignTool } from "./types";
 
 describe("getToolbarGroups", () => {
-  it("offers Move, Frame, Shapes, Text, Pen and Comment in Design, and in Annotate", () => {
-    const all = ["move", "frame", "shapes", "text", "pen", "comment"];
+  it("offers Move, Frame (with the shapes), Text, Pen and Comment in Design, and in Annotate", () => {
+    const all = ["move", "frame", "text", "pen", "comment"];
     expect(getToolbarGroups("edit", { canComment: true })).toEqual(all);
     expect(getToolbarGroups("comment", { canComment: true })).toEqual(all);
   });
@@ -22,7 +23,6 @@ describe("getToolbarGroups", () => {
     expect(getToolbarGroups("edit", { canComment: false })).toEqual([
       "move",
       "frame",
-      "shapes",
       "text",
       "pen",
     ]);
@@ -77,7 +77,7 @@ describe("getActiveShapeGroupTool", () => {
     "scale",
     "pen",
     "comment",
-  ] as DesignTool[])("does not claim %s for the Shapes group", (tool) => {
+  ] as DesignTool[])("does not claim %s for the shape tools", (tool) => {
     expect(getActiveShapeGroupTool(tool)).toBeNull();
     expect(isShapeTool(tool)).toBe(false);
   });

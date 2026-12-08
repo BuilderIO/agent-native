@@ -24,7 +24,9 @@
     grid-column: 1 / -1;
   }
   .property-token-field[data-bound] > .select-trigger {
-    padding-inline: var(--space-1);
+    gap: calc(var(--space-1) / 2);
+    padding-inline-start: var(--space-1);
+    padding-inline-end: var(--space-1);
   }
   .property-token-field:not([data-bound]) > .select-trigger {
     inline-size: var(--control-height-3);
@@ -34,6 +36,10 @@
   }
   .property-token-field:not([data-bound]) > .select-trigger .select-icon {
     display: none;
+  }
+  .property-token-combobox[data-bound] .input-control {
+    color: var(--fg-brand);
+    text-overflow: ellipsis;
   }
   .property-token-prefix {
     display: inline-flex;
@@ -100,5 +106,13 @@
     block-size: var(--size-2);
     border-radius: var(--radius-1);
     box-shadow: inset 0 0 0 1px var(--line-subtle);
+  }
+  .property-token-search {
+    padding: var(--space-1) var(--space-1) 0;
+  }
+  .property-token-create {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-2) var(--space-2);
   }
 }

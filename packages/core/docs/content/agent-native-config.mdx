@@ -113,6 +113,7 @@ configuration portion of `agent-native.json`:
 | `changelog.enabled`                  | `boolean`                                                         | Enables the app changelog workflow and lets agents create user-facing entries.                                                                                                                                                                                    |
 | `billing.commercialSurfaces`         | `"show"` or `"hide"`                                              | `"hide"` removes credit units and amounts, plan upgrades, free-credit offers, and referral rewards from the UI and usage APIs; dollar and token usage still show. Defaults to `"show"`.                                                                           |
 | `harness`                            | `boolean` or `{ runtimes: string[] }`                             | Enables the hosted tools-only harness, optionally narrowed to `claude-code`, `codex`, `pi`, or `opencode`. See [Harness Agents](/docs/harness-agents).                                                                                                            |
+| `appQueryParams`                     | `string[]`                                                        | Query params the app uses for its own state, such as `thread` for a Slack thread. Chat links use `?agentThread=`; a legacy `?thread=` or `?threadId=` chat link is not read from a param listed here.                                                             |
 
 ## Deterministic environment aliases
 

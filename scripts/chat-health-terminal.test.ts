@@ -40,10 +40,21 @@ const rows = [
   ["job-excluded", "job-turn", "errored", "job_error", null, 50, 0],
   ["no-turn", null, "errored", "no_turn_error", null, 50, 0],
 ];
+const a2aRows = [
+  ["completed", null, 10],
+  ["failed", '{"text":"peer_down"}', 20],
+  ["canceled", null, 5],
+  ["input-required", null, 5],
+  ["working", null, 5],
+];
 const ready = (async () => {
   await db.exec("CREATE TABLE agent_runs (id text, thread_id text, turn_id text, status text, error_code text, terminal_reason text, started_at bigint, completed_at bigint, heartbeat_at bigint, last_progress_at bigint, worker_generation bigint)");
   await db.exec("CREATE TABLE agent_execution_leases (thread_id text, turn_id text, generation bigint, owner_run_id text, lease_expires_at timestamptz)");
   await db.exec("CREATE TABLE a2a_tasks (status_state text, status_message text, created_at bigint, updated_at bigint)");
+  for (const [state, message, seconds] of a2aRows) {
+    const created = Date.now() - 60_000;
+    await db.query("INSERT INTO a2a_tasks VALUES ($1, $2, $3, $4)", [state, message, created, created + seconds * 1000]);
+  }
   for (const [id, turn, status, code, reason, duration, offset] of rows) {
     const began = start + offset * 1000;
     await db.query("INSERT INTO agent_runs VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)",
@@ -112,6 +123,41 @@ moduleApi.syncBuiltinESMExports();
         stalled: 1,
         badRate: 4 / 6,
       },
+    );
+    assert.deepEqual(
+      {
+        tasks: measured.a2a.tasks,
+        ok: measured.a2a.ok,
+        failed: measured.a2a.failed,
+        open: measured.a2a.open,
+      },
+      { tasks: 4, ok: 1, failed: 1, open: 2 },
+    );
+    assert.equal("unfinished" in measured.a2a, false);
+    const text = spawnSync(
+      process.execPath,
+      ["--require", preload, script, "--app", "chat-health-terminal-fixture"],
+      { encoding: "utf8", env: { PATH: process.env.PATH } },
+    );
+    if (text.error) throw text.error;
+    const header = text.stdout.split("\n").find((l) => l.includes("fail%"));
+    assert.ok(header, text.stdout);
+    assert.doesNotMatch(text.stdout, /stuck|fail\+open%/);
+    const row = text.stdout
+      .split("\n")
+      .find(
+        (l) => l.includes("chat-health-terminal-fixture") && l.includes("25%"),
+      );
+    assert.deepEqual(row?.trim().split(/\s+/).slice(-9, -4), [
+      "4",
+      "1",
+      "1",
+      "2",
+      "25%",
+    ]);
+    assert.match(
+      text.stdout,
+      /fleet: 1\/4 A2A tasks failed; 2 open \(25\.0% failure rate\)/,
     );
     assert.deepEqual(
       measured.reasons.sort((a: { reason: string }, b: { reason: string }) =>

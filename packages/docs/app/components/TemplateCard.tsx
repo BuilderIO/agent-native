@@ -1,8 +1,10 @@
 import { trackEvent } from "@agent-native/core/client/analytics";
 import { useLocale, useT } from "@agent-native/core/client/i18n";
+import { getAppStatus, getWorkspaceAppStatus } from "@agent-native/core/shared";
 import { Link } from "react-router";
 
 import { sendAhrefsEvent } from "../lib/ahrefs-analytics";
+import { appsDomainUrl } from "./apps-domain-cutover";
 import { sitePathForLocale } from "./docs-locale";
 import {
   getScreenshotTileScaleX,
@@ -147,9 +149,18 @@ export const featuredTemplates = [
   "plan",
 ].map((slug) => templates.find((template) => template.slug === slug)!);
 
-export function TemplateCard({ template }: { template: Template }) {
+export function TemplateCard({
+  template,
+  appsCutover,
+}: {
+  template: Template;
+  appsCutover: boolean;
+}) {
   const { locale } = useLocale();
   const t = useT();
+  const status = appsCutover
+    ? getWorkspaceAppStatus(template.slug)
+    : getAppStatus(template.slug);
   const templatePath = sitePathForLocale(`/apps/${template.slug}`, locale);
   const heroCopy =
     template.slug === "clips"
@@ -164,7 +175,7 @@ export function TemplateCard({ template }: { template: Template }) {
     <article className="group flex min-w-0 flex-col overflow-hidden border border-solid border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] transition-[background-color] duration-150 ease-[ease] hover:bg-[var(--b-bg-raised)]">
       <Link
         data-an-prefetch="viewport"
-        to={templatePath}
+        to={appsCutover ? appsDomainUrl(template.slug) : templatePath}
         className="flex flex-auto flex-col no-underline"
         onClick={() => {
           trackEvent("click template", {
@@ -190,7 +201,7 @@ export function TemplateCard({ template }: { template: Template }) {
         <div className="flex flex-auto flex-col items-start gap-[var(--spacing-3)] p-[var(--spacing-5)]">
           <h3 className="m-0 flex items-center gap-[var(--spacing-2)] font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-heading-5)] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--b-text-primary)]">
             {template.name}
-            <AppStatusBadge appId={template.slug} />
+            {status && <AppStatusBadge status={status} />}
           </h3>
           <p className="m-0 font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-paragraph-2)] leading-[1.4] text-[var(--b-text-secondary)]">
             {description}

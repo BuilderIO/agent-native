@@ -27,6 +27,8 @@ export function isMutationScopePath(path: string): boolean {
       "packages/core/src/client/agentkit-chat/transport.ts",
       "packages/core/src/client/uploads/index.ts",
       "packages/core/src/staged-upload/index.ts",
+      "packages/core/src/client/review/index.ts",
+      "packages/core/src/review/suggestions/actions/reopen-resource-suggestion.ts",
     ].includes(path)
   )
     return false;

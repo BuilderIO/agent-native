@@ -7,11 +7,10 @@
  * gradient pane closes.
  */
 
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { act, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 import { parseGradientLayer } from "../edit-panel/fill-gradient-helpers";
 import { DesignColorPicker } from "./DesignColorPicker";

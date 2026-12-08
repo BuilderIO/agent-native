@@ -1,10 +1,16 @@
 import { openAgentSidebar } from "@agent-native/toolkit/app/shared";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Callout,
+  CalloutActions,
+  CalloutText,
+} from "@agent-native/toolkit/ui/base-ui/callout";
 
 import { CanvasContextMenu } from "@/components/design/CanvasContextMenu";
 import { FusionAppBanner } from "@/components/design/FusionAppBanner";
 import { GenerationStatusCard } from "@/components/design/GenerationStatusCard";
+import type { PendingCounts } from "@/components/design/multi-screen/types";
 import { ReadOnlyDesignBanner } from "@/components/design/ReadOnlyDesignBanner";
-import { Button } from "@/components/ui/button";
 import { readSystemClipboard } from "@/lib/design-clipboard";
 import { hasExplicitOverviewZoomCommand as hasExplicitOverviewZoomCommandFromSearchParams } from "@/lib/design-editor-route";
 import { cn } from "@/lib/utils";
@@ -37,7 +43,6 @@ import { getSingleScreenCreationTool } from "../tool-state";
 import type { DesignData } from "../types";
 import { renderOverviewCanvas } from "./overview-canvas";
 import { renderSingleScreenCanvas } from "./single-screen-canvas";
-import { renderVisualEditApplyToolbar } from "./visual-edit-apply-toolbar";
 
 export function renderEditorCanvasArea({
   editorCore,
@@ -63,11 +68,12 @@ export function renderEditorCanvasArea({
   editorScreenRendering,
   id,
   design,
-  canApplyPendingVisualEditsWithAgent,
   leftChromeOverlayInset,
   rightSidebarVisible,
   chromeInsetLeft,
+  pendingCounts,
 }: {
+  pendingCounts: PendingCounts | undefined;
   editorCore: EditorCore;
   editorHistory: EditorHistory;
   editorGenerationAndAccess: EditorGenerationAndAccess;
@@ -91,7 +97,6 @@ export function renderEditorCanvasArea({
   editorScreenRendering: EditorScreenRendering;
   id: string;
   design: DesignData;
-  canApplyPendingVisualEditsWithAgent: boolean;
   leftChromeOverlayInset: string | undefined;
   rightSidebarVisible: boolean;
   chromeInsetLeft: number;
@@ -217,6 +222,7 @@ export function renderEditorCanvasArea({
   } = editorExportAndHandoff;
   const {
     codeLayerOwnerByNodeId,
+    effectiveCodeLayerState,
     canEditSelectedLiveLayer,
     canEditSingleSelectedLiveLayer,
     getSingleSelectedRenamableLayerId,
@@ -236,7 +242,10 @@ export function renderEditorCanvasArea({
     handleToggleHiddenForSelection,
     handleCopyLayerLink,
   } = editorLayerActions;
-  const { handleBooleanSubtractSelection } = editorSourceAndSync;
+  const { handleBooleanSubtractSelection, hotkeys } = editorSourceAndSync;
+  const selectionLocked = selectedLayerIdsState.some((id) =>
+    effectiveCodeLayerState.lockedIds.has(id),
+  );
 
   const activeScreenLayoutGridStep =
     activeFileId && layoutGrids[activeFileId]
@@ -284,6 +293,7 @@ export function renderEditorCanvasArea({
     canEditDesign &&
     Boolean(activeFile) &&
     selectedDomLayerIds.length >= 1 &&
+    selectedLayersInActiveFile &&
     selectedLayersUseCompatibleSourceBackend;
 
   const overviewScreenContentRenderKey = [
@@ -371,11 +381,13 @@ export function renderEditorCanvasArea({
         toggleUiHide: t("canvasMenu.toggleUiHide"),
         toggleCommentsShow: t("canvasMenu.toggleCommentsShow"),
         toggleCommentsHide: t("canvasMenu.toggleCommentsHide"),
-        arrange: t("layersPanel.arrange"),
         transform: t("layersPanel.transform"),
         booleanOperations: t("layersPanel.booleanOperations"),
         subtract: t("layersPanel.subtract"),
         pasteHere: t("layersPanel.pasteHere"),
+        cut: t("designEditor.keyboardShortcuts.commands.cut"),
+        duplicate: t("layersPanel.duplicate"),
+        delete: t("layersPanel.delete"),
         copy: t("layersPanel.copy"),
         pasteToReplace: t("layersPanel.pasteToReplace"),
         bringForward: t("layersPanel.bringForward"),
@@ -446,8 +458,9 @@ export function renderEditorCanvasArea({
       }
       canPasteOver={canEditDesign && hasCanvasClipboard && Boolean(activeFile)}
       canReorder={
+        !selectionLocked &&
         (canEditDesign || canEditSingleSelectedLiveLayer) &&
-        Boolean(selectedElement)
+        (Boolean(selectedElement) || selectedDomLayerIds.length > 0)
       }
       canRename={
         (canEditDesign || canEditSingleSelectedLiveLayer) &&
@@ -540,6 +553,13 @@ export function renderEditorCanvasArea({
       onPasteHere={(details) =>
         void handleContextMenuPaste(details.point ?? undefined)
       }
+      onCut={
+        selectionLocked || !hotkeys.onCut
+          ? undefined
+          : () => void hotkeys.onCut?.()
+      }
+      onDuplicate={hotkeys.onDuplicate}
+      onDelete={selectionLocked ? undefined : hotkeys.onDelete}
       onCopy={handleCopySelection}
       onPaste={() => void handleContextMenuPaste()}
       onPasteOver={handlePasteOverSelection}
@@ -621,8 +641,7 @@ export function renderEditorCanvasArea({
               ? {
                   paddingLeft: leftChromeOverlayInset,
                   paddingTop: floatingTopChromeHeight || undefined,
-                  background:
-                    canvasBackground || "var(--design-editor-canvas-bg)",
+                  background: canvasBackground || "var(--surface-canvas)",
                 }
               : undefined
           }
@@ -634,14 +653,14 @@ export function renderEditorCanvasArea({
             data-design-canvas-container
             data-an-native-preview-inset-left={chromeInsetLeft}
             data-an-native-preview-inset-right={chromeInsetRight}
-            className="relative min-w-0 flex-1 overflow-hidden bg-[var(--design-editor-canvas-bg)]"
+            className="relative min-w-0 flex-1 overflow-hidden bg-surface-canvas"
             style={
               {
                 isolation: "isolate",
                 willChange: "opacity",
                 ...(canvasBackground
                   ? {
-                      "--design-editor-canvas-bg": canvasBackground,
+                      "--surface-canvas": canvasBackground,
                     }
                   : {}),
               } as React.CSSProperties
@@ -697,9 +716,11 @@ export function renderEditorCanvasArea({
                   showFusionAppBar ? "top-28" : "top-16",
                 )}
               >
-                <div className="pointer-events-auto rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive">
-                  {t("designEditor.toasts.codingHandoffError")}
-                </div>
+                <Callout color="warning" className="pointer-events-auto">
+                  <CalloutText>
+                    {t("designEditor.toasts.codingHandoffError")}
+                  </CalloutText>
+                </Callout>
               </div>
             ) : null}
             {generationIssue &&
@@ -710,29 +731,23 @@ export function renderEditorCanvasArea({
                 role="alert"
                 className="pointer-events-none absolute inset-x-0 top-16 z-[70] flex justify-center px-4"
               >
-                <div className="pointer-events-auto flex items-center gap-3 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive">
-                  {generationIssue}
+                <Callout color="danger" className="pointer-events-auto">
+                  <CalloutText>{generationIssue}</CalloutText>
                   {retryablePrompt ? (
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={handleRetryGeneration}
-                    >
-                      {t("designEditor.tryAgain")}
-                    </Button>
+                    <CalloutActions>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={handleRetryGeneration}
+                        color="gray"
+                      >
+                        {t("designEditor.tryAgain")}
+                      </Button>
+                    </CalloutActions>
                   ) : null}
-                </div>
+                </Callout>
               </div>
             ) : null}
-            {renderVisualEditApplyToolbar({
-              editorCore,
-              editorHistory,
-              editorFilesAndSaving,
-              editorModes,
-              editorExportAndHandoff,
-              canApplyPendingVisualEditsWithAgent,
-              belowAppBar: showFusionAppBar,
-            })}
             {viewMode === "overview" ||
             (responsiveInteractActive &&
               overviewInteractScreenId === activeFileId) ? (
@@ -768,6 +783,7 @@ export function renderEditorCanvasArea({
                   overviewScreenContentRenderKey,
                   chromeInsetLeft,
                   chromeInsetRight,
+                  pendingCounts,
                   selectedPenPathNodeId,
                 })}
               </>

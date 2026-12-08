@@ -251,7 +251,7 @@ const messages = {
     noSpaces: "Reúna os Clips da sua equipe em um só lugar",
     noSpacesAdminCta:
       "Peça a um administrador da organização para criar o primeiro espaço.",
-    desktopCta: "Baixar app desktop",
+    desktopCta: "Aplicativo Agent-Native para desktop",
     desktopTitle: "Baixe o app desktop do Clips.",
     desktopBody:
       "Grave pela barra de menu, atalho global e com atualizações automáticas.",
@@ -999,36 +999,10 @@ const messages = {
     saved: "Salvo",
   },
   downloadRoute: {
-    pageTitle: "Baixar Clips Desktop",
-    description:
-      "Grave sua tela pela bandeja do sistema. Aplicativo de desktop com atualização automática para macOS, Windows e Linux.",
-    macSublabel: "Universais (Apple Silicon + Intel)",
-    windowsSublabel: "Instalador MSI de 64 bits",
+    pageTitle: "Baixar o aplicativo Agent-Native para desktop",
     downloadFor: "Baixar para {{platform}}",
-    downloadStarted: "Download iniciado",
-    downloadAgain: "Não funcionou? Tente baixar novamente",
-    alsoFor: "Também disponível para {{platform}}",
     backToLibrary: "Voltar à biblioteca",
-    clipsDesktop: "Baixar Clips",
-    stable: "Estável",
-    nightly: "Nightly",
-    allPlatforms: "Todas as plataformas",
-    releaseChannel: "Canal de lançamento",
-    switchToNightly: "Mudar para builds Nightly",
-    switchToStable: "Mudar para builds estáveis",
-    retry: "Tentar novamente",
-    mountError:
-      "O Clips não conseguiu encontrar seu caminho neste workspace. Peça ao administrador do workspace para verificar a configuração do caminho do app.",
-    heroDescription:
-      "Um gravador de barra de menu para tela, câmera e tela + câmera. Iniciar com um clique, bolha de câmera arrastável, link de compartilhamento instantâneo quando você parar.",
-    versionReleased: "Versão {{version}} — lançada {{date}}",
-    version: "Versão {{version}}",
-    manifestError:
-      "Não foi possível carregar o manifesto de lançamento. Tente novamente.",
-    loadingRelease: "Carregando a versão mais recente…",
     chromeTitle: "Extensão Chrome para logs do navegador",
-    chromeDescription:
-      "Use a extensão quando quiser uma gravação mais console editado e diagnóstico de busca/XHR na guia a partir da qual você inicia. O aplicativo de desktop ainda é o gravador diário mais suave.",
     installChrome: "Instale a extensão Chrome",
     chromePending: "Chrome Web Store URL pendente",
   },
@@ -1853,8 +1827,7 @@ const messages = {
     chromeDescription: "Capture abas do navegador com a extensão do Chrome.",
     chromePendingDescription:
       "Browser logs option is ready, pending the Chrome Web Store URL.",
-    desktopTitle: "Desktop app",
-    desktopDescription: "Grave com atalhos globais e áudio do sistema.",
+    desktopTitle: "Aplicativo Agent-Native para desktop",
     openDesktopApp: "Open desktop app",
   },
   editableTitle: {

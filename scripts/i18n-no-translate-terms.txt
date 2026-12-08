@@ -52,10 +52,12 @@ Cloud SQL for PostgreSQL
 create-form · update-form
 createSession.resumeState
 CRUD
+Ctrl K
 Cursor · Codex
 dashboard_.$ticketId.tsx
 dbQuery / dbExec
 Debian / Ubuntu
+Fedora / RHEL
 Deno Deploy
 Dispatch hub
 event_name, other_event

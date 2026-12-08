@@ -1,4 +1,5 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   numericDesignDataWriteError,
   type CanvasFrameGeometry,
@@ -17,7 +18,6 @@ import {
 } from "@shared/screen-frame-type";
 import type { QueryClient } from "@tanstack/react-query";
 import type { RefObject } from "react";
-import { toast } from "sonner";
 
 import {
   getCanonicalScreenStack,
@@ -1008,7 +1008,10 @@ export function runDuplicateScreen(
       );
       recoveries.delete(filename);
       pendingFilenames.delete(filename);
-      toast.success(t("designEditor.toasts.screenDuplicated"));
+      toast.add({
+        type: "success",
+        title: t("designEditor.toasts.screenDuplicated"),
+      });
       return nextId;
     })
     .catch(async (error: unknown) => {
@@ -1147,7 +1150,7 @@ export function runDuplicateScreen(
       await queryClient.invalidateQueries({
         queryKey: ["action", "get-design"],
       });
-      toast.error(errorMessage);
+      toast.add({ type: "error", title: errorMessage });
       return undefined;
     })
     .finally(() => {

@@ -84,6 +84,7 @@ export default defineAction({
     label: "Open dashboard usage admin",
     view: "agents",
   }),
+  mcpTool: "search",
   run: async (_args, ctx) => {
     const admin = await requireDbAdminContextFromRequest(ctx);
     const db = getDb() as any;

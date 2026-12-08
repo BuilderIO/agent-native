@@ -49,6 +49,13 @@ export const FRAMEWORK_STORES: ReadonlyArray<
       ),
   ],
   [
+    "an_studio_spaces",
+    () =>
+      import("../server/an-studio-account.js").then(
+        (m) => m.anStudioSpacesStore,
+      ),
+  ],
+  [
     "app_resource_changes",
     () =>
       import("../resource-changes/store.js").then(

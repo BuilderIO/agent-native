@@ -5,7 +5,13 @@ import * as React from "react";
 import { SidebarDrawer, useAppShell } from "./app-shell.js";
 import { IconOnlyProvider, IconOnlyTooltip, useIconOnly } from "./icon-only.js";
 
-export type SidebarProps = useRender.ComponentProps<"div">;
+export interface SidebarProps extends useRender.ComponentProps<"div"> {
+  /**
+   * The width of the column before each link's label. `media` makes it
+   * 24px, so an Avatar and icons share a left edge and their labels line up.
+   */
+  leadingColumn?: "media";
+}
 
 /**
  * An app's navigation column, in regions: a brand row, the content and a
@@ -15,7 +21,7 @@ export type SidebarProps = useRender.ComponentProps<"div">;
  *
  * @import import { Sidebar, SidebarHeader, SidebarBrand, SidebarContent, SidebarFooter } from "@agent-native/toolkit/ui/base-ui/sidebar";
  */
-function Sidebar({ render, ref, ...props }: SidebarProps) {
+function Sidebar({ render, ref, leadingColumn, ...props }: SidebarProps) {
   const shell = useAppShell("Sidebar");
   const rail = shell.collapsed && !shell.mobile;
   const navigation = React.useRef<HTMLDivElement>(null);
@@ -36,6 +42,7 @@ function Sidebar({ render, ref, ...props }: SidebarProps) {
     className: "sidebar",
     tabIndex: -1,
     "data-collapsed": rail ? "" : undefined,
+    "data-leading-column": leadingColumn,
   };
   const sidebar = useRender<Record<string, never>, HTMLDivElement>({
     ref: ref ? [navigation, ref] : navigation,
@@ -124,6 +131,22 @@ function SidebarBrand({
   );
 }
 
+export type SidebarAccountProps = useRender.ComponentProps<"div">;
+
+/**
+ * The signed-in account, directly under the brand row and clear of the
+ * navigation below it, so the two read as the sidebar's identity.
+ *
+ * @import import { SidebarAccount } from "@agent-native/toolkit/ui/base-ui/sidebar";
+ */
+function SidebarAccount({ render, ...props }: SidebarAccountProps) {
+  return useRender({
+    defaultTagName: "div",
+    render,
+    props: mergeProps<"div">({ className: "sidebar-account" }, props),
+  });
+}
+
 export type SidebarContentProps = useRender.ComponentProps<"div">;
 
 /**
@@ -155,4 +178,11 @@ function SidebarFooter({ render, ...props }: SidebarFooterProps) {
   });
 }
 
-export { Sidebar, SidebarHeader, SidebarBrand, SidebarContent, SidebarFooter };
+export {
+  Sidebar,
+  SidebarHeader,
+  SidebarBrand,
+  SidebarAccount,
+  SidebarContent,
+  SidebarFooter,
+};

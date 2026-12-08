@@ -6,6 +6,7 @@ import {
   type ContentDatabaseSource,
   type ContentDatabaseSourceChangeSet,
 } from "../shared/api";
+import { BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS } from "./_builder-article-autosave-rules";
 import type { BuilderCmsEntryLiveState } from "./_builder-cms-read-client";
 import {
   BUILDER_CMS_BODY_BLOCK_COUNT_KEY,
@@ -277,7 +278,7 @@ function depsFor(args: {
     ),
     readLiveEntry: vi.fn(async () =>
       args.readLiveEntry
-        ? args.readLiveEntry
+        ? { data: {}, ...args.readLiveEntry }
         : {
             exists: true,
             published: "draft",
@@ -2690,6 +2691,203 @@ describe("Builder unpublished saves", () => {
     );
   });
 
+  const publishedLive: BuilderCmsEntryLiveState = {
+    exists: true,
+    published: "published",
+    lastUpdated: BUILDER_LAST_UPDATED_MS,
+    blocksHash: null,
+    id: "builder-entry-1",
+    values: { "data.title": "Old title", "data.blurb": "Live blurb" },
+    data: {
+      title: "Old title",
+      blurb: "Live blurb",
+      handle: "old-title",
+      author: {
+        "@type": "@builder.io/core:Reference",
+        id: "author-1",
+        model: "blog-author",
+      },
+    },
+  };
+
+  it("sends the live fields with a save to a published entry", async () => {
+    const { deps, run } = unpublishedSave({ readLiveEntry: publishedLive });
+
+    await expect(run()).resolves.toMatchObject(RESPONSE);
+
+    const request = vi.mocked(deps.executeWrite).mock.calls[0]?.[0].request;
+    expect(request).toMatchObject({
+      method: "PATCH",
+      query: { autoSaveOnly: "true", triggerWebhooks: "false" },
+    });
+    expect(request.body.data).toEqual({
+      title: "New title",
+      blurb: "Live blurb",
+      handle: "old-title",
+      author: {
+        "@type": "@builder.io/core:Reference",
+        id: "author-1",
+        model: "blog-author",
+      },
+    });
+    const reconciled = vi.mocked(deps.reconcileWrite).mock.calls[0]?.[0];
+    expect(reconciled.plan.payload.effect).toBe("autosave");
+    expect(reconciled.plan.payload.request.body.data).toEqual({
+      title: "New title",
+    });
+  });
+
+  it("blocks a save to a published entry when Builder returns no fields", async () => {
+    const { deps, run } = unpublishedSave({
+      readLiveEntry: { ...publishedLive, data: null },
+    });
+
+    await expect(run()).rejects.toMatchObject({
+      errorCode: "builder_entry_changed_since_review",
+      message: expect.stringContaining("current fields"),
+    });
+    expect(deps.executeWrite).not.toHaveBeenCalled();
+  });
+
+  it("blocks a save over unpublished changes made in Builder's editor", async () => {
+    const { deps, run } = unpublishedSave({
+      readLiveEntry: { ...publishedLive, hasAutosaves: true },
+    });
+
+    await expect(run()).rejects.toMatchObject({
+      errorCode: "builder_entry_changed_since_review",
+      message: expect.stringContaining("Builder's editor"),
+    });
+    expect(deps.executeWrite).not.toHaveBeenCalled();
+  });
+
+  it("saves over Content's own unpublished save of the same field", async () => {
+    const { deps, run } = unpublishedSave({
+      rows: [
+        publishedRow({
+          sourceValues: {
+            published: "published",
+            "data.title": "Old title",
+            [BUILDER_CMS_ENTRY_NAME_KEY]: "Old title",
+            [BUILDER_CMS_UNPUBLISHED_CHANGES_KEY]: JSON.stringify({
+              liveValues: { "data.title": "Live title" },
+              liveLastUpdated: BUILDER_LAST_UPDATED_MS,
+            }),
+          },
+        }),
+      ],
+      readLiveEntry: { ...publishedLive, hasAutosaves: true },
+    });
+
+    await expect(run()).resolves.toMatchObject(RESPONSE);
+    expect(deps.executeWrite).toHaveBeenCalledTimes(1);
+  });
+
+  it("blocks a save that would undo Content's earlier unpublished change", async () => {
+    const { deps, run } = unpublishedSave({
+      rows: [
+        publishedRow({
+          sourceValues: {
+            published: "published",
+            "data.title": "Old title",
+            "data.blurb": "Saved blurb",
+            [BUILDER_CMS_ENTRY_NAME_KEY]: "Old title",
+            [BUILDER_CMS_UNPUBLISHED_CHANGES_KEY]: JSON.stringify({
+              liveValues: { "data.blurb": "Live blurb" },
+              liveLastUpdated: BUILDER_LAST_UPDATED_MS,
+              liveBlocksHash: "live-hash",
+            }),
+          },
+        }),
+      ],
+      readLiveEntry: { ...publishedLive, hasAutosaves: true },
+    });
+
+    const failure = run();
+    await expect(failure).rejects.toMatchObject({
+      errorCode: "builder_entry_changed_since_review",
+      message: expect.stringContaining("isn't published yet"),
+    });
+    await expect(failure).rejects.toMatchObject({
+      message: expect.stringContaining("the body"),
+    });
+    expect(deps.executeWrite).not.toHaveBeenCalled();
+  });
+
+  it("blocks a field-only save that would undo Content's earlier unpublished body", async () => {
+    const { deps, run } = unpublishedSave({
+      rows: [
+        publishedRow({
+          sourceValues: {
+            published: "published",
+            "data.title": "Old title",
+            [BUILDER_CMS_ENTRY_NAME_KEY]: "Old title",
+            [BUILDER_CMS_UNPUBLISHED_CHANGES_KEY]: JSON.stringify({
+              liveValues: {},
+              liveLastUpdated: BUILDER_LAST_UPDATED_MS,
+              liveBodyLastUpdated: BUILDER_LAST_UPDATED_MS,
+            }),
+          },
+        }),
+      ],
+      readLiveEntry: { ...publishedLive, hasAutosaves: true },
+    });
+
+    await expect(run()).rejects.toMatchObject({
+      errorCode: "builder_entry_changed_since_review",
+      message: expect.stringContaining("the body"),
+    });
+    expect(deps.executeWrite).not.toHaveBeenCalled();
+  });
+
+  it("saves over a record of Content's earlier change once Builder has published it", async () => {
+    const { deps, run } = unpublishedSave({
+      rows: [
+        publishedRow({
+          sourceValues: {
+            published: "published",
+            "data.title": "Old title",
+            [BUILDER_CMS_ENTRY_NAME_KEY]: "Old title",
+            [BUILDER_CMS_UNPUBLISHED_CHANGES_KEY]: JSON.stringify({
+              liveValues: { "data.blurb": "Live blurb" },
+              liveLastUpdated: STALE_BUILDER_LAST_UPDATED_MS,
+            }),
+          },
+        }),
+      ],
+      readLiveEntry: { ...publishedLive, hasAutosaves: false },
+    });
+
+    await expect(run()).resolves.toMatchObject(RESPONSE);
+    expect(deps.executeWrite).toHaveBeenCalledTimes(1);
+  });
+
+  it("blocks a save over Content's earlier change while Builder's update time hasn't moved since it", async () => {
+    const { deps, run } = unpublishedSave({
+      rows: [
+        publishedRow({
+          sourceValues: {
+            published: "published",
+            "data.title": "Old title",
+            "data.blurb": "Saved blurb",
+            [BUILDER_CMS_ENTRY_NAME_KEY]: "Old title",
+            [BUILDER_CMS_UNPUBLISHED_CHANGES_KEY]: JSON.stringify({
+              liveValues: { "data.blurb": "Live blurb" },
+              liveLastUpdated: BUILDER_LAST_UPDATED_MS,
+            }),
+          },
+        }),
+      ],
+      readLiveEntry: { ...publishedLive, hasAutosaves: false },
+    });
+
+    await expect(run()).rejects.toMatchObject({
+      errorCode: "builder_entry_changed_since_review",
+      message: expect.stringContaining("isn't published yet"),
+    });
+    expect(deps.executeWrite).not.toHaveBeenCalled();
+  });
+
   it("saves when Builder changed only a field this change does not write", async () => {
     const { deps, run } = unpublishedSave({
       rows: [
@@ -2737,6 +2935,43 @@ describe("Builder unpublished saves", () => {
         "Title changed in Builder since you edited it; refresh and re-review.",
     });
     expect(deps.executeWrite).not.toHaveBeenCalled();
+  });
+
+  it("keeps the row's Builder time after saving over a Builder change, so the next write is still checked", async () => {
+    const savedAt = BUILDER_LAST_UPDATED_MS + 5_000;
+    const rowPatchAfterSave = async (rowLastUpdated: number) => {
+      const { deps, run } = unpublishedSave({
+        rows: [publishedRow({ lastSourceUpdatedAt: String(rowLastUpdated) })],
+        readLiveEntry: {
+          exists: true,
+          published: "published",
+          lastUpdated: BUILDER_LAST_UPDATED_MS,
+          blocksHash: null,
+          id: "builder-entry-1",
+          values: {
+            "data.title": "Old title",
+            "data.blurb": "Edited in Builder",
+          },
+        },
+        writeResult: {
+          ok: true,
+          status: 200,
+          entryId: "builder-entry-1",
+          responseBody: { id: "builder-entry-1", lastUpdated: savedAt },
+        },
+      });
+      await run();
+      expect(deps.executeWrite).toHaveBeenCalledTimes(1);
+      const reconciled = vi.mocked(deps.reconcileWrite).mock.lastCall?.[0];
+      return reconciled && builderCmsReconciledSourceRowPatch(reconciled);
+    };
+
+    const savedOver = await rowPatchAfterSave(STALE_BUILDER_LAST_UPDATED_MS);
+    expect(savedOver).toMatchObject({ sourceRowId: "builder-entry-1" });
+    expect(savedOver).not.toHaveProperty("lastSourceUpdatedAt");
+    expect(
+      (await rowPatchAfterSave(BUILDER_LAST_UPDATED_MS))?.lastSourceUpdatedAt,
+    ).toBe(String(savedAt));
   });
 
   it("saves without touching an entry name Builder changed", async () => {
@@ -3540,14 +3775,51 @@ describe("automatic Builder article saves", () => {
     );
   });
 
-  it("waits while Builder's editor reports changes Content didn't make", async () => {
+  it("waits while Builder's editor is saving changes Content hasn't read", async () => {
     const { deps, result } = runAutomatic({
-      readLiveEntry: { ...liveDraft, hasAutosaves: true },
+      readLiveEntry: {
+        ...liveDraft,
+        hasAutosaves: true,
+        lastUpdated: Date.parse(NOW) - 30_000,
+      },
     });
     await expect(result).rejects.toMatchObject({
       errorCode: "builder_autosave_editor_changes",
     });
     expect(deps.executeWrite).not.toHaveBeenCalled();
+  });
+
+  it("saves once Builder's editor has been quiet, still checking each field", async () => {
+    const { deps, result } = runAutomatic({
+      readLiveEntry: {
+        ...liveDraft,
+        hasAutosaves: true,
+        lastUpdated: Date.parse(NOW) - BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS,
+      },
+    });
+    await expect(result).resolves.toMatchObject(RESPONSE);
+    expect(deps.executeWrite).toHaveBeenCalledTimes(1);
+
+    const renamed = runAutomatic({
+      readLiveEntry: {
+        ...liveDraft,
+        hasAutosaves: true,
+        lastUpdated: Date.parse(NOW) - BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS,
+        values: { "data.title": "Renamed in Builder" },
+      },
+    });
+    await expect(renamed.result).rejects.toMatchObject({
+      errorCode: "builder_entry_changed_since_review",
+    });
+    expect(renamed.deps.executeWrite).not.toHaveBeenCalled();
+  });
+
+  it("saves a draft Builder still marks with editor changes once Content has read them", async () => {
+    const { deps, result } = runAutomatic({
+      readLiveEntry: { ...liveDraft, hasAutosaves: true },
+    });
+    await expect(result).resolves.toMatchObject(RESPONSE);
+    expect(deps.executeWrite).toHaveBeenCalledTimes(1);
   });
 
   it("keeps the reviewed save's timestamp and field checks", async () => {

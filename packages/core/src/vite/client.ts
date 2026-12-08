@@ -1264,10 +1264,6 @@ function getDefaultOptimizeDeps(cwd: string): string[] {
     ...(hasDep("@sentry/browser", cwd)
       ? [{ specifier: "@sentry/browser" }]
       : []),
-    {
-      specifier: "@shadcn/react/message-scroller",
-      packageName: "@shadcn/react",
-    },
     { specifier: "@tanstack/react-query" },
     { specifier: "@tabler/icons-react" },
     { specifier: "@uiw/react-codemirror" },
@@ -4894,8 +4890,7 @@ function externalStoreShimPlugin(): Plugin {
     enforce: "pre",
     resolveId: {
       filter: { id: packageIdFilter(["use-sync-external-store"]) },
-      handler(source, _importer, options) {
-        if (options.ssr) return null;
+      handler(source) {
         if (
           source === "use-sync-external-store" ||
           source === "use-sync-external-store/shim" ||

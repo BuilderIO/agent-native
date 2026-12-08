@@ -449,6 +449,10 @@ describe("CoreAgentKitApproval", () => {
       kind: "input",
       input: { id: "title", label: "Title" },
     });
-    expect(container.querySelector(".agentkit-approval-input")).not.toBeNull();
+    const input = container.querySelector<HTMLInputElement>(".input input");
+    expect(input?.type).toBe("text");
+    const label = container.querySelector("label");
+    expect(label?.textContent).toBe("Title");
+    expect(label?.htmlFor).toBe(input?.id);
   });
 });

@@ -1,11 +1,11 @@
 Set how a layer resizes with its parent. Use `ConstraintControls` inline or `ConstraintPicker` in a compact popover.
 
 ```tsx
-import { useState } from "react";
 import {
   ConstraintControls,
   type LayerConstraints,
 } from "@agent-native/toolkit/ui/base-ui/constraint-controls";
+import { useState } from "react";
 
 export function LayerPins() {
   const [value, setValue] = useState<LayerConstraints>({

@@ -31,6 +31,7 @@ import { GitHubLinkDialogHost } from "@/components/editor/database/GitHubLinkDia
 import { DocumentEditor } from "@/components/editor/DocumentEditor";
 import { DocumentEditorSkeleton } from "@/components/editor/DocumentEditorSkeleton";
 import { DocumentSidebar } from "@/components/sidebar/DocumentSidebar";
+import { SidebarDrawerContext } from "@/components/sidebar/sidebar-drawer";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { useDocumentPropertyUndoShortcuts } from "@/hooks/document-property-undo";
@@ -74,7 +75,7 @@ import {
 
 // `/home` draws the page placeholder, with its own toolbar, until it opens the
 // landing page.
-const NO_HEADER_PREFIXES = ["/page/", "/extensions", "/home"];
+const NO_HEADER_PREFIXES = ["/page/", "/working-copy", "/extensions", "/home"];
 
 function loadSidebarWidth(): number {
   try {
@@ -385,7 +386,7 @@ export function Layout({ children }: LayoutProps) {
         <SheetContent
           side="left"
           showClose={false}
-          className="w-[85vw] max-w-80 border-sidebar-border bg-sidebar p-0 text-sidebar-foreground"
+          className="w-[85vw] max-w-[22rem] border-sidebar-border bg-sidebar p-0 text-sidebar-foreground"
           onCloseAutoFocus={(event) => {
             if (openSearchAfterSidebarCloseRef.current) {
               event.preventDefault();
@@ -402,16 +403,18 @@ export function Layout({ children }: LayoutProps) {
           <SheetTitle className="sr-only">
             {t("navigation.openSidebar")}
           </SheetTitle>
-          <DocumentSidebar
-            activeDocumentId={activeDocumentId}
-            collapsed={false}
-            onToggleCollapsed={() => setMobileSidebarOpen(false)}
-            onNavigate={() => setMobileSidebarOpen(false)}
-            onOpenSearch={() => {
-              openSearchAfterSidebarCloseRef.current = true;
-              setMobileSidebarOpen(false);
-            }}
-          />
+          <SidebarDrawerContext.Provider value>
+            <DocumentSidebar
+              activeDocumentId={activeDocumentId}
+              collapsed={false}
+              onToggleCollapsed={() => setMobileSidebarOpen(false)}
+              onNavigate={() => setMobileSidebarOpen(false)}
+              onOpenSearch={() => {
+                openSearchAfterSidebarCloseRef.current = true;
+                setMobileSidebarOpen(false);
+              }}
+            />
+          </SidebarDrawerContext.Provider>
         </SheetContent>
       </Sheet>
     );

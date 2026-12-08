@@ -34,7 +34,7 @@ vi.mock("@agent-native/toolkit/app/chat/FileStorageSetupPopover", () => ({
   },
 }));
 
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 
 import type { ElementInfo } from "../types";
 import { TypographyProperties } from "./typography-properties";
@@ -72,7 +72,7 @@ const textElement: ElementInfo = {
 };
 
 describe("typography font upload", () => {
-  it("opens the storage prompt next to the Upload font button", () => {
+  it("opens the storage prompt next to the font picker", () => {
     act(() =>
       root.render(
         <TooltipProvider>
@@ -85,20 +85,20 @@ describe("typography font upload", () => {
         </TooltipProvider>,
       ),
     );
-    const button = container.querySelector<HTMLButtonElement>(
+    const picker = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="editPanel.labels.font"]',
+    );
+    if (!picker) throw new Error("missing font picker");
+    act(() => picker.click());
+    const upload = document.body.querySelector<HTMLButtonElement>(
       'button[aria-label="editPanel.fontPicker.uploadFont"]',
     );
-    if (!button) throw new Error("missing Upload font button");
-    expect(
-      button
-        .closest("[data-inspector-grid]")
-        ?.getAttribute("data-inspector-layout"),
-    ).toBe("field-action");
-
-    act(() => button.click());
+    // oracle-change: the font upload now sits in the font picker menu, so the grid layout assertion no longer applies
+    if (!upload) throw new Error("missing Add font button");
+    act(() => upload.click());
 
     expect(popoverProps.current?.open).toBe(true);
-    expect(popoverProps.current?.anchorRef?.current).toBe(button);
+    expect(popoverProps.current?.anchorRef?.current).toBe(picker);
     expect(popoverProps.current?.side).toBe("left");
   });
 });

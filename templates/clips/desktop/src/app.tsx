@@ -7,7 +7,6 @@ import {
   IconCalendar,
   IconCalendarEvent,
   IconCircleCheck,
-  IconChevronDown,
   IconExternalLink,
   IconFlask,
   IconPencil,
@@ -114,15 +113,7 @@ import { ShortcutKeycaps } from "./components/ShortcutKeycaps";
 import { SourceRow, type CaptureSource } from "./components/SourceRow";
 import { Switch } from "./components/Switch";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./components/Tooltip";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-} from "./components/ui/dropdown-menu";
 import { UpdateBanner } from "./components/UpdateBanner";
-import { useRowMenu } from "./components/useRowMenu";
 import { useMediaDevices } from "./hooks/useMediaDevices";
 import { useMeetingTranscription } from "./hooks/useMeetingTranscription";
 import { stopAllMicMeters } from "./hooks/useMicMeter";
@@ -136,7 +127,6 @@ import { useSystemAccessRows } from "./hooks/useSystemAccessRows";
 import { useWhisperSettings } from "./hooks/useWhisperSettings";
 import {
   desktopAuthCopy,
-  desktopCaptureQualityCopy,
   desktopRecoveryCopy,
   desktopRecordingFailureCopy,
 } from "./i18n/en-US";
@@ -861,6 +851,15 @@ function readNewInstallVoiceEngine(): VoiceEngine | null {
 
 type CaptureQuality = "normal" | "motion";
 
+type AgentCaptureControl = {
+  active: boolean;
+  message: string | null;
+  isError: boolean;
+  actionLabel: string;
+  actionDisabled: boolean;
+  onAction: () => void;
+};
+
 function captureMonitorDescriptor(monitor: Monitor): string {
   return JSON.stringify({
     name: monitor.name,
@@ -874,82 +873,6 @@ function captureMonitorDescriptor(monitor: Monitor): string {
 
 function captureMonitorTopology(monitors: Monitor[]): string {
   return monitors.map(captureMonitorDescriptor).sort().join("|");
-}
-
-const CAPTURE_QUALITY_LABELS: Record<CaptureQuality, string> = {
-  normal: desktopCaptureQualityCopy.normal,
-  motion: desktopCaptureQualityCopy.motion,
-};
-
-function CaptureQualityRow({
-  value,
-  onChange,
-  disabled,
-  richTracksExcluded,
-}: {
-  value: CaptureQuality;
-  onChange: (quality: CaptureQuality) => void;
-  disabled: boolean;
-  richTracksExcluded: boolean;
-}) {
-  const { open, onOpenChange } = useRowMenu();
-
-  return (
-    <>
-      <div className="row row-on">
-        <span className="row-icon" aria-hidden>
-          <IconAdjustmentsHorizontal size={20} stroke={1.75} />
-        </span>
-        <DropdownMenu open={open} onOpenChange={onOpenChange}>
-          <DropdownMenuTrigger asChild>
-            <button
-              type="button"
-              className="row-button disabled:cursor-not-allowed disabled:opacity-50"
-              disabled={disabled}
-              aria-label={`Choose capture quality: ${CAPTURE_QUALITY_LABELS[value]}`}
-            >
-              <span className="row-label">{CAPTURE_QUALITY_LABELS[value]}</span>
-              <span className="row-flex" aria-hidden />
-              <IconChevronDown
-                className="row-chev"
-                size={16}
-                stroke={1.75}
-                aria-hidden
-              />
-            </button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent
-            align="start"
-            sideOffset={6}
-            data-popover-resize-overlay="true"
-            className="recorder-menu w-[216px] rounded-[10px]"
-          >
-            <DropdownMenuRadioGroup
-              value={value}
-              onValueChange={(nextValue) => {
-                onChange(nextValue === "motion" ? "motion" : "normal");
-              }}
-            >
-              <DropdownMenuRadioItem value="normal">
-                {CAPTURE_QUALITY_LABELS.normal}
-              </DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="motion">
-                {CAPTURE_QUALITY_LABELS.motion}
-              </DropdownMenuRadioItem>
-            </DropdownMenuRadioGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
-      {richTracksExcluded ? (
-        <p
-          className="px-3 pb-1 text-[11px] leading-tight text-muted-foreground"
-          role="note"
-        >
-          {desktopCaptureQualityCopy.motionExcludesRichTracks}
-        </p>
-      ) : null}
-    </>
-  );
 }
 
 function formatMeetingWhen(meeting: PopoverMeeting): string {
@@ -1239,8 +1162,6 @@ export function App({
   const [source, setSource] = useState<CaptureSource>(() =>
     normalizeCaptureSource(loadString(SOURCE_KEY, "full-screen")),
   );
-  const [captureQuality, setCaptureQuality] =
-    useState<CaptureQuality>("normal");
   const [cameraOn, setCameraOn] = useState<boolean>(
     initialCaptureSetup.cameraOn,
   );
@@ -1552,7 +1473,6 @@ export function App({
     micOn,
     micId: selectedMicId,
     systemAudioOn,
-    captureQuality,
   });
   const agentCaptureSelectionKeyRef = useRef(agentCaptureSelectionKey);
   agentCaptureSelectionKeyRef.current = agentCaptureSelectionKey;
@@ -4645,11 +4565,11 @@ export function App({
           voiceCleanupEnabled,
           lookbackEnabled: lookbackSecondsForRecording > 0,
           richTracks: richTracksForCapture({
-            captureQuality: options?.captureQuality ?? captureQuality,
+            captureQuality: options?.captureQuality ?? "normal",
             richTracksLabEnabled: richRecordingsLabEnabled,
           }),
           localRecordingMode: recordingLocalMode,
-          captureQuality: options?.captureQuality ?? captureQuality,
+          captureQuality: options?.captureQuality ?? "normal",
           maxDurationMs: options?.maxDurationMs,
           displayId: options?.displayId,
           confirmBegin: options?.confirmBegin,
@@ -5426,9 +5346,7 @@ export function App({
         }
         agentOwnedRecorderRef.current = handle;
         setAgentCaptureState("recording");
-        setAgentCaptureMessage(
-          `Agent capture is recording ${info.recordingId}. Stop remains available here.`,
-        );
+        setAgentCaptureMessage("Agent capture is recording.");
         return {
           recordingId: info.recordingId,
           startedAtMs: info.startedAtMs,
@@ -5497,9 +5415,7 @@ export function App({
       await runner.arm();
       setArmedAgentCaptureSelectionKey(selectionKey);
       setAgentCaptureState("armed");
-      setAgentCaptureMessage(
-        "Armed for one agent-controlled Full screen capture with the current camera and audio settings.",
-      );
+      setAgentCaptureMessage("Armed for one agent capture.");
     } catch (err) {
       if (runner && captureHostRunnerRef.current === runner) {
         await runner.disarm().catch(() => {});
@@ -5571,12 +5487,6 @@ export function App({
     agentCaptureState === "starting" ||
     agentCaptureState === "recording" ||
     agentCaptureState === "disarming";
-  const captureQualityLocked =
-    Boolean(recorder) ||
-    recordingFlowActive ||
-    recordingStopFinalizing ||
-    agentCaptureState === "arming" ||
-    agentCaptureHasHost;
   const agentCaptureUnavailableReason = agentCaptureSourceProblem
     ? agentCaptureSourceProblem.message
     : authStatus !== "authed" ||
@@ -5586,6 +5496,37 @@ export function App({
       : recorder || recordingFlowActive || recordingStopFinalizing
         ? "Finish the current recording before arming agent capture."
         : null;
+  const agentCapture: AgentCaptureControl = {
+    active: agentCaptureHasHost || agentCaptureState === "arming",
+    message: agentCaptureMessage ?? agentCaptureUnavailableReason,
+    isError: agentCaptureState === "error",
+    actionLabel:
+      agentCaptureState === "arming"
+        ? "Choosing…"
+        : agentCaptureState === "starting"
+          ? "Starting…"
+          : agentCaptureState === "disarming"
+            ? "Disarming…"
+            : agentCaptureHasHost
+              ? agentCaptureState === "recording"
+                ? "Stop + disarm"
+                : "Disarm"
+              : "Arm",
+    actionDisabled:
+      agentCaptureState === "arming" ||
+      agentCaptureState === "starting" ||
+      agentCaptureState === "disarming" ||
+      (!agentCaptureHasHost && !agentCaptureConfigured) ||
+      (!agentCaptureHasHost &&
+        (Boolean(recorder) || recordingFlowActive || recordingStopFinalizing)),
+    onAction: () => {
+      if (agentCaptureHasHost) {
+        void disarmAgentCapture().catch(() => {});
+      } else {
+        void armAgentCapture();
+      }
+    },
+  };
 
   const localRecoveryFiles = mapRecordFirstFilesForRecovery(
     [...recordFirstFiles, ...unclaimedRecordFirstFiles],
@@ -5912,6 +5853,7 @@ export function App({
             void setLabEnabled(lab, enabled)
           }
           recordingActive={isRecording || recordingFlowActive}
+          agentCapture={agentCapture}
           initial={serverUrl}
           serverUrl={serverUrl}
           signedInAs={signedInAs}
@@ -6139,21 +6081,11 @@ export function App({
 
         <div className="panel" inert={recordingStartPending}>
           {showSourceRow ? (
-            <>
-              <SourceRow
-                value={source}
-                onChange={setSource}
-                includeRegion={isMacPlatform()}
-              />
-              <CaptureQualityRow
-                value={captureQuality}
-                onChange={setCaptureQuality}
-                disabled={captureQualityLocked}
-                richTracksExcluded={
-                  captureQuality === "motion" && richRecordingsLabEnabled
-                }
-              />
-            </>
+            <SourceRow
+              value={source}
+              onChange={setSource}
+              includeRegion={isMacPlatform()}
+            />
           ) : null}
 
           <MediaDeviceRow
@@ -6199,57 +6131,6 @@ export function App({
           ) : null}
         </div>
 
-        <Alert className="p-2 text-xs">
-          <div className="flex min-w-0 flex-1 items-center justify-between gap-3">
-            <div className="min-w-0">
-              <AlertTitle className="mb-0">Agent capture</AlertTitle>
-              <AlertDescription
-                className="text-[11px] leading-tight"
-                role={agentCaptureState === "error" ? "alert" : "status"}
-              >
-                {agentCaptureMessage ??
-                  agentCaptureUnavailableReason ??
-                  "Arm one Full screen capture with the current camera and audio settings. You can stop it at any time."}
-              </AlertDescription>
-            </div>
-            <Button
-              type="button"
-              variant={agentCaptureHasHost ? "outline" : "secondary"}
-              size="sm"
-              className="h-7 shrink-0 px-2 text-xs"
-              disabled={
-                agentCaptureState === "arming" ||
-                agentCaptureState === "starting" ||
-                agentCaptureState === "disarming" ||
-                (!agentCaptureHasHost && !agentCaptureConfigured) ||
-                (!agentCaptureHasHost &&
-                  (Boolean(recorder) ||
-                    recordingFlowActive ||
-                    recordingStopFinalizing))
-              }
-              onClick={() => {
-                if (agentCaptureHasHost) {
-                  void disarmAgentCapture().catch(() => {});
-                } else {
-                  void armAgentCapture();
-                }
-              }}
-            >
-              {agentCaptureState === "arming"
-                ? "Choosing…"
-                : agentCaptureState === "starting"
-                  ? "Starting…"
-                  : agentCaptureState === "disarming"
-                    ? "Disarming…"
-                    : agentCaptureHasHost
-                      ? agentCaptureState === "recording"
-                        ? "Stop + disarm"
-                        : "Disarm"
-                      : "Arm"}
-            </Button>
-          </div>
-        </Alert>
-
         {!isRecording ? (
           <button
             data-recovery-focus-fallback
@@ -6286,10 +6167,25 @@ export function App({
           </button>
         ) : null}
 
-        {!isRecording &&
-        localRecordingMode === "off" &&
-        videoStorageStatus === "configured" &&
-        hostedClipsRemaining !== null ? (
+        {agentCapture.active ? (
+          <p
+            className="hosted-clips-left"
+            role={agentCapture.isError ? "alert" : "status"}
+          >
+            {agentCapture.message}{" "}
+            <button
+              type="button"
+              className="hosted-clips-activate"
+              disabled={agentCapture.actionDisabled}
+              onClick={agentCapture.onAction}
+            >
+              {agentCapture.actionLabel}
+            </button>
+          </p>
+        ) : !isRecording &&
+          localRecordingMode === "off" &&
+          videoStorageStatus === "configured" &&
+          hostedClipsRemaining !== null ? (
           <p className="hosted-clips-left">
             {t("recordRoute.freeClipsLeft", { count: hostedClipsRemaining })}
             {" · "}
@@ -7624,6 +7520,7 @@ function Setup({
   labsSignedIn,
   onLabEnabledChange,
   recordingActive = false,
+  agentCapture,
   initial,
   serverUrl,
   signedInAs,
@@ -7669,6 +7566,7 @@ function Setup({
     enabled: boolean,
   ) => void;
   recordingActive?: boolean;
+  agentCapture?: AgentCaptureControl;
   initial?: string | null;
   serverUrl?: string;
   signedInAs?: string | null;
@@ -8988,6 +8886,28 @@ function Setup({
             }
           />
         </SettingsGroup>
+        {agentCapture ? (
+          <SettingsGroup>
+            <SettingsRow
+              label="Agent capture"
+              description="Arm one Full screen capture with the current camera and audio settings. You can stop it at any time."
+              control={
+                <SettingsActionButton
+                  disabled={agentCapture.actionDisabled}
+                  onClick={agentCapture.onAction}
+                >
+                  {agentCapture.actionLabel}
+                </SettingsActionButton>
+              }
+            >
+              {agentCapture.message ? (
+                <span role={agentCapture.isError ? "alert" : "status"}>
+                  {agentCapture.message}
+                </span>
+              ) : null}
+            </SettingsRow>
+          </SettingsGroup>
+        ) : null}
       </div>
     );
   }

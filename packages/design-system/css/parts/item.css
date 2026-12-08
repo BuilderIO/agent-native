@@ -71,6 +71,16 @@
     line-height: var(--line-height-2);
   }
 
+  /* A caption inside the group, above its rows. */
+  .item-group[data-size="xs"] > .item-group-label {
+    margin: 0;
+    padding: var(--space-2) var(--space-2) var(--space-1);
+    color: var(--fg-muted);
+    font-size: var(--font-size-1);
+    line-height: var(--line-height-1);
+    font-weight: var(--font-weight-regular);
+  }
+
   .item-group[data-variant="outline"] {
     overflow: hidden;
     border: 1px solid var(--line-subtle);
@@ -97,6 +107,33 @@
     text-align: start;
     text-decoration: none;
     outline-style: none;
+  }
+
+  /* A compact row for a list inside a popover or dialog: no inline padding. */
+  .item[data-size="sm"] {
+    gap: var(--space-2);
+    min-height: var(--size-5);
+    padding: var(--space-1) 0;
+  }
+
+  /* The same row for a popover with 4px of padding: it carries its own inline
+     padding, so its hover fill spans the popup. */
+  .item[data-size="xs"] {
+    gap: var(--space-2);
+    min-height: var(--item-min-height, var(--size-5));
+    padding: var(--space-1) var(--space-2);
+    border-radius: calc(var(--shape-control) * var(--corner-scale, 1));
+    font-size: var(--font-size-1);
+    line-height: var(--line-height-1);
+  }
+
+  .item[data-size="xs"] .item-content {
+    gap: 0;
+  }
+
+  .item[data-size="xs"] .item-title {
+    font-size: var(--font-size-1);
+    line-height: var(--line-height-1);
   }
 
   /* A row that is a control: the whole row is its hit area. */

@@ -24,7 +24,7 @@ import {
   useFontPreviewPrefetch,
   useWarmWhenIdle,
   warmFontPickerPreviews,
-} from "../../design-tweaks/font-family.js";
+} from "../../design-tweaks/font-picker-support.js";
 import {
   type GoogleFontCatalogState,
   loadGoogleFontCatalog,
@@ -35,6 +35,7 @@ import {
 import { cn } from "../../utils.js";
 import { isComposingKey } from "../is-composing-key.js";
 import { IconButton } from "./button.js";
+import { FontPickerHeader, FontPickerStatus } from "./font-picker-shell.js";
 import { Input, InputSlot } from "./input.js";
 import {
   Menu,
@@ -43,16 +44,10 @@ import {
   MenuRadioItem,
   MenuTrigger,
 } from "./menu.js";
-import {
-  Popover,
-  PopoverClose,
-  PopoverPopup,
-  PopoverTrigger,
-} from "./popover.js";
+import { Popover, PopoverPopup, PopoverTrigger } from "./popover.js";
 import { splitProps } from "./props.js";
-import { SegmentedControl, SegmentedControlItem } from "./segmented-control.js";
 
-export type { FontPickerSource } from "../../design-tweaks/font-family.js";
+export type { FontPickerSource } from "../../design-tweaks/font-picker-support.js";
 
 export type FontPickerTab = "fonts" | "tokens";
 
@@ -107,6 +102,7 @@ export interface FontPickerLabels {
   tokensLoading: string;
   tokensError: string;
   noTokens: string;
+  detach: string;
 }
 
 /** Glyphs for the popup's buttons, the search field and the selected row. */
@@ -136,10 +132,14 @@ export interface FontPickerProps
   mixed?: boolean;
   /** Fonts the document already uses, listed first under "In this design". */
   documentFonts?: readonly string[];
-  /** The Google Fonts catalog; the shared one when omitted. */
+  /** Opt into fetching Google Fonts previews and the shared catalog. Defaults to offline. */
+  googleFonts?: boolean;
+  /** A host-supplied catalog. Searching it never requires remote previews. */
   catalog?: GoogleFontCatalogState;
   /** The design's font tokens. Without them the popup has no Tokens tab. */
   tokens?: FontPickerTokens;
+  /** Lists Detach first on the Tokens tab while `value` is a token. */
+  onDetach?: () => void;
   /** Adds an "Add font" button that calls this, after the popover closes. */
   onUpload?: () => void;
   /** Disables "Add font" while an upload runs. */
@@ -168,6 +168,7 @@ const DEFAULT_LABELS: FontPickerLabels = {
   tokensLoading: "Loading tokens",
   tokensError: "Couldn't load tokens.",
   noTokens: "No font tokens",
+  detach: "Detach token",
 };
 
 const DEFAULT_ICONS: FontPickerIcons = {
@@ -184,11 +185,14 @@ const DEFAULT_OPTIONS: readonly FontFamilySelectOption[] =
     label: option.label ?? displayFontFamilyName(option.value),
   }));
 
+const OFFLINE_CATALOG: GoogleFontCatalogState = { status: "idle" };
 const ROW_HEIGHT = 24;
 const LIST_HEIGHT = 368;
 const POPUP_CLEARANCE = 448 + 8;
 const SCREEN_ROWS = Math.ceil(LIST_HEIGHT / ROW_HEIGHT);
 const OVERSCAN = 4;
+
+const DETACH_KEY = "detach";
 
 const TOKEN_VALUE = /^var\(\s*(--[\w-]+)\s*(?:,[\s\S]*)?\)$/;
 
@@ -247,8 +251,10 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
         options = DEFAULT_OPTIONS,
         mixed = false,
         documentFonts,
+        googleFonts = false,
         catalog,
         tokens,
+        onDetach,
         onUpload,
         uploading = false,
         onOpenChange,
@@ -286,7 +292,8 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
     const searchRef = React.useRef<HTMLInputElement>(null);
     const listId = React.useId();
     const sharedCatalog = useGoogleFontCatalog();
-    const catalogState = catalog ?? sharedCatalog;
+    const catalogState =
+      catalog ?? (googleFonts ? sharedCatalog : OFFLINE_CATALOG);
     const catalogFonts =
       catalogState.status === "ready" ? catalogState.fonts : undefined;
     useGoogleFontPreviewVersion();
@@ -327,12 +334,26 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
         ),
       [optionsKey, catalogFonts, documentFontsKey, search, source],
     );
+    const detachable = onDetach !== undefined && selectedVar !== undefined;
     const tokenRows = React.useMemo(
       () =>
         tokens?.status === "ready"
-          ? matchTokens(tokens.tokens, search, catalogState)
+          ? [
+              ...(detachable && !search.trim()
+                ? [
+                    {
+                      kind: "option" as const,
+                      key: DETACH_KEY,
+                      value: DETACH_KEY,
+                      label: labels.detach,
+                      previewFamily: "inherit",
+                    },
+                  ]
+                : []),
+              ...matchTokens(tokens.tokens, search, catalogState),
+            ]
           : [],
-      [tokens, search, catalogState],
+      [tokens, search, catalogState, detachable, labels.detach],
     );
     const selectedIn = (list: readonly FontPickerRow[], inTab: FontPickerTab) =>
       list.findIndex((row) =>
@@ -354,7 +375,7 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
     const visibleRows = rows.slice(first, last);
 
     const noteScroll = useFontPreviewPrefetch({
-      open,
+      open: open && googleFonts,
       rows,
       first,
       last,
@@ -362,7 +383,8 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
       screenRows: SCREEN_ROWS,
     });
 
-    const warm = () =>
+    const warm = () => {
+      if (!googleFonts) return;
       warmFontPickerPreviews({
         options,
         documentFonts: documentFontsKey ? documentFontsKey.split("\n") : [],
@@ -370,6 +392,7 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
         screenRows: SCREEN_ROWS,
         ...(catalog !== undefined ? { catalog } : {}),
       });
+    };
     useWarmWhenIdle(warm);
 
     const scrollToIndex = (index: number, center = false) => {
@@ -425,7 +448,7 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
         setScrollTop(0);
         return;
       }
-      void loadGoogleFontCatalog();
+      if (googleFonts && catalog === undefined) void loadGoogleFontCatalog();
       const nextTab: FontPickerTab =
         selectedVar !== undefined && tokens !== undefined ? "tokens" : "fonts";
       setTab(nextTab);
@@ -437,7 +460,8 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
     };
 
     const choose = (nextValue: string) => {
-      onValueChange(nextValue);
+      if (nextValue === DETACH_KEY) onDetach?.();
+      else onValueChange(nextValue);
       changeOpen(false);
     };
 
@@ -533,34 +557,24 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
           aria-label={labels.popup}
           initialFocus={searchRef}
         >
-          <div className="font-picker-header">
-            {tokens === undefined ? (
-              <span />
-            ) : (
-              <SegmentedControl
-                className="font-picker-tabs"
-                aria-label={labels.popup}
-                value={activeTab}
-                onValueChange={(next) => {
-                  setTab(next === "tokens" ? "tokens" : "fonts");
-                  resetList();
-                }}
-              >
-                <SegmentedControlItem value="fonts">
-                  {labels.fonts}
-                </SegmentedControlItem>
-                <SegmentedControlItem value="tokens">
-                  {labels.tokens}
-                </SegmentedControlItem>
-              </SegmentedControl>
-            )}
-            <PopoverClose
-              render={<IconButton variant="ghost" color="gray" />}
-              aria-label={labels.close}
-            >
-              {icons.close}
-            </PopoverClose>
-          </div>
+          <FontPickerHeader
+            label={labels.popup}
+            tabs={
+              tokens === undefined
+                ? undefined
+                : [
+                    { value: "fonts" as const, label: labels.fonts },
+                    { value: "tokens" as const, label: labels.tokens },
+                  ]
+            }
+            value={activeTab}
+            onValueChange={(next) => {
+              setTab(next);
+              resetList();
+            }}
+            closeLabel={labels.close}
+            closeIcon={icons.close}
+          />
           <div className="font-picker-toolbar">
             <Input
               ref={searchRef}
@@ -656,13 +670,9 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
             }}
           >
             {status ? (
-              <div
-                role="status"
-                className="font-picker-status"
-                data-state={status.state}
-              >
+              <FontPickerStatus state={status.state}>
                 {status.text}
-              </div>
+              </FontPickerStatus>
             ) : (
               <div
                 className="font-picker-rows"
@@ -706,11 +716,20 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
                       <span className="font-picker-check" aria-hidden>
                         {selected ? icons.check : null}
                       </span>
-                      <FontPickerRowLabel
-                        row={row}
-                        className="font-picker-label"
-                        pendingClassName="font-picker-label"
-                      />
+                      {googleFonts ? (
+                        <FontPickerRowLabel
+                          row={row}
+                          className="font-picker-label"
+                          pendingClassName="font-picker-label"
+                        />
+                      ) : (
+                        <span
+                          className="font-picker-label"
+                          style={{ fontFamily: row.previewFamily ?? row.value }}
+                        >
+                          {row.label}
+                        </span>
+                      )}
                     </div>
                   );
                 })}

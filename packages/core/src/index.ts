@@ -1,5 +1,6 @@
 export * from "./config.js";
 export * from "./authorization/index.js";
+export { isValidDelegatedMcpCredentialIssuedAt } from "./mcp/credential-issued-at.js";
 
 export {
   createProductionAgentHandler,
@@ -71,6 +72,7 @@ export * from "./user-profile/index.js";
 export {
   embedApp,
   MCP_APP_REQUEST_ORIGIN_CSP_SOURCE,
+  type EmbedAppDisplay,
   type EmbedAppOptions,
 } from "./mcp/embed-app.js";
 export {

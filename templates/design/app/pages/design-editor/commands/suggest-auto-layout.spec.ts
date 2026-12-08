@@ -2,9 +2,14 @@ import { buildCodeLayerProjection } from "@shared/code-layer";
 import { describe, expect, it, vi } from "vitest";
 
 const toastError = vi.hoisted(() => vi.fn());
-vi.mock("sonner", () => ({
-  toast: Object.assign(vi.fn(), { error: toastError }),
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: Object.assign(vi.fn(), { error: toastError }),
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 import type { FrameMeasurement } from "@/pages/design-editor/measure-child-rects";
 

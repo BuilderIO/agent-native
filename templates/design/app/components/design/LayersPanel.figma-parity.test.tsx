@@ -2,13 +2,18 @@
 
 import { act, createRef, type ComponentProps } from "react";
 import { createRoot } from "react-dom/client";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   LayersPanel,
   type LayersPanelHandle,
   type LayersPanelNode,
 } from "./LayersPanel";
+import {
+  mockTreeLayout,
+  openCollapseAllItem,
+  treeitem,
+} from "./LayersPanel.test-utils";
 
 (
   globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }
@@ -22,9 +27,12 @@ type PanelProps = ComponentProps<typeof LayersPanel>;
 
 let cleanup: (() => Promise<void>) | null = null;
 
+beforeEach(() => mockTreeLayout());
+
 afterEach(async () => {
   await cleanup?.();
   cleanup = null;
+  vi.restoreAllMocks();
 });
 
 async function renderPanel(props: Partial<PanelProps> = {}) {
@@ -56,17 +64,11 @@ async function renderPanel(props: Partial<PanelProps> = {}) {
   return { host, ref, render };
 }
 
-function rowButton(host: HTMLElement, id: string) {
-  const button = host.querySelector<HTMLElement>(
-    `[data-layer-row-button][data-layer-node-id="${id}"]`,
-  );
-  if (!button) throw new Error(`no row for ${id}`);
-  return button;
-}
+const rowButton = treeitem;
 
 function rowIcon(host: HTMLElement, id: string) {
   const icon = rowButton(host, id).querySelector<HTMLElement>(
-    "[data-layer-row-icon]",
+    ".layer-tree-icon",
   );
   if (!icon) throw new Error(`no icon for ${id}`);
   return icon;
@@ -171,8 +173,8 @@ describe("LayersPanel rename with Tab", () => {
       onRename,
     });
     const order = Array.from(
-      host.querySelectorAll<HTMLElement>("[data-layer-row-button]"),
-    ).map((button) => button.dataset.layerNodeId);
+      host.querySelectorAll<HTMLElement>('[role="treeitem"]'),
+    ).map((row) => row.dataset.layerNodeId);
     expect(order).toHaveLength(3);
     const [first, second] = order as [string, string, string];
 
@@ -180,7 +182,7 @@ describe("LayersPanel rename with Tab", () => {
       expect(ref.current?.beginRename(first)).toBe(true);
     });
     const firstInput = host.querySelector<HTMLInputElement>(
-      "input[data-layer-row-name]",
+      '[role="treeitem"] input',
     )!;
     await act(async () => {
       const setValue = Object.getOwnPropertyDescriptor(
@@ -195,23 +197,57 @@ describe("LayersPanel rename with Tab", () => {
 
     expect(onRename).toHaveBeenCalledWith(first, "Renamed");
     const secondInput = rowButton(host, second).querySelector<HTMLInputElement>(
-      "input[data-layer-row-name]",
+      "input",
     );
     expect(secondInput).not.toBeNull();
     await vi.waitFor(() => expect(document.activeElement).toBe(secondInput));
 
     await pressKey(secondInput!, "Tab", { shiftKey: true });
 
-    expect(
-      rowButton(host, first).querySelector("input[data-layer-row-name]"),
-    ).not.toBeNull();
-    expect(
-      rowButton(host, second).querySelector("input[data-layer-row-name]"),
-    ).toBeNull();
+    expect(rowButton(host, first).querySelector("input")).not.toBeNull();
+    expect(rowButton(host, second).querySelector("input")).toBeNull();
   });
 });
 
 describe("LayersPanel search", () => {
+  it.each(["click", "keyboard", "range"] as const)(
+    "preserves layers outside the filter when adding a row by %s",
+    async (input) => {
+      const onSelectionChange = vi.fn();
+      const { host } = await renderPanel({
+        layers: [
+          { id: "alpha", name: "Alpha", type: "element" },
+          { id: "beta", name: "Beta", type: "element" },
+          { id: "gamma", name: "Gamma", type: "element" },
+        ],
+        selectedIds: ["alpha", "beta"],
+        searchQuery: "Gamma",
+        onSelectionChange,
+      });
+      const gamma = rowButton(host, "gamma");
+
+      if (input === "keyboard") {
+        await pressKey(gamma, " ", { metaKey: true });
+      } else {
+        await act(async () => {
+          gamma.dispatchEvent(
+            new MouseEvent("click", {
+              bubbles: true,
+              detail: 1,
+              metaKey: true,
+              shiftKey: input === "range",
+            }),
+          );
+        });
+      }
+
+      expect(onSelectionChange).toHaveBeenCalledExactlyOnceWith(
+        ["alpha", "beta", "gamma"],
+        expect.objectContaining({ id: "gamma", additive: true }),
+      );
+    },
+  );
+
   function searchInput(host: HTMLElement) {
     return host.querySelector<HTMLInputElement>(
       'input[placeholder="layersPanel.searchPlaceholder"]',
@@ -264,10 +300,29 @@ describe("LayersPanel search", () => {
   });
 });
 
-describe("LayersPanel scroll into view", () => {
-  it("leaves room for the whole row around the icon it scrolls to", async () => {
-    const { host } = await renderPanel();
-    expect(rowIcon(host, "n1").className).toContain("scroll-my-3");
+describe("LayersPanel canvas hover sync", () => {
+  it("reports the hovered and left layer ids", async () => {
+    const onHoverLayer = vi.fn();
+    const onLeaveLayer = vi.fn();
+    const { host } = await renderPanel({ onHoverLayer, onLeaveLayer });
+    const row = rowButton(host, "n1");
+    await act(async () => {
+      row.dispatchEvent(
+        new MouseEvent("mouseover", { bubbles: true, relatedTarget: null }),
+      );
+    });
+    expect(onHoverLayer).toHaveBeenCalledWith("n1");
+    await act(async () => {
+      row.dispatchEvent(
+        new MouseEvent("mouseout", { bubbles: true, relatedTarget: null }),
+      );
+    });
+    expect(onLeaveLayer).toHaveBeenCalledWith("n1");
+  });
+
+  it("marks the canvas-hovered layer when it is not selected", async () => {
+    const { host } = await renderPanel({ hoveredLayerId: "n1" });
+    expect(rowButton(host, "n1").className).toContain("bg-fill-hover");
   });
 });
 
@@ -303,6 +358,18 @@ describe("LayersPanel layer icons", () => {
       { id: "group", name: "Group", type: "group" },
       { id: "component", name: "Button", type: "component" },
       {
+        id: "instance",
+        name: "Button copy",
+        type: "component",
+        selectionTone: "instance",
+      },
+      {
+        id: "variant",
+        name: "Primary button",
+        type: "component",
+        selectionTone: "variant",
+      },
+      {
         id: "button",
         name: "Action",
         type: "frame",
@@ -316,15 +383,20 @@ describe("LayersPanel layer icons", () => {
     expect(iconName(host, "group")).toBe("tabler-icon-square-dashed");
     expect(iconName(host, "component")).toBe("tabler-icon-components");
     expect(iconName(host, "button")).toBe("tabler-icon-frame");
-    const componentColor = "text-[var(--design-editor-component-color)]";
-    expect(rowIcon(host, "component").className).toContain(componentColor);
-    expect(rowIcon(host, "button").className).not.toContain(componentColor);
     expect(
-      rowIcon(host, "button").querySelector("svg")?.getAttribute("class"),
-    ).not.toContain(componentColor);
+      rowIcon(host, "component").querySelector('[data-tone="component"]'),
+    ).not.toBeNull();
+    expect(
+      rowIcon(host, "instance").querySelector('[data-tone="instance"]'),
+    ).not.toBeNull();
+    expect(
+      rowIcon(host, "variant").querySelector('[data-tone="variant"]'),
+    ).not.toBeNull();
+    expect(rowIcon(host, "button").querySelector("[data-tone]")).toBeNull();
   });
 });
 
+// oracle-change: Collapse all is an item in the Layers filter menu, not an icon button
 describe("LayersPanel collapse all", () => {
   it("is labelled for every layer and collapses the selection path when nothing else is open", async () => {
     const onExpandedIdsChange = vi.fn();
@@ -343,11 +415,8 @@ describe("LayersPanel collapse all", () => {
     });
     onExpandedIdsChange.mockClear();
 
-    const button = host.querySelector<HTMLButtonElement>(
-      '[data-layers-panel-action="collapse"]',
-    );
-    expect(button?.getAttribute("aria-label")).toBe("layersPanel.collapseAll");
-    expect(button?.disabled).toBe(false);
+    const button = await openCollapseAllItem(host);
+    expect(button?.getAttribute("aria-disabled")).not.toBe("true");
 
     await act(async () => button!.click());
     expect(onExpandedIdsChange).toHaveBeenCalledWith([]);
@@ -366,10 +435,8 @@ describe("LayersPanel collapse all", () => {
       expandedIds: [],
     });
     expect(
-      host.querySelector<HTMLButtonElement>(
-        '[data-layers-panel-action="collapse"]',
-      )?.disabled,
-    ).toBe(true);
+      (await openCollapseAllItem(host))?.getAttribute("aria-disabled"),
+    ).toBe("true");
   });
 });
 
@@ -384,7 +451,7 @@ describe("LayersPanel drag autoscroll", () => {
     });
     const first = rowButton(host, "first");
     const second = rowButton(host, "second");
-    const scroller = first.closest('[role="tree"]')?.parentElement;
+    const scroller = first.closest<HTMLElement>('[role="tree"]');
     if (!scroller) throw new Error("Missing Layers scroller");
     vi.spyOn(scroller, "getBoundingClientRect").mockReturnValue(
       new DOMRect(0, 0, 240, 400),

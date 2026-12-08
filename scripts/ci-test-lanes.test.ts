@@ -8,20 +8,53 @@ import { fileURLToPath } from "node:url";
 
 import {
   assertFullCoverage,
+  assertVisualTestPackages,
   catalogContractAppsForChangedPaths,
   catalogContractCoreSpecs,
   cliEntryCoreSpecs,
   isShardableTestScript,
+  packTests,
   partitionTargetedWeighted,
   partitionWeighted,
   readChangedPaths,
   requiresFullCoreFastTests,
   splitLargePackages,
   toolSearchBenchmarkCoreSpecs,
+  weighTests,
 } from "./ci-test-lanes.ts";
+import { loadTimings } from "./ci-test-timings.ts";
 
 const pkgs = (...entries: Array<[string, number]>) =>
   entries.map(([name, files]) => ({ name, files }));
+
+test("visual filters require all component suites and preserve Toolkit sharding", () => {
+  const packages = pkgs(
+    ["@agent-native/design-system", 20],
+    ["@agent-native/design-system-react", 1],
+    ["@agent-native/toolkit", 880],
+  );
+  const filters = packages.map(({ name }) => name);
+  assertVisualTestPackages(filters, packages);
+  assert.throws(
+    () => assertVisualTestPackages(filters, packages.slice(1)),
+    /Missing shared visual test package/,
+  );
+  assertVisualTestPackages(["...{packages/toolkit}"], []);
+  const minimums = new Map([["@agent-native/toolkit", 2]]);
+  const lanes = partitionTargetedWeighted(
+    packages.map((pkg) => ({
+      ...pkg,
+      shardable: pkg.name === "@agent-native/toolkit",
+    })),
+    3,
+    0,
+    "changed",
+    [],
+    minimums,
+  );
+  assertFullCoverage(lanes, packages, false, minimums);
+  assert.equal(lanes.length, 3);
+});
 
 test("gives a package a core shard would push past a fair share its own lane", () => {
   const rest = pkgs(["design", 850], ["a", 400], ["b", 300], ["c", 200]);
@@ -153,6 +186,7 @@ test("runs the catalog contract specs for any workspace source change", (t) => {
     "src/action-conformance-inventory.spec.ts",
     "src/mcp/advertised-tool-annotations.spec.ts",
     "src/mcp/agent-mcp-parity.spec.ts",
+    "src/mcp/mcp-read-app-views.spec.ts",
     "src/mcp/instructions-name-advertised-tools.spec.ts",
     "src/mcp/hidden-inline-apps.spec.ts",
   ];
@@ -308,7 +342,7 @@ test("shards a Vitest package heavier than a fair lane share", () => {
     .filter((shard) => shard.name === "design")
     .map((shard) => shard.shard)
     .sort();
-  assert.deepEqual(designShards, ["1/3", "2/3", "3/3"]);
+  assert.deepEqual(designShards, ["1/6", "2/6", "3/6", "4/6", "5/6", "6/6"]);
   assert.ok(lanes.every((lane) => !lane.packages.includes("design")));
   assert.ok(Math.max(...lanes.map((lane) => lane.files)) <= 450);
   assertFullCoverage(lanes, rest, true);
@@ -318,7 +352,7 @@ test("a configured shard minimum splits Toolkit across separate lanes without ch
   const root = mkdtempSync(join(tmpdir(), "ci-package-shards-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const [dir, name, files, script] of [
-    ["toolkit", "@agent-native/toolkit", 240, "vitest --run"],
+    ["toolkit", "@agent-native/toolkit", 60, "vitest --run"],
     ["other", "other", 320, "vitest --run"],
     ["tiny", "tiny", 1, "vitest --run"],
     ["custom", "custom", 1, "node --test"],
@@ -480,8 +514,8 @@ test("keeps packages whole when they are unshardable or too small to split", () 
     { name: "custom", files: 900 },
   ]);
   assert.deepEqual(
-    splitLargePackages([{ name: "small", files: 150, shardable: true }], 8, 0),
-    [{ name: "small", files: 150 }],
+    splitLargePackages([{ name: "small", files: 1, shardable: true }], 8, 0),
+    [{ name: "small", files: 1 }],
   );
 });
 
@@ -610,4 +644,84 @@ test("reads changed paths in a blobless clone without fetching blobs", () => {
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test("packs core by measured seconds so heavy files land on different lanes", () => {
+  const heavy = (file: string) => ({ file, weight: 100 });
+  const light = (file: string) => ({ file, weight: 1 });
+  const tests = [heavy("a"), heavy("b"), ...["c", "d", "e", "f"].map(light)];
+  const bins = packTests(tests, 2);
+  assert.deepEqual(
+    bins.map((bin) => bin.filter((t) => t.weight === 100).length),
+    [1, 1],
+  );
+
+  const lanes = partitionWeighted([], 2, 6, undefined, tests);
+  assert.deepEqual(lanes.map((lane) => lane.files).sort(), [102, 102]);
+  assert.deepEqual(lanes.flatMap((lane) => lane.coreFiles ?? []).sort(), [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+  ]);
+});
+
+test("falls back to file count, and to the median for untimed files", (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
+  assert.equal(loadTimings(join(tmpdir(), "no-such-timings.json")), null);
+  assert.equal(warn.mock.callCount(), 1);
+
+  assert.deepEqual(
+    weighTests("pkg", ["a.test.ts", "b.test.ts"], null).map((x) => x.weight),
+    [1, 1],
+  );
+  const timings = new Map([
+    ["pkg/a.test.ts", 30],
+    ["pkg/b.test.ts", 10],
+    ["pkg/c.test.ts", 20],
+  ]);
+  assert.deepEqual(
+    weighTests("pkg", ["a.test.ts", "new.test.ts"], timings).map(
+      (x) => x.weight,
+    ),
+    [30, 20],
+  );
+});
+
+test("a file named inside another's name rides with it, and zero-second files keep a weight", () => {
+  const timings = new Map([
+    ["pkg/x.spec.ts", 5],
+    ["pkg/x.spec.tsx", 3],
+    ["pkg/zero.spec.ts", 0],
+  ]);
+  const tests = weighTests(
+    "pkg",
+    ["x.spec.ts", "x.spec.tsx", "zero.spec.ts"],
+    timings,
+  );
+  assert.deepEqual(tests.map((x) => x.file).sort(), [
+    "x.spec.ts",
+    "zero.spec.ts",
+  ]);
+  assert.equal(tests.find((x) => x.file === "x.spec.ts")?.weight, 8);
+  assert.ok(tests.every((x) => x.weight > 0));
+});
+
+test("a src-level file also claims same-named files in subfolders", () => {
+  const tests = weighTests(
+    "pkg",
+    ["src/index.spec.ts", "src/a/index.spec.ts", "src/other.spec.ts"],
+    new Map([
+      ["pkg/src/index.spec.ts", 2],
+      ["pkg/src/a/index.spec.ts", 3],
+      ["pkg/src/other.spec.ts", 1],
+    ]),
+  );
+  assert.deepEqual(tests.map((x) => x.file).sort(), [
+    "src/index.spec.ts",
+    "src/other.spec.ts",
+  ]);
+  assert.equal(tests.find((x) => x.file === "src/index.spec.ts")?.weight, 5);
 });

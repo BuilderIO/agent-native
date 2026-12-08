@@ -212,6 +212,20 @@ a known-answer test still proves it catches broken input (the `pan` family
 accepts an unchanged set of visible screens only when every screen was already
 in view and the screens moved with the camera).
 
+## Before a canvas PR merges
+
+The `Runtime budget` check counts what the big-board fixes removed, but it
+cannot judge frame times on a headless runner. Before a canvas PR merges, run
+`pan,zoom,idle` headed on a Mac against a production build, on a 1,000-screen
+board and on the Stripe export, one benchmark at a time, and compare with
+main:
+
+```sh
+pnpm exec tsx scripts/canvas-bench/make-sweep-source.ts --screens 1000 --out ../../.tmp/sweep/screens-1000.json
+pnpm perf:canvas-bench --base-url http://127.0.0.1:9444 --source ../../.tmp/sweep/screens-1000.json --action pan,zoom,idle
+pnpm perf:canvas-bench:compare <main-results> <branch-results>
+```
+
 ## Report
 
 Lead with the verdict. Then paste the compare tables for the actions that

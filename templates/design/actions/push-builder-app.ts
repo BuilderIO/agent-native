@@ -9,6 +9,7 @@ import { z } from "zod";
 
 import { schema } from "../server/db/index.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
+import { withOwnerBuilderAccess } from "../server/lib/owner-access.js";
 import "../server/db/index.js";
 import { readFusionApp } from "../shared/full-app.js";
 
@@ -50,10 +51,12 @@ export default defineAction({
       });
     }
 
-    const record = await pushFusionBranch({
-      projectId: fusionApp.projectId,
-      branchName: fusionApp.branchName,
-    });
+    const record = await withOwnerBuilderAccess(designId, () =>
+      pushFusionBranch({
+        projectId: fusionApp.projectId,
+        branchName: fusionApp.branchName,
+      }),
+    );
 
     const detail =
       asString(record.message) ??

@@ -1,12 +1,6 @@
 import type { DesignTool, EditorMode, ShapeTool } from "./types";
 
-export type ToolbarGroupId =
-  | "move"
-  | "frame"
-  | "shapes"
-  | "text"
-  | "pen"
-  | "comment";
+export type ToolbarGroupId = "move" | "frame" | "text" | "pen" | "comment";
 
 /**
  * Interact browses the running app and nothing in it is selectable, so no tool
@@ -21,7 +15,6 @@ export function getToolbarGroups(
   return [
     "move",
     "frame",
-    "shapes",
     "text",
     "pen",
     ...(canComment ? (["comment"] as const) : []),
@@ -55,7 +48,6 @@ export function getActiveFrameGroupTool(
   return activeTool === "frame" ? frameToolDraws : null;
 }
 
-/** The Shapes-group tool the active tool corresponds to, or null for another group's. */
 export function getActiveShapeGroupTool(
   activeTool: DesignTool,
 ): ShapeTool | null {

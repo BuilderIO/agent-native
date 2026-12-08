@@ -3,6 +3,7 @@ import path from "path";
 
 import { isMap, parseDocument } from "yaml";
 
+import { releasedFrameworkPackageVersion } from "./framework-package-versions.js";
 import {
   BUILDER_CODE_STARTER_LOCAL_SKILLS,
   FACTORY_TEMPLATE_LOCAL_SKILLS,
@@ -132,6 +133,11 @@ export function workspacifyApp(opts: WorkspacifyOptions): void {
             }
             if (key === "@agent-native/toolkit") {
               deps[key] = toolkitDependencyVersion;
+            }
+            if (key === "@agent-native/design-system") {
+              deps[key] =
+                workspacePinnedVersion(opts.workspaceRoot, key) ??
+                releasedFrameworkPackageVersion(key);
             }
             if (key === "@agent-native/agentkit") {
               deps[key] = agentKitDependencyVersion;

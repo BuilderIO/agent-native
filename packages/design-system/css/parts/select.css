@@ -43,7 +43,7 @@
     --_height: var(--control-height-3);
     --_icon: var(--control-icon-size-3);
     --_padding: var(--space-2);
-    --_radius: var(--radius-2);
+    --_radius: var(--radius-3);
 
     display: flex;
     align-items: center;
@@ -78,12 +78,15 @@
     --control-font-size: var(--control-font-size-2);
     --control-line-height: var(--control-line-height-2);
     --_height: var(--control-height-2);
+    --_radius: var(--radius-2);
     --_icon: var(--control-icon-size-2);
   }
 
   .select-trigger[data-variant="surface"] {
     background-color: var(--fill-field);
-    box-shadow: inset 0 0 0 1px var(--line-strong);
+    box-shadow:
+      inset 0 0 0 1px var(--line-strong),
+      0 1px 1px var(--shadow-tint-a1);
     color: var(--fg-default);
   }
 
@@ -205,9 +208,9 @@
     --control-line-height: var(--control-line-height-3);
     --_slide-x: 0px;
     --_slide-y: 0px;
-    --_row: var(--menu-row-height, var(--size-4));
-    --_icon: var(--control-icon-size-3);
-    --_inset: calc(var(--space-2) + var(--_icon) + var(--control-gap));
+    --_row-height: var(--menu-row-height, var(--size-4));
+    --_icon-size: var(--control-icon-size-3);
+    --_inset: calc(var(--space-2) + var(--_icon-size) + var(--control-gap));
 
     box-sizing: border-box;
     min-width: min(
@@ -230,13 +233,6 @@
     transition-property: opacity, scale, translate;
     transition-duration: var(--duration-2);
     transition-timing-function: var(--ease-enter);
-  }
-
-  .select-popup[data-size="sm"] {
-    --control-font-size: var(--control-font-size-1);
-    --control-line-height: var(--control-line-height-1);
-    --_row: var(--menu-compact-row-height, var(--size-3));
-    --_icon: var(--control-icon-size-2);
   }
 
   .select-popup[data-side="bottom"] {
@@ -294,7 +290,7 @@
     gap: var(--space-1);
     box-sizing: border-box;
     width: 100%;
-    min-height: var(--_row);
+    min-height: var(--_row-height);
     padding: 0 var(--space-2);
     padding-inline-start: var(--_inset);
     border-radius: calc(var(--radius-1) * var(--corner-scale, 1));
@@ -343,13 +339,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: var(--_icon);
-    height: var(--_icon);
+    width: var(--_icon-size);
+    height: var(--_icon-size);
   }
 
   .select-item-indicator svg {
-    width: var(--_icon);
-    height: var(--_icon);
+    width: var(--_icon-size);
+    height: var(--_icon-size);
   }
 
   .select-group-label {
