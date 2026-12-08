@@ -2640,6 +2640,7 @@ export function resolveSourceSweepToolCallThreshold(): number {
 }
 const EXPANDED_TOOL_SCHEMA_WARN_BYTES = 32_000;
 const MAX_TOOL_SEARCH_OVERFLOW_NAMES_SHOWN = 5;
+const MAX_DEFERRED_PROVIDER_TOOLS = 10_000;
 const PROVIDER_CORE_TOOL_NAMES = [
   TOOL_SEARCH_ACTION_NAME,
   FOLLOW_UP_SUGGESTIONS_TOOL_NAME,
@@ -7080,18 +7081,22 @@ function sourceSweepDelegationGuardMessage(action: string): string {
   );
 }
 
-function withoutToolReferences(messages: EngineMessage[]): EngineMessage[] {
+function withoutToolReferences(
+  messages: EngineMessage[],
+  keep: (toolName: string) => boolean = () => false,
+): EngineMessage[] {
+  const dangling = (part: EngineContentPart) =>
+    part.type === "tool-result" &&
+    part.toolReferences?.some((name) => !keep(name));
   return messages.map((message) =>
-    message.content.some(
-      (part) => part.type === "tool-result" && part.toolReferences,
-    )
+    message.content.some(dangling)
       ? {
           ...message,
           content: message.content.map((part) => {
-            if (part.type !== "tool-result" || !part.toolReferences)
-              return part;
-            const { toolReferences: _toolReferences, ...rest } = part;
-            return rest;
+            if (part.type !== "tool-result" || !dangling(part)) return part;
+            const { toolReferences, ...rest } = part;
+            const kept = toolReferences!.filter(keep);
+            return kept.length > 0 ? { ...rest, toolReferences: kept } : rest;
           }),
         }
       : message,
@@ -8109,6 +8114,11 @@ async function runAgentLoopInternal(opts: {
     if (loadedToolNames.delete(name)) loadedToolNames.add(name);
   };
   let providerToolCatalog: EngineTool[] | undefined;
+  let providerToolsByName = new Map<string, EngineTool>();
+  const setProviderToolCatalog = (catalog: EngineTool[]) => {
+    providerToolCatalog = catalog;
+    providerToolsByName = new Map(catalog.map((tool) => [tool.name, tool]));
+  };
   // `names` lead with what the model needs most. Below MAX_PROVIDER_TOOLS they
   // append in registry order, so the tools prefix of the prompt cache survives.
   // Past it the request keeps, in this order: tool-search and the follow-up
@@ -8135,7 +8145,7 @@ async function runAgentLoopInternal(opts: {
       ) {
         return [];
       }
-      if (providerToolCatalog?.every((entry) => entry.name !== name)) {
+      if (providerToolCatalog && !providerToolsByName.has(name)) {
         overflow.push(name);
         return [];
       }
@@ -8216,22 +8226,19 @@ async function runAgentLoopInternal(opts: {
   // Anthropic reads the tools array as part of the cached prefix, so a search
   // result must not change it: the rest of the catalog is sent deferred and a
   // loaded tool is revealed by a tool reference in its search result.
-  const buildProviderToolCatalog = (candidates: readonly EngineTool[]) =>
-    limitProviderTools(
-      [
-        ...activeTools,
-        ...candidates
-          .filter(
-            (tool) =>
-              !activeToolNames.has(tool.name) &&
-              !isUnavailableActionEntry(actions[tool.name]),
-          )
-          .map((tool) => ({ ...tool, deferLoading: true })),
-      ],
-      PROVIDER_CORE_TOOL_NAMES,
-    );
+  const buildProviderToolCatalog = (candidates: readonly EngineTool[]) => [
+    ...activeTools,
+    ...candidates
+      .filter(
+        (tool) =>
+          !activeToolNames.has(tool.name) &&
+          !isUnavailableActionEntry(actions[tool.name]),
+      )
+      .slice(0, MAX_DEFERRED_PROVIDER_TOOLS)
+      .map((tool) => ({ ...tool, deferLoading: true })),
+  ];
   if (engine.name === "anthropic") {
-    providerToolCatalog = buildProviderToolCatalog(availableTools ?? tools);
+    setProviderToolCatalog(buildProviderToolCatalog(availableTools ?? tools));
   }
   // Each run resolves the caller's current tools, so a tool the conversation
   // already used or loaded can be gone now. Calls to it are told so rather
@@ -8972,7 +8979,13 @@ async function runAgentLoopInternal(opts: {
         const engineMessages =
           loopBreakerCloseout || completingFollowUpSuggestions
             ? withoutToolReferences(visionMessages)
-            : visionMessages;
+            : providerToolCatalog
+              ? withoutToolReferences(
+                  visionMessages,
+                  (name) =>
+                    providerToolsByName.get(name)?.deferLoading === true,
+                )
+              : visionMessages;
         const reasoningEffort = completingFollowUpSuggestions
           ? ("none" as const)
           : effectiveReasoningEffort;
@@ -9926,8 +9939,9 @@ async function runAgentLoopInternal(opts: {
           if (typeof guard !== "string" && guard.expandToolSurface) {
             expandActiveTools([...activeToolNames, ...availableToolMap.keys()]);
             if (providerToolCatalog) {
-              providerToolCatalog =
-                buildProviderToolCatalog(providerToolCatalog);
+              setProviderToolCatalog(
+                buildProviderToolCatalog(providerToolCatalog),
+              );
             }
           }
           if (receiptGuard && receiptGuard.maxRetries > 0) {
@@ -12124,13 +12138,8 @@ async function runAgentLoopInternal(opts: {
             );
             toolSearch = { matched, overflow, loadedThisStep };
             if (providerToolCatalog) {
-              const deferredNames = new Set(
-                providerToolCatalog
-                  .filter((entry) => entry.deferLoading)
-                  .map((entry) => entry.name),
-              );
-              const referenced = [...new Set(matched)].filter((name) =>
-                deferredNames.has(name),
+              const referenced = [...new Set(matched)].filter(
+                (name) => providerToolsByName.get(name)?.deferLoading === true,
               );
               if (referenced.length > 0) toolReferences = referenced;
             }
@@ -12211,7 +12220,7 @@ async function runAgentLoopInternal(opts: {
                 overflow.length > shown.length
                   ? `, and ${overflow.length - shown.length} more`
                   : "";
-              const overflowNote = `Could not load ${overflow.length} matched ${overflow.length === 1 ? "tool" : "tools"} because the per-request tool limit (${MAX_PROVIDER_TOOLS}) was reached: ${shown.join(", ")}${more}. They are not callable; use tools you already have.`;
+              const overflowNote = `Could not load ${overflow.length} matched ${overflow.length === 1 ? "tool" : "tools"} because the per-request tool limit (${providerToolCatalog?.length ?? MAX_PROVIDER_TOOLS}) was reached: ${shown.join(", ")}${more}. They are not callable; use tools you already have.`;
               // A repeated search's own message says its matches are
               // available, which these are not.
               result =

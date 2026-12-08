@@ -382,12 +382,13 @@ describe("tool-search expansion on the Anthropic engine", () => {
   async function runAnthropic(
     turns: EngineContentPart[][],
     extraOpts: Partial<Parameters<typeof runAgentLoop>[0]> = {},
-  ) {
-    const actions = attachToolSearch({
+    registry: Record<string, ActionEntry> = {
       starter: tool("Starter tool"),
       "alpha-tool": tool("Alpha reporting capability"),
       "beta-tool": tool("Beta forecasting capability"),
-    });
+    },
+  ) {
+    const actions = attachToolSearch(registry);
     const allTools = actionsToEngineTools(actions);
     const requests: Request[] = [];
     const snapshots: EngineMessage[][] = [];
@@ -499,6 +500,76 @@ describe("tool-search expansion on the Anthropic engine", () => {
     expect(
       requests[1].tools.filter((t) => t.deferLoading === true),
     ).toHaveLength(0);
+  });
+
+  it("drops the reference to a tool a guard retry made non-deferred", async () => {
+    let guardCalls = 0;
+    const { requests, snapshots } = await runAnthropic(
+      [[searchCall("s1", { query: "alpha reporting" })]],
+      {
+        finalResponseGuard: () =>
+          guardCalls++ === 0
+            ? {
+                retryMessage: "Look wider.",
+                fallbackMessage: "Nothing found.",
+                maxRetries: 1,
+                expandToolSurface: true,
+              }
+            : null,
+      },
+    );
+    expect(requests).toHaveLength(3);
+    const referencesIn = (messages: EngineMessage[]) =>
+      toolResultsOf(messages).flatMap((result) => result.toolReferences ?? []);
+    expect(referencesIn(snapshots[1])).toEqual(["alpha-tool"]);
+    expect(referencesIn(snapshots[2])).toEqual([]);
+    expect(
+      requests[2].tools.find((t) => t.name === "alpha-tool")?.deferLoading,
+    ).toBeFalsy();
+    expect(toolResultsOf(requests[2].messages)).toHaveLength(1);
+  });
+
+  describe("catalogs past the active tool cap", () => {
+    const bulk = (count: number) =>
+      Object.fromEntries(
+        Array.from({ length: count }, (_, index) => [
+          `bulk-${String(index).padStart(5, "0")}`,
+          tool(`Bulk ${index}`),
+        ]),
+      );
+
+    it("defers every tool beyond the cap and references a late one without changing the list", async () => {
+      const { requests } = await runAnthropic(
+        [[searchCall("s1", { names: ["bulk-00190"] })]],
+        {},
+        { starter: tool("Starter tool"), ...bulk(200) },
+      );
+      expect(requests).toHaveLength(2);
+      expect(requests[0].tools).toHaveLength(202);
+      expect(requests[1].tools).toEqual(requests[0].tools);
+      expect(requests[1].tools.filter((t) => !t.deferLoading)).toHaveLength(2);
+      expect(
+        requests[1].tools.find((t) => t.name === "bulk-00190")?.deferLoading,
+      ).toBe(true);
+      expect(toolResultsOf(requests[1].messages)[0].toolReferences).toEqual([
+        "bulk-00190",
+      ]);
+    });
+
+    it("reports a name past the deferred-tool ceiling as not loaded", async () => {
+      const { requests, events } = await runAnthropic(
+        [[searchCall("s1", { names: ["bulk-10050"] })]],
+        {},
+        { starter: tool("Starter tool"), ...bulk(10_100) },
+      );
+      expect(requests[0].tools).toHaveLength(10_002);
+      const [result] = toolResultsOf(requests[1].messages);
+      expect(result.toolReferences).toBeUndefined();
+      expect(result.content).toContain("Could not load 1 matched tool");
+      expect(events).toContainEqual(
+        expect.objectContaining({ type: "tool_done", tool: "tool-search" }),
+      );
+    });
   });
 
   it("keeps tool references out of a loop-breaker closeout that sends no tools", async () => {

@@ -386,6 +386,29 @@ describe("createAnthropicEngine", () => {
     });
   });
 
+  it("sends every deferred tool even when they outnumber the eager tool cap", async () => {
+    const inputSchema = { type: "object" as const, properties: {} };
+    const requestParams = await captureRequestParams({
+      model: "claude-haiku-4-5-20251001",
+      systemPrompt: "You are helpful.",
+      messages: [{ role: "user", content: [{ type: "text", text: "Hi" }] }],
+      tools: [
+        { name: "a", description: "a", inputSchema },
+        ...Array.from({ length: 300 }, (_, index) => ({
+          name: `deferred-${index}`,
+          description: "d",
+          inputSchema,
+          deferLoading: true,
+        })),
+      ],
+      abortSignal: new AbortController().signal,
+    });
+
+    expect(requestParams.tools).toHaveLength(301);
+    expect(requestParams.tools[0].cache_control).toBeDefined();
+    expect(requestParams.tools[300].defer_loading).toBe(true);
+  });
+
   it("adds no tools breakpoint when every tool is deferred", async () => {
     const requestParams = await captureRequestParams({
       model: "claude-haiku-4-5-20251001",
