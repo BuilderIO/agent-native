@@ -410,11 +410,19 @@ describe("server/auth", () => {
         (call) => call[0] === "/_agent-native/auth/magic-link",
       )?.[1];
 
+      const consoleError = vi
+        .spyOn(console, "error")
+        .mockImplementation(() => {});
       const unexpected = createJsonPostEvent("/_agent-native/auth/magic-link", {
         email: "owner@example.com",
       });
       await handler(unexpected);
       expect(unexpected.res.status).toBe(500);
+      expect(consoleError).toHaveBeenCalledWith(
+        "[auth] magic-link send failed:",
+        "Email provider rejected the send",
+      );
+      consoleError.mockRestore();
 
       failure = new Error("Invalid email address");
       const expected = createJsonPostEvent("/_agent-native/auth/magic-link", {
