@@ -898,9 +898,7 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
         mcpAppResource &&
         metadataObject(projectedRawResult).embed === true &&
         "agent-native/embedStart" in responseMeta;
-      const openedAppUrl = metadataObject(
-        responseMeta["agent-native/openLink"],
-      ).webUrl;
+      const openedAppUrl = metadataObject(structuredContent?.openLink).webUrl;
       const text = mcpAppResource
         ? conciseMcpAppToolText(
             name,
@@ -930,9 +928,7 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
                   : opensFullApp
                     ? openedAppText(
                         text === `${name} completed.` ? "" : text,
-                        typeof openedAppUrl === "string"
-                          ? openedAppUrl
-                          : undefined,
+                        typeof openedAppUrl === "string",
                         requestMeta?.clientName,
                       )
                     : text,
