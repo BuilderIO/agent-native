@@ -321,7 +321,7 @@ export function LayerTree<T extends LayerRecord>({
   const tops: number[] = [];
   let listHeight = 0;
   rows.forEach((row, i) => {
-    const previous = rows[i - 1];
+    const previous = i > 0 ? rows[i - 1] : undefined;
     if (previous) listHeight += rowGapBefore?.(row.item, previous.item) ?? 0;
     tops.push(listHeight);
     listHeight += rowHeight;

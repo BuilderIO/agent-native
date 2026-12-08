@@ -60,7 +60,7 @@ export function ScrubInput({
   mixed = false,
   mixedLabel,
   textValue,
-  tokenChip = false,
+  tokenChip,
   onTextCommit,
   allowRelativeExpressions = true,
   className,
@@ -143,7 +143,7 @@ export function ScrubInput({
         relativeOperators: allowRelativeExpressions ? "+*/" : "",
       }}
       textValue={mixed ? undefined : textValue}
-      tokenChip={tokenChip && !mixed}
+      tokenChip={mixed ? undefined : tokenChip}
       onEdit={onEdit}
       onRelativeEdit={onRelativeEdit}
       {...(onTextCommit && {

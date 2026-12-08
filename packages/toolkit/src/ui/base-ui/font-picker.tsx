@@ -27,6 +27,7 @@ import {
 } from "../../design-tweaks/google-fonts.js";
 import { cn } from "../../utils.js";
 import { isComposingKey } from "../is-composing-key.js";
+import { Badge } from "./badge.js";
 import { Input, InputSlot } from "./input.js";
 import { Popover, PopoverPopup } from "./popover.js";
 import { splitProps } from "./props.js";
@@ -272,6 +273,12 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
         displayFontFamilyName(value));
     const selectedKey =
       mixed || selectedVar !== undefined ? "" : firstFamilyKey(value);
+    const tokenChip =
+      selectedVar === undefined
+        ? undefined
+        : selectedToken
+          ? displayFontFamilyName(selectedToken.value)
+          : selectedVar.replace(/^--/, "");
 
     const documentFontsKey = (documentFonts ?? []).join("\n");
     const optionsKey = options
@@ -621,6 +628,7 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
             aria-activedescendant={open ? activeRowId : undefined}
             title={rest.title ?? selectedLabel}
             value={typing ? search : selectedLabel}
+            data-token-chip={tokenChip && !open && !typing ? "" : undefined}
             onValueChange={(next) => {
               if (!open) changeOpen(true);
               setTyping(true);
@@ -642,6 +650,21 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
             }}
             onKeyDown={onFieldKeyDown}
           >
+            {tokenChip && !open && !typing ? (
+              <InputSlot
+                side="left"
+                className="property-token-chip"
+                aria-hidden
+              >
+                <Badge
+                  variant="surface"
+                  color="gray"
+                  className="property-token-badge"
+                >
+                  <span>{tokenChip}</span>
+                </Badge>
+              </InputSlot>
+            ) : null}
             <InputSlot side="right" aria-hidden>
               <IconChevronDown />
             </InputSlot>

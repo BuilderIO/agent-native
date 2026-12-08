@@ -88,14 +88,9 @@
   .property-token-badge {
     flex-shrink: 1;
     min-inline-size: 0;
-    height: var(--control-height-1);
-    padding-inline: var(--space-1);
   }
-  /* The field's own edge and text color: binding marks the value, it does not
-     restyle it. */
-  .property-token-field .badge.property-token-badge {
-    box-shadow: inset 0 0 0 1px var(--line-strong);
-    color: var(--fg-default);
+  .badge.property-token-badge[data-variant="surface"] {
+    background-color: var(--gray-a3);
   }
   :is(.input[data-token-chip], .input:has(> [data-token-chip]))
     > .input-control {

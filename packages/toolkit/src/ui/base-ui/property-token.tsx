@@ -171,7 +171,7 @@ export function PropertyTokenField<T>({
                   <span>{text}</span>
                 ) : (
                   <Badge
-                    variant="outline"
+                    variant="surface"
                     color="gray"
                     className="property-token-badge"
                     title={text}

@@ -54,8 +54,8 @@ export interface ScrubInputProps extends ScrubExpressionOptions {
   value: number;
   onChange: (value: number, meta: ScrubInputChangeMeta) => void;
   textValue?: string | undefined;
-  /** Marks the value as a bound token, shown as a chip with the resolved number. */
-  tokenChip?: boolean;
+  /** The bound token's resolved value, shown as a chip until the field is focused or edited. */
+  tokenChip?: string | undefined;
   onTextCommit?: (
     draft: string,
     meta: ScrubInputChangeMeta,

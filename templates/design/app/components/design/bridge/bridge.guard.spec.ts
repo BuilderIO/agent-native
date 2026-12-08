@@ -4031,10 +4031,17 @@ it(
       expect(afterNormalResize.borderWidth).toBe("");
       expect(afterNormalResize.fontSize).toBe("");
 
-      await page.evaluate(() => {
-        window.postMessage({ type: "scale-tool-mode", enabled: true }, "*");
-      });
-      await page.waitForTimeout(10);
+      await page.evaluate(
+        () =>
+          new Promise<void>((resolve) => {
+            window.addEventListener("message", function handled(event) {
+              if (event.data?.type !== "scale-tool-mode") return;
+              window.removeEventListener("message", handled);
+              resolve();
+            });
+            window.postMessage({ type: "scale-tool-mode", enabled: true }, "*");
+          }),
+      );
 
       const seBox2 = await seHandle.boundingBox();
       if (!seBox2) throw new Error("resize handle not found after resize");

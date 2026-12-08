@@ -140,7 +140,7 @@ export function PaintField({
         {reading.kind === "token" ? (
           <InputSlot side="left" className="property-token-chip" aria-hidden>
             <Badge
-              variant="outline"
+              variant="surface"
               color="gray"
               className="property-token-badge"
             >

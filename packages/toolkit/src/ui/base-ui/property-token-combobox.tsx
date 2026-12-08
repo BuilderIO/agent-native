@@ -514,6 +514,7 @@ export function PropertyTokenCombobox({
           ) : null}
           {detachRow && rows[0]?.kind === "detach" ? (
             <OptionRow {...rowProps(rows[0], 0)}>
+              <span className="combobox-item-indicator" />
               <span style={truncate}>{detachRow.label}</span>
               <IconBackspace aria-hidden className="property-token-shortcut" />
             </OptionRow>
@@ -526,6 +527,7 @@ export function PropertyTokenCombobox({
           {rows.map((row, index) =>
             row.kind === "use" ? (
               <OptionRow key={row.id} {...rowProps(row, index)}>
+                <span className="combobox-item-indicator" />
                 <span style={truncate}>{typed?.use}</span>
                 <IconCornerDownLeft
                   aria-hidden
@@ -534,7 +536,9 @@ export function PropertyTokenCombobox({
               </OptionRow>
             ) : row.kind === "create" && !creating ? (
               <OptionRow key={row.id} {...rowProps(row, index)}>
-                <IconPlus aria-hidden />
+                <span className="combobox-item-indicator">
+                  <IconPlus aria-hidden />
+                </span>
                 <span style={truncate}>{typed?.create?.label}</span>
               </OptionRow>
             ) : null,
@@ -594,6 +598,9 @@ function OptionContent({
 }) {
   return (
     <>
+      <span className="combobox-item-indicator">
+        {option.selected ? <IconCheck aria-hidden /> : null}
+      </span>
       {option.icon}
       <TruncatedName
         label={option.label}
@@ -601,7 +608,6 @@ function OptionContent({
         highlighted={highlighted}
       />
       {option.detail ? <small>{option.detail}</small> : null}
-      {option.selected ? <IconCheck aria-hidden /> : null}
     </>
   );
 }

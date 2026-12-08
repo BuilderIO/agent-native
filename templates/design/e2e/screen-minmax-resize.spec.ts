@@ -222,7 +222,7 @@ test("Screen root min/max styles constrain inspector edits and frame resizing", 
     ["Max width", "400"],
     ["Min height", "240"],
     ["Max height", "320"],
-  ]) {
+  ] as const) {
     await expect(
       // oracle-change: the min/max constraint rows are token fields with the combobox role
       page.getByRole("combobox", { name: label, exact: true }),

@@ -110,8 +110,9 @@ it("names the bound token on its trigger and writes var() on choose", async () =
       onValueChange={vi.fn()}
     />,
   );
+  // oracle-change: a bound weight shows a chip with the weight it resolves to, not the token name
   expect(screen.getByRole("combobox", { name: "Weight" }).textContent).toBe(
-    "font-weight-bold",
+    "Bold 700",
   );
 });
 

@@ -137,9 +137,8 @@ export interface PropertyNumberProps extends Pick<
   onRelativeEdit?: (edit: PropertyRelativeEdit) => void;
   /** Text shown in place of the number, such as "Auto"; typing is then read by `onTextCommit`. */
   textValue?: string | undefined;
-  /** Marks the value as a bound token: a chip shows the resolved number (or `textValue`
-   * without one) until the field is focused or edited. */
-  tokenChip?: boolean;
+  /** The bound token's resolved value, shown as a chip until the field is focused or edited. */
+  tokenChip?: string | undefined;
   /** Reads the typed text before it is parsed as a number; with `expressions` only. */
   onTextCommit?: (text: string) => PropertyTextCommit;
   /** Reports rejected math on blur or Enter. Supply a localized `error` to explain it. */
@@ -178,7 +177,7 @@ export function PropertyNumber({
   expressions,
   onRelativeEdit,
   textValue,
-  tokenChip = false,
+  tokenChip,
   onTextCommit,
   onInvalidExpression,
   onDraftChange,
@@ -252,8 +251,7 @@ export function PropertyNumber({
     return next === null || !math ? "" : formatScrubValue(next, math);
   }
   const chip =
-    tokenChip &&
-    (textValue !== undefined || value !== null) &&
+    tokenChip !== undefined &&
     !focused &&
     draftText === null &&
     scrubbed === null;
@@ -560,11 +558,11 @@ export function PropertyNumber({
       {chip && (
         <InputSlot side="left" className="property-token-chip" aria-hidden>
           <Badge
-            variant="outline"
+            variant="surface"
             color="gray"
             className="property-token-badge"
           >
-            <span>{value !== null && math ? show(value) : textValue}</span>
+            <span>{tokenChip}</span>
           </Badge>
         </InputSlot>
       )}

@@ -32,6 +32,7 @@ import {
   tokenFieldName,
   tokenLibraries,
   tokenLibraryName,
+  unitlessTokenValue,
   tokenOptionMatchesDraft,
   type TokenFieldGroup,
   type TokenLibrary,
@@ -611,7 +612,11 @@ function TokenCombobox({
             ? { mixedLabel: t("designEditor.tokens.field.mixedTokens") }
             : {})}
           textValue={field.textValue ?? props.textValue}
-          tokenChip={field.textValue !== undefined}
+          tokenChip={
+            boundResolved !== null && field.textValue !== undefined
+              ? unitlessTokenValue(boundResolved, props.unit)
+              : undefined
+          }
           apiRef={field.apiRef}
           onInputKeyDown={(event) => {
             field.onKeyDown(event);

@@ -1,6 +1,7 @@
 import { IconBackspace } from "@tabler/icons-react";
 import * as React from "react";
 
+import { Badge } from "./badge.js";
 import {
   Select,
   SelectGroup,
@@ -106,6 +107,10 @@ export function FontWeightPicker({
     : boundVar !== undefined
       ? (boundToken?.name ?? boundVar.replace(/^--/, ""))
       : (options.find((option) => option.value === value)?.label ?? value);
+  const tokenChip = boundToken
+    ? (options.find((option) => option.value === boundToken.value)?.label ??
+      boundToken.value)
+    : boundVar?.replace(/^--/, "");
   const selected = mixed
     ? null
     : boundVar !== undefined
@@ -131,7 +136,19 @@ export function FontWeightPicker({
       {...(onOpenChange ? { onOpenChange: (open) => onOpenChange(open) } : {})}
     >
       <SelectTrigger title={triggerLabel} className={className}>
-        <SelectValue>{triggerLabel}</SelectValue>
+        <SelectValue>
+          {boundVar !== undefined ? (
+            <Badge
+              variant="surface"
+              color="gray"
+              className="property-token-badge"
+            >
+              <span>{tokenChip}</span>
+            </Badge>
+          ) : (
+            triggerLabel
+          )}
+        </SelectValue>
       </SelectTrigger>
       <SelectPopup {...popupProps} aria-label={labels.popup}>
         {options.map((option) => (
