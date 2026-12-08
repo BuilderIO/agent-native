@@ -316,7 +316,7 @@ async function backendPid(tx: Db): Promise<number> {
 
 /** Resolves true once a session waits on `holderPid`, false if `settled()` first. */
 async function waitUntilBlockedBy(holderPid: number, settled: () => boolean) {
-  for (let attempt = 0; attempt < 2_000; attempt += 1) {
+  for (;;) {
     if (settled()) return false;
     const waiting = rowsOf(
       await getDb().execute(
@@ -326,7 +326,6 @@ async function waitUntilBlockedBy(holderPid: number, settled: () => boolean) {
     if (waiting.length > 0) return true;
     await sleep(5);
   }
-  throw new Error("The action neither finished nor waited on the held row.");
 }
 
 async function isRowLocked(row: LockedRow) {
@@ -1991,7 +1990,7 @@ describe.skipIf(!POSTGRES_URL)(
               ),
             );
           expect(deleted).toBe(true);
-          expect(result[0]?.status).toBe("rejected");
+          expect(result[0].status).toBe("rejected");
           expect(
             after,
             "Root repair must not publish the removal without its replacement.",
@@ -3327,14 +3326,16 @@ describe.skipIf(!POSTGRES_URL)(
         await holder.done;
         const results = await Promise.allSettled(outcomes);
         expect(results[0]?.status).toBe("fulfilled");
-        for (const result of results.slice(1)) {
-          if (result.status === "rejected") {
-            expect(result.reason).toMatchObject({
-              errorCode: "scope_changed",
-              statusCode: 409,
-            });
-          }
-        }
+        const rejections = results
+          .slice(1)
+          .flatMap((result) =>
+            result.status === "rejected" ? [result.reason] : [],
+          );
+        for (const reason of rejections)
+          expect(reason).toMatchObject({
+            errorCode: "scope_changed",
+            statusCode: 409,
+          });
       }
       const remainingTrash = await db
         .select({ id: schema.documents.id })

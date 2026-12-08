@@ -52,7 +52,6 @@ vi.mock("./write.js", async (importOriginal) => {
 
 const builderEntries = vi.hoisted(() => new Map<string, unknown>());
 
-// A synthetic Builder model, so source attachment and hydration run offline.
 vi.mock(
   "../../actions/_builder-cms-read-client.js",
   async (importOriginal) => ({
@@ -200,7 +199,7 @@ async function sessionBlockedBy(
   holderPid: number,
   waiter: Tracked,
 ): Promise<number> {
-  for (let attempt = 0; attempt < 2_000; attempt += 1) {
+  for (;;) {
     if (waiter.settled) {
       await waiter.promise;
       throw new Error(`It finished without waiting on session ${holderPid}.`);
@@ -214,7 +213,6 @@ async function sessionBlockedBy(
     if (blocked) return Number(blocked.pid);
     await sleep(5);
   }
-  throw new Error(`Nothing finished or waited on session ${holderPid}.`);
 }
 
 function track<T>(promise: Promise<T>) {
@@ -1341,8 +1339,6 @@ describe.skipIf(!POSTGRES_URL)(
           await deleteSetting(
             "feature-flag-rollout-index:content.live-body-backfill",
           );
-          // Starts the sweep's pass just before this page, whatever earlier
-          // tests left in the shared database and the sweep's state.
           await putSetting("content-live-body-backfill-sweep", {
             version: 2,
             after: row.id.slice(0, -1),
@@ -1367,10 +1363,11 @@ describe.skipIf(!POSTGRES_URL)(
           );
           let pending: Tracked | undefined;
           let result: PromiseSettledResult<unknown>[] = [];
+          let repaired: unknown = null;
           try {
             pending = track(sweep());
             await sessionBlockedBy(await holder.pid, pending);
-            await ensureDocumentFilesMembership(db, row.id);
+            repaired = await ensureDocumentFilesMembership(db, row.id);
           } finally {
             holder.release();
             await holder.done;
@@ -1386,12 +1383,18 @@ describe.skipIf(!POSTGRES_URL)(
           const first = await page();
           const retry = await Promise.allSettled([sweep(true)]);
           const after = await page();
+          const filesRows = await db
+            .select()
+            .from(schema.contentDatabaseItems)
+            .where(eq(schema.contentDatabaseItems.documentId, row.id));
+          expect(repaired).toEqual({ inserted: 1, removed: 0 });
+          expect(filesRows).toHaveLength(1);
           expect(failures(result)).toEqual([]);
           expect(result[0]).toMatchObject({
             status: "fulfilled",
             value: { status: "ran", failed: [] },
           });
-          expect(retry[0]?.status).toBe("fulfilled");
+          expect(retry[0].status).toBe("fulfilled");
           expect(first?.liveBodySwitchedAt).not.toBeNull();
           expect(after).toMatchObject({
             content: "The page's body before the write.",
@@ -1448,7 +1451,7 @@ describe.skipIf(!POSTGRES_URL)(
             );
             let pending: Tracked | undefined;
             try {
-              pending = track(runAttach());
+              pending = track(Promise.resolve(runAttach()));
               await sessionBlockedBy(await holder.pid, pending);
               await ensureDocumentFilesMembership(db, row.id);
             } finally {
@@ -1599,7 +1602,6 @@ describe.skipIf(!POSTGRES_URL)(
           );
           const { contentLiveCopy } = await import("./binding.js");
           const { readLiveCopy } = await import("@agent-native/core/collab");
-          // The page's text is kept in every schedule.
           expect(page?.liveBodySwitchedAt).toEqual(expect.any(String));
           expect(page?.content).toBe(before);
           expect(page?.content).toBe("<empty-block/>");
@@ -1607,32 +1609,47 @@ describe.skipIf(!POSTGRES_URL)(
             kind: "live",
             text: before,
           });
-          if (schedule === "repair-committed") {
-            expect(failures(attached)).toEqual([
-              "LIVE_BODY_WRITER_UNSUPPORTED",
-            ]);
-            expect(sources).toEqual([]);
-            return;
-          }
-          // Otherwise the repair admits the switched page into a collection
-          // with a source. The source's body job is then refused by the
-          // writer fence and stays queued; nothing is overwritten.
-          expect(failures(attached)).toEqual([]);
-          expect(sources).toHaveLength(1);
-          expect(memberships).toHaveLength(1);
-          expect(writerRefusals).toEqual([
-            {
-              code: "LIVE_BODY_WRITER_UNSUPPORTED",
-              operation: "Builder body hydration",
-            },
-          ]);
-          expect(hydrated).toMatchObject([
-            {
-              status: "fulfilled",
-              value: { processed: 1, succeeded: 0, failed: 1, remaining: 1 },
-            },
-          ]);
-          expect(queue).toMatchObject([{ attempts: 1 }]);
+          expect({
+            attachFailures: failures(attached),
+            sources: sources.length,
+            memberships: memberships.length,
+            writerRefusals,
+            hydrated,
+            queue,
+          }).toEqual(
+            schedule === "repair-committed"
+              ? {
+                  attachFailures: ["LIVE_BODY_WRITER_UNSUPPORTED"],
+                  sources: 0,
+                  memberships: 1,
+                  writerRefusals: [],
+                  hydrated: [],
+                  queue: [],
+                }
+              : {
+                  attachFailures: [],
+                  sources: 1,
+                  memberships: 1,
+                  writerRefusals: [
+                    {
+                      code: "LIVE_BODY_WRITER_UNSUPPORTED",
+                      operation: "Builder body hydration",
+                    },
+                  ],
+                  hydrated: [
+                    {
+                      status: "fulfilled",
+                      value: expect.objectContaining({
+                        processed: 1,
+                        succeeded: 0,
+                        failed: 1,
+                        remaining: 1,
+                      }),
+                    },
+                  ],
+                  queue: [expect.objectContaining({ attempts: 1 })],
+                },
+          );
         }),
       120_000,
     );
@@ -1900,6 +1917,8 @@ describe.skipIf(!POSTGRES_URL)(
               edit: CONTENT_LIVE_COPY_EDITS.replaceBody,
               input: { expected: before, content: written },
             });
+          let firstFailures: string[] = [];
+          let repeatedRepair: unknown = null;
           if (first === "body") {
             const holder = holdRow(
               sql`SELECT doc_id FROM _collab_docs WHERE doc_id = ${row.id} FOR UPDATE`,
@@ -1911,14 +1930,12 @@ describe.skipIf(!POSTGRES_URL)(
               await ensureDocumentFilesMembership(db, row.id);
             } finally {
               holder.release();
-              expect(
-                failures(
-                  await Promise.allSettled([
-                    holder.done,
-                    ...(body ? [body.promise] : []),
-                  ]),
-                ),
-              ).toEqual([]);
+              firstFailures = failures(
+                await Promise.allSettled([
+                  holder.done,
+                  ...(body ? [body.promise] : []),
+                ]),
+              );
             }
           } else if (first === "uncommitted-membership") {
             let release = () => {};
@@ -1956,16 +1973,20 @@ describe.skipIf(!POSTGRES_URL)(
                 row.id,
               ),
             );
-            await expect(
-              db.transaction(async (transaction) =>
-                ensureDocumentFilesMembership(
-                  transaction as unknown as Db,
-                  row.id,
-                ),
+            repeatedRepair = await db.transaction(async (transaction) =>
+              ensureDocumentFilesMembership(
+                transaction as unknown as Db,
+                row.id,
               ),
-            ).resolves.toEqual({ inserted: 0, removed: 0 });
+            );
             await write();
           }
+          expect(firstFailures).toEqual([]);
+          expect(repeatedRepair).toEqual(
+            first === "committed-membership"
+              ? { inserted: 0, removed: 0 }
+              : null,
+          );
           const pageAfter = firstRow(
             await db
               .select()
@@ -2041,7 +2062,6 @@ describe.skipIf(!POSTGRES_URL)(
           let firstRich: ReturnType<typeof richSnapshot> | null = null;
           if (rich) {
             firstRich = richSnapshot(await storedBody(row));
-            if (richExisted) expect(firstRich).toEqual(originalRich);
             const live = await readLiveCopy(contentLiveCopy, row.id);
             if (live.kind !== "live")
               throw new Error("Rich live copy is absent.");
@@ -2049,6 +2069,7 @@ describe.skipIf(!POSTGRES_URL)(
             if (videoThreadId === null)
               videoThreadId = await createVideoThread();
           }
+          expect(richExisted ? firstRich : null).toEqual(originalRich);
           const followup = `${written}\nFollow-up saved.`;
           await setProperty.run(
             {
@@ -2056,7 +2077,6 @@ describe.skipIf(!POSTGRES_URL)(
               databaseId: row.databaseId,
               propertyId: row.propertyId,
               value: followup,
-              // An outside write to the main field sends the page's revision.
               baseRevision: readAction.revision,
             },
             ctx,
@@ -2135,26 +2155,30 @@ describe.skipIf(!POSTGRES_URL)(
             text: accepted,
           });
           let finalRich: ReturnType<typeof richSnapshot> | null = null;
+          let videoComments: unknown = null;
           if (rich) {
             finalRich = richSnapshot(await storedBody(row));
             const live = await readLiveCopy(contentLiveCopy, row.id);
             if (live.kind !== "live")
               throw new Error("Rich live copy disappeared.");
             richSnapshot(live.text);
-            expect(finalRich).toEqual(firstRich);
-            expect(
-              (await listComments.run({ documentId: row.id }, ctx)).comments,
-            ).toEqual(
-              expect.arrayContaining([
-                expect.objectContaining({
-                  id: videoThreadId,
-                  block_id: videoId,
-                  block_type: "video",
-                  quoted_text: null,
-                }),
-              ]),
-            );
+            videoComments = (
+              await listComments.run({ documentId: row.id }, ctx)
+            ).comments;
           }
+          expect(finalRich).toEqual(firstRich);
+          expect(videoComments).toEqual(
+            rich
+              ? expect.arrayContaining([
+                  expect.objectContaining({
+                    id: videoThreadId,
+                    block_id: videoId,
+                    block_type: "video",
+                    quoted_text: null,
+                  }),
+                ])
+              : null,
+          );
           const afterHistory = await db
             .select()
             .from(schema.documentVersions)

@@ -30,7 +30,6 @@ export type LiveBodySwitchBlocker =
   | "notion"
   /** A collection source can hydrate or rewrite any of its member Pages. */
   | "collection_source"
-  /** Row migration and a source's body hydration, which reach rows of a collection people made. */
   | "database_row";
 
 export const LIVE_BODY_SWITCH_BLOCKERS: readonly LiveBodySwitchBlocker[] = [
@@ -57,7 +56,7 @@ function blockerConditions(): Record<LiveBodySwitchBlocker, SQL> {
     source_owned: sql`${page.sourceMode} IS NOT NULL AND ${page.sourceMode} NOT IN ('database', 'local-files')`,
     notion: sql`EXISTS (SELECT 1 FROM ${links} WHERE ${links.documentId} = ${page.id})`,
     collection_source: sql`EXISTS (SELECT 1 FROM ${memberships} INNER JOIN ${sources} ON ${sources.databaseId} = ${memberships.databaseId} WHERE ${memberships.documentId} = ${page.id})`,
-    database_row: sql`EXISTS (SELECT 1 FROM ${memberships} LEFT JOIN ${collections} ON ${collections.id} = ${memberships.databaseId} WHERE ${memberships.documentId} = ${page.id} AND (${collections.id} IS NULL OR EXISTS (SELECT 1 FROM ${migrations} WHERE ${migrations.databaseId} = ${memberships.databaseId} AND ${migrations.state} NOT IN ('finalized', 'rolled_back'))))`,
+    database_row: sql`EXISTS (SELECT 1 FROM ${memberships} LEFT JOIN ${collections} ON ${collections.id} = ${memberships.databaseId} WHERE ${memberships.documentId} = ${page.id} AND (${collections.id} IS NULL OR EXISTS (SELECT 1 FROM ${migrations} WHERE ${migrations.databaseId} = ${memberships.databaseId} AND ${migrations.state} NOT IN ('finalized', 'rolled_back')))) OR EXISTS (SELECT 1 FROM ${collections} INNER JOIN ${migrations} ON ${migrations.databaseId} = ${collections.id} WHERE ${collections.documentId} = ${page.id} AND ${migrations.state} NOT IN ('finalized', 'rolled_back'))`,
   };
 }
 
