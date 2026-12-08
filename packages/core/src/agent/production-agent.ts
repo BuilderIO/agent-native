@@ -8090,6 +8090,7 @@ async function runAgentLoopInternal(opts: {
   const noteToolNeeded = (name: string) => {
     if (loadedToolNames.delete(name)) loadedToolNames.add(name);
   };
+  let providerToolCatalog: EngineTool[] | undefined;
   // `names` lead with what the model needs most. Below MAX_PROVIDER_TOOLS they
   // append in registry order, so the tools prefix of the prompt cache survives.
   // Past it the request keeps, in this order: tool-search and the follow-up
@@ -8105,16 +8106,23 @@ async function runAgentLoopInternal(opts: {
   ): { added: string[]; overflow: string[] } => {
     const requested = new Set(names);
     for (const name of requested) noteToolNeeded(name);
-    const wanted = [...requested].flatMap((name) => {
-      const tool = availableToolMap.get(name);
-      return tool &&
-        !activeToolNames.has(name) &&
-        !isUnavailableActionEntry(actions[name])
-        ? [tool]
-        : [];
-    });
     const added: string[] = [];
     const overflow: string[] = [];
+    const wanted = [...requested].flatMap((name) => {
+      const tool = availableToolMap.get(name);
+      if (
+        !tool ||
+        activeToolNames.has(name) ||
+        isUnavailableActionEntry(actions[name])
+      ) {
+        return [];
+      }
+      if (providerToolCatalog?.every((entry) => entry.name !== name)) {
+        overflow.push(name);
+        return [];
+      }
+      return [tool];
+    });
     if (wanted.length > 0) {
       if (activeTools.length + wanted.length <= MAX_PROVIDER_TOOLS) {
         const wantedNames = new Set(wanted.map((tool) => tool.name));
@@ -8185,6 +8193,24 @@ async function runAgentLoopInternal(opts: {
         restoredSearches.overflow,
         ". Load the ones you still need with tool-search `names`.",
       ),
+    );
+  }
+  // Anthropic reads the tools array as part of the cached prefix, so a search
+  // result must not change it: the rest of the catalog is sent deferred and a
+  // loaded tool is revealed by a tool reference in its search result.
+  if (engine.name === "anthropic") {
+    providerToolCatalog = limitProviderTools(
+      [
+        ...activeTools,
+        ...(availableTools ?? tools)
+          .filter(
+            (tool) =>
+              !activeToolNames.has(tool.name) &&
+              !isUnavailableActionEntry(actions[tool.name]),
+          )
+          .map((tool) => ({ ...tool, deferLoading: true })),
+      ],
+      PROVIDER_CORE_TOOL_NAMES,
     );
   }
   // Each run resolves the caller's current tools, so a tool the conversation
@@ -8937,8 +8963,10 @@ async function runAgentLoopInternal(opts: {
             : completingFollowUpSuggestions
               ? [followUpSuggestionsTool]
               : sourceSweepDelegationGuardActive
-                ? restrictAgentTeamsAfterSourceSweep(activeTools)
-                : activeTools,
+                ? restrictAgentTeamsAfterSourceSweep(
+                    providerToolCatalog ?? activeTools,
+                  )
+                : (providerToolCatalog ?? activeTools),
           abortSignal: signal,
           maxOutputTokens: resolveMaxOutputTokensForEngine(
             engine.name,
@@ -11651,6 +11679,7 @@ async function runAgentLoopInternal(opts: {
         let mcpApp:
           | import("../mcp-client/app-result.js").AgentMcpAppPayload
           | undefined;
+        let toolReferences: string[] | undefined;
         let toolResultImages:
           | import("./engine/types.js").EngineToolResultImagePart[]
           | undefined;
@@ -12066,6 +12095,9 @@ async function runAgentLoopInternal(opts: {
               toolNamesLoadedThisStep.has(name),
             );
             toolSearch = { matched, overflow, loadedThisStep };
+            if (providerToolCatalog && loadedThisStep.length > 0) {
+              toolReferences = loadedThisStep;
+            }
             if (matched.length > 0) {
               resultForAgent = withLoadedToolNames(
                 rawForAgent as Record<string, unknown>,
@@ -12423,6 +12455,7 @@ async function runAgentLoopInternal(opts: {
           ...(!isError && toolResultImages && toolResultImages.length > 0
             ? { images: toolResultImages }
             : {}),
+          ...(!isError && toolReferences ? { toolReferences } : {}),
         };
       } finally {
         lateOutcomeDecision.abort();

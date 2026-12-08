@@ -6,6 +6,8 @@ import type {
   AgentEngine,
   EngineContentPart,
   EngineEvent,
+  EngineMessage,
+  EngineTool,
 } from "./engine/types.js";
 import { FOLLOW_UP_SUGGESTIONS_TOOL_NAME } from "./follow-up-suggestions.js";
 import {
@@ -365,6 +367,77 @@ describe("tool-search expansion", () => {
     );
     expect(done).toBeDefined();
     expect((done as { result: string }).result).not.toContain("alreadyLoaded");
+  });
+});
+
+describe("tool-search expansion on the Anthropic engine", () => {
+  it("keeps the provider tool catalog fixed and returns a tool reference for loaded tools", async () => {
+    const actions = attachToolSearch({
+      starter: tool("Starter tool"),
+      "alpha-tool": tool("Alpha reporting capability"),
+      "beta-tool": tool("Beta forecasting capability"),
+    });
+    const allTools = actionsToEngineTools(actions);
+    const requests: { tools: EngineTool[]; messages: EngineMessage[] }[] = [];
+    const engine: AgentEngine = {
+      name: "anthropic",
+      label: "Anthropic",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: true,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: false,
+      },
+      async *stream(opts): AsyncIterable<EngineEvent> {
+        requests.push({ tools: opts.tools, messages: opts.messages });
+        const parts: EngineContentPart[] =
+          requests.length === 1
+            ? [searchCall("s1", { query: "alpha reporting" })]
+            : [{ type: "text", text: "done" }];
+        yield { type: "assistant-content", parts };
+        yield {
+          type: "stop",
+          reason: requests.length === 1 ? "tool_use" : "end_turn",
+        };
+      },
+    };
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: allTools.filter((t) =>
+        ["starter", "tool-search"].includes(t.name),
+      ),
+      availableTools: allTools,
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions,
+      send: () => {},
+      signal: new AbortController().signal,
+    });
+    expect(requests).toHaveLength(2);
+    expect(requests[1].tools).toEqual(requests[0].tools);
+    const deferred = (name: string) =>
+      requests[1].tools.find((t) => t.name === name)?.deferLoading === true;
+    expect(requests[1].tools.map((t) => t.name)).toEqual([
+      "starter",
+      "tool-search",
+      "alpha-tool",
+      "beta-tool",
+    ]);
+    expect(deferred("starter")).toBe(false);
+    expect(deferred("tool-search")).toBe(false);
+    expect(deferred("alpha-tool")).toBe(true);
+    const results = requests[1].messages.flatMap((message) =>
+      message.content.flatMap((part) =>
+        part.type === "tool-result" ? [part] : [],
+      ),
+    );
+    expect(results).toHaveLength(1);
+    expect(results[0].toolReferences).toEqual(["alpha-tool"]);
+    expect(results[0].content).toContain("Loaded matching tool schemas");
   });
 });
 

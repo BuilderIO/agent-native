@@ -261,11 +261,19 @@ class AnthropicEngine implements AgentEngine {
     if (volatile) systemBlocks.push({ type: "text", text: volatile });
 
     let cachedTools = tools;
-    if (cacheEnabled && tools.length > 0) {
+    let lastCacheableToolIndex = tools.length - 1;
+    while (
+      lastCacheableToolIndex >= 0 &&
+      tools[lastCacheableToolIndex].defer_loading
+    ) {
+      lastCacheableToolIndex -= 1;
+    }
+    if (cacheEnabled && lastCacheableToolIndex >= 0) {
       cachedTools = [...tools];
-      const last = { ...cachedTools[cachedTools.length - 1] } as any;
-      last.cache_control = stablePrefixCacheControl();
-      cachedTools[cachedTools.length - 1] = last;
+      cachedTools[lastCacheableToolIndex] = {
+        ...cachedTools[lastCacheableToolIndex],
+        cache_control: stablePrefixCacheControl(),
+      } as (typeof tools)[number];
     }
 
     let cachedMessages = messages;

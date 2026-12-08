@@ -305,6 +305,52 @@ describe("createAnthropicEngine", () => {
     });
   });
 
+  it("puts the tools breakpoint on the last non-deferred tool and never on a deferred one", async () => {
+    const inputSchema = { type: "object" as const, properties: {} };
+    const requestParams = await captureRequestParams({
+      model: "claude-haiku-4-5-20251001",
+      systemPrompt: "You are helpful.",
+      messages: [{ role: "user", content: [{ type: "text", text: "Hi" }] }],
+      tools: [
+        { name: "a", description: "a", inputSchema },
+        { name: "b", description: "b", inputSchema },
+        { name: "c", description: "c", inputSchema, deferLoading: true },
+      ],
+      abortSignal: new AbortController().signal,
+    });
+
+    expect(requestParams.tools[0].cache_control).toBeUndefined();
+    expect(requestParams.tools[1].cache_control).toEqual({
+      type: "ephemeral",
+      ttl: "1h",
+    });
+    expect(requestParams.tools[2]).toMatchObject({
+      name: "c",
+      defer_loading: true,
+    });
+    expect(requestParams.tools[2].cache_control).toBeUndefined();
+  });
+
+  it("adds no tools breakpoint when every tool is deferred", async () => {
+    const requestParams = await captureRequestParams({
+      model: "claude-haiku-4-5-20251001",
+      systemPrompt: "You are helpful.",
+      messages: [{ role: "user", content: [{ type: "text", text: "Hi" }] }],
+      tools: [
+        {
+          name: "a",
+          description: "a",
+          inputSchema: { type: "object", properties: {} },
+          deferLoading: true,
+        },
+      ],
+      abortSignal: new AbortController().signal,
+    });
+
+    expect(requestParams.tools[0].defer_loading).toBe(true);
+    expect(requestParams.tools[0].cache_control).toBeUndefined();
+  });
+
   it("splits the system prompt at the cache sentinel so only the stable prefix carries the breakpoint", async () => {
     const requestParams = await captureRequestParams({
       model: "claude-haiku-4-5-20251001",

@@ -72,6 +72,7 @@ export function engineToolToAnthropic(
     description: tool.description,
     input_schema: normalizeAnthropicInputSchema(tool.name, tool.inputSchema),
     ...(tool.eagerInputStreaming ? { eager_input_streaming: true } : {}),
+    ...(tool.deferLoading ? { defer_loading: true } : {}),
   };
 }
 
@@ -390,6 +391,9 @@ export function backfillEngineMessagesToolResults(
         ...(part.images && part.images.length > 0
           ? { images: part.images }
           : {}),
+        ...(part.toolReferences && part.toolReferences.length > 0
+          ? { toolReferences: part.toolReferences }
+          : {}),
       };
       if (pendingLookup) {
         matchedPendingToolResults.set(pendingLookup.id, filled);
@@ -554,7 +558,19 @@ function enginePartToAnthropic(
 
 function toolResultContentToAnthropic(
   part: Extract<EngineContentPart, { type: "tool-result" }>,
-): string | Anthropic.ContentBlockParam[] {
+  toolNameMap?: ProviderToolNameMap,
+): Anthropic.ToolResultBlockParam["content"] {
+  if (!part.isError && part.toolReferences && part.toolReferences.length > 0) {
+    return [
+      { type: "text", text: part.content },
+      ...part.toolReferences.map(
+        (toolName): Anthropic.ToolReferenceBlockParam => ({
+          type: "tool_reference",
+          tool_name: toProviderToolName(toolName, toolNameMap),
+        }),
+      ),
+    ];
+  }
   if (part.isError || !part.images || part.images.length === 0) {
     return part.content;
   }

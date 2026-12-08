@@ -61,6 +61,16 @@ describe("engineToolsToAnthropic", () => {
     expect(plain).not.toHaveProperty("eager_input_streaming");
   });
 
+  it("sends defer_loading only for deferred tools", () => {
+    const inputSchema: EngineTool["inputSchema"] = { type: "object" };
+    const [eager, deferred] = engineToolsToAnthropic([
+      { name: "eager", description: "e", inputSchema },
+      { name: "deferred", description: "d", inputSchema, deferLoading: true },
+    ]);
+    expect(eager).not.toHaveProperty("defer_loading");
+    expect(deferred).toMatchObject({ name: "deferred", defer_loading: true });
+  });
+
   it("removes top-level combinators Anthropic rejects from tool schemas", () => {
     const inputSchema: EngineTool["inputSchema"] = {
       type: "object",
@@ -1105,6 +1115,79 @@ describe("tool-result images", () => {
     expect(tr.images).toEqual([
       { url: "https://cdn.example.com/shot.png", label: "tab" },
     ]);
+  });
+});
+
+describe("tool-result tool references", () => {
+  const withReferences = (
+    extra: Partial<
+      Extract<import("./types.js").EngineContentPart, { type: "tool-result" }>
+    >,
+  ): EngineMessage[] => [
+    { role: "user", content: [{ type: "text", text: "go" }] },
+    {
+      role: "assistant",
+      content: [
+        { type: "tool-call", id: "tc-1", name: "tool-search", input: {} },
+      ],
+    },
+    {
+      role: "user",
+      content: [
+        {
+          type: "tool-result",
+          toolCallId: "tc-1",
+          toolName: "tool-search",
+          toolInput: "{}",
+          content: "Loaded matching tool schemas",
+          ...extra,
+        },
+      ],
+    },
+  ];
+  const resultBlock = (messages: EngineMessage[]) =>
+    (engineMessagesToAnthropic(messages)[2].content as any[]).find(
+      (part) => part.type === "tool_result",
+    );
+
+  it("emits tool_reference blocks after the readable result text", () => {
+    expect(
+      resultBlock(withReferences({ toolReferences: ["alpha", "beta"] }))
+        .content,
+    ).toEqual([
+      { type: "text", text: "Loaded matching tool schemas" },
+      { type: "tool_reference", tool_name: "alpha" },
+      { type: "tool_reference", tool_name: "beta" },
+    ]);
+  });
+
+  it("uses the provider name a long tool is sent under", () => {
+    const longName = `${"x".repeat(PROVIDER_TOOL_NAME_MAX_LENGTH)}-tool`;
+    const messages = withReferences({ toolReferences: [longName] });
+    const toolNameMap = createProviderToolNameMap([
+      { name: longName, description: "d", inputSchema: { type: "object" } },
+    ]);
+    const [tool] = engineToolsToAnthropic(
+      [{ name: longName, description: "d", inputSchema: { type: "object" } }],
+      toolNameMap,
+    );
+    const block = (
+      engineMessagesToAnthropic(messages, toolNameMap)[2].content as any[]
+    ).find((part) => part.type === "tool_result");
+    expect(block.content[1]).toEqual({
+      type: "tool_reference",
+      tool_name: tool.name,
+    });
+  });
+
+  it("keeps plain string content without references or on an error", () => {
+    expect(resultBlock(withReferences({ toolReferences: [] })).content).toBe(
+      "Loaded matching tool schemas",
+    );
+    expect(
+      resultBlock(withReferences({ toolReferences: ["alpha"], isError: true }))
+        .content,
+    ).toBe("Loaded matching tool schemas");
   });
 });
 
