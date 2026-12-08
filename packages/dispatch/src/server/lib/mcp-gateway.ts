@@ -2920,7 +2920,10 @@ async function createEmbedSessionForResolvedApp(input: {
   const { ownerEmail, orgId, target, chrome } = input;
 
   if (!canMcpOAuthWrite(getRequestContext()?.mcpOAuthScopes)) {
-    throw new Error("This MCP grant does not allow embed sessions.");
+    throw new NoWriteError("This MCP grant does not allow embed sessions.", {
+      errorCode: "insufficient_scope",
+      statusCode: 403,
+    });
   }
 
   if (target.app.id === DISPATCH_APP_ID) {

@@ -1617,6 +1617,28 @@ describe("verifyAuth — the token's organization must still be the user's", () 
     });
   });
 
+  it("does not report a blank audience candidate as verified", async () => {
+    const blankAudience = " ";
+    const sourceIssuedAtMs = Date.now() - 60_000;
+    const token = await sign(
+      {
+        sub: "a@example.com",
+        scope: "mcp-connect",
+        agent_native_first_party_mcp: true,
+        agent_native_mcp_credential_issued_at_ms: sourceIssuedAtMs,
+      },
+      SECRET,
+      { audience: blankAudience },
+    );
+
+    const res = await verifyAuth(`Bearer ${token}`, undefined, {
+      resourceUrl: blankAudience,
+    });
+
+    expect(res.authed).toBe(true);
+    expect(res.identity).not.toHaveProperty("mcpCredentialIssuedAtMs");
+  });
+
   it("rejects a first-party delegated issue time more than one second after token iat", async () => {
     const resourceUrl = "https://assets.example.com/_agent-native/mcp";
     const token = await sign(

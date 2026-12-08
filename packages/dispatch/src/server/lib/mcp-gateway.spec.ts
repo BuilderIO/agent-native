@@ -2777,9 +2777,37 @@ describe("openGrantedDispatchMcpApp", () => {
             url: "http://localhost:8092/analytics/dashboards",
           }),
       ),
-    ).rejects.toThrow("This MCP grant does not allow embed sessions.");
+    ).rejects.toMatchObject({
+      message: "This MCP grant does not allow embed sessions.",
+      errorCode: "insufficient_scope",
+      statusCode: 403,
+    });
     expect(mocks.managerCallTool).not.toHaveBeenCalled();
     expect(mocks.createEmbedSessionTicket).not.toHaveBeenCalled();
+  });
+
+  it("returns an app link with a typed embed refusal for a read-only OAuth grant", async () => {
+    const result = await runWithRequestContext(
+      {
+        userEmail: "reader@example.test",
+        requestOrigin: "http://localhost:8092",
+        mcpOAuthScopes: ["mcp:read"],
+      },
+      () =>
+        openGrantedDispatchMcpApp({
+          app: "analytics",
+          path: "/dashboards",
+          embed: true,
+        }),
+    );
+
+    expect(result).toMatchObject({
+      app: "analytics",
+      url: "http://localhost:8086/dashboards",
+      embedUnavailable: expect.stringContaining(
+        "This MCP grant does not allow embed sessions.",
+      ),
+    });
   });
 
   it("hands off first-party opens within one second and shares the pending mint with the pane", async () => {

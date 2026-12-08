@@ -5815,14 +5815,18 @@ async function verifyA2AJwtForMcp(
   const verifyWithSecret = async (secret: string) => {
     for (const audience of audiences ?? [undefined]) {
       try {
+        const verifyOptions =
+          typeof audience === "string" && audience.trim().length > 0
+            ? { audience }
+            : undefined;
         const { payload } = await jose.jwtVerify(
           token,
           new TextEncoder().encode(secret),
-          audience ? { audience } : undefined,
+          verifyOptions,
         );
         return {
           payload: payload as Record<string, unknown>,
-          audienceVerified: audience !== undefined,
+          audienceVerified: typeof verifyOptions?.audience === "string",
         };
       } catch {
         // coercion-ok: bad signature or audience rejects this candidate; credential lookup failures throw separately.
@@ -6470,15 +6474,11 @@ export async function verifyAuth(
       acceptsDelegatedIssueTime &&
       hasDelegatedUserSubject &&
       typeof sourceCredentialIssuedAtMs === "number" &&
-      (verifiedA2AIdentity.identityAssurance === "org-member"
-        ? isValidDelegatedMcpCredentialIssuedAt({
-            issuedAtMs: sourceCredentialIssuedAtMs,
-          })
-        : isValidDelegatedMcpCredentialIssuedAt({
-            issuedAtMs: sourceCredentialIssuedAtMs,
-            tokenIatMs:
-              typeof payload.iat === "number" ? payload.iat * 1000 : Number.NaN,
-          }))
+      isValidDelegatedMcpCredentialIssuedAt({
+        issuedAtMs: sourceCredentialIssuedAtMs,
+        tokenIatMs:
+          typeof payload.iat === "number" ? payload.iat * 1000 : Number.NaN,
+      })
         ? (sourceCredentialIssuedAtMs as number)
         : undefined;
     if (
