@@ -455,7 +455,6 @@ export default {
       copyFailed: "無法複製",
       search: "搜尋",
       searchTokens: "搜尋設計權杖",
-      designTokens: "設計權杖",
       noTokens: "此設計沒有顏色權杖",
       noTokenMatches: "沒有符合搜尋的權杖",
       tokensFailed: "無法載入設計權杖",
@@ -1035,7 +1034,6 @@ export default {
       noTokens: "沒有字型權杖",
       noWeightTokens: "沒有字重權杖",
     },
-    fontWeightOption: "{{name}} {{value}}",
     fontFamilies: {
       inherit: "繼承",
       sansSerif: "無襯線字型",
@@ -1689,7 +1687,6 @@ export default {
         starter: "Agent-Native 品牌",
       },
       field: {
-        heading: "{{library}}/{{group}}",
         noMatches: "沒有與「{{query}}」相符的{{label}}權杖",
         use: "使用 {{value}}",
         createFrom: "從 {{value}} 建立權杖…",

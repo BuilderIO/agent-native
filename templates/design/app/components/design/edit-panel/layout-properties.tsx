@@ -95,7 +95,7 @@ function elementSizeTokenBinding(
 ): Omit<TokenFieldBinding, "extraGroups"> {
   const property = axis === "horizontal" ? "width" : "height";
   return {
-    accepts: axis === "horizontal" ? ["container", "spacing"] : ["spacing"],
+    accepts: ["container", "spacing"],
     authored: authoredStyleValue(element, property),
     onBind: (cssVar, resolved) => {
       const tokenPx = resolvedPxSize(resolved);
@@ -139,7 +139,7 @@ function constraintTokenBinding(
 ): Omit<TokenFieldBinding, "extraGroups"> {
   const property = `${kind}${axis === "horizontal" ? "Width" : "Height"}`;
   return {
-    accepts: axis === "horizontal" ? ["container", "spacing"] : ["spacing"],
+    accepts: ["container", "spacing"],
     authored: authoredStyleValue(element, property),
     onBind: (cssVar) => onStyleChange(property, `var(${cssVar})`),
     onDetach: (resolved) => {

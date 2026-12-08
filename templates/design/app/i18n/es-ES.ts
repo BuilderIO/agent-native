@@ -286,7 +286,6 @@ export default {
       copyFailed: "No se pudo copiar",
       search: "Buscar",
       searchTokens: "Buscar tokens",
-      designTokens: "Tokens de diseño",
       noTokens: "Este diseño no tiene tokens de color",
       noTokenMatches: "Ningún token coincide con la búsqueda",
       tokensFailed: "No se pudieron cargar los tokens de diseño",
@@ -862,7 +861,6 @@ export default {
       noTokens: "No hay tokens de fuente",
       noWeightTokens: "No hay tokens de grosor",
     },
-    fontWeightOption: "{{name}} {{value}}",
     fontFamilies: {
       inherit: "Heredar",
       sansSerif: "Sin serifa",
@@ -1499,7 +1497,6 @@ export default {
         starter: "Marca Agent-Native",
       },
       field: {
-        heading: "{{library}}/{{group}}",
         noMatches: 'Ningún token de {{label}} coincide con "{{query}}"',
         use: "Usar {{value}}",
         createFrom: "Crear token a partir de {{value}}…",

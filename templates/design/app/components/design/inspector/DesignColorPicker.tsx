@@ -123,6 +123,7 @@ import {
   selectedNativeInstances,
 } from "./NativeShaderPanel";
 import { PaintField, type PaintFieldFace } from "./PaintField";
+import { tokenFieldName } from "./token-field-options";
 
 export {
   expandHexShorthand,
@@ -962,7 +963,7 @@ export function DesignColorPicker({
     : undefined;
   const fieldTokenName =
     effectivePaintType === "solid" && boundVar
-      ? (findToken(tokens, boundVar)?.name ?? boundVar)
+      ? tokenFieldName(boundVar)
       : null;
   const fieldReading = readFillField({
     paint: GRADIENT_TYPES.has(effectivePaintType)

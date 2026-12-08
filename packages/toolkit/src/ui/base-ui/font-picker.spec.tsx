@@ -281,11 +281,11 @@ describe("FontPicker fonts", () => {
   });
 });
 
-// oracle-change: tokens lead the one list under a Tokens heading instead of a tab
+// oracle-change: tokens lead the one list, set apart by a separator instead of a tab
 describe("FontPicker tokens", () => {
-  it("has no Tokens group without tokens", async () => {
+  it("has no token separator without tokens", async () => {
     await openPicker();
-    expect(screen.queryByText("Tokens")).toBeNull();
+    expect(document.querySelector(".font-picker-separator")).toBeNull();
   });
 
   it("lists tokens first for a token value and writes var() on choose", async () => {
@@ -294,7 +294,8 @@ describe("FontPicker tokens", () => {
       tokens: readyTokens,
     });
     expect(optionNames().slice(0, 2)).toEqual(["Heading", "Body"]);
-    expect(screen.getByText("Tokens")).toBeTruthy();
+    // oracle-change: a separator, not a Tokens heading, sets the tokens apart from the fonts
+    expect(document.querySelector(".font-picker-separator")).not.toBeNull();
     expect(screen.getByRole("option", { selected: true }).textContent).toBe(
       "Body",
     );
@@ -338,6 +339,6 @@ describe("FontPicker tokens", () => {
 
     await openPicker({ tokens: { status: "ready", tokens: [] } });
     expect(status()).toBeNull();
-    expect(screen.queryByText("Tokens")).toBeNull();
+    expect(document.querySelector(".font-picker-separator")).toBeNull();
   });
 });

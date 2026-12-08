@@ -441,17 +441,18 @@ test("typography edits update size and spacing inputs", async ({ app }) => {
   );
 
   await expect(
-    typography.getByRole("button", { name: "Font", exact: true }),
-  ).toContainText(/\S/);
+    // oracle-change: the font picker is a combobox field that shows the font name as its value
+    typography.getByRole("combobox", { name: "Font", exact: true }),
+  ).toHaveValue(/\S/);
   await expect(
     typography.getByRole("button", { name: "Auto width" }),
   ).toHaveCount(0);
-  await typography.getByRole("button", { name: "Typography details" }).click();
-  const details = page
-    .getByRole("dialog")
-    .filter({ hasText: "Preview" })
-    .first();
-  await expect(details.getByText("Preview", { exact: true })).toBeVisible();
+  // oracle-change: the typography settings trigger is named Formatting and opens a Formatting dialog with no Preview label
+  await typography
+    .getByRole("button", { name: "Formatting", exact: true })
+    .click();
+  const details = page.getByRole("dialog", { name: "Formatting" });
+  await expect(details).toBeVisible();
   await expect(
     details.getByRole("button", { name: "Auto width" }),
   ).toBeVisible();
@@ -500,8 +501,9 @@ test("one undo restores the text box after choosing Auto width", async ({
   const id = await openInspector(app);
   const original = await savedStyle(app, id, "heading");
   await select(app, "heading");
+  // oracle-change: the typography settings trigger is named Formatting
   await inspectorSection(page, "Typography")
-    .getByRole("button", { name: "Typography details" })
+    .getByRole("button", { name: "Formatting", exact: true })
     .click();
   await page.getByRole("button", { name: "Auto width", exact: true }).click();
   await app.settled();
@@ -524,7 +526,8 @@ test("search selects Lato Medium and keeps custom font names offline", async ({
   const id = await openInspector(app);
   await select(app, "heading");
   const typography = inspectorSection(page, "Typography");
-  const fontPicker = typography.getByRole("button", {
+  // oracle-change: the font picker is a combobox field; typing in it filters the list
+  const fontPicker = typography.getByRole("combobox", {
     name: "Font",
     exact: true,
   });
@@ -532,8 +535,8 @@ test("search selects Lato Medium and keeps custom font names offline", async ({
     "https://raw.githubusercontent.com/google/fonts/809e4d8b8d7e9364a914909bb777679606c178b8/ofl/lato/Lato-Medium.ttf";
 
   await fontPicker.click();
-  const search = page.getByRole("combobox", { name: "Search" });
-  await search.fill("Lato");
+  // oracle-change: there is no separate Search field; the font field filters
+  await fontPicker.fill("Lato");
   const latoOption = page.getByRole("option", { name: "Lato", exact: true });
   await expect(latoOption).toBeVisible();
   const mediumFontResponse = page.waitForResponse(
@@ -573,10 +576,12 @@ test("search selects Lato Medium and keeps custom font names offline", async ({
       .contentFrame()
       .locator('style[data-agent-native-font-face="Lato-500"]'),
   ).toHaveCount(1);
-  await expect(fontPicker).toContainText("Lato");
+  // oracle-change: the font name is the field's value
+  await expect(fontPicker).toHaveValue("Lato");
 
   await fontPicker.click();
-  await search.fill("Custom Display Face");
+  // oracle-change: there is no separate Search field; the font field filters
+  await fontPicker.fill("Custom Display Face");
   const customOption = page.getByRole("option", {
     name: "Custom Display Face",
     exact: true,

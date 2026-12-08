@@ -155,6 +155,12 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .layer-tree-row[data-section] .layer-tree-label {
+    font-weight: var(--font-weight-semibold);
+  }
+  .layer-tree-row[data-section] .layer-tree-icon:empty {
+    display: none;
+  }
   .layer-tree-row[data-hidden] .layer-tree-label {
     color: var(--fg-muted);
     text-decoration: line-through;

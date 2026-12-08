@@ -286,7 +286,6 @@ export default {
       copyFailed: "コピーできませんでした",
       search: "検索",
       searchTokens: "トークンを検索",
-      designTokens: "デザイントークン",
       noTokens: "このデザインにはカラートークンがありません",
       noTokenMatches: "検索に一致するトークンはありません",
       tokensFailed: "デザイントークンを読み込めませんでした",
@@ -858,7 +857,6 @@ export default {
       noTokens: "フォントトークンがありません",
       noWeightTokens: "ウェイトトークンがありません",
     },
-    fontWeightOption: "{{name}} {{value}}",
     fontFamilies: {
       inherit: "継承する",
       sansSerif: "サンセリフ",
@@ -1484,7 +1482,6 @@ export default {
         starter: "Agent-Nativeブランド",
       },
       field: {
-        heading: "{{library}}/{{group}}",
         noMatches: "「{{query}}」に一致する{{label}}トークンはありません",
         use: "{{value}}を使用",
         createFrom: "{{value}}からトークンを作成…",

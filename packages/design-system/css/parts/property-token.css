@@ -97,6 +97,18 @@
     box-shadow: inset 0 0 0 1px var(--line-strong);
     color: var(--fg-default);
   }
+  :is(.input[data-token-chip], .input:has(> [data-token-chip]))
+    > .input-control {
+    flex: 0 0 0;
+    min-inline-size: 0;
+    padding-inline: 0;
+    color: transparent;
+  }
+  .property-token-chip {
+    min-inline-size: 0;
+    flex-shrink: 1;
+    margin-inline-end: auto;
+  }
   .property-token-badge > span {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -115,6 +127,10 @@
     margin-inline-start: auto;
     color: var(--fg-muted);
     font: inherit;
+  }
+  .property-token-option[data-highlighted]
+    :is(small, .property-token-shortcut) {
+    color: inherit;
   }
   .property-token-swatch {
     forced-color-adjust: none;

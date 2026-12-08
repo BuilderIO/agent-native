@@ -289,7 +289,6 @@ export default {
       copyFailed: "Kopieren fehlgeschlagen",
       search: "Suchen",
       searchTokens: "Tokens durchsuchen",
-      designTokens: "Design-Tokens",
       noTokens: "Dieses Design hat keine Farb-Tokens",
       noTokenMatches: "Keine Tokens passen zur Suche",
       tokensFailed: "Design-Tokens konnten nicht geladen werden",
@@ -865,7 +864,6 @@ export default {
       noTokens: "Keine Schrift-Tokens",
       noWeightTokens: "Keine Gewichts-Tokens",
     },
-    fontWeightOption: "{{name}} {{value}}",
     fontFamilies: {
       inherit: "Erben",
       sansSerif: "Ohne Serifen",
@@ -1503,7 +1501,6 @@ export default {
         starter: "Agent-Native-Marke",
       },
       field: {
-        heading: "{{library}}/{{group}}",
         noMatches: 'Keine {{label}}-Tokens passen zu "{{query}}"',
         use: "{{value}} verwenden",
         createFrom: "Token aus {{value}} erstellen…",

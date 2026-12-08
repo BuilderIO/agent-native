@@ -4,7 +4,6 @@ import {
   IconChevronDown,
   IconCornerDownLeft,
   IconPlus,
-  IconUnlink,
 } from "@tabler/icons-react";
 import * as React from "react";
 
@@ -476,11 +475,7 @@ export function PropertyTokenCombobox({
         align="start"
         sideOffset={4}
         padding="none"
-        width={
-          creating
-            ? "max(240px, var(--anchor-width))"
-            : "max(200px, var(--anchor-width))"
-        }
+        width={creating ? "max(240px, var(--anchor-width))" : "max-content"}
         initialFocus={false}
         finalFocus={false}
         role="presentation"
@@ -519,7 +514,6 @@ export function PropertyTokenCombobox({
           ) : null}
           {detachRow && rows[0]?.kind === "detach" ? (
             <OptionRow {...rowProps(rows[0], 0)}>
-              <IconUnlink aria-hidden />
               <span style={truncate}>{detachRow.label}</span>
               <IconBackspace aria-hidden className="property-token-shortcut" />
             </OptionRow>
@@ -571,16 +565,7 @@ export function PropertyTokenCombobox({
               (rows[0]?.kind !== "option" || firstRows.length > 0) ? (
                 <div role="none" className="combobox-separator" />
               ) : null}
-              {group.label ? (
-                <div
-                  role="presentation"
-                  className="combobox-group-label"
-                  title={group.label}
-                  style={truncateBlock}
-                >
-                  {group.label}
-                </div>
-              ) : groupIndex > 0 ? (
+              {groupIndex > 0 ? (
                 <div role="none" className="combobox-separator" />
               ) : null}
               {group.options.map((option) => optionRow(option))}
@@ -595,12 +580,6 @@ export function PropertyTokenCombobox({
 const truncate = {
   flex: 1,
   minInlineSize: 0,
-  overflow: "hidden",
-  textOverflow: "ellipsis",
-  whiteSpace: "nowrap",
-} as const;
-
-const truncateBlock = {
   overflow: "hidden",
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",

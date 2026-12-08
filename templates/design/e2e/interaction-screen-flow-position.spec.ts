@@ -295,7 +295,8 @@ test("turning off absolute positioning clears authored inset and restores flow",
   );
   await widthSizing.click();
   await page
-    .getByRole("menuitem", { name: "Fill container", exact: true })
+    // oracle-change: sizing modes are rows of the W token field list, not a separate menu
+    .getByRole("option", { name: "Fill container", exact: true })
     .click();
   await expect
     .poll(() => readInsetTargetStyles(page, designId, fileId))

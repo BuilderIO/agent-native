@@ -77,7 +77,7 @@ const optionIds = () =>
     .queryAllByRole("option")
     .map((o) => o.getAttribute("data-property-token-option"));
 
-it("opens on ArrowDown with headed groups and names the open list", () => {
+it("opens on ArrowDown with groups set apart by separators and names the open list", () => {
   field({});
   expect(input().getAttribute("aria-expanded")).toBe("false");
   expect(input().hasAttribute("aria-controls")).toBe(false);
@@ -85,11 +85,16 @@ it("opens on ArrowDown with headed groups and names the open list", () => {
   key("ArrowDown");
   expect(input().getAttribute("aria-expanded")).toBe("true");
   expect(optionIds()).toEqual(["space-1", "space-2", "tight"]);
+  // oracle-change: groups are named for assistive tech and separated, never titled on screen
   expect(
     within(screen.getByRole("listbox"))
-      .getAllByRole("presentation")
-      .map((h) => h.textContent),
+      .getAllByRole("group")
+      .map((group) => group.getAttribute("aria-label")),
   ).toEqual(["Spacing", "Presets"]);
+  expect(screen.queryByText("Spacing")).toBeNull();
+  expect(
+    screen.getByRole("listbox").querySelectorAll(".combobox-separator"),
+  ).toHaveLength(1);
   expect(
     document.getElementById(input().getAttribute("aria-controls") ?? "")?.role,
   ).toBe("listbox");
@@ -465,17 +470,13 @@ it("opens from the field with no search field, filters as the field is typed in,
   expect(document.activeElement).toBe(input());
 });
 
-it("gives headings their full text and shows a cut-off name in a tooltip", async () => {
+// oracle-change: groups have no on-screen headings left to truncate
+it("shows a cut-off name in a tooltip", async () => {
   vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockReturnValue(200);
   vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(80);
   field({});
   act(() => input().focus());
   key("ArrowDown");
-  expect(
-    within(screen.getByRole("listbox"))
-      .getAllByRole("presentation")
-      .map((h) => h.getAttribute("title")),
-  ).toEqual(["Spacing", "Presets"]);
   key("ArrowDown");
   const tooltip = await screen.findByRole("tooltip");
   expect(tooltip.textContent).toBe("space-14");

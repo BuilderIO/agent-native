@@ -280,7 +280,6 @@ export default {
       copyFailed: "تعذّر النسخ",
       search: "بحث",
       searchTokens: "ابحث في الرموز",
-      designTokens: "رموز التصميم",
       noTokens: "لا يحتوي هذا التصميم على رموز ألوان",
       noTokenMatches: "لا توجد رموز تطابق بحثك",
       tokensFailed: "تعذّر تحميل رموز التصميم",
@@ -850,7 +849,6 @@ export default {
       noTokens: "لا توجد رموز خطوط",
       noWeightTokens: "لا توجد رموز أوزان",
     },
-    fontWeightOption: "{{name}} {{value}}",
     fontFamilies: {
       inherit: "يرث",
       sansSerif: "بلا شريف",
@@ -1485,7 +1483,6 @@ export default {
         starter: "علامة Agent-Native التجارية",
       },
       field: {
-        heading: "{{library}}/{{group}}",
         noMatches: 'لا توجد رموز {{label}} تطابق "{{query}}"',
         use: "استخدام {{value}}",
         createFrom: "إنشاء رمز من {{value}}…",

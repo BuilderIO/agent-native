@@ -707,10 +707,7 @@ export function TypographyProperties({
   );
   const baseFontWeightOptions = FONT_WEIGHT_OPTIONS.map((option) => ({
     value: option.value,
-    label: t("editPanel.fontWeightOption", {
-      name: t(`editPanel.fontWeights.${option.key}`),
-      value: option.value,
-    }),
+    label: t(`editPanel.fontWeights.${option.key}`),
   }));
   const currentFontWeight = styles.fontWeight || "400";
   const fontWeightOptions =

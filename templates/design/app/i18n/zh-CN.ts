@@ -275,7 +275,6 @@ export default {
       copyFailed: "无法复制",
       search: "搜索",
       searchTokens: "搜索设计令牌",
-      designTokens: "设计令牌",
       noTokens: "此设计没有颜色令牌",
       noTokenMatches: "没有与搜索匹配的令牌",
       tokensFailed: "无法加载设计令牌",
@@ -840,7 +839,6 @@ export default {
       noTokens: "没有字体令牌",
       noWeightTokens: "没有字重令牌",
     },
-    fontWeightOption: "{{name}} {{value}}",
     fontFamilies: {
       inherit: "继承",
       sansSerif: "无衬线字体",
@@ -1440,7 +1438,6 @@ export default {
         starter: "Agent-Native 品牌",
       },
       field: {
-        heading: "{{library}}/{{group}}",
         noMatches: '没有与"{{query}}"匹配的{{label}}令牌',
         use: "使用 {{value}}",
         createFrom: "基于 {{value}} 创建令牌…",

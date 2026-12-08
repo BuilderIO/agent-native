@@ -283,7 +283,6 @@ export default {
       copyFailed: "कॉपी नहीं हो सका",
       search: "खोजें",
       searchTokens: "टोकन खोजें",
-      designTokens: "डिज़ाइन टोकन",
       noTokens: "इस डिज़ाइन में कोई रंग टोकन नहीं है",
       noTokenMatches: "खोज से कोई टोकन मेल नहीं खाता",
       tokensFailed: "डिज़ाइन टोकन लोड नहीं हो सके",
@@ -850,7 +849,6 @@ export default {
       noTokens: "कोई फ़ॉन्ट टोकन नहीं",
       noWeightTokens: "कोई वज़न टोकन नहीं",
     },
-    fontWeightOption: "{{name}} {{value}}",
     fontFamilies: {
       inherit: "इनहेरिट",
       sansSerif: "सान्स सेरिफ़",
@@ -1464,7 +1462,6 @@ export default {
         starter: "Agent-Native ब्रांड",
       },
       field: {
-        heading: "{{library}}/{{group}}",
         noMatches: '"{{query}}" से मेल खाता कोई {{label}} टोकन नहीं है',
         use: "{{value}} का उपयोग करें",
         createFrom: "{{value}} से टोकन बनाएं…",

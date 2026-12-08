@@ -283,7 +283,6 @@ export default {
       copyFailed: "복사하지 못했습니다",
       search: "검색",
       searchTokens: "토큰 검색",
-      designTokens: "디자인 토큰",
       noTokens: "이 디자인에는 색상 토큰이 없습니다",
       noTokenMatches: "검색과 일치하는 토큰이 없습니다",
       tokensFailed: "디자인 토큰을 불러오지 못했습니다",
@@ -850,7 +849,6 @@ export default {
       noTokens: "글꼴 토큰 없음",
       noWeightTokens: "굵기 토큰 없음",
     },
-    fontWeightOption: "{{name}} {{value}}",
     fontFamilies: {
       inherit: "상속",
       sansSerif: "산세리프체",
@@ -1466,7 +1464,6 @@ export default {
         starter: "Agent-Native 브랜드",
       },
       field: {
-        heading: "{{library}}/{{group}}",
         noMatches: '"{{query}}"과(와) 일치하는 {{label}} 토큰이 없습니다',
         use: "{{value}} 사용",
         createFrom: "{{value}}(으)로 토큰 만들기…",

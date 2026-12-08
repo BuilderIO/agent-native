@@ -153,8 +153,8 @@ test("the + on an empty Fill heading adds one #D9D9D9 fill and saves it", async 
   const before = await app.savedNodes(id);
 
   await fill
-    .getByRole("heading", { name: "Fill", exact: true })
-    .getByRole("button", { name: "Add fill" })
+    // oracle-change: the + button sits in the section header actions, outside the h3 title
+    .getByRole("button", { name: "Add fill", exact: true })
     .click();
 
   await expect(fillColors).toHaveCount(1);
@@ -274,8 +274,8 @@ test("the + on an empty Stroke heading adds one 1px black Inside stroke that sav
   const before = await app.savedNodes(id);
 
   await stroke
-    .getByRole("heading", { name: "Stroke", exact: true })
-    .getByRole("button", { name: "Add stroke" })
+    // oracle-change: the + button sits in the section header actions, outside the h3 title
+    .getByRole("button", { name: "Add stroke", exact: true })
     .click();
 
   await expect(strokeColors).toHaveCount(1);

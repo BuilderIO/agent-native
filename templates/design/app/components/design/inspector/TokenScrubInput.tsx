@@ -97,12 +97,13 @@ export function useTokenFieldMenu(
     source?.tokens.status === "ready" ? source.tokens.tokens : undefined;
   const boundVar = binding ? boundTokenVar(binding.authored) : null;
   return useMemo(() => {
-    const groups =
-      tokens && binding ? buildTokenFieldGroups(tokens, binding.accepts) : [];
+    const groups = mergeLibraries(
+      tokens && binding ? buildTokenFieldGroups(tokens, binding.accepts) : [],
+    );
     const byVar = new Map((tokens ?? []).map((token) => [token.cssVar, token]));
     const menuGroups: TokenMenuGroup[] = groups.map((group) => ({
-      key: `${group.library.key}:${group.type}:${group.tier}`,
-      label: groups.length > 1 ? tokenGroupLabel(t, group) : undefined,
+      key: `${group.type}:${group.tier}`,
+      label: groups.length > 1 ? tokenGroupLabel(t, group, groups) : undefined,
       options: group.options,
     }));
     return {
@@ -123,18 +124,31 @@ function tokenTypeLabel(t: ReturnType<typeof useT>, type: DesignTokenType) {
   return key ? t(key) : type;
 }
 
+function mergeLibraries(groups: readonly TokenFieldGroup[]): TokenFieldGroup[] {
+  const merged = new Map<string, TokenFieldGroup>();
+  for (const group of groups) {
+    const key = `${group.type}:${group.tier}`;
+    const existing = merged.get(key);
+    if (existing) existing.options.push(...group.options);
+    else merged.set(key, { ...group, options: [...group.options] });
+  }
+  return [...merged.values()];
+}
+
 function tokenGroupLabel(
   t: ReturnType<typeof useT>,
   group: TokenFieldGroup,
+  groups: readonly TokenFieldGroup[],
 ): string {
   const type = tokenTypeLabel(t, group.type);
-  return t("designEditor.tokens.field.heading", {
-    library: tokenLibraryName(t, group.library),
-    group:
-      group.tier === "primitive"
-        ? t("designEditor.tokens.field.primitives", { group: type })
-        : type,
-  });
+  const split =
+    group.tier === "primitive" &&
+    groups.some(
+      (other) => other.type === group.type && other.tier === "semantic",
+    );
+  return split
+    ? t("designEditor.tokens.field.primitives", { group: type })
+    : type;
 }
 
 export function showTokenUndoToast(
@@ -448,10 +462,11 @@ function TokenCombobox({
         )
       : [];
     const exactVars = new Set(exact.map((option) => option.cssVar));
-    const withTokens: PropertyTokenOptionGroup[] = tokenGroups
+    const listed = mergeLibraries(tokenGroups);
+    const withTokens: PropertyTokenOptionGroup[] = listed
       .map((group) => ({
-        id: `${group.library.key}:${group.type}:${group.tier}`,
-        label: tokenGroupLabel(t, group),
+        id: `${group.type}:${group.tier}`,
+        label: tokenGroupLabel(t, group, listed),
         options: group.options
           .filter((option) => !exactVars.has(option.cssVar))
           .map(toOption),
@@ -483,8 +498,8 @@ function TokenCombobox({
             },
           ]
         : []),
-      ...withTokens,
       ...extra,
+      ...withTokens,
     ];
   };
 
@@ -596,6 +611,7 @@ function TokenCombobox({
             ? { mixedLabel: t("designEditor.tokens.field.mixedTokens") }
             : {})}
           textValue={field.textValue ?? props.textValue}
+          tokenChip={field.textValue !== undefined}
           apiRef={field.apiRef}
           onInputKeyDown={(event) => {
             field.onKeyDown(event);

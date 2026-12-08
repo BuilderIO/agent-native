@@ -57,15 +57,16 @@ async function openPicker(props: Partial<FontWeightPickerProps>) {
 const optionNames = () =>
   screen.getAllByRole("option").map((option) => option.textContent);
 
-// oracle-change: one list, weights then tokens under a heading, instead of Weights and Tokens tabs
-it("lists the weights, then the tokens under a Tokens heading, with Detach first when bound", async () => {
+// oracle-change: one list, weights then a separator and the tokens, instead of Weights and Tokens tabs
+it("lists the weights, then the tokens after a separator, with Detach first when bound", async () => {
   await openPicker({ value: "700" });
   expect(optionNames()).toEqual([
     "Regular 400",
     "Bold 700",
-    "font-weight-bold 700",
+    "font-weight-bold700",
   ]);
-  expect(screen.getByText("Tokens")).toBeTruthy();
+  expect(screen.getByRole("group", { name: "Tokens" })).toBeTruthy();
+  expect(screen.queryByText("Tokens")).toBeNull();
   expect(screen.getByRole("option", { selected: true }).textContent).toBe(
     "Bold 700",
   );
@@ -80,10 +81,10 @@ it("lists the weights, then the tokens under a Tokens heading, with Detach first
     "Regular 400",
     "Bold 700",
     "Detach token",
-    "font-weight-bold 700",
+    "font-weight-bold700",
   ]);
   expect(screen.getByRole("option", { selected: true }).textContent).toBe(
-    "font-weight-bold 700",
+    "font-weight-bold700",
   );
   await act(async () =>
     press(screen.getByRole("option", { name: "Detach token" })),

@@ -1,3 +1,4 @@
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
 import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
 import type { ReactElement, ReactNode, Ref } from "react";
 
@@ -133,8 +134,20 @@ export function PaintField({
         title={title}
         disabled={disabled}
         value={readOnlyText(reading, mixedLabel)}
+        data-token-chip={reading.kind === "token" ? "" : undefined}
       >
         <InputSlot>{trigger}</InputSlot>
+        {reading.kind === "token" ? (
+          <InputSlot side="left" className="property-token-chip" aria-hidden>
+            <Badge
+              variant="outline"
+              color="gray"
+              className="property-token-badge"
+            >
+              <span>{reading.name}</span>
+            </Badge>
+          </InputSlot>
+        ) : null}
         {tail}
       </Input>
     </div>

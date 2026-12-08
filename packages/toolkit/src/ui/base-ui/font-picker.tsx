@@ -2,7 +2,7 @@ import {
   type FontPickerOwnProps,
   fontPickerProps,
 } from "@agent-native/design-system";
-import { IconCheck, IconChevronDown } from "@tabler/icons-react";
+import { IconBackspace, IconCheck, IconChevronDown } from "@tabler/icons-react";
 import * as React from "react";
 
 import {
@@ -149,6 +149,7 @@ const DEFAULT_OPTIONS: readonly FontFamilySelectOption[] =
 
 const OFFLINE_CATALOG: GoogleFontCatalogState = { status: "idle" };
 const ROW_HEIGHT = 20;
+const SEPARATOR_HEIGHT = 9;
 const LIST_HEIGHT = 368;
 const POPUP_CLEARANCE = 448 + 8;
 const SCREEN_ROWS = Math.ceil(LIST_HEIGHT / ROW_HEIGHT);
@@ -317,11 +318,9 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
     );
     const rows: readonly ListRow[] = React.useMemo(
       () => [
-        ...(tokenRows.length
-          ? [
-              { kind: "header", key: "tokens", label: labels.tokens } as const,
-              ...tokenRows,
-            ]
+        ...tokenRows,
+        ...(tokenRows.length && fontRows.length
+          ? [{ kind: "header", key: "separator", label: "" } as const]
           : []),
         ...fontRows,
         ...(onUpload
@@ -334,7 +333,7 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
             ]
           : []),
       ],
-      [tokenRows, fontRows, onUpload, labels.tokens, labels.addFont],
+      [tokenRows, fontRows, onUpload, labels.addFont],
     );
     const selectedIndex = rows.findIndex((row) =>
       row.kind !== "option"
@@ -355,6 +354,11 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
       Math.ceil((scrollTop + LIST_HEIGHT) / ROW_HEIGHT) + OVERSCAN,
     );
     const visibleRows = rows.slice(first, last);
+    const separatorIndex = rows.findIndex((row) => row.kind === "header");
+    const rowTop = (index: number) =>
+      separatorIndex >= 0 && index > separatorIndex
+        ? (index - 1) * ROW_HEIGHT + SEPARATOR_HEIGHT
+        : index * ROW_HEIGHT;
 
     const previewRows = React.useMemo(
       () =>
@@ -391,7 +395,7 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
       const viewport = viewportRef.current;
       if (!viewport || index === actionIndex) return;
       const height = viewport.clientHeight || LIST_HEIGHT;
-      const top = index * ROW_HEIGHT;
+      const top = rowTop(index);
       let next = viewport.scrollTop;
       if (center) next = top - (height - ROW_HEIGHT) / 2;
       else if (top < next) next = top;
@@ -523,12 +527,10 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
         return (
           <div
             key={row.key}
-            role="presentation"
-            className="combobox-group-label font-picker-heading"
+            role="none"
+            className="combobox-separator font-picker-separator"
             style={style}
-          >
-            {row.label}
-          </div>
+          />
         );
       }
       const selected = index === selectedIndex;
@@ -558,6 +560,11 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
           </span>
           {row.kind === "action" ? (
             <span className="font-picker-label">{row.label}</span>
+          ) : row.value === DETACH_KEY ? (
+            <>
+              <span className="font-picker-label">{row.label}</span>
+              <IconBackspace aria-hidden className="property-token-shortcut" />
+            </>
           ) : googleFonts ? (
             <FontPickerRowLabel
               row={row}
@@ -695,11 +702,11 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
               ) : null}
               <div
                 className="font-picker-rows"
-                style={{ height: scrollCount * ROW_HEIGHT }}
+                style={{ height: rowTop(scrollCount) }}
               >
                 {visibleRows.map((row, offset) => {
                   const index = first + offset;
-                  return renderRow(row, index, { top: index * ROW_HEIGHT });
+                  return renderRow(row, index, { top: rowTop(index) });
                 })}
               </div>
             </div>

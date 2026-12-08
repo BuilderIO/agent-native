@@ -25,6 +25,7 @@ import {
   type AlignmentPickerProps,
   type AlignmentValue,
 } from "./alignment-picker.js";
+import { Badge } from "./badge.js";
 import { Checkbox } from "./checkbox.js";
 import {
   GridSizePicker,
@@ -136,6 +137,9 @@ export interface PropertyNumberProps extends Pick<
   onRelativeEdit?: (edit: PropertyRelativeEdit) => void;
   /** Text shown in place of the number, such as "Auto"; typing is then read by `onTextCommit`. */
   textValue?: string | undefined;
+  /** Marks the value as a bound token: a chip shows the resolved number (or `textValue`
+   * without one) until the field is focused or edited. */
+  tokenChip?: boolean;
   /** Reads the typed text before it is parsed as a number; with `expressions` only. */
   onTextCommit?: (text: string) => PropertyTextCommit;
   /** Reports rejected math on blur or Enter. Supply a localized `error` to explain it. */
@@ -174,6 +178,7 @@ export function PropertyNumber({
   expressions,
   onRelativeEdit,
   textValue,
+  tokenChip = false,
   onTextCommit,
   onInvalidExpression,
   onDraftChange,
@@ -192,6 +197,7 @@ export function PropertyNumber({
   const [draftText, setDraft] = React.useState<string | null>(null);
   const [held, setHeld] = React.useState<string | null>(null);
   const [scrubbed, setScrubbed] = React.useState<number | null>(null);
+  const [focused, setFocused] = React.useState(false);
   const input = React.useRef<HTMLInputElement>(null);
   const restoreSelection = React.useRef<{
     start: number;
@@ -245,6 +251,12 @@ export function PropertyNumber({
   function show(next: number | null) {
     return next === null || !math ? "" : formatScrubValue(next, math);
   }
+  const chip =
+    tokenChip &&
+    (textValue !== undefined || value !== null) &&
+    !focused &&
+    draftText === null &&
+    scrubbed === null;
   const currentText = math
     ? scrubbed !== null
       ? show(scrubbed)
@@ -419,7 +431,9 @@ export function PropertyNumber({
       }
       value={scrubbed ?? value}
       placeholder={placeholder}
+      data-token-chip={chip ? "" : undefined}
       onFocus={(event) => {
+        setFocused(true);
         const field = event.currentTarget;
         if (math) field.select();
         const win = field.ownerDocument.defaultView;
@@ -512,6 +526,7 @@ export function PropertyNumber({
         }
       }}
       onBlur={(event) => {
+        setFocused(false);
         fieldsetObserver.current?.disconnect();
         if (!event.currentTarget.matches(":disabled, [readonly]")) applyText();
         queueMicrotask(() => {
@@ -542,6 +557,17 @@ export function PropertyNumber({
             {prefix}
           </NumberFieldScrubArea>
         ))}
+      {chip && (
+        <InputSlot side="left" className="property-token-chip" aria-hidden>
+          <Badge
+            variant="outline"
+            color="gray"
+            className="property-token-badge"
+          >
+            <span>{value !== null && math ? show(value) : textValue}</span>
+          </Badge>
+        </InputSlot>
+      )}
       {suffix != null && <InputSlot side="right">{suffix}</InputSlot>}
       {steppers && <NumberFieldDecrement aria-label={steppers.decrement} />}
       {steppers && <NumberFieldIncrement aria-label={steppers.increment} />}

@@ -262,8 +262,9 @@ test("Typography applies to a selected range after focus moves to its controls",
   const weightPicker = weightButton(typography);
   await expect(weightPicker).toHaveCount(1);
   await weightPicker.click();
+  // oracle-change: weight options are named by the weight alone
   const semiBold = page.getByRole("option", {
-    name: "Semi Bold 600",
+    name: "Semi Bold",
     exact: true,
   });
   await expect(semiBold).toBeVisible();
@@ -354,7 +355,9 @@ test("Typography applies to a selected range after focus moves to its controls",
   await expect(hexInput).toBeHidden();
 
   // oracle-change: Formatting opens one settings popover with Case on it, no Details tab
-  await typography.getByRole("button", { name: "Formatting", exact: true }).click();
+  await typography
+    .getByRole("button", { name: "Formatting", exact: true })
+    .click();
   const uppercaseButton = page.getByRole("button", {
     name: "Uppercase",
     exact: true,
@@ -845,7 +848,9 @@ test("text range caret follows the active text leaf and exits to whole-layer Mix
   const lineHeight = typography.locator('input[aria-label="Line height" i]');
   await expect(lineHeight).toHaveValue("150%");
   // oracle-change: Formatting opens the settings popover; truncation is an Off/On row with On pressed
-  await typography.getByRole("button", { name: "Formatting", exact: true }).click();
+  await typography
+    .getByRole("button", { name: "Formatting", exact: true })
+    .click();
   await expect(
     page
       .getByRole("group", { name: "Truncation" })
@@ -858,7 +863,9 @@ test("text range caret follows the active text leaf and exits to whole-layer Mix
     page.getByRole("button", { name: "Fixed size", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   // oracle-change: the typography settings trigger is named Formatting
-  await typography.getByRole("button", { name: "Formatting", exact: true }).click();
+  await typography
+    .getByRole("button", { name: "Formatting", exact: true })
+    .click();
   await lineHeight.click();
   await lineHeight.press("Enter");
   await expect
@@ -884,7 +891,9 @@ test("text range caret follows the active text leaf and exits to whole-layer Mix
   await expect(lineHeight).toHaveValue("");
   await expect(lineHeight).toHaveAttribute("placeholder", "Mixed");
   // oracle-change: Formatting opens the settings popover; truncation is an Off/On row with On pressed
-  await typography.getByRole("button", { name: "Formatting", exact: true }).click();
+  await typography
+    .getByRole("button", { name: "Formatting", exact: true })
+    .click();
   await expect(
     page
       .getByRole("group", { name: "Truncation" })

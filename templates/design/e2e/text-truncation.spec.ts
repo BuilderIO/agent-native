@@ -278,7 +278,10 @@ test(
       .toBe("clip");
     // oracle-change: truncation is an Off/On segmented row; On pressed replaces the checked switch
     await truncation(page, "On").click();
-    await expect(truncation(page, "On")).toHaveAttribute("aria-pressed", "true");
+    await expect(truncation(page, "On")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await expectClamp(page, "class-title", "1");
     await setMaxLines(page, 2);
     await expectClamp(page, "class-title", "2");
@@ -320,7 +323,10 @@ test(
     await assertTitleVisibleInCanvas(page, "class-title");
     await openTruncationBasics(page);
     // oracle-change: truncation is an Off/On segmented row; On pressed replaces the checked switch
-    await expect(truncation(page, "On")).toHaveAttribute("aria-pressed", "true");
+    await expect(truncation(page, "On")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await expect(page.getByRole("textbox", { name: "Max lines" })).toHaveValue(
       "2",
     );
@@ -374,7 +380,10 @@ test(
     await openTruncationBasics(page);
     // oracle-change: truncation is an Off/On segmented row; Off pressed replaces the unchecked switch
     await truncation(page, "Off").click();
-    await expect(truncation(page, "Off")).toHaveAttribute("aria-pressed", "true");
+    await expect(truncation(page, "Off")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await expect
       .poll(() => readStyle(page, "class-title", "display"))
       .toBe("inline-block");
@@ -412,7 +421,10 @@ test(
     await openTruncationBasics(page);
     // oracle-change: truncation is an Off/On segmented row; On pressed replaces the checked switch
     await truncation(page, "On").click();
-    await expect(truncation(page, "On")).toHaveAttribute("aria-pressed", "true");
+    await expect(truncation(page, "On")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await expectClamp(page, "inline-title", "1");
     await app.settled();
     const inlineSource = await readSource(app, designId);
@@ -436,7 +448,10 @@ test(
     await selectLayer(page, INLINE_TITLE);
     await openTruncationBasics(page);
     // oracle-change: truncation is an Off/On segmented row; On pressed replaces the checked switch
-    await expect(truncation(page, "On")).toHaveAttribute("aria-pressed", "true");
+    await expect(truncation(page, "On")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await expectClamp(page, "inline-title", "1");
     const reloadedInlineBackup = await readInlineStyle(
       page,
@@ -446,7 +461,10 @@ test(
     expect(reloadedInlineBackup).toContain("inline-block");
     // oracle-change: truncation is an Off/On segmented row; Off pressed replaces the unchecked switch
     await truncation(page, "Off").click();
-    await expect(truncation(page, "Off")).toHaveAttribute("aria-pressed", "true");
+    await expect(truncation(page, "Off")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await expect
       .poll(() => readStyle(page, "inline-title", "display"))
       .toBe("inline-block");
@@ -457,12 +475,18 @@ test(
     await selectLayer(page, FIXED_TITLE);
     await openTruncationBasics(page);
     // oracle-change: truncation is an Off/On segmented row; On pressed replaces the checked switch
-    await expect(truncation(page, "On")).toHaveAttribute("aria-pressed", "true");
+    await expect(truncation(page, "On")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     const fixedMaxLines = page.getByRole("textbox", { name: "Max lines" });
     await expect(fixedMaxLines).toBeDisabled();
     // oracle-change: truncation is an Off/On segmented row; Off pressed replaces the unchecked switch
     await truncation(page, "Off").click();
-    await expect(truncation(page, "Off")).toHaveAttribute("aria-pressed", "true");
+    await expect(truncation(page, "Off")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await expect
       .poll(() => readStyle(page, "fixed-title", "display"))
       .toBe("inline-block");
@@ -546,7 +570,10 @@ test(
     await expect(truncate).toBeVisible();
     await expect(truncate).toBeEnabled();
     // oracle-change: Off pressed replaces the unchecked switch
-    await expect(truncation(page, "Off")).toHaveAttribute("aria-pressed", "true");
+    await expect(truncation(page, "Off")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await writeFile(
       testInfo.outputPath("fresh-title-before-toggle.json"),
       JSON.stringify(

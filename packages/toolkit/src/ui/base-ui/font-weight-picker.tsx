@@ -1,16 +1,15 @@
+import { IconBackspace } from "@tabler/icons-react";
 import * as React from "react";
 
 import {
   Select,
   SelectGroup,
-  SelectGroupLabel,
   SelectItem,
   SelectPopup,
   SelectSeparator,
   SelectTrigger,
   SelectValue,
 } from "./select.js";
-import { Text } from "./text.js";
 
 /** One weight, such as `{ value: "700", label: "Bold 700" }`. */
 export interface FontWeightPickerOption {
@@ -61,7 +60,7 @@ export interface FontWeightPickerProps {
   value: string;
   onValueChange: (value: string) => void;
   options: readonly FontWeightPickerOption[];
-  /** The design's weight tokens, listed under a Tokens heading after the weights. */
+  /** The design's weight tokens, listed after the weights. */
   tokens?: FontWeightPickerTokens;
   /** Lists Detach first under Tokens while `value` is a token. */
   onDetach?: () => void;
@@ -77,8 +76,8 @@ export interface FontWeightPickerProps {
 }
 
 /**
- * Picks a font weight: a select listing the weights, then the design's weight
- * tokens under a Tokens heading, with Detach first while a token is bound. The
+ * Picks a font weight: a select listing the weights, then after a separator
+ * the design's weight tokens, with Detach first while a token is bound. The
  * trigger names the weight or the bound token.
  *
  * @import import { FontWeightPicker } from "@agent-native/toolkit/ui/base-ui/font-weight-picker";
@@ -143,10 +142,15 @@ export function FontWeightPicker({
         {tokens ? (
           <>
             <SelectSeparator />
-            <SelectGroup>
-              <SelectGroupLabel>{labels.tokens}</SelectGroupLabel>
+            <SelectGroup aria-label={labels.tokens}>
               {onDetach && boundVar !== undefined ? (
-                <SelectItem value={DETACH}>{labels.detach}</SelectItem>
+                <SelectItem value={DETACH}>
+                  {labels.detach}
+                  <IconBackspace
+                    aria-hidden
+                    className="select-item-detail property-token-shortcut"
+                  />
+                </SelectItem>
               ) : null}
               {status !== null ? (
                 <SelectItem value={STATUS} disabled>
@@ -159,7 +163,8 @@ export function FontWeightPicker({
                       key={token.cssVar}
                       value={`var(${token.cssVar})`}
                     >
-                      {token.name} <Text color="gray">{token.value}</Text>
+                      {token.name}
+                      <span className="select-item-detail">{token.value}</span>
                     </SelectItem>
                   ))
                 : null}

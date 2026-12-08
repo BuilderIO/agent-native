@@ -15,7 +15,7 @@
  *       <div class="combobox-list font-picker-footer">  "Add font", pinned
  *       <div class="combobox-empty">                    nothing matches
  *       <div class="font-picker-rows">                  every row's height
- *         <div class="combobox-group-label font-picker-heading">
+ *         <div class="combobox-separator font-picker-separator">  tokens | fonts
  *         <div class="combobox-item font-picker-row" role="option"
  *              aria-selected [data-highlighted]>
  *           <span class="combobox-item-indicator">      check on the selected row
@@ -80,8 +80,7 @@
     position: relative;
   }
 
-  .font-picker-list .font-picker-row,
-  .font-picker-list .font-picker-heading {
+  .font-picker-list .font-picker-row {
     position: absolute;
     inset-inline: 0;
     box-sizing: border-box;
@@ -89,9 +88,9 @@
     min-height: 0;
   }
 
-  .font-picker-heading {
-    display: flex;
-    align-items: center;
+  .font-picker-list .font-picker-separator {
+    position: absolute;
+    inset-inline: 0;
   }
 
   .font-picker-label {

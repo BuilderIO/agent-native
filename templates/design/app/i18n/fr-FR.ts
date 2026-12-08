@@ -288,7 +288,6 @@ export default {
       copyFailed: "Copie impossible",
       search: "Rechercher",
       searchTokens: "Rechercher des jetons",
-      designTokens: "Jetons de design",
       noTokens: "Ce design n'a aucun jeton de couleur",
       noTokenMatches: "Aucun jeton ne correspond à la recherche",
       tokensFailed: "Impossible de charger les jetons de design",
@@ -862,7 +861,6 @@ export default {
       noTokens: "Aucun jeton de police",
       noWeightTokens: "Aucun jeton de graisse",
     },
-    fontWeightOption: "{{name}} {{value}}",
     fontFamilies: {
       inherit: "Hériter",
       sansSerif: "Sans empattements",
@@ -1503,7 +1501,6 @@ export default {
         starter: "Marque Agent-Native",
       },
       field: {
-        heading: "{{library}}/{{group}}",
         noMatches: 'Aucun jeton {{label}} ne correspond à "{{query}}"',
         use: "Utiliser {{value}}",
         createFrom: "Créer un jeton à partir de {{value}}…",

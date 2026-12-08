@@ -135,7 +135,9 @@ test("numeric Fixed size sticks on a Frame's row main axis while its cross axis 
   const designId = await app.seed(CONSTRAINED_FLEX_HTML);
   const screenId = await screenFileId(page, designId);
   await reopenAndSelect(app, designId, "Row Frame");
-  await setSizingMode(page, "H", "Fill", "Fill");
+  // oracle-change: picking the already active Fill row is a no-op, so the 100% cross axis is set Fixed and back to Fill to land on stretch
+  await setSizingMode(page, "H", "Fill", "Fixed");
+  await setSizingMode(page, "H", "Fixed", "Fill");
   await expect
     .poll(() => readInlineSizingStyles(page, designId, screenId, ROW_FRAME_ID))
     .toMatchObject({ height: "auto", alignSelf: "stretch" });
@@ -204,7 +206,9 @@ test("numeric Fixed size sticks on a leaf's column main axis while its cross axi
   const designId = await app.seed(CONSTRAINED_FLEX_HTML);
   const screenId = await screenFileId(page, designId);
   await reopenAndSelect(app, designId, "Column Leaf");
-  await setSizingMode(page, "W", "Fill", "Fill");
+  // oracle-change: picking the already active Fill row is a no-op, so the 100% cross axis is set Fixed and back to Fill to land on stretch
+  await setSizingMode(page, "W", "Fill", "Fixed");
+  await setSizingMode(page, "W", "Fixed", "Fill");
   await expect
     .poll(() =>
       readInlineSizingStyles(page, designId, screenId, COLUMN_LEAF_ID),

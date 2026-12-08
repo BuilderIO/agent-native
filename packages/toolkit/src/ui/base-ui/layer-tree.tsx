@@ -90,6 +90,8 @@ export interface LayerTreeProps<T extends LayerRecord> extends Omit<
   /** Opt into a scrollable, windowed tree of uniformly sized rows. Height is in CSS pixels.
    * Set --layer-tree-row-height to change the row size across themes. */
   viewportHeight?: number;
+  /** Space, in CSS pixels, above a row, given the visible row before it. */
+  rowGapBefore?: (item: T, previous: T) => number;
   /** On mount focus the selected visible row, or the first row when none is selected. */
   autoFocus?: boolean;
   items: readonly T[];
@@ -172,6 +174,7 @@ const arrowMoves = new Map<string, LayerMoveDirection>([
 export function LayerTree<T extends LayerRecord>({
   items,
   viewportHeight,
+  rowGapBefore,
   autoFocus,
   onItemsChange,
   onItemChange,
@@ -315,6 +318,15 @@ export function LayerTree<T extends LayerRecord>({
     }
   }, []);
   const pendingFocus = React.useRef<string | null>(null);
+  const tops: number[] = [];
+  let listHeight = 0;
+  rows.forEach((row, i) => {
+    const previous = rows[i - 1];
+    if (previous) listHeight += rowGapBefore?.(row.item, previous.item) ?? 0;
+    tops.push(listHeight);
+    listHeight += rowHeight;
+  });
+  const gapRows = Math.ceil((listHeight - rows.length * rowHeight) / rowHeight);
   const rowIndices = React.useMemo(
     () => new Map(rows.map((row, i) => [row.item.id, i])),
     [rows],
@@ -428,7 +440,7 @@ export function LayerTree<T extends LayerRecord>({
     const root = tree.current;
     const position = rowIndices.get(id);
     if (windowed && root && position !== undefined) {
-      const top = position * rowHeight;
+      const top = tops[position] ?? position * rowHeight;
       const bottom = top + rowHeight;
       const offset = root.scrollTop;
       const height = root.clientHeight;
@@ -808,19 +820,19 @@ export function LayerTree<T extends LayerRecord>({
     setDragging([]);
     setDrop(null);
   }
-  const maxScroll = Math.max(
-    0,
-    rows.length * rowHeight - (viewportHeight ?? 0),
-  );
+  const maxScroll = Math.max(0, listHeight - (viewportHeight ?? 0));
   const start = Math.max(
     0,
-    Math.min(windowAnchor, Math.floor(maxScroll / rowHeight)) - overscan,
+    Math.min(windowAnchor, Math.floor(maxScroll / rowHeight)) -
+      overscan -
+      gapRows,
   );
   const end = Math.min(
     rows.length,
     start +
       Math.ceil((viewportHeight ?? 0) / rowHeight) +
       2 * overscan +
+      gapRows +
       windowStep,
   );
   const inView = windowed
@@ -869,9 +881,7 @@ export function LayerTree<T extends LayerRecord>({
       {windowed && (
         <div ref={rowMeasure} className="layer-tree-measure" aria-hidden />
       )}
-      {windowed && (
-        <div aria-hidden style={{ height: rows.length * rowHeight }} />
-      )}
+      {windowed && <div aria-hidden style={{ height: listHeight }} />}
       {Array.from(windowed ? inView : rows.keys(), (i) => {
         const row = requireItem(rows, i);
         const { item, depth, position, count, selectedAncestor } = row;
@@ -992,7 +1002,7 @@ export function LayerTree<T extends LayerRecord>({
               {
                 ...extra?.style,
                 "--layer-depth": depth,
-                top: windowed ? i * rowHeight : undefined,
+                top: windowed ? tops[i] : undefined,
               } as React.CSSProperties
             }
             onKeyDown={(e) => keyboard(e, i)}
