@@ -48,6 +48,7 @@ import {
 } from "../server/h3-helpers.js";
 import {
   markExplicitPersonalOrgScope,
+  type RequestContext,
   type RequestRunContext,
 } from "../server/request-context.js";
 import {
@@ -69,6 +70,10 @@ import {
   decideIncomingA2AActionCall,
   hasA2AActionCallHooks,
 } from "./call-hooks.js";
+import {
+  isChannelAccountEmail,
+  normalizeChannelRequesterEmail,
+} from "./channel-requester.js";
 import { callAction } from "./client.js";
 import { sanitizeA2ACorrelationMetadata } from "./correlation.js";
 import { runAsA2AForegroundCall } from "./foreground-call-scope.js";
@@ -558,6 +563,26 @@ async function processClaimedA2ATask(
     });
     return;
   }
+  let channelMember = channelMemberGrant(
+    verifiedEmail,
+    verifiedOrgId,
+    identityAssurance,
+    processorMeta.channelRequester,
+  );
+  if (channelMember) {
+    try {
+      const { isOrgMemberForA2A } = await import("../org/membership.js");
+      const stillMember = await isOrgMemberForA2A(
+        channelMember.orgId,
+        channelMember.requesterEmail,
+        event,
+      );
+      if (!stillMember) channelMember = undefined;
+    } catch (error) {
+      await resetStuckA2ATaskForRetry(taskId, Date.now() + 1_000);
+      throw error;
+    }
+  }
   const requestOrigin =
     requestOriginFromMetadata(processorMeta) ?? requestOriginFromEvent(event);
   const browserTabId =
@@ -586,6 +611,12 @@ async function processClaimedA2ATask(
       event.context.__a2aServicePrincipalAllowedActions =
         servicePrincipalAllowedActions;
     }
+    if (channelMember) {
+      event.context.__a2aChannelMember = {
+        requesterEmail: channelMember.requesterEmail,
+        orgId: channelMember.orgId,
+      };
+    }
     if (verifiedEmail && !resolvedOrgId) markExplicitPersonalOrgScope(event);
   }
 
@@ -609,6 +640,7 @@ async function processClaimedA2ATask(
           : verifiedEmail
             ? { orgScope: "personal" as const }
             : {}),
+        ...(channelMember ? { verifiedChannelMember: channelMember } : {}),
         ...(requestOrigin ? { requestOrigin } : {}),
         ...(run ? { run } : {}),
       },
@@ -869,6 +901,46 @@ class A2AArtifactStorageError extends Error {
   }
 }
 
+/** The verified channel grant for this identity, or undefined when any part is missing. */
+function channelMemberGrant(
+  verifiedEmail: string | undefined,
+  verifiedOrgId: string | undefined,
+  identityAssurance: string | undefined,
+  requester: unknown,
+): RequestContext["verifiedChannelMember"] {
+  const userEmail = verifiedEmail?.trim().toLowerCase();
+  const orgId = verifiedOrgId?.trim();
+  const requesterEmail = normalizeChannelRequesterEmail(requester);
+  if (
+    !userEmail ||
+    !orgId ||
+    !requesterEmail ||
+    identityAssurance !== "user" ||
+    !isChannelAccountEmail(userEmail)
+  ) {
+    return undefined;
+  }
+  return { userEmail, orgId, requesterEmail };
+}
+
+function channelMemberFromEvent(
+  event: any,
+  verifiedEmail: string | undefined,
+  verifiedOrgId: string | undefined,
+  identityAssurance: string | undefined,
+): RequestContext["verifiedChannelMember"] {
+  const verified = event?.context?.__a2aChannelMember as
+    | { requesterEmail?: unknown; orgId?: unknown }
+    | undefined;
+  if (!verified || verified.orgId !== verifiedOrgId) return undefined;
+  return channelMemberGrant(
+    verifiedEmail,
+    verifiedOrgId,
+    identityAssurance,
+    verified.requesterEmail,
+  );
+}
+
 async function withA2ARequestContext<T>(
   metadata: Record<string, unknown> | undefined,
   event: any,
@@ -900,6 +972,12 @@ async function withA2ARequestContext<T>(
   if (event?.context && verifiedEmail && !verifiedOrgId) {
     markExplicitPersonalOrgScope(event);
   }
+  const channelMember = channelMemberFromEvent(
+    event,
+    verifiedEmail,
+    verifiedOrgId,
+    identityAssurance,
+  );
 
   return runWithRequestContext(
     {
@@ -910,6 +988,7 @@ async function withA2ARequestContext<T>(
         : verifiedEmail
           ? { orgScope: "personal" as const }
           : {}),
+      ...(channelMember ? { verifiedChannelMember: channelMember } : {}),
       ...(requestOrigin ? { requestOrigin } : {}),
       ...(run ? { run } : {}),
     },
@@ -1262,6 +1341,16 @@ async function handleSend(
     const browserTabId = resolveA2ABrowserTabId(metadata, event);
     const viewportMode = resolveA2AViewportMode(metadata, event);
     const safeMetadata = trustedA2AMetadata(metadata, event);
+    const channelMemberForTask = channelMemberFromEvent(
+      event,
+      verifiedEmail,
+      typeof event?.context?.__a2aVerifiedOrgId === "string"
+        ? event.context.__a2aVerifiedOrgId
+        : undefined,
+      typeof event?.context?.__a2aIdentityAssurance === "string"
+        ? event.context.__a2aIdentityAssurance
+        : undefined,
+    );
 
     const taskMetadata: Record<string, unknown> = {
       ...(safeMetadata ?? {}),
@@ -1273,6 +1362,9 @@ async function handleSend(
         orgDomainHint,
         ...(typeof event?.context?.__a2aVerifiedOrgId === "string"
           ? { verifiedOrgId: event.context.__a2aVerifiedOrgId }
+          : {}),
+        ...(channelMemberForTask
+          ? { channelRequester: channelMemberForTask.requesterEmail }
           : {}),
         ...(requestOrigin ? { requestOrigin } : {}),
         ...(browserTabId ? { browserTabId } : {}),

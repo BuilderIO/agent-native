@@ -19,6 +19,10 @@ import {
   hasA2AActionCallHooks,
   type A2AActionCallTarget,
 } from "./call-hooks.js";
+import {
+  A2A_CHANNEL_REQUESTER_CLAIM,
+  channelRequesterForOutgoingToken,
+} from "./channel-requester.js";
 import { sanitizeA2ACorrelationMetadata } from "./correlation.js";
 import { A2A_ORG_MEMBER_DELEGATION_TYPE } from "./organization-identity.js";
 import { RemoteAgentCredentialRejectedError } from "./remote-agent-auth.js";
@@ -221,10 +225,17 @@ export async function signA2AToken(
 
   const appUrl = getAppConfig().app.url ?? "http://localhost:3000";
 
+  // Only the signer derives this claim, from the verified chat sender.
+  const extraClaims = { ...(options?.extraClaims ?? {}) };
+  delete extraClaims[A2A_CHANNEL_REQUESTER_CLAIM];
+  const channelRequester = channelRequesterForOutgoingToken(email);
   const jwt = new jose.SignJWT({
-    ...(options?.extraClaims ?? {}),
+    ...extraClaims,
     sub: email,
     ...(orgDomain ? { org_domain: orgDomain } : {}),
+    ...(channelRequester
+      ? { [A2A_CHANNEL_REQUESTER_CLAIM]: channelRequester }
+      : {}),
   })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuer(appUrl)

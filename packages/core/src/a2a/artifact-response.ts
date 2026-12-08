@@ -1813,6 +1813,65 @@ function findUnverifiedArtifactReferences(
   });
 }
 
+const MAX_FAILED_STEP_LINES = 3;
+const MAX_FAILED_STEP_REASON_CHARS = 300;
+
+/**
+ * Why a failed step failed, as one short line, or undefined when nothing safe
+ * is left. Links are removed, and a reason that still names an artifact is
+ * dropped: an unverified artifact is exactly what this guard holds back.
+ */
+function failedStepReason(
+  result: string,
+  baseUrl: string | undefined,
+): string | undefined {
+  let text = result.trim();
+  try {
+    const parsed = asRecord(JSON.parse(text));
+    const nested = asRecord(parsed?.error);
+    const message =
+      stringValue(parsed?.error) ??
+      stringValue(nested?.message) ??
+      stringValue(parsed?.message);
+    if (message) text = message;
+  } catch {
+    // Plain-text error results are used as they are.
+  }
+  text = text
+    .replace(/^Error\b:?\s*/i, "")
+    .replace(/\bhttps?:\/\/\S+/gi, "(link removed)")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!text || collectReferencedArtifacts(text, baseUrl).length > 0) {
+    return undefined;
+  }
+  return text.length > MAX_FAILED_STEP_REASON_CHARS
+    ? `${text.slice(0, MAX_FAILED_STEP_REASON_CHARS - 1).trimEnd()}…`
+    : text;
+}
+
+/**
+ * The last few distinct failed steps of this turn. When the final answer is
+ * replaced, these keep the reason the agent was giving, such as an access
+ * refusal, instead of leaving only "could not verify".
+ */
+function formatFailedStepLines(
+  toolResults: A2AToolResultSummary[],
+  baseUrl: string | undefined,
+): string[] {
+  const lines: string[] = [];
+  for (const toolResult of toolResults) {
+    if (toolResult.isError !== true) continue;
+    const reason = failedStepReason(toolResult.result, baseUrl);
+    if (!reason) continue;
+    const line = `- ${toolResult.tool}: ${reason}`;
+    const existing = lines.indexOf(line);
+    if (existing !== -1) lines.splice(existing, 1);
+    lines.push(line);
+  }
+  return lines.slice(-MAX_FAILED_STEP_LINES);
+}
+
 function formatUnverifiedArtifactMessage(
   refs: ReferencedArtifact[],
   documents: CreatedDocumentArtifact[],
@@ -1822,6 +1881,7 @@ function formatUnverifiedArtifactMessage(
   images: CreatedImageArtifact[],
   generatedDesigns: GeneratedDesignArtifact[],
   baseUrl: string | undefined,
+  failedStepLines: string[],
 ): string {
   const hasOnlyDesigns = refs.every((ref) => ref.kind === "design");
   const hasOnlyDocuments = refs.every((ref) => ref.kind === "document");
@@ -1853,10 +1913,14 @@ function formatUnverifiedArtifactMessage(
     generatedDesigns,
     baseUrl,
   );
-
-  return verifiedLines.length > 0
-    ? `${message}\n\nArtifacts:\n${verifiedLines.join("\n")}`
-    : message;
+  const sections = [message];
+  if (failedStepLines.length > 0) {
+    sections.push(`Steps that failed:\n${failedStepLines.join("\n")}`);
+  }
+  if (verifiedLines.length > 0) {
+    sections.push(`Artifacts:\n${verifiedLines.join("\n")}`);
+  }
+  return sections.join("\n\n");
 }
 
 function formatVerifiedArtifactLines(
@@ -2012,6 +2076,7 @@ export function guardA2AArtifactResponse(
               images,
               generatedDesigns,
               baseUrl,
+              formatFailedStepLines(toolResults, baseUrl),
             ),
       ),
       rejectedUnverifiedArtifactReferences: true,

@@ -1,6 +1,9 @@
 import { ActionContractError } from "@agent-native/core/action";
 import { getDbExec, type DbExec } from "@agent-native/core/db";
-import type { OrgRole } from "@agent-native/core/org";
+import {
+  verifiedChannelMemberOrgRole,
+  type OrgRole,
+} from "@agent-native/core/org";
 import {
   canManageOrg,
   orgRoleAtLeast,
@@ -102,12 +105,69 @@ async function revalidateFederatedMembership(
   };
 }
 
+/**
+ * A chat channel's shared account holds no membership rows. When the request
+ * carries a verified channel grant for this org, it counts as a plain member.
+ */
+async function channelMemberOrganization(
+  orgId: string,
+  source: { db?: any; exec?: DbExec },
+): Promise<ContentOrganizationMembership | null> {
+  let row:
+    | {
+        name?: unknown;
+        createdBy?: unknown;
+        identityAuthority?: unknown;
+        identityId?: unknown;
+      }
+    | undefined;
+  if (source.db) {
+    const { organizations } = await import("@agent-native/core/org");
+    [row] = await source.db
+      .select({
+        name: organizations.name,
+        createdBy: organizations.createdBy,
+        identityAuthority: organizations.identityAuthority,
+        identityId: organizations.identityId,
+      })
+      .from(organizations)
+      .where(eq(organizations.id, orgId))
+      .limit(1);
+  } else {
+    const result = await (source.exec ?? getDbExec()).execute({
+      sql: `SELECT name, created_by AS "createdBy",
+                   identity_authority AS "identityAuthority",
+                   identity_id AS "identityId"
+            FROM organizations WHERE id = $1 LIMIT 1`,
+      args: [orgId],
+    });
+    row = result.rows[0] as typeof row;
+  }
+  if (
+    !row ||
+    typeof row.name !== "string" ||
+    typeof row.createdBy !== "string"
+  ) {
+    return null;
+  }
+  return {
+    role: "member",
+    name: row.name,
+    createdBy: row.createdBy,
+    identityAuthority: row.identityAuthority,
+    identityId: row.identityId,
+  };
+}
+
 export async function getContentOrganizationMembership(
   orgId: string,
   userEmail: string,
   options: { db?: any } = {},
 ): Promise<{ role: string; name: string; createdBy: string } | null> {
   if (isDelegatedIdentityMismatch(orgId, userEmail)) return null;
+  if (verifiedChannelMemberOrgRole(userEmail, orgId)) {
+    return channelMemberOrganization(orgId, { db: options.db });
+  }
 
   const verifiedRole = await readOrgMemberRole(orgId, userEmail);
   if (!verifiedRole) return null;
@@ -212,6 +272,16 @@ export async function listContentOrganizationMemberships(
 ) {
   const request = getRequestContext();
   const normalizedEmail = normalizeContentSpaceEmail(userEmail);
+  const channelOrgId = request?.verifiedChannelMember?.orgId;
+  if (
+    channelOrgId &&
+    verifiedChannelMemberOrgRole(normalizedEmail, channelOrgId)
+  ) {
+    const membership = await channelMemberOrganization(channelOrgId, {
+      exec: transaction,
+    });
+    return membership ? [{ orgId: channelOrgId, ...membership }] : [];
+  }
   const delegated = request?.a2aIdentityAssurance === "org-member";
   if (
     delegated &&
