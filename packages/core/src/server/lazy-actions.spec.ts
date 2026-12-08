@@ -434,6 +434,54 @@ describe("lazy action entries", () => {
     }
   });
 
+  it("keeps loading the other actions when one module fails, and names the failure", async () => {
+    const { entry: healthy } = lazyRegistry();
+    const { module } = makeModule();
+    let broken = true;
+    const broke = lazyActionModule(
+      "broken-note",
+      JSON.parse(
+        JSON.stringify(
+          serializeLazyActionManifest(
+            loadActionsFromStaticRegistry({ "broken-note": module })[
+              "broken-note"
+            ] as ActionEntry,
+          ),
+        ),
+      ) as unknown,
+      async () => {
+        if (broken) throw new Error("Cannot find module './gone.js'");
+        return module;
+      },
+    );
+    const failing = loadActionsFromStaticRegistry({ "broken-note": broke })[
+      "broken-note"
+    ] as ActionEntry;
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      await expect(loadAllLazyActions()).resolves.toBeUndefined();
+
+      expect(healthy.changeResource?.({ title: "a" }, {})).toEqual({
+        type: "note",
+        id: "a",
+      });
+      expect(() => failing.changeResource?.({ title: "a" }, {})).toThrow(
+        /"broken-note" failed to load, so its changeResource cannot be read: Cannot find module/,
+      );
+      await expect(failing.run({ title: "a" })).rejects.toThrow(
+        "Cannot find module",
+      );
+      expect(logged).toHaveBeenCalledWith(
+        expect.stringContaining('"broken-note" failed to load'),
+        expect.any(Error),
+      );
+    } finally {
+      logged.mockRestore();
+      broken = false;
+      await ensureActionEntryLoaded(failing);
+    }
+  });
+
   it("throws when a prepared call is checked against an entry that has not loaded", async () => {
     const { entry: loaded } = lazyRegistry();
     const { entry: unloaded } = lazyRegistry();
