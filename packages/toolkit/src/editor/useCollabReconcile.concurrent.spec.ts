@@ -2659,6 +2659,7 @@ describe("useCollabReconcile — concurrent edit / lost-update guards", () => {
     vi.useFakeTimers();
     act(() => root.render(React.createElement(Probe)));
     await act(async () => vi.advanceTimersByTimeAsync(0));
+    expect(capturedEditor).toBeInstanceOf(CoreEditor);
     const editor = capturedEditor as Editor;
     expect(getEditorMarkdown(editor)).toBe("");
 
