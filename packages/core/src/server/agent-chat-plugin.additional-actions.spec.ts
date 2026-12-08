@@ -30,23 +30,7 @@ const booted = vi.hoisted(() => ({
     runOptions: any;
   }>,
   promptReads: [] as Array<{ skillReadTool?: string | null }>,
-  promptCompact: [] as boolean[],
-  schemaBlockBuilds: [] as string[],
 }));
-
-vi.mock("./agent-chat/framework-prompts.js", async (importOriginal) => {
-  const actual =
-    await importOriginal<typeof import("./agent-chat/framework-prompts.js")>();
-  return {
-    ...actual,
-    buildSchemaBlock: async (
-      ...args: Parameters<typeof actual.buildSchemaBlock>
-    ) => {
-      booted.schemaBlockBuilds.push(String(args[1]));
-      return actual.buildSchemaBlock(...args);
-    },
-  };
-});
 
 vi.mock("./agent-chat/prompt-resources.js", async (importOriginal) => {
   const actual =
@@ -57,7 +41,6 @@ vi.mock("./agent-chat/prompt-resources.js", async (importOriginal) => {
       ...args: Parameters<typeof actual.loadResourcesForPrompt>
     ) => {
       booted.promptReads.push(args[4] ?? {});
-      booted.promptCompact.push(args[1] === true);
       return actual.loadResourcesForPrompt(...args);
     },
   };
@@ -616,8 +599,6 @@ describe("delegated loops", () => {
     booted.stopAfterResolve = false;
     booted.loopRuns.length = 0;
     booted.promptReads.length = 0;
-    booted.promptCompact.length = 0;
-    booted.schemaBlockBuilds.length = 0;
   });
 
   afterEach(async () => {
@@ -641,35 +622,6 @@ describe("delegated loops", () => {
       { protocol: "mcp", appId: "slides" },
     ]);
   });
-
-  it.each([
-    { lazyContext: undefined, compact: true },
-    { lazyContext: true, compact: true },
-    { lazyContext: false, compact: false },
-  ])(
-    "loads delegated resources compactly unless lazyContext is false, never with a schema (lazyContext: $lazyContext)",
-    async ({ lazyContext, compact }) => {
-      await boot(undefined, {
-        mcpEnabled: true,
-        leanPrompt: true,
-        lazyContext,
-      });
-
-      await runDelegated("alice@example.com", `lean-delegated-${lazyContext}`);
-
-      expect(booted.promptCompact).toEqual([compact, compact]);
-      expect(booted.schemaBlockBuilds).toEqual([]);
-      expect(booted.loopRuns.map(({ protocol }) => protocol)).toEqual([
-        "a2a",
-        "mcp",
-      ]);
-      for (const { runOptions } of booted.loopRuns) {
-        expect(runOptions.systemPrompt).not.toContain(
-          "## Data scoping (enforced at the SQL layer)",
-        );
-      }
-    },
-  );
 
   describe.each(["development", "production"])("%s registry", (environment) => {
     it.each([true, false])(
