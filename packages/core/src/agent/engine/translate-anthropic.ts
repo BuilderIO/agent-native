@@ -532,14 +532,14 @@ function enginePartToAnthropic(
           tool_use_id: part.toolCallId,
           tool_name,
           tool_input,
-          content: toolResultContentToAnthropic(part),
+          content: toolResultContentToAnthropic(part, toolNameMap),
           ...(part.isError ? { is_error: true } : {}),
         } as any;
       }
       return {
         type: "tool_result",
         tool_use_id: part.toolCallId,
-        content: toolResultContentToAnthropic(part),
+        content: toolResultContentToAnthropic(part, toolNameMap),
         ...(part.isError ? { is_error: true } : {}),
       } as any;
     }

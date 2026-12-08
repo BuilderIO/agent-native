@@ -6,6 +6,10 @@ import {
   ANTHROPIC_DEFAULT_MODEL,
 } from "./anthropic-engine.js";
 import { SYSTEM_PROMPT_CACHE_SPLIT } from "./prompt-cache.js";
+import {
+  createProviderToolNameMap,
+  PROVIDER_TOOL_NAME_MAX_LENGTH,
+} from "./tool-name.js";
 import type { EngineStreamOptions } from "./types.js";
 
 async function collectEvents(iterable: AsyncIterable<any>) {
@@ -329,6 +333,57 @@ describe("createAnthropicEngine", () => {
       defer_loading: true,
     });
     expect(requestParams.tools[2].cache_control).toBeUndefined();
+  });
+
+  it("sends tool references under the same provider names as the tools, even when long names collide", async () => {
+    const inputSchema = { type: "object" as const, properties: {} };
+    const longName = `${"x".repeat(PROVIDER_TOOL_NAME_MAX_LENGTH)}-tool`;
+    const alias = createProviderToolNameMap([
+      { name: longName, description: "d", inputSchema },
+    ]).toProvider.get(longName)!;
+    const requestParams = await captureRequestParams({
+      model: "claude-haiku-4-5-20251001",
+      systemPrompt: "You are helpful.",
+      messages: [
+        { role: "user", content: [{ type: "text", text: "Hi" }] },
+        {
+          role: "assistant",
+          content: [
+            { type: "tool-call", id: "tc-1", name: "tool-search", input: {} },
+          ],
+        },
+        {
+          role: "user",
+          content: [
+            {
+              type: "tool-result",
+              toolCallId: "tc-1",
+              toolName: "tool-search",
+              toolInput: "{}",
+              content: "Loaded matching tool schemas",
+              toolReferences: [longName],
+            },
+          ],
+        },
+      ],
+      tools: [
+        { name: alias, description: "short", inputSchema },
+        {
+          name: longName,
+          description: "long",
+          inputSchema,
+          deferLoading: true,
+        },
+      ],
+      abortSignal: new AbortController().signal,
+    });
+
+    const sentLong = requestParams.tools[1].name;
+    expect(sentLong).not.toBe(alias);
+    expect(requestParams.messages[2].content[0].content[1]).toEqual({
+      type: "tool_reference",
+      tool_name: sentLong,
+    });
   });
 
   it("adds no tools breakpoint when every tool is deferred", async () => {

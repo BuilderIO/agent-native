@@ -7080,6 +7080,24 @@ function sourceSweepDelegationGuardMessage(action: string): string {
   );
 }
 
+function withoutToolReferences(messages: EngineMessage[]): EngineMessage[] {
+  return messages.map((message) =>
+    message.content.some(
+      (part) => part.type === "tool-result" && part.toolReferences,
+    )
+      ? {
+          ...message,
+          content: message.content.map((part) => {
+            if (part.type !== "tool-result" || !part.toolReferences)
+              return part;
+            const { toolReferences: _toolReferences, ...rest } = part;
+            return rest;
+          }),
+        }
+      : message,
+  );
+}
+
 function restrictAgentTeamsAfterSourceSweep(tools: EngineTool[]): EngineTool[] {
   return tools.map((tool) => {
     if (tool.name !== "agent-teams") return tool;
@@ -8198,11 +8216,11 @@ async function runAgentLoopInternal(opts: {
   // Anthropic reads the tools array as part of the cached prefix, so a search
   // result must not change it: the rest of the catalog is sent deferred and a
   // loaded tool is revealed by a tool reference in its search result.
-  if (engine.name === "anthropic") {
-    providerToolCatalog = limitProviderTools(
+  const buildProviderToolCatalog = (candidates: readonly EngineTool[]) =>
+    limitProviderTools(
       [
         ...activeTools,
-        ...(availableTools ?? tools)
+        ...candidates
           .filter(
             (tool) =>
               !activeToolNames.has(tool.name) &&
@@ -8212,6 +8230,8 @@ async function runAgentLoopInternal(opts: {
       ],
       PROVIDER_CORE_TOOL_NAMES,
     );
+  if (engine.name === "anthropic") {
+    providerToolCatalog = buildProviderToolCatalog(availableTools ?? tools);
   }
   // Each run resolves the caller's current tools, so a tool the conversation
   // already used or loaded can be gone now. Calls to it are told so rather
@@ -8943,12 +8963,16 @@ async function runAgentLoopInternal(opts: {
             providerOptions.anthropic;
           providerOptions = { ...providerOptions, anthropic };
         }
-        const engineMessages = isAgentModelVisionCapable(
+        const visionMessages = isAgentModelVisionCapable(
           model,
           engine.capabilities.vision === true,
         )
           ? contextMessages
           : replaceImagesForModelWithoutVision(contextMessages, model);
+        const engineMessages =
+          loopBreakerCloseout || completingFollowUpSuggestions
+            ? withoutToolReferences(visionMessages)
+            : visionMessages;
         const reasoningEffort = completingFollowUpSuggestions
           ? ("none" as const)
           : effectiveReasoningEffort;
@@ -9901,6 +9925,10 @@ async function runAgentLoopInternal(opts: {
         if (finalGuardRetries < maxGuardRetries) {
           if (typeof guard !== "string" && guard.expandToolSurface) {
             expandActiveTools([...activeToolNames, ...availableToolMap.keys()]);
+            if (providerToolCatalog) {
+              providerToolCatalog =
+                buildProviderToolCatalog(providerToolCatalog);
+            }
           }
           if (receiptGuard && receiptGuard.maxRetries > 0) {
             receiptGuardRetried = true;
@@ -12095,8 +12123,16 @@ async function runAgentLoopInternal(opts: {
               toolNamesLoadedThisStep.has(name),
             );
             toolSearch = { matched, overflow, loadedThisStep };
-            if (providerToolCatalog && loadedThisStep.length > 0) {
-              toolReferences = loadedThisStep;
+            if (providerToolCatalog) {
+              const deferredNames = new Set(
+                providerToolCatalog
+                  .filter((entry) => entry.deferLoading)
+                  .map((entry) => entry.name),
+              );
+              const referenced = [...new Set(matched)].filter((name) =>
+                deferredNames.has(name),
+              );
+              if (referenced.length > 0) toolReferences = referenced;
             }
             if (matched.length > 0) {
               resultForAgent = withLoadedToolNames(

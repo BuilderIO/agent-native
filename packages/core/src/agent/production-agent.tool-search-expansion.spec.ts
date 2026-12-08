@@ -371,14 +371,26 @@ describe("tool-search expansion", () => {
 });
 
 describe("tool-search expansion on the Anthropic engine", () => {
-  it("keeps the provider tool catalog fixed and returns a tool reference for loaded tools", async () => {
+  type Request = { tools: EngineTool[]; messages: EngineMessage[] };
+  const toolResultsOf = (messages: EngineMessage[]) =>
+    messages.flatMap((message) =>
+      message.content.flatMap((part) =>
+        part.type === "tool-result" ? [part] : [],
+      ),
+    );
+
+  async function runAnthropic(
+    turns: EngineContentPart[][],
+    extraOpts: Partial<Parameters<typeof runAgentLoop>[0]> = {},
+  ) {
     const actions = attachToolSearch({
       starter: tool("Starter tool"),
       "alpha-tool": tool("Alpha reporting capability"),
       "beta-tool": tool("Beta forecasting capability"),
     });
     const allTools = actionsToEngineTools(actions);
-    const requests: { tools: EngineTool[]; messages: EngineMessage[] }[] = [];
+    const requests: Request[] = [];
+    const snapshots: EngineMessage[][] = [];
     const engine: AgentEngine = {
       name: "anthropic",
       label: "Anthropic",
@@ -393,17 +405,20 @@ describe("tool-search expansion on the Anthropic engine", () => {
       },
       async *stream(opts): AsyncIterable<EngineEvent> {
         requests.push({ tools: opts.tools, messages: opts.messages });
-        const parts: EngineContentPart[] =
-          requests.length === 1
-            ? [searchCall("s1", { query: "alpha reporting" })]
-            : [{ type: "text", text: "done" }];
+        snapshots.push(JSON.parse(JSON.stringify(opts.messages)));
+        const parts = turns[requests.length - 1] ?? [
+          { type: "text", text: "done" },
+        ];
         yield { type: "assistant-content", parts };
         yield {
           type: "stop",
-          reason: requests.length === 1 ? "tool_use" : "end_turn",
+          reason: parts.some((part) => part.type === "tool-call")
+            ? "tool_use"
+            : "end_turn",
         };
       },
     };
+    const events: AgentChatEvent[] = [];
     await runAgentLoop({
       engine,
       model: "test-model",
@@ -414,9 +429,17 @@ describe("tool-search expansion on the Anthropic engine", () => {
       availableTools: allTools,
       messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
       actions,
-      send: () => {},
+      send: (event) => events.push(event),
       signal: new AbortController().signal,
+      ...extraOpts,
     });
+    return { requests, snapshots, events };
+  }
+
+  it("keeps the provider tool catalog fixed and returns a tool reference for loaded tools", async () => {
+    const { requests } = await runAnthropic([
+      [searchCall("s1", { query: "alpha reporting" })],
+    ]);
     expect(requests).toHaveLength(2);
     expect(requests[1].tools).toEqual(requests[0].tools);
     const deferred = (name: string) =>
@@ -430,14 +453,71 @@ describe("tool-search expansion on the Anthropic engine", () => {
     expect(deferred("starter")).toBe(false);
     expect(deferred("tool-search")).toBe(false);
     expect(deferred("alpha-tool")).toBe(true);
-    const results = requests[1].messages.flatMap((message) =>
-      message.content.flatMap((part) =>
-        part.type === "tool-result" ? [part] : [],
-      ),
-    );
+    const results = toolResultsOf(requests[1].messages);
     expect(results).toHaveLength(1);
     expect(results[0].toolReferences).toEqual(["alpha-tool"]);
     expect(results[0].content).toContain("Loaded matching tool schemas");
+  });
+
+  it("references a deferred match again when a later search finds it already loaded", async () => {
+    const { requests } = await runAnthropic([
+      [searchCall("s1", { query: "alpha reporting" })],
+      [searchCall("s2", { query: "alpha" })],
+    ]);
+    expect(requests).toHaveLength(3);
+    expect(requests[2].tools).toEqual(requests[0].tools);
+    const results = toolResultsOf(requests[2].messages);
+    expect(results).toHaveLength(2);
+    expect(results[1].content).toContain("alreadyLoaded");
+    expect(results.map((result) => result.toolReferences)).toEqual([
+      ["alpha-tool"],
+      ["alpha-tool"],
+    ]);
+  });
+
+  it("sends tools opened by a guard retry as ordinary tools so the model can call them", async () => {
+    let guardCalls = 0;
+    const { requests } = await runAnthropic([], {
+      finalResponseGuard: () =>
+        guardCalls++ === 0
+          ? {
+              retryMessage: "Look wider.",
+              fallbackMessage: "Nothing found.",
+              maxRetries: 1,
+              expandToolSurface: true,
+            }
+          : null,
+    });
+    expect(requests).toHaveLength(2);
+    const names = (request: Request) => request.tools.map((t) => t.name);
+    expect(names(requests[1])).toEqual(
+      expect.arrayContaining(["starter", "tool-search", "alpha-tool"]),
+    );
+    expect(
+      requests[0].tools.find((t) => t.name === "alpha-tool"),
+    ).toMatchObject({ deferLoading: true });
+    expect(
+      requests[1].tools.filter((t) => t.deferLoading === true),
+    ).toHaveLength(0);
+  });
+
+  it("keeps tool references out of a loop-breaker closeout that sends no tools", async () => {
+    const { requests, snapshots, events } = await runAnthropic([
+      [searchCall("s0", { query: "alpha reporting" })],
+      ...["alpha", "alpha one", "alpha two", "alpha three"].map((query, i) => [
+        searchCall(`s${i + 1}`, { query }),
+      ]),
+    ]);
+    expect(events).toContainEqual(
+      expect.objectContaining({ type: "done", reason: "loop_breaker" }),
+    );
+    const closeout = requests.length - 1;
+    expect(requests[closeout].tools).toEqual([]);
+    const referencesIn = (messages: EngineMessage[]) =>
+      toolResultsOf(messages).filter((result) => result.toolReferences);
+    expect(referencesIn(snapshots[closeout - 1]).length).toBeGreaterThan(0);
+    expect(toolResultsOf(snapshots[closeout]).length).toBeGreaterThan(0);
+    expect(referencesIn(snapshots[closeout])).toEqual([]);
   });
 });
 

@@ -1161,22 +1161,28 @@ describe("tool-result tool references", () => {
     ]);
   });
 
-  it("uses the provider name a long tool is sent under", () => {
+  it("uses the provider name a long tool is sent under when names collide", () => {
+    const inputSchema: EngineTool["inputSchema"] = { type: "object" };
     const longName = `${"x".repeat(PROVIDER_TOOL_NAME_MAX_LENGTH)}-tool`;
-    const messages = withReferences({ toolReferences: [longName] });
-    const toolNameMap = createProviderToolNameMap([
-      { name: longName, description: "d", inputSchema: { type: "object" } },
-    ]);
-    const [tool] = engineToolsToAnthropic(
-      [{ name: longName, description: "d", inputSchema: { type: "object" } }],
-      toolNameMap,
-    );
+    const alias = createProviderToolNameMap([
+      { name: longName, description: "d", inputSchema },
+    ]).toProvider.get(longName)!;
+    const catalog: EngineTool[] = [
+      { name: alias, description: "short", inputSchema },
+      { name: longName, description: "long", inputSchema },
+    ];
+    const toolNameMap = createProviderToolNameMap(catalog);
+    const [, sentLong] = engineToolsToAnthropic(catalog, toolNameMap);
+    expect(sentLong.name).not.toBe(alias);
     const block = (
-      engineMessagesToAnthropic(messages, toolNameMap)[2].content as any[]
+      engineMessagesToAnthropic(
+        withReferences({ toolReferences: [longName] }),
+        toolNameMap,
+      )[2].content as any[]
     ).find((part) => part.type === "tool_result");
     expect(block.content[1]).toEqual({
       type: "tool_reference",
-      tool_name: tool.name,
+      tool_name: sentLong.name,
     });
   });
 
