@@ -25,7 +25,9 @@ describe("openedAppText", () => {
       "claude-code/2.1.332 (t3-code, agent-sdk/0.3.321)",
     );
     expect(text).toMatch(/^Not open: nothing is on screen/);
-    expect(text).toContain("preview_open");
+    expect(text).toMatch(
+      /To show it, open the link in openLink\.webUrl in your browser pane \(preview_open\)\. Until that succeeds, do not tell the user it is open; give them that link\.$/,
+    );
   });
 
   it.each([["Claude-User"], ["openai-mcp/1.0.0"], [undefined]])(
@@ -50,6 +52,12 @@ describe("openedAppText", () => {
   it("does not read as open when there is no link to offer", () => {
     expect(openedAppText("", false, "codex-mcp-client/0.167.0")).toBe(
       "Not open: nothing is on screen, because this client does not display apps. There is no link to open it with, so do not tell the user it is open.",
+    );
+  });
+
+  it("preserves the conditional panel status when no browser link was delivered", () => {
+    expect(openedAppText("Draft ready.", false, "Claude-User")).toBe(
+      "Draft ready.\n\nIf an app panel appeared for this call, the app is on screen there: do not open it anywhere else. If no panel appeared, it is not open. There is no link to open it with.",
     );
   });
 

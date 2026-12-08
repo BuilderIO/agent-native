@@ -3306,7 +3306,14 @@ describe("direct tools/call full-app embeds", () => {
           id: "t-3",
           embed: true,
           embedStartUrl: `${ORIGIN}/calendar/_agent-native/embed/start?ticket=own-ticket`,
+          openLink: { webUrl: "https://example.test/calendar" },
         }),
+      }),
+      "open-redacted-link": act({
+        description: "Open a thread with an unavailable browser link",
+        readOnly: true,
+        mcpApp: fullApp,
+        run: async () => ({ embed: true, deepLinkUrl: "/inbox/minted-ticket" }),
       }),
       "open-plain": act({
         description: "Opt out of the embed",
@@ -3405,6 +3412,15 @@ describe("direct tools/call full-app embeds", () => {
   it("mints a full-app session for the page the result names", async () => {
     const result = await call("open-thread");
     expect(result.isError).not.toBe(true);
+    expect(result.content).toEqual([
+      {
+        type: "text",
+        text: "open-thread completed for t-1.\n\nIf an app panel appeared for this call, the app is on screen there: do not open it anywhere else. If no panel appeared, it is not open. To show it then, pass the link in openLink.webUrl to your browser tool if you have one, never to a shell command. Until that succeeds, do not tell the user it is open; give them that link.",
+      },
+    ]);
+    expect(result.structuredContent.openLink.webUrl).toBe(
+      `${ORIGIN}/inbox/t-1`,
+    );
     expect(result._meta["agent-native/embedStart"].startUrl).toBe(
       `${ORIGIN}/_agent-native/embed/start?ticket=minted-ticket&__an_mcp_chat_bridge=1`,
     );
@@ -3438,7 +3454,25 @@ describe("direct tools/call full-app embeds", () => {
     expect(result._meta["agent-native/embedStart"].startUrl).toContain(
       "ticket=own-ticket",
     );
+    expect(result.structuredContent).not.toHaveProperty("openLink");
+    expect(result.content[0].text).toMatch(
+      /If no panel appeared, it is not open\. There is no link to open it with\.$/,
+    );
     expect(minted()).toEqual([]);
+  });
+
+  it("reports no browser link when the resolved URL is hidden by response redaction", async () => {
+    const result = await call("open-redacted-link");
+    expect(result.isError).toBeUndefined();
+    expect(result._meta["agent-native/embedStart"]).toBeDefined();
+    expect(result._meta["agent-native/openLink"]).toBeUndefined();
+    expect(result.structuredContent).not.toHaveProperty("openLink");
+    expect(result.content).toEqual([
+      {
+        type: "text",
+        text: "If an app panel appeared for this call, the app is on screen there: do not open it anywhere else. If no panel appeared, it is not open. There is no link to open it with.",
+      },
+    ]);
   });
 
   it("flags an embed opt-out so the host mounts no frame for its link", async () => {
@@ -3446,7 +3480,7 @@ describe("direct tools/call full-app embeds", () => {
     // oracle-change: the descriptor mounts a frame, so an opt-out must flag the call.
     expect(result.isError).toBe(true);
     expect(result.content[0].text).toContain(
-      "open-plain completed, but it opens as a link, not here.",
+      "open-plain completed, but it opens as a link, not here. Use the link to open it.",
     );
     expect(result._meta?.["agent-native/embedStart"]).toBeUndefined();
     expect(minted()).toEqual([]);
