@@ -40,10 +40,13 @@ export type { Reference } from "./composer/types.js";
 export type { TiptapComposerHandle } from "./composer/TiptapComposer.js";
 export {
   ActionButton,
+  Dialog,
   IconButton,
+  Menu,
   Surface,
   TextField,
-} from "./design-system/index.js";
+  Tooltip,
+} from "./design-system/agentkit-base-ui.js";
 export { splitMarkdownBlocks } from "./markdown-block-split.js";
 export {
   splitStreamingRevealUnits,

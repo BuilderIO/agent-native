@@ -1,3 +1,4 @@
+import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { recorder } from "@agent-native/core/client/recorder";
 import {
@@ -30,6 +31,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@agent-native/toolkit/ui/base-ui/select";
+import { Switch } from "@agent-native/toolkit/ui/base-ui/switch";
 import {
   SegmentedTabsList,
   SegmentedTabsTab,
@@ -81,6 +83,10 @@ import {
 } from "@/pages/design-editor/png-export-render";
 import type { EditorMode } from "@/pages/design-editor/types";
 
+import {
+  AppFrameOriginSection,
+  type AppFrameOrigin,
+} from "./edit-panel/app-frame-origin-section";
 import { AppearanceProperties } from "./edit-panel/appearance-properties";
 import {
   alpineDataValueLiteral,
@@ -100,6 +106,10 @@ import {
   type RuntimeComponentDetails,
 } from "./edit-panel/component-section";
 import { DesignColorTokensProvider } from "./edit-panel/design-color-tokens";
+import {
+  DesignSystemSection,
+  type DesignSystemSectionProps,
+} from "./edit-panel/design-system-section";
 import {
   type DocumentColorSourceFile,
   type SelectionColorValue,
@@ -336,6 +346,7 @@ const EMPTY_SCREEN_SIZE_CONSTRAINTS: ScreenSizeConstraints = {
 };
 
 interface EditPanelProps {
+  designSystem?: DesignSystemSectionProps | undefined;
   selectedElement: ElementInfo | null;
   selectedLayerName?: string;
   textEditingState?: TextEditingState;
@@ -363,6 +374,11 @@ interface EditPanelProps {
   selectedScreenSource?: ScreenSourceSelection | null;
   sourceLocationUnavailable?: boolean;
   sourceLocationSnapshotFailed?: boolean;
+  appCopies?: {
+    count: number;
+    justThisOne: boolean;
+    onJustThisOneChange: (on: boolean) => void;
+  } | null;
   localhostConnections?: LocalhostConnectionOption[];
   onScreenSourceChange?: (
     screenId: string,
@@ -375,6 +391,7 @@ interface EditPanelProps {
   ) => void;
   onScreenUrlChange?: (screenId: string, url: string) => void;
   screenSourcePending?: boolean;
+  appFrameOrigin?: AppFrameOrigin;
   pageStyles?: Record<string, string>;
   selectedScreenElement?: ElementInfo | null;
   onSelectedScreenStyleChange?: StyleChangeHandler;
@@ -1445,6 +1462,7 @@ function PageProperties({
             </Text>
             <div className="col-span-2 min-w-0">
               <FontPicker
+                googleFonts
                 aria-label={t("editPanel.labels.font")}
                 value={fontFamily}
                 options={fontFamilyOptions}
@@ -1922,6 +1940,7 @@ export function SelectionColorsProperties({
 }
 
 export const EditPanel = memo(function EditPanel({
+  designSystem,
   selectedElement,
   selectedLayerName,
   textEditingState,
@@ -1940,10 +1959,12 @@ export const EditPanel = memo(function EditPanel({
   selectedScreenSource,
   sourceLocationUnavailable = false,
   sourceLocationSnapshotFailed = false,
+  appCopies,
   localhostConnections,
   onScreenSourceChange,
   onScreenUrlChange,
   screenSourcePending,
+  appFrameOrigin,
   pageStyles = {},
   selectedScreenElement,
   onSelectedScreenStyleChange,
@@ -2590,6 +2611,43 @@ export const EditPanel = memo(function EditPanel({
                       </CalloutText>
                     </Callout>
                   ) : null}
+                  {appCopies && selectedCount <= 1 ? (
+                    <div className="flex items-center justify-between gap-2 border-b border-border/80 px-3 py-2 text-xs">
+                      <span>
+                        {t("designEditor.build.copies", {
+                          count: appCopies.count,
+                        })}
+                      </span>
+                      <Text
+                        as="label"
+                        className="flex shrink-0 items-center gap-1.5"
+                      >
+                        {t("designEditor.build.justThisOne")}
+                        <Switch
+                          checked={appCopies.justThisOne}
+                          onCheckedChange={appCopies.onJustThisOneChange}
+                        />
+                      </Text>
+                    </div>
+                  ) : null}
+
+                  {selectedElement?.textFromData && selectedCount <= 1 ? (
+                    <div className="flex items-center justify-between gap-2 border-b border-border/80 px-3 py-2 text-xs">
+                      <span>{t("designEditor.build.textFromData")}</span>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() =>
+                          sendToAgentChat({
+                            message: `The text of the element at ${selectedElement.textFromData} comes from data. Change it where that data is defined, not in this element.`,
+                            submit: true,
+                          })
+                        }
+                      >
+                        {t("designEditor.build.askAgent")}
+                      </Button>
+                    </div>
+                  ) : null}
 
                   {designId && componentNodeId && selectedCount <= 1 && (
                     <ComponentSection
@@ -2644,6 +2702,10 @@ export const EditPanel = memo(function EditPanel({
                     />
                   )}
 
+                  {designSystem && selectedCount <= 1 ? (
+                    <DesignSystemSection {...designSystem} />
+                  ) : null}
+
                   {aiActions ? (
                     <div className="border-b border-line-subtle px-2 py-1.5">
                       {aiActions}
@@ -2654,6 +2716,9 @@ export const EditPanel = memo(function EditPanel({
 
                   {!inspectorElement && selectedScreenGeometry ? (
                     <>
+                      {appFrameOrigin ? (
+                        <AppFrameOriginSection origin={appFrameOrigin} />
+                      ) : null}
                       <ScreenGeometryProperties
                         screen={selectedScreenGeometry}
                         {...(!readOnly && onScreenGeometryChange !== undefined

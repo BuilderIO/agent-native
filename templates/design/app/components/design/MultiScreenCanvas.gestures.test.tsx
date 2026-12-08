@@ -3124,6 +3124,115 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
     expect(iframe!.style.transform).toBe("");
   });
 
+  function pointer(target: EventTarget, type: string, x: number, id = 5) {
+    target.dispatchEvent(
+      new PointerEvent(type, {
+        bubbles: true,
+        cancelable: true,
+        pointerId: id,
+        pointerType: "pen",
+        isPrimary: id === 5,
+        button: 0,
+        buttons: type === "pointerup" ? 0 : 1,
+        clientX: x,
+        clientY: 400,
+      }),
+    );
+  }
+
+  it.each(["pointercancel", "lostpointercapture", "pointerdown", "blur"])(
+    "rolls back a pen resize on %s without committing late events",
+    async (interrupt) => {
+      const { frame, onGeometryCommit } = await renderSelectedFrame();
+      const edge = container.querySelector<HTMLElement>(
+        '[data-frame-selection-box] [data-resize-handle="e"]',
+      );
+      if (!edge) throw new Error("Missing frame control");
+      const before = frame.style.width;
+      await act(async () => {
+        pointer(edge, "pointerdown", 400);
+        pointer(window, "pointermove", 455);
+        await nextAnimationFrame();
+      });
+      expect(frame.style.width).not.toBe(before);
+      await act(async () => {
+        pointer(window, "pointermove", 470);
+        if (interrupt === "blur") window.dispatchEvent(new Event("blur"));
+        else
+          pointer(window, interrupt, 470, interrupt === "pointerdown" ? 9 : 5);
+        pointer(window, "pointerup", 480);
+        await nextAnimationFrame();
+      });
+      expect(frame.style.width).toBe(before);
+      expect(onGeometryCommit).not.toHaveBeenCalled();
+    },
+  );
+
+  it("commits a pen resize only for the initiating pointer, using the final position", async () => {
+    const { frame, onGeometryCommit } = await renderSelectedFrame();
+    const corner = container.querySelector<HTMLElement>(
+      '[data-frame-selection-box] [data-resize-handle="se"]',
+    );
+    if (!corner) throw new Error("Missing frame control");
+    await act(async () => {
+      pointer(corner, "pointerdown", 400);
+      pointer(window, "pointermove", 460, 9);
+      pointer(window, "pointerup", 460, 9);
+      await nextAnimationFrame();
+    });
+    expect(onGeometryCommit).not.toHaveBeenCalled();
+    expect(frame.style.width).toBe("320px");
+    await act(async () => {
+      pointer(window, "pointermove", 420);
+      pointer(window, "pointerup", 450);
+      dispatchMouse(window, "mouseup", 500, 400);
+    });
+    expect(onGeometryCommit).toHaveBeenCalledTimes(1);
+    expect(
+      onGeometryCommit.mock.calls[0]?.[1]?.["screen-a"].width,
+    ).toBeGreaterThan(365);
+    expect(frame.style.width).toBe(
+      `${onGeometryCommit.mock.calls[0]?.[1]?.["screen-a"].width}px`,
+    );
+  });
+
+  it.each([
+    ["[data-frame-label]", "left"],
+    ["[data-frame-drag-surface]", "left"],
+    ["[data-frame-selection-box] [data-rotate-handle]", "transform"],
+  ] as const)("restores a canceled pen edit on %s", async (selector, style) => {
+    const { frame, onGeometryCommit } = await renderSelectedFrame();
+    const target = container.querySelector<HTMLElement>(selector);
+    if (!target) throw new Error("Missing frame control");
+    const before = frame.style[style];
+    await act(async () => {
+      pointer(target, "pointerdown", 400);
+      pointer(window, "pointermove", 460);
+      await nextAnimationFrame();
+    });
+    expect(frame.style[style]).not.toBe(before);
+    await act(async () => {
+      pointer(window, "pointercancel", 460);
+      pointer(window, "pointerup", 480);
+    });
+    expect(frame.style[style]).toBe(before);
+    expect(onGeometryCommit).not.toHaveBeenCalled();
+  });
+
+  it("abandons a mouse drag on blur instead of saving the preview", async () => {
+    const { frame, label, onGeometryCommit } = await renderSelectedFrame();
+    const before = frame.style.left;
+    await act(async () => {
+      dispatchMouse(label, "mousedown", 320, 100);
+      dispatchMouse(window, "mousemove", 360, 130);
+      await nextAnimationFrame();
+    });
+    expect(frame.style.left).not.toBe(before);
+    await act(async () => window.dispatchEvent(new Event("blur")));
+    expect(frame.style.left).toBe(before);
+    expect(onGeometryCommit).not.toHaveBeenCalled();
+  });
+
   it("resizes a frame and restores it when Escape cancels the drag", async () => {
     const { frame } = await renderSelectedFrame();
     const selectionBox = container.querySelector<HTMLElement>(

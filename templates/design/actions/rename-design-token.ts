@@ -84,6 +84,9 @@ export default defineAction({
               )
             : prev.tweaks,
           tweakSelections: tweak ? selections : renamed(selections, from, to),
+          tokenOrder: Array.isArray(prev.tokenOrder)
+            ? prev.tokenOrder.map((name) => (name === from ? to : name))
+            : prev.tokenOrder,
           tokenTypes: renamed(record(prev.tokenTypes), from, to),
           tokenImportSources: renamed(
             record(prev.tokenImportSources),

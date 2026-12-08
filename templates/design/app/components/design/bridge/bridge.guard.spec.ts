@@ -613,7 +613,7 @@ const BRIDGE_SAFE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
     "./runtime-layer-snapshot",
     "./runtime-snapshot-resources",
     "@agent-native/toolkit/canvas-interactions",
-    "@jridgewell/trace-mapping",
+    "./debug-provenance",
     "../../../../shared/spacing-handle-rule",
     "../../../../shared/text-layer-rule",
     "../../../../shared/text-baseline",
@@ -621,6 +621,7 @@ const BRIDGE_SAFE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
     "../../../../shared/source-equivalent-selector",
     "../../../../shared/svg-shape-offset",
     "../../../../shared/visual-layers",
+    "./data-bound-text",
   ],
   // The source-equivalent selector walker is shared with the parent canvas, which resolves
   // the selectors the bridge builds, so both sides skip the same siblings.
@@ -629,7 +630,11 @@ const BRIDGE_SAFE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
     "../../../../shared/source-equivalent-selector",
   ],
   "interact-capture.bridge.ts": [
+    "../../../../shared/app-frames",
+    "../../../../shared/item-at",
     "../../../../shared/source-equivalent-selector",
+    "./data-bound-text",
+    "./debug-provenance",
     "./runtime-layer-snapshot",
     "./runtime-snapshot-resources",
   ],
@@ -8331,8 +8336,9 @@ it(
   },
 );
 
+// oracle-change: editing an authored ellipse preserves both axes so a one-pixel drag cannot move the handle by 50px.
 it(
-  "turns a lone elliptical oversized corner circular when an Alt drag edits it",
+  "keeps the oversized ellipse under the pointer during an Alt drag",
   { timeout: 30_000 },
   async () => {
     const browser = await chromium.launch({ headless: true });
@@ -8381,11 +8387,9 @@ it(
       const during = await handle.boundingBox();
       if (!during) throw new Error("nw radius handle disappeared during drag");
       expect(
-        Math.abs(
-          during.x +
-            during.width / 2 -
-            40 -
-            (during.y + during.height / 2 - 40),
+        Math.hypot(
+          during.x + during.width / 2 - (start.x - 1),
+          during.y + during.height / 2 - (start.y - 1),
         ),
       ).toBeLessThan(1.5);
       await page.mouse.up();
@@ -8395,7 +8399,7 @@ it(
         (message) => message.type === "visual-style-change",
       );
       expect(styleChange?.styles).toMatchObject({
-        borderTopLeftRadius: "99px",
+        borderTopLeftRadius: "149px 99px",
         borderTopRightRadius: "0px",
         borderBottomRightRadius: "0px",
         borderBottomLeftRadius: "0px",
@@ -8407,7 +8411,10 @@ it(
           computed: getComputedStyle(target).borderTopLeftRadius,
         };
       });
-      expect(persisted).toEqual({ inline: "99px", computed: "99px" });
+      expect(persisted).toEqual({
+        inline: "149px 99px",
+        computed: "149px 99px",
+      });
     } finally {
       await browser.close();
     }
@@ -8415,7 +8422,7 @@ it(
 );
 
 it(
-  "turns a lone elliptical oversized corner circular during a whole-shape drag",
+  "keeps the oversized ellipse under the pointer during a whole-shape drag",
   { timeout: 30_000 },
   async () => {
     const browser = await chromium.launch({ headless: true });
@@ -8459,11 +8466,9 @@ it(
       if (!duringBox)
         throw new Error("nw radius handle disappeared during drag");
       expect(
-        Math.abs(
-          duringBox.x +
-            duringBox.width / 2 -
-            40 -
-            (duringBox.y + duringBox.height / 2 - 40),
+        Math.hypot(
+          duringBox.x + duringBox.width / 2 - (start.x - 1),
+          duringBox.y + duringBox.height / 2 - (start.y - 1),
         ),
       ).toBeLessThan(1.5);
       await page.mouse.up();
@@ -8472,7 +8477,7 @@ it(
         (message) => message.type === "visual-style-change",
       );
       expect(styleChange?.styles).toMatchObject({
-        borderTopLeftRadius: "99px",
+        borderTopLeftRadius: "149px 99px",
         borderTopRightRadius: "0px",
         borderBottomRightRadius: "0px",
         borderBottomLeftRadius: "0px",
@@ -10061,10 +10066,13 @@ it(
   },
 );
 
-it(
-  "editor chrome bridge rebases left/top into the new parent's space on an absolute-container nest drop",
+it.each([
+  { surface: "screen", board: false, release: "cancel" },
+  { surface: "board", board: true, release: "end" },
+])(
+  "editor chrome bridge rebases left/top into the new parent's space on an absolute-container nest drop on the $surface",
   { timeout: 30_000 },
-  async () => {
+  async ({ board, release }) => {
     const browser = await chromium.launch({ headless: true });
     const pageErrors: string[] = [];
 
@@ -10096,7 +10104,9 @@ it(
     <div id="note" data-agent-native-node-id="note">Note</div>
   </body>
 </html>`);
-      await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
+      await page.addScriptTag({
+        content: hydratedEditorChromeBridgeScript(false, "bridge-guard", board),
+      });
       await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
       await collectBridgeMessages(page);
 
@@ -10156,6 +10166,17 @@ it(
       expect(result.styleTop).toBeLessThan(160);
 
       const messages = await readBridgeMessages(page);
+      const dragMessages = messages.filter(
+        (message) => message.type === "agent-native:cross-screen-drag",
+      );
+      const start = dragMessages
+        .filter((message) => message.phase === "start")
+        .pop();
+      expect(start?.sourceDeleteRequestId).toEqual(expect.any(String));
+      expect(dragMessages[dragMessages.length - 1]).toMatchObject({
+        phase: release,
+        sourceDeleteRequestId: start?.sourceDeleteRequestId,
+      });
       const structureMessage = messages.find(
         (m) => m.type === "visual-structure-change",
       ) as any;

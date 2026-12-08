@@ -31,6 +31,8 @@ import { cn } from "@/lib/utils";
 import { CommentIconButton } from "./CommentRow";
 import { reviewUnits } from "./thread-suggestions";
 
+const TYPED_PROPOSAL_SUMMARY = "Suggest edits";
+
 function pageEditor() {
   let shown: HTMLElement | undefined;
   for (const editor of document.querySelectorAll<HTMLElement>(
@@ -330,6 +332,10 @@ export function ProposalGroup({
   }, [onHeightChange]);
   const pending = members.filter((member) => member.status === "pending");
   const undecided = pending.length === totalCount;
+  const typed =
+    members.every((member) => member.actorKind !== "agent") &&
+    (summary === TYPED_PROPOSAL_SUMMARY ||
+      summary === t("editor.toolbar.suggestEdits"));
   // Pieces reviewed together count once.
   const editCount = reviewUnits(pending).length || totalUnits;
   return (
@@ -358,7 +364,7 @@ export function ProposalGroup({
             !expanded && "line-clamp-2",
           )}
         >
-          {summary}
+          {typed ? t("comments.suggestions") : summary}
         </span>
         <span className="shrink-0 text-muted-foreground">
           {t("comments.proposalEditCount", {

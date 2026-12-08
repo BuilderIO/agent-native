@@ -1,0 +1,41 @@
+===================================================================
+--- a/app/i18n/de-DE.ts
++++ b/app/i18n/de-DE.ts
+@@ -1,5 +1,37 @@
+ const messages = {
++  agentPanel: {
++    connectBuilderIo: "KI verbinden",
++    connectingBuilder: "Verbindung wird hergestellt…",
++    builderOrOwnKeys:
++      "Nutze die enthaltenen Credits oder füge eigene Anbieter-Schlüssel hinzu.",
++  },
++  agentChat: {
++    composer: {
++      connectBuilder: "KI verbinden",
++      connectingBuilder: "Verbindung wird hergestellt…",
++      billingBuilderCredits: "Verbraucht Credits",
++    },
++    setup: {
++      connectBuilder: "KI verbinden",
++      reconnectBuilder: "KI erneut verbinden",
++      builderCredits:
++        "Kostenlose Credits inklusive, oder nutze deinen eigenen API-Schlüssel.",
++      builderOrOwnKeys:
++        "Nutze die enthaltenen Credits oder füge eigene Anbieter-Schlüssel hinzu.",
++    },
++    recovery: {
++      connectingBuilder: "Verbindung wird hergestellt…",
++      reconnectBuilder: "KI erneut verbinden",
++    },
++    message: {
++      usageBuilderCredits: "Verbrauchte Credits {{amount}}",
++      usageEstimatedBuilderCredits: "Geschätzte Credits {{amount}}",
++      usageMixedBuilderCredits: "Gemeldete und geschätzte Credits {{amount}}",
++    },
++    usage: { builderCredits: "Credits" },
++    errorMessages: { addCreditsInBuilder: "Credits hinzufügen" },
++  },
+   composerSources: {
+     reference: "Unterhaltung referenzieren…",
+     group: "Unterhaltungen",
+     authentication: "Melde dich an, um eine Referenz hinzuzufügen.",

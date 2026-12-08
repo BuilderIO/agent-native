@@ -1640,6 +1640,8 @@ const comments = {
   suggestionRemoveText: "删除“{{text}}”",
   suggestionAddParagraph: "添加段落“{{text}}”",
   suggestionRemoveParagraph: "删除段落“{{text}}”",
+  suggestionFormat: "设置“{{text}}”的格式：{{formats}}",
+  suggestionRemoveFormat: "清除“{{text}}”的格式：{{formats}}",
   suggestionDetails: "建议详情",
   proposalEditCount_other: "{{count}} 项编辑",
   acceptRemaining: "接受其余编辑",

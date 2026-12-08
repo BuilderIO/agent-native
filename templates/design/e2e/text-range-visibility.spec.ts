@@ -344,8 +344,9 @@ test("Typography applies to a selected range after focus moves to its controls",
   await expect(hexInput).toBeHidden();
 
   await typography.getByRole("button", { name: "Typography details" }).click();
-  // oracle-change: the details tabs are segmented-control buttons, not ARIA tabs
-  await page.getByRole("button", { name: "Details", exact: true }).click();
+  const detailsTab = page.getByRole("tab", { name: "Details", exact: true });
+  await detailsTab.click();
+  await expect(detailsTab).toHaveAttribute("aria-selected", "true");
   const uppercaseButton = page.getByRole("button", {
     name: "Uppercase",
     exact: true,

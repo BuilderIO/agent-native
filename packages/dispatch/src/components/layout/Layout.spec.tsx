@@ -12,6 +12,7 @@ import { MemoryRouter, useLocation, useNavigate } from "react-router";
 import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { writeChatHistoryIncludesExternal } from "../../lib/chat-history-source";
 import { resetWorkspaceAppLayoutStoreForTests } from "../../lib/workspace-app-layout";
 import { CHAT_FIRST_PANE_STATE_KEY } from "../../shared/chat-first-pane";
 import { AdminShell } from "../admin-navigation";
@@ -2428,24 +2429,21 @@ describe("Dispatch NavContent", () => {
     expect(must(settings).compareDocumentPosition(must(usage))).toBe(
       Node.DOCUMENT_POSITION_FOLLOWING,
     );
-    const footerLinks = [
-      ...(footer?.querySelectorAll<HTMLAnchorElement>(
-        "a[data-dispatch-footer-link]",
-      ) ?? []),
-    ].map((link) => [
-      link.getAttribute("href"),
-      link.getAttribute("aria-label"),
-    ]);
-    expect(footerLinks).toEqual([
-      ["/admin/integrations", "Integrations"],
-      ["/admin/automations", "Scheduled"],
-      ["/admin", "Admin"],
-    ]);
     expect(
-      sectionOf("apps")
-        ?.querySelector('.dispatch-side-sec a[href="/apps"]')
-        ?.getAttribute("aria-label"),
-    ).toBe("All apps");
+      [...(footer?.querySelectorAll<HTMLAnchorElement>("a") ?? [])].map(
+        (link) => link.getAttribute("href"),
+      ),
+    ).toEqual(["/settings", "/admin/metrics"]);
+    expect(
+      [
+        ...must(
+          sectionOf("chats")?.querySelector(".dispatch-side-sec-action"),
+        ).querySelectorAll("button, a"),
+      ].map((control) => control.getAttribute("aria-label")),
+    ).toEqual(["mvpShell.newChat"]);
+    expect(
+      sectionOf("apps")?.querySelectorAll(".dispatch-side-sec-action > *"),
+    ).toHaveLength(0);
     expect(
       container.querySelector("a.dispatch-side-brand")?.getAttribute("href"),
     ).toBe("/chat");
@@ -2471,6 +2469,61 @@ describe("Dispatch NavContent", () => {
       ).click();
     });
     expect(onCollapsedChange).toHaveBeenCalledWith(true);
+  });
+
+  it("puts back and forward after the collapse button, disabled with no history (chat-first)", async () => {
+    await renderChatFirst({ onCollapsedChange: vi.fn() });
+
+    const top = must(container.querySelector(".dispatch-side-top"));
+    const labels = [...top.querySelectorAll("button")].map((button) =>
+      button.getAttribute("aria-label"),
+    );
+    expect(labels).toEqual([
+      "mvpShell.collapseSidebar",
+      "mvpShell.back",
+      "mvpShell.forward",
+    ]);
+    for (const label of ["mvpShell.back", "mvpShell.forward"]) {
+      expect(
+        must(
+          top.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`),
+        ).disabled,
+      ).toBe(true);
+    }
+  });
+
+  it("shows the search shortcut chip and sends Cmd/Ctrl+K to the sidebar search (chat-first)", async () => {
+    const commandMenu = vi.fn();
+    document.addEventListener("keydown", commandMenu);
+    try {
+      await renderChatFirst({});
+      const search = must(
+        container.querySelector<HTMLInputElement>(
+          'input[aria-label="mvpShell.searchLabel"]',
+        ),
+      );
+      const chip = must(container.querySelector(".dispatch-side-kbd"));
+      expect([
+        "mvpShell.searchShortcutMac",
+        "mvpShell.searchShortcutOther",
+      ]).toContain(chip.textContent);
+      expect(search.getAttribute("aria-keyshortcuts")).toMatch(/\+K$/);
+
+      await act(async () => {
+        document.body.dispatchEvent(
+          new KeyboardEvent("keydown", {
+            key: "k",
+            metaKey: true,
+            bubbles: true,
+            cancelable: true,
+          }),
+        );
+      });
+      expect(document.activeElement).toBe(search);
+      expect(commandMenu).not.toHaveBeenCalled();
+    } finally {
+      document.removeEventListener("keydown", commandMenu);
+    }
   });
 
   it("keeps new chat, search, chats and apps in the collapsed rail", async () => {
@@ -2508,7 +2561,7 @@ describe("Dispatch NavContent", () => {
       "/admin/automations",
       "/admin",
     ]) {
-      expect(rail.querySelector(`a[href="${href}"]`)).not.toBeNull();
+      expect(rail.querySelector(`a[href="${href}"]`)).toBeNull();
     }
     expect(rail.querySelector(".dispatch-side-bell")).not.toBeNull();
     expect(rail.textContent).toContain("Organization");
@@ -2780,17 +2833,13 @@ describe("Dispatch NavContent", () => {
     });
   });
 
-  it("honors the stored external-chats preference and toggles it from the Chats header (chat-first)", async () => {
+  it("honors the stored external-chats preference and follows Settings' switch (chat-first)", async () => {
     localStorage.setItem("dispatch.chat-history.source", "all");
     await renderChatFirst({}, "/chat/active-thread");
 
-    const toggle = must(
-      sectionOf("chats")?.querySelector<HTMLButtonElement>(
-        ".dispatch-side-sec [data-dispatch-chat-source-toggle]",
-      ),
-    );
-    expect(toggle.getAttribute("aria-pressed")).toBe("true");
-    expect(toggle.getAttribute("aria-label")).toBe("Show local chats");
+    expect(
+      container.querySelector("[data-dispatch-chat-source-toggle]"),
+    ).toBeNull();
     for (const ownership of ["mine", "shared"]) {
       expect(clientState.listQueries).toHaveBeenCalledWith(
         expect.objectContaining({ ownership, includeExternal: true }),
@@ -2798,8 +2847,7 @@ describe("Dispatch NavContent", () => {
     }
 
     clientState.listQueries.mockClear();
-    await act(async () => toggle.click());
-    expect(toggle.getAttribute("aria-pressed")).toBe("false");
+    await act(async () => writeChatHistoryIncludesExternal(false));
     for (const ownership of ["mine", "shared"]) {
       expect(clientState.listQueries).toHaveBeenCalledWith(
         expect.objectContaining({ ownership, includeExternal: false }),

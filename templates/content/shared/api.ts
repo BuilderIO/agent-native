@@ -1197,6 +1197,7 @@ export interface ContentDatabaseSource {
     lastReadPartial?: boolean;
     lastReadHasMore?: boolean;
     lastReadNextOffset?: number;
+    activeReadStartedAt?: string;
     lastReadSuspiciousEmpty?: boolean;
     sourceFetchState?: "idle" | "fetching" | "error";
     allowDraftWrites?: boolean;
@@ -2142,6 +2143,7 @@ export interface ProcessBuilderBodyHydrationRequest {
   documentId?: string;
   limit?: number;
   retryFailed?: boolean;
+  retryTerminal?: boolean;
 }
 
 export interface ProcessBuilderBodyHydrationResponse {

@@ -1606,6 +1606,8 @@ const comments = {
   suggestionRemoveText: "“{{text}}” 삭제",
   suggestionAddParagraph: "단락 “{{text}}” 추가",
   suggestionRemoveParagraph: "단락 “{{text}}” 삭제",
+  suggestionFormat: "“{{text}}” 서식 지정: {{formats}}",
+  suggestionRemoveFormat: "“{{text}}” 서식 제거: {{formats}}",
   suggestionDetails: "제안 세부정보",
   proposalEditCount_other: "편집 {{count}}개",
   acceptRemaining: "나머지 수락",

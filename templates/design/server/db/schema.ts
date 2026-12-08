@@ -10,11 +10,18 @@ import {
 import { sql } from "drizzle-orm";
 import {
   boolean,
+  doublePrecision,
   index,
   jsonb,
   primaryKey,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
+
+import type {
+  CapturedElement,
+  FrameCaptureScope,
+  FrameLocation,
+} from "../../shared/app-frames.js";
 
 export const designs = table("designs", {
   id: text("id").primaryKey(),
@@ -327,10 +334,12 @@ export const designFusionEdits = table("design_fusion_edits", {
   // unconfirmed: dispatched, but Builder never confirmed the run finished
   // (timed out or cut off); held out of the queue until explicitly retried.
   status: text("status", {
-    enum: ["pending", "sent", "unconfirmed", "error"],
+    enum: ["pending", "sent", "unconfirmed", "error", "landed", "missed"],
   })
     .notNull()
     .default("pending"),
+  frameId: text("frame_id"),
+  change: text("change"),
   batchId: text("batch_id"),
   error: text("error"),
   sentAt: text("sent_at"),
@@ -338,6 +347,81 @@ export const designFusionEdits = table("design_fusion_edits", {
   updatedAt: text("updated_at").default(now()),
   ...ownableColumns(),
 });
+
+export const designAppRuns = table(
+  "design_app_runs",
+  {
+    id: text("id").primaryKey(),
+    designId: text("design_id")
+      .notNull()
+      .references(() => designs.id, { onDelete: "cascade" }),
+    kind: text("kind", {
+      enum: ["prompt", "build", "interact-chat", "reject"],
+    }).notNull(),
+    requestedBy: text("requested_by").notNull(),
+    startedAt: text("started_at").notNull(),
+    finishedAt: text("finished_at"),
+    outcome: text("outcome", {
+      enum: ["running", "completed", "failed", "unconfirmed", "stopped"],
+    }).notNull(),
+    summary: text("summary"),
+    changedFiles: jsonb("changed_files").$type<string[]>(),
+    buildBatchId: text("build_batch_id"),
+    undoesRunId: text("undoes_run_id"),
+  },
+  (row) => [
+    index("design_app_runs_design_idx").on(row.designId, row.startedAt),
+    uniqueIndex("design_app_runs_one_running_build")
+      .on(row.designId)
+      .where(sql`${row.kind} = 'build' and ${row.outcome} = 'running'`),
+  ],
+);
+
+export const designFrameCaptures = table(
+  "design_frame_captures",
+  {
+    id: text("id").primaryKey(),
+    designId: text("design_id")
+      .notNull()
+      .references(() => designs.id, { onDelete: "cascade" }),
+    frameId: text("frame_id").notNull(),
+    html: text("html").notNull(),
+    elements: jsonb("elements")
+      .$type<Record<string, CapturedElement>>()
+      .notNull(),
+    location: jsonb("location").$type<FrameLocation>().notNull(),
+    scope: jsonb("scope").$type<FrameCaptureScope>().notNull(),
+    capturedAt: text("captured_at").notNull(),
+    capturedAfterRunId: text("captured_after_run_id"),
+    capturedBy: text("captured_by").notNull(),
+  },
+  (row) => [
+    index("design_frame_captures_frame_idx").on(
+      row.designId,
+      row.frameId,
+      row.capturedAt,
+    ),
+  ],
+);
+
+export const designAppPreviews = table(
+  "design_app_previews",
+  {
+    id: text("id").primaryKey(),
+    designId: text("design_id")
+      .notNull()
+      .references(() => designs.id, { onDelete: "cascade" }),
+    projectId: text("project_id").notNull(),
+    branchName: text("branch_name").notNull(),
+    branchId: text("branch_id").notNull(),
+    commitHash: text("commit_hash").notNull(),
+    createdBy: text("created_by").notNull(),
+    createdAt: text("created_at").notNull(),
+  },
+  (row) => [
+    index("design_app_previews_design_idx").on(row.designId, row.createdAt),
+  ],
+);
 
 export const designReviewSnapshot = table("design_review_snapshot", {
   id: text("id").primaryKey(),
@@ -577,4 +661,40 @@ export const designViewers = table(
       row.lastViewedAt,
     ),
   ],
+);
+
+export const designCreditReadings = table(
+  "design_credit_readings",
+  {
+    ownerEmail: text("owner_email").notNull(),
+    projectId: text("project_id").notNull(),
+    branchName: text("branch_name").notNull(),
+    creditsRead: doublePrecision("credits_read").notNull().default(0),
+  },
+  (row) => [primaryKey({ columns: [row.projectId, row.branchName] })],
+);
+
+export const designCreditUsage = table(
+  "design_credit_usage",
+  {
+    ownerEmail: text("owner_email").notNull(),
+    orgId: text("org_id").notNull().default(""),
+    day: text("day").notNull(),
+    credits: doublePrecision("credits").notNull().default(0),
+  },
+  (row) => [
+    primaryKey({ columns: [row.ownerEmail, row.orgId, row.day] }),
+    index("design_credit_usage_org_day_idx").on(row.orgId, row.day),
+  ],
+);
+
+export const anStudioApps = table(
+  "an_studio_apps",
+  {
+    designId: text("design_id")
+      .primaryKey()
+      .references(() => designs.id, { onDelete: "cascade" }),
+    ownerEmail: text("owner_email").notNull(),
+  },
+  (row) => [index("an_studio_apps_owner_idx").on(row.ownerEmail)],
 );

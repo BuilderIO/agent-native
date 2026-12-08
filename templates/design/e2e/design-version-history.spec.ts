@@ -87,7 +87,9 @@ async function selectedOverviewScreenIds(page: Page): Promise<string[]> {
 
 async function openHistory(page: Page): Promise<void> {
   await openAppMenuSubmenu(page, "File");
-  await page.getByRole("menuitem", { name: "Version history" }).click();
+  await page
+    .getByRole("menuitem", { name: "Version history…", exact: true })
+    .click();
   await expect(page.getByRole("heading", { name: "History" })).toBeVisible();
 }
 

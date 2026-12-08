@@ -28,6 +28,11 @@ type CapturedProps = {
 const mocks = vi.hoisted(() => ({
   useOrg: vi.fn(),
   props: null as CapturedProps | null,
+  appProjects: false,
+}));
+
+vi.mock("@agent-native/core/client/launchdarkly", () => ({
+  useLaunchDarklyFlag: () => mocks.appProjects,
 }));
 
 vi.mock("@agent-native/core/client/changelog", () => ({
@@ -239,10 +244,21 @@ describe("Design settings", () => {
         mocks.props?.labs?.find((lab) => lab.key === "full-app-building"),
       ).toMatchObject({
         displayName: "settings.labFullAppBuilding",
-        description: "settings.labFullAppBuildingDescription",
+        description: "settings.labFullAppBuildingDescriptionBuilder",
       });
       expect(mocks.props?.labsIntro).toBeUndefined();
       expect(mocks.props?.mcpAbout).toBe("settings.mcpAbout");
+    });
+
+    it("uses the neutral lab copy only when an-studio is on", () => {
+      mocks.appProjects = true;
+      renderSettings();
+      expect(
+        mocks.props?.labs?.find((lab) => lab.key === "full-app-building"),
+      ).toMatchObject({
+        description: "settings.labFullAppBuildingDescription",
+      });
+      mocks.appProjects = false;
     });
   });
 });

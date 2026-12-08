@@ -42,6 +42,7 @@ import {
   IconBolt,
   IconPointFilled,
   IconTool,
+  IconWaveSine,
   IconWorld,
   IconWorldDownload,
   IconX,
@@ -84,11 +85,13 @@ import remarkGfm from "remark-gfm";
 import {
   ActionButton,
   AgentSuggestionBar,
+  Dialog,
   IconButton,
   MessageQueueDrawer,
   PromptComposer,
   Surface,
   TextField,
+  Tooltip,
   agentSuggestionPrompt,
   createChatAttachmentAdapter,
   formatAttachmentError,
@@ -109,8 +112,34 @@ import {
 import { mergeHiddenComposerContextItems } from "../../../composer/context-items.js";
 import { MentionChip } from "../../../composer/MentionChip.js";
 import { useComposerRuntimeAdapters } from "../../../composer/runtime-adapters.js";
-import { Dialog, Tooltip } from "../../../design-system/index.js";
 import { useTableColumnGlide } from "../../../table-column-glide.js";
+import { Button } from "../../../ui/base-ui/button.js";
+import {
+  Callout,
+  CalloutIcon,
+  CalloutText,
+} from "../../../ui/base-ui/callout.js";
+import {
+  ConversationActivity,
+  ConversationActivityTarget,
+} from "../../../ui/base-ui/conversation.js";
+import {
+  Conversation,
+  ConversationAnswers,
+  ConversationGreeting,
+  ConversationMessage,
+  ConversationMessageBody,
+  ConversationTitle,
+} from "../../../ui/base-ui/conversation.js";
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from "../../../ui/base-ui/item.js";
+import { Link as SourceLink } from "../../../ui/base-ui/link.js";
+import { Skeleton } from "../../../ui/base-ui/skeleton.js";
 import {
   ApprovalCard,
   approvalOptionDecision,
@@ -130,7 +159,11 @@ import {
 } from "./disclosure-content.js";
 export type { AgentKitComposerSubmission } from "./composer-submission.js";
 
-import { splitAgentKitMessageContext } from "@agent-native/agentkit";
+import {
+  readAgentKitGuidedAnswers,
+  splitAgentKitMessageContext,
+  type AgentKitGuidedAnswer,
+} from "@agent-native/agentkit";
 import type { AgentThreadState } from "@agent-native/agentkit/client";
 import {
   AgentKitCapabilityError,
@@ -196,6 +229,10 @@ import {
 } from "./context.js";
 import { formatAgentKitDuration } from "./duration.js";
 import { FileChange, type FileChangeData } from "./file-change.js";
+import {
+  readGuidedAnswerText,
+  restoreGuidedAnswerLabels,
+} from "./guided-answer-text.js";
 import { scheduleIdleMount } from "./idle-mount.js";
 import { orderMessageContent } from "./message-content-order.js";
 import {
@@ -208,7 +245,6 @@ import { parseStackTrace, StackTrace } from "./stack-trace.js";
 import { Terminal } from "./terminal.js";
 
 export { formatAgentKitDuration };
-import { Skeleton, useAgentKitControlsAttributes } from "./controls.js";
 import { useRovingFocus } from "./roving-focus.js";
 import { useAgentKitStopButton } from "./stop-button.js";
 import {
@@ -234,7 +270,16 @@ import {
   type AgentChatTranscriptLayout,
 } from "./transcript-layout.js";
 import { registerChatThreadView } from "./viewed-threads.js";
-import { useRealtimeVoiceTranscripts } from "./voice-transcripts.js";
+import {
+  isSpokenVoiceReply,
+  useRealtimeVoiceTranscripts,
+} from "./voice-transcripts.js";
+import {
+  isPeerEndpointBlocked,
+  peerCallDiagnostic,
+  peerCallTarget,
+  wasToolNotExecuted,
+} from "./work-failure.js";
 import {
   agentWorkCallObject,
   agentWorkSources,
@@ -486,18 +531,24 @@ function useHydratedOrigin(): string | undefined {
 function AgentLink({
   href,
   children,
+  source = false,
 }: {
   href?: string | undefined;
   children: ReactNode;
+  source?: boolean;
 }) {
   const origin = useHydratedOrigin();
   const safeHref = safeAgentHref(href);
-  return safeHref ? (
-    <a href={safeHref} {...agentLinkTargetProps(safeHref, origin)}>
+  if (!safeHref) return <span>{children}</span>;
+  const target = agentLinkTargetProps(safeHref, origin);
+  return source ? (
+    <SourceLink href={safeHref} color="gray" underline="hover" {...target}>
+      {children}
+    </SourceLink>
+  ) : (
+    <a href={safeHref} {...target}>
       {children}
     </a>
-  ) : (
-    <span>{children}</span>
   );
 }
 
@@ -558,6 +609,7 @@ function AgentMarkdownCodeBlock({
         {...props}
         className={preClassName}
         language={language}
+        wrap={language?.toLowerCase() === "json"}
         // A group, not a region: a landmark per code block buries the real ones.
         role="group"
         aria-label={
@@ -749,6 +801,16 @@ function AgentMarkdown({
     });
   }, [completedBlocks, tail, text]);
 
+  if (!streaming && isJsonText(text)) {
+    return (
+      <div className="agentkit-markdown" data-format="markdown">
+        <AgentMarkdownCodeBlock>
+          <code className="language-json">{text}</code>
+        </AgentMarkdownCodeBlock>
+      </div>
+    );
+  }
+
   return (
     <div className="agentkit-markdown" data-format="markdown">
       {blocks.map((block, index) => (
@@ -889,8 +951,11 @@ export function AgentKitDisclosureSummary({
         {content}
       </span>
     ) : (
-      <button
+      <Button
         type="button"
+        size="md"
+        variant="ghost"
+        color="gray"
         data-slot={expandable ? "trace-collapsible-trigger" : undefined}
         className={["agentkit-disclosure-summary", className]
           .filter(Boolean)
@@ -906,7 +971,7 @@ export function AgentKitDisclosureSummary({
         }}
       >
         {content}
-      </button>
+      </Button>
     );
   if (meta === undefined && !rowClassName) return trigger;
   const rowToggles = expandable && as === "button";
@@ -1840,10 +1905,23 @@ export function AgentActivityItem({
     () => (tool ? formatActivityToolInput(tool.input, labels) : undefined),
     [labels, tool],
   );
-  const toolResult = useMemo(
-    () => (tool ? formatActivityToolValue(tool.output, labels) : undefined),
-    [labels, tool],
-  );
+  const peer = tool?.name === "call-agent";
+  const peerTarget = peer ? peerCallTarget(tool.input) : undefined;
+  const notRun = tool && wasToolNotExecuted(tool);
+  const toolResult = useMemo(() => {
+    if (!tool) return undefined;
+    const result = formatActivityToolValue(
+      tool.output ?? tool.error?.details ?? tool.error?.message,
+      labels,
+    );
+    if (!result) return undefined;
+    if (peer) return peerCallDiagnostic(result);
+    return activity.summary?.some(
+      (part) => part.type === "text" && part.text.trim() === result.trim(),
+    )
+      ? undefined
+      : result;
+  }, [activity.summary, labels, peer, tool]);
   const stackTrace = useMemo(() => {
     if (!tool) return undefined;
     const sources = [
@@ -1872,15 +1950,21 @@ export function AgentActivityItem({
     activity.object ??
     sourceObjectUnlessRepresented(activity.source, thread, [activity.agentId]);
   const failed = activity.status === "failed";
-  const statusWords =
-    activity.status === "running"
+  const statusLabel = notRun
+    ? labels.toolNotRun
+    : activity.status === "running"
       ? labels.taskStatusRunning
       : failed
         ? labels.taskStatusFailed
         : activity.status === "cancelled"
           ? labels.runStopped
           : undefined;
-  const errorPreview = activityErrorPreview(activity, tool, labels);
+  const errorPreview = peer ? "" : activityErrorPreview(activity, tool, labels);
+  const label = peerTarget
+    ? labels.callPeerTool.replace("{{agent}}", () =>
+        humanizeAgentLabel(peerTarget),
+      )
+    : activityLabel(activity, labels.working);
   // A tool call names what it acted on, so rows in a group tell apart.
   const toolObject =
     tool && !object
@@ -1892,31 +1976,38 @@ export function AgentActivityItem({
       : readableText(activity.detail);
   const line = (
     <TraceLine status={traceStatus(activity.status)}>
-      <TraceIcon>
-        {failed ? (
-          <IconAlertTriangle aria-hidden="true" className="agentkit-icon" />
-        ) : (
-          <ActivitySourceIcon activity={activity} threadId={threadId} />
-        )}
-      </TraceIcon>
-      <span className="agentkit-disclosure-label">
-        {!showAgent ? null : agent && AgentRenderer ? (
-          <AgentRenderer value={agent} threadId={threadId} />
-        ) : activity.agentId ? (
-          <AgentIdentityChip
-            id={activity.agentId}
-            name={agentName}
-            fallbackName={labels.assistant}
-          />
-        ) : null}
-        <TraceTitle className="agentkit-activity-label">
-          {activityLabel(activity, labels.working)}
-        </TraceTitle>
-        {/* State shows only as color, motion and icon, so say it in words too. */}
-        {statusWords ? (
-          <span className="agentkit-visually-hidden">{statusWords}</span>
-        ) : null}
-      </span>
+      <ConversationActivity
+        status={notRun ? "skipped" : activity.status}
+        {...(statusLabel ? { statusLabel } : {})}
+        icon={
+          notRun ? (
+            <IconPlayerPause aria-hidden="true" className="agentkit-icon" />
+          ) : failed ? (
+            <IconAlertTriangle aria-hidden="true" className="agentkit-icon" />
+          ) : (
+            <ActivitySourceIcon activity={activity} threadId={threadId} />
+          )
+        }
+        label={
+          <span className="agentkit-disclosure-label">
+            {!showAgent ? null : agent && AgentRenderer ? (
+              <AgentRenderer value={agent} threadId={threadId} />
+            ) : activity.agentId ? (
+              <AgentIdentityChip
+                id={activity.agentId}
+                name={agentName}
+                fallbackName={labels.assistant}
+              />
+            ) : null}
+            <TraceTitle
+              className="agentkit-activity-label"
+              {...(peerTarget ? SESSION_REPLAY_MASK_PROPS : {})}
+            >
+              {label}
+            </TraceTitle>
+          </span>
+        }
+      />
     </TraceLine>
   );
   const meta = (
@@ -1929,21 +2020,28 @@ export function AgentActivityItem({
           className="agentkit-activity-detail"
           data-kind={toolObject?.kind}
         >
-          {detail}
+          {toolObject?.kind === "file" || toolObject?.kind === "command" ? (
+            <ConversationActivityTarget>{detail}</ConversationActivityTarget>
+          ) : toolObject?.kind === "query" ? (
+            <q>{detail}</q>
+          ) : (
+            detail
+          )}
         </TraceDescription>
       ) : null}
     </>
   );
-  const errorLine = errorPreview ? (
-    // Replays mask text but record attributes, so failure text gets no title.
-    <span {...SESSION_REPLAY_MASK_PROPS} className="agentkit-activity-error">
-      {errorPreview}
-    </span>
-  ) : null;
+  const errorLine =
+    errorPreview && (!expandable || !open) ? (
+      <span {...SESSION_REPLAY_MASK_PROPS} className="agentkit-activity-error">
+        {errorPreview}
+      </span>
+    ) : null;
   const rootProps = {
     className: "agentkit-activity-item",
     "data-activity-kind": activity.kind,
-    "data-status": activity.status,
+    "data-status": notRun ? "cancelled" : activity.status,
+    "data-not-run": notRun ? "" : undefined,
     "data-open": expandable && open ? "true" : "false",
   };
   const fileChange = tool ? fileChangeTool(tool) : undefined;
@@ -2018,24 +2116,25 @@ export function AgentActivityItem({
           : {})}
         className="agentkit-activity-summary"
       >
-        {activity.summary?.map((part, index) => {
-          const safePart =
-            part.type === "text"
-              ? {
-                  ...part,
-                  text: part.text.trim()
-                    ? formatActivityText(part.text, labels)
-                    : "",
-                }
-              : part;
-          return safePart.type === "text" && !safePart.text ? null : (
-            <AgentMessagePartView
-              key={`${activity.id}-summary-${index}`}
-              value={safePart}
-              threadId={threadId}
-            />
-          );
-        })}
+        {(!peer || !toolResult) &&
+          activity.summary?.map((part, index) => {
+            const safePart =
+              part.type === "text"
+                ? {
+                    ...part,
+                    text: part.text.trim()
+                      ? formatActivityText(part.text, labels)
+                      : "",
+                  }
+                : part;
+            return safePart.type === "text" && !safePart.text ? null : (
+              <AgentMessagePartView
+                key={`${activity.id}-summary-${index}`}
+                value={safePart}
+                threadId={threadId}
+              />
+            );
+          })}
         {toolInput ? (
           <ActivityToolValue
             label={toolInputLabel}
@@ -2194,7 +2293,7 @@ export function AgentSources({ citations }: { citations: CitationPart[] }) {
           <ul className="agentkit-sources-list">
             {sources.map((source, index) => (
               <li key={`${index}:${source.url ?? source.title}`}>
-                <AgentLink href={source.url}>
+                <AgentLink href={source.url} source>
                   <TraceLine>
                     <TraceIcon>
                       <IconWorld aria-hidden="true" className="agentkit-icon" />
@@ -2310,45 +2409,50 @@ function AgentWorkSourcesLine({ sources, failures }: AgentWorkSources) {
       return count ? [workSourceCount(kind, count, labels)] : [];
     }).join(labels.workStepSourcesSeparator),
   );
+  const failedSources = failures.length ? (
+    <ul className="agentkit-work-source-failures">
+      {failures.map((failure) => (
+        <li key={failure.key} className="agentkit-work-source-failure">
+          <TraceIcon>
+            <IconAlertTriangle aria-hidden="true" className="agentkit-icon" />
+          </TraceIcon>
+          <span
+            {...SESSION_REPLAY_MASK_PROPS}
+            className="agentkit-work-source-failure-text"
+          >
+            <span className="agentkit-work-source-failure-label">
+              {workSourceFailureLabel(failure, labels)}
+            </span>
+            {failure.reason ? (
+              <>
+                {" "}
+                <span className="agentkit-work-source-failure-reason">
+                  {readableText(failure.reason)}
+                </span>
+              </>
+            ) : null}
+          </span>
+        </li>
+      ))}
+    </ul>
+  ) : null;
   return (
     <div className="agentkit-work-sources" data-agentkit-work-sources="true">
-      {failures.length ? (
-        <ul className="agentkit-work-source-failures">
-          {failures.map((failure) => (
-            <li key={failure.key} className="agentkit-work-source-failure">
-              <TraceIcon>
-                <IconAlertTriangle
-                  aria-hidden="true"
-                  className="agentkit-icon"
-                />
-              </TraceIcon>
-              <span
-                {...SESSION_REPLAY_MASK_PROPS}
-                className="agentkit-work-source-failure-text"
-              >
-                <span className="agentkit-work-source-failure-label">
-                  {workSourceFailureLabel(failure, labels)}
-                </span>
-                {failure.reason ? (
-                  <>
-                    {" "}
-                    <span className="agentkit-work-source-failure-reason">
-                      {readableText(failure.reason)}
-                    </span>
-                  </>
-                ) : null}
-              </span>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      {!sources.length && failedSources}
       {sources.length ? (
         <Trace className="agentkit-sources">
           <TraceCollapsible>
             <TraceCollapsibleTrigger>
               <TraceLine>
                 <TraceIcon>
-                  <IconBook2 aria-hidden="true" className="agentkit-icon" />
+                  {failures.length ? (
+                    <IconAlertTriangle
+                      aria-hidden="true"
+                      className="agentkit-icon"
+                    />
+                  ) : (
+                    <IconBook2 aria-hidden="true" className="agentkit-icon" />
+                  )}
                 </TraceIcon>
                 <span className="agentkit-disclosure-label">{label}</span>
               </TraceLine>
@@ -2360,24 +2464,33 @@ function AgentWorkSourcesLine({ sources, failures }: AgentWorkSources) {
               >
                 {sources.map((source) => (
                   <li key={source.key} data-kind={source.kind}>
-                    <AgentLink href={source.uri}>
-                      <TraceLine>
-                        <TraceIcon>{workSourceIcon(source.kind)}</TraceIcon>
-                        <span className="agentkit-work-source-verb">
-                          {workSourceVerb(source.kind, labels)}
-                        </span>
-                        <TraceTitle>
-                          {source.kind === "search" ? (
-                            <q>{readableText(source.text)}</q>
+                    <AgentLink href={source.uri} source>
+                      <ConversationActivity
+                        className="agentkit-source-activity"
+                        icon={workSourceIcon(source.kind)}
+                        label={
+                          source.kind === "search" ? (
+                            <>
+                              <span className="agentkit-visually-hidden">
+                                {workSourceVerb(source.kind, labels)}
+                              </span>
+                              <q>{readableText(source.text)}</q>
+                            </>
                           ) : (
-                            readableText(source.text)
-                          )}
-                        </TraceTitle>
-                      </TraceLine>
+                            <>
+                              <span className="agentkit-work-source-verb">
+                                {workSourceVerb(source.kind, labels)}
+                              </span>{" "}
+                              {readableText(source.text)}
+                            </>
+                          )
+                        }
+                      />
                     </AgentLink>
                   </li>
                 ))}
               </ul>
+              {failedSources}
             </TraceCollapsibleContent>
           </TraceCollapsible>
         </Trace>
@@ -2786,6 +2899,7 @@ export const AgentActivityGroup = memo(function AgentActivityGroup({
   messageId,
   foldedReasoningMessageId,
   summarizesTurn = false,
+  showRunDetails = true,
   part,
 }: {
   runId?: RunId | undefined;
@@ -2798,6 +2912,7 @@ export const AgentActivityGroup = memo(function AgentActivityGroup({
   foldedReasoningMessageId?: string | undefined;
   /** This segment is its run's whole turn, so it shows a row with no work. */
   summarizesTurn?: boolean | undefined;
+  showRunDetails?: boolean | undefined;
   /** Only the steps' result cards, or only the work row; both by default. */
   part?: "results" | "row" | undefined;
 }) {
@@ -3236,6 +3351,7 @@ export const AgentActivityGroup = memo(function AgentActivityGroup({
     // it opens only when it can show one of them.
     const selectedModel = selectedRunModel(thread.messages, messageId);
     const hasRunDetails =
+      showRunDetails &&
       runId !== undefined &&
       (loadRunUsage !== undefined ||
         (selectedModel !== undefined && selectedModel !== "auto"));
@@ -3296,6 +3412,7 @@ export const AgentActivityGroup = memo(function AgentActivityGroup({
         ...(tool ? { tool } : {}),
         ...(sourceId ? { sourceId } : {}),
         standalone: Boolean(
+          tool?.name === "call-agent" ||
           (tool && registry.tools?.[tool.name]) ||
           (registry.activities?.[activity.kind] ?? slots.activity),
         ),
@@ -3347,7 +3464,8 @@ export const AgentActivityGroup = memo(function AgentActivityGroup({
   );
   const renderCall = (call: AgentWorkCall) => {
     const ToolRenderer = call.tool
-      ? (registry.tools?.[call.tool.name] ?? slots.tool)
+      ? (registry.tools?.[call.tool.name] ??
+        (call.tool.name === "call-agent" ? undefined : slots.tool))
       : undefined;
     if (call.tool && ToolRenderer) {
       return (
@@ -3371,7 +3489,7 @@ export const AgentActivityGroup = memo(function AgentActivityGroup({
           icon={summaryIcon}
           running={visiblyRunning}
           expandable={hasExpandableActivity}
-          runId={runId}
+          runId={showRunDetails ? runId : undefined}
           messageId={messageId}
           current={
             currentActivity ? (
@@ -3557,6 +3675,14 @@ function AgentWorkObjects({ objects }: { objects: AgentWorkObject[] }) {
             <q key={index} className="agentkit-work-object" data-kind="query">
               {object.text}
             </q>
+          ) : object.kind === "file" || object.kind === "command" ? (
+            <ConversationActivityTarget
+              key={index}
+              className="agentkit-work-object"
+              data-kind={object.kind}
+            >
+              {object.text}
+            </ConversationActivityTarget>
           ) : (
             <span
               key={index}
@@ -3621,6 +3747,7 @@ function AgentWorkGroupRow({
           activity.agentId,
         ]))
       : undefined;
+  const previewObjects = open ? [] : group.objects;
   return (
     <div
       className="agentkit-work-group"
@@ -3669,9 +3796,9 @@ function AgentWorkGroupRow({
           </>
         }
         meta={
-          group.objects.length || reference ? (
+          previewObjects.length || reference ? (
             <span className="agentkit-work-group-meta">
-              <AgentWorkObjects objects={group.objects} />
+              <AgentWorkObjects objects={previewObjects} />
               {reference ? (
                 <ObjectRenderer value={reference} threadId={threadId} />
               ) : null}
@@ -3839,8 +3966,11 @@ function AgentWorkStepItem({
             ))}
             {hiddenGroups ? (
               <li>
-                <button
+                <Button
                   type="button"
+                  size="sm"
+                  variant="ghost"
+                  color="gray"
                   className="agentkit-disclosure-summary agentkit-work-more"
                   onClick={() => {
                     requestGroupFocus();
@@ -3856,7 +3986,7 @@ function AgentWorkStepItem({
                       hiddenGroups.toLocaleString(),
                     )}
                   </span>
-                </button>
+                </Button>
               </li>
             ) : null}
           </ul>
@@ -3920,8 +4050,11 @@ function AgentWorkStepList({
       {head.map(renderStep)}
       {hiddenCount ? (
         <li className="agentkit-work-steps-more">
-          <button
+          <Button
             type="button"
+            size="sm"
+            variant="ghost"
+            color="gray"
             className="agentkit-disclosure-summary agentkit-work-more"
             onClick={() => {
               requestFocus();
@@ -3939,7 +4072,7 @@ function AgentWorkStepList({
                 hiddenCount,
               )}
             </span>
-          </button>
+          </Button>
         </li>
       ) : null}
       {tail.map(renderStep)}
@@ -3994,9 +4127,14 @@ function AgentWorkDisclosure({
   const [failedBefore, failedAfter] = failed.includes("{{summary}}")
     ? failed.split("{{summary}}")
     : ["", ""];
-  const fullLabel = failed ? failed.replace("{{summary}}", () => label) : label;
+  const expandedLive = open && running && !label;
+  const fullLabel = failed
+    ? failed.replace("{{summary}}", () => label)
+    : expandedLive
+      ? labels.working
+      : label;
   const footerHost = useAgentMessageWorkHost(messageId);
-  const summaryLabel = label ? (
+  const summaryLabel = fullLabel ? (
     <span className="agentkit-activities-label">
       {failedBefore || failedAfter ? (
         <>
@@ -4017,7 +4155,7 @@ function AgentWorkDisclosure({
       {...(running === undefined ? {} : { running })}
       expandable={expandable}
       open={open}
-      current={current}
+      current={expandedLive ? undefined : current}
       {...(workedForRowLayout === undefined
         ? {}
         : { layout: workedForRowLayout })}
@@ -4044,7 +4182,7 @@ function AgentWorkDisclosure({
         controls={contentId}
         style={workedForRowSummaryStyle(workedForRowLayout)}
         chevronStyle={workedForRowChevronStyle(workedForRowLayout)}
-        icon={icon}
+        icon={expandedLive ? activityIcon("tool") : icon}
         label={summaryLabel}
       >
         {summaryContent}
@@ -5140,40 +5278,63 @@ export function AgentApprovalPrompt({
             aria-label={request.title}
             onKeyDown={moveChoice}
           >
-            {options.map((option) => (
-              <button
-                key={option.id}
-                type="button"
-                {...optionProps(option.id, selected.includes(option.id))}
-                data-option-id={option.id}
-                data-kind={option.kind}
-                disabled={resolution.pending}
-                onClick={() => toggle(option.id)}
+            {[
+              ...options.map((option) => ({
+                ...option,
+                active: selected.includes(option.id),
+                onSelect: () => toggle(option.id),
+              })),
+              ...(allowOther
+                ? [
+                    {
+                      id: APPROVAL_OTHER_OPTION_ID,
+                      label: labels.approvalOther,
+                      kind: "other",
+                      description: undefined,
+                      active: otherSelected,
+                      onSelect: toggleOther,
+                    },
+                  ]
+                : []),
+            ].map(({ id, label, kind, description, active, onSelect }) => (
+              <Item
+                key={id}
+                variant={active ? "soft" : "outline"}
+                {...optionProps(id, active)}
+                data-option-id={id}
+                data-kind={kind}
+                render={
+                  <button
+                    type="button"
+                    disabled={resolution.pending}
+                    onClick={onSelect}
+                  />
+                }
               >
-                <span>{option.label}</span>
-                {option.description ? (
-                  <small>{option.description}</small>
-                ) : null}
-              </button>
+                <ItemMedia aria-hidden="true" className="text-fg-muted">
+                  {active ? <IconCircleCheck /> : <IconCircle />}
+                </ItemMedia>
+                <ItemContent render={<span />}>
+                  <ItemTitle
+                    render={<span />}
+                    className={kind === "danger" ? "text-fg-danger" : undefined}
+                  >
+                    {label}
+                  </ItemTitle>
+                  {description ? (
+                    <ItemDescription render={<span />}>
+                      {description}
+                    </ItemDescription>
+                  ) : null}
+                </ItemContent>
+              </Item>
             ))}
-            {allowOther ? (
-              <button
-                type="button"
-                {...optionProps(APPROVAL_OTHER_OPTION_ID, otherSelected)}
-                data-option-id={APPROVAL_OTHER_OPTION_ID}
-                data-kind="other"
-                disabled={resolution.pending}
-                onClick={toggleOther}
-              >
-                <span>{labels.approvalOther}</span>
-              </button>
-            ) : null}
           </div>
         ) : null}
         {allowOther && (!choice || otherSelected) ? (
           <TextField
             autoFocus={choice}
-            className="agentkit-approval-input gap-1"
+            className="gap-1"
             label={labels.approvalOther}
             disabled={resolution.pending}
             placeholder={labels.approvalOtherPlaceholder}
@@ -5183,7 +5344,7 @@ export function AgentApprovalPrompt({
         ) : null}
         {request.input ? (
           <TextField
-            className="agentkit-approval-input gap-1"
+            className="gap-1"
             {...(request.input.label === undefined
               ? {}
               : { label: request.input.label })}
@@ -5404,7 +5565,6 @@ export function AgentConnectionRequestCard({
             {labels.connectionNotNow}
           </ActionButton>
           <ActionButton
-            className="agentkit-primary-button"
             intent="primary"
             size="compact"
             disabled={
@@ -5517,11 +5677,7 @@ export function AgentWidgetView({
       data-widget-kind={widget.kind}
       aria-labelledby={widget.title ? titleId : undefined}
     >
-      <Surface
-        className="agentkit-widget shadow-(--agent-kit-control-elevation)"
-        elevation="low"
-        padding="none"
-      >
+      <Surface className="agentkit-widget" elevation="low" padding="compact">
         {widget.title ? <h3 id={titleId}>{widget.title}</h3> : null}
         {typeof widget.data === "string" ? <p>{widget.data}</p> : null}
         {widget.actions?.length ? (
@@ -5681,7 +5837,13 @@ function AgentUserMessageMentionRow({
   );
 }
 
-function AgentUserMessageText({ text }: { text: string }) {
+function AgentUserMessageText({
+  text,
+  guidedAnswers,
+}: {
+  text: string;
+  guidedAnswers?: readonly AgentKitGuidedAnswer[];
+}) {
   const { labels } = useAgentKit();
   const mentionsHost = useContext(AgentUserMessageMentionsContext);
   const [expanded, setExpanded] = useState(false);
@@ -5692,10 +5854,21 @@ function AgentUserMessageText({ text }: { text: string }) {
     () => (mentionsHost ? splitAgentUserMessageMentions(message) : null),
     [mentionsHost, message],
   );
-  const content = useMemo(
-    () => (split ? [split.text] : renderUserMessageText(message)),
-    [message, split],
-  );
+  const content = useMemo(() => {
+    if (guidedAnswers && !split?.mentions.length) {
+      return (
+        <ConversationAnswers {...SESSION_REPLAY_MASK_PROPS}>
+          {guidedAnswers.map(({ question, answer }, index) => (
+            <div key={`${index}:${question}`}>
+              <dt dir="auto">{question}</dt>
+              <dd dir="auto">{renderUserMessageText(answer)}</dd>
+            </div>
+          ))}
+        </ConversationAnswers>
+      );
+    }
+    return split ? split.text : renderUserMessageText(message);
+  }, [guidedAnswers, message, split]);
 
   useLayoutEffect(() => {
     const element = contentRef.current;
@@ -5730,14 +5903,15 @@ function AgentUserMessageText({ text }: { text: string }) {
         </div>
       </div>
       {expandable ? (
-        <button
-          type="button"
+        <ActionButton
+          size="compact"
+          emphasis="ghost"
           className="agentkit-message-expand"
           aria-expanded={expanded}
-          onClick={() => setExpanded((value) => !value)}
+          onPress={() => setExpanded((value) => !value)}
         >
           {expanded ? labels.collapseMessage : labels.expandMessage}
-        </button>
+        </ActionButton>
       ) : null}
     </div>
   );
@@ -6288,23 +6462,27 @@ function AgentRunDetails({
       // A saved run keeps its tool calls on the thread and may keep only
       // their activity events, so all three sources count.
       const toolIds = new Set<string>();
+      const tools: Partial<AgentThreadState["tools"]> = thread.tools;
       for (const tool of Object.values(thread.tools)) {
-        if (tool.runId === runId) toolIds.add(tool.id);
+        if (tool.runId === runId && !wasToolNotExecuted(tool))
+          toolIds.add(tool.id);
       }
       for (const event of agentThreadEventIndex(thread.events).byRun.get(
         runId,
       ) ?? EMPTY_EVENTS) {
         if (event.type === "tool.started" || event.type === "tool.updated") {
-          toolIds.add(event.toolCall.id);
+          const tool = tools[event.toolCall.id] ?? event.toolCall;
+          if (!wasToolNotExecuted(tool)) toolIds.add(tool.id);
         } else if (event.type === "tool.delta") {
-          toolIds.add(event.toolCallId);
+          const tool = tools[event.toolCallId];
+          if (!tool || !wasToolNotExecuted(tool)) toolIds.add(event.toolCallId);
         } else if (
-          (event.type === "activity.started" ||
-            event.type === "activity.updated" ||
-            event.type === "activity.completed") &&
-          (thread.tools[event.activity.id] as AgentToolCall | undefined)
+          event.type === "activity.started" ||
+          event.type === "activity.updated" ||
+          event.type === "activity.completed"
         ) {
-          toolIds.add(event.activity.id);
+          const tool = tools[event.activity.id];
+          if (tool && !wasToolNotExecuted(tool)) toolIds.add(tool.id);
         }
       }
       return {
@@ -6324,11 +6502,9 @@ function AgentRunDetails({
       return {
         key: amountKey,
         value: (
-          <Skeleton
-            className="agentkit-run-details-skeleton h-3 w-12"
-            role="status"
-            aria-label={labels.usageLoading}
-          />
+          <div role="status" aria-label={labels.usageLoading}>
+            <Skeleton className="agentkit-run-details-skeleton h-3 w-12" />
+          </div>
         ),
       };
     }
@@ -6557,7 +6733,7 @@ function MessageActionButton({
           reason ? (
             <>
               {props.label}
-              <span className="block text-muted-foreground">{reason}</span>
+              <span className="block">{reason}</span>
             </>
           ) : (
             props.label
@@ -6834,8 +7010,6 @@ export const AgentMessageActions = memo(function AgentMessageActions({
           <IconCopy aria-hidden="true" />
         )
       }
-      size="compact"
-      className="size-6 rounded-[var(--agent-kit-radius-xs,0.25rem)]"
       // Copies stay enabled while they run: disabling the pressed button drops
       // focus to the page, where Escape can no longer close the toolbar.
       aria-busy={copyAction.pending || undefined}
@@ -6857,8 +7031,6 @@ export const AgentMessageActions = memo(function AgentMessageActions({
         <MessageActionButton
           label={labels.previousBranch}
           icon={<IconChevronLeft aria-hidden="true" />}
-          size="compact"
-          className="size-6 rounded-[var(--agent-kit-radius-xs,0.25rem)]"
           unavailable={branchNavigation.index <= 1}
           busy={branchNavigationAction.pending}
           onPress={() =>
@@ -6880,8 +7052,6 @@ export const AgentMessageActions = memo(function AgentMessageActions({
         <MessageActionButton
           label={labels.nextBranch}
           icon={<IconChevronRight aria-hidden="true" />}
-          size="compact"
-          className="size-6 rounded-[var(--agent-kit-radius-xs,0.25rem)]"
           unavailable={branchNavigation.index >= branchNavigation.count}
           busy={branchNavigationAction.pending}
           onPress={() =>
@@ -6971,10 +7141,9 @@ export const AgentMessageActions = memo(function AgentMessageActions({
                         <IconThumbDown aria-hidden="true" />
                       )
                     }
-                    size="compact"
-                    className="size-6 rounded-[var(--agent-kit-radius-xs,0.25rem)]"
                     data-message-action={`feedback-${value}`}
                     aria-pressed={chosen}
+                    emphasis={chosen ? "solid" : "ghost"}
                     aria-haspopup={toggle ? "dialog" : undefined}
                     aria-expanded={toggle ? open : undefined}
                     aria-controls={toggle && open ? contentId : undefined}
@@ -7017,8 +7186,6 @@ export const AgentMessageActions = memo(function AgentMessageActions({
               <MessageActionButton
                 label={labels.regenerateResponse}
                 icon={<IconRefresh aria-hidden="true" />}
-                size="compact"
-                className="size-6 rounded-[var(--agent-kit-radius-xs,0.25rem)]"
                 data-message-action="retry"
                 busy={regenerateAction.pending}
                 unavailable={position.active || !forkingCapability.enabled}
@@ -7041,8 +7208,6 @@ export const AgentMessageActions = memo(function AgentMessageActions({
               <MessageActionButton
                 label={labels.forkFromHere}
                 icon={<IconArrowFork aria-hidden="true" />}
-                size="compact"
-                className="size-6 rounded-[var(--agent-kit-radius-xs,0.25rem)]"
                 data-message-action="fork"
                 busy={forkAction.pending}
                 unavailable={!forkingCapability.enabled}
@@ -7064,8 +7229,6 @@ export const AgentMessageActions = memo(function AgentMessageActions({
                     <IconId aria-hidden="true" />
                   )
                 }
-                size="compact"
-                className="size-6 rounded-[var(--agent-kit-radius-xs,0.25rem)]"
                 data-message-action="request-id"
                 aria-busy={requestIdAction.pending || undefined}
                 onPress={() => {
@@ -7082,10 +7245,8 @@ export const AgentMessageActions = memo(function AgentMessageActions({
           elementRef={moreToggleRef}
           label={labels.moreMessageActions}
           icon={<IconDots aria-hidden="true" />}
-          size="compact"
-          // Hover is lighter than open, the toolkit's menu-trigger pattern,
-          // so pressing it reads as a change while the pointer is still on it.
-          className="agentkit-message-actions-toggle size-6 rounded-[var(--agent-kit-radius-xs,0.25rem)] hover:bg-accent/60 aria-expanded:bg-accent aria-expanded:text-foreground"
+          className="agentkit-message-actions-toggle"
+          emphasis={moreActionsOpen ? "solid" : "ghost"}
           data-message-actions-toggle=""
           aria-expanded={moreActionsOpen}
           aria-controls={secondaryActionsId}
@@ -7136,13 +7297,14 @@ export const AgentMessageActions = memo(function AgentMessageActions({
               <MessageActionButton
                 label={labels.editMessage}
                 icon={<IconPencil aria-hidden="true" />}
-                size="compact"
-                className="size-6 rounded-[var(--agent-kit-radius-xs,0.25rem)]"
                 unavailable={position.active || !forkingCapability.enabled}
                 {...(forkingCapability.reason === undefined
                   ? {}
                   : { title: forkingCapability.reason })}
                 aria-pressed={editContext.message?.id === message.id}
+                emphasis={
+                  editContext.message?.id === message.id ? "solid" : "ghost"
+                }
                 onPress={() => editContext.setMessage(message)}
               />
             ) : null}
@@ -7241,6 +7403,15 @@ export const AgentMessageView = memo(function AgentMessageView({
     () => stripAgentMessageContext(message),
     [message],
   );
+  const guidedAnswers = useMemo(
+    () =>
+      message.role === "user" && !registry.messageParts?.text
+        ? readAgentKitGuidedAnswers(
+            visibleMessage.metadata?.guidedQuestionAnswers,
+          )
+        : undefined,
+    [message.role, registry.messageParts?.text, visibleMessage],
+  );
   const Supplement = slots.messageSupplement;
   const Actions = slots.messageActions ?? AgentMessageActions;
   const attachedWidgets = attachments.widgets;
@@ -7305,19 +7476,28 @@ export const AgentMessageView = memo(function AgentMessageView({
       item.type === "part" &&
       item.part.type === "text";
     if (isWidget) hasSeenWidget = true;
-    const content = (
-      <AgentMessagePartView
-        value={
-          item.type === "widget"
-            ? { type: "widget", widget: item.widget }
-            : item.part
-        }
-        threadId={threadId}
-        active={message.status === "streaming"}
-        resetKey={`${threadId}:${message.id}:${index}`}
-        userMessage={message.role === "user"}
-      />
-    );
+    const content =
+      guidedAnswers &&
+      item.type === "part" &&
+      item.part === visibleMessage.parts[0] &&
+      item.part.type === "text" ? (
+        <AgentUserMessageText
+          text={item.part.text}
+          guidedAnswers={guidedAnswers}
+        />
+      ) : (
+        <AgentMessagePartView
+          value={
+            item.type === "widget"
+              ? { type: "widget", widget: item.widget }
+              : item.part
+          }
+          threadId={threadId}
+          active={message.status === "streaming"}
+          resetKey={`${threadId}:${message.id}:${index}`}
+          userMessage={message.role === "user"}
+        />
+      );
     if (item.type === "part" && item.part.type === "citation") {
       if (!citationRun.length) citationRunKey = item.key;
       citationRun.push(<Fragment key={item.key}>{content}</Fragment>);
@@ -7336,15 +7516,17 @@ export const AgentMessageView = memo(function AgentMessageView({
     );
   });
   flushCitations();
+  const spoken = isSpokenVoiceReply(message);
   return (
-    <article
+    <ConversationMessage
       className="agentkit-message"
-      data-role={message.role}
+      author={message.role}
       data-message-id={message.id}
+      data-voice-transcript={spoken ? "true" : undefined}
       data-pending={
         message.metadata?.pendingSubmission === true ? "true" : undefined
       }
-      data-editing={editing ? "true" : undefined}
+      editing={editing}
       aria-label={message.role === "user" ? labels.you : labels.assistant}
       aria-busy={message.status === "streaming"}
     >
@@ -7352,7 +7534,10 @@ export const AgentMessageView = memo(function AgentMessageView({
       <h2 className="agentkit-visually-hidden">
         {message.role === "user" ? labels.you : labels.assistant}
       </h2>
-      <div className="agentkit-message-content">
+      <ConversationMessageBody className="agentkit-message-content">
+        {spoken ? (
+          <IconWaveSine aria-hidden="true" className="agentkit-voice-marker" />
+        ) : null}
         {renderedContent}
         {attachedAnnotations.length ? (
           <div className="agentkit-annotations">
@@ -7368,20 +7553,30 @@ export const AgentMessageView = memo(function AgentMessageView({
         {Supplement ? (
           <Supplement value={visibleMessage} threadId={threadId} />
         ) : null}
-      </div>
+      </ConversationMessageBody>
       <Actions
         value={slots.messageActions ? visibleMessage : message}
         threadId={threadId}
       />
-    </article>
+    </ConversationMessage>
   );
 });
 
-function stripAgentMessageContext(message: AgentMessage): AgentMessage {
+export function stripAgentMessageContext(message: AgentMessage): AgentMessage {
   const metadata = stripAgentContextMetadata(message.metadata);
+  const firstPart = message.parts.at(0);
+  const guidedQuestionAnswers =
+    message.role === "user" && firstPart?.type === "text"
+      ? (readAgentKitGuidedAnswers(metadata?.guidedQuestionAnswers) ??
+        readGuidedAnswerText(firstPart.text))
+      : undefined;
   return {
     ...message,
-    ...(metadata ? { metadata } : {}),
+    ...(guidedQuestionAnswers
+      ? { metadata: { ...metadata, guidedQuestionAnswers } }
+      : metadata
+        ? { metadata }
+        : {}),
     parts: message.parts.map((part) =>
       part.type === "text"
         ? { ...part, text: splitAgentKitMessageContext(part.text).message }
@@ -7429,8 +7624,12 @@ export function AgentRunFailure({
       ),
     };
   }, shallowEqualValues);
+  const peerBlocked = isPeerEndpointBlocked(error.code, error.message);
   const canContinue =
-    error.retryable === true && control.canContinueRun && !superseded;
+    !peerBlocked &&
+    error.retryable === true &&
+    control.canContinueRun &&
+    !superseded;
   const continueRun = () => {
     setContinuing(true);
     setContinueFailed(false);
@@ -7439,39 +7638,63 @@ export function AgentRunFailure({
       setContinueFailed(true);
     });
   };
-  // Amber, not red, even when not retryable: a failed run destroys nothing.
   return (
-    <div
+    <Callout
       className="agentkit-run-failure"
-      data-tone="warning"
+      color="warning"
       data-error-code={error.code}
       data-run-id={runId}
       data-thread-id={threadId}
       role={!superseded && latestFailure ? "alert" : undefined}
     >
-      <IconAlertTriangle aria-hidden="true" className="agentkit-icon" />
-      <div className="agentkit-run-failure-copy">
-        <strong>{labels.runFailed}</strong>
-        <span {...SESSION_REPLAY_MASK_PROPS}>{error.message}</span>
-        {canContinue ? (
-          <div className="agentkit-error-actions">
-            <ActionButton
-              emphasis="outline"
-              size="compact"
-              pending={continuing}
-              onPress={continueRun}
-            >
-              {labels.continueRun}
-            </ActionButton>
-          </div>
-        ) : null}
-        {continueFailed && !superseded ? (
-          <span className="agentkit-command-error" role="alert">
-            {labels.continueRunUnavailable}
-          </span>
-        ) : null}
-      </div>
-    </div>
+      <CalloutIcon>
+        <IconAlertTriangle />
+      </CalloutIcon>
+      <CalloutText>
+        <strong>
+          {peerBlocked ? labels.runPeerBlocked : labels.runFailed}
+        </strong>
+      </CalloutText>
+      {peerBlocked ? (
+        <>
+          <CalloutText>{labels.runPeerBlockedHint}</CalloutText>
+          <TraceCollapsible>
+            <TraceCollapsibleTrigger>
+              {labels.runFailureDetails}
+            </TraceCollapsibleTrigger>
+            <TraceCollapsibleContent>
+              <CalloutText
+                {...SESSION_REPLAY_MASK_PROPS}
+                className="break-words"
+              >
+                {typeof error.details === "string" && error.details.trim()
+                  ? error.details
+                  : error.message}
+              </CalloutText>
+            </TraceCollapsibleContent>
+          </TraceCollapsible>
+        </>
+      ) : (
+        <CalloutText {...SESSION_REPLAY_MASK_PROPS}>
+          {error.message}
+        </CalloutText>
+      )}
+      {canContinue ? (
+        <div className="agentkit-run-failure-actions">
+          <ActionButton
+            emphasis="outline"
+            size="compact"
+            pending={continuing}
+            onPress={continueRun}
+          >
+            {labels.continueRun}
+          </ActionButton>
+        </div>
+      ) : null}
+      {continueFailed && !superseded ? (
+        <CalloutText role="alert">{labels.continueRunUnavailable}</CalloutText>
+      ) : null}
+    </Callout>
   );
 }
 
@@ -7498,7 +7721,6 @@ export function AgentConnectionErrorView({
           <ActionButton
             emphasis="outline"
             size="compact"
-            className="h-6 px-2 text-xs"
             pending={recovering}
             onPress={() => void recover().catch(() => undefined)}
           >
@@ -7539,6 +7761,7 @@ export interface AgentKitComposerProps extends Omit<
     | "modelSelectionState"
     | "submissionScopeKey"
     | "onDisabledClick"
+    | "onBeforeSubmit"
     | "onSetupCardClick"
     | "initialText"
     | "initialTextKey"
@@ -7683,6 +7906,7 @@ export function AgentKitComposer({
   modelSelectionState,
   submissionScopeKey,
   onDisabledClick,
+  onBeforeSubmit,
   onSetupCardClick,
   placeholder,
   initialText,
@@ -8046,7 +8270,7 @@ export function AgentKitComposer({
     <div
       role="group"
       aria-labelledby={editingLabelId}
-      className="agentkit-editing-row flex h-6 min-w-0 items-center gap-2 text-xs text-muted-foreground"
+      className="agentkit-editing-row flex min-h-control-md min-w-0 items-center gap-2 text-body-small text-fg-muted"
       data-agentkit-editing-row="true"
     >
       <Tooltip
@@ -8055,7 +8279,7 @@ export function AgentKitComposer({
         trigger={
           <span
             tabIndex={0}
-            className="inline-flex min-w-0 items-center gap-2 rounded-[var(--agent-kit-radius-xs,0.25rem)] outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex min-w-0 items-center gap-2 rounded-control outline-none focus-visible:ring-2 focus-visible:ring-line-focus"
           >
             <IconPencil aria-hidden="true" className="size-4 shrink-0" />
             <span id={editingLabelId} className="truncate">
@@ -8068,7 +8292,7 @@ export function AgentKitComposer({
       <ActionButton
         emphasis="ghost"
         size="compact"
-        className="-me-2 ms-auto h-6 shrink-0 px-2 text-xs"
+        className="-me-2 ms-auto shrink-0"
         onPress={cancelEditing}
       >
         {labels.cancelEditing}
@@ -8443,7 +8667,7 @@ export function AgentKitComposer({
                 : { status: "missing" as const })}
             />
             {storageState === "pending" && (
-              <span role="status" className="text-sm text-foreground">
+              <span role="status" className="text-body text-fg">
                 {composerTranslate("agentChat.common.loading", {
                   defaultValue: "Loading...",
                 })}
@@ -8465,7 +8689,7 @@ export function AgentKitComposer({
         visibleQueuedMessages.length ? (
           <ol
             aria-label={labels.queue}
-            className="space-y-1 px-2 py-1 text-sm text-muted-foreground"
+            className="grid gap-1 text-body text-fg-muted"
           >
             {visibleQueuedMessages.map(({ id, text }) => (
               <li key={id} className="truncate">
@@ -8621,6 +8845,7 @@ export function AgentKitComposer({
             modelSelectionState,
             submissionScopeKey,
             onDisabledClick,
+            onBeforeSubmit,
             onSetupCardClick,
             onConnectProvider,
             onConnectLocalRuntime,
@@ -9199,7 +9424,9 @@ export function AgentKitEmptyState({
       className={`agentkit-empty-state ${className ?? ""}`}
       data-agentkit-empty-state="true"
     >
-      <p className="agentkit-empty-state-greeting">{text}</p>
+      <ConversationGreeting className="agentkit-empty-state-greeting">
+        {text}
+      </ConversationGreeting>
       {children}
     </div>
   );
@@ -9237,7 +9464,6 @@ export function AgentKitChat({
       minute: labels.durationMinuteShort,
       second: labels.durationSecondShort,
     });
-  const controlsAttributes = useAgentKitControlsAttributes();
   const connection = useAgentConnection();
   const loadStatus = useAgentThreadLoadStatus(threadId);
   const uploadsCapability = useAgentCapability("uploads");
@@ -10204,6 +10430,10 @@ export function AgentKitChat({
     rowElementCacheRef.current.set(key, { deps, element });
     return element;
   };
+  const lastWorkSequenceByRun = new Map<RunId, number>();
+  for (const work of runWorkStarts) {
+    lastWorkSequenceByRun.set(work.runId, work.sequence);
+  }
   const renderRunWork = ({
     runId,
     anchor,
@@ -10223,6 +10453,12 @@ export function AgentKitChat({
     summarizesTurn?: boolean | undefined;
     part?: "results" | "row" | undefined;
   }) => {
+    const lastWork = lastWorkSequenceByRun.get(runId);
+    const showRunDetails =
+      lastWork === undefined
+        ? throughSequence === undefined ||
+          lastAssistantMessagesByRun.get(runId)?.id === messageId
+        : sequenceInRange(lastWork, { afterSequence, throughSequence });
     const openKey = `${threadId}:${runId}:${anchor}`;
     const key = `run-work:${openKey}${part === "row" ? ":row" : ""}`;
     const resetKey = `${anchor}:${runRevision(runId)}`;
@@ -10235,6 +10471,7 @@ export function AgentKitChat({
         messageId,
         foldedReasoningMessageId,
         summarizesTurn,
+        showRunDetails,
         part,
       ],
       () =>
@@ -10248,6 +10485,7 @@ export function AgentKitChat({
           messageId,
           foldedReasoningMessageId,
           summarizesTurn,
+          showRunDetails,
           part,
         }),
     );
@@ -10262,6 +10500,7 @@ export function AgentKitChat({
     messageId,
     foldedReasoningMessageId,
     summarizesTurn,
+    showRunDetails,
     part,
   }: {
     key: string;
@@ -10273,6 +10512,7 @@ export function AgentKitChat({
     messageId?: string | undefined;
     foldedReasoningMessageId?: string | undefined;
     summarizesTurn?: boolean | undefined;
+    showRunDetails: boolean;
     part?: "results" | "row" | undefined;
   }) => (
     <AgentKitSurfaceBoundary key={key} surface="activity" resetKey={resetKey}>
@@ -10302,6 +10542,7 @@ export function AgentKitChat({
           messageId={messageId}
           foldedReasoningMessageId={foldedReasoningMessageId}
           summarizesTurn={summarizesTurn}
+          showRunDetails={showRunDetails}
           part={part}
         />
       </AgentWorkRowOpenContext.Provider>
@@ -10426,12 +10667,33 @@ export function AgentKitChat({
   ] as const;
   const displayMessageCache = displayMessageCacheRef.current;
   const visibleMessageIds = new Set<string>();
-  const displayMessageFor = (message: AgentMessage): AgentMessage => {
+  const displayedAskTools = useMemo(() => {
+    const calls = new Map<RunId, AgentToolCall[]>();
+    for (const tool of Object.values(thread.tools)) {
+      if (
+        tool.name !== "ask-question" ||
+        tool.status !== "completed" ||
+        !tool.runId
+      )
+        continue;
+      const existing = calls.get(tool.runId);
+      if (existing) existing.push(tool);
+      else calls.set(tool.runId, [tool]);
+    }
+    return calls;
+  }, [thread.tools]);
+  const displayMessageFor = (
+    message: AgentMessage,
+    askTools?: readonly AgentToolCall[],
+  ): AgentMessage => {
     visibleMessageIds.add(message.id);
     const cached = displayMessageCache.get(message.id);
+    const renderers = askTools
+      ? [...displayRenderers, ...askTools]
+      : displayRenderers;
     if (
       cached?.source === message &&
-      shallowEqualArrays(cached.renderers, displayRenderers)
+      shallowEqualArrays(cached.renderers, renderers)
     ) {
       return cached.value;
     }
@@ -10450,12 +10712,33 @@ export function AgentKitChat({
             ),
           }
         : message;
+    const firstPart = message.parts.at(0);
+    const previousAnswers =
+      message.role === "user" &&
+      askTools &&
+      firstPart?.type === "text" &&
+      !readAgentKitGuidedAnswers(message.metadata?.guidedQuestionAnswers)
+        ? readGuidedAnswerText(firstPart.text)
+        : undefined;
+    const messageWithLabels =
+      previousAnswers && askTools
+        ? {
+            ...displayMessage,
+            metadata: {
+              ...message.metadata,
+              guidedQuestionAnswers: restoreGuidedAnswerLabels(
+                previousAnswers,
+                askTools,
+              ),
+            },
+          }
+        : displayMessage;
     const value = messageRenderer
-      ? stripAgentMessageContext(displayMessage)
-      : displayMessage;
+      ? stripAgentMessageContext(messageWithLabels)
+      : messageWithLabels;
     displayMessageCache.set(message.id, {
       source: message,
-      renderers: displayRenderers,
+      renderers,
       value,
     });
     return value;
@@ -10465,11 +10748,18 @@ export function AgentKitChat({
     RunId,
     { id: string; sequence: number }
   >();
+  let lastReplyRun: RunId | undefined;
   for (const [messageIndex, message] of thread.messages.entries()) {
     for (const runId of tailsBeforeMessage.get(messageIndex) ?? []) {
       transcriptItems.push(...renderRunTail(runId));
     }
     const runId = messageRunIds.get(message.id);
+    const askTools =
+      message.role === "user" && lastReplyRun
+        ? displayedAskTools.get(lastReplyRun)
+        : undefined;
+    if (message.role === "assistant") lastReplyRun = runId;
+    else if (message.role === "user") lastReplyRun = undefined;
     const steerSequence = steerSequences.get(message.id);
     if (runId && steerSequence !== undefined) {
       const previous = previousSegmentEndByRun.get(runId);
@@ -10534,7 +10824,7 @@ export function AgentKitChat({
         }),
       );
     }
-    const messageValue = displayMessageFor(message);
+    const messageValue = displayMessageFor(message, askTools);
     const standaloneReasoning =
       !foldsReasoning &&
       !groupedReasoningMessageIds.has(message.id) &&
@@ -10571,7 +10861,14 @@ export function AgentKitChat({
           }
           running={active}
           expandable={standaloneReasoning}
-          runId={runId}
+          runId={
+            runId &&
+            !rendersRunWork &&
+            !lastWorkSequenceByRun.has(runId) &&
+            lastAssistantMessagesByRun.get(runId)?.id === message.id
+              ? runId
+              : undefined
+          }
           messageId={rendersRunWork ? undefined : message.id}
         >
           {standaloneReasoning ? (
@@ -10761,12 +11058,11 @@ export function AgentKitChat({
           <AgentKitTranscriptFollowContext.Provider
             value={followTranscriptOnSubmit}
           >
-            <section
+            <Conversation
               // The transcript region already carries the conversation label; a
               // second landmark with the same name is ambiguous to screen readers.
               aria-label={typeof title === "string" ? title : undefined}
               className={`agentkit-chat ${className ?? ""}`}
-              {...controlsAttributes}
               data-empty={showEmptyState}
               data-has-header={hasHeader}
               data-empty-composer-placement={
@@ -10794,17 +11090,13 @@ export function AgentKitChat({
                       data-has-title={showTitle}
                     >
                       {showTitle ? (
-                        <div className="agentkit-chat-title">{title}</div>
+                        <ConversationTitle className="agentkit-chat-title">
+                          {title}
+                        </ConversationTitle>
                       ) : null}
                       {toolbar ? (
                         <AgentKitRegionSlot slot={Toolbar} threadId={threadId}>
-                          <div
-                            // Host buttons carry the primitive's own radius
-                            // utility, which beats layered CSS.
-                            className="agentkit-chat-toolbar [&_:is(button,[role=button])]:rounded-[var(--agentkit-radius-xs)]"
-                          >
-                            {toolbar}
-                          </div>
+                          <div className="agentkit-chat-toolbar">{toolbar}</div>
                         </AgentKitRegionSlot>
                       ) : null}
                     </header>
@@ -10971,8 +11263,9 @@ export function AgentKitChat({
                 <IconButton
                   label={labels.scrollToBottom}
                   icon={<IconArrowDown aria-hidden="true" />}
-                  size="compact"
-                  className="rounded-[var(--agent-kit-radius-sm,0.5rem)] border border-[color:var(--agentkit-border)] bg-(--agentkit-surface) text-[color:var(--agentkit-text)] shadow-(--agent-kit-overlay-elevation) hover:bg-(--agentkit-subtle) hover:text-[color:var(--agentkit-text)]"
+                  size="default"
+                  emphasis="outline"
+                  className="bg-surface-raised shadow-(--agent-kit-overlay-elevation) hover:bg-fill-hover"
                   onPress={(event) => {
                     returnTranscriptToBottom();
                     // The control goes inert at the bottom, which would drop
@@ -11002,7 +11295,7 @@ export function AgentKitChat({
                   </AgentKitSurfaceBoundary>
                 </footer>
               ) : null}
-            </section>
+            </Conversation>
           </AgentKitTranscriptFollowContext.Provider>
         </AgentMessageWorkHostsContext.Provider>
       </AgentMessageEditContext.Provider>

@@ -179,6 +179,7 @@ export function renderLeftSidebar({
     selectPage,
     handleAddPage,
     handleRenamePage,
+    handleReorderPages,
     handleDeletePage,
   } = editorGenerationAndAccess;
   const { handleTokensApplied } = editorFilesAndSaving;
@@ -252,6 +253,7 @@ export function renderLeftSidebar({
                         color="gray"
                         className="shrink-0"
                         aria-label={t("designEditor.columnHead.search")}
+                        aria-haspopup="dialog"
                         data-design-column-head-search
                         onClick={openCommandMenu}
                       />
@@ -335,6 +337,9 @@ export function renderLeftSidebar({
                     canEditDesign
                       ? (pageId, name) => void handleRenamePage(pageId, name)
                       : undefined
+                  }
+                  onReorderPages={
+                    canEditDesign ? handleReorderPages : undefined
                   }
                   onDeletePage={
                     canEditDesign

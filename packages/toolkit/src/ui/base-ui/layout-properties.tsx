@@ -12,10 +12,12 @@ import {
 import * as React from "react";
 
 import {
+  evaluateScrubExpression,
   formatScrubValue,
   getScrubStepFromEvent,
   normalizeScrubNumber,
-  parseScrubExpression,
+  parseScrubRelativeExpression,
+  type ScrubExpressionOptions,
 } from "../../design-tweaks/scrub-input-utils.js";
 import { isComposingKey } from "../is-composing-key.js";
 import {
@@ -31,6 +33,7 @@ import {
 } from "./grid-size-picker.js";
 import { InputSlot } from "./input.js";
 import { InspectorField, InspectorGrid } from "./inspector.js";
+import { Inline } from "./layout.js";
 import {
   NumberField,
   NumberFieldDecrement,
@@ -41,7 +44,23 @@ import {
 import { observeFieldsetDisabled } from "./observe-fieldset-disabled.js";
 import { SegmentedControl, SegmentedControlItem } from "./segmented-control.js";
 import { activeElementInRoot } from "./surface-target.js";
+import { Text } from "./text.js";
 import { Toggle } from "./toggle.js";
+
+/** Evaluate a mixed edit against one original value. Reject the edit if any result is null. */
+export function evaluateRelativeEdit(
+  expression: string,
+  original: number,
+  options: ScrubExpressionOptions = {},
+  mixedLabel?: string,
+) {
+  return parseScrubRelativeExpression(
+    expression,
+    original,
+    { ...options, roundTies: "away" },
+    mixedLabel,
+  );
+}
 
 export type PropertyEdit<T> =
   | {
@@ -117,6 +136,8 @@ export interface PropertyNumberProps extends Pick<
   textValue?: string | undefined;
   /** Reads the typed text before it is parsed as a number; with `expressions` only. */
   onTextCommit?: (text: string) => PropertyTextCommit;
+  /** Reports rejected math on blur or Enter. Supply a localized `error` to explain it. */
+  onInvalidExpression?: (text: string) => void;
   /** Called with the text in the field after each keystroke. */
   onDraftChange?: (text: string) => void;
   /** Runs before the field's own keys; call `preventDefault` to skip them. */
@@ -152,6 +173,7 @@ export function PropertyNumber({
   onRelativeEdit,
   textValue,
   onTextCommit,
+  onInvalidExpression,
   onDraftChange,
   onKeyDown,
   inputProps,
@@ -281,83 +303,79 @@ export function PropertyNumber({
         ? "keyboard"
         : "commit";
   }
-  function commitText() {
-    if (!math || draft === null) return;
-    const text = draft;
-    typing.current = false;
-    setDraft(null);
-    if (text === currentText) return;
-    if (onTextCommit) {
-      const result = onTextCommit(text);
+  function applyText(delta?: number, altKey = false) {
+    if (!math) return;
+    const keyboard = delta !== undefined;
+    if (draft === null && !keyboard) return;
+    const text = draft ?? held;
+    const hasDraft = draft !== null && draft !== currentText;
+    function clearDraft() {
+      typing.current = false;
+      setDraft(null);
+    }
+    if (!keyboard && !hasDraft) return clearDraft();
+    if (hasDraft && onTextCommit && !keyboard) {
+      clearDraft();
+      const result = onTextCommit(draft);
       if (result.accepted) setHeld(result.displayValue);
       return;
     }
-    const relative = RELATIVE_PATTERN.exec(text);
-    const operators = expressions?.relativeOperators ?? "+-*/";
-    const [, operator, operand] = relative ?? [];
-    if (operator && operand && operators.includes(operator)) {
-      if (value === null) {
-        if (onRelativeEdit && parseScrubExpression(operand, 0, math)) {
-          onRelativeEdit({ expression: `Mixed${operator}${operand}` });
-          return;
-        }
-      } else {
-        const amount = parseScrubExpression(operand, value, math);
-        if (amount) {
-          const next = normalizeScrubNumber(
-            operator === "+"
-              ? value + amount.value
-              : operator === "-"
-                ? value - amount.value
-                : operator === "*"
-                  ? value * amount.value
-                  : amount.value === 0
-                    ? value
-                    : value / amount.value,
-            math,
-          );
-          if (next !== value) commit(next, "commit", false);
-          else setHeld(show(value));
-          return;
-        }
+    function rejectDraft() {
+      if (!keyboard && draft !== null) {
+        clearDraft();
+        onInvalidExpression?.(draft);
       }
     }
+    const operators = expressions?.relativeOperators ?? "+-*/";
+    const [, operator, operand] = hasDraft
+      ? (RELATIVE_PATTERN.exec(draft) ?? [])
+      : [];
+    const relative =
+      operator &&
+      operators.includes(operator) &&
+      (value !== null || onRelativeEdit)
+        ? `Mixed${operator}${operand}`
+        : null;
     if (value === null && onRelativeEdit) {
-      const mixed = /^(?:\s*Mixed\s*)([+\-*/].*\S)\s*$/i.exec(text);
-      const mixedExpression = mixed?.[1];
-      if (
-        mixedExpression &&
-        parseScrubExpression(mixedExpression.slice(1), 0, math)
-      ) {
-        onRelativeEdit({ expression: `Mixed${mixedExpression.trim()}` });
+      const mixed =
+        relative ??
+        (hasDraft
+          ? draft.trim().replace(/^(?:mixed|x)\s*(?=[-+*/])/i, "Mixed")
+          : "Mixed");
+      if (mixed.startsWith("Mixed")) {
+        if (
+          hasDraft &&
+          (!/^Mixed[-+*/]/.test(mixed) ||
+            /\bx\b/i.test(mixed) ||
+            !evaluateRelativeEdit(mixed, 0, math))
+        )
+          return rejectDraft();
+        clearDraft();
+        onRelativeEdit({
+          expression: keyboard ? `${mixed}+(${delta})` : mixed,
+          ...(keyboard && !hasDraft ? { delta } : {}),
+          ...(altKey ? { altKey: true } : {}),
+        });
         return;
       }
     }
-    const parsed = parseScrubExpression(text, value ?? 0, math);
-    if (parsed && parsed.value !== value) {
-      commit(parsed.value, "commit", false);
-    } else if (parsed) setHeld(parsed.normalized);
+    const expression = relative ? `x${operator}${operand}` : text;
+    const start =
+      expression === null
+        ? value
+        : evaluateScrubExpression(expression, value, math.unit);
+    if (start === null || !Number.isFinite(start + (delta ?? 0)))
+      return rejectDraft();
+    clearDraft();
+    const next = normalizeScrubNumber(start + (delta ?? 0), math);
+    const previous = keyboard && !hasDraft ? start : value;
+    if (next !== previous)
+      commit(next, keyboard ? "keyboard" : "commit", altKey);
+    else setHeld(show(next));
   }
-  function nudge(delta: number, altKey: boolean) {
-    if (!math) return;
-    if (value === null) {
-      onRelativeEdit?.({
-        expression: `Mixed+(${delta})`,
-        delta,
-        ...(altKey ? { altKey: true } : {}),
-      });
-      return;
-    }
-    const shown = draft ?? held;
-    const typed =
-      shown === null ? null : parseScrubExpression(shown, value, math);
-    const next = normalizeScrubNumber((typed?.value ?? value) + delta, math);
-    setDraft(null);
-    typing.current = false;
-    commit(next, "keyboard", altKey);
-  }
-  if (apiRef) {
-    apiRef.current = {
+  React.useImperativeHandle(
+    apiRef,
+    () => ({
       resetDraft: () => {
         setDraft(null);
         setHeld(null);
@@ -365,8 +383,9 @@ export function PropertyNumber({
       },
       focus: () => input.current?.focus(),
       blur: () => input.current?.blur(),
-    };
-  }
+    }),
+    [],
+  );
   const baseStep = typeof props.step === "number" ? props.step : 1;
   const field = (
     <NumberField
@@ -383,9 +402,15 @@ export function PropertyNumber({
       id={props.id ?? fieldId}
       ref={input}
       aria-label={label}
-      aria-invalid={error ? true : undefined}
-      aria-describedby={error ? messageId : undefined}
       {...inputProps}
+      aria-invalid={error ? true : inputProps?.["aria-invalid"]}
+      aria-describedby={
+        error && !bare
+          ? [inputProps?.["aria-describedby"], messageId]
+              .filter(Boolean)
+              .join(" ")
+          : inputProps?.["aria-describedby"]
+      }
       value={scrubbed ?? value}
       placeholder={placeholder}
       onFocus={(event) => {
@@ -407,6 +432,7 @@ export function PropertyNumber({
       onChange={(event) => {
         if (!math) return;
         event.preventBaseUIHandler();
+        typing.current = true;
         setDraft(event.target.value);
         onDraftChange?.(event.target.value);
       }}
@@ -449,7 +475,12 @@ export function PropertyNumber({
       onKeyDown={(event) => {
         onKeyDown?.(event);
         if (math) event.preventBaseUIHandler();
-        if (event.defaultPrevented || isComposingKey(event)) return;
+        if (
+          event.defaultPrevented ||
+          isComposingKey(event) ||
+          event.currentTarget.matches(":disabled, [readonly]")
+        )
+          return;
         if (
           event.key === "Escape" &&
           (typing.current || pending.current || error)
@@ -466,7 +497,7 @@ export function PropertyNumber({
         ) {
           event.preventDefault();
           const scale = event.metaKey && !event.shiftKey ? 10 : 1;
-          nudge(
+          applyText(
             (event.key === "ArrowUp" ? 1 : -1) *
               getScrubStepFromEvent(event, baseStep) *
               scale,
@@ -474,9 +505,9 @@ export function PropertyNumber({
           );
         }
       }}
-      onBlur={() => {
+      onBlur={(event) => {
         fieldsetObserver.current?.disconnect();
-        commitText();
+        if (!event.currentTarget.matches(":disabled, [readonly]")) applyText();
         queueMicrotask(() => {
           if (
             (pending.current || typing.current) &&
@@ -515,9 +546,9 @@ export function PropertyNumber({
     <InspectorField>
       {field}
       {error !== undefined && (
-        <span id={messageId} role="alert" className="type-label text-fg-danger">
+        <Text id={messageId} role="alert" textStyle="label" color="danger">
           {error}
-        </span>
+        </Text>
       )}
     </InspectorField>
   );
@@ -700,7 +731,7 @@ export function LayoutDimensions({
       ))}
       {children ?? (
         <Toggle
-          className="justify-self-center"
+          style={{ justifySelf: "center" }}
           color="gray"
           aria-label={labels.lock ?? "Lock aspect ratio"}
           title={labels.lock ?? "Lock aspect ratio"}
@@ -811,14 +842,14 @@ export function AutoLayoutControls({
           </span>
           {value.mode === "grid" ? (
             <GridSizePicker
-              className="justify-self-start"
+              style={{ justifySelf: "start" }}
               {...(gridLabels && { labels: gridLabels })}
               value={value.grid}
               onValueChange={(grid) => commit({ grid })}
             />
           ) : (
             <AlignmentPicker
-              className="justify-self-start"
+              style={{ justifySelf: "start" }}
               aria-label={labels.matrix ?? "Frame alignment"}
               {...(getCellLabel && { getCellLabel })}
               direction={value.mode}
@@ -851,7 +882,7 @@ export function AutoLayoutControls({
         </InspectorField>
         {value.mode !== "grid" && (
           <Toggle
-            className="justify-self-center"
+            style={{ justifySelf: "center" }}
             aria-label={labels.wrap ?? "Wrap"}
             title={labels.wrap ?? "Wrap"}
             pressed={value.wrap}
@@ -866,13 +897,13 @@ export function AutoLayoutControls({
         {spacing("paddingX", "Horizontal padding", <IconArrowsHorizontal />)}
         {spacing("paddingY", "Vertical padding", <IconArrowsVertical />)}
       </InspectorGrid>
-      <label className="flex items-center gap-2 text-xs">
+      <Inline render={<Text as="label" textStyle="body-small" />} gap={2}>
         <Checkbox
           checked={value.clip}
           onCheckedChange={(clip) => commit({ clip })}
         />
         {labels.clip ?? "Clip content"}
-      </label>
+      </Inline>
     </>
   );
 }

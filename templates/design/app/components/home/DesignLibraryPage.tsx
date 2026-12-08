@@ -44,7 +44,6 @@ import {
 } from "@/lib/design-library-prefs";
 import { warmDesignOpen } from "@/lib/design-open-prefetch";
 
-import { DesignFileMenu } from "./DesignFileMenu";
 import { DesignLibraryControls } from "./DesignLibraryControls";
 import {
   DesignLibraryItems,
@@ -231,16 +230,12 @@ export function DesignLibraryPage({ archived }: { archived: boolean }) {
           onOpen={(id) => void navigate(`/design/${id}`)}
           onIntent={warmDesignOpen}
           presence={presence.data?.presence}
-          renderMenu={(targets) => (
-            <DesignFileMenu
-              targets={targets}
-              archived={archived}
-              onOpen={(id) => void navigate(`/design/${id}`)}
-              onArchive={archiveSelected}
-              onRestore={restoreSelected}
-              onDelete={setDeleteIds}
-            />
-          )}
+          actions={{
+            archived,
+            onArchive: archiveSelected,
+            onRestore: restoreSelected,
+            onDelete: setDeleteIds,
+          }}
         />
       )}
       {totalPages > 1 ? (

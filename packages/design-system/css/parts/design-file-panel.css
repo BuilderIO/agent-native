@@ -74,7 +74,7 @@
     border: 0;
     padding: 0;
     font: inherit;
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
     min-block-size: var(--control-height-3);
   }
@@ -117,13 +117,19 @@
     overflow-y: auto;
   }
   .design-file-panel-page {
+    margin-inline: var(--space-1);
+    border-radius: var(--radius-3);
     display: flex;
     align-items: center;
     gap: var(--space-2);
     min-block-size: var(--layer-tree-row-height, var(--control-height-4));
     color: inherit;
     background: transparent;
-    padding: 0 var(--design-file-panel-inset, var(--space-4));
+    padding: 0
+      max(
+        0px,
+        calc(var(--design-file-panel-inset, var(--space-4)) - var(--space-1))
+      );
     border: 0;
     font: inherit;
     text-align: start;
@@ -132,8 +138,34 @@
   .design-file-panel-page:hover {
     background: var(--fill-hover);
   }
+  .design-file-panel-page[data-drop] {
+    position: relative;
+  }
+  .design-file-panel-page[data-drop="inside"] {
+    outline: var(--focus-ring-width) solid var(--line-focus);
+    outline-offset: calc(-1 * var(--focus-ring-width));
+  }
+  .design-file-panel-page[data-drop]:not([data-drop="inside"])::after {
+    content: "";
+    position: absolute;
+    inset-inline: var(--space-1);
+    border-block-start: var(--focus-ring-width) solid var(--line-focus);
+    pointer-events: none;
+  }
+  .design-file-panel-page[data-drop="before"]::after {
+    inset-block-start: 0;
+  }
+  .design-file-panel-page[data-drop="after"]::after {
+    inset-block-end: 0;
+  }
   .design-file-panel-page[aria-current]:not([aria-current="false"]) {
-    background: var(--brand-a4);
+    color: var(--fg-default);
+    font-weight: var(--font-weight-strong);
+    background: var(--brand-a3);
+  }
+  .design-file-panel-page[aria-current]:not([aria-current="false"])
+    .design-file-panel-page-icon {
+    color: var(--fg-brand);
   }
   .design-file-panel-page-icon {
     flex: none;
@@ -184,6 +216,9 @@
     outline-offset: calc(-1 * var(--focus-ring-width));
   }
   @media (forced-colors: active) {
+    .design-file-panel-page[data-drop]::after {
+      border-color: Highlight;
+    }
     .design-file-panel-page[aria-current]:not([aria-current="false"]) {
       outline: 1px solid Highlight;
       outline-offset: -1px;

@@ -1648,6 +1648,8 @@ const comments = {
   suggestionRemoveText: "Remover “{{text}}”",
   suggestionAddParagraph: "Adicionar parágrafo “{{text}}”",
   suggestionRemoveParagraph: "Remover parágrafo “{{text}}”",
+  suggestionFormat: "Formatar “{{text}}”: {{formats}}",
+  suggestionRemoveFormat: "Remover formatação de “{{text}}”: {{formats}}",
   suggestionDetails: "Detalhes da sugestão",
   proposalEditCount_one: "{{count}} edição",
   proposalEditCount_many: "{{count}} edições",

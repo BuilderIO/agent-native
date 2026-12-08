@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { useEffect } from "react";
+import { createRef, useEffect } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { Button, type ButtonProps, IconButton } from "./button.js";
+import { Dialog, DialogTrigger } from "./dialog.js";
 
 afterEach(cleanup);
 
@@ -39,6 +40,58 @@ describe("Button label", () => {
 });
 
 describe("Button part", () => {
+  it.each([Button, IconButton])(
+    "distinguishes loading from disabled while a composed trigger keeps both refs and can veto opening",
+    (Control) => {
+      const trigger = createRef<HTMLButtonElement>();
+      const button = createRef<HTMLButtonElement>();
+      const open = vi.fn();
+      const view = (loading: boolean, disabled: boolean, veto = true) => (
+        <Dialog open={false} onOpenChange={open}>
+          <DialogTrigger
+            ref={trigger}
+            render={
+              <Control
+                ref={button}
+                loading={loading}
+                disabled={disabled}
+                className={(state) => (state.loading ? "working" : "idle")}
+                style={(state) => ({ opacity: state.loading ? 0.75 : 1 })}
+                render={(props, state) => (
+                  <button {...props} data-busy={state.loading} />
+                )}
+                onClick={(event) => {
+                  if (veto) event.preventBaseUIHandler();
+                }}
+              />
+            }
+          >
+            Save
+          </DialogTrigger>
+        </Dialog>
+      );
+      const { rerender } = render(view(true, false));
+      const element = screen.getByRole("button", { name: "Save" });
+      expect(trigger.current).toBe(element);
+      expect(button.current).toBe(element);
+      expect(element.classList.contains("working")).toBe(true);
+      expect(element.style.opacity).toBe("0.75");
+      expect(element.dataset.busy).toBe("true");
+      expect(element).toHaveProperty("disabled", true);
+      rerender(view(false, true));
+      expect(element.dataset.busy).toBe("false");
+      expect(element.classList.contains("idle")).toBe(true);
+      expect(element).toHaveProperty("disabled", true);
+      rerender(view(false, false));
+      expect(element).toHaveProperty("disabled", false);
+      fireEvent.click(element);
+      expect(open).not.toHaveBeenCalled();
+      rerender(view(false, false, false));
+      fireEvent.click(element);
+      expect(open).toHaveBeenCalledExactlyOnceWith(true, expect.anything());
+    },
+  );
+
   it("writes its variant, solid by default, inheriting its color", () => {
     render(<Button>Save</Button>);
     const button = screen.getByRole("button", { name: "Save" });

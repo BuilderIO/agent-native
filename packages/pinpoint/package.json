@@ -63,7 +63,7 @@
     "bippy": "^0.5.32",
     "element-source": "^0.0.3",
     "solid-js": "^1.9.10",
-    "zod": "^4.3.6"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@agent-native/core": "workspace:*",

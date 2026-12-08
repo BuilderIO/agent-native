@@ -1590,6 +1590,8 @@ const comments = {
   suggestionRemoveText: "إزالة «{{text}}»",
   suggestionAddParagraph: "إضافة فقرة «{{text}}»",
   suggestionRemoveParagraph: "إزالة فقرة «{{text}}»",
+  suggestionFormat: "تنسيق «{{text}}»: {{formats}}",
+  suggestionRemoveFormat: "إزالة التنسيق من «{{text}}»: {{formats}}",
   suggestionDetails: "تفاصيل الاقتراح",
   proposalEditCount_zero: "{{count}} تعديلات",
   proposalEditCount_one: "{{count}} تعديل",

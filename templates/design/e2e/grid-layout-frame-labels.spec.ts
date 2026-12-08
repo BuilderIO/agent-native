@@ -34,6 +34,12 @@ test("picking Grid on a frame of absolute children saves a 2-column grid, flows 
 
   // oracle-change: the Flow chooser only appears after Add auto layout, and Grid is a toggle button inside it.
   await app.page.getByRole("button", { name: "Add auto layout" }).click();
+  await expect(app.node("gf-frame")).toHaveCSS("display", "flex");
+  const rowOrder = ["gf-a", "gf-c", "gf-b", "gf-nested"];
+  await app.settled();
+  expect(childrenOf(await app.savedNodes(id), "gf-frame")).toStrictEqual(
+    rowOrder,
+  );
   await app.page.getByRole("button", { name: "Grid", exact: true }).click();
 
   await expect(app.node("gf-frame")).toHaveCSS("display", "grid");
@@ -52,12 +58,8 @@ test("picking Grid on a frame of absolute children saves a 2-column grid, flows 
     "grid-template-rows": "repeat(1, max-content)",
     "grid-auto-flow": "row",
   });
-  expect(childrenOf(after, "gf-frame")).toStrictEqual([
-    "gf-a",
-    "gf-b",
-    "gf-c",
-    "gf-nested",
-  ]);
+  // oracle-change: Grid preserves the auto-layout row sorted by original left edges (16, 28, 210, 260).
+  expect(childrenOf(after, "gf-frame")).toStrictEqual(rowOrder);
   for (const rect of ["gf-a", "gf-b", "gf-c"]) {
     expect(styleOf(after.get(rect)), rect).toEqual({
       width: "120px",
@@ -86,27 +88,29 @@ test("picking Grid on a frame of absolute children saves a 2-column grid, flows 
     "gf-nested",
   ]);
 
+  // oracle-change: the row insets, 161px columns and 62px gap move the cells within the unchanged frame.
+  expect(await app.designRect("gf-frame")).toEqual(frame);
   expect(await app.designRect("gf-a")).toEqual({
-    x: 80,
-    y: 140,
+    x: 96,
+    y: 152,
     width: 120,
     height: 80,
   });
   expect(await app.designRect("gf-b")).toEqual({
-    x: 320,
-    y: 140,
+    x: 96,
+    y: 294,
     width: 120,
     height: 80,
   });
   expect(await app.designRect("gf-c")).toEqual({
-    x: 80,
-    y: 220,
+    x: 319,
+    y: 152,
     width: 120,
     height: 80,
   });
   expect(await app.designRect("gf-nested")).toEqual({
-    x: 320,
-    y: 220,
+    x: 319,
+    y: 294,
     width: 140,
     height: 100,
   });

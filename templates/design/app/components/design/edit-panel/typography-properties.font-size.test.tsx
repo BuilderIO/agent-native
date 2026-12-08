@@ -61,13 +61,16 @@ function textElement(fontSize: string): ElementInfo {
   };
 }
 
-function renderTypography(fontSize: string) {
+function renderTypography(
+  fontSize: string,
+  content: Pick<ElementInfo, "textContent" | "htmlContent"> = {},
+) {
   const onStyleChange = vi.fn<StyleChangeHandler>();
   act(() =>
     root.render(
       <TooltipProvider>
         <TypographyProperties
-          element={textElement(fontSize)}
+          element={{ ...textElement(fontSize), ...content }}
           onStyleChange={onStyleChange}
         />
       </TooltipProvider>,
@@ -300,4 +303,64 @@ describe("Text resize mode on several layers", () => {
       expect(onStylesChange.mock.calls[0]?.[0]).toEqual(expected);
     },
   );
+});
+
+describe("Typography details", () => {
+  it("switches named panels from the keyboard and keeps the active panel when reopened", async () => {
+    const { onStyleChange } = renderTypography("18px", {
+      textContent: "Forms inMotion",
+      htmlContent: "Forms in<br><em>Motion</em>",
+    });
+    function control(selector: string) {
+      const node = document.querySelector<HTMLElement>(selector);
+      if (!node) throw new Error(`Missing typography control: ${selector}`);
+      return node;
+    }
+    const trigger = control('[aria-label="editPanel.typographyDetails.label"]');
+    await act(async () => trigger.click());
+    const list = control(
+      '[role="tablist"][aria-label="editPanel.typographyDetails.label"]',
+    );
+    const basics = control('[role="tab"][aria-selected="true"]');
+    expect(list.contains(basics)).toBe(true);
+    expect(basics.textContent).toBe("editPanel.typographyDetails.basicsTab");
+    const panel = () => control('[role="tabpanel"]:not([hidden])');
+    expect(panel().getAttribute("aria-labelledby")).toBe(basics.id);
+    expect(control('[role="dialog"]').textContent).toContain("Forms in Motion");
+    const truncation = control(
+      '[role="tabpanel"]:not([hidden]) input[type="checkbox"]',
+    );
+    expect(control(`label[for="${truncation.id}"]`).textContent).toBe(
+      "editPanel.typographyDetails.truncateText",
+    );
+    const key = (node: HTMLElement, key: string) =>
+      act(async () => {
+        node.dispatchEvent(
+          new KeyboardEvent("keydown", {
+            key,
+            bubbles: true,
+            cancelable: true,
+          }),
+        );
+      });
+    act(() => basics.focus());
+    await key(basics, "ArrowRight");
+    const details = control('[role="tab"][aria-selected="true"]');
+    expect(document.activeElement).toBe(details);
+    expect(details.textContent).toBe("editPanel.typographyDetails.detailsTab");
+    expect(panel().getAttribute("aria-labelledby")).toBe(details.id);
+    expect(panel().textContent).toContain(
+      "editPanel.typographyDetails.caseLabel",
+    );
+    expect(onStyleChange).not.toHaveBeenCalled();
+    const uppercase = control('[aria-label="editPanel.textCases.uppercase"]');
+    act(() => uppercase.click());
+    expect(onStyleChange.mock.calls).toEqual([["textTransform", "uppercase"]]);
+    await act(async () => trigger.click());
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    await act(async () => trigger.click());
+    expect(control('[role="tab"][aria-selected="true"]').textContent).toBe(
+      "editPanel.typographyDetails.detailsTab",
+    );
+  });
 });

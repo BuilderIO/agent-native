@@ -418,10 +418,10 @@ describe("Design template library", () => {
       "viewer,editor,admin",
     );
     expect(share()?.getAttribute("data-opened")).toBe("false");
-    await click(get("menuitem", "designEditor.share"));
+    await click(get("menuitem", "designEditor.share…"));
     expect(share()?.getAttribute("data-opened")).toBe("true");
     await openMenu();
-    await click(get("menuitem", "home.delete"));
+    await click(get("menuitem", "home.delete…"));
     expect(get("alertdialog")).toBeTruthy();
     await click(get("button", "home.cancel"));
     expect(mocks.remove).not.toHaveBeenCalled();

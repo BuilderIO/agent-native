@@ -15,7 +15,6 @@
 
   --agent-kit-panel-font-family: var(--font-family-sans);
   --agent-kit-composer-toolbar-control-gap-narrow: var(--space-1);
-  --segmented-control-selected-fill: var(--surface-raised);
   --review-composer-focus: var(--line-focus);
 
   --canvas-accent: var(--fill-brand);
@@ -217,4 +216,96 @@ svg[data-design-icon] {
   border-radius: var(--shape-panel);
   background: var(--surface-raised);
   box-shadow: var(--shadow-4);
+}
+
+.design-command-menu {
+  max-width: min(42.125rem, 100vw - 2 * var(--space-3));
+  overflow: hidden;
+  border-color: var(--line-default);
+  border-radius: var(--shape-dialog);
+  box-shadow: var(--shadow-4);
+
+  [cmdk-root] {
+    color: var(--fg-default);
+    background: var(--surface-raised);
+  }
+
+  [cmdk-input-wrapper] {
+    padding-inline: var(--space-4);
+    border-color: var(--line-default);
+  }
+
+  [cmdk-input] {
+    height: var(--design-column-head-height);
+  }
+
+  [cmdk-list] {
+    max-height: min(28rem, 80dvh - var(--design-column-head-height));
+    overscroll-behavior: contain;
+    padding: var(--space-1);
+  }
+
+  [cmdk-item] {
+    min-height: calc(var(--design-row-height) + var(--space-1));
+    gap: var(--space-2);
+    border-radius: var(--shape-control);
+    font-size: var(--font-size-2);
+  }
+
+  [cmdk-item] > svg {
+    flex: none;
+  }
+
+  [cmdk-group-heading],
+  [cmdk-item] > svg,
+  [cmdk-item][aria-disabled="true"] {
+    color: var(--fg-muted);
+    opacity: 1;
+  }
+
+  [cmdk-item][data-selected="true"] {
+    color: var(--fg-on-brand);
+    background: var(--fill-brand);
+  }
+
+  [cmdk-item][data-selected="true"] :is(svg, kbd, span) {
+    color: inherit;
+  }
+
+  [cmdk-item][data-selected="true"] kbd {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px
+      color-mix(in srgb, currentColor 35%, transparent);
+  }
+
+  @media (pointer: coarse), (max-width: 40rem) {
+    [cmdk-input] {
+      font-size: var(--font-size-3);
+    }
+
+    [cmdk-item] {
+      min-height: calc(var(--design-section-height) + var(--space-1));
+    }
+  }
+
+  @media (forced-colors: active) {
+    [cmdk-root],
+    [cmdk-group-heading],
+    [cmdk-input],
+    [cmdk-item],
+    [cmdk-item][data-selected="true"] {
+      color: CanvasText;
+      background: Canvas;
+    }
+
+    [cmdk-item][data-selected="true"],
+    [cmdk-input-wrapper]:focus-within {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+
+    [cmdk-item][aria-disabled="true"] {
+      color: GrayText;
+    }
+  }
 }
