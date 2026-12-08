@@ -122,7 +122,7 @@ export function useBuilderStatus({
   const lastGoodStatusRef = useRef<BuilderStatus | null>(null);
   const requestGenerationRef = useRef(0);
 
-  const fetchStatus = useCallback(async () => {
+  const fetchStatus = useCallback(async (fresh = false) => {
     if (!enabled) return;
     const requestGeneration = ++requestGenerationRef.current;
     const isCurrentRequest = () =>
@@ -136,19 +136,12 @@ export function useBuilderStatus({
     };
 
     try {
-      const res = await fetch(
-        agentNativePath("/_agent-native/connection-status/builder"),
-        {
-          headers: {
-            "x-agent-native-preview-origin": window.location.origin,
-          },
-        },
-      );
-      if (!res.ok) {
-        keepLastGoodStatus(`Builder status unavailable (${res.status})`);
+      const read = await readBuilderStatus(fresh);
+      if (!read.ok) {
+        keepLastGoodStatus(`Builder status unavailable (${read.status})`);
         return;
       }
-      const nextStatus = (await res.json()) as BuilderStatus;
+      const nextStatus = read.status;
       if (!isCurrentRequest()) return;
       lastGoodStatusRef.current = nextStatus;
       setStatus(nextStatus);
@@ -207,7 +200,52 @@ export function useBuilderStatus({
     };
   }, [enabled, fetchStatus]);
 
-  return { status, loading, error, stale, refetch: fetchStatus };
+  const refetch = useCallback(() => fetchStatus(true), [fetchStatus]);
+  return { status, loading, error, stale, refetch };
+}
+
+type BuilderStatusRead =
+  | { ok: true; status: BuilderStatus }
+  | { ok: false; status: number };
+
+let builderStatusGeneration = 0;
+let builderStatusRead:
+  | { generation: number; promise: Promise<BuilderStatusRead> }
+  | undefined;
+if (
+  typeof window !== "undefined" &&
+  typeof window.addEventListener === "function" &&
+  typeof document !== "undefined"
+) {
+  const nextGeneration = () => {
+    builderStatusGeneration += 1;
+  };
+  window.addEventListener("agent-engine:configured-changed", nextGeneration);
+  window.addEventListener("focus", nextGeneration);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") nextGeneration();
+  });
+}
+
+function readBuilderStatus(fresh: boolean): Promise<BuilderStatusRead> {
+  if (fresh) builderStatusGeneration += 1;
+  const shared = builderStatusRead;
+  if (shared?.generation === builderStatusGeneration) return shared.promise;
+  const read = {
+    generation: builderStatusGeneration,
+    promise: fetch(agentNativePath("/_agent-native/connection-status/builder"), {
+      headers: { "x-agent-native-preview-origin": window.location.origin },
+    })
+      .then(async (res): Promise<BuilderStatusRead> => {
+        if (!res.ok) return { ok: false, status: res.status };
+        return { ok: true, status: (await res.json()) as BuilderStatus };
+      })
+      .finally(() => {
+        if (builderStatusRead === read) builderStatusRead = undefined;
+      }),
+  };
+  builderStatusRead = read;
+  return read.promise;
 }
 
 export interface BuilderConnectTransport {

@@ -45,6 +45,19 @@ export async function fetchMcpConnectIdentity(): Promise<McpConnectIdentity> {
   return body;
 }
 
+let sharedIdentity: Promise<McpConnectIdentity> | undefined;
+
+function sharedMcpConnectIdentity(): Promise<McpConnectIdentity> {
+  if (!sharedIdentity) {
+    const request = fetchMcpConnectIdentity();
+    sharedIdentity = request;
+    request.catch(() => {
+      if (sharedIdentity === request) sharedIdentity = undefined;
+    });
+  }
+  return sharedIdentity;
+}
+
 export function useMcpConnectIdentity(): McpConnectIdentityState & {
   retry: () => void;
 } {
@@ -56,7 +69,7 @@ export function useMcpConnectIdentity(): McpConnectIdentityState & {
   useEffect(() => {
     let cancelled = false;
     setState({ status: "loading" });
-    fetchMcpConnectIdentity().then(
+    sharedMcpConnectIdentity().then(
       (identity) => {
         if (!cancelled) setState({ status: "ready", identity });
       },

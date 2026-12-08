@@ -89,7 +89,33 @@ type EngineCatalogResult =
   | { state: "available"; value: EngineCatalog }
   | { state: "unavailable" };
 
-async function fetchEngineCatalog(): Promise<EngineCatalogResult> {
+let engineCatalogGeneration = 0;
+let engineCatalogRequest:
+  | { generation: number; promise: Promise<EngineCatalogResult> }
+  | undefined;
+if (
+  typeof window !== "undefined" &&
+  typeof window.addEventListener === "function"
+) {
+  window.addEventListener("agent-engine:configured-changed", () => {
+    engineCatalogGeneration += 1;
+  });
+}
+
+function fetchEngineCatalog(): Promise<EngineCatalogResult> {
+  const shared = engineCatalogRequest;
+  if (shared?.generation === engineCatalogGeneration) return shared.promise;
+  const request = {
+    generation: engineCatalogGeneration,
+    promise: readEngineCatalog().finally(() => {
+      if (engineCatalogRequest === request) engineCatalogRequest = undefined;
+    }),
+  };
+  engineCatalogRequest = request;
+  return request.promise;
+}
+
+async function readEngineCatalog(): Promise<EngineCatalogResult> {
   try {
     const result = (await callAction(
       "manage-agent-engine" as any,
