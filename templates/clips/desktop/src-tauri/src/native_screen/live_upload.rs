@@ -13,7 +13,7 @@ fn live_upload_retry_backoff_ms(attempt: u32) -> u64 {
 }
 
 // Connection drops, timeouts and 408/425/429/499/5xx retry until the network
-// is back instead of parking the clip for a manual retry.
+// is back while recording, instead of parking the clip for a manual retry.
 fn is_transient_live_upload_error(err: &str) -> bool {
     if err.starts_with("native recording upload failed:") {
         return true;
@@ -25,7 +25,44 @@ fn is_transient_live_upload_error(err: &str) -> bool {
         .split_whitespace()
         .next()
         .and_then(|code| code.trim_end_matches(':').parse::<u16>().ok());
-    matches!(code, Some(408 | 425 | 429 | 499 | 500 | 502 | 503 | 504))
+    matches!(code, Some(408 | 425 | 429 | 499 | 500..=599))
+}
+
+#[derive(Default)]
+struct LiveUploadRetry {
+    attempt: u32,
+    finalizing: bool,
+}
+
+impl LiveUploadRetry {
+    fn backoff_ms(&mut self, err: &str, finalizing: bool) -> Option<u64> {
+        if finalizing && !self.finalizing {
+            self.finalizing = true;
+            self.attempt = 0;
+        }
+        self.attempt += 1;
+        let until_online = !self.finalizing && is_transient_live_upload_error(err);
+        (until_online || self.attempt < LIVE_UPLOAD_CHUNK_ATTEMPTS)
+            .then(|| live_upload_retry_backoff_ms(self.attempt))
+    }
+}
+
+async fn sleep_before_live_upload_retry(
+    ctrl: &LiveUploadCtrl,
+    backoff_ms: u64,
+    finalizing: bool,
+) {
+    let deadline = tokio::time::Instant::now() + Duration::from_millis(backoff_ms);
+    loop {
+        let now = tokio::time::Instant::now();
+        if now >= deadline
+            || ctrl.cancelled.load(Ordering::SeqCst)
+            || (!finalizing && ctrl.finalize.load(Ordering::SeqCst))
+        {
+            return;
+        }
+        tokio::time::sleep((deadline - now).min(Duration::from_millis(LIVE_UPLOAD_POLL_MS))).await;
+    }
 }
 
 pub(super) struct LiveUploadCtrl {
@@ -242,12 +279,11 @@ async fn send_live_upload_post_with_retry(
     } else {
         None
     };
-    let mut attempt: u32 = 0;
+    let mut retry = LiveUploadRetry::default();
     loop {
         if ctrl.cancelled.load(Ordering::SeqCst) {
             return Err("live upload cancelled".into());
         }
-        attempt += 1;
         let result = send_upload_post_with_attempt(
             client,
             &params.server_url,
@@ -276,14 +312,15 @@ async fn send_live_upload_post_with_retry(
             Ok(verification_pending) => return Ok(verification_pending),
             Err(err) => err,
         };
-        if !is_transient_live_upload_error(&err) && attempt >= LIVE_UPLOAD_CHUNK_ATTEMPTS {
+        let finalizing = ctrl.finalize.load(Ordering::SeqCst);
+        let Some(backoff_ms) = retry.backoff_ms(&err, finalizing) else {
             return Err(err);
-        }
-        let backoff_ms = live_upload_retry_backoff_ms(attempt);
+        };
         eprintln!(
-            "[live-upload] {rec}: chunk #{index} attempt {attempt}/{LIVE_UPLOAD_CHUNK_ATTEMPTS} failed: {err}; retrying in {backoff_ms}ms"
+            "[live-upload] {rec}: chunk #{index} attempt {} (finalizing={finalizing}) failed: {err}; retrying in {backoff_ms}ms",
+            retry.attempt
         );
-        tokio::time::sleep(Duration::from_millis(backoff_ms)).await;
+        sleep_before_live_upload_retry(ctrl, backoff_ms, finalizing).await;
         if ctrl.cancelled.load(Ordering::SeqCst) {
             return Err("live upload cancelled".into());
         }
@@ -470,6 +507,96 @@ mod clip_upload_config_tests {
         assert!(!is_transient_live_upload_error(
             "native recording upload returned 413 Payload Too Large: "
         ));
+    }
+
+    #[test]
+    fn every_server_error_counts_as_a_network_blip() {
+        for code in 500..=599 {
+            let status = reqwest::StatusCode::from_u16(code).unwrap();
+            assert!(
+                is_transient_live_upload_error(&format!(
+                    "native recording upload returned {status}: "
+                )),
+                "{status}"
+            );
+        }
+    }
+
+    const OFFLINE: &str = "native recording upload failed: error sending request";
+
+    #[test]
+    fn offline_chunks_keep_retrying_while_recording() {
+        let mut retry = LiveUploadRetry::default();
+        for _ in 0..100 {
+            assert!(retry.backoff_ms(OFFLINE, false).is_some());
+        }
+        assert_eq!(
+            retry.backoff_ms(OFFLINE, false),
+            Some(LIVE_UPLOAD_RETRY_MAX_MS)
+        );
+    }
+
+    #[test]
+    fn stop_gives_an_offline_chunk_five_more_tries() {
+        let mut retry = LiveUploadRetry::default();
+        for _ in 0..100 {
+            retry.backoff_ms(OFFLINE, false);
+        }
+        let backoffs: Vec<_> = (0..LIVE_UPLOAD_CHUNK_ATTEMPTS)
+            .map(|_| retry.backoff_ms(OFFLINE, true))
+            .collect();
+        assert_eq!(
+            backoffs,
+            [Some(500), Some(1_000), Some(2_000), Some(4_000), None]
+        );
+    }
+
+    #[test]
+    fn rejected_chunks_get_five_tries_while_recording() {
+        let mut retry = LiveUploadRetry::default();
+        let rejected = "native recording upload returned 413 Payload Too Large: ";
+        let backoffs: Vec<_> = (0..LIVE_UPLOAD_CHUNK_ATTEMPTS)
+            .map(|_| retry.backoff_ms(rejected, false))
+            .collect();
+        assert_eq!(
+            backoffs,
+            [Some(500), Some(1_000), Some(2_000), Some(4_000), None]
+        );
+    }
+
+    #[tokio::test]
+    async fn stop_and_discard_end_a_retry_backoff() {
+        let ctrl = LiveUploadCtrl {
+            finalize: AtomicBool::new(false),
+            cancelled: AtomicBool::new(false),
+            duration_ms: AtomicU64::new(0),
+            uploaded_bytes: AtomicU64::new(0),
+            capture_metadata: Mutex::new(None),
+        };
+        let stop = async {
+            tokio::time::sleep(Duration::from_millis(100)).await;
+            ctrl.finalize.store(true, Ordering::SeqCst);
+        };
+        tokio::time::timeout(Duration::from_secs(5), async {
+            tokio::join!(
+                sleep_before_live_upload_retry(&ctrl, LIVE_UPLOAD_RETRY_MAX_MS, false),
+                stop
+            )
+        })
+        .await
+        .expect("Stop should end a recording backoff");
+        let discard = async {
+            tokio::time::sleep(Duration::from_millis(100)).await;
+            ctrl.cancelled.store(true, Ordering::SeqCst);
+        };
+        tokio::time::timeout(Duration::from_secs(5), async {
+            tokio::join!(
+                sleep_before_live_upload_retry(&ctrl, LIVE_UPLOAD_RETRY_MAX_MS, true),
+                discard
+            )
+        })
+        .await
+        .expect("Discard should end a finalizing backoff");
     }
 
     #[test]
