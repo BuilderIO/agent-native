@@ -141,6 +141,23 @@ describe("verifyAuth — connect-token revoke check", () => {
     expect(res.identity?.userEmail).toBe("a@example.com");
   });
 
+  it("does not accept issue-time claims from an arbitrary A2A user token", async () => {
+    const resourceUrl = "https://assets.example.com/_agent-native/mcp";
+    const token = await sign(
+      {
+        sub: "a@example.com",
+        agent_native_mcp_credential_issued_at_ms: Date.now() - 60_000,
+      },
+      SECRET,
+      { audience: resourceUrl },
+    );
+
+    const res = await verifyAuth(`Bearer ${token}`, undefined, { resourceUrl });
+
+    expect(res.authed).toBe(true);
+    expect(res.identity).not.toHaveProperty("mcpCredentialIssuedAtMs");
+  });
+
   it("rejects an ordinary A2A JWT whose audience targets another app", async () => {
     const token = await sign({ sub: "a@example.com" }, SECRET, {
       audience: "https://design.example.com/_agent-native/mcp",
@@ -1575,6 +1592,65 @@ describe("verifyAuth — the token's organization must still be the user's", () 
     expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
   });
 
+  it("accepts a source issue time only on an audience-checked first-party connect token", async () => {
+    const resourceUrl = "https://assets.example.com/_agent-native/mcp";
+    const sourceIssuedAtMs = Date.now() - 60_000;
+    const token = await sign(
+      {
+        sub: "a@example.com",
+        scope: "mcp-connect",
+        agent_native_first_party_mcp: true,
+        agent_native_mcp_credential_issued_at_ms: sourceIssuedAtMs,
+      },
+      SECRET,
+      { audience: resourceUrl },
+    );
+
+    const res = await verifyAuth(`Bearer ${token}`, undefined, { resourceUrl });
+
+    expect(res).toMatchObject({
+      authed: true,
+      identity: {
+        userEmail: "a@example.com",
+        mcpCredentialIssuedAtMs: sourceIssuedAtMs,
+      },
+    });
+  });
+
+  it("rejects a first-party delegated issue time more than one second after token iat", async () => {
+    const resourceUrl = "https://assets.example.com/_agent-native/mcp";
+    const token = await sign(
+      {
+        sub: "a@example.com",
+        scope: "mcp-connect",
+        agent_native_first_party_mcp: true,
+        agent_native_mcp_credential_issued_at_ms: Date.now() + 60_000,
+      },
+      SECRET,
+      { audience: resourceUrl },
+    );
+
+    const res = await verifyAuth(`Bearer ${token}`, undefined, { resourceUrl });
+
+    expect(res).toEqual({ authed: false, refusal: "invalid" });
+  });
+
+  it("rejects an ancient first-party source issue time", async () => {
+    const resourceUrl = "https://assets.example.com/_agent-native/mcp";
+    const token = await sign(
+      {
+        sub: "a@example.com",
+        scope: "mcp-connect",
+        agent_native_first_party_mcp: true,
+        agent_native_mcp_credential_issued_at_ms: Date.now() - 366 * 86_400_000,
+      },
+      SECRET,
+      { audience: resourceUrl },
+    );
+    const res = await verifyAuth(`Bearer ${token}`, undefined, { resourceUrl });
+    expect(res).toEqual({ authed: false, refusal: "invalid" });
+  });
+
   it("binds a domain-only first-party token to the receiver's local organization", async () => {
     evaluateServicePrincipalMock.mockResolvedValue({ status: "not-service" });
     resolveA2AOrganizationMetadataByDomainMock.mockResolvedValue({
@@ -1739,7 +1815,7 @@ describe("verifyAuth — organization-member delegation for MCP", () => {
     expect(hasVerifiedMcpUserIdentity(res.identity)).toBe(false);
   });
 
-  it("preserves the signed source credential issue time for an org-member user", async () => {
+  it("ignores issue-time claims on org-member delegation tokens", async () => {
     const sourceIssuedAtMs = Date.now() - 60_000;
     const token = await delegatedToken(orgSecret, resource, {
       agent_native_mcp_credential_issued_at_ms: sourceIssuedAtMs,
@@ -1748,16 +1824,35 @@ describe("verifyAuth — organization-member delegation for MCP", () => {
       resourceUrl: resource,
       event,
     });
-    expect(res).toMatchObject({
-      authed: true,
-      identity: {
-        userEmail: "member@example.test",
-        mcpCredentialIssuedAtMs: sourceIssuedAtMs,
+    expect(res.authed).toBe(true);
+    expect(res.identity).not.toHaveProperty("mcpCredentialIssuedAtMs");
+    expect(checkCredentialEmailRetirementMock).not.toHaveBeenCalled();
+  });
+
+  it("rejects a first-party source credential whose original identity has been retired", async () => {
+    checkCredentialEmailRetirementMock.mockResolvedValue("retired");
+    const sourceIssuedAtMs = Date.now() - 60_000;
+    const token = await sign(
+      {
+        sub: "member@example.test",
+        scope: "mcp-connect",
+        agent_native_first_party_mcp: true,
+        agent_native_mcp_credential_issued_at_ms: sourceIssuedAtMs,
       },
-    });
-    expect(res.identity?.mcpCredentialIssuedAtMs).not.toBe(
-      jose.decodeJwt(token).iat! * 1000,
+      SECRET,
+      { audience: resource },
     );
+
+    const res = await verifyAuth(`Bearer ${token}`, undefined, {
+      resourceUrl: resource,
+      event,
+    });
+
+    expect(res).toEqual({ authed: false, refusal: "email-retired" });
+    expect(checkCredentialEmailRetirementMock).toHaveBeenCalledWith({
+      email: "member@example.test",
+      issuedAt: Math.floor(sourceIssuedAtMs / 1000),
+    });
   });
 
   it("does not assign a credential issue time to an organization service identity without a user", async () => {

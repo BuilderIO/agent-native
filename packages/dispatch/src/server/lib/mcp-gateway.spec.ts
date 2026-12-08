@@ -364,6 +364,30 @@ describe("Dispatch direct app actions", () => {
     expect(mocks.listRemoteServers).not.toHaveBeenCalled();
   });
 
+  it("refuses a write action before forwarding when the MCP grant is read-only", async () => {
+    defineAppConfig({ dispatch: { directAppActions: true } });
+    mocks.managerGetTool.mockReturnValue({
+      name: "mcp__target__send-email",
+      annotations: { readOnlyHint: false },
+    });
+
+    await expect(
+      runWithRequestContext(
+        {
+          userEmail: "reader@example.test",
+          requestOrigin: "http://localhost:8092",
+          mcpOAuthScopes: ["mcp:read"],
+        },
+        () => callGrantedDispatchMcpAppAction("analytics", "send-email", {}),
+      ),
+    ).rejects.toMatchObject({
+      errorCode: "insufficient_scope",
+      statusCode: 403,
+    });
+
+    expect(mocks.managerCallTool).not.toHaveBeenCalled();
+  });
+
   it("keeps first-party assertion connections independent of the OAuth store", async () => {
     defineAppConfig({ dispatch: { directAppActions: true } });
     mocks.discoverAgents.mockResolvedValue([
@@ -726,7 +750,7 @@ describe("Dispatch direct app actions", () => {
     expect(mocks.managerCallTool).not.toHaveBeenCalled();
   });
 
-  it("passes the caller credential issue time into the signed org-member delegation", async () => {
+  it("does not pass the caller credential issue time into org-member delegation", async () => {
     defineAppConfig({ dispatch: { directAppActions: true } });
     mocks.getOrgDomain.mockResolvedValue("builder.io");
     mocks.getOrgA2ASecret.mockResolvedValue("org-specific-secret");
@@ -748,7 +772,6 @@ describe("Dispatch direct app actions", () => {
       "builder.io",
       "org-specific-secret",
       expect.any(String),
-      { sourceCredentialIssuedAtMs: sourceIssuedAtMs },
     );
   });
 

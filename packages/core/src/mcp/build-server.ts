@@ -164,6 +164,7 @@ import {
   MCP_CONNECT_SCOPE,
   type StoredConnectTokenIdentity,
 } from "./connect-store.js";
+import { isValidDelegatedMcpCredentialIssuedAt } from "./credential-issued-at.js";
 import { createDirectActionCall } from "./direct-action-call.js";
 import { MCP_APP_REQUEST_ORIGIN_CSP_SOURCE } from "./embed-app.js";
 import {
@@ -4141,6 +4142,7 @@ export async function createMCPServerForRequest(
         ...(mcpRequestId ? { mcpRequestId } : {}),
         mcpCredentialIssuedAtMs:
           effectiveIdentity?.mcpCredentialIssuedAtMs ?? null,
+        mcpOAuthScopes: effectiveIdentity?.oauthScopes ?? null,
         ...(run ? { run } : {}),
         ...(timezone ? { timezone } : {}),
         ...(dateTimezoneFallback ? { dateTimezoneFallback } : {}),
@@ -5734,6 +5736,7 @@ export class McpIdentityVerificationRefusedError extends Error {
 interface VerifiedMcpA2AIdentity {
   payload: Record<string, unknown>;
   identityAssurance?: "org-member";
+  deploymentSecretVerified?: boolean;
 }
 
 async function verifyA2AJwtForMcp(
@@ -5787,19 +5790,6 @@ async function verifyA2AJwtForMcp(
       payload: {
         sub: delegatedIdentity.email,
         org_id: delegatedIdentity.orgId,
-        ...(delegatedIdentity.identityAssurance === "org-member" &&
-        typeof delegatedIdentity.claims
-          ?.agent_native_mcp_credential_issued_at_ms === "number" &&
-        Number.isSafeInteger(
-          delegatedIdentity.claims.agent_native_mcp_credential_issued_at_ms,
-        ) &&
-        delegatedIdentity.claims.agent_native_mcp_credential_issued_at_ms > 0
-          ? {
-              agent_native_mcp_credential_issued_at_ms:
-                delegatedIdentity.claims
-                  .agent_native_mcp_credential_issued_at_ms,
-            }
-          : {}),
         ...(delegatedIdentity.orgDomain
           ? { org_domain: delegatedIdentity.orgDomain }
           : {}),
@@ -5866,7 +5856,7 @@ async function verifyA2AJwtForMcp(
         !hasOrganizationClaim &&
         !hasOrganizationDomainClaim
       ) {
-        return { payload };
+        return { payload, deploymentSecretVerified: true };
       }
 
       let verifiedOrganization:
@@ -5889,6 +5879,7 @@ async function verifyA2AJwtForMcp(
               org_domain: verifiedOrganization.orgDomain,
             }
           : payload,
+        deploymentSecretVerified: true,
       };
     }
   }
@@ -6436,15 +6427,37 @@ export async function verifyAuth(
         : firstPartyMcp || tokenScope === MCP_CONNECT_SCOPE
           ? null
           : undefined;
-    const delegatedCredentialIssuedAtMs =
+    const acceptsDelegatedIssueTime =
+      verifiedA2AIdentity.deploymentSecretVerified === true &&
+      firstPartyMcp &&
+      tokenScope === MCP_CONNECT_SCOPE &&
+      payload.aud !== undefined &&
+      (typeof payload.aud === "string" || Array.isArray(payload.aud));
+    const sourceCredentialIssuedAtMs =
+      payload.agent_native_mcp_credential_issued_at_ms;
+    const hasDelegatedUserSubject =
       typeof payload.sub === "string" &&
-      !parseServiceIdentityEmail(payload.sub) &&
-      Number.isSafeInteger(payload.agent_native_mcp_credential_issued_at_ms) &&
-      typeof payload.agent_native_mcp_credential_issued_at_ms === "number" &&
-      payload.agent_native_mcp_credential_issued_at_ms > 0
-        ? payload.agent_native_mcp_credential_issued_at_ms
+      !parseServiceIdentityEmail(payload.sub);
+    const delegatedCredentialIssuedAtMs =
+      acceptsDelegatedIssueTime &&
+      hasDelegatedUserSubject &&
+      typeof sourceCredentialIssuedAtMs === "number" &&
+      isValidDelegatedMcpCredentialIssuedAt({
+        issuedAtMs: sourceCredentialIssuedAtMs,
+        tokenIatMs:
+          typeof payload.iat === "number" ? payload.iat * 1000 : Number.NaN,
+      })
+        ? (sourceCredentialIssuedAtMs as number)
         : undefined;
-    return admitServicePrincipal({
+    if (
+      acceptsDelegatedIssueTime &&
+      hasDelegatedUserSubject &&
+      sourceCredentialIssuedAtMs !== undefined &&
+      delegatedCredentialIssuedAtMs === undefined
+    ) {
+      return { authed: false, refusal: "invalid" };
+    }
+    const admitted = {
       authed: true,
       identity: {
         userEmail: typeof payload.sub === "string" ? payload.sub : undefined,
@@ -6481,7 +6494,24 @@ export async function verifyAuth(
       },
       fullSurface: true,
       fullCatalog: payload.catalog_scope === "full",
-    });
+    } satisfies VerifyAuthResult;
+    if (
+      typeof delegatedCredentialIssuedAtMs === "number" &&
+      typeof admitted.identity.userEmail === "string"
+    ) {
+      const { checkCredentialEmailRetirement } =
+        await import("./credential-membership.js");
+      const retirement = await checkCredentialEmailRetirement({
+        email: admitted.identity.userEmail,
+        issuedAt: Math.floor(delegatedCredentialIssuedAtMs / 1000),
+      });
+      if (retirement !== "current") {
+        return retirement === "unavailable"
+          ? { authed: false, unavailable: true }
+          : { authed: false, refusal: "email-retired" };
+      }
+    }
+    return admitServicePrincipal(admitted);
   }
 
   // A token that declares the member-delegation type must pass that verifier;

@@ -27,6 +27,7 @@ import {
 import { fail, NoWriteError } from "@agent-native/core/action";
 import { getAppConfig } from "@agent-native/core/app-config";
 import { isFeatureFlagEnabled } from "@agent-native/core/feature-flags";
+import { isValidDelegatedMcpCredentialIssuedAt } from "@agent-native/core/mcp";
 import {
   buildMcpToolName,
   getMcpOAuthAccessToken,
@@ -2314,6 +2315,12 @@ export async function listGrantedDispatchMcpAppActions(
     manager
       .getToolsForServer(serverId)
       .filter((tool) => !TARGET_APP_HIDDEN_ACTIONS.has(tool.originalName))
+      .filter(
+        (tool) =>
+          !getRequestContext()?.mcpOAuthScopes ||
+          getRequestContext()?.mcpOAuthScopes?.includes("mcp:write") ||
+          tool.annotations?.readOnlyHint === true,
+      )
       .map((tool) => {
         const detailed = names?.includes(tool.originalName) === true;
         return {
@@ -2371,6 +2378,16 @@ export async function callGrantedDispatchMcpAppAction(
           `The app has no action named "${action}". Call list_app_actions to see them.`,
           { errorCode: "app_action_not_found", statusCode: 404 },
         );
+      }
+      if (
+        manager.getTool(toolName)?.annotations?.readOnlyHint !== true &&
+        getRequestContext()?.mcpOAuthScopes !== undefined &&
+        !getRequestContext()?.mcpOAuthScopes?.includes("mcp:write")
+      ) {
+        throw new NoWriteError("This MCP grant does not allow write actions.", {
+          errorCode: "insufficient_scope",
+          statusCode: 403,
+        });
       }
       let result: unknown;
       try {
@@ -2489,11 +2506,9 @@ async function createTargetMcpUserCredentials(input: {
                     : {}),
                   ...(typeof getRequestContext()?.userEmail === "string" &&
                   !getRequestContext()?.verifiedServiceIdentity &&
-                  Number.isSafeInteger(
-                    getRequestContext()?.mcpCredentialIssuedAtMs,
-                  ) &&
-                  typeof getRequestContext()?.mcpCredentialIssuedAtMs ===
-                    "number"
+                  isValidDelegatedMcpCredentialIssuedAt({
+                    issuedAtMs: getRequestContext()?.mcpCredentialIssuedAtMs,
+                  })
                     ? {
                         agent_native_mcp_credential_issued_at_ms:
                           getRequestContext()?.mcpCredentialIssuedAtMs,
@@ -2529,13 +2544,10 @@ async function createTargetMcpUserCredentials(input: {
         orgDomain,
         orgSecret,
         audience,
-        ...(Number.isSafeInteger(sourceCredentialIssuedAtMs) &&
-        typeof sourceCredentialIssuedAtMs === "number"
-          ? [
-              {
-                sourceCredentialIssuedAtMs,
-              },
-            ]
+        ...(isValidDelegatedMcpCredentialIssuedAt({
+          issuedAtMs: sourceCredentialIssuedAtMs,
+        })
+          ? [{ sourceCredentialIssuedAtMs }]
           : []),
       ),
     };
