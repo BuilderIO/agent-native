@@ -2034,7 +2034,7 @@ describe("import-content over MCP", () => {
           name: "import-content",
           arguments: { files, parentId: PARENT_ID, dryRun },
         });
-        expect(result.isError, JSON.stringify(result.content)).not.toBe(true);
+        expect(result).not.toMatchObject({ isError: true });
         return result.structuredContent as unknown as ImportContentResult;
       };
       const expectReport = (report: ImportContentResult) => {
