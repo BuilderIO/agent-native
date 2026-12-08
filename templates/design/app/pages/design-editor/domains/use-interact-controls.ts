@@ -155,6 +155,9 @@ export function useInteractControls({
   const interactPreviewTheme = resolveInteractPreviewTheme({
     mode: interactTheme,
     availability: themeAvailability(activeThemeStatus, activeScreenUrlBacked),
+    ...(activeThemeStatus?.kind === "ready"
+      ? { authored: activeThemeStatus.authored }
+      : {}),
   });
   const { darkAvailable } = interactPreviewTheme;
   // With no dark styles there is nothing to preview, so an explicit Dark leaves

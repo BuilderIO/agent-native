@@ -55,6 +55,10 @@
     overflow: hidden;
   }
 
+  .popover-popup.font-picker-popup[data-picker="weight"] {
+    height: min(calc(5 * var(--size-8)), var(--available-height, 100vb));
+  }
+
   .font-picker-header {
     display: flex;
     flex: none;
@@ -164,6 +168,11 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .font-picker-detail {
+    flex: none;
+    color: var(--fg-muted);
   }
 
   .font-picker-label[data-font-preview="pending"] {

@@ -21,6 +21,10 @@ function typographySection(page: Page) {
   return page.locator("section").filter({ has: heading }).first();
 }
 
+function weightButton(typography: Locator) {
+  return typography.getByRole("button", { name: "Weight", exact: true });
+}
+
 async function sizeInput(page: Page) {
   const input = typographySection(page).locator('input[aria-label="Size" i]');
   await expect(input).toBeVisible();
@@ -251,11 +255,14 @@ test("Typography applies to a selected range after focus moves to its controls",
     )
     .toBe("E2E");
 
-  const weightPicker = typography.getByRole("combobox").first();
+  const weightPicker = typography.getByRole("button", {
+    name: "Weight",
+    exact: true,
+  });
   await expect(weightPicker).toHaveCount(1);
   await weightPicker.click();
   const semiBold = page.getByRole("option", {
-    name: "Semi Bold",
+    name: "Semi Bold 600",
     exact: true,
   });
   await expect(semiBold).toBeVisible();
@@ -765,10 +772,10 @@ test("Auto ArrowUp uses the selected nested range's normal line-height", async (
     });
   const typography = typographySection(page);
   await expect(await sizeInput(page)).toHaveValue("16");
-  await expect(typography.getByRole("combobox").first()).toContainText("Bold");
+  await expect(weightButton(typography)).toContainText("Bold");
 
   const lineHeight = typography.locator('input[aria-label="Line height" i]');
-  await expect(lineHeight).toHaveValue("Auto");
+  await expect(lineHeight).toHaveValue("Normal");
   await lineHeight.press("ArrowUp");
   const nextRangeLineHeightShown = String(normalLineHeights.range + 1);
   const nextRangeLineHeight = `${nextRangeLineHeightShown}px`;
@@ -796,19 +803,17 @@ test("Auto ArrowUp uses the selected nested range's normal line-height", async (
     .poll(() => heading.evaluate(() => window.getSelection()?.isCollapsed))
     .toBe(true);
   await expect(await sizeInput(page)).toHaveValue("16");
-  await expect(typography.getByRole("combobox").first()).toContainText("Bold");
+  await expect(weightButton(typography)).toContainText("Bold");
   await expect(lineHeight).toHaveValue(nextRangeLineHeightShown);
   await page.keyboard.press("ArrowRight");
   await expect(await sizeInput(page)).toHaveValue("24");
-  await expect(typography.getByRole("combobox").first()).toContainText(
-    "Regular",
-  );
-  await expect(lineHeight).toHaveValue("Auto");
+  await expect(weightButton(typography)).toContainText("Regular");
+  await expect(lineHeight).toHaveValue("Normal");
   await page.keyboard.press("Escape");
   // oracle-change: mixed values render as the empty field's "Mixed" placeholder
   await expect(await sizeInput(page)).toHaveValue("");
   await expect(await sizeInput(page)).toHaveAttribute("placeholder", "Mixed");
-  await expect(typography.getByRole("combobox").first()).toContainText("Mixed");
+  await expect(weightButton(typography)).toContainText("Mixed");
   // oracle-change: mixed values render as the empty field's "Mixed" placeholder
   await expect(lineHeight).toHaveValue("");
   await expect(lineHeight).toHaveAttribute("placeholder", "Mixed");
@@ -834,7 +839,7 @@ test("text range caret follows the active text leaf and exits to whole-layer Mix
     .toBe("Nested E2E");
   const typography = typographySection(page);
   await expect(await sizeInput(page)).toHaveValue("16");
-  await expect(typography.getByRole("combobox").first()).toContainText("Bold");
+  await expect(weightButton(typography)).toContainText("Bold");
   const lineHeight = typography.locator('input[aria-label="Line height" i]');
   await expect(lineHeight).toHaveValue("150%");
   await typography.getByRole("button", { name: "Typography details" }).click();
@@ -858,19 +863,17 @@ test("text range caret follows the active text leaf and exits to whole-layer Mix
     .poll(() => heading.evaluate(() => window.getSelection()?.isCollapsed))
     .toBe(true);
   await expect(await sizeInput(page)).toHaveValue("16");
-  await expect(typography.getByRole("combobox").first()).toContainText("Bold");
+  await expect(weightButton(typography)).toContainText("Bold");
   await expect(lineHeight).toHaveValue("150%");
   await page.keyboard.press("ArrowRight");
   await expect(await sizeInput(page)).toHaveValue("24");
-  await expect(typography.getByRole("combobox").first()).toContainText(
-    "Regular",
-  );
+  await expect(weightButton(typography)).toContainText("Regular");
   await expect(lineHeight).toHaveValue("30");
   await page.keyboard.press("Escape");
   // oracle-change: mixed values render as the empty field's "Mixed" placeholder
   await expect(await sizeInput(page)).toHaveValue("");
   await expect(await sizeInput(page)).toHaveAttribute("placeholder", "Mixed");
-  await expect(typography.getByRole("combobox").first()).toContainText("Mixed");
+  await expect(weightButton(typography)).toContainText("Mixed");
   // oracle-change: mixed values render as the empty field's "Mixed" placeholder
   await expect(lineHeight).toHaveValue("");
   await expect(lineHeight).toHaveAttribute("placeholder", "Mixed");
