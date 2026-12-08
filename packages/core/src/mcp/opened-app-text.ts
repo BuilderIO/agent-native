@@ -15,15 +15,15 @@ export function openedAppText(
   const host = resolveMcpClientHostId(
     userAgent === undefined ? undefined : { userAgent },
   );
-  const status =
-    host === "claude-code" || host === "codex"
-      ? "Not open: nothing is on screen, because this client does not display apps."
-      : "Not confirmed open: it is on screen only if this client displayed an app panel for this call.";
+  const neverDisplays = host === "claude-code" || host === "codex";
+  const status = neverDisplays
+    ? "Not open: nothing is on screen, because this client does not display apps."
+    : "If an app panel appeared for this call, the app is on screen there: do not open it anywhere else. If no panel appeared, it is not open.";
   if (url === undefined) {
-    return `${message} ${status} There is no link to open it with, so do not tell the user it is open.`.trim();
+    return `${message} ${status} There is no link to open it with${neverDisplays ? ", so do not tell the user it is open" : ""}.`.trim();
   }
   const open = /\bt3-code\b/i.test(userAgent ?? "")
     ? "open the link in your browser pane (preview_open)"
     : "pass the link to your browser tool if you have one, never to a shell command";
-  return `${message} ${status} To show it, ${open}. Until that succeeds, do not tell the user it is open; give them the link to open it: ${url}`.trim();
+  return `${message} ${status} To show it${neverDisplays ? "" : " then"}, ${open}. Until that succeeds, do not tell the user it is open; give them the link to open it: ${url}`.trim();
 }

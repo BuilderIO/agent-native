@@ -437,11 +437,8 @@ export function embedApp(
           typeof value === "string" &&
           value &&
           value !== hiddenEmbedUrl &&
-          !isEmbedStartUrl(value) &&
-          URL.canParse(value, "https://agent-native.invalid") &&
-          ["https:", "http:"].includes(
-            new URL(value, "https://agent-native.invalid").protocol,
-          )
+          isWebUrl(value) &&
+          !isEmbedStartUrl(value)
         ) {
           return value;
         }
@@ -451,7 +448,7 @@ export function embedApp(
 
     function firstEmbedStartUrl(values) {
       for (const value of values) {
-        if (typeof value === "string" && value && isEmbedStartUrl(value)) {
+        if (isWebUrl(value) && isEmbedStartUrl(value)) {
           return withChatBridgeParam(value);
         }
       }
@@ -690,6 +687,16 @@ export function embedApp(
       return typeof value === "string" && value.startsWith("/")
         ? { path: value, chrome }
         : { url: value, chrome };
+    }
+
+    function isWebUrl(value) {
+      if (typeof value !== "string" || !value) return false;
+      try {
+        const url = new URL(value, "https://agent-native.invalid");
+        return url.protocol === "https:" || url.protocol === "http:";
+      } catch {
+        return false;
+      }
     }
 
     function isEmbedStartUrl(value) {
@@ -2254,7 +2261,7 @@ export function embedApp(
 
     async function openHostLink(data) {
       const url = typeof (data && data.url) === "string" ? data.url : "";
-      if (!url) return { isError: true };
+      if (!isWebUrl(url)) return { isError: true };
       if (openAiBridge && typeof openAiBridge.openExternal === "function") {
         return await openAiBridge.openExternal({ href: url, redirectUrl: false });
       }

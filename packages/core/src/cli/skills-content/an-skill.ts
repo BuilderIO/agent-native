@@ -39,11 +39,14 @@ Do not invent a URL, use a localhost URL, or route around the Dispatch grant.
 ## Show the app
 
 For mail, events, decks and other things the user looks at, show the app as
-well as answering. Call \`open_app\` with the app and the view that holds the
-answer, then read its result. Use the first of these the host has:
+well as answering. Call \`open_app\` with the app, the view or path that holds
+the answer and \`embed: true\`, as in
+\`{ "app": "slides", "path": "/", "embed": true }\`. Without \`embed\`, a direct app
+connection can return only a link. Use the first of these the host has:
 
 1. **An app panel in the chat** (Claude, ChatGPT and other hosts that display
-   MCP Apps). The panel opens from the call itself.
+   MCP Apps). The panel opens from the call itself. When it appears, stop here:
+   opening the link too would give the user a second view.
 2. **A browser pane or browser tool.** Pass it the returned link.
 3. **Neither, or opening failed.** Put the link in the reply for the user to
    open. Never put it in a shell command: a link can carry text a shell would

@@ -29,15 +29,6 @@ export type DesktopDeepLinkProtocol =
 
 export const VSCODE_OPEN_URL = "vscode://builder.agent-native/open";
 
-/** Whether a link is http(s). A path is: it resolves on the app's own origin. */
-export function isWebUrl(urlOrPath: string): boolean {
-  const base = "https://agent-native.invalid";
-  return (
-    URL.canParse(urlOrPath, base) &&
-    ["https:", "http:"].includes(new URL(urlOrPath, base).protocol)
-  );
-}
-
 export function isSameOriginUrl(urlOrPath: string, origin?: string): boolean {
   const hasAuthority =
     /^[a-z][a-z0-9+.-]*:/i.test(urlOrPath) || urlOrPath.startsWith("//");
@@ -104,6 +95,23 @@ export function toAbsoluteOpenUrl(
   const path = withBasePath(urlOrPath, basePath);
   if (!origin) return path;
   return `${origin.replace(/\/+$/, "")}${path.startsWith("/") ? "" : "/"}${path}`;
+}
+
+/**
+ * An action's link as agents may be shown it: http(s) on one line, or null.
+ * It sits in the same text as our instructions, so it cannot hold words of its
+ * own. Other origins stay allowed for links that leave the app on purpose.
+ */
+export function toWebOpenUrl(
+  urlOrPath: string,
+  origin: string | undefined,
+): string | null {
+  const value = urlOrPath.trim();
+  const base = "https://agent-native.invalid";
+  if (!value || /[\p{Cc}\u2028\u2029]/u.test(value)) return null;
+  if (!URL.canParse(value, base)) return null;
+  if (!["https:", "http:"].includes(new URL(value, base).protocol)) return null;
+  return toAbsoluteOpenUrl(value.replace(/\s/g, encodeURIComponent), origin);
 }
 
 function withBasePath(urlOrPath: string, basePath: string): string {

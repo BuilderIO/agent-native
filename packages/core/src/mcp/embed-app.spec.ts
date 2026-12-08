@@ -1026,10 +1026,13 @@ describe("embedApp", () => {
     )?.[1];
     expect(pickerSource).toBeDefined();
 
+    const isWebUrlSource = html.match(
+      /(function isWebUrl\(value\) \{[\s\S]*?\n    \})/,
+    )?.[1];
     const firstNonEmbedStartUrl = new Function(
       "hiddenEmbedUrl",
       "isEmbedStartUrl",
-      `${pickerSource}; return firstNonEmbedStartUrl;`,
+      `${isWebUrlSource}; ${pickerSource}; return firstNonEmbedStartUrl;`,
     )(HIDDEN_EMBED_URL, (value: string) =>
       value.includes("/_agent-native/embed/start"),
     ) as (values: unknown[]) => string;
@@ -1051,6 +1054,39 @@ describe("embedApp", () => {
       ]),
     ).toBe("https://app.example.test/inbox");
     expect(firstNonEmbedStartUrl(["javascript:alert(1)"])).toBe("");
+  });
+
+  it("asks the host to open only http and https links", async () => {
+    const resource = embedApp({ title: "Dashboard" });
+    const html =
+      typeof resource.html === "function"
+        ? resource.html({ actionName: "open_app", appId: "analytics" })
+        : resource.html;
+    const source = ["function isWebUrl", "async function openHostLink"].map(
+      (name) =>
+        html.slice(
+          html.indexOf(`    ${name}(`),
+          html.indexOf("\n    }\n", html.indexOf(`    ${name}(`)) + 7,
+        ),
+    );
+    const opened: string[] = [];
+    const openHostLink = new Function(
+      "openAiBridge",
+      "app",
+      "openBlankTab",
+      `${source.join("\n")}; return openHostLink;`,
+    )(null, {
+      openLink: async ({ url }: { url: string }) => {
+        opened.push(url);
+        return {};
+      },
+    }) as (data: { url: string }) => Promise<unknown>;
+
+    await openHostLink({ url: "https://accounts.example.test/oauth" });
+    for (const url of ["javascript:alert(1)", "file:///etc/hosts"]) {
+      expect(await openHostLink({ url })).toEqual({ isError: true });
+    }
+    expect(opened).toEqual(["https://accounts.example.test/oauth"]);
   });
 
   it("leaves dev runtime module URLs untokenized in transplanted app documents", () => {

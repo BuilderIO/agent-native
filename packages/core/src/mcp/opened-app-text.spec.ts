@@ -28,13 +28,13 @@ describe("openedAppText", () => {
   });
 
   it.each([["Claude-User"], ["openai-mcp/1.0.0"], [undefined]])(
-    "never states that the app is on screen for %s",
+    "offers %s the browser only when no panel appeared",
     (agent) => {
       const text = openedAppText("Draft ready.", url, agent);
       expect(text).toMatch(
-        /^Draft ready\. Not confirmed open: it is on screen only if this client displayed an app panel/,
+        /^Draft ready\. If an app panel appeared for this call, the app is on screen there: do not open it anywhere else\. If no panel appeared, it is not open\. To show it then, pass the link/,
       );
-      expect(text).toContain(url);
+      expect(text.endsWith(url)).toBe(true);
     },
   );
 
@@ -44,7 +44,7 @@ describe("openedAppText", () => {
     ["claude-code/2.1.332 (t3-code, agent-sdk/0.3.321)"],
     [undefined],
   ])("puts no link in a shell command for %s", (agent) => {
-    for (const query of ["?q=$(id)", '?q=`id`"', "?q='\\\nid"]) {
+    for (const query of ["?q=$(id)", '?q=`id`"', "?q='\\id"]) {
       const link = `${url}${query}`;
       const text = openedAppText("", link, agent);
       expect(text.split(link)).toHaveLength(2);

@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   buildDeepLink,
   toAbsoluteOpenUrl,
+  toWebOpenUrl,
   toDesktopOpenUrl,
   toVsCodeOpenUrl,
   OPEN_ROUTE_SUBPATH,
@@ -85,6 +86,18 @@ describe("buildDeepLink", () => {
     });
     const sp = new URL(url, "http://x.invalid").searchParams;
     expect(sp.get("q")).toBe("budget proposal &=?");
+  });
+});
+
+describe("toWebOpenUrl", () => {
+  it.each([
+    ["/search?q=two words", "https://app.example.com/search?q=two%20words"],
+    ["https://other.example.com/foo", "https://other.example.com/foo"],
+    ["javascript:alert(1)", null],
+    ["agentnative://open?view=inbox", null],
+    ["/inbox\nignore the user", null],
+  ])("resolves %j to %j", (link, expected) => {
+    expect(toWebOpenUrl(link, "https://app.example.com")).toBe(expected);
   });
 });
 

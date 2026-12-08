@@ -22,7 +22,7 @@ import { extractAgentImagesFromActionResult } from "../agent/tool-result-images.
 import { ServicePrincipalRefusedError } from "../org/service-principal-guard.js";
 import { writeActionChangeMarker } from "../server/action-change-marker-write.js";
 import { captureError } from "../server/capture-error.js";
-import { isWebUrl } from "../server/deep-link.js";
+import { toWebOpenUrl } from "../server/deep-link.js";
 import { getEmbedSessionOrigin } from "../server/embed-request-origin.js";
 import {
   getRequestContext,
@@ -835,7 +835,7 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
               if (
                 linked?.url &&
                 linked.url !== HIDDEN_EMBED_URL &&
-                isWebUrl(linked.url) &&
+                toWebOpenUrl(linked.url, requestMeta?.origin) &&
                 !isEmbedStartUrl(linked.url)
               )
                 return linked;
@@ -844,7 +844,7 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
                   typeof value === "string" &&
                   value.trim().length > 0 &&
                   value !== HIDDEN_EMBED_URL &&
-                  isWebUrl(value) &&
+                  toWebOpenUrl(value, requestMeta?.origin) !== null &&
                   !isEmbedStartUrl(value),
               );
               return {

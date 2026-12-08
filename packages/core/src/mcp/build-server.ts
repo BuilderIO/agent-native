@@ -63,10 +63,9 @@ import {
   buildDeepLink,
   isAgentNativeOpenUrl,
   isSameOriginUrl,
-  isWebUrl,
-  toAbsoluteOpenUrl,
   toDesktopOpenUrl,
   toVsCodeOpenUrl,
+  toWebOpenUrl,
 } from "../server/deep-link.js";
 import {
   getEmbedSessionOrigin,
@@ -1618,10 +1617,11 @@ export function mcpAppEmbedOpenLinkMeta(
         : null;
   if (!embedStartUrl) return {};
 
-  const webUrl = toAbsoluteOpenUrl(
+  const webUrl = toWebOpenUrl(
     withMcpChatBridgeParam(embedStartUrl),
     meta?.origin,
   );
+  if (!webUrl) return {};
   const deepLinkUrl =
     typeof out.deepLinkUrl === "string" && out.deepLinkUrl !== HIDDEN_EMBED_URL
       ? out.deepLinkUrl
@@ -1650,10 +1650,9 @@ export function mcpAppEmbedOpenLinkMeta(
         !isEmbedStartUrl(out.url)
       ? out.url
       : pathFromRouteLike;
-  const safeOpenUrl =
-    explicitOpenUrl && isWebUrl(explicitOpenUrl)
-      ? toAbsoluteOpenUrl(explicitOpenUrl, meta?.origin)
-      : null;
+  const safeOpenUrl = explicitOpenUrl
+    ? toWebOpenUrl(explicitOpenUrl, meta?.origin)
+    : null;
   const isNativeOpenUrl = safeOpenUrl
     ? isAgentNativeOpenUrl(safeOpenUrl, meta?.origin, meta?.basePath)
     : false;
@@ -2454,7 +2453,7 @@ export function buildLinkArtifacts(
   if (typeof entry.link !== "function") return {};
   try {
     const lk = entry.link({ args: args ?? {}, result });
-    if (!lk?.url || lk.url === HIDDEN_EMBED_URL || !isWebUrl(lk.url)) return {};
+    if (!lk?.url || lk.url === HIDDEN_EMBED_URL) return {};
     const isNativeOpenUrl = isAgentNativeOpenUrl(
       lk.url,
       meta?.origin,
@@ -2463,8 +2462,9 @@ export function buildLinkArtifacts(
     const linkUrl = isNativeOpenUrl
       ? withCollapsedAgentSidebarParam(lk.url)
       : lk.url;
-    const webUrl = toAbsoluteOpenUrl(linkUrl, meta?.origin);
-    const desktopUrl = isNativeOpenUrl ? toDesktopOpenUrl(linkUrl) : webUrl;
+    const webUrl = toWebOpenUrl(linkUrl, meta?.origin);
+    if (!webUrl) return {};
+    const desktopUrl = isNativeOpenUrl ? toDesktopOpenUrl(webUrl) : webUrl;
     const vscodeUrl = toVsCodeOpenUrl(webUrl);
     const markdownUrl = meta?.target === "desktop" ? desktopUrl : webUrl;
     return {
