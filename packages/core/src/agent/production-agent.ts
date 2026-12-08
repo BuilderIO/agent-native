@@ -9786,8 +9786,7 @@ async function runAgentLoopInternal(opts: {
             tags: { source: "agent-chat", phase: "final-response-guard" },
           });
           guard = {
-            retryMessage: "The final response could not be verified.",
-            fallbackMessage:
+            retryMessage:
               "I couldn't safely verify this response, so I can't present it as complete. Please retry.",
             maxRetries: 0,
           };
