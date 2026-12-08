@@ -39,6 +39,13 @@ vi.mock("./embed-session.js", () => ({
   signEmbedSessionToken: (...a: any[]) => signEmbedSessionToken(...a),
 }));
 
+const embedTicketFromHandoff = vi.hoisted(() => vi.fn());
+
+vi.mock("./embed-handoff.js", () => ({
+  EMBED_HANDOFF_QUERY_PARAM: "handoff",
+  embedTicketFromHandoff: (...a: any[]) => embedTicketFromHandoff(...a),
+}));
+
 import { createEmbedStartRouteHandler } from "./embed-route.js";
 
 function fakeEvent(
@@ -77,6 +84,7 @@ describe("createEmbedStartRouteHandler", () => {
     signEmbedSessionToken.mockReset();
     signEmbedSessionToken.mockReturnValue("signed-token");
     setResponseHeader.mockReset();
+    embedTicketFromHandoff.mockReset();
   });
 
   afterEach(() => {
@@ -213,6 +221,53 @@ describe("createEmbedStartRouteHandler", () => {
       expect(signEmbedSessionToken).not.toHaveBeenCalled();
     },
   );
+
+  it("redeems a sibling app handoff as a locally minted ticket", async () => {
+    embedTicketFromHandoff.mockResolvedValue("local-ticket");
+    consumeEmbedSessionTicket.mockResolvedValue({
+      ownerEmail: "steve@example.com",
+      targetPath: "/inbox",
+      scope: null,
+      expiresAt: Date.now() + 60_000,
+    });
+
+    const res: Response = await createEmbedStartRouteHandler()(
+      fakeEvent("GET", { handoff: "signed-handoff" }),
+    );
+
+    expect(res.status).toBe(302);
+    expect(embedTicketFromHandoff).toHaveBeenCalledWith(
+      expect.anything(),
+      "signed-handoff",
+    );
+    expect(consumeEmbedSessionTicket).toHaveBeenCalledWith(
+      "local-ticket",
+      expect.anything(),
+    );
+    expect(setEmbedSessionCookie).toHaveBeenCalled();
+  });
+
+  it("answers a refused handoff with the expired-session page", async () => {
+    embedTicketFromHandoff.mockResolvedValue(null);
+
+    const res: Response = await createEmbedStartRouteHandler()(
+      fakeEvent("GET", { handoff: "replayed-handoff" }),
+    );
+
+    expect(res.status).toBe(401);
+    expect(consumeEmbedSessionTicket).not.toHaveBeenCalled();
+    expect(setEmbedSessionCookie).not.toHaveBeenCalled();
+  });
+
+  it("prefers a ticket over a handoff on the same start URL", async () => {
+    consumeEmbedSessionTicket.mockResolvedValue(null);
+
+    await createEmbedStartRouteHandler()(
+      fakeEvent("GET", { ticket: "ticket-123", handoff: "signed-handoff" }),
+    );
+
+    expect(embedTicketFromHandoff).not.toHaveBeenCalled();
+  });
 
   it("returns a refreshable expired-session page for stale embed tickets", async () => {
     consumeEmbedSessionTicket.mockResolvedValue(null);
@@ -746,5 +801,60 @@ describe("createEmbedStartRouteHandler", () => {
     expect(res.headers.get("Location")).toBe(
       "/page/doc-1?embedded=1&__an_embed_token=signed-token&agentSidebar=closed",
     );
+  });
+
+  it("routes authenticated root embed targets directly to the app home path", async () => {
+    consumeEmbedSessionTicket.mockResolvedValue({
+      ownerEmail: "steve@example.com",
+      orgId: "builder",
+      targetPath: "/?tab=recent#top",
+      scope: "full",
+      expiresAt: Date.now() + 60_000,
+    });
+
+    const handler = createEmbedStartRouteHandler();
+    const res: Response = await handler(
+      fakeEvent(
+        "GET",
+        { ticket: "root-ticket", __an_mcp_chat_bridge: "1" },
+        {
+          origin:
+            "https://520ba469ac5783c72c33d79bea940871.claudemcpcontent.com",
+          "sec-fetch-dest": "iframe",
+          "x-agent-native-embed-transplant": "1",
+        },
+      ),
+    );
+
+    expect(res.status).toBe(200);
+    await expect(res.json()).resolves.toEqual({
+      location:
+        "/home?tab=recent&embedded=1&__an_embed_token=signed-token&__an_mcp_chat_bridge=1&agentSidebar=closed#top",
+    });
+  });
+
+  it("routes mounted app root embed targets to the mounted home path", async () => {
+    process.env.APP_BASE_PATH = "/design";
+    try {
+      consumeEmbedSessionTicket.mockResolvedValue({
+        ownerEmail: "steve@example.com",
+        orgId: "builder",
+        targetPath: "/design",
+        scope: "full",
+        expiresAt: Date.now() + 60_000,
+      });
+
+      const handler = createEmbedStartRouteHandler();
+      const res: Response = await handler(
+        fakeEvent("GET", { ticket: "mounted-root-ticket" }),
+      );
+
+      expect(res.status).toBe(302);
+      expect(res.headers.get("Location")).toBe(
+        "/design/home?embedded=1&__an_embed_token=signed-token&agentSidebar=closed",
+      );
+    } finally {
+      delete process.env.APP_BASE_PATH;
+    }
   });
 });

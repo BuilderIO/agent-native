@@ -51,6 +51,22 @@ const tokenEditSchema = z.object({
         "instead of a guess from its name. Pass it when creating a token; " +
         "omit it when only changing a value.",
     ),
+  source: z
+    .string()
+    .trim()
+    .min(1)
+    .max(200)
+    .refine(
+      isSafeCssTokenValue,
+      'source may not contain ";", "{", "}", "<", ">", CSS comments, or control characters.',
+    )
+    .optional()
+    .describe(
+      "Library to file the token under: one of the `source` values " +
+        "index-design-tokens returns, such as an imported file's name. " +
+        "Saved in designs.data.tokenImportSources. Omit it to keep a new " +
+        "token in this design file, or to leave an existing token's library.",
+    ),
 });
 
 function designDeepLink(designId: string): string {
@@ -76,6 +92,18 @@ function readSelections(data: DesignDataRecord): TweakSelections {
     : {};
 }
 
+function readImportSources(data: DesignDataRecord): Record<string, string> {
+  const sources = data.tokenImportSources;
+  if (!sources || typeof sources !== "object" || Array.isArray(sources)) {
+    return {};
+  }
+  return Object.fromEntries(
+    Object.entries(sources).filter(
+      (entry): entry is [string, string] => typeof entry[1] === "string",
+    ),
+  );
+}
+
 function selectionKeyForCssVar(tweaks: TweakDef[], cssVar: string): string {
   return tweaks.find((tweak) => tweak.cssVar === cssVar)?.id ?? cssVar;
 }
@@ -87,7 +115,8 @@ export default defineAction({
     "apply-tweaks — merges the value into designs.data.tweakSelections so the " +
     "tuned token survives reload and is visible in the Tokens panel. " +
     "Pass `type` on new tokens to save it in designs.data.tokenTypes; " +
-    "otherwise the type is guessed from the name. " +
+    "otherwise the type is guessed from the name. Pass `source` to file a " +
+    "new token under one of the design's token libraries. " +
     "Source file write-back (Tier-B, real apps) is gated behind a capability " +
     "check and currently returns a 'planned' advisory — no file is written.",
   schema: z.object({
@@ -104,6 +133,7 @@ export default defineAction({
           "write-back. Omit for inline designs.",
       ),
   }),
+  mcpTool: "search",
   run: async ({ designId, edits, sourceRef }, context) => {
     await assertAccess("design", designId, "editor");
     await snapshotDesignBeforeAgentEdit(designId, context);
@@ -118,14 +148,17 @@ export default defineAction({
         const tweaks = readTweaks(prevData);
         const newSelections = { ...readSelections(prevData) };
         const tokenTypes = readTokenTypes(prevData);
-        for (const { cssVar, value, type } of edits) {
+        const tokenImportSources = readImportSources(prevData);
+        for (const { cssVar, value, type, source } of edits) {
           newSelections[selectionKeyForCssVar(tweaks, cssVar)] = value;
           if (type) tokenTypes[cssVar] = type;
+          if (source) tokenImportSources[cssVar] = source;
         }
         return {
           ...prevData,
           tweakSelections: newSelections,
           tokenTypes,
+          ...(edits.some((edit) => edit.source) ? { tokenImportSources } : {}),
           tweaksAppliedAt: updatedAt,
         };
       },
@@ -133,10 +166,12 @@ export default defineAction({
         const tweaks = readTweaks(data);
         const selections = readSelections(data);
         const tokenTypes = readTokenTypes(data);
+        const sources = readImportSources(data);
         return edits.every(
-          ({ cssVar, value, type }) =>
+          ({ cssVar, value, type, source }) =>
             selections[selectionKeyForCssVar(tweaks, cssVar)] === value &&
-            (!type || tokenTypes[cssVar] === type),
+            (!type || tokenTypes[cssVar] === type) &&
+            (!source || sources[cssVar] === source),
         );
       },
     });

@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
+  projectedLegacy: vi.fn(),
   projection: null as Record<string, unknown> | null,
   where: null as unknown,
   rows: [] as Record<string, unknown>[],
@@ -16,6 +17,9 @@ const state = vi.hoisted(() => ({
   accessFilter: vi.fn(),
 }));
 
+vi.mock("./legacy-dashboard-summaries.js", () => ({
+  listLegacyDashboardSummaries: state.projectedLegacy,
+}));
 function column(name: string) {
   return { name };
 }
@@ -148,6 +152,8 @@ const {
 const ctx = { email: "alice@example.com", orgId: "org-1" };
 
 beforeEach(() => {
+  state.projectedLegacy.mockReset();
+  state.projectedLegacy.mockResolvedValue([]);
   state.projection = null;
   state.where = null;
   state.rows = [];
@@ -329,15 +335,17 @@ describe("listDashboardSummaries", () => {
   });
 
   it("bounds catalog summaries and scopes legacy SQL dashboard reads", async () => {
-    state.settings = {
-      "u:alice@example.com:sql-dashboard-legacy-user": {
+    state.projectedLegacy.mockResolvedValue([
+      {
+        id: "legacy-user",
+        kind: "sql",
         name: "Legacy user dashboard",
+        description: null,
+        createdAt: "",
+        updatedAt: "",
+        orgId: null,
       },
-      "o:org-1:sql-dashboard-legacy-org": {
-        name: "Legacy org dashboard",
-      },
-      "u:alice@example.com:favorites": { ids: ["other"] },
-    };
+    ]);
 
     const result = await listDashboardSummaries(ctx, {
       kind: "sql",
@@ -350,13 +358,12 @@ describe("listDashboardSummaries", () => {
       { kind: "asc", value: { name: "id" } },
     ]);
     expect(result.map((row) => row.id)).toEqual(["legacy-user"]);
-    expect(state.settingsPrefixCalls).toEqual([
-      {
-        prefix: "u:alice@example.com:sql-dashboard-",
-        options: { limit: 1 },
-      },
-      { prefix: "o:org-1:sql-dashboard-", options: { limit: 1 } },
-    ]);
+    // oracle-change: bounded legacy reads now use metadata SQL rather than full settings bodies.
+    expect(state.projectedLegacy).toHaveBeenCalledWith(ctx, {
+      kind: "sql",
+      limit: 1,
+    });
+    expect(state.settingsPrefixCalls).toEqual([]);
   });
 
   it("normalizes dashboard names consistently for matching", () => {
@@ -384,9 +391,35 @@ describe("listDashboardSummaries", () => {
 
     await expect(
       assertDashboardNameIsAvailable(" revenue  dashboard ", ctx),
-    ).rejects.toThrow(
-      'Dashboard name "revenue  dashboard" is already used by visible dashboard "Revenue Dashboard"',
-    );
+    ).rejects.toMatchObject({
+      statusCode: 409,
+      errorCode: "name_taken",
+      details: {
+        name: "revenue  dashboard",
+        suggestion: "revenue  dashboard-2",
+      },
+    });
+  });
+
+  it("checks legacy names and excludes the updated dashboard", async () => {
+    state.rows = [
+      { id: "existing", kind: "sql", name: "Revenue" },
+      { id: "self", kind: "sql", name: "Revenue-3" },
+    ];
+    state.settings = {
+      "u:alice@example.com:sql-dashboard-legacy": { name: " REVENUE-2 " },
+    };
+
+    await expect(
+      assertDashboardNameIsAvailable("Revenue", ctx, "self"),
+    ).rejects.toMatchObject({
+      statusCode: 409,
+      errorCode: "name_taken",
+      details: { name: "Revenue", suggestion: "Revenue-3" },
+    });
+    await expect(
+      assertDashboardNameIsAvailable("Revenue-3", ctx, "self"),
+    ).resolves.toBeUndefined();
   });
 
   it("allows the dashboard being updated to keep its current name", async () => {

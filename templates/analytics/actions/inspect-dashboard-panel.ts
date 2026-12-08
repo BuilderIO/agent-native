@@ -3,6 +3,7 @@ import {
   getRequestOrgId,
   getRequestUserEmail,
 } from "@agent-native/core/server";
+import { clipHead } from "@agent-native/toolkit/dashboard/panel-render-contract";
 import { z } from "zod";
 
 import { isSafeDashboardId } from "../server/lib/dashboard-id";
@@ -12,7 +13,6 @@ import {
   verifyDashboardPanels,
 } from "../server/lib/dashboard-panel-verification";
 import { openDashboard } from "../server/lib/open-dashboard";
-import { clipHead } from "../shared/panel-render-contract";
 
 const INSPECT_BUDGET_MS = 45_000;
 const MAX_PANEL_IDS_LISTED = 40;
@@ -46,6 +46,7 @@ export default defineAction({
   readOnly: true,
   publicAgent: { expose: true, readOnly: true, requiresAuth: true },
   timeoutMs: 55_000,
+  mcpTool: "search",
   run: async (args, actionContext) => {
     const email = getRequestUserEmail();
     if (!email) {
@@ -103,6 +104,7 @@ export default defineAction({
     }
 
     const verification = await verifyDashboardPanels(config, [args.panelId], {
+      dashboardId: args.dashboardId,
       signal: actionContext?.signal,
       filters: args.filters,
       forceRefresh: args.forceRefresh,
@@ -119,6 +121,9 @@ export default defineAction({
       ...inspected,
       config: panel.config ?? null,
       summary: `Panel "${inspected.title}" (${inspected.panelId}) ${describePanelOutcome(inspected)}.`,
+      ...(verification.bigQueryBudget
+        ? { bigQueryBudget: verification.bigQueryBudget }
+        : {}),
     };
   },
 });

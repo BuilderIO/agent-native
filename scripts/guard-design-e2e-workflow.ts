@@ -81,6 +81,10 @@ assert.deepEqual(workflow.on?.pull_request?.paths, [
   "templates/design/app/components/MultiScreenCanvas.tsx",
   "templates/design/app/components/design/design-canvas/**",
   "templates/design/app/components/design/multi-screen/**",
+  "templates/design/app/components/design/LayersPanel.tsx",
+  "templates/design/app/components/design/MultiScreenCanvas.tsx",
+  "templates/design/app/components/design/bridge/animation-pause.bridge.ts",
+  "templates/design/app/global.css",
   "templates/design/app/pages/DesignEditor.tsx",
   "templates/design/app/pages/design-editor/**",
   "templates/design/e2e/base-url.ts",
@@ -90,6 +94,8 @@ assert.deepEqual(workflow.on?.pull_request?.paths, [
   "templates/design/e2e/rails.ts",
   "templates/design/e2e/sql-inline-bytes-scan.ts",
   "templates/design/public/**",
+  "templates/design/e2e/fixtures/seed-perf-stress-design.ts",
+  "templates/design/scripts/canvas-bench/make-sweep-source.ts",
   "templates/design/scripts/runtime-budget.json",
   "templates/design/scripts/runtime-budget.ts",
   "templates/design/scripts/design-export-validation/lib/compare.ts",
@@ -229,7 +235,7 @@ const reportStepByName = (name: string) =>
 const artifactDownload = reportStepByName("Download Design E2E artifacts");
 assert.equal(
   artifactDownload?.uses,
-  "actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
+  "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
 );
 assert.equal(artifactDownload?.with?.pattern, "design-*");
 assert.equal(
@@ -256,7 +262,7 @@ assert.equal(reportArtifact?.with?.["if-no-files-found"], "error");
 const slackPosts = reportSteps.filter(
   (step) =>
     step.uses ===
-      "slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d" &&
+      "slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa" &&
     step.with?.method === "chat.postMessage",
 );
 assert.equal(

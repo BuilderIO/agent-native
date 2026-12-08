@@ -1,4 +1,12 @@
 const messages = {
+  composerSources: {
+    reference: "Référencer un enregistrement…",
+    group: "Enregistrements",
+    authentication: "Connectez-vous pour ajouter une référence.",
+    invalid: "Choisissez une référence valide avant l’envoi.",
+    unavailable:
+      "Une référence sélectionnée n’est plus disponible. Supprimez-la ou sélectionnez-la à nouveau.",
+  },
   meetingAsk: {
     resizeOrDismissAnswers: "Redimensionner ou fermer les réponses",
   },
@@ -229,7 +237,6 @@ const messages = {
     spaces: "Espaces",
     meetings: "Réunions",
     dictate: "Dicter",
-    fromContent: "Depuis Content",
     archive: "Archiver",
     trash: "Corbeille",
     agent: "Agent",
@@ -246,7 +253,7 @@ const messages = {
     noSpaces: "Réunissez les Clips de votre équipe au même endroit",
     noSpacesAdminCta:
       "Demandez à un administrateur de l’organisation de créer le premier espace.",
-    desktopCta: "Obtenir l’app de bureau",
+    desktopCta: "Application de bureau Agent-Native",
     desktopTitle: "Obtenez l’app de bureau Clips.",
     desktopBody:
       "Enregistrez depuis la barre de menus, utilisez un raccourci global et profitez des mises à jour automatiques.",
@@ -286,10 +293,6 @@ const messages = {
     archive: {
       title: "Aucun enregistrement archivé",
       body: "Les Clips archivés restent ici jusqu’à ce que vous souhaitiez les récupérer.",
-    },
-    fromContent: {
-      title: "Aucun envoi depuis Content pour l’instant",
-      body: "Les vidéos que vous envoyez sur une page Content sont enregistrées ici en tant que Clips.",
     },
     trash: {
       title: "La corbeille est vide",
@@ -385,6 +388,17 @@ const messages = {
     noAccess: "Vous n’aurez peut-être pas accès à ce clip.",
     backToLibrary: "Retour à la bibliothèque",
     sharedWithYou: "Partagé avec vous",
+    motionCaptureRequested: "Capture de mouvement demandée",
+    captureTrackReported: "La piste indique {{fps}} i/s",
+    captureRateMeasured: "Mesurée : {{fps}} i/s",
+    captureRateUnverified: "Fréquence d’images non vérifiée",
+    captureMarkers: "Repères de capture",
+    captureMarkerActionIntent: "Intention d’action",
+    captureMarkerObservedEndpoint: "Résultat observé",
+    captureMarkerNote: "Note",
+    captureMarkerUnmapped: "Non associé",
+    captureMarkerUncertainty: "±{{milliseconds}} ms",
+    seekToCaptureMarker: "Accéder à {{label}} à {{timestamp}}",
     storageStillDisconnected: "Le stockage n'est toujours pas connecté",
     finishBuilderOrS3:
       "Utilisez le stockage Builder.io ou configurez un stockage compatible S3, puis réessayez.",
@@ -635,6 +649,8 @@ const messages = {
     them: "Eux",
     me: "Moi",
     regeneratingNotes: "Régénération du résumé",
+    notesAlreadyGenerating:
+      "Un résumé est déjà en cours de génération. Il s'affichera ici dès qu'il sera prêt.",
     meetingRemoved: "Réunion supprimée",
     couldNotRemoveMeeting: "Impossible de supprimer la réunion",
     couldNotLoadMeeting: "Impossible de charger cette réunion.",
@@ -660,7 +676,23 @@ const messages = {
     desktopHint:
       "Pour démarrer les notes, ouvrez Clips Desktop dans la barre de menus et choisissez Start Meeting Notes, ou cliquez sur Start notes lorsque le rappel apparaît. Clips capture le micro et l'audio système, puis écrit la transcription ici.",
     getDesktopApp: "Obtenir l'application de bureau",
+    earlierAudioAdded_one: "{{count}} minute ajoutée d'avant votre démarrage",
+    earlierAudioAdded_other:
+      "{{count}} minutes ajoutées d'avant votre démarrage",
+    earlierAudioAdded_many:
+      "{{count}} minutes ajoutées d'avant votre démarrage",
+    earlierAudioUnreadable:
+      "Impossible de vérifier si cette transcription contient de l'audio antérieur",
+    removeEarlierAudioTitle: "Supprimer l'audio antérieur ?",
+    removeEarlierAudioDescription:
+      "Il sera retiré de la transcription, et le résumé, les actions et la description du clip seront recréés, même si vous avez rédigé cette description vous-même. Un titre généré sera aussi recréé ; celui que vous avez choisi est conservé. Les chapitres éventuels seront aussi supprimés.",
+    couldNotRemoveEarlierAudio: "Impossible de supprimer l'audio antérieur",
     generateNotesFailed: "Impossible de générer le résumé. Essayer à nouveau.",
+    notesSetupTitle: "Connectez Builder.io pour générer le résumé",
+    notesSetupDescription:
+      "Clips rédige le résumé et les actions à partir de votre transcription avec Builder.io, qui inclut des crédits gratuits.",
+    notesBuilderFailed:
+      "Builder.io est connecté, mais n'a renvoyé aucun résumé. Réessayez.",
     attendee_one: "participant {{count}}",
     attendee_other: "participants {{count}}",
     joinCall: "Rejoindre l'appel",
@@ -712,6 +744,10 @@ const messages = {
     noMatches: "Aucun match.",
     noTranscript: "Pas encore de transcription.",
     noTranscriptCaptured: "Aucune transcription n’a été capturée.",
+    unreadableDescription:
+      "La transcription enregistrée est endommagée. La régénérer en crée une nouvelle à partir de l’audio du clip.",
+    partialTranscript:
+      "Transcription partielle : l’enregistrement a été coupé, il peut donc manquer des passages.",
     backupFailed:
       "Aucune parole n’a été capturée localement et la transcription de sauvegarde n’a pas été terminée. Réessayez ou vérifiez les autorisations du microphone et de la parole.",
     backupNotSetup:
@@ -795,6 +831,10 @@ const messages = {
     saveThumbnail: "Enregistrer la miniature",
   },
   shareDialog: {
+    enterPassword: "Saisir un mot de passe",
+    showPassword: "Afficher le mot de passe",
+    hidePassword: "Masquer le mot de passe",
+    copyPassword: "Copier le mot de passe",
     redactionsPendingTitle: "Terminer les masquages avant le partage",
     redactionsPendingBody:
       "Masquages en attente : {{count}}. Appliquez-les dans l’éditeur avant de partager ; la vidéo contient encore le contenu d’origine.",
@@ -820,7 +860,7 @@ const messages = {
     openInCodex: "Ouvrir dans Codex",
     copyAgentPrompt: "Copier le prompt pour agent",
     agentPrompt:
-      "Lisez cette URL de contexte Clips pour agent : {{agentContextUrl}}. Lisez la transcription complète avec apis.transcript et récupérez recommendedFrames[].url (ou apis.frame.urlTemplate avec atMs) comme images. Conservez exactement id et agent_access. En cas d'erreur, consultez failureKind, error et nextStep dans la réponse JSON. Si failureKind=access, expliquez que le lien ne donne pas accès ; pour un clip privé, demandez au propriétaire de choisir {{shareWithAgents}} dans le menu de partage Clips et d'envoyer le lien généré. Si failureKind=media alors que la transcription fonctionne, expliquez que les médias stockés n'ont pas pu être récupérés et qu'un autre lien ne résoudra pas le problème. Si failureKind=processing, suivez nextStep ; cela ne signifie pas que le clip manque ni que le lien est invalide. Si failureKind=expired, demandez au propriétaire de prolonger ou supprimer l'expiration du clip dans le menu de partage, d'enregistrer, puis de choisir {{shareWithAgents}} et d'envoyer le nouveau lien. Utilisez aussi browserDiagnostics si disponible pour signaler un problème. Si votre outil ne peut pas renvoyer d'images ni ouvrir ces liens, indiquez que votre outil a cette limite ; ce n'est pas une erreur de Clips.",
+      "Lisez cette URL de contexte Clips pour agent : {{agentContextUrl}}. Lisez la transcription complète avec apis.transcript et récupérez recommendedFrames[].url (ou apis.frame.urlTemplate avec atMs) comme images. Conservez exactement id et agent_access. En cas d'erreur, consultez failureKind, error et nextStep dans la réponse JSON. Si failureKind=access, expliquez que le lien ne donne pas accès ; pour un clip privé, demandez au propriétaire de choisir {{shareWithAgents}} dans le menu de partage Clips et d'envoyer le lien généré. Si failureKind=media alors que la transcription fonctionne, expliquez que les médias stockés n'ont pas pu être récupérés et qu'un autre lien ne résoudra pas le problème. Si failureKind=processing, suivez nextStep ; cela ne signifie pas que le clip manque ni que le lien est invalide. Si failureKind=expired, demandez au propriétaire de prolonger ou supprimer l'expiration du clip dans le menu de partage, d'enregistrer, puis de choisir {{shareWithAgents}} et d'envoyer le nouveau lien. Utilisez aussi browserDiagnostics si disponible pour signaler un problème. Si vous ne pouvez pas ouvrir les URL des images comme des images, appelez l'outil Clips get-recording-frames avec l'ID de l'enregistrement de cette URL de contexte s'il est disponible. Sinon, dites à l'utilisateur que connecter Clips à l'adresse {{connectUrl}} vous permet de voir les images.",
     agentTokenDescription:
       "Lien temporaire en lecture seule pour les agents, car ce clip n’est pas public. Expire dans 2 heures.",
     agentPublicDescription:
@@ -965,35 +1005,10 @@ const messages = {
     saved: "Enregistré",
   },
   downloadRoute: {
-    pageTitle: "Télécharger Clips Desktop",
-    description:
-      "Enregistrez votre écran depuis la barre d’état système. Application de bureau à mise à jour automatique pour macOS, Windows et Linux.",
-    macSublabel: "Universel (Apple Silicon + Intel)",
-    windowsSublabel: "Programme d'installation de MSI 64 bits",
+    pageTitle: "Télécharger Agent-Native pour ordinateur",
     downloadFor: "Télécharger pour {{platform}}",
-    downloadStarted: "Téléchargement lancé",
-    downloadAgain: "Cela n’a pas fonctionné ? Réessayez de télécharger",
-    alsoFor: "Également disponible pour {{platform}}",
     backToLibrary: "Retour à la bibliothèque",
-    clipsDesktop: "Télécharger Clips",
-    stable: "Stable",
-    nightly: "Nightly",
-    allPlatforms: "Toutes les plateformes",
-    releaseChannel: "Canal de publication",
-    switchToNightly: "Passer aux versions Nightly",
-    switchToStable: "Passer aux versions stables",
-    retry: "Réessayer",
-    mountError:
-      "Clips n’a pas pu trouver son chemin dans cet espace de travail. Demandez à l’administrateur de vérifier la configuration du chemin de l’application.",
-    heroDescription:
-      "Un enregistreur de barre de menus pour l’écran, la caméra et écran + caméra. Démarrage en un clic, bulle caméra déplaçable et lien de partage instantané à l’arrêt.",
-    versionReleased: "Version {{version}} — publiée {{date}}",
-    version: "Traduit: Version {{version}}",
-    manifestError: "Impossible de charger le manifeste de version. Réessayez.",
-    loadingRelease: "Chargement de la dernière version…",
     chromeTitle: "Extension Chrome pour les journaux du navigateur",
-    chromeDescription:
-      "Utilisez l'extension lorsque vous souhaitez un enregistrement plus une console expurgée et récupérez les diagnostics/XHR à partir de l'onglet à partir duquel vous lancez. L'application de bureau reste l'enregistreur quotidien le plus fluide.",
     installChrome: "Installer l'extension Chrome",
     chromePending: "Chrome Web Store URL en attente",
   },
@@ -1170,6 +1185,8 @@ const messages = {
     visibilityDescription:
       "S'applique aux enregistrements que vous créez. Vous pouvez la modifier sur chaque enregistrement.",
     useOrgDefault: "Utiliser la valeur par défaut de {{org}} ({{visibility}})",
+    enforceOrgDefault:
+      "Les membres ne peuvent pas définir leur propre valeur par défaut",
     useDefault: "Utiliser la valeur par défaut ({{visibility}})",
     transcriptExport: "Export des transcriptions",
     logoDescription:
@@ -1186,6 +1203,11 @@ const messages = {
     reconnect: "Reconnecter",
     connectedAs: "Connecté en tant que {{account}}",
     needsReconnect: "{{account}} doit être reconnecté.",
+    calendarsDescription:
+      "Clips affiche les réunions des calendriers que vous activez.",
+    mainCalendar: "Calendrier principal",
+    showCalendar: "Afficher les réunions de {{calendar}}",
+    calendarsLoadFailed: "Impossible de charger les calendriers de ce compte.",
     disconnectFailed: "Impossible de déconnecter le calendrier.",
     disconnectCalendarDescription:
       "Clips ne synchronise plus les réunions à venir de {{account}}.",
@@ -1296,6 +1318,42 @@ const messages = {
     trackInDashboard: "Suivre dans un tableau de bord",
     chooseDashboardAction: "Choisir un tableau de bord",
   },
+  libraryFilters: {
+    source: "Provenance",
+    sourceShort: "Provenance",
+    sourceClips: "Enregistré dans Clips",
+    sourceContent: "Envoyé depuis une page Content",
+    sourceAll: "Toutes les provenances",
+    madeBy: "Créé par",
+    madeByPerson: "Une personne",
+    madeByAgent: "Un agent",
+    created: "Date de création",
+    sharing: "Partage",
+    sharingPrivate: "Privé",
+    sharingOrg: "Organisation",
+    sharingPublic: "Public",
+    sharingShared: "Partagé avec quelqu’un",
+    sharingNotShared: "Non partagé",
+    length: "Durée",
+    lengthUnder1m: "Moins d’une minute",
+    length1To5m: "De 1 à 5 minutes",
+    length5To20m: "De 5 à 20 minutes",
+    lengthOver20m: "Plus de 20 minutes",
+    tag: "Étiquette",
+    tagOne: "étiquette",
+    tagOther: "étiquettes",
+    transcript: "Transcription",
+    transcriptYes: "Avec transcription",
+    transcriptNo: "Sans transcription",
+    matchCount_one: "{{count}} clip correspond",
+    matchCount_many: "{{count}} de clips correspondent",
+    matchCount_other: "{{count}} clips correspondent",
+    showingWhere: "Clips affichés où",
+    emptyTitle: "Aucun clip ne correspond à ces filtres",
+    emptyBody: "Modifiez ou effacez les filtres pour voir plus de clips.",
+    showAll: "Afficher les clips de toutes provenances",
+    clear: "Effacer les filtres",
+  },
   libraryGrid: {
     spaceRoot: "Racine de l’espace",
     libraryRoot: "Racine de la bibliothèque",
@@ -1351,6 +1409,8 @@ const messages = {
     connectStorage:
       "Utilisez le stockage Builder.io (stockage et IA dans l’offre gratuite) ou un stockage compatible S3 avant d’assembler les enregistrements.",
     created: "Enregistrement assemblé créé",
+    timeout:
+      "L’assemblage des enregistrements a expiré. Essayez des enregistrements plus courts ou réessayez.",
     failed: "Échec de l’assemblage des enregistrements",
     noOtherRecordings: "Aucun autre enregistrement disponible.",
     combineOrder: "Ordre de combinaison",
@@ -1415,6 +1475,21 @@ const messages = {
     unresolve: "Rouvrir",
     delete: "Supprimer",
     moreActions: "Autres actions pour le commentaire de {{author}}",
+    addEmoji: "Ajouter un emoji",
+    mention: "Mentionner quelqu’un",
+    noMatchingMembers: "Aucun membre de l’organisation correspondant.",
+    format: {
+      toolbar: "Mise en forme",
+      bold: "Gras",
+      italic: "Italique",
+      strike: "Barré",
+      code: "Code en ligne",
+      link: "Lien",
+      linkField: "Adresse du lien",
+      linkPlaceholder: "Collez un lien",
+      applyLink: "Appliquer le lien",
+      removeLink: "Supprimer le lien",
+    },
   },
   shareMeeting: {
     pageTitle: "Notes de réunion · Clips",
@@ -1560,6 +1635,7 @@ const messages = {
   transcriptBubbles: {
     listening: "Écoute…",
     noTranscript: "Aucune transcription pour le moment.",
+    unreadable: "Impossible de lire cette transcription.",
     liveTranscriptDescription:
       "La transcription en direct apparaîtra ici lorsque les notes commenceront.",
     me: "Moi",
@@ -1765,9 +1841,7 @@ const messages = {
       "Capturez les onglets du navigateur avec l’extension Chrome.",
     chromePendingDescription:
       "Browser logs option is ready, pending the Chrome Web Store URL. (Localisé)",
-    desktopTitle: "Desktop app (Localisé)",
-    desktopDescription:
-      "Enregistrez avec des raccourcis globaux et l’audio du système.",
+    desktopTitle: "Application de bureau Agent-Native",
     openDesktopApp: "Open desktop app (Localisé)",
   },
   editableTitle: {
@@ -1913,6 +1987,7 @@ const messages = {
       "Fix camera access or switch to Screen mode before recording. (Localisé)",
     captureSource: "Capture source (Localisé)",
     selectedSurface: "{{surface}} selected (Localisé)",
+    captureFrameRate: "Fréquence d’images de capture",
     change: "Change (Localisé)",
     audioAndCamera: "Audio & camera (Localisé)",
     audio: "Audio (Localisé)",
@@ -2062,6 +2137,7 @@ const messages = {
     freeClipsLeft_one: "Il vous reste {{count}} clip gratuit",
     freeClipsLeft_other: "Il vous reste {{count}} clips gratuits",
     freeClipsLeft_many: "Il vous reste {{count}} clips gratuits",
+    activateBuilder: "Activer Builder.io",
     hostedClipsExhaustedTitle:
       "Connectez Builder.io gratuitement pour continuer à enregistrer",
     hostedClipsExhaustedDescription:
@@ -2278,6 +2354,13 @@ const messages = {
     flowOriginalTranscript: "Afficher la transcription d’origine",
     flowCleanupSkipped: "Nettoyage ignoré, texte d’origine conservé",
     flowBacktrackSkipped: "Modification ignorée, texte reconnu conservé",
+    flowAppleSpeechParakeetMissing: "Apple Speech · Parakeet non téléchargé",
+    flowAppleSpeechParakeetDownloading:
+      "Apple Speech · Téléchargement de Parakeet",
+    flowAppleSpeechParakeetLoading: "Apple Speech · Chargement de Parakeet",
+    flowAppleSpeechParakeetBusy: "Apple Speech · Parakeet occupé",
+    flowAppleSpeechParakeetFailed:
+      "Apple Speech · Échec du chargement de Parakeet",
     flowCancelDictation: "Annuler la dictée",
     flowCopying: "Copie de la transcription…",
     aiProcessed: "Traité par l’IA",
@@ -2416,7 +2499,6 @@ const messages = {
     goHome: "Aller à l’accueil",
     testMic: "Tester le micro",
     archivePageTitle: "Archives · Clips",
-    fromContentPageTitle: "Depuis Content · Clips",
     openContentPage: "Ouvrir la page",
     insightsPageTitle: "Analyses · Clips",
     folderPageTitle: "Dossier · Clips",

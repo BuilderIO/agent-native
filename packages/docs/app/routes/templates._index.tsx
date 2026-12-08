@@ -3,6 +3,11 @@ import { useActionQuery } from "@agent-native/core/client/hooks";
 import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { useLoaderData, useSearchParams } from "react-router";
 
+import {
+  LEGACY_APP_SLUGS,
+  legacyAppUrl,
+  useAppsDomainCutover,
+} from "../components/apps-domain-cutover";
 import { BuildOnlinePopover } from "../components/BuilderWaitlistPopover";
 import {
   SHOW_COMMUNITY_APPS,
@@ -12,7 +17,11 @@ import {
 import { CommunityAppCard } from "../components/CommunityAppCard";
 import { CommunityAppSubmissionDialog } from "../components/CommunityAppSubmissionDialog";
 import { sitePathForLocale } from "../components/docs-locale";
-import { featuredTemplates, TemplateCard } from "../components/TemplateCard";
+import {
+  featuredTemplates,
+  TemplateCard,
+  templates,
+} from "../components/TemplateCard";
 import { Button } from "../components/website-redesign/ds/button";
 import {
   GridInner,
@@ -40,6 +49,13 @@ export async function loader() {
 export default function TemplatesPage() {
   const t = useT();
   const { locale } = useLocale();
+  const appsCutover = useAppsDomainCutover();
+  const apps = appsCutover
+    ? [
+        ...featuredTemplates,
+        ...templates.filter((template) => template.slug === "chat"),
+      ]
+    : featuredTemplates;
   const { apps: seedApps } = useLoaderData<typeof loader>();
   const { data: communityCatalog } = useActionQuery(
     "list-community-apps",
@@ -98,10 +114,39 @@ export default function TemplatesPage() {
             {/* Breaks back out of the section's padding so cards fill the
                 content measure while keeping their gutters. */}
             <div className="-mx-4 grid min-w-0 gap-1 bg-[var(--b-bg-page)] p-0 sm:-mx-6 sm:grid-cols-2 lg:grid-cols-3">
-              {featuredTemplates.map((template) => (
-                <TemplateCard key={template.name} template={template} />
+              {apps.map((template) => (
+                <TemplateCard
+                  key={template.name}
+                  template={template}
+                  appsCutover={appsCutover}
+                />
               ))}
             </div>
+            {appsCutover ? (
+              <details className="mt-4 text-sm text-[var(--b-text-muted)]">
+                <summary className="w-fit cursor-pointer underline underline-offset-2">
+                  {t("templatesPage.viewLegacyApps")}
+                </summary>
+                <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 p-0 [&>li]:list-none">
+                  {LEGACY_APP_SLUGS.map((slug) => (
+                    <li key={slug}>
+                      <a
+                        className="text-[var(--b-text-link)] underline underline-offset-2"
+                        href={legacyAppUrl(slug)}
+                      >
+                        {slug === "dispatch"
+                          ? "Slack"
+                          : slug === "clips"
+                            ? "Meeting notes"
+                            : slug === "slides"
+                              ? "Decks"
+                              : slug.charAt(0).toUpperCase() + slug.slice(1)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : null}
           </section>
 
           {/* Its own band under the card grid rather than a cell inside it,

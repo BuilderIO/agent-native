@@ -33,6 +33,7 @@ server/                # Nitro API server
   routes/
     api/               # Route-only endpoints (uploads, webhooks, OAuth, streaming)
     [...page].get.ts   # SSR catch-all (delegates to React Router)
+    index.get.ts       # Root SSR route (re-exports the catch-all)
   plugins/             # Server plugins (startup logic)
   lib/                 # Shared server modules
 
@@ -175,7 +176,7 @@ Use `pnpm db:push` for the local PGlite database.
 | Variable        | Required                     | Description                                                                   |
 | --------------- | ---------------------------- | ----------------------------------------------------------------------------- |
 | `DATABASE_URL`  | Production yes, local dev no | PostgreSQL or PGlite database URL (local dev default: `pglite:./data/pglite`) |
-| `AUTH_DISABLED` | Optional                     | Set to `true` or `1` to skip login/signup (local dev/preview only)            |
+| `AUTH_DISABLED` | Optional                     | Set to `true` or `1` to skip login/signup (loopback local dev only)           |
 
 ## Extensions (Framework Feature)
 

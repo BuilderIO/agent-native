@@ -2,7 +2,16 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 import { TEMPLATES } from "../cli/templates-meta.js";
 import {
@@ -75,7 +84,35 @@ vi.mock("../settings/index.js", () => ({
   putSetting: vi.fn(),
 }));
 
+let isolatedCwd: string;
+let defaultCwdSpy: ReturnType<typeof vi.spyOn> | undefined;
+
 describe("agent discovery", () => {
+  beforeAll(() => {
+    isolatedCwd = fs.mkdtempSync(
+      path.join(os.tmpdir(), "agent-discovery-cwd-"),
+    );
+    fs.mkdirSync(path.join(isolatedCwd, "packages/core/src/server"), {
+      recursive: true,
+    });
+    fs.writeFileSync(
+      path.join(isolatedCwd, "packages/core/src/server/agent-discovery.ts"),
+      "",
+    );
+    fs.mkdirSync(path.join(isolatedCwd, "templates"), { recursive: true });
+    fs.writeFileSync(
+      path.join(isolatedCwd, "package.json"),
+      JSON.stringify({
+        name: "agentnative",
+        "agent-native": { workspaceCore: "@agent-native/core" },
+      }),
+    );
+  });
+
+  afterAll(() => {
+    fs.rmSync(isolatedCwd, { recursive: true, force: true });
+  });
+
   it("preserves the deprecated plural handle helper for public subpath imports", () => {
     expect(agentHandleNumberVariant("reports")).toBe("report");
     expect(agentHandleNumberVariant("report")).toBe("reports");
@@ -96,10 +133,13 @@ describe("agent discovery", () => {
     ) as typeof previousEnv;
     for (const key of DISCOVERY_ENV_KEYS) delete process.env[key];
     process.env.NODE_ENV = "test";
+    defaultCwdSpy = vi.spyOn(process, "cwd").mockReturnValue(isolatedCwd);
     resetBuiltinAgentsConfigForTests();
   });
 
   afterEach(() => {
+    defaultCwdSpy?.mockRestore();
+    defaultCwdSpy = undefined;
     for (const key of DISCOVERY_ENV_KEYS) restoreEnv(key, previousEnv[key]);
     resetBuiltinAgentsConfigForTests();
   });
@@ -365,6 +405,27 @@ describe("agent discovery", () => {
     ).rejects.toThrow("Unable to read connected agent resources");
     await expect(discoverAgents("dispatch")).resolves.toEqual(
       getBuiltinAgents("dispatch"),
+    );
+  });
+
+  it("keeps remote resources best-effort when using a workspace manifest snapshot", async () => {
+    resourceListMock.mockRejectedValueOnce(new Error("resource store offline"));
+    process.env.AGENT_NATIVE_WORKSPACE_APPS_JSON = "{invalid";
+    await expect(
+      discoverAgents("sender", {
+        workspaceAppsManifest: [
+          {
+            id: "sibling",
+            name: "Sibling",
+            description: "",
+            path: "/sibling",
+            homePath: "/home",
+            url: "https://workspace.example.test/sibling",
+          },
+        ],
+      }),
+    ).resolves.toContainEqual(
+      expect.objectContaining({ id: "sibling", source: "workspace" }),
     );
   });
 
@@ -2087,6 +2148,42 @@ describe("agent discovery", () => {
         reason: "workspace-metadata",
       });
     });
+  });
+
+  it("skips non-app workspace directories but rejects invalid package files", async () => {
+    const workspaceRoot = fs.mkdtempSync(
+      path.join(os.tmpdir(), "agent-discovery-workspace-"),
+    );
+    const cwdSpy = vi.spyOn(process, "cwd").mockReturnValue(workspaceRoot);
+    try {
+      fs.writeFileSync(
+        path.join(workspaceRoot, "package.json"),
+        JSON.stringify({
+          name: "test-workspace",
+          "agent-native": { workspaceCore: "workspace-core" },
+        }),
+      );
+      const appsDir = path.join(workspaceRoot, "apps");
+      fs.mkdirSync(path.join(appsDir, "notes"), { recursive: true });
+      fs.mkdirSync(path.join(appsDir, "healthy"));
+      fs.writeFileSync(
+        path.join(appsDir, "healthy", "package.json"),
+        JSON.stringify({ name: "healthy" }),
+      );
+      await expect(loadWorkspaceAppsManifest(true)).resolves.toEqual([
+        expect.objectContaining({ id: "healthy" }),
+      ]);
+      fs.writeFileSync(
+        path.join(appsDir, "notes", "package.json"),
+        "{bad json",
+      );
+      await expect(loadWorkspaceAppsManifest(true)).rejects.toThrow(
+        "Invalid workspace package: notes",
+      );
+    } finally {
+      cwdSpy.mockRestore();
+      fs.rmSync(workspaceRoot, { recursive: true, force: true });
+    }
   });
 
   it("skips filesystem apps with unreadable route trees in best-effort discovery", async () => {

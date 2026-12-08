@@ -13,6 +13,7 @@ import {
   isVerificationLinkInvalid,
   oauthReturnTarget,
   resolveGoogleAuthUrlPath,
+  resolveOAuthReturnOrigin,
   shouldUseIdentitySsoForGoogle,
   shouldAutoFederateIdentitySso,
   shouldHideAuthSubtitle,
@@ -337,6 +338,57 @@ describe("AuthPage", () => {
     expect(html).toContain('id="use-password-link"');
   });
 
+  it("renders every selector the live QA harness drives to sign in", async () => {
+    const { QA_SIGN_IN_PATH, QA_SIGN_IN_SELECTORS } =
+      await import("../../../../../e2e/labs/qa-sign-in-selectors.ts");
+    const props = propsFromHtml(getOnboardingHtml({ authMode: "magic-link" }));
+    const html = renderToString(<AuthPage {...props} />);
+
+    expect(QA_SIGN_IN_PATH).toBe("/sign-in");
+    for (const selector of Object.values(QA_SIGN_IN_SELECTORS)) {
+      expect(selector).toMatch(/^#[\w-]+$/);
+      expect(html).toContain(`id="${selector.slice(1)}"`);
+    }
+    expect(html).toMatch(
+      new RegExp(`<input[^>]*id="${QA_SIGN_IN_SELECTORS.email.slice(1)}"`),
+    );
+    expect(html).toMatch(
+      new RegExp(`<button[^>]*id="${QA_SIGN_IN_SELECTORS.submit.slice(1)}"`),
+    );
+  });
+
+  it("renders every sign-in form and tab disabled until the page hydrates", () => {
+    for (const authMode of ["magic-link", "password"] as const) {
+      const props = propsFromHtml(getOnboardingHtml({ authMode }));
+      const html = renderToString(<AuthPage {...props} />);
+      const disabledFieldset = '<fieldset[^>]*\\sdisabled=""[^>]*>';
+      const forms = [
+        ...html.matchAll(
+          new RegExp(
+            `(${disabledFieldset})?<form\\b[^>]*>(${disabledFieldset})?`,
+            "g",
+          ),
+        ),
+      ];
+
+      expect(forms.length).toBeGreaterThan(0);
+      for (const [, before, inside] of forms) {
+        expect(before || inside).toBeTruthy();
+      }
+    }
+
+    const html = renderToString(
+      <AuthPage
+        {...propsFromHtml(getOnboardingHtml({ authMode: "password" }))}
+      />,
+    );
+    for (const id of ["auth-signup-tab", "auth-login-tab"]) {
+      expect(html).toMatch(
+        new RegExp(`<button[^>]*id="${id}"[^>]*\\sdisabled=""`),
+      );
+    }
+  });
+
   it("keeps the magic-link entry subtitle honest about the controls it renders", () => {
     const props = propsFromHtml(getOnboardingHtml({ authMode: "magic-link" }));
     const html = renderToString(<AuthPage {...props} />);
@@ -359,20 +411,60 @@ describe("AuthPage", () => {
   it("returns Builder Electron OAuth to the local workspace gateway", () => {
     const target = "/agent?tab=context";
     const genericElectron = "Mozilla/5.0 Electron/32.0 BuilderDesktop";
+    const localApp = "http://127.0.0.1:8080";
 
-    expect(oauthReturnTarget(target, "", genericElectron)).toBe(
+    expect(oauthReturnTarget(target, "", genericElectron, localApp)).toBe(
       "http://127.0.0.1:8080/agent?tab=context",
     );
+    for (const loopbackApp of [
+      "http://localhost:8100",
+      "http://127.1.2.3:8100",
+      "http://[::1]:8100",
+    ]) {
+      expect(oauthReturnTarget(target, "", genericElectron, loopbackApp)).toBe(
+        "http://127.0.0.1:8080/agent?tab=context",
+      );
+    }
     expect(
       oauthReturnTarget(
         target,
         "",
         "Mozilla/5.0 Electron/43.4.0 AgentNativeDesktop/0.1.150",
+        localApp,
       ),
     ).toBe("http://127.0.0.1:8080/agent?tab=context");
-    expect(oauthReturnTarget(target, "", "Mozilla/5.0 Chrome/138.0")).toBe(
-      target,
-    );
+    expect(
+      oauthReturnTarget(target, "", "Mozilla/5.0 Chrome/138.0", localApp),
+    ).toBe(target);
+  });
+
+  it("returns a hosted app's OAuth to the app in any Electron browser", () => {
+    const target = "/deck/deck-1";
+    const t3CodeBrowser =
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) T3CodeBeta/0.1.6 Chrome/152.0.7977.169 Electron/44.10.0 Safari/537.36";
+
+    for (const userAgent of [
+      t3CodeBrowser,
+      "Mozilla/5.0 Electron/32.0 BuilderDesktop",
+      "Mozilla/5.0 Electron/43.4.0 AgentNativeDesktop/0.1.150",
+    ]) {
+      for (const hostedApp of [
+        "https://slides.agent-native.com",
+        "https://127.example.com",
+      ]) {
+        expect(oauthReturnTarget(target, "", userAgent, hostedApp)).toBe(
+          target,
+        );
+      }
+    }
+    expect(oauthReturnTarget(target, "", t3CodeBrowser, "")).toBe(target);
+    expect(
+      resolveOAuthReturnOrigin({
+        previewOrigin: "",
+        workspaceGatewayReturnOrigin: "",
+        userAgent: t3CodeBrowser,
+      }),
+    ).toBe("");
   });
 
   it("keeps Builder preview OAuth at the public app root", () => {

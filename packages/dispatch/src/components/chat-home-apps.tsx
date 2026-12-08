@@ -1,167 +1,277 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { AppOpenActions } from "@agent-native/toolkit/app/chat/chat-first/app-open-actions";
-import { IconArrowUpRight, IconPlus } from "@tabler/icons-react";
-import { useMemo, useState } from "react";
+import { IconButtonLink } from "@agent-native/toolkit/ui/base-ui/button";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import { IconPin, IconPinFilled, IconSettings } from "@tabler/icons-react";
+import { useMemo } from "react";
 import { Link } from "react-router";
 
-import {
-  orderWorkspaceApps,
-  useWorkspaceAppLayout,
-  workspaceAppMatchesQuery,
-} from "../lib/workspace-app-layout";
-import { workspaceAppHref } from "../lib/workspace-apps";
+import { type AppGroup, buildAppGroups } from "../lib/app-groups";
+import { useWorkspaceAppLayout } from "../lib/workspace-app-layout";
+import type { WorkspaceAppSummary } from "../lib/workspace-apps";
 import { ActionQueryError } from "./action-query-error";
-import { AppIcon } from "./app-icon";
-import { CreateAppPopover } from "./create-app-popover";
+import { AppMark } from "./app-mark";
 import {
   dispatchNavLinkTarget,
   useDispatchWorkspaceAppLauncher,
 } from "./layout/Layout";
-import { Button } from "./ui/button";
-import { Skeleton } from "./ui/skeleton";
-import {
-  WorkspaceAppSearch,
-  WorkspaceAppSearchEmpty,
-} from "./workspace-app-search";
 
+interface HomeApp {
+  id: string;
+  name: string;
+  icon?: string | undefined;
+  source?: WorkspaceAppSummary["source"];
+  description?: string | undefined;
+  app: WorkspaceAppSummary;
+}
+
+/** The home screen's app grid: Apps, then each group's tiles. */
 export function DispatchChatHomeApps() {
   const t = useT();
   const launcher = useDispatchWorkspaceAppLauncher();
-  const { layout } = useWorkspaceAppLayout();
-  const [query, setQuery] = useState("");
-  const apps = useMemo(
+  const { layout, togglePinned } = useWorkspaceAppLayout();
+  const groups = useMemo(
     () =>
-      orderWorkspaceApps(launcher?.workspaceApps ?? [], layout)
-        .map((app) => ({
+      buildAppGroups<HomeApp>(
+        (launcher?.workspaceApps ?? []).map((app) => ({
+          id: app.id,
+          name: app.name,
+          icon: app.icon,
+          source: app.source,
           app,
           description: app.defaultDescriptionKey
             ? t(app.defaultDescriptionKey)
             : app.description,
-        }))
-        .filter(({ app, description }) =>
-          workspaceAppMatchesQuery({ ...app, description }, query),
-        ),
-    [launcher?.workspaceApps, layout, query, t],
+        })),
+        layout,
+        {
+          pinned: t("mvpHome.groupPinned"),
+          workspace: t("mvpHome.groupWorkspace"),
+          hosted: t("mvpHome.groupHosted"),
+        },
+      ),
+    [launcher?.workspaceApps, layout, t],
   );
   if (!launcher) return null;
 
-  if (launcher.error && launcher.workspaceApps.length === 0) {
+  if (launcher.workspaceAppsStatus === "error") {
     return (
-      <div className="mx-auto w-full max-w-[1000px]">
+      <section className="dispatch-home-apps">
         <ActionQueryError
           error={launcher.error}
           onRetry={launcher.retry}
           queryName={launcher.errorQueryName}
         />
-      </div>
+      </section>
     );
   }
-  if (!launcher.isLoading && launcher.workspaceApps.length === 0) return null;
 
+  const pinnedIds = new Set(layout.pinnedIds);
   return (
-    <div className="mx-auto w-full max-w-[1000px]">
+    <section
+      className="dispatch-home-apps"
+      aria-labelledby="dispatch-home-apps-heading"
+    >
       {launcher.error ? (
         <ActionQueryError
           error={launcher.error}
           onRetry={launcher.retry}
-          className="mb-3"
           queryName={launcher.errorQueryName}
         />
       ) : null}
-      <section aria-label={t("dispatch.nav.apps")}>
-        <header className="mb-3 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-sm font-semibold text-foreground">
-            {t("dispatch.nav.apps")}
-          </h2>
-          <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none">
-            <WorkspaceAppSearch
-              query={query}
-              onQueryChange={setQuery}
-              className="w-full max-w-[280px]"
-            />
-            <CreateAppPopover
-              align="end"
-              onCreated={launcher.retry}
-              trigger={
-                <Button type="button" size="sm" variant="outline">
-                  <IconPlus size={16} aria-hidden="true" />
-                  {t("dispatch.pages.chatFirstNewApp")}
-                </Button>
+      <h2
+        id="dispatch-home-apps-heading"
+        className="dispatch-home-apps__heading"
+      >
+        {t("mvpHome.appsHeading")}
+      </h2>
+      {launcher.workspaceAppsStatus === "loading" ? (
+        <HomeAppsSkeleton />
+      ) : (
+        groups.map((group) => (
+          <HomeAppGroup
+            key={group.id}
+            group={group}
+            isPinned={(id) => pinnedIds.has(id.toLowerCase())}
+            onOpen={(row) =>
+              launcher.openApp({
+                id: row.app.id,
+                name: row.app.name,
+                source: row.app.source ?? "workspace",
+              })
+            }
+            onTogglePinned={(row) => togglePinned(row.id)}
+          />
+        ))
+      )}
+    </section>
+  );
+}
+
+function HomeAppGroup({
+  group,
+  isPinned,
+  onOpen,
+  onTogglePinned,
+}: {
+  group: AppGroup<HomeApp>;
+  isPinned: (id: string) => boolean;
+  onOpen: (row: HomeApp) => void;
+  onTogglePinned: (row: HomeApp) => void;
+}) {
+  const t = useT();
+  const labelId = `dispatch-home-apps-${group.id}`;
+  return (
+    <div
+      className="dispatch-home-apps__group"
+      role="group"
+      aria-labelledby={labelId}
+    >
+      <div className="dispatch-home-apps__label">
+        <span id={labelId}>{group.label}</span>
+        {group.kind === "pinned" ? null : (
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <IconButtonLink
+                  size="sm"
+                  variant="ghost"
+                  color="gray"
+                  aria-label={t("mvpHome.manageApps")}
+                  className="text-dispatch-faint hover:text-foreground"
+                  render={<Link to={dispatchNavLinkTarget("/apps")} />}
+                >
+                  <IconSettings size={12} aria-hidden="true" />
+                </IconButtonLink>
               }
             />
-          </div>
-        </header>
-        {launcher.isLoading && launcher.workspaceApps.length === 0 ? (
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {Array.from({ length: 6 }, (_, index) => (
-              <div
-                key={index}
-                className="flex min-w-0 items-center gap-3 rounded-xl bg-muted/30 px-3 py-2.5"
-              >
-                <Skeleton className="size-7 rounded-lg" />
-                <div className="min-w-0 flex-1 space-y-1.5">
-                  <Skeleton className="h-4 w-20" />
-                  <Skeleton className="h-3 w-40 max-w-full" />
-                </div>
-                <Skeleton className="h-7 w-20" />
-              </div>
-            ))}
-          </div>
-        ) : apps.length > 0 ? (
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {apps.map(({ app, description }) => {
-              const href = workspaceAppHref(app);
-              return (
-                <article
-                  key={app.id}
-                  className="flex min-w-0 items-center gap-3 rounded-xl bg-muted/30 px-3 py-2.5 transition-colors hover:bg-muted/50"
-                >
-                  <div className="flex min-w-0 flex-1 items-center gap-3">
-                    <AppIcon id={app.id} name={app.name} size="sm" />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold text-foreground">
-                        {app.name}
-                      </span>
-                      {description ? (
-                        <span className="mt-0.5 block truncate text-xs text-muted-foreground">
-                          {description}
-                        </span>
-                      ) : null}
-                    </span>
-                  </div>
-                  <AppOpenActions
-                    name={app.name}
-                    href={href}
-                    onOpen={() => launcher.openApp(app)}
-                    showNewTabOption={Boolean(href)}
-                    labels={{
-                      openApp: t("dispatch.pages.openApp", {
-                        defaultValue: "Open",
-                      }),
-                      openAppAccessible: t("dispatch.pages.chatFirstOpenApp", {
-                        name: app.name,
-                      }),
-                      openInNewTab: t("dispatch.pages.chatFirstOpenInNewTab"),
-                      moreOptions: t("extensions.optionsFor", {
-                        name: app.name,
-                      }),
-                    }}
-                  />
-                </article>
-              );
-            })}
-          </div>
-        ) : (
-          <WorkspaceAppSearchEmpty query={query} onClear={() => setQuery("")} />
+            <TooltipPopup side="bottom">{t("mvpHome.manageApps")}</TooltipPopup>
+          </Tooltip>
         )}
-        <Link
-          to={dispatchNavLinkTarget("/apps")}
-          className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground"
-        >
-          {t("dispatch.pages.allApps")}
-          <IconArrowUpRight size={14} aria-hidden="true" />
-        </Link>
-      </section>
+      </div>
+      {group.apps.length === 0 ? (
+        <p className="dispatch-home-apps__empty">
+          {group.emptyReason === "all-pinned"
+            ? t("mvpHome.emptyAllPinned")
+            : t("mvpHome.emptyNoApps")}
+        </p>
+      ) : (
+        <ul className="dispatch-home-apps__grid">
+          {group.apps.map((row) => (
+            <HomeAppTile
+              key={row.id}
+              row={row}
+              pinned={isPinned(row.id)}
+              onOpen={() => onOpen(row)}
+              onTogglePinned={() => onTogglePinned(row)}
+            />
+          ))}
+        </ul>
+      )}
     </div>
+  );
+}
+
+function HomeAppTile({
+  row,
+  pinned,
+  onOpen,
+  onTogglePinned,
+}: {
+  row: HomeApp;
+  pinned: boolean;
+  onOpen: () => void;
+  onTogglePinned: () => void;
+}) {
+  const t = useT();
+  const PinIcon = pinned ? IconPinFilled : IconPin;
+  const pinLabel = t(pinned ? "mvpHome.unpinApp" : "mvpHome.pinApp", {
+    name: row.name,
+  });
+  const togglePin = () => {
+    onTogglePinned();
+    requestAnimationFrame(() => {
+      if (document.activeElement && document.activeElement !== document.body) {
+        return;
+      }
+      document
+        .querySelector<HTMLElement>(
+          `[data-home-pin-app-id="${CSS.escape(row.id)}"]`,
+        )
+        ?.focus();
+    });
+  };
+  return (
+    <li className="dispatch-home-app" data-pinned={pinned || undefined}>
+      <button
+        type="button"
+        className="dispatch-home-app__open"
+        onClick={onOpen}
+      >
+        <AppMark id={row.id} name={row.name} icon={row.icon} size="lg" />
+        <span className="dispatch-home-app__text">
+          <span className="dispatch-home-app__name">{row.name}</span>
+          {row.description ? (
+            <span className="dispatch-home-app__description">
+              {row.description}
+            </span>
+          ) : null}
+        </span>
+      </button>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <button
+              type="button"
+              className="dispatch-home-app__pin"
+              aria-label={pinLabel}
+              aria-pressed={pinned}
+              data-home-pin-app-id={row.id}
+              onClick={togglePin}
+            >
+              <PinIcon size={14} aria-hidden="true" />
+            </button>
+          }
+        />
+        <TooltipPopup side="bottom">
+          {t(pinned ? "mvpHome.unpin" : "mvpHome.pin")}
+        </TooltipPopup>
+      </Tooltip>
+    </li>
+  );
+}
+
+const PLACEHOLDER_NAME = "\u00a0".repeat(16);
+const PLACEHOLDER_DESCRIPTION = "\u00a0".repeat(36);
+
+function HomeAppsSkeleton() {
+  return (
+    <ul className="dispatch-home-apps__grid" aria-hidden="true">
+      {Array.from({ length: 6 }, (_, index) => (
+        <li key={index} className="dispatch-home-app">
+          <div className="dispatch-home-app__open">
+            <Skeleton>
+              <span className="dispatch-home-app__mark-placeholder" />
+            </Skeleton>
+            <span className="dispatch-home-app__text">
+              <Skeleton>
+                <span className="dispatch-home-app__name">
+                  {PLACEHOLDER_NAME}
+                </span>
+              </Skeleton>
+              <Skeleton>
+                <span className="dispatch-home-app__description">
+                  {PLACEHOLDER_DESCRIPTION}
+                </span>
+              </Skeleton>
+            </span>
+          </div>
+        </li>
+      ))}
+    </ul>
   );
 }

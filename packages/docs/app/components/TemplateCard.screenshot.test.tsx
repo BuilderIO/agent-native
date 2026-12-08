@@ -13,7 +13,7 @@ afterEach(() => {
   cleanup();
 });
 
-function renderCard(slug: string) {
+function renderCard(slug: string, appsCutover = false) {
   const template = templates.find((entry) => entry.slug === slug);
   if (!template) {
     throw new Error(`No template fixture for slug "${slug}"`);
@@ -27,7 +27,7 @@ function renderCard(slug: string) {
         initialPreference="en-US"
         persistPreference={false}
       >
-        <TemplateCard template={template} />
+        <TemplateCard template={template} appsCutover={appsCutover} />
       </AgentNativeI18nProvider>
     </MemoryRouter>,
   );
@@ -65,4 +65,20 @@ describe("TemplateCard copy", () => {
     expect(paragraphs[0]?.textContent).toContain(clipsCopy.s008);
     expect(container.textContent).not.toContain(clipsCopy.s007Secondary);
   });
+});
+
+describe("TemplateCard cutover", () => {
+  it.each([
+    ["mail", "https://apps.agent-native.com/mail-2", "Mail"],
+    ["clips", "https://clips.agent-native.com", "Clipsbeta"],
+    ["slides", "https://slides.agent-native.com", "SlidesPreview"],
+    ["assets", "https://assets.agent-native.com", "AssetsPreview"],
+  ])(
+    "uses the cutover destination and status for %s",
+    (slug, href, heading) => {
+      const { getByRole } = renderCard(slug, true);
+      expect(getByRole("link").getAttribute("href")).toBe(href);
+      expect(getByRole("heading").textContent).toBe(heading);
+    },
+  );
 });

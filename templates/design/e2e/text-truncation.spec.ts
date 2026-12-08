@@ -45,8 +45,52 @@ function title(page: Page, nodeId: string) {
   return designFrame(page).locator(`[data-agent-native-node-id="${nodeId}"]`);
 }
 
+test("single-line ellipsis reveals the entire text while editing", async ({
+  app,
+  page,
+}, testInfo) => {
+  const text = "A long line of text with a hidden suffix";
+  const designId = await app.seed(`<!doctype html><html><head><style>
+    body { margin: 0; width: 600px; height: 430px; }
+    p { margin: 100px 80px; width: 175px; white-space: nowrap; text-overflow: ellipsis; font: 24px/32px Arial; }
+  </style></head><body>
+    <p data-agent-native-node-id="ellipsis" style="overflow-x: clip !important">${text}</p>
+  </body></html>`);
+  await page.setViewportSize({ width: 1760, height: 1000 });
+  await app.open(designId);
+  await app.zoomToFit();
+  const before = await app.savedNodes(designId);
+  const layer = app.node("ellipsis");
+  await expect(layer).toHaveCSS("overflow-x", "clip");
+  const rect = await app.designRect("ellipsis");
+  const start = await app.pagePoint(rect.x + 20, rect.y + rect.height / 2);
+  await page.mouse.dblclick(start.x, start.y);
+  await expect(layer).toHaveAttribute("contenteditable", "true");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.insertText("!");
+  await expect(layer).toHaveText(`${text}!`);
+  await expect(layer).toHaveCSS("width", "175px");
+  await cdpScreenshot(
+    page,
+    testInfo.outputPath("single-line-ellipsis-editing.png"),
+  );
+  await expect(layer).toHaveCSS("overflow-x", "visible");
+  await page.keyboard.press("Escape");
+  await expect(layer).not.toHaveAttribute("contenteditable", "true");
+  await expect(layer).toHaveCSS("overflow-x", "clip");
+  await expect(layer).toHaveCSS("text-overflow", "ellipsis");
+  await app.settled();
+  const after = await app.savedNodes(designId);
+  expect(after.get("ellipsis")?.text).toBe(`${text}!`);
+  expect(after.get("ellipsis")?.attrs.style).toBe(
+    before.get("ellipsis")?.attrs.style,
+  );
+  expectOnlyChanged(before, after, ["ellipsis"]);
+});
+
 async function openTruncationBasics(page: Page) {
   await page.getByRole("button", { name: "Typography details" }).click();
+  // oracle-change: the segmented typography tabs expose tab semantics.
   await page.getByRole("tab", { name: "Basics" }).click();
   await expect(
     page.getByRole("switch", { name: "Truncate text" }),
@@ -55,14 +99,20 @@ async function openTruncationBasics(page: Page) {
 
 async function closeTypographyDetails(page: Page) {
   const details = page.getByRole("button", { name: "Typography details" });
-  if ((await details.getAttribute("aria-pressed")) === "true") {
+  if ((await details.getAttribute("aria-expanded")) === "true") {
     await details.click();
   }
 }
 
 async function selectLayer(page: Page, layerName: string) {
-  await page.getByRole("button", { name: layerName, exact: true }).click();
-  const row = page.getByRole("treeitem").filter({ hasText: layerName }).last();
+  // oracle-change: a layer's row button is named after the layer's role, so it is found by its title span in the Layers tree
+  const button = page
+    .getByRole("tree", { name: "Layers" })
+    .locator("[data-layer-row-button][data-layer-node-id]")
+    .filter({ has: page.locator(`span[title="${layerName}"]`) })
+    .first();
+  await button.click({ force: true });
+  const row = button.locator('xpath=ancestor-or-self::*[@role="treeitem"][1]');
   await expect(row).toHaveAttribute("aria-selected", "true");
 }
 
@@ -233,6 +283,7 @@ test(
     await assertTitleVisibleInCanvas(page, "class-title");
     await openTruncationBasics(page);
 
+    await app.settled();
     const enabledSource = await readSource(app, designId);
     expect(
       inlineValue(enabledSource, "class-title", "-webkit-line-clamp"),
@@ -350,6 +401,7 @@ test(
     await page.getByRole("button", { name: "Move", exact: true }).click();
     await page.keyboard.press(`${MOD}+z`);
     await expectClamp(page, "class-title", "2");
+    await app.settled();
     await page.reload();
     await selectLayer(page, `${CLASS_TITLE}!`);
     await expectClamp(page, "class-title", "2");
@@ -360,6 +412,7 @@ test(
     await inlineToggle.click();
     await expect(inlineToggle).toBeChecked();
     await expectClamp(page, "inline-title", "1");
+    await app.settled();
     const inlineSource = await readSource(app, designId);
     expect(
       inlineValue(
@@ -489,6 +542,7 @@ test(
     expect(nodeId).toBeTruthy();
     await page.getByRole("button", { name: "Typography details" }).click();
     const details = page.getByRole("dialog");
+    // oracle-change: the segmented typography tabs expose tab semantics.
     await details.getByRole("tab", { name: "Basics" }).click();
     const truncate = details.getByRole("switch", {
       name: "Truncate text",

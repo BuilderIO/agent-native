@@ -1,17 +1,24 @@
 import { isMcpReadOnlyTool } from "../action-call-classification.js";
-import { ACTION_EXECUTION_KEY } from "../action.js";
+import { LAZY_ACTION_ENTRY } from "../action-frame.js";
+import {
+  ACTION_EXECUTION_KEY,
+  isActionDefinitionError,
+  isMcpScriptApprovalContract,
+  isMcpScriptWriteContract,
+  namedActionDefinitionError,
+  validateSearchHints,
+} from "../action.js";
 import type { ActionEntry } from "../agent/production-agent.js";
 import { carryFrameworkMcpTool } from "../mcp/framework-tools.js";
 
 // Without the key an app wrapper around `run` cannot be recognized as the same
 // action, and every validation failure reads as an unknown write.
 export function carryExecutionKey(from: object, to: object): void {
-  const executionKey = (from as Record<symbol, unknown>)[ACTION_EXECUTION_KEY];
-  if (executionKey !== null && typeof executionKey === "object") {
-    Object.defineProperty(to, ACTION_EXECUTION_KEY, {
-      value: executionKey,
-      enumerable: true,
-    });
+  for (const symbol of [ACTION_EXECUTION_KEY, LAZY_ACTION_ENTRY]) {
+    const value = (from as Record<symbol, unknown>)[symbol];
+    if (value !== null && typeof value === "object") {
+      Object.defineProperty(to, symbol, { value, enumerable: true });
+    }
   }
 }
 
@@ -57,6 +64,7 @@ function isMcpAnnotations(value: unknown): value is Flag<"mcpAnnotations"> {
  */
 export function preserveActionFlags(
   entry: Record<string, unknown>,
+  actionName?: string,
 ): Partial<ActionEntry> {
   const out: Partial<ActionEntry> = {};
   carryFrameworkMcpTool(entry, out);
@@ -67,13 +75,40 @@ export function preserveActionFlags(
   ) {
     out.schema = entry.schema;
   }
+  if (
+    entry.outputSchema &&
+    typeof entry.outputSchema === "object" &&
+    "~standard" in entry.outputSchema
+  ) {
+    out.outputSchema = entry.outputSchema as Flag<"outputSchema">;
+  }
+  if (
+    entry.agentInputSchema &&
+    typeof entry.agentInputSchema === "object" &&
+    "~standard" in entry.agentInputSchema
+  ) {
+    out.agentInputSchema = entry.agentInputSchema;
+  }
   if (isPlainObject(entry.access)) {
     out.access = entry.access as Flag<"access">;
   }
   if (typeof entry.agentTool === "boolean") out.agentTool = entry.agentTool;
-  if (typeof entry.mcpTool === "boolean") out.mcpTool = entry.mcpTool;
+  if (typeof entry.mcpTool === "boolean" || entry.mcpTool === "search") {
+    out.mcpTool = entry.mcpTool;
+  }
   if (isMcpAnnotations(entry.mcpAnnotations)) {
     out.mcpAnnotations = entry.mcpAnnotations;
+  }
+  if (entry.mcpScript === "read") out.mcpScript = "read";
+  if (
+    entry.mcpScript === "write" &&
+    isMcpScriptWriteContract(entry.mcpScriptWrite)
+  ) {
+    out.mcpScript = "write";
+    out.mcpScriptWrite = entry.mcpScriptWrite;
+    if (isMcpScriptApprovalContract(entry.mcpScriptApproval)) {
+      out.mcpScriptApproval = entry.mcpScriptApproval;
+    }
   }
   const outputContract = entry.mcpOutputContract;
   if (
@@ -88,14 +123,35 @@ export function preserveActionFlags(
   if (typeof entry.deferLoading === "boolean") {
     out.deferLoading = entry.deferLoading;
   }
+  // Not dropped like the flags above: a malformed list would silently leave
+  // the action harder to find, so loading it fails instead.
+  const searchHints = validateSearchHints(entry.searchHints, actionName);
+  if (searchHints) out.searchHints = searchHints;
   if (typeof entry.eagerInputStreaming === "boolean") {
     out.eagerInputStreaming = entry.eagerInputStreaming;
+  }
+  if (typeof entry.emptyListsEraseNothing === "boolean") {
+    out.emptyListsEraseNothing = entry.emptyListsEraseNothing;
   }
   if (typeof entry.requiresAuth === "boolean") {
     out.requiresAuth = entry.requiresAuth;
   }
   if (typeof entry.uiOnly === "boolean") out.uiOnly = entry.uiOnly;
+  if (entry.requiresSignedInBrowser === true) {
+    out.requiresSignedInBrowser = true;
+  }
+  if (entry.opensAnotherAppEmbed === true) {
+    out.opensAnotherAppEmbed = true;
+  }
   if (typeof entry.readOnly === "boolean") out.readOnly = entry.readOnly;
+  if (
+    entry.userTurn === "read" ||
+    entry.userTurn === "approval" ||
+    entry.userTurn === "direct"
+  ) {
+    out.userTurn = entry.userTurn;
+  }
+  if (entry.requiresUserTurn === true) out.requiresUserTurn = true;
   if (typeof entry.grounding === "boolean") out.grounding = entry.grounding;
   if (typeof entry.allowInPlanMode === "boolean") {
     out.allowInPlanMode = entry.allowInPlanMode;
@@ -170,6 +226,18 @@ export function preserveActionFlags(
   ) {
     out.needsApproval = entry.needsApproval as Flag<"needsApproval">;
   }
+  if (typeof entry.approvalLabel === "function") {
+    out.approvalLabel = entry.approvalLabel as Flag<"approvalLabel">;
+  }
+  if (typeof entry.mcpNeedsApproval === "function") {
+    out.mcpNeedsApproval = entry.mcpNeedsApproval as Flag<"mcpNeedsApproval">;
+  }
+  if (typeof entry.approvalNotice === "function") {
+    out.approvalNotice = entry.approvalNotice as Flag<"approvalNotice">;
+  }
+  if (entry.approvalProof === "review-page") {
+    out.approvalProof = entry.approvalProof;
+  }
   if (typeof entry.allowPersistentApproval === "boolean") {
     out.allowPersistentApproval = entry.allowPersistentApproval;
   }
@@ -222,4 +290,26 @@ export function filesystemActionEntry(def: Record<string, any>): ActionEntry {
   carryFrameworkMcpTool(def as ActionEntry, out);
   carryExecutionKey(def, out);
   return out;
+}
+
+/**
+ * The real entry for a dev action file, or `null` when the file should run as
+ * a CLI-script wrapper: it does not import (top-level CLI code, syntax Node
+ * cannot parse) or defines no action. A file that imports but defines its
+ * action wrongly throws an `ActionDefinitionError` naming it instead, so an
+ * invalid definition never silently changes how the action runs.
+ */
+export async function importDevActionEntry(
+  filePath: string,
+  actionName: string,
+): Promise<ActionEntry | null> {
+  try {
+    const def = actionDefinition(await import(/* @vite-ignore */ filePath));
+    return def ? filesystemActionEntry(def) : null;
+  } catch (error) {
+    if (isActionDefinitionError(error)) {
+      throw namedActionDefinitionError(error, actionName);
+    }
+    return null;
+  }
 }

@@ -1,3 +1,16 @@
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Popover,
+  PopoverPopup,
+  PopoverTrigger,
+} from "@agent-native/toolkit/ui/base-ui/popover";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import { IconMessage } from "@tabler/icons-react";
 import type { ReactElement } from "react";
 
 import type { EditorCore } from "../domains/use-editor-core";
@@ -6,79 +19,125 @@ import type { EditorHistory } from "../domains/use-editor-history";
 export function renderRightSidebarActions({
   editorCore,
   editorHistory,
-  renderZoomControl,
   renderPendingNodeRewriteControl,
-  publishWaitlistControl,
   presenceControl,
-  reviewFeedbackControl,
+  fusionAppControl,
   renderShareControl,
   localPreviewRow,
+  commentsPanel,
+  commentsInSheet,
+  reviewUnreadCount,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
-  renderZoomControl: (
-    controlId: "toolbar" | "inspector" | "topbar",
-  ) => ReactElement;
   renderPendingNodeRewriteControl: (compact: boolean) => ReactElement | null;
-  publishWaitlistControl: ReactElement | null;
   presenceControl: ReactElement | null;
-  reviewFeedbackControl: ReactElement | null;
+  fusionAppControl?: ReactElement | null;
   renderShareControl: (dense: boolean) => ReactElement | null;
   localPreviewRow: ReactElement | null;
+  commentsPanel: ReactElement | null;
+  commentsInSheet: boolean;
+  reviewUnreadCount: number;
 }) {
-  const { hostEmbeddedEditor, sessionResolved, isSignedIn } = editorCore;
-  const { rightSidebarWidth } = editorHistory;
+  const { t, hostEmbeddedEditor } = editorCore;
+  const {
+    rightSidebarWidth,
+    commentsPanelOpen,
+    setCommentsPanelOpen,
+    isMobileViewport,
+  } = editorHistory;
 
-  const rightToolbarCompact = rightSidebarWidth < 320;
+  const rightToolbarCompact = isMobileViewport || rightSidebarWidth < 320;
+  const hasUnreadComments = reviewUnreadCount > 0;
+  const commentsLabel = t("designEditor.columnHead.comments");
+  const unreadCommentsLabel = t("designEditor.columnHead.unreadComments");
+  const commentsAccessibleName = hasUnreadComments
+    ? `${commentsLabel}, ${unreadCommentsLabel}`
+    : commentsLabel;
 
+  const commentsOpen = commentsPanelOpen && !commentsInSheet;
+  const commentsToggle = commentsPanel ? (
+    <Popover
+      open={commentsOpen}
+      onOpenChange={(open) => setCommentsPanelOpen(open)}
+    >
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <PopoverTrigger
+              render={
+                <IconButton
+                  type="button"
+                  variant={commentsOpen ? "soft" : "ghost"}
+                  color="gray"
+                  size="md"
+                  data-design-comments-toggle
+                  aria-label={commentsAccessibleName}
+                  className="relative shrink-0"
+                />
+              }
+            />
+          }
+        >
+          <IconMessage aria-hidden="true" />
+          {hasUnreadComments ? (
+            <Badge
+              dot
+              color="accent"
+              aria-hidden="true"
+              data-design-comments-unread-dot
+              className="absolute end-px top-px"
+            />
+          ) : null}
+        </TooltipTrigger>
+        <TooltipPopup>{commentsLabel}</TooltipPopup>
+      </Tooltip>
+      <PopoverPopup
+        padding="none"
+        align="end"
+        width={360}
+        data-design-comments-panel
+        aria-label={commentsLabel}
+        initialFocus={focusFirstCommentThread}
+        className="flex h-89.5 max-h-[var(--available-height)] flex-col overflow-hidden"
+      >
+        {commentsPanel}
+      </PopoverPopup>
+    </Popover>
+  ) : null;
   return (
     <div
       data-design-chrome-region="right-toolbar"
-      className="shrink-0 border-b border-border bg-[var(--design-editor-panel-bg)] px-[var(--design-baseline-unit)] py-[var(--design-baseline-half)]"
+      className="shrink-0 bg-surface-nav"
     >
-      {/* Presence leads the row and the zoom sits under it. When nothing
-          leads (no presence, no waitlist CTA) the leading cluster renders
-          empty and drops out of the grid, so the zoom joins the Share row,
-          next to Share: the floating title pill covers the panel's top-left
-          corner in a narrow frame. */}
       <div
         data-design-chrome-region="right-toolbar-actions"
-        className="group/actions grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-[var(--design-baseline-half)] gap-y-[var(--design-baseline-half)]"
+        className="flex h-12 min-w-0 items-center gap-1 ps-2 pe-4"
       >
-        <div
-          data-design-right-toolbar-leading
-          className="col-start-1 flex min-h-[var(--design-row-height)] min-w-0 items-center gap-[var(--design-baseline-half)] empty:hidden"
-        >
-          {hostEmbeddedEditor ? null : (
-            <>
-              {presenceControl}
-              {sessionResolved && !isSignedIn ? publishWaitlistControl : null}
-            </>
-          )}
-        </div>
+        {hostEmbeddedEditor ? null : presenceControl}
 
-        {/* Not shrink-0: the signed-out CTA ("Sign up") is a
-            nowrap label wide enough to push this row past the right rail's
-            edge on its own, and a shrink-0 row has no way to give that space
-            back — it just overflows the panel. */}
-        <div className="col-start-2 row-start-1 flex min-h-[var(--design-row-height)] min-w-0 shrink items-center gap-[var(--design-baseline-half)]">
+        <div className="ms-auto flex min-w-0 shrink-0 items-center gap-2">
           {renderPendingNodeRewriteControl(rightToolbarCompact)}
-          {reviewFeedbackControl}
-          {!sessionResolved || isSignedIn ? publishWaitlistControl : null}
-          {renderShareControl(false)}
-        </div>
-
-        {localPreviewRow ? (
-          <div className="col-span-full min-w-0">{localPreviewRow}</div>
-        ) : null}
-
-        <div
-          data-design-right-toolbar-zoom
-          className="col-start-1 flex h-[var(--design-row-height)] min-w-0 flex-nowrap items-center justify-self-start group-has-[[data-design-right-toolbar-leading]:empty]/actions:row-start-1 group-has-[[data-design-right-toolbar-leading]:empty]/actions:justify-self-end"
-        >
-          <div className="shrink-0">{renderZoomControl("inspector")}</div>
+          {commentsToggle}
+          {fusionAppControl}
+          {renderShareControl(true)}
         </div>
       </div>
+
+      {localPreviewRow ? (
+        <div className="min-w-0 px-2 pb-1">{localPreviewRow}</div>
+      ) : null}
     </div>
+  );
+}
+
+function focusFirstCommentThread(): HTMLElement | boolean {
+  const popup = document.querySelector<HTMLElement>(
+    "[data-design-comments-panel]",
+  );
+  return (
+    popup?.querySelector<HTMLElement>("[data-review-thread-row]") ??
+    popup ??
+    false
   );
 }

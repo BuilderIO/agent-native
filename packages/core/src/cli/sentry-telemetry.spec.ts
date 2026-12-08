@@ -2,7 +2,15 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 const userHome = os.homedir();
 
@@ -13,6 +21,10 @@ afterEach(() => {
 
 describe("CLI Sentry telemetry", () => {
   let home: string;
+
+  beforeAll(async () => {
+    await import("@sentry/node");
+  }, 120_000);
 
   beforeEach(() => {
     home = fs.mkdtempSync(path.join(os.tmpdir(), "an-cli-sentry-"));
@@ -214,5 +226,16 @@ describe("CLI Sentry telemetry", () => {
     expect(report).toContain('"exitCode":1');
     expect(report).toContain('"command":"unknown"');
     expect(report).toContain("@agent-native/core/src/cli/");
+  });
+
+  it("keeps the grouping fingerprint on the sanitized report", async () => {
+    const { sanitizeSentryEvent } = await import("./sentry-telemetry.js");
+
+    const safe = sanitizeSentryEvent({
+      type: undefined,
+      fingerprint: ["build-step", "deploy-build", "signal"],
+    });
+
+    expect(safe.fingerprint).toEqual(["build-step", "deploy-build", "signal"]);
   });
 });

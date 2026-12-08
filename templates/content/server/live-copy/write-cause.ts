@@ -1,8 +1,10 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 
 import type { ActionRunContext } from "@agent-native/core/action";
+import type { DbExec } from "@agent-native/core/db";
 
 import type { DocumentBodyIntent } from "../../shared/document-intent-order.js";
+import type { DocumentHistoryGrouping } from "../lib/document-history.js";
 
 export interface ContentBodyIntentRecord {
   /**
@@ -36,6 +38,7 @@ export interface ContentBodyWriteCause {
   operation: string;
   origin?: string;
   historySessionId?: string;
+  historyGrouping?: DocumentHistoryGrouping;
   intent?: ContentBodyIntentRecord;
   /** A title the write sets with the body, as a version restore does. */
   title?: string;
@@ -59,6 +62,14 @@ export interface ContentBodyWriteCause {
    * the text an edit names, but not this revision.
    */
   expectedBlocksFieldRevision?: { propertyId: string; revision: number };
+  /** Target-field IDs from a granular edit; other primary aliases keep their own IDs. */
+  blocksFieldIdentity?: {
+    propertyId: string;
+    preferredIdsByPath: Readonly<Record<string, string>>;
+    rejectCrossFieldIdRemapping: true;
+  };
+  /** Runs under the body-write locks, before the body or its identities move. */
+  beforeWrite?: (tx: DbExec) => Promise<void>;
 }
 
 /** A page being switched to its live copy, from the body at `baseRevision`. */

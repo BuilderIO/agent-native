@@ -9,6 +9,7 @@ import { nanoid } from "nanoid";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { isAnStudioEnabled } from "../server/lib/an-studio.js";
 import { canAccessBuilderProject } from "../server/lib/builder-identity.js";
 import "../server/db/index.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
@@ -63,6 +64,7 @@ export default defineAction({
     /** The host's current preview URL, used until the container reports its own. */
     previewUrl: z.string().url().optional(),
   }),
+  mcpTool: false,
   run: async ({
     projectId,
     branchName,
@@ -77,6 +79,12 @@ export default defineAction({
       fail("Sign in to open a Builder project in Design.", {
         errorCode: "unauthenticated",
         statusCode: 401,
+      });
+    }
+    if (await isAnStudioEnabled()) {
+      fail("Builder projects can't be opened by id in AN Studio.", {
+        errorCode: "an_studio_raw_fusion_id",
+        statusCode: 403,
       });
     }
     // Builder decides who may open its project, before anything is bound
@@ -133,7 +141,6 @@ export default defineAction({
         title: title || branchName,
         description: null,
         projectType: "prototype",
-        designSystemId: null,
         data: JSON.stringify(
           writeFusionApp(
             { sourceType: "fusion" },

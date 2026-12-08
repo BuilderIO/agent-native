@@ -1,7 +1,11 @@
 import fs from "fs";
 import path from "path";
 
-import { defineAction, fail } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  noteExternalWrite,
+} from "@agent-native/core/action";
 import {
   hydrateBuilderDesignSystemReference,
   parseBuilderDesignSystemProxyReference,
@@ -637,6 +641,7 @@ export default defineAction({
   schema: z.object({
     deckId: z.string().describe("Deck ID to export"),
   }),
+  mcpTool: "search",
   run: trackHtmlExportFailures(async ({ deckId }, ctx, facts) => {
     const userEmail = getRequestUserEmail();
     if (!userEmail)
@@ -719,6 +724,7 @@ export default defineAction({
     let filePath: string | undefined;
     if (!isServerless()) {
       const exportDir = tenantExportDir(userEmail);
+      noteExternalWrite("local-disk");
       fs.mkdirSync(exportDir, { recursive: true });
       filePath = path.join(exportDir, filename);
       fs.writeFileSync(filePath, html);

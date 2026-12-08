@@ -1,3 +1,4 @@
+import { useT } from "@agent-native/core/client/i18n";
 import { getAppStatus, type AppStatus } from "@agent-native/core/shared";
 
 import { Badge } from "../../ui/badge";
@@ -12,5 +13,11 @@ export function AppStatusBadge({
   appId?: string;
   status?: AppStatus;
 }) {
-  return <Badge className={BADGE_CLASS}>{status ?? getAppStatus(appId)}</Badge>;
+  const t = useT();
+  const appStatus = status ?? getAppStatus(appId);
+  return (
+    <Badge className={BADGE_CLASS}>
+      {appStatus === "preview" ? t("templatesPage.previewBadge") : appStatus}
+    </Badge>
+  );
 }

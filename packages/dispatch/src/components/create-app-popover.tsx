@@ -5,6 +5,7 @@ import {
   appBasePath,
 } from "@agent-native/core/client/api-path";
 import { isInBuilderFrame } from "@agent-native/core/client/host";
+import { useT } from "@agent-native/core/client/i18n";
 import {
   buildChatFirstAppCreationPrompt,
   docsUrl,
@@ -109,6 +110,7 @@ export function CreateAppFlow({
   onCreated?: () => void;
   className?: string;
 }) {
+  const t = useT();
   const notifyBuildInBuilder = useNotifyBuildInBuilder();
   const [step, setStep] = useState<"prompt" | "access">("prompt");
   const [prompt, setPrompt] = useState("");
@@ -478,9 +480,31 @@ export function CreateAppFlow({
               Resource packs
             </div>
             {resourcesError ? (
-              <p className="rounded-md border border-dashed border-border px-3 py-3 text-xs text-muted-foreground">
-                {resourcesError}
-              </p>
+              <div className="rounded-md border border-dashed border-border px-3 py-3 text-xs text-muted-foreground">
+                <p>{resourcesError}</p>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  className="mt-2 h-7 px-2"
+                  onClick={() => {
+                    setResourcesError(null);
+                    void fetchJson(
+                      actionUrl(basePath, "list-workspace-resource-options"),
+                    )
+                      .then((data) =>
+                        setResources(Array.isArray(data) ? data : []),
+                      )
+                      .catch((err) =>
+                        setResourcesError(
+                          err?.message || "Could not load Dispatch resources",
+                        ),
+                      );
+                  }}
+                >
+                  {t("common.retry")}
+                </Button>
+              </div>
             ) : resources.length === 0 ? (
               <p className="rounded-md border border-dashed border-border px-3 py-3 text-xs text-muted-foreground">
                 No Dispatch resource packs found yet.
@@ -696,5 +720,26 @@ function CreateAppPopoverBody({
     return <BuildInBuilderPanel url={builderWorkspaceUrl} />;
   return (
     <CreateAppFlow onClose={onClose} {...(onCreated ? { onCreated } : {})} />
+  );
+}
+
+/** The "New app" button every app list puts beside its search. */
+export function NewAppButton({
+  onCreated,
+}: {
+  onCreated?: (() => void) | undefined;
+}) {
+  const t = useT();
+  return (
+    <CreateAppPopover
+      align="end"
+      {...(onCreated ? { onCreated } : {})}
+      trigger={
+        <Button type="button" variant="default" size="sm" className="gap-1.5">
+          <IconPlus size={14} aria-hidden="true" />
+          {t("dispatch.pages.newApp")}
+        </Button>
+      }
+    />
   );
 }

@@ -1,4 +1,5 @@
 import type { ScrubRelativeExpression } from "@agent-native/toolkit/design-tweaks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   getBreakpointOverrideState,
   removeBreakpointMediaDeclaration,
@@ -10,23 +11,22 @@ import {
 } from "@shared/code-layer";
 import { linkedComponentRootForNode } from "@shared/component-links";
 import type { InteractionState } from "@shared/interaction-states";
-import {
-  breakpointUpperBoundPx,
-  utilityStem,
-} from "@shared/responsive-classes";
+import { utilityStem } from "@shared/responsive-classes";
 import {
   isRunningAppSourceType,
   normalizeDesignSourceType,
 } from "@shared/source-mode";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
-import { toast } from "sonner";
 
 import { type CanvasContextMenuHandle } from "@/components/design/CanvasContextMenu";
 import type { IframeContextMenuPayload } from "@/components/design/design-canvas/iframe-events";
 import { recordDesignPerformance } from "@/components/design/design-trace";
 import { type DesignExtensionSlotContext } from "@/components/design/DesignExtensionsPanel";
 import { sizeNeedsMeasurement } from "@/components/design/edit-panel/element-classification";
-import type { CapturedStyleTarget } from "@/components/design/edit-panel/style-change-types";
+import type {
+  CapturedStyleTarget,
+  StyleTargetPatch,
+} from "@/components/design/edit-panel/style-change-types";
 import {
   mergeRotationValue,
   parseRotationValue,
@@ -46,6 +46,7 @@ import type {
   ElementSelectionIntent,
 } from "@/components/design/types";
 import { type RepromptDraftRequest } from "@/components/visual-editor";
+import { noteUserAction } from "@/lib/app-events";
 import type { UploadedFont } from "@/lib/font-upload";
 
 import {
@@ -55,7 +56,10 @@ import {
   ensureUploadedFontFaceInHtml,
   type SelectedLayerTarget,
 } from "../code-layer-state";
-import { runCommitRelativeStyleDeltaToSelectedLayers } from "../commands/commit-relative-style-delta-to-selected-layers";
+import {
+  runCommitRelativeStyleDeltaToSelectedLayers,
+  runCommitStylesToEachSelectedLayer,
+} from "../commands/commit-relative-style-delta-to-selected-layers";
 import {
   runCommitStylesToSelectedLayers,
   type CapturedStyleTargetCommitOptions,
@@ -195,7 +199,6 @@ export function useEditorSelectionAndStyles({
     updateLiveScreenSnapshotContent,
   } = editorFilesAndSaving;
   const {
-    responsiveEditScopeRef,
     activeFile,
     designBreakpoints,
     handleBreakpointBarSelect,
@@ -203,20 +206,6 @@ export function useEditorSelectionAndStyles({
     overviewCanvasZoom,
     activeCanvasSourceType,
   } = editorActiveScreenAndGeometry;
-  const activeBreakpointUpperBoundAtEvent = useCallback(() => {
-    const activeWidthPx = activeBreakpointWidthStateRef.current;
-    return activeWidthPx == null
-      ? null
-      : breakpointUpperBoundPx(
-          designBreakpoints.map((breakpoint) => breakpoint.widthPx),
-          activeWidthPx,
-          activeScreenBaseWidthPx,
-        );
-  }, [
-    activeBreakpointWidthStateRef,
-    activeScreenBaseWidthPx,
-    designBreakpoints,
-  ]);
   const {
     localhostConnectionRootPathByIdRef,
     setHoveredElementScreenId,
@@ -252,7 +241,6 @@ export function useEditorSelectionAndStyles({
     contentHistorySelectionAfterRef,
     suppressContentHistoryRef,
     canApplyContentEdit,
-    upsertMotionKeyframesFromStyles,
     applyLocalContentUpdate,
     applyFileContentUpdate,
   } = editorContentAndComponents;
@@ -357,8 +345,10 @@ export function useEditorSelectionAndStyles({
     ) => {
       const current = linkedComponentMutationQueueRef.current;
       if (!id || current?.designId !== id) {
-        toast.error(t("designEditor.patchProof.selectorMissing"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.patchProof.selectorMissing"),
+          timeout: 4000,
         });
         return;
       }
@@ -415,6 +405,15 @@ export function useEditorSelectionAndStyles({
     [],
   );
 
+  const extensionScreens = useMemo(
+    () =>
+      files.map((file) => ({
+        id: file.id,
+        filename: file.filename,
+        fileType: file.fileType,
+      })),
+    [files],
+  );
   const designExtensionContext = useMemo<DesignExtensionSlotContext>(
     () => ({
       designId: id ?? "",
@@ -425,11 +424,7 @@ export function useEditorSelectionAndStyles({
       activeContent,
       viewMode,
       zoom,
-      screens: files.map((file) => ({
-        id: file.id,
-        filename: file.filename,
-        fileType: file.fileType,
-      })),
+      screens: extensionScreens,
       selectedScreenIds,
       selectedElement,
       mode,
@@ -446,7 +441,7 @@ export function useEditorSelectionAndStyles({
       activeTool,
       applyFileContentUpdate,
       design?.title,
-      files,
+      extensionScreens,
       handleAssetInserted,
       id,
       mode,
@@ -471,6 +466,14 @@ export function useEditorSelectionAndStyles({
       } = {},
     ) => {
       const run = () => {
+        const focused = document.activeElement;
+        if (
+          focused instanceof HTMLInputElement &&
+          isUserOriginatedSelectionIntent(intent) &&
+          focused.closest('[data-design-chrome-region="right-panel"]')
+        ) {
+          focused.blur();
+        }
         if (
           isUserOriginatedSelectionIntent(intent) &&
           !(intent?.additive || intent?.shiftKey || shiftKeyHeldRef.current)
@@ -504,7 +507,6 @@ export function useEditorSelectionAndStyles({
             setSelectedElement,
             setSelectedLayerIdsState,
             shouldPreserveBlockedOverviewLayerSelectionRef,
-            t,
             viewModeRef,
           },
           screenId,
@@ -548,6 +550,14 @@ export function useEditorSelectionAndStyles({
           isSupersededSelectionEcho(info, selectedElementRef.current)
         ) {
           return;
+        }
+        if (intent && info.sourceId) {
+          noteUserAction({
+            kind: "select",
+            frameId: screenId,
+            nodeId: info.sourceId,
+            source: intent.source,
+          });
         }
         handleScreenElementSelect(screenId, info, intent);
         return;
@@ -623,7 +633,9 @@ export function useEditorSelectionAndStyles({
   const handleScreenElementHover = useCallback(
     (screenId: string, info: ElementInfo | null) => {
       if (isWheelCameraGestureActive()) return;
-      const projection = getCodeLayerProjectionForScreen(screenId);
+      const projection = info
+        ? getCodeLayerProjectionForScreen(screenId)
+        : null;
       const nextHovered = info
         ? projection
           ? canonicalizeElementInfoFromProjection(projection, info)
@@ -829,8 +841,6 @@ export function useEditorSelectionAndStyles({
           : undefined);
       runCommitVisualStyles(
         {
-          activeBreakpointUpperBoundPx: activeBreakpointUpperBoundAtEvent(),
-          activeBreakpointWidthStateRef,
           activeCanvasSourceType,
           activeCodeLayerProjection,
           activeFile,
@@ -848,9 +858,11 @@ export function useEditorSelectionAndStyles({
           latestActiveContentRef,
           liveScreenSnapshotsById,
           onNoRenderedBox: () =>
-            toast.error(t("designEditor.patchProof.noRenderedBox"), {
+            toast.add({
+              type: "error",
+              title: t("designEditor.patchProof.noRenderedBox"),
               id: "design-no-rendered-box",
-              duration: 4000,
+              timeout: 4000,
             }),
           queueFileContentSave,
           recordContentHistoryEntry,
@@ -858,7 +870,6 @@ export function useEditorSelectionAndStyles({
           recordLocalContentHistoryEntry,
           recordPendingVisualStyleEdit,
           replacePreviewContent,
-          responsiveEditScopeRef,
           selectedElement,
           selectedElementRef,
           setCollabContent,
@@ -871,7 +882,6 @@ export function useEditorSelectionAndStyles({
           t,
           undoManagerRef,
           updateLiveScreenSnapshotContent,
-          upsertMotionKeyframesFromStyles,
           viewModeRef,
           ydoc,
         },
@@ -883,7 +893,6 @@ export function useEditorSelectionAndStyles({
     },
     [
       activeFile,
-      activeBreakpointUpperBoundAtEvent,
       activeCanvasSourceType,
       activeCodeLayerProjection,
       activeProjectionContent,
@@ -901,7 +910,6 @@ export function useEditorSelectionAndStyles({
       selectedElement,
       t,
       updateLiveScreenSnapshotContent,
-      upsertMotionKeyframesFromStyles,
       ydoc,
       isSynced,
       invalidateRenderedElementInfo,
@@ -925,8 +933,6 @@ export function useEditorSelectionAndStyles({
       return runCommitStylesToSelectedLayers(
         {
           activeCanvasSourceType,
-          activeBreakpointUpperBoundPx: activeBreakpointUpperBoundAtEvent(),
-          activeBreakpointWidthStateRef,
           activeContent,
           activeFile,
           applyFileContentUpdate,
@@ -938,12 +944,12 @@ export function useEditorSelectionAndStyles({
           getProjectionContentForScreen,
           lastLocalContentRef,
           latestActiveContentRef,
-          responsiveEditScopeRef,
           selectedLayerTargetsRef,
           selectedLayerIdsStateRef,
           reportLinkedEditUnavailable: (reason) =>
-            toast.error(
-              t(
+            toast.add({
+              type: "error",
+              title: t(
                 {
                   scope:
                     "designEditor.componentInstances.linkedEditScopeUnsupported",
@@ -953,7 +959,7 @@ export function useEditorSelectionAndStyles({
                     "designEditor.componentInstances.linkedEditTargetsUnavailable",
                 }[reason],
               ),
-            ),
+            }),
           setSelectedElement,
         },
         styles,
@@ -964,7 +970,6 @@ export function useEditorSelectionAndStyles({
     },
     [
       activeCanvasSourceType,
-      activeBreakpointUpperBoundAtEvent,
       activeContent,
       activeFile?.id,
       applyFileContentUpdate,
@@ -984,6 +989,7 @@ export function useEditorSelectionAndStyles({
       property: string | string[],
       operation: number | ScrubRelativeExpression,
       pendingUndoGestureId?: string,
+      constantStyles?: Record<string, string>,
     ) => {
       if (!activeFile) return false;
       const canEditSelectedVisualLayers =
@@ -995,8 +1001,6 @@ export function useEditorSelectionAndStyles({
       return runCommitRelativeStyleDeltaToSelectedLayers(
         {
           activeCanvasSourceType,
-          activeBreakpointUpperBoundPx: activeBreakpointUpperBoundAtEvent(),
-          activeBreakpointWidthStateRef,
           activeContent,
           activeFile,
           applyFileContentUpdate,
@@ -1008,11 +1012,11 @@ export function useEditorSelectionAndStyles({
           getProjectionContentForScreen,
           lastLocalContentRef,
           latestActiveContentRef,
-          responsiveEditScopeRef,
           selectedLayerTargetsRef,
           reportLinkedEditUnavailable: (reason) =>
-            toast.error(
-              t(
+            toast.add({
+              type: "error",
+              title: t(
                 {
                   scope:
                     "designEditor.componentInstances.linkedEditScopeUnsupported",
@@ -1022,17 +1026,88 @@ export function useEditorSelectionAndStyles({
                     "designEditor.componentInstances.linkedEditTargetsUnavailable",
                 }[reason],
               ),
-            ),
+            }),
           setSelectedElement,
         },
         property,
         operation,
         pendingUndoGestureId,
+        constantStyles,
       );
     },
     [
       activeCanvasSourceType,
-      activeBreakpointUpperBoundAtEvent,
+      activeContent,
+      activeFile?.id,
+      applyFileContentUpdate,
+      applyLinkedComponentEdit,
+      commitVisualStyles,
+      canEditDesign,
+      canEditLiveScreen,
+      getScreenContent,
+      getProjectionContentForScreen,
+      t,
+    ],
+  );
+
+  const commitStylesByTarget = useCallback(
+    (patches: readonly StyleTargetPatch[]) => {
+      if (!activeFile) return false;
+      const canEditSelectedVisualLayers =
+        canEditDesign ||
+        (selectedLayerTargetsRef.current.length > 0 &&
+          selectedLayerTargetsRef.current.every((target) =>
+            canEditLiveScreen(target.fileId),
+          ));
+      const stylesByLayer = new Map(
+        patches.map((patch) => [
+          `${patch.fileId}:${patch.layerId}`,
+          patch.styles,
+        ]),
+      );
+      return runCommitStylesToEachSelectedLayer(
+        {
+          activeCanvasSourceType,
+          activeContent,
+          activeFile,
+          applyFileContentUpdate,
+          applyLinkedComponentEdit,
+          commitVisualStyles,
+          canEditDesign: canEditSelectedVisualLayers,
+          effectiveCodeLayerStateRef,
+          getScreenContent,
+          getProjectionContentForScreen,
+          lastLocalContentRef,
+          latestActiveContentRef,
+          selectedLayerTargetsRef,
+          reportLinkedEditUnavailable: (reason) =>
+            toast.add({
+              type: "error",
+              title: t(
+                {
+                  scope:
+                    "designEditor.componentInstances.linkedEditScopeUnsupported",
+                  source:
+                    "designEditor.componentInstances.linkedEditSourceUnsupported",
+                  targets:
+                    "designEditor.componentInstances.linkedEditTargetsUnavailable",
+                }[reason],
+              ),
+            }),
+          setSelectedElement,
+        },
+        (target) =>
+          stylesByLayer.get(`${target.fileId}:${target.layerId}`) ??
+          stylesByLayer.get(
+            `${target.fileId}:${target.elementInfo.sourceLayerIdentity?.nodeId}`,
+          ) ??
+          null,
+        undefined,
+        true,
+      );
+    },
+    [
+      activeCanvasSourceType,
       activeContent,
       activeFile?.id,
       applyFileContentUpdate,
@@ -1181,10 +1256,13 @@ export function useEditorSelectionAndStyles({
           activeCodeLayerProjection,
         )
       ) {
-        toast.error(
-          t("designEditor.componentInstances.linkedEditScopeUnsupported"),
-          { duration: 4000 },
-        );
+        toast.add({
+          type: "error",
+          title: t(
+            "designEditor.componentInstances.linkedEditScopeUnsupported",
+          ),
+          timeout: 4000,
+        });
         return true;
       }
       const nodeId = selectedElement.sourceId;
@@ -1208,7 +1286,6 @@ export function useEditorSelectionAndStyles({
         nodeId,
         state,
         Object.fromEntries(entries),
-        activeBreakpointUpperBoundAtEvent(),
       );
       if (nextContent === baseContent) return true;
       applyFileContentUpdate(activeFile.id, nextContent, {
@@ -1224,7 +1301,6 @@ export function useEditorSelectionAndStyles({
     [
       activeCodeLayerProjection,
       activeCanvasSourceType,
-      activeBreakpointUpperBoundAtEvent,
       activeFile?.id,
       applyFileContentUpdate,
       canEditActiveVisualScreen,
@@ -1381,11 +1457,13 @@ export function useEditorSelectionAndStyles({
             property,
             operation,
             phase,
+            constantStyles,
           ) =>
             commitRelativeStyleDeltaToSelectedLayers(
               property,
               operation,
               pendingLiveStyleGestureIdForPhase(phase),
+              constantStyles,
             ),
           commitStylesToSelectedLayers: (styles, phase) =>
             commitStylesToSelectedLayers(
@@ -1700,6 +1778,7 @@ export function useEditorSelectionAndStyles({
     handleToggleUnderlineHotkey,
     handleToggleStrikethroughHotkey,
     handleStylesChange,
+    commitStylesByTarget,
     handleFontUploaded,
     handleTextContentChange,
     handleScreenGridGroupChange,

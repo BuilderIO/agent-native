@@ -2,10 +2,14 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+import {
+  privateMedia,
+  privateMediaStore,
+} from "@agent-native/core/private-media";
 import type { SuggestionOperation } from "@agent-native/core/review";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { yDocToProsemirrorJSON } from "@tiptap/y-tiptap";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import * as Y from "yjs";
 
@@ -30,6 +34,7 @@ let getDb: DbModule["getDb"];
 let schema: DbModule["schema"];
 let getDbExec: typeof import("@agent-native/core/db").getDbExec;
 let adapter: Adapter;
+let lockSuggestionPage: typeof import("./suggested-edits.js").lockSuggestionPage;
 let getDocumentAction: typeof import("../../actions/get-document.js").default;
 let updateDocumentAction: typeof import("../../actions/update-document.js").default;
 let commentThreadDigest: typeof import("./comment-ai.js").commentThreadDigest;
@@ -43,8 +48,8 @@ beforeAll(async () => {
   getDb = dbModule.getDb;
   schema = dbModule.schema;
   getDbExec = (await import("@agent-native/core/db")).getDbExec;
-  adapter = (await import("./suggested-edits.js"))
-    .contentDocumentSuggestionAdapter;
+  ({ contentDocumentSuggestionAdapter: adapter, lockSuggestionPage } =
+    await import("./suggested-edits.js"));
   getDocumentAction = (await import("../../actions/get-document.js")).default;
   updateDocumentAction = (await import("../../actions/update-document.js"))
     .default;
@@ -252,6 +257,7 @@ function coordination() {
       isPersisted: () => true,
       publish: vi.fn(),
     },
+    heldMembershipIds: undefined as ReadonlySet<string> | undefined,
   };
 }
 
@@ -261,7 +267,10 @@ async function accept(
   baseRevision = "rev-1",
   acceptedOperation: SuggestionOperation = operation,
   prepared = coordination(),
+  ctx: Record<string, unknown> = {},
 ) {
+  // The decision locks the Page this way before it applies the suggestion.
+  prepared.heldMembershipIds ??= await lockSuggestionPage(tx, documentId);
   const result = await runWithRequestContext({ userEmail: ownerEmail }, () =>
     adapter.apply({
       resourceType: "document",
@@ -289,7 +298,7 @@ async function accept(
       },
       operations: [acceptedOperation],
       access: { role: "editor" },
-      ctx: {},
+      ctx,
       transaction: tx,
       coordination: prepared,
     }),
@@ -362,6 +371,318 @@ describe("Content suggested edits Blocks transaction", () => {
         expect(updated.bodyRevision).toBe(1);
       });
     await run();
+  });
+
+  it("accepts one unit of a proposal as one Page version and leaves the rest pending", async () => {
+    sequence += 1;
+    const documentId = `suggestion-unit-page-${sequence}`;
+    const before = canonicalizeNfm(
+      "Teh team will recieve the files.\n\nBring the draft on Thursday.",
+    );
+    const after = canonicalizeNfm(
+      "The team will receive the files.\n\nBring the draft on Friday.",
+    );
+    const now = new Date().toISOString();
+    await getDb().insert(schema.documents).values({
+      id: documentId,
+      title: "Unit page",
+      content: before,
+      ownerEmail,
+      createdAt: now,
+      updatedAt: now,
+    });
+    const ctx = { caller: "cli" as const, userEmail: ownerEmail };
+    const create =
+      await import("@agent-native/core/review/suggestions/actions/create-resource-suggestion-proposal");
+    const decide =
+      await import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion-proposal");
+    await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+      const document = await getDocumentAction.run({ id: documentId }, ctx);
+      const operations = markdownSuggestionOperations(before, after);
+      expect(operations).toHaveLength(3);
+      const created = await create.default.run(
+        {
+          resourceType: "document",
+          resourceId: documentId,
+          adapterKind: adapter.kind,
+          baseRevision: document.revision,
+          summary: "Three pieces, two units",
+          idempotencyKey: `content-unit-${documentId}`,
+          suggestions: operations.map((part, index) => ({
+            summary: `Piece ${index + 1}`,
+            operations: [part],
+          })),
+        },
+        ctx,
+      );
+      const [teh = null, recieve = null, thursday = null] = created.suggestions;
+      if (!teh || !recieve || !thursday) throw new Error("Three pieces");
+      const accepted = await decide.default.run(
+        {
+          proposalId: created.proposal.id,
+          decision: "accepted",
+          idempotencyKey: `content-unit-decision-${documentId}`,
+          members: [teh, recieve].map((suggestion) => ({
+            id: suggestion.id,
+            observedRevision: suggestion.revision,
+            observedBase: suggestion.baseRevision,
+          })),
+        },
+        ctx,
+      );
+      expect(accepted.suggestions.map((member) => member.status)).toEqual([
+        "accepted",
+        "accepted",
+      ]);
+      const updated = await getDocumentAction.run({ id: documentId }, ctx);
+      expect(updated.content).toBe(
+        canonicalizeNfm(
+          "The team will receive the files.\n\nBring the draft on Thursday.",
+        ),
+      );
+      expect(updated.bodyRevision).toBe(1);
+      // One history entry: the Page before the unit, then the Page after it.
+      const versions = await getDb()
+        .select({ checkpointKind: schema.documentVersions.checkpointKind })
+        .from(schema.documentVersions)
+        .where(eq(schema.documentVersions.documentId, documentId));
+      expect(versions.map((version) => version.checkpointKind).sort()).toEqual([
+        "after",
+        "before",
+      ]);
+      const lookup =
+        await import("@agent-native/core/review/suggestions/actions/get-resource-suggestion");
+      const rest = await lookup.default.run({ id: thursday.id }, ctx);
+      expect(rest.status).toBe("pending");
+    });
+  });
+
+  it("won't accept what's left of a unit with a stale piece, only reject it", async () => {
+    sequence += 1;
+    const documentId = `suggestion-stale-unit-page-${sequence}`;
+    const before = canonicalizeNfm(
+      "Teh team will recieve the files.\n\nBring the draft on Thursday.",
+    );
+    const after = canonicalizeNfm(
+      "The team will receive the files.\n\nBring the draft on Friday.",
+    );
+    const now = new Date().toISOString();
+    await getDb().insert(schema.documents).values({
+      id: documentId,
+      title: "Stale unit page",
+      content: before,
+      ownerEmail,
+      createdAt: now,
+      updatedAt: now,
+    });
+    const ctx = { caller: "cli" as const, userEmail: ownerEmail };
+    const create =
+      await import("@agent-native/core/review/suggestions/actions/create-resource-suggestion-proposal");
+    const decideGroup =
+      await import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion-proposal");
+    const decideOne =
+      await import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion");
+    await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+      const document = await getDocumentAction.run({ id: documentId }, ctx);
+      const created = await create.default.run(
+        {
+          resourceType: "document",
+          resourceId: documentId,
+          adapterKind: adapter.kind,
+          baseRevision: document.revision,
+          summary: "Three pieces, two units",
+          idempotencyKey: `content-stale-unit-${documentId}`,
+          suggestions: markdownSuggestionOperations(before, after).map(
+            (part, index) => ({
+              summary: `Piece ${index + 1}`,
+              operations: [part],
+              metadata: { reviewUnit: index < 2 ? "key:0" : "key:1" },
+            }),
+          ),
+        },
+        ctx,
+      );
+      const [teh = null, recieve = null, thursday = null] = created.suggestions;
+      if (!teh || !recieve || !thursday) throw new Error("Three pieces");
+      await getDbExec().execute({
+        sql: "UPDATE agent_review_suggestions SET status = 'stale' WHERE id = ?",
+        args: [teh.id],
+      });
+      const onThePage = async () =>
+        (await getDocumentAction.run({ id: documentId }, ctx)).content;
+      const decideMembers = (
+        members: (typeof created.suggestions)[number][],
+        decision: "accepted" | "rejected",
+        key: string,
+      ) =>
+        decideGroup.default.run(
+          {
+            proposalId: created.proposal.id,
+            decision,
+            idempotencyKey: `${key}-${documentId}`,
+            members: members.map((suggestion) => ({
+              id: suggestion.id,
+              observedRevision: suggestion.revision,
+              observedBase: suggestion.baseRevision,
+            })),
+          },
+          ctx,
+        );
+
+      const refused = { statusCode: 409, errorCode: "suggestion_stale" };
+      await expect(
+        decideMembers([recieve, thursday], "accepted", "accept-group"),
+      ).rejects.toMatchObject(refused);
+      await expect(
+        decideOne.default.run(
+          {
+            id: recieve.id,
+            decision: "accepted",
+            idempotencyKey: `accept-piece-${documentId}`,
+            observedBase: recieve.baseRevision,
+            observedRevision: recieve.revision,
+          },
+          ctx,
+        ),
+      ).rejects.toMatchObject(refused);
+      expect(await onThePage()).toBe(before);
+
+      // The other unit isn't affected, and what's left of this one can go.
+      const other = await decideMembers([thursday], "accepted", "accept-other");
+      expect(other.suggestions.map(({ status }) => status)).toEqual([
+        "accepted",
+      ]);
+      const rest = await decideMembers([recieve], "rejected", "reject-rest");
+      expect(rest.suggestions.map(({ status }) => status)).toEqual([
+        "rejected",
+      ]);
+      expect(await onThePage()).toBe(
+        canonicalizeNfm(
+          "Teh team will recieve the files.\n\nBring the draft on Friday.",
+        ),
+      );
+    });
+  });
+
+  it("accepts a unit's pieces only together, and none beside a rejected piece", async () => {
+    sequence += 1;
+    const documentId = `suggestion-partial-unit-page-${sequence}`;
+    const before = canonicalizeNfm(
+      "Teh team will recieve the files.\n\nBrign the draft on Thursday.",
+    );
+    const after = canonicalizeNfm(
+      "The team will receive the files.\n\nBring the draft on Friday.",
+    );
+    const now = new Date().toISOString();
+    await getDb().insert(schema.documents).values({
+      id: documentId,
+      title: "Partial unit page",
+      content: before,
+      ownerEmail,
+      createdAt: now,
+      updatedAt: now,
+    });
+    const ctx = { caller: "cli" as const, userEmail: ownerEmail };
+    const create =
+      await import("@agent-native/core/review/suggestions/actions/create-resource-suggestion-proposal");
+    const decideGroup =
+      await import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion-proposal");
+    const decideOne =
+      await import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion");
+    await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+      const document = await getDocumentAction.run({ id: documentId }, ctx);
+      const operations = markdownSuggestionOperations(before, after);
+      expect(operations).toHaveLength(4);
+      const created = await create.default.run(
+        {
+          resourceType: "document",
+          resourceId: documentId,
+          adapterKind: adapter.kind,
+          baseRevision: document.revision,
+          summary: "Four pieces, two units",
+          idempotencyKey: `content-partial-unit-${documentId}`,
+          suggestions: operations.map((part, index) => ({
+            summary: `Piece ${index + 1}`,
+            operations: [part],
+            metadata: { reviewUnit: index < 2 ? "key:0" : "key:1" },
+          })),
+        },
+        ctx,
+      );
+      const [teh = null, recieve = null, brign = null, thursday = null] =
+        created.suggestions;
+      if (!teh || !recieve || !brign || !thursday)
+        throw new Error("Four pieces");
+      const onThePage = async () =>
+        (await getDocumentAction.run({ id: documentId }, ctx)).content;
+      const decidePiece = (
+        suggestion: (typeof created.suggestions)[number],
+        decision: "accepted" | "rejected",
+        key: string,
+      ) =>
+        decideOne.default.run(
+          {
+            id: suggestion.id,
+            decision,
+            idempotencyKey: `${key}-${documentId}`,
+            observedBase: suggestion.baseRevision,
+            observedRevision: suggestion.revision,
+          },
+          ctx,
+        );
+      const decideMembers = (
+        members: (typeof created.suggestions)[number][],
+        key: string,
+      ) =>
+        decideGroup.default.run(
+          {
+            proposalId: created.proposal.id,
+            decision: "accepted",
+            idempotencyKey: `${key}-${documentId}`,
+            members: members.map((suggestion) => ({
+              id: suggestion.id,
+              observedRevision: suggestion.revision,
+              observedBase: suggestion.baseRevision,
+            })),
+          },
+          ctx,
+        );
+
+      await expect(
+        decidePiece(teh, "accepted", "accept-piece"),
+      ).rejects.toMatchObject({
+        statusCode: 409,
+        errorCode: "suggestion_partial_unit",
+        message: expect.stringContaining(`${teh.id}, ${recieve.id}.`),
+      });
+      await expect(
+        decideMembers([teh, brign], "accept-across-units"),
+      ).rejects.toMatchObject({
+        statusCode: 409,
+        errorCode: "suggestion_partial_unit",
+      });
+      expect(await onThePage()).toBe(before);
+
+      const whole = await decideMembers([teh, recieve], "accept-unit");
+      expect(whole.suggestions.map(({ status }) => status)).toEqual([
+        "accepted",
+        "accepted",
+      ]);
+      const rejected = await decidePiece(brign, "rejected", "reject-piece");
+      expect(rejected.suggestion.status).toBe("rejected");
+      await expect(
+        decidePiece(thursday, "accepted", "accept-rest"),
+      ).rejects.toMatchObject({
+        statusCode: 409,
+        errorCode: "suggestion_partial_unit",
+        message: expect.stringContaining("rejected or withdrawn"),
+      });
+      expect(await onThePage()).toBe(
+        canonicalizeNfm(
+          "The team will receive the files.\n\nBrign the draft on Thursday.",
+        ),
+      );
+    });
   });
 
   it("accepts a 50-edit proposal as one Page version with every edit placed", async () => {
@@ -833,6 +1154,57 @@ describe("Content suggested edits Blocks transaction", () => {
     expect(document?.content).toBe("After");
   });
 
+  it("binds a private image that an accepted suggestion adds", async () => {
+    await privateMediaStore.ready();
+    sequence += 1;
+    const documentId = `suggestion-private-image-page-${sequence}`;
+    const mediaId = "3c9a1f5e-8b2d-4e7a-9f61-0d4c2b7e5a18";
+    await getDb().insert(schema.documents).values({
+      id: documentId,
+      title: "Page with an image",
+      content: "Before",
+      ownerEmail,
+      createdAt: new Date().toISOString(),
+      updatedAt: "rev-1",
+    });
+    await getDb().insert(privateMedia).values({
+      id: mediaId,
+      ownerEmail,
+      mimeType: "image/png",
+      size: 3,
+      sha256: "0",
+      blobHandleJson: "{}",
+      createdAt: 0,
+    });
+
+    await getDbExec().transaction?.(async (tx) => {
+      await accept(
+        documentId,
+        tx,
+        "rev-1",
+        {
+          ...operation,
+          after: {
+            markdown: `See the [photo](/api/private-media/${mediaId}).`,
+          },
+        },
+        coordination(),
+        { userEmail: ownerEmail },
+      );
+    });
+
+    const bound = await getDb()
+      .select()
+      .from(schema.privateMediaReferences)
+      .where(
+        and(
+          eq(schema.privateMediaReferences.documentId, documentId),
+          eq(schema.privateMediaReferences.mediaId, mediaId),
+        ),
+      );
+    expect(bound).toHaveLength(1);
+  });
+
   it("honors collection access through a non-active organization", async () => {
     const { documentId, ordinaryPropertyIds } = await seedSystemDatabasePage(1);
     const collaborator = "another-org-member@example.com";
@@ -1070,6 +1442,8 @@ describe("Content suggested edits Blocks transaction", () => {
       );
     await expect(
       getDbExec().transaction!(async (tx) => {
+        const prepared = coordination();
+        prepared.heldMembershipIds = await lockSuggestionPage(tx, documentId);
         const execute = tx.execute.bind(tx);
         const wrapped = {
           ...tx,
@@ -1086,7 +1460,7 @@ describe("Content suggested edits Blocks transaction", () => {
             return execute(query);
           },
         } as DbExec;
-        return accept(documentId, wrapped);
+        return accept(documentId, wrapped, "rev-1", operation, prepared);
       }),
     ).rejects.toThrow(/no primary Blocks field/);
     const [document] = await getDb()
@@ -1096,26 +1470,51 @@ describe("Content suggested edits Blocks transaction", () => {
     expect(document?.content).toBe("Before");
   });
 
-  it("returns a retryable conflict when membership writes hold the table lock", async () => {
-    const { documentId } = await seedSystemDatabasePage();
+  it("returns a retryable conflict when the Page joins a collection after its memberships were locked", async () => {
+    const { documentId } = await seedSystemDatabasePage(1);
+    const joining = (
+      await getDb()
+        .delete(schema.contentDatabaseItems)
+        .where(
+          eq(
+            schema.contentDatabaseItems.id,
+            `suggestion-ordinary-item-${sequence}-0`,
+          ),
+        )
+        .returning()
+    ).pop();
+    if (!joining) throw new Error("The Page has no ordinary membership.");
     await expect(
       getDbExec().transaction!(async (tx) => {
+        const prepared = coordination();
+        prepared.heldMembershipIds = await lockSuggestionPage(tx, documentId);
         const execute = tx.execute.bind(tx);
+        let joined = false;
         const wrapped = {
           ...tx,
           execute: async (query: Parameters<DbExec["execute"]>[0]) => {
             if (
-              query ===
-              "LOCK TABLE content_database_items IN SHARE ROW EXCLUSIVE MODE NOWAIT"
+              !joined &&
+              typeof query !== "string" &&
+              query.sql === "SELECT id FROM documents WHERE id = ? FOR UPDATE"
             ) {
-              throw Object.assign(new Error("lock unavailable"), {
-                code: "55P03",
+              joined = true;
+              await execute({
+                sql: "INSERT INTO content_database_items (id, owner_email, database_id, document_id, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)",
+                args: [
+                  joining.id,
+                  joining.ownerEmail,
+                  joining.databaseId,
+                  joining.documentId,
+                  joining.createdAt,
+                  joining.updatedAt,
+                ],
               });
             }
             return execute(query);
           },
         } as DbExec;
-        return accept(documentId, wrapped);
+        return accept(documentId, wrapped, "rev-1", operation, prepared);
       }),
     ).rejects.toMatchObject({ errorCode: "suggestion_conflict" });
     const [document] = await getDb()
@@ -1510,6 +1909,92 @@ describe("Content single suggestion decisions", () => {
         "pending",
       ]);
       expect(after[1]!.revision).toBe(second!.revision);
+    });
+  });
+
+  describe("a numbered list that gains items", () => {
+    const list = (...items: string[]) =>
+      canonicalizeNfm(
+        [
+          "Packing list:",
+          "",
+          ...items.map((item, index) => `${index + 1}. ${item}`),
+        ].join("\n"),
+      );
+    const base = list("Tent", "Stove", "Water filter", "Map", "Headlamp");
+    const added = list(
+      "Tent",
+      "Bug spray",
+      "Stove",
+      "Water filter",
+      "Sunscreen",
+      "Map",
+      "Headlamp",
+    );
+
+    it("stores the numbers in order when each added item is accepted", async () => {
+      const documentId = await seedPage(base);
+      await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+        await proposeSession(documentId, base, added);
+        const pending = await listSuggestions(documentId);
+        expect(pending).toHaveLength(2);
+        for (const suggestion of pending) {
+          const result = await decide(suggestion, `accept-${suggestion.id}`);
+          expect(result.suggestion.status).toBe("accepted");
+        }
+        const page = await getDocumentAction.run({ id: documentId }, ctx);
+        expect(page.content).toBe(added);
+      });
+    });
+
+    it("stores the numbers in order when the whole proposal is accepted", async () => {
+      const documentId = await seedPage(base);
+      await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+        await proposeSession(documentId, base, added);
+        const pending = await listSuggestions(documentId);
+        const decisions =
+          await import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion-proposal");
+        const proposalIds = new Set(
+          pending.map((suggestion) => suggestion.proposalId),
+        );
+        expect(proposalIds.size).toBe(1);
+        const [proposalId] = [...proposalIds];
+        const accepted = await decisions.default.run(
+          {
+            proposalId: String(proposalId),
+            decision: "accepted",
+            idempotencyKey: `accept-all-${documentId}`,
+            members: pending.map((suggestion) => ({
+              id: suggestion.id,
+              observedRevision: suggestion.revision,
+              observedBase: suggestion.baseRevision,
+            })),
+          },
+          ctx,
+        );
+        expect(
+          accepted.suggestions.map((suggestion) => suggestion.status),
+        ).toEqual(["accepted", "accepted"]);
+        const page = await getDocumentAction.run({ id: documentId }, ctx);
+        expect(page.content).toBe(added);
+        expect(page.bodyRevision).toBe(1);
+      });
+    });
+
+    it("accepts an edit further down the list after items above it were accepted", async () => {
+      const documentId = await seedPage(base);
+      await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+        await proposeSession(documentId, base, added);
+        await proposeSession(documentId, base, base.replace("Map", "Maps"));
+        const pending = await listSuggestions(documentId);
+        expect(pending).toHaveLength(3);
+        for (const suggestion of pending) {
+          const result = await decide(suggestion, `accept-${suggestion.id}`);
+          expect(result.suggestion.status).toBe("accepted");
+        }
+        const page = await getDocumentAction.run({ id: documentId }, ctx);
+        expect(page.content).toBe(added.replace("Map", "Maps"));
+      });
     });
   });
 

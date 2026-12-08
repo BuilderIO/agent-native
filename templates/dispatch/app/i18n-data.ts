@@ -1,9 +1,17 @@
 import { type LocaleCode } from "@agent-native/core/client/i18n";
 
 import { chatFirstPageTranslations } from "./chat-first-pages";
+import {
+  desktopDownloadEnglish,
+  desktopDownloadMessages,
+} from "./desktop-download-i18n";
 import zhTW from "./i18n/zh-TW";
+import { mvpHomeMessages } from "./mvp-home";
+import { mvpMentionsMessages } from "./mvp-mentions";
+import { mvpShellMessages } from "./mvp-shell";
 
 const enUS = {
+  desktopDownload: desktopDownloadEnglish,
   root: {
     builderWorkspaceNotice: "Builder team apps are in the Builder workspace.",
     openBuilderWorkspace: "Open Builder workspace",
@@ -265,6 +273,16 @@ const enUS = {
     editGroupAria: "Edit {{name}}",
   },
   messaging: {
+    slackBotToken: {
+      rejectedStatus: "Token rejected",
+      rejectedTitle: "Slack rejected the bot token",
+      rejectedReason: "Slack answered {{code}}.",
+      rejectedFix:
+        "Reinstall the Slack app and save its new bot token, or connect the workspace with Add to Slack.",
+      rejected: "Rejected",
+      sharedRejected:
+        "The bot token this server provides doesn't work, so connect the workspace with Add to Slack.",
+    },
     managed: {
       connectionChecked: "Slack connection checked",
       workspaceDisconnected: "Slack workspace disconnected",
@@ -465,7 +483,6 @@ const enUS = {
       threadDebugNoThreads: "No threads found.",
       threadDebugSelectPrompt: "Select a failed run or thread to inspect.",
       chatFirstWorkspaceApps: "Workspace apps",
-      chatFirstNewApp: "New",
       chatFirstOpenInNewTab: "Open in new tab",
       chatFirstDefaultDescriptionCalendar:
         "Agent-Native Google Calendar — manage events, sync, and public booking",
@@ -517,20 +534,30 @@ const enUS = {
         "This app has not opted into one-click identity connect yet.",
       connectAppsPrivacy:
         "No shared cookie or app secret is used. The identity hub sends a signed, one-time handoff.",
-      pinApp: "Pin this app",
-      unpinApp: "Unpin this app",
+      pinApp: "Pin {{name}}",
+      unpinApp: "Unpin {{name}}",
+      hostedApps: "Agent-Native.com hosted apps",
+      pinnedApps: "Pinned apps",
+      workspaceApps: "Workspace apps",
+      newApp: "New app",
+      viewAllApps: "View all",
+      manageHostedApps: "Manage",
+      manageHostedAppsAdminOnly:
+        "Only organization admins can change Agent-Native.com hosted apps.",
+      showHostedApps: "Show Agent-Native.com hosted apps",
+      hostedAppsSaveFailed:
+        "The Agent-Native.com hosted apps setting could not be saved.",
+      hostedAppsSettingInvalid:
+        "The stored Agent-Native.com hosted apps setting is invalid. Saving a value replaces it.",
       appPinSaveFailed: "App pins could not be saved.",
-      appPinSavedLocally: "App pins are saved on this device only.",
+      appPinSavedToWorkspaceOnly:
+        "App pins are saved to your workspace but not on this device.",
       chatFirstCreateWorkspaceApp: "Create workspace app",
       chatFirstOpenApp: "Open {{name}}",
       chatFirstAppsLoadError: "Workspace apps could not be loaded",
       chatFirstNoWorkspaceApps: "No workspace apps yet.",
       chatFirstCreateApp: "Create app",
       chatFirstRetry: "Retry",
-      chatFirstUnpinApp: "Unpin this app",
-      chatFirstPinApp: "Pin this app",
-      chatFirstRemovePinned: "Remove from pinned apps",
-      chatFirstPinTop: "Pin app to the top",
       chatFirstOpenSideSurfaces: "Open side surfaces",
       chatFirstCloseTab: "Close {{name}}",
       chatFirstClose: "Close",
@@ -593,6 +620,9 @@ const enUS = {
       chatFirstAgentChatSession: "Agent chat session",
     },
   },
+  mvpShell: mvpShellMessages["en-US"],
+  mvpHome: mvpHomeMessages["en-US"],
+  mvpMentions: mvpMentionsMessages["en-US"],
 };
 
 type Messages = typeof enUS;
@@ -1200,12 +1230,23 @@ const appProfilePageTranslations: Record<
   },
 };
 
+function messagesFor<M>(
+  byLocale: Readonly<Record<string, M>>,
+  locale: LocaleCode,
+): M | undefined {
+  return byLocale[locale];
+}
+
 function mergeMessages(
   overrides: PartialMessages,
   localizedIntegrations: Partial<Messages["integrations"]> = {},
   locale: LocaleCode = "en-US",
 ): Messages {
   return {
+    desktopDownload: {
+      ...enUS.desktopDownload,
+      ...desktopDownloadMessages(locale),
+    },
     root: { ...enUS.root, ...overrides.root },
     routeTitles: { ...enUS.routeTitles, ...overrides.routeTitles },
     settings: { ...enUS.settings, ...overrides.settings },
@@ -1277,6 +1318,12 @@ function mergeMessages(
         )?.pages,
         ...appProfilePageTranslations[locale],
       },
+    },
+    mvpShell: { ...enUS.mvpShell, ...messagesFor(mvpShellMessages, locale) },
+    mvpHome: { ...enUS.mvpHome, ...messagesFor(mvpHomeMessages, locale) },
+    mvpMentions: {
+      ...enUS.mvpMentions,
+      ...messagesFor(mvpMentionsMessages, locale),
     },
   };
 }
@@ -1505,6 +1552,16 @@ export const messagesByLocale = {
       },
 
       messaging: {
+        slackBotToken: {
+          rejectedStatus: "令牌被拒绝",
+          rejectedTitle: "Slack 拒绝了机器人令牌",
+          rejectedReason: "Slack 返回了 {{code}}。",
+          rejectedFix:
+            "请重新安装 Slack 应用并保存新的机器人令牌，或通过“添加到 Slack”连接工作区。",
+          rejected: "已拒绝",
+          sharedRejected:
+            "此服务器提供的机器人令牌无法使用，请通过“添加到 Slack”连接工作区。",
+        },
         managed: {
           connectionChecked: "Slack 连接已检查",
           workspaceDisconnected: "Slack 工作区已断开连接",
@@ -1574,6 +1631,20 @@ export const messagesByLocale = {
           chatFirstSessionIdCopied: "会话 ID 已复制",
           chatFirstWatchSession: "观看",
           ...chatFirstPageTranslations["zh-CN"],
+          pinApp: "固定 {{name}}",
+          unpinApp: "取消固定 {{name}}",
+          hostedApps: "Agent-Native.com 托管应用",
+          pinnedApps: "已固定的应用",
+          workspaceApps: "工作区应用",
+          newApp: "新建应用",
+          viewAllApps: "查看全部",
+          manageHostedApps: "管理",
+          manageHostedAppsAdminOnly:
+            "只有组织管理员可以更改 Agent-Native.com 托管应用。",
+          showHostedApps: "显示 Agent-Native.com 托管应用",
+          hostedAppsSaveFailed: "无法保存 Agent-Native.com 托管应用设置。",
+          hostedAppsSettingInvalid:
+            "存储的 Agent-Native.com 托管应用设置无效。保存一个值即可替换它。",
           adminDescription: "工作区控制与运营",
           connectApps: "连接应用",
           availableApps: "可用应用",
@@ -1965,6 +2036,16 @@ export const messagesByLocale = {
       },
 
       messaging: {
+        slackBotToken: {
+          rejectedStatus: "Token rechazado",
+          rejectedTitle: "Slack rechazó el token del bot",
+          rejectedReason: "Slack respondió {{code}}.",
+          rejectedFix:
+            "Reinstala la app de Slack y guarda su nuevo token de bot, o conecta el espacio de trabajo con «Añadir a Slack».",
+          rejected: "Rechazado",
+          sharedRejected:
+            "El token de bot que ofrece este servidor no funciona, así que conecta el espacio de trabajo con «Añadir a Slack».",
+        },
         managed: {
           connectionChecked: "Conexión de Slack comprobada",
           workspaceDisconnected: "Espacio de trabajo de Slack desconectado",
@@ -2036,6 +2117,21 @@ export const messagesByLocale = {
           chatFirstSessionIdCopied: "ID de sesión copiado",
           chatFirstWatchSession: "Observar",
           ...chatFirstPageTranslations["es-ES"],
+          pinApp: "Fijar {{name}}",
+          unpinApp: "Desfijar {{name}}",
+          hostedApps: "Apps alojadas en Agent-Native.com",
+          pinnedApps: "Apps fijadas",
+          workspaceApps: "Apps del espacio de trabajo",
+          newApp: "Nueva app",
+          viewAllApps: "Ver todo",
+          manageHostedApps: "Gestionar",
+          manageHostedAppsAdminOnly:
+            "Solo los administradores de la organización pueden cambiar las apps alojadas en Agent-Native.com.",
+          showHostedApps: "Mostrar apps alojadas en Agent-Native.com",
+          hostedAppsSaveFailed:
+            "No se pudo guardar la configuración de apps alojadas en Agent-Native.com.",
+          hostedAppsSettingInvalid:
+            "La configuración guardada de apps alojadas en Agent-Native.com no es válida. Al guardar un valor se reemplaza.",
           adminDescription: "Controles y operaciones del espacio de trabajo",
           connectApps: "Conectar apps",
           availableApps: "Apps disponibles",
@@ -2441,6 +2537,16 @@ export const messagesByLocale = {
       },
 
       messaging: {
+        slackBotToken: {
+          rejectedStatus: "Jeton refusé",
+          rejectedTitle: "Slack a refusé le jeton du bot",
+          rejectedReason: "Slack a répondu {{code}}.",
+          rejectedFix:
+            "Réinstallez l'app Slack et enregistrez son nouveau jeton de bot, ou connectez l'espace de travail avec « Ajouter à Slack ».",
+          rejected: "Refusé",
+          sharedRejected:
+            "Le jeton de bot fourni par ce serveur ne fonctionne pas : connectez l'espace de travail avec « Ajouter à Slack ».",
+        },
         managed: {
           connectionChecked: "Connexion Slack vérifiée",
           workspaceDisconnected: "Espace de travail Slack déconnecté",
@@ -2512,6 +2618,22 @@ export const messagesByLocale = {
           chatFirstSessionIdCopied: "Identifiant de session copié",
           chatFirstWatchSession: "Observer",
           ...chatFirstPageTranslations["fr-FR"],
+          pinApp: "Épingler {{name}}",
+          unpinApp: "Désépingler {{name}}",
+          hostedApps: "Applications hébergées sur Agent-Native.com",
+          pinnedApps: "Applications épinglées",
+          workspaceApps: "Applications de l’espace de travail",
+          newApp: "Nouvelle app",
+          viewAllApps: "Tout afficher",
+          manageHostedApps: "Gérer",
+          manageHostedAppsAdminOnly:
+            "Seuls les administrateurs de l’organisation peuvent modifier les applications hébergées sur Agent-Native.com.",
+          showHostedApps:
+            "Afficher les applications hébergées sur Agent-Native.com",
+          hostedAppsSaveFailed:
+            "Impossible d’enregistrer le paramètre des applications hébergées sur Agent-Native.com.",
+          hostedAppsSettingInvalid:
+            "Le paramètre enregistré des applications hébergées sur Agent-Native.com n’est pas valide. Enregistrer une valeur le remplace.",
           adminDescription: "Contrôles et opérations de l’espace de travail",
           connectApps: "Connecter des apps",
           availableApps: "Applications disponibles",
@@ -2909,6 +3031,16 @@ export const messagesByLocale = {
       },
 
       messaging: {
+        slackBotToken: {
+          rejectedStatus: "Token abgelehnt",
+          rejectedTitle: "Slack hat das Bot-Token abgelehnt",
+          rejectedReason: "Slack hat mit {{code}} geantwortet.",
+          rejectedFix:
+            "Installiere die Slack-App neu und speichere ihr neues Bot-Token oder verbinde den Workspace über „Zu Slack hinzufügen“.",
+          rejected: "Abgelehnt",
+          sharedRejected:
+            "Das Bot-Token, das dieser Server bereitstellt, funktioniert nicht. Verbinde den Workspace über „Zu Slack hinzufügen“.",
+        },
         managed: {
           connectionChecked: "Slack-Verbindung geprüft",
           workspaceDisconnected: "Slack-Workspace getrennt",
@@ -2979,6 +3111,21 @@ export const messagesByLocale = {
           chatFirstSessionIdCopied: "Sitzungs-ID kopiert",
           chatFirstWatchSession: "Beobachten",
           ...chatFirstPageTranslations["de-DE"],
+          pinApp: "{{name}} anheften",
+          unpinApp: "{{name}} loslösen",
+          hostedApps: "Auf Agent-Native.com gehostete Apps",
+          pinnedApps: "Angeheftete Apps",
+          workspaceApps: "Workspace-Apps",
+          newApp: "Neue App",
+          viewAllApps: "Alle anzeigen",
+          manageHostedApps: "Verwalten",
+          manageHostedAppsAdminOnly:
+            "Nur Organisationsadmins können auf Agent-Native.com gehostete Apps ändern.",
+          showHostedApps: "Auf Agent-Native.com gehostete Apps anzeigen",
+          hostedAppsSaveFailed:
+            "Die Einstellung für auf Agent-Native.com gehostete Apps konnte nicht gespeichert werden.",
+          hostedAppsSettingInvalid:
+            "Die gespeicherte Einstellung für auf Agent-Native.com gehostete Apps ist ungültig. Durch Speichern eines Werts wird sie ersetzt.",
           adminDescription: "Arbeitsbereichssteuerung und -betrieb",
           connectApps: "Apps verbinden",
           availableApps: "Verfügbare Apps",
@@ -3372,6 +3519,16 @@ export const messagesByLocale = {
       },
 
       messaging: {
+        slackBotToken: {
+          rejectedStatus: "トークンが拒否されました",
+          rejectedTitle: "Slack がボットトークンを拒否しました",
+          rejectedReason: "Slack の応答: {{code}}。",
+          rejectedFix:
+            "Slack アプリを再インストールして新しいボットトークンを保存するか、「Slack に追加」でワークスペースを接続してください。",
+          rejected: "拒否済み",
+          sharedRejected:
+            "このサーバーが提供するボットトークンは使えません。「Slack に追加」でワークスペースを接続してください。",
+        },
         managed: {
           connectionChecked: "Slack 接続を確認しました",
           workspaceDisconnected: "Slack ワークスペースを切断しました",
@@ -3441,6 +3598,21 @@ export const messagesByLocale = {
           chatFirstSessionIdCopied: "セッション ID をコピーしました",
           chatFirstWatchSession: "ウォッチ",
           ...chatFirstPageTranslations["ja-JP"],
+          pinApp: "{{name}} を固定",
+          unpinApp: "{{name}} の固定を解除",
+          hostedApps: "Agent-Native.com のホスト型アプリ",
+          pinnedApps: "固定したアプリ",
+          workspaceApps: "ワークスペースのアプリ",
+          newApp: "新しいアプリ",
+          viewAllApps: "すべて表示",
+          manageHostedApps: "管理",
+          manageHostedAppsAdminOnly:
+            "Agent-Native.com のホスト型アプリを変更できるのは組織の管理者だけです。",
+          showHostedApps: "Agent-Native.com のホスト型アプリを表示",
+          hostedAppsSaveFailed:
+            "Agent-Native.com のホスト型アプリの設定を保存できませんでした。",
+          hostedAppsSettingInvalid:
+            "保存されている Agent-Native.com のホスト型アプリの設定が無効です。値を保存すると置き換えられます。",
           adminDescription: "ワークスペースの管理と運用",
           connectApps: "アプリを接続",
           availableApps: "利用可能なアプリ",
@@ -3828,6 +4000,16 @@ export const messagesByLocale = {
       },
 
       messaging: {
+        slackBotToken: {
+          rejectedStatus: "토큰 거부됨",
+          rejectedTitle: "Slack이 봇 토큰을 거부했습니다",
+          rejectedReason: "Slack 응답: {{code}}.",
+          rejectedFix:
+            "Slack 앱을 다시 설치하고 새 봇 토큰을 저장하거나, 'Slack에 추가'로 워크스페이스를 연결하세요.",
+          rejected: "거부됨",
+          sharedRejected:
+            "이 서버가 제공하는 봇 토큰이 작동하지 않습니다. 'Slack에 추가'로 워크스페이스를 연결하세요.",
+        },
         managed: {
           connectionChecked: "Slack 연결을 확인했습니다",
           workspaceDisconnected: "Slack 워크스페이스 연결을 해제했습니다",
@@ -3897,6 +4079,21 @@ export const messagesByLocale = {
           chatFirstSessionIdCopied: "세션 ID가 복사되었습니다",
           chatFirstWatchSession: "지켜보기",
           ...chatFirstPageTranslations["ko-KR"],
+          pinApp: "{{name}} 고정",
+          unpinApp: "{{name}} 고정 해제",
+          hostedApps: "Agent-Native.com 호스팅 앱",
+          pinnedApps: "고정된 앱",
+          workspaceApps: "워크스페이스 앱",
+          newApp: "새 앱",
+          viewAllApps: "모두 보기",
+          manageHostedApps: "관리",
+          manageHostedAppsAdminOnly:
+            "조직 관리자만 Agent-Native.com 호스팅 앱을 변경할 수 있습니다.",
+          showHostedApps: "Agent-Native.com 호스팅 앱 표시",
+          hostedAppsSaveFailed:
+            "Agent-Native.com 호스팅 앱 설정을 저장하지 못했습니다.",
+          hostedAppsSettingInvalid:
+            "저장된 Agent-Native.com 호스팅 앱 설정이 올바르지 않습니다. 값을 저장하면 대체됩니다.",
           adminDescription: "워크스페이스 제어 및 운영",
           connectApps: "앱 연결",
           availableApps: "사용 가능한 앱",
@@ -4289,6 +4486,16 @@ export const messagesByLocale = {
       },
 
       messaging: {
+        slackBotToken: {
+          rejectedStatus: "Token rejeitado",
+          rejectedTitle: "O Slack rejeitou o token do bot",
+          rejectedReason: "O Slack respondeu {{code}}.",
+          rejectedFix:
+            "Reinstale o app do Slack e salve o novo token do bot, ou conecte o workspace com “Adicionar ao Slack”.",
+          rejected: "Rejeitado",
+          sharedRejected:
+            "O token do bot fornecido por este servidor não funciona. Conecte o workspace com “Adicionar ao Slack”.",
+        },
         managed: {
           connectionChecked: "Conexão do Slack verificada",
           workspaceDisconnected: "Workspace do Slack desconectado",
@@ -4360,6 +4567,21 @@ export const messagesByLocale = {
           chatFirstSessionIdCopied: "ID da sessão copiado",
           chatFirstWatchSession: "Observar",
           ...chatFirstPageTranslations["pt-BR"],
+          pinApp: "Fixar {{name}}",
+          unpinApp: "Desafixar {{name}}",
+          hostedApps: "Apps hospedados no Agent-Native.com",
+          pinnedApps: "Apps fixados",
+          workspaceApps: "Apps do espaço de trabalho",
+          newApp: "Novo app",
+          viewAllApps: "Ver tudo",
+          manageHostedApps: "Gerenciar",
+          manageHostedAppsAdminOnly:
+            "Somente administradores da organização podem alterar os apps hospedados no Agent-Native.com.",
+          showHostedApps: "Mostrar apps hospedados no Agent-Native.com",
+          hostedAppsSaveFailed:
+            "Não foi possível salvar a configuração de apps hospedados no Agent-Native.com.",
+          hostedAppsSettingInvalid:
+            "A configuração salva de apps hospedados no Agent-Native.com é inválida. Salvar um valor a substitui.",
           adminDescription: "Controles e operações do espaço de trabalho",
           connectApps: "Conectar apps",
           availableApps: "Apps disponíveis",
@@ -4747,6 +4969,16 @@ export const messagesByLocale = {
       },
 
       messaging: {
+        slackBotToken: {
+          rejectedStatus: "टोकन अस्वीकृत",
+          rejectedTitle: "Slack ने बॉट टोकन अस्वीकार कर दिया",
+          rejectedReason: "Slack ने {{code}} लौटाया।",
+          rejectedFix:
+            "Slack ऐप को फिर से इंस्टॉल करें और उसका नया बॉट टोकन सहेजें, या “Slack में जोड़ें” से वर्कस्पेस कनेक्ट करें।",
+          rejected: "अस्वीकृत",
+          sharedRejected:
+            "इस सर्वर का दिया गया बॉट टोकन काम नहीं करता, इसलिए “Slack में जोड़ें” से वर्कस्पेस कनेक्ट करें।",
+        },
         managed: {
           connectionChecked: "Slack कनेक्शन की जाँच पूरी हुई",
           workspaceDisconnected: "Slack कार्यस्थान डिस्कनेक्ट किया गया",
@@ -4817,6 +5049,21 @@ export const messagesByLocale = {
           chatFirstSessionIdCopied: "सत्र ID कॉपी किया गया",
           chatFirstWatchSession: "देखें",
           ...chatFirstPageTranslations["hi-IN"],
+          pinApp: "{{name}} को पिन करें",
+          unpinApp: "{{name}} से पिन हटाएं",
+          hostedApps: "Agent-Native.com पर होस्ट किए गए ऐप",
+          pinnedApps: "पिन किए गए ऐप",
+          workspaceApps: "वर्कस्पेस ऐप",
+          newApp: "नया ऐप",
+          viewAllApps: "सभी देखें",
+          manageHostedApps: "प्रबंधित करें",
+          manageHostedAppsAdminOnly:
+            "केवल संगठन के एडमिन ही Agent-Native.com पर होस्ट किए गए ऐप बदल सकते हैं।",
+          showHostedApps: "Agent-Native.com पर होस्ट किए गए ऐप दिखाएं",
+          hostedAppsSaveFailed:
+            "Agent-Native.com पर होस्ट किए गए ऐप की सेटिंग सहेजी नहीं जा सकी।",
+          hostedAppsSettingInvalid:
+            "सहेजी गई Agent-Native.com पर होस्ट किए गए ऐप की सेटिंग अमान्य है। कोई मान सहेजने पर यह बदल जाएगी।",
           adminDescription: "वर्कस्पेस नियंत्रण और संचालन",
           connectApps: "ऐप कनेक्ट करें",
           availableApps: "उपलब्ध ऐप्स",
@@ -5228,6 +5475,16 @@ export const messagesByLocale = {
       },
 
       messaging: {
+        slackBotToken: {
+          rejectedStatus: "تم رفض الرمز",
+          rejectedTitle: "رفض Slack رمز البوت",
+          rejectedReason: "ردّ Slack بـ {{code}}.",
+          rejectedFix:
+            'أعد تثبيت تطبيق Slack واحفظ رمز البوت الجديد، أو اربط مساحة العمل عبر "إضافة إلى Slack".',
+          rejected: "مرفوض",
+          sharedRejected:
+            'رمز البوت الذي يوفّره هذا الخادم لا يعمل، لذا اربط مساحة العمل عبر "إضافة إلى Slack".',
+        },
         managed: {
           connectionChecked: "تم التحقق من اتصال Slack",
           workspaceDisconnected: "تم قطع اتصال مساحة عمل Slack",
@@ -5302,6 +5559,21 @@ export const messagesByLocale = {
           chatFirstSessionIdCopied: "تم نسخ معرّف الجلسة",
           chatFirstWatchSession: "مشاهدة",
           ...chatFirstPageTranslations["ar-SA"],
+          pinApp: "تثبيت {{name}}",
+          unpinApp: "إلغاء تثبيت {{name}}",
+          hostedApps: "التطبيقات المستضافة على Agent-Native.com",
+          pinnedApps: "التطبيقات المثبتة",
+          workspaceApps: "تطبيقات مساحة العمل",
+          newApp: "تطبيق جديد",
+          viewAllApps: "عرض الكل",
+          manageHostedApps: "إدارة",
+          manageHostedAppsAdminOnly:
+            "يمكن لمسؤولي المؤسسة فقط تغيير التطبيقات المستضافة على Agent-Native.com.",
+          showHostedApps: "إظهار التطبيقات المستضافة على Agent-Native.com",
+          hostedAppsSaveFailed:
+            "تعذّر حفظ إعداد التطبيقات المستضافة على Agent-Native.com.",
+          hostedAppsSettingInvalid:
+            "إعداد التطبيقات المستضافة على Agent-Native.com المحفوظ غير صالح. يؤدي حفظ قيمة إلى استبداله.",
           adminDescription: "عناصر التحكم في مساحة العمل وعملياتها",
           connectApps: "توصيل التطبيقات",
           availableApps: "التطبيقات المتاحة",

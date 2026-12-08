@@ -1,4 +1,4 @@
-import type { Vec3 } from "@shared/color-spaces";
+import type { Vec3 } from "@agent-native/toolkit/ui/base-ui/color-spaces";
 import type {
   TextBackground,
   TextBackgroundReason,

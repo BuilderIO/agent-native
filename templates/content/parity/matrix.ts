@@ -60,6 +60,31 @@ export const parityMatrix: ParityRow[] = [
     ],
   },
   {
+    id: "sidebar.command-menu-title-list",
+    surface: "sidebar",
+    label: "Rank page titles in the command menu on every keystroke",
+    uiEntrypoints: [
+      "app/components/ContentCommandMenu.tsx",
+      "app/components/ContentCommandSearch.tsx",
+      "app/hooks/use-documents.ts",
+    ],
+    durableEffect: null,
+    uiImplementation:
+      "The command menu ranks titles in the browser from a compact list of every page the caller can search, then merges search-documents results for the current query.",
+    status: "action-backed",
+    actions: ["list-document-titles"],
+    exception:
+      "list-document-titles is hidden with agentTool: false because it is a lean UI projection for ranking on each keystroke, not an agent capability limit; agents use search-documents and list-documents.",
+    reliabilityRisk: "none",
+    spinePriority: "P1",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/list-document-titles.db.test.ts",
+      "app/lib/content-command-search.test.ts",
+    ],
+  },
+  {
     id: "sidebar.document-tree-crud",
     surface: "sidebar",
     label:
@@ -69,13 +94,15 @@ export const parityMatrix: ParityRow[] = [
       "app/components/sidebar/DocumentTreeItem.tsx",
       "app/components/sidebar/SidebarRowActions.tsx",
       "app/components/sidebar/MovePageDialog.tsx",
+      "app/components/sidebar/use-move-page-dialog.tsx",
       "app/components/editor/DocumentToolbar.tsx",
+      "app/components/ContentCommandMenu.tsx",
       "app/hooks/use-documents.ts",
     ],
     durableEffect:
       "Document tree rows and document metadata are created, updated, deleted, moved, searched, or read.",
     uiImplementation:
-      "Sidebar and hooks call document actions with optimistic cache updates for visible responsiveness; failed slash insertions roll back only an unchanged resource created by the caller; the shared sidebar row menu renames, duplicates a page with its sub-pages beside the original, moves within or between spaces (warning that access changes first), trashes, and reads last-edit activity through the same Actions.",
+      "Sidebar and hooks call document actions with optimistic cache updates for visible responsiveness; failed slash insertions roll back only an unchanged resource created by the caller; the shared sidebar row menu renames, duplicates a page with its sub-pages beside the original, moves within or between spaces (warning that access changes first), trashes, and reads last-edit activity through the same Actions; the command menu copies the open page's link, pins it, moves it through the same move dialog, and adds pages through the same hooks.",
     status: "action-backed",
     actions: [
       "create-document",
@@ -99,6 +126,8 @@ export const parityMatrix: ParityRow[] = [
     testCoverage: "covered",
     followUpPR: null,
     coverageRefs: [
+      "app/components/ContentCommandMenu.test.tsx",
+      "app/components/sidebar/use-move-page-dialog.test.tsx",
       "actions/content-database-lifecycle.db.test.ts",
       "actions/database-setup.db.test.ts",
       "actions/database-setup-mcp.db.test.ts",
@@ -112,26 +141,34 @@ export const parityMatrix: ParityRow[] = [
     id: "trash.search-preview-and-purge",
     surface: "sidebar",
     label:
-      "Search root and nested Trash, preview Page bodies, restore or delete loaded items, and empty an explicit space scope with durable progress",
+      "Search and filter Trash, preview Pages, restore or delete one or many, and empty Trash in every workspace with durable progress",
     uiEntrypoints: [
       "app/routes/_app.trash.tsx",
       "app/components/trash/TrashBrowser.tsx",
+      "app/components/trash/TrashFilters.tsx",
+      "app/components/trash/TrashRow.tsx",
+      "app/components/trash/TrashRecoveryActions.tsx",
       "app/components/trash/EmptyTrashDialog.tsx",
+      "app/components/trash/TrashRetentionNotice.tsx",
       "app/hooks/use-content-trash.ts",
     ],
     durableEffect:
-      "Authorized Trash metadata and Page bodies are read; reviewed purge plans, operations, and item outcomes are persisted before bounded permanent deletion runs.",
+      "Authorized Trash metadata and Page bodies are read; reviewed purge plans, operations, and item outcomes are persisted before bounded permanent deletion runs. Trash roots become eligible for automatic deletion after 30 days in Trash, counted from when automatic deletion started for older roots; a daily system run deletes eligible roots through the same plans and operations, so deletion can come a little later.",
     uiImplementation:
-      "The dedicated Trash route calls the same list, preview, restore, permanent-delete, purge-plan, purge-plan-detail, purge-execute, and operation-progress actions available to agents. Selection supports loaded rows or a server-backed matching scope; Empty Trash uses scope mode and intentionally ignores text, kind, actor, and location filters while preserving an explicit space filter.",
+      "The dedicated Trash route calls the same list, preview, restore, permanent-delete, purge-plan, purge-plan-detail, purge-execute, and operation-progress actions available to agents, plus two read-only page helpers kept off MCP: list-content-trash-purge-spaces says which workspaces the caller may purge, and list-content-trash-filter-options fills the people and location pickers from the whole Trash. Filter chips become list-content-trash's `where` filter. A row restores from its arrow or menu, and ticked rows restore one at a time: Pages through guarded restore-document with their trashedAt and a new idempotency key, Collections and legacy Collection rows through restore-content-database. Selection supports loaded rows or a server-backed matching scope; deleting a selection plans once per purgeable workspace it spans. Empty Trash plans scope mode once per purgeable workspace, lists the others as not purgeable, and ignores search and filters. Each workspace's plan id, idempotency key, and start status are saved to application state before its purge starts, so a lost response or a reload retries with the original key. The retention notice reads get-content-trash-retention.",
     status: "action-backed",
     actions: [
       "execute-content-trash-purge",
       "get-content-trash-purge-plan",
       "get-content-trash-operation",
+      "get-content-trash-retention",
       "get-trashed-document",
       "list-content-trash",
+      "list-content-trash-filter-options",
+      "list-content-trash-purge-spaces",
       "permanently-delete-document",
       "plan-content-trash-purge",
+      "restore-content-database",
       "restore-document",
     ],
     exception:
@@ -143,9 +180,17 @@ export const parityMatrix: ParityRow[] = [
     coverageRefs: [
       "actions/list-content-trash.db.test.ts",
       "actions/content-trash-purge.db.test.ts",
+      "actions/content-trash-retention.db.test.ts",
       "actions/document-trash-mcp.db.test.ts",
+      "app/components/trash/TrashRetentionNotice.test.tsx",
       "app/components/editor/trash-preview-content.test.ts",
       "app/hooks/content-action-refresh.trash.test.ts",
+      "app/hooks/use-content-trash.test.ts",
+      "app/components/trash/EmptyTrashDialog.test.ts",
+      "app/components/trash/TrashBrowser.selection.test.tsx",
+      "app/components/trash/TrashPurgeDialog.focus.test.tsx",
+      "app/components/trash/TrashRow.actions.test.tsx",
+      "app/components/trash/trash-filter-model.test.ts",
     ],
   },
   {
@@ -256,6 +301,7 @@ export const parityMatrix: ParityRow[] = [
       "app/components/editor/DocumentDatabase.tsx",
       "app/components/editor/extensions/ImageBlock.tsx",
       "app/components/editor/SlashCommandMenu.tsx",
+      "app/components/editor/BlockActionsMenu.tsx",
     ],
     durableEffect:
       "Document content, title, icon, image metadata, and text replacements are saved to the same document source.",
@@ -264,13 +310,16 @@ export const parityMatrix: ParityRow[] = [
     status: "action-backed",
     actions: [
       "adopt-document-snapshot",
+      "append-to-document",
       "convert-page-to-live-copy-if-due",
       "edit-document",
+      "get-body-block-ids",
       "get-document-save-attempt",
       "pull-document",
       "record-editor-merge",
       "record-editor-mount",
       "record-live-body-parity",
+      "resolve-block-link",
       "seed-document-collab",
       "set-image-alt-text",
       "set-live-body-switch",
@@ -278,7 +327,7 @@ export const parityMatrix: ParityRow[] = [
       "update-document",
     ],
     exception:
-      "Save-attempt receipt lookup, live collaboration seeding and snapshot adoption, editor mount and merge counts, the flag-gated live-body parity count, and the per-page switch for the flag-gated live-copy writer and its backfill on an editor's open are browser-only editor support actions hidden from agent tools with agentTool: false.",
+      "Save-attempt receipt lookup, live collaboration seeding and snapshot adoption, editor mount and merge counts, the flag-gated live-body parity count, and the per-page switch for the flag-gated live-copy writer and its backfill on an editor's open, the block menu's Move to, which adds a block to the end of another page before the editor removes it, and Copy link's reads of the IDs a page's blocks hold and of where a linked block is now are browser-only editor support actions hidden from agent tools with agentTool: false.",
     reliabilityRisk: "none",
     spinePriority: "P0",
     testCoverage: "covered",
@@ -286,6 +335,7 @@ export const parityMatrix: ParityRow[] = [
     coverageRefs: [
       "actions/content-database-lifecycle.db.test.ts",
       "actions/update-document.db.test.ts",
+      "actions/append-to-document.db.test.ts",
       "actions/_local-file-documents.test.ts",
       "actions/record-editor-merge.test.ts",
       "actions/record-editor-mount.test.ts",
@@ -295,8 +345,35 @@ export const parityMatrix: ParityRow[] = [
       "app/components/editor/VisualEditor.mount-telemetry.test.tsx",
       "server/live-copy/live-copy.test.ts",
       "server/live-copy/backfill.db.test.ts",
+      "actions/block-links.db.test.ts",
+      "app/components/editor/block-links.test.tsx",
+      "app/components/editor/extensions/BlockIdentityIds.test.ts",
+      "server/live-copy/block-ids.test.ts",
+      "shared/block-identity-ids.spec.ts",
     ],
     evalScenarioIds: ["document-search-edit"],
+  },
+  {
+    id: "editor.page-open-read",
+    surface: "editor",
+    label: "Open a page, with a collection page's first rows, in one read",
+    uiEntrypoints: ["app/root.tsx", "app/hooks/use-documents.ts"],
+    durableEffect: null,
+    uiImplementation:
+      "Opening a page reads it once with get-page-open-read, which returns get-document's answer and, for a collection's own page, the collection, the reader's personal view and the first rows of the opening view.",
+    status: "action-backed",
+    actions: ["get-page-open-read"],
+    exception:
+      "Hidden from agent tools with agentTool: false because it only bundles reads for the browser's first paint; agents read the same data with get-document, get-content-database and query-content-database-items.",
+    reliabilityRisk: "none",
+    spinePriority: "P1",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/get-page-open-read.db.test.ts",
+      "app/lib/page-open-collection.test.tsx",
+      "app/hooks/use-documents.page-open.test.tsx",
+    ],
   },
   {
     id: "editor.private-image-icons",
@@ -352,6 +429,35 @@ export const parityMatrix: ParityRow[] = [
       "actions/resolve-content-links.db.test.ts",
       "app/hooks/use-content-links.test.ts",
       "app/components/editor/DocumentToolbar.breadcrumb.test.tsx",
+    ],
+  },
+  {
+    id: "editor.backlinks",
+    surface: "editor",
+    label:
+      "See the pages that link to or mention a page, in its Info panel or from the count by its title",
+    uiEntrypoints: [
+      "app/components/editor/DocumentBacklinks.tsx",
+      "app/components/editor/DocumentInfoPanel.tsx",
+      "app/components/editor/DocumentEditor.tsx",
+      "app/hooks/use-backlinks.ts",
+    ],
+    durableEffect:
+      "Every save of a page body records which pages its links, page mentions and sub-page blocks point to, one row per linking page and target. A recurring sweep records the links in pages saved before the index existed.",
+    uiImplementation:
+      "Info's Linked from section and the count by the title read list-backlinks as the signed-in person, which keeps only linking pages they can open and leaves out pages in Trash until they are restored. A page write from another tab or an agent refreshes an open list.",
+    status: "action-backed",
+    actions: ["list-backlinks"],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/page-links.db.test.ts",
+      "shared/page-links-in-body.test.ts",
+      "app/components/editor/DocumentBacklinks.test.tsx",
+      "app/hooks/content-action-refresh.backlinks.test.ts",
     ],
   },
   {
@@ -422,6 +528,109 @@ export const parityMatrix: ParityRow[] = [
     ],
   },
   {
+    id: "editor.analytics-charts",
+    surface: "editor",
+    label:
+      "Turn a pasted Analytics panel link into a chart that keeps the panel's numbers, refresh it (on its own, when an editor opens the page), and see when its panel changed",
+    uiEntrypoints: [
+      "app/components/editor/analytics-chart/analytics-chart-paste.ts",
+      "app/components/editor/analytics-chart/AnalyticsChartBlock.tsx",
+      "app/components/editor/DocumentToolbar.tsx",
+      "app/routes/p.$id.tsx",
+    ],
+    durableEffect:
+      "The page body stores an AnalyticsChart tag holding the panel's numbers as Analytics ran them for the editor who added or refreshed it, plus the dashboard's sharing at that moment. Readers see only those numbers; Content never queries a data source. A citation row per page and dashboard lets the dashboard list the pages that hold its charts.",
+    uiImplementation:
+      "Pasting a panel link reads where Analytics lives through get-analytics-links, then capture-analytics-chart checks edit access and has Analytics run the panel as the editor; the editor confirms first when more people can open the page than the dashboard. Refresh calls capture-analytics-chart again and replaces the block's data. get-analytics-chart-status reads each dashboard's sharing and panel fingerprints for the editor's changed mark. Sharing a page with charts from narrower dashboards asks first; making it public also weighs the charts in the sub-pages that go public with it, read through list-sub-page-analytics-charts. A table never goes wider than its dashboard, in the page or its sub-pages. Every save of a page body records which dashboards its charts come from; Analytics' Cited in list reads list-analytics-chart-citations as the signed-in person, which keeps only pages they can open that still hold a chart from the dashboard. Agents call capture-analytics-chart and write the returned tag with edit-document.",
+    status: "action-backed",
+    actions: [
+      "get-analytics-links",
+      "capture-analytics-chart",
+      "get-analytics-chart-status",
+      "list-sub-page-analytics-charts",
+      "list-analytics-chart-citations",
+    ],
+    exception:
+      "get-analytics-links, get-analytics-chart-status and list-sub-page-analytics-charts are hidden with agentTool: false because they serve the editor's paste handler, changed mark and share dialog; agents read the chart's numbers from the AnalyticsChart tag with get-document and refresh it with capture-analytics-chart.",
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/analytics-chart-actions.test.ts",
+      "server/lib/analytics-chart-sharing.test.ts",
+      "app/components/editor/analytics-chart/AnalyticsChartBlock.test.tsx",
+      "app/components/editor/analytics-chart/analytics-chart-paste.test.ts",
+      "app/components/editor/analytics-chart/analytics-chart-share.test.ts",
+      "actions/analytics-chart-citations.db.test.ts",
+    ],
+  },
+  {
+    id: "editor.design-screens",
+    surface: "editor",
+    label:
+      "Turn a pasted Design screen link into a pinned picture of the screen, refresh it, and see when the screen changed or has open comments",
+    uiEntrypoints: [
+      "app/components/editor/design-screen/design-screen-paste.ts",
+      "app/components/editor/design-screen/DesignScreenBlock.tsx",
+      "app/components/editor/DocumentToolbar.tsx",
+      "app/routes/p.$id.tsx",
+    ],
+    durableEffect:
+      "The page body stores a DesignScreen tag naming the design and screen, the width and fingerprint it was captured at, the design's sharing at that moment, and who pinned it when. The picture Design rendered for that editor is kept as one of the page's private images, so it loads only for people who can open the page.",
+    uiImplementation:
+      "Pasting a screen link reads where Design lives through get-design-links, then capture-design-screen checks edit access, has Design render the screen as the editor, and keeps the picture with the page's private images; the editor confirms first when more people can open the page than the design, and a public page only takes screens from public designs. Refresh calls capture-design-screen again at the same width and replaces the block's data. get-design-screen-status reads the design's sharing, each screen's fingerprint and its open comments for signed-in readers who can open the design. Sharing a page with screens from narrower designs asks first; making it public also weighs the screens in the sub-pages that go public with it, read through list-sub-page-design-screens. Agents call capture-design-screen and write the returned tag with edit-document.",
+    status: "action-backed",
+    actions: [
+      "get-design-links",
+      "capture-design-screen",
+      "get-design-screen-status",
+      "list-sub-page-design-screens",
+    ],
+    exception:
+      "get-design-links, get-design-screen-status and list-sub-page-design-screens are hidden with agentTool: false because they serve the editor's paste handler, the block's changed and comments marks and the share dialog; agents read the screen from the DesignScreen tag with get-document and refresh it with capture-design-screen.",
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/design-screen-actions.test.ts",
+      "server/lib/design-peer.test.ts",
+      "app/components/editor/design-screen/DesignScreenBlock.test.tsx",
+      "app/components/editor/design-screen/design-screen-paste.test.ts",
+      "app/components/editor/design-screen/design-screen-share.test.ts",
+    ],
+  },
+  {
+    id: "editor.link-cards",
+    surface: "editor",
+    label:
+      "Turn a pasted Design, Slides or Clips link into a card that shows the item's title to readers who can open it",
+    uiEntrypoints: [
+      "app/components/editor/link-card/link-card-paste.ts",
+      "app/components/editor/link-card/LinkCardBlock.tsx",
+      "app/routes/p.$id.tsx",
+    ],
+    durableEffect:
+      "The page body stores a LinkCard tag naming only the owning app and the link, never the title. Markdown, HTML and PDF exports carry the plain link.",
+    uiImplementation:
+      "Pasting a link alone on a line reads where the apps live through get-link-card-origins and swaps the line for the card as its own undo step; a link that carries a token or key stays a plain link. Each card asks read-link-summaries, which asks the owning app's read-link-summary as the signed-in reader and returns the title only when that reader can open the item; signed-out readers make no call. Agents write the same LinkCard tag with edit-document.",
+    status: "action-backed",
+    actions: ["get-link-card-origins", "read-link-summaries"],
+    exception:
+      "get-link-card-origins and read-link-summaries are hidden with agentTool: false because they serve the editor's paste handler and each reader's card; agents read and write the LinkCard tag with get-document and edit-document.",
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/link-card-actions.test.ts",
+      "shared/link-card-block.spec.ts",
+      "app/components/editor/link-card/LinkCardBlock.test.tsx",
+      "app/components/editor/link-card/link-card-paste.test.ts",
+    ],
+  },
+  {
     id: "editor.suggested-edits",
     surface: "editor",
     label: "Propose reviewable suggested edits (track changes)",
@@ -486,6 +695,62 @@ export const parityMatrix: ParityRow[] = [
     followUpPR: null,
   },
   {
+    id: "editor.inline-table-structure",
+    surface: "editor",
+    label:
+      "Change an inline table's rows, columns, cells, headers, page width and colours",
+    uiEntrypoints: [
+      "app/components/editor/TableHoverControls.tsx",
+      "app/components/editor/BlockActionsMenu.tsx",
+      "app/components/editor/table-commands.ts",
+    ],
+    durableEffect:
+      "The page body's table changes: rows and columns inserted, deleted, moved, duplicated or cleared, cell text, the header row and column, fit to page width, and row, column and cell colours.",
+    uiImplementation:
+      "The row, column and block menus and the drag handles change the table in the editor transaction, which the document save row persists; agents call edit-table, which changes only that table's lines through the revisioned edit-document mutation.",
+    status: "action-backed",
+    actions: ["edit-table"],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "shared/table-edits.spec.ts",
+      "actions/edit-table.db.test.ts",
+    ],
+  },
+  {
+    id: "editor.interactive-html-block",
+    surface: "editor",
+    label:
+      "Add, edit, run, open full screen, link to and read the source of an interactive HTML block",
+    uiEntrypoints: [
+      "app/components/editor/extensions/InteractiveHtmlBlockView.tsx",
+      "app/components/editor/SlashCommandMenu.tsx",
+      "app/components/editor/block-menu-registry.ts",
+    ],
+    durableEffect:
+      "The page body holds the block's HTML as an `html interactive` code block; running it, opening it full screen and showing its source save nothing.",
+    uiImplementation:
+      "The slash menu and the block's source change the editor transaction, which the document save row persists. Agents write and edit the same fence with edit-document, which refuses a block that could not work, and read each block's link from get-document and pull-document.",
+    status: "action-backed",
+    actions: ["edit-document", "get-document", "pull-document"],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "app/components/editor/interactive-html-block.spec.ts",
+      "app/components/editor/interactive-html/sealed-frame.spec.ts",
+      "shared/interactive-html.spec.ts",
+      "shared/interactive-html-fallback.spec.ts",
+      "actions/_document-edit-mutation.db.test.ts",
+      "actions/get-document.agent-read.db.test.ts",
+    ],
+  },
+  {
     id: "editor.agent-assist-prompts",
     surface: "editor",
     label: "Ask AI from slash generation or comment context",
@@ -506,6 +771,41 @@ export const parityMatrix: ParityRow[] = [
     followUpPR: null,
   },
   {
+    id: "editor.page-checks",
+    surface: "editor",
+    label:
+      "Add, change, pause, delete, run and skip a page's checks, and read what each found",
+    uiEntrypoints: [
+      "app/components/editor/page-checks/PageCheckDialog.tsx",
+      "app/components/editor/page-checks/PageCheckMarks.tsx",
+      "app/components/editor/page-checks/PageChecksSection.tsx",
+      "app/components/editor/page-checks/page-checks-context.tsx",
+    ],
+    durableEffect:
+      "Checks, their stored results and skipped places are saved per page; viewers and public readers are sent none of them.",
+    uiImplementation:
+      "The add box tries a sentence with the same shared counting try-page-check uses; the dots, the Info list and the header count read list-page-checks; Check now and the typing pause call run-page-checks; agents use the same actions.",
+    status: "action-backed",
+    actions: [
+      "add-page-check",
+      "delete-page-check",
+      "list-page-checks",
+      "run-page-checks",
+      "skip-page-check",
+      "try-page-check",
+      "update-page-check",
+    ],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/page-checks.db.test.ts",
+      "shared/page-checks.spec.ts",
+    ],
+  },
+  {
     id: "sharing.document-discoverability-and-export",
     surface: "sharing",
     label: "Share, hide from search, export, and reveal documents",
@@ -520,17 +820,137 @@ export const parityMatrix: ParityRow[] = [
     status: "action-backed",
     actions: [
       "export-document",
+      "read-composer-source",
+      "read-document-file",
       "reveal-local-source-file",
       "set-document-discoverability",
       "share-local-file-document",
     ],
-    exception: null,
+    exception:
+      "read-composer-source is MCP-only (agentTool: false, mcpTool: true): Design's and Slides' prompt boxes call it over A2A to attach a page as a reference, under the caller's own access. Content's own UI has no entry point for it, and its agent reads pages with list-documents, search-documents and get-document. read-document-file is MCP-only the same way: Mail's Attach from Content calls it over A2A to attach a page as a Markdown file or a collection as a CSV, under the caller's own access; Content's own agent and UI export with export-document.",
     reliabilityRisk: "none",
     spinePriority: "P0",
     testCoverage: "covered",
     followUpPR: null,
-    coverageRefs: ["actions/_local-file-documents.test.ts"],
+    coverageRefs: [
+      "actions/_local-file-documents.test.ts",
+      "actions/read-composer-source.db.test.ts",
+      "actions/read-document-file.db.test.ts",
+    ],
     evalScenarioIds: ["local-file-source-truth"],
+  },
+  {
+    id: "sharing.titles-in-other-apps",
+    surface: "sharing",
+    label: "Show a page's title where another app links to it",
+    uiEntrypoints: ["app/routes/_app.page.$id.tsx"],
+    durableEffect:
+      "None. Content answers each request with the title the caller may see, and the asking app stores nothing.",
+    uiImplementation:
+      "Design's Built from line asks read-link-summary for the titles of the pages a design was built from, over A2A as the signed-in reader, and links each one to its page here.",
+    status: "action-backed",
+    actions: ["read-link-summary"],
+    exception:
+      "read-link-summary is for other apps only (agentTool: false, mcpTool: \"search\"), under the caller's own access. Content's own UI has no entry point for it, and its agent reads pages with get-document.",
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: ["actions/read-link-summary.db.test.ts"],
+  },
+  {
+    id: "sharing.mail-notes",
+    surface: "sharing",
+    label: "Keep notes about people from Mail",
+    uiEntrypoints: ["app/routes/_app.page.$id.tsx"],
+    durableEffect:
+      "Each note is a dated line on that person's page in a private Mail notes collection in the user's Personal space, one row per email address. Mail stores no copy.",
+    uiImplementation:
+      "Mail's Notes widget reads a person's page with get-mail-note and adds a line with add-mail-note, over A2A as the signed-in user. The collection and its pages open and edit here like any other.",
+    status: "action-backed",
+    actions: ["add-mail-note", "get-mail-note"],
+    exception:
+      "get-mail-note and add-mail-note are for Mail only (agentTool: false, mcpTool: true), under the caller's own access. add-mail-note opts in to direct A2A writes (publicAgent.directWrite), the one Content write Mail can make; it only creates the caller's own Mail notes collection, a row in it and a line at the end of that row's page. Content's own agent and UI use the ordinary collection and page actions on the same pages.",
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: ["actions/_mail-notes.db.test.ts"],
+  },
+  {
+    id: "sharing.agent-text-lock",
+    surface: "sharing",
+    label: "Set what agents can do on a page",
+    uiEntrypoints: [
+      "app/components/editor/DocumentToolbar.tsx",
+      "app/components/editor/AgentsShareTab.tsx",
+    ],
+    durableEffect:
+      "The level is stored on the document. At Can comment and Can view every action that writes a page's text or icon refuses an agent's call; at Can view agents are also refused comments, replies, reactions, suggested edits, Notion comment sync and Clip comments, and Ask AI can't answer there. The exception is a GitHub folder sync an agent starts: pages following a GitHub file are view-only in Content anyway, and it doesn't name one page.",
+    uiImplementation:
+      "The Share panel's Agents tab calls the set-document-agent-text-lock Action with the level picked: Can view, Can comment or Can edit.",
+    status: "action-backed",
+    actions: ["set-document-agent-text-lock"],
+    exception:
+      "set-document-agent-text-lock is hidden with agentTool: false because the level has to hold against agents, so only a person can change it.",
+    reliabilityRisk: "none",
+    spinePriority: "P1",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/agent-text-lock.db.test.ts",
+      "app/components/editor/AgentLevel.ui.test.tsx",
+      "app/components/editor/AgentsShareTab.ui.test.tsx",
+    ],
+  },
+  {
+    id: "database.tab-freeze-rule",
+    surface: "database",
+    label: "Freeze a collection's tab while a row's status has chosen values",
+    uiEntrypoints: [
+      "app/components/editor/DocumentBlockFields.tsx",
+      "app/hooks/use-document-properties.ts",
+    ],
+    durableEffect:
+      "The rule is stored on the tab's column. While a row's status or select column has one of its values, every save to that row's tab is refused, from people and agents alike, and the tab's column and the column it keys on can't be deleted or retyped, nor a named value removed, until the rule is lifted.",
+    uiImplementation:
+      "The tab menu's Freeze while submenu calls the set-blocks-field-freeze-rule Action; the frozen tab shows a lock and a read-only note.",
+    status: "action-backed",
+    actions: ["set-blocks-field-freeze-rule"],
+    exception:
+      "set-blocks-field-freeze-rule is hidden with agentTool: false because the rule holds agents to it, so only a person with full access to the collection can set or lift one. Agents meet the rule as a COLUMN_RULE_FROZEN refusal from set-document-property and the block actions.",
+    reliabilityRisk: "none",
+    spinePriority: "P1",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/column-rules.db.test.ts",
+      "shared/column-rules.test.ts",
+    ],
+  },
+  {
+    id: "header.page-full-width",
+    surface: "header",
+    label: "Turn a page's Full width layout on or off",
+    uiEntrypoints: [
+      "app/components/editor/DocumentToolbar.tsx",
+      "app/components/editor/use-page-full-width.ts",
+    ],
+    durableEffect:
+      "The setting is stored on the page, so everyone who opens it sees the same layout. On, the page's text and tables use the page's whole width; off, its text keeps the reading width.",
+    uiImplementation:
+      "The page's ••• menu has a Full width switch that calls the set-document-full-width Action and redraws the open page at once.",
+    status: "action-backed",
+    actions: ["set-document-full-width"],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/set-document-full-width.db.test.ts",
+      "app/components/editor/DocumentToolbar.full-width.ui.test.tsx",
+    ],
   },
   {
     id: "header.import-markdown-files",
@@ -542,11 +962,11 @@ export const parityMatrix: ParityRow[] = [
       "app/components/editor/ContentImportDialog.tsx",
     ],
     durableEffect:
-      "Imported pages with an import History entry, provenance, and the original file; undo moves unedited imports to Trash.",
+      "Imported pages with an import History entry, provenance, and the original file; undo moves unedited imports to Trash. Each page records the file name and aliases it answers to in [[wiki links]], and greyed links elsewhere in the space connect to it when it arrives; set-page-names records those names on a page already in Content.",
     uiImplementation:
       "The page menu and a dropped .md file open one dialog that previews with dryRun, applies, and offers Undo through the import actions.",
     status: "action-backed",
-    actions: ["import-content", "undo-content-import"],
+    actions: ["import-content", "undo-content-import", "set-page-names"],
     exception: null,
     reliabilityRisk: "none",
     spinePriority: "P1",
@@ -636,22 +1056,263 @@ export const parityMatrix: ParityRow[] = [
     ],
   },
   {
+    id: "database.collection-to-table",
+    surface: "database",
+    label: "Turn an inline collection into a table",
+    uiEntrypoints: [
+      "app/components/editor/BlockActionsMenu.tsx",
+      "app/components/editor/use-turn-collection-into-table.ts",
+    ],
+    durableEffect:
+      "The page body swaps the inline collection's block for a table of its rows; the save that drops the block soft-deletes the collection, and one that brings the block back restores it.",
+    uiImplementation:
+      "The block menu reads the rows the inline view shows through a read-only action, builds a table in the editor and saves the page.",
+    status: "action-backed",
+    actions: ["read-collection-table"],
+    exception:
+      "This UI-only read is hidden with agentTool: false; agents read a collection with get-content-database or a CSV from export-document, and write the table into the page with edit-document.",
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/read-collection-table.db.test.ts",
+      "actions/content-database-lifecycle.db.test.ts",
+      "e2e/table-controls.spec.ts",
+    ],
+  },
+  {
     id: "database.form-submissions",
     surface: "database",
-    label: "Submit public database forms as new rows",
-    uiEntrypoints: ["app/components/editor/database/FormView.tsx"],
+    label:
+      "Submit a collection's form as a new row, from its Form view or a form link",
+    uiEntrypoints: [
+      "app/components/editor/database/FormView.tsx",
+      "app/components/form-link/FormLinkPage.tsx",
+      "app/routes/form.$token.tsx",
+    ],
     durableEffect:
-      "A validated form submission atomically creates a database row document and its editable property values.",
+      "One submission engine checks every answer against the collection's rules, then creates the row page, its property values and a receipt together; resending the same key returns the first receipt instead of a second row.",
     uiImplementation:
-      "The public form view calls the same submission action exposed to agents and rolls back the row if a property write fails.",
+      "The Form view calls the same submission action exposed to agents. The page a form's link opens reads the form with get-content-form and sends its answers with submit-content-form under one idempotency key, written to the browser's draft with the exact answers before each send, the same pair an agent uses for its person. A form without a page is answered from the questions get-content-form returns. While a form isn't accepting answers, get-content-form returns only its title, the form_closed refusal and the signed-in sender's own receipts, for the page and agents alike. The page names who it shows as answering (answeringAs: anonymous or the signed-in email) on its read, its Submit and every draft save and read; when the form would now record or show someone else, the action refuses with sender_changed before reading or writing anything, and the page reads the session and form again, keeps the browser's answers under the account that typed them, says so, and sends nothing more until the person acts. A send whose outcome isn't known keeps its exact answers and key in the browser and is retried unchanged until it settles, even if the form's questions change meanwhile.",
     status: "action-backed",
-    actions: ["submit-content-database-form"],
+    actions: [
+      "submit-content-database-form",
+      "get-content-form",
+      "submit-content-form",
+    ],
     exception: null,
     reliabilityRisk: "none",
     spinePriority: "P0",
     testCoverage: "covered",
     followUpPR: null,
-    coverageRefs: ["actions/submit-content-database-form.db.test.ts"],
+    coverageRefs: [
+      "actions/submit-content-database-form.db.test.ts",
+      "actions/content-forms.db.test.ts",
+      "actions/content-form-link.db.test.ts",
+      "app/components/form-link/FormLinkPage.test.tsx",
+    ],
+  },
+  {
+    id: "database.form-settings",
+    surface: "database",
+    label:
+      "Set who may answer a collection's form through its link, and its thank-you message",
+    uiEntrypoints: [
+      "app/components/editor/form-canvas/ShareFormPanel.tsx",
+      "app/components/editor/DocumentToolbar.tsx",
+      "app/components/editor/form-canvas/FormCanvasView.tsx",
+    ],
+    durableEffect:
+      "content_forms stores one Form view's link token, who may answer (anonymous, signed in, or the collection's organization), whether it accepts answers, one answer per person, the thank-you message and the form's page.",
+    uiImplementation:
+      "The form's page is set when a Form view is added or written as a page (database.form-page). The Share form panel, opened beside Share on the form's page or from the collection's Form view, reads the settings with get-content-form-settings and changes who's answering, one answer per person, accepting answers, the thank-you message and the link with configure-content-form, as agents do. The panel sends one change at a time per form, folding changes made meanwhile into the next, so the last choice made is the one stored and shown.",
+    status: "action-backed",
+    actions: ["configure-content-form", "get-content-form-settings"],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P1",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/content-forms.db.test.ts",
+      "actions/content-form-link.db.test.ts",
+      "app/components/editor/form-canvas/ShareFormPanel.test.tsx",
+    ],
+  },
+  {
+    id: "database.form-page",
+    surface: "database",
+    label:
+      "Add a form to a collection as one plain page whose question blocks ask for its columns",
+    uiEntrypoints: [
+      "app/components/editor/database/DatabaseView.tsx",
+      "app/components/editor/form-canvas/FormCanvasView.tsx",
+      "app/components/editor/form-canvas/FormPageProvider.tsx",
+    ],
+    durableEffect:
+      "A page inside the collection (not one of its rows, with the collection's owner) holds the form's question blocks among ordinary blocks, and content_forms points the Form view at it; the Form view then asks exactly the page's questions.",
+    uiImplementation:
+      "Adding a Form view makes its page with create-content-form-page and opens it in Content's editor; a Form view without a page offers to write one. The editor finds the form behind a page with get-content-form-page, and the Form view renders the page read-only with live answer fields that submit through submit-content-database-form.",
+    status: "action-backed",
+    actions: ["create-content-form-page", "get-content-form-page"],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P1",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/content-form-page.db.test.ts",
+      "app/components/editor/form-canvas/FormCanvasView.test.tsx",
+    ],
+  },
+  {
+    id: "database.form-questions",
+    surface: "database",
+    label:
+      "Ask a new question or an existing column on a form's page, and rename, require, explain or retype it",
+    uiEntrypoints: [
+      "app/components/editor/form-canvas/FormQuestionBlock.tsx",
+      "app/components/editor/SlashCommandMenu.tsx",
+    ],
+    durableEffect:
+      "A new question makes its column at once, named after its wording; renaming a question changes only that column's name; a question's required flag, help and placeholder live in its block on the page; its kind of answer is its column's type, changed only while the column holds no answers. Removing a question's block keeps its column and answers.",
+    uiImplementation:
+      "The slash menu inserts a question block and creates its column with add-content-form-question, or brings in a column the collection has. The block renames its column with update-content-form-question, one rename at a time, and edits required, help and placeholder in place on the page; agents set those with update-content-form-question and edit the rest of the page with edit-document.",
+    status: "action-backed",
+    actions: ["add-content-form-question", "update-content-form-question"],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P1",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/content-form-page.db.test.ts",
+      "app/components/editor/form-canvas/FormQuestionBlock.test.tsx",
+      "app/components/editor/form-canvas/form-slash-items.test.ts",
+      "app/components/editor/form-canvas/latest-wins-queue.test.ts",
+    ],
+  },
+  {
+    id: "database.form-drafts",
+    surface: "database",
+    label: "Keep a signed-in sender's unsent answers to a form",
+    uiEntrypoints: ["app/components/form-link/FormLinkPage.tsx"],
+    durableEffect:
+      "content_form_drafts holds one signed-in sender's unsent answers per form until they submit, clear them, or the draft expires.",
+    uiImplementation:
+      "The page a form's link opens keeps answers in the browser under whoever is answering (a signed-in account, or signed out) and restores nothing until the session is known; signing in from the link page moves the signed-out answers to that account once. For a signed-in sender it reads their draft with get-content-form-draft and saves it with save-content-form-draft as they type, one save at a time, each naming the account it saves for (answeringAs) so a session changed under the page is refused with sender_changed instead of reading or writing another account's draft. Submit waits for the first draft read to land and the last save; if the read fails the page says so and offers to try again or go on with the answers shown. Submitting clears the draft. save-content-form-draft refuses with form_closed while the form isn't accepting answers.",
+    status: "action-backed",
+    actions: [
+      "save-content-form-draft",
+      "get-content-form-draft",
+      "clear-content-form-draft",
+    ],
+    exception:
+      "Hidden with agentTool: false: a draft keeps a person's answers between visits to the answering page, while an agent answering a form sends every answer at once with submit-content-form and has nothing to keep.",
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/content-forms.db.test.ts",
+      "actions/content-form-link.db.test.ts",
+      "app/components/form-link/FormLinkPage.test.tsx",
+      "app/components/form-link/form-link-drafts.test.ts",
+    ],
+  },
+  {
+    id: "database.form-inline",
+    surface: "database",
+    label:
+      "Put a collection's form on any page, where the page's readers answer it in place",
+    uiEntrypoints: [
+      "app/components/editor/form-inline/ContentFormBlock.tsx",
+      "app/components/editor/form-inline/content-form-paste.ts",
+      "app/components/form-link/FormLinkPage.tsx",
+    ],
+    durableEffect:
+      "The page's body holds a ContentForm block with only the form link's token; answers go through the form's own submission action and rules, and the page shows the form and nothing else of its collection.",
+    uiImplementation:
+      "Pasting a form's link from this app on its own line in a page turns it into the form; pasting it on a form's page leaves it a link. The block reads and answers the form with get-content-form and submit-content-form, the pair the form's link page uses, so it has the same answer fields, drafts, Submit, thank-you, What you sent and refusals, and stays answerable while the page is edited. For someone who can edit the collection, get-content-form-location names the collection, Form view and page behind the link, and the block offers Edit form and Share form. A replaced link shows page editors why and takes the new link in the block's settings; a removed form shows a plain notice. Agents put a form on a page by writing <ContentForm link=\"<form link>\" /> with edit-document.",
+    status: "action-backed",
+    actions: [
+      "get-content-form",
+      "submit-content-form",
+      "get-content-form-location",
+      "edit-document",
+    ],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P1",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/content-form-inline.db.test.ts",
+      "app/components/editor/form-inline/ContentFormBlock.test.tsx",
+      "app/components/editor/form-inline/content-form-paste.test.ts",
+      "shared/content-form-block.spec.ts",
+      "app/components/form-link/FormLinkPage.test.tsx",
+    ],
+  },
+  {
+    id: "database.form-provenance",
+    surface: "database",
+    label:
+      "See which form a record came through and how its sender was known, and filter a view to one form",
+    uiEntrypoints: [
+      "app/components/editor/DocumentProperties.tsx",
+      "app/components/editor/database/DatabaseView.tsx",
+      "app/components/editor/database/filter-kit.ts",
+      "app/components/editor/form-canvas/ShareFormPanel.tsx",
+    ],
+    durableEffect:
+      "A built-in Form column (type form_response) reads each record's content_form_submissions row: the Form view it came through, that view's name, and its sender, the signed-in email or anonymous. A saved view filter on that column keeps one form's answers.",
+    uiImplementation:
+      "Making a form's page adds the Form column once. The table and the record's properties show the form's name and sender, anonymous for an anonymous answer; the filter menu offers the collection's forms. See answers in the Share form panel calls show-content-form-answers, which reuses or adds a table view filtered to that form, and opens it. Agents add the column with configure-document-property (type form_response) and filter a view with update-content-database-view, or call show-content-form-answers.",
+    status: "action-backed",
+    actions: [
+      "show-content-form-answers",
+      "configure-document-property",
+      "update-content-database-view",
+    ],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P1",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/content-form-inline.db.test.ts",
+      "app/components/editor/DocumentProperties.scalar.ui.test.tsx",
+      "app/components/editor/database/filter-kit.test.ts",
+      "shared/database-query.test.ts",
+      "app/components/editor/form-canvas/ShareFormPanel.test.tsx",
+    ],
+  },
+  {
+    id: "database.form-link-media",
+    surface: "database",
+    label:
+      "Show the images and Clips on a form's page to whoever its link lets in",
+    uiEntrypoints: [
+      "app/components/form-link/FormLinkPage.tsx",
+      "app/components/editor/clip-embed/use-clip-playback.ts",
+    ],
+    durableEffect: null,
+    uiImplementation:
+      "get-content-form returns hour-long links to the private images the form's page itself shows and that are bound to it, drops any other private image, and drops links, bookmarks and cards that point into Content (a link keeps its words). The Clip block on the link page plays through get-content-form-clip-playback, which checks the link lets the reader in, the form is accepting answers and the form's page shows that Clip as the Clip player reads it.",
+    status: "action-backed",
+    actions: ["get-content-form", "get-content-form-clip-playback"],
+    exception:
+      "get-content-form-clip-playback is hidden with agentTool: false: it returns short-lived video URLs for a browser's player, while agents get the form's own text and image links from get-content-form.",
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/content-form-link.db.test.ts",
+      "shared/form-link-canvas.spec.ts",
+    ],
   },
   {
     id: "database.rows",
@@ -767,6 +1428,69 @@ export const parityMatrix: ParityRow[] = [
     evalScenarioIds: ["database-source-scope"],
   },
   {
+    id: "database.fill-column-with-ai",
+    surface: "database",
+    label:
+      "Fill a collection column with AI from each row's page, stop the fill, retry a failed cell, and follow up on a cell in chat",
+    uiEntrypoints: [
+      "app/components/editor/database/column-fill.tsx",
+      "app/components/editor/database/DatabaseView.tsx",
+      "app/components/editor/DocumentProperties.tsx",
+    ],
+    durableEffect:
+      "A fill stores its column, instruction, and each row's cell status. Each row runs one quiet agent, five at a time, that reads the row's page and saves the cell through a generation-guarded property write, so an edit made during the run stays. Runs keep going with no tab open and their chats stay out of chat history.",
+    uiImplementation:
+      "The column header menu opens Fill with AI, which shows the cell count before starting. The header shows progress with Stop, cells show waiting, running, or failed, and a cell's editor holds Edit in chat, Try again, and Open chat; all of it goes through the same Actions the agent calls.",
+    status: "action-backed",
+    actions: [
+      "fill-column-cell",
+      "list-column-fills",
+      "retry-column-fill-cell",
+      "start-column-fill",
+      "stop-column-fill",
+    ],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P1",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "server/lib/column-fill.db.test.ts",
+      "app/components/editor/database/column-fill.ui.test.tsx",
+    ],
+  },
+  {
+    id: "database.rules",
+    surface: "database",
+    label:
+      "Add, change, turn off, and delete collection rules that set a column when a row is added or a column changes, and read their runs",
+    uiEntrypoints: [
+      "app/components/editor/database/ContentRulesDialog.tsx",
+      "app/components/editor/DocumentToolbar.tsx",
+    ],
+    durableEffect:
+      "content_rules stores each rule's trigger, condition, and the column it sets. A write that adds a row or changes a watched column records a content_rule_runs row in the same transaction; a worker runs it right after commit, and the recurring sweep retries it on the webhook schedule. The rule's change is a keyed row update made as the rule's owner, so a retry after a crash finds the receipt and changes nothing, and a rule's own change records no runs.",
+    uiImplementation:
+      "The collection page's menu opens Rules, behind the Rules Lab. Its Rules tab adds, edits, turns off, and deletes rules with the app's own selects, and its Runs tab lists each run with its row, who started it, and done, skipped, waiting, or failed; all of it goes through the same Actions the agent calls.",
+    status: "action-backed",
+    actions: [
+      "create-content-rule",
+      "delete-content-rule",
+      "list-content-rule-runs",
+      "list-content-rules",
+      "update-content-rule",
+    ],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "server/lib/content-rules.db.test.ts",
+      "app/components/editor/database/ContentRulesDialog.ui.test.tsx",
+    ],
+  },
+  {
     id: "database.change-webhooks",
     surface: "database",
     label:
@@ -815,11 +1539,13 @@ export const parityMatrix: ParityRow[] = [
     status: "action-backed",
     actions: [
       "add-content-database-source-field-property",
+      "add-github-pull-requests",
       "attach-content-database-source",
       "bind-content-database-source-field",
       "change-content-database-source-role",
       "check-github-connection",
       "create-github-collection",
+      "create-github-pull-request-collection",
       "disconnect-content-database-source",
       "get-content-database-source",
       "link-github-folder",
@@ -838,6 +1564,7 @@ export const parityMatrix: ParityRow[] = [
     coverageRefs: [
       "actions/bind-content-database-source-field.db.test.ts",
       "actions/content-database-source-actions.test.ts",
+      "actions/github-pull-requests-source.db.test.ts",
       "actions/github-source.db.test.ts",
       "actions/resync-content-database-source.db.test.ts",
       "app/components/editor/database/DatabaseView.github-sources.ui.test.tsx",
@@ -893,6 +1620,38 @@ export const parityMatrix: ParityRow[] = [
       "actions/stage-builder-source-bulk-update.db.test.ts",
     ],
     evalScenarioIds: ["builder-source-review-readonly"],
+  },
+  {
+    id: "source-sync.builder-article-autosave",
+    surface: "source-sync",
+    label:
+      "Save a new Builder article to Builder on its own while it is a draft",
+    uiEntrypoints: [
+      "app/components/editor/DocumentProperties.tsx",
+      "app/components/editor/database/DatabaseView.tsx",
+      "app/components/editor/database-sources/BuilderArticleAutosave.tsx",
+    ],
+    durableEffect:
+      "An article created in a Builder collection keeps a per-article switch and the outcome of its last automatic save; each save goes through the same review and guarded execution as Review Builder update.",
+    uiImplementation:
+      "The collection and row page poll list-builder-article-autosaves, call run-builder-article-autosave for rows whose edits have sat still, and flip the switch with set-builder-article-autosave.",
+    status: "action-backed",
+    actions: [
+      "list-builder-article-autosaves",
+      "run-builder-article-autosave",
+      "set-builder-article-autosave",
+    ],
+    exception:
+      "These actions are hidden from the model with agentTool: false because they drive an open editor's automatic saves; agents push the same changes through prepare-builder-source-review and execute-builder-source-execution.",
+    reliabilityRisk: "none",
+    spinePriority: "P1",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/builder-article-autosave.db.test.ts",
+      "actions/_builder-article-autosave-rules.test.ts",
+      "app/components/editor/database-sources/BuilderArticleAutosave.ui.test.tsx",
+    ],
   },
   {
     id: "source-sync.builder-body-hydration-worker",
@@ -1136,6 +1895,7 @@ export const parityMatrix: ParityRow[] = [
       "list-comment-ai-requests",
       "reconcile-comment-ai-session",
       "reply-to-comment-ai-request",
+      "retry-comment-ai-request",
       "start-comment-ai-request",
       "submit-comment-ai-classification",
       "undo-comment-ai-request",
@@ -1151,6 +1911,33 @@ export const parityMatrix: ParityRow[] = [
       "app/components/editor/comment-ai.test.tsx",
       "server/lib/comment-ai-progress.test.ts",
     ],
+  },
+  {
+    id: "comments.t3-code-agents",
+    surface: "comments",
+    label:
+      "Tag one of your own T3 Code agents in a comment, pick the thread it answers in, see it working, and get its answer as a reply",
+    uiEntrypoints: [
+      "app/components/editor/CommentComposer.tsx",
+      "app/components/editor/T3ThreadPicker.tsx",
+      "app/components/editor/T3AgentRequestLine.tsx",
+    ],
+    durableEffect:
+      "add-comment stores the tag as a mention and, in the same transaction, a t3_agent_requests row owned by the comment's author; an agent's comment never makes one. sync-t3-agent-requests starts a thread on the author's T3 Code or messages the picked one with the comment as the request, the discussion as background and the page, follows that turn, and posts the thread's final message once as a reply attributed to the agent, for the author.",
+    uiImplementation:
+      "With the T3 Code agents Lab on and T3 Code connected, the @ menu lists the author's own agents under Your agents and a pill under the comment box picks the thread. While a request is unfinished, the author's open page calls the sync action every few seconds and shows a line under the comment; everyone sees the reply.",
+    status: "action-backed",
+    actions: [
+      "add-comment",
+      "list-t3-agent-requests",
+      "sync-t3-agent-requests",
+    ],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: ["actions/t3-agent-requests.db.test.ts"],
   },
   {
     id: "comments.email-preferences",
@@ -1217,6 +2004,7 @@ export const parityMatrix: ParityRow[] = [
     actions: [
       "add-comment",
       "delete-comment",
+      "get-comment-image-storage",
       "list-comments",
       "update-comment",
     ],
@@ -1251,22 +2039,27 @@ export const parityMatrix: ParityRow[] = [
   {
     id: "versions.history-and-restore",
     surface: "versions",
-    label: "Open version history and restore a previous document version",
+    label:
+      "Open version history, name versions, compare one with the current page, and restore a previous document version",
     uiEntrypoints: [
       "app/components/editor/VersionHistoryPanel.tsx",
       "app/hooks/use-document-versions.ts",
     ],
     durableEffect:
-      "Document versions are listed and selected versions can restore the document while snapshotting current state.",
+      "Document versions are listed with named ones first, can be named or unnamed, compare with the current page, and restore the document while snapshotting current state; one History entry's changes can be read, and undone while later edits stay.",
     uiImplementation:
-      "Version panel reads and restores through document version actions.",
+      "Version panel reads, names, compares, and restores through document version actions.",
     status: "action-backed",
     actions: [
       "list-document-versions",
       "list-document-history",
       "list-document-history-checkpoints",
       "get-document-history-checkpoint",
+      "get-document-history-change",
+      "name-document-version",
+      "compare-document-versions",
       "restore-document-version",
+      "undo-document-change",
     ],
     exception: null,
     reliabilityRisk: "none",

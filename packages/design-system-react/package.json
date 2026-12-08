@@ -1,0 +1,492 @@
+{
+  "name": "@agent-native/design-system-react",
+  "version": "0.238.0",
+  "description": "Composable Base UI controls, inspectors and editor interactions for React.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BuilderIO/agent-native",
+    "directory": "packages/design-system-react"
+  },
+  "bin": {
+    "an-design": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "skills",
+    "recipes"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./accordion": {
+      "types": "./dist/ui/base-ui/accordion.d.ts",
+      "default": "./dist/ui/base-ui/accordion.js"
+    },
+    "./alert-dialog": {
+      "types": "./dist/ui/base-ui/alert-dialog.d.ts",
+      "default": "./dist/ui/base-ui/alert-dialog.js"
+    },
+    "./alignment-picker": {
+      "types": "./dist/ui/base-ui/alignment-picker.d.ts",
+      "default": "./dist/ui/base-ui/alignment-picker.js"
+    },
+    "./app-shell": {
+      "types": "./dist/ui/base-ui/app-shell.d.ts",
+      "default": "./dist/ui/base-ui/app-shell.js"
+    },
+    "./aspect-ratio": {
+      "types": "./dist/ui/base-ui/aspect-ratio.d.ts",
+      "default": "./dist/ui/base-ui/aspect-ratio.js"
+    },
+    "./autocomplete": {
+      "types": "./dist/ui/base-ui/autocomplete.d.ts",
+      "default": "./dist/ui/base-ui/autocomplete.js"
+    },
+    "./avatar": {
+      "types": "./dist/ui/base-ui/avatar.d.ts",
+      "default": "./dist/ui/base-ui/avatar.js"
+    },
+    "./badge": {
+      "types": "./dist/ui/base-ui/badge.d.ts",
+      "default": "./dist/ui/base-ui/badge.js"
+    },
+    "./blockquote": {
+      "types": "./dist/ui/base-ui/blockquote.d.ts",
+      "default": "./dist/ui/base-ui/blockquote.js"
+    },
+    "./button": {
+      "types": "./dist/ui/base-ui/button.d.ts",
+      "default": "./dist/ui/base-ui/button.js"
+    },
+    "./callout": {
+      "types": "./dist/ui/base-ui/callout.d.ts",
+      "default": "./dist/ui/base-ui/callout.js"
+    },
+    "./canvas-selection": {
+      "types": "./dist/ui/base-ui/canvas-selection.d.ts",
+      "default": "./dist/ui/base-ui/canvas-selection.js"
+    },
+    "./card": {
+      "types": "./dist/ui/base-ui/card.d.ts",
+      "default": "./dist/ui/base-ui/card.js"
+    },
+    "./checkbox": {
+      "types": "./dist/ui/base-ui/checkbox.d.ts",
+      "default": "./dist/ui/base-ui/checkbox.js"
+    },
+    "./checkbox-cards": {
+      "types": "./dist/ui/base-ui/checkbox-cards.d.ts",
+      "default": "./dist/ui/base-ui/checkbox-cards.js"
+    },
+    "./checkbox-group": {
+      "types": "./dist/ui/base-ui/checkbox-group.d.ts",
+      "default": "./dist/ui/base-ui/checkbox-group.js"
+    },
+    "./code": {
+      "types": "./dist/ui/base-ui/code.d.ts",
+      "default": "./dist/ui/base-ui/code.js"
+    },
+    "./collapsible": {
+      "types": "./dist/ui/base-ui/collapsible.d.ts",
+      "default": "./dist/ui/base-ui/collapsible.js"
+    },
+    "./color-area": {
+      "types": "./dist/ui/base-ui/color-area.d.ts",
+      "default": "./dist/ui/base-ui/color-area.js"
+    },
+    "./color-picker": {
+      "types": "./dist/ui/base-ui/color-picker.d.ts",
+      "default": "./dist/ui/base-ui/color-picker.js"
+    },
+    "./color-picker-model": {
+      "types": "./dist/ui/base-ui/color-picker-model.d.ts",
+      "default": "./dist/ui/base-ui/color-picker-model.js"
+    },
+    "./color-slider": {
+      "types": "./dist/ui/base-ui/color-slider.d.ts",
+      "default": "./dist/ui/base-ui/color-slider.js"
+    },
+    "./color-swatch": {
+      "types": "./dist/ui/base-ui/color-swatch.d.ts",
+      "default": "./dist/ui/base-ui/color-swatch.js"
+    },
+    "./combobox": {
+      "types": "./dist/ui/base-ui/combobox.d.ts",
+      "default": "./dist/ui/base-ui/combobox.js"
+    },
+    "./comment-peek": {
+      "types": "./dist/ui/base-ui/comment-peek.d.ts",
+      "default": "./dist/ui/base-ui/comment-peek.js"
+    },
+    "./comment-pin": {
+      "types": "./dist/ui/base-ui/comment-pin.d.ts",
+      "default": "./dist/ui/base-ui/comment-pin.js"
+    },
+    "./constraint-controls": {
+      "types": "./dist/ui/base-ui/constraint-controls.d.ts",
+      "default": "./dist/ui/base-ui/constraint-controls.js"
+    },
+    "./context-menu": {
+      "types": "./dist/ui/base-ui/context-menu.d.ts",
+      "default": "./dist/ui/base-ui/context-menu.js"
+    },
+    "./data-list": {
+      "types": "./dist/ui/base-ui/data-list.d.ts",
+      "default": "./dist/ui/base-ui/data-list.js"
+    },
+    "./design-file-panel": {
+      "types": "./dist/ui/base-ui/design-file-panel.d.ts",
+      "default": "./dist/ui/base-ui/design-file-panel.js"
+    },
+    "./design-property-inspector": {
+      "types": "./dist/ui/base-ui/design-property-inspector.d.ts",
+      "default": "./dist/ui/base-ui/design-property-inspector.js"
+    },
+    "./dialog": {
+      "types": "./dist/ui/base-ui/dialog.d.ts",
+      "default": "./dist/ui/base-ui/dialog.js"
+    },
+    "./dock-layout": {
+      "types": "./dist/ui/base-ui/dock-layout.d.ts",
+      "default": "./dist/ui/base-ui/dock-layout.js"
+    },
+    "./dock-workspace": {
+      "types": "./dist/ui/base-ui/dock-workspace.d.ts",
+      "default": "./dist/ui/base-ui/dock-workspace.js"
+    },
+    "./drawer": {
+      "types": "./dist/ui/base-ui/drawer.d.ts",
+      "default": "./dist/ui/base-ui/drawer.js"
+    },
+    "./empty": {
+      "types": "./dist/ui/base-ui/empty.d.ts",
+      "default": "./dist/ui/base-ui/empty.js"
+    },
+    "./field": {
+      "types": "./dist/ui/base-ui/field.d.ts",
+      "default": "./dist/ui/base-ui/field.js"
+    },
+    "./fieldset": {
+      "types": "./dist/ui/base-ui/fieldset.d.ts",
+      "default": "./dist/ui/base-ui/fieldset.js"
+    },
+    "./file-card": {
+      "types": "./dist/ui/base-ui/file-card.d.ts",
+      "default": "./dist/ui/base-ui/file-card.js"
+    },
+    "./file-table": {
+      "types": "./dist/ui/base-ui/file-table.d.ts",
+      "default": "./dist/ui/base-ui/file-table.js"
+    },
+    "./floating-panel": {
+      "types": "./dist/ui/base-ui/floating-panel.d.ts",
+      "default": "./dist/ui/base-ui/floating-panel.js"
+    },
+    "./font-picker": {
+      "types": "./dist/ui/base-ui/font-picker.d.ts",
+      "default": "./dist/ui/base-ui/font-picker.js"
+    },
+    "./form": {
+      "types": "./dist/ui/base-ui/form.d.ts",
+      "default": "./dist/ui/base-ui/form.js"
+    },
+    "./gradient-pane": {
+      "types": "./dist/ui/base-ui/gradient-pane.d.ts",
+      "default": "./dist/ui/base-ui/gradient-pane.js"
+    },
+    "./grid-backdrop": {
+      "types": "./dist/ui/base-ui/grid-backdrop.d.ts",
+      "default": "./dist/ui/base-ui/grid-backdrop.js"
+    },
+    "./grid-size-picker": {
+      "types": "./dist/ui/base-ui/grid-size-picker.d.ts",
+      "default": "./dist/ui/base-ui/grid-size-picker.js"
+    },
+    "./heading": {
+      "types": "./dist/ui/base-ui/heading.d.ts",
+      "default": "./dist/ui/base-ui/heading.js"
+    },
+    "./image-card": {
+      "types": "./dist/ui/base-ui/image-card.d.ts",
+      "default": "./dist/ui/base-ui/image-card.js"
+    },
+    "./image-panel": {
+      "types": "./dist/ui/base-ui/image-panel.d.ts",
+      "default": "./dist/ui/base-ui/image-panel.js"
+    },
+    "./input": {
+      "types": "./dist/ui/base-ui/input.d.ts",
+      "default": "./dist/ui/base-ui/input.js"
+    },
+    "./inset": {
+      "types": "./dist/ui/base-ui/inset.d.ts",
+      "default": "./dist/ui/base-ui/inset.js"
+    },
+    "./inspector": {
+      "types": "./dist/ui/base-ui/inspector.d.ts",
+      "default": "./dist/ui/base-ui/inspector.js"
+    },
+    "./item": {
+      "types": "./dist/ui/base-ui/item.d.ts",
+      "default": "./dist/ui/base-ui/item.js"
+    },
+    "./kbd": {
+      "types": "./dist/ui/base-ui/kbd.d.ts",
+      "default": "./dist/ui/base-ui/kbd.js"
+    },
+    "./layer-tree": {
+      "types": "./dist/ui/base-ui/layer-tree.d.ts",
+      "default": "./dist/ui/base-ui/layer-tree.js"
+    },
+    "./layer-tree-model": {
+      "types": "./dist/ui/base-ui/layer-tree-model.d.ts",
+      "default": "./dist/ui/base-ui/layer-tree-model.js"
+    },
+    "./layer-tree-value": {
+      "types": "./dist/ui/base-ui/layer-tree-value.d.ts",
+      "default": "./dist/ui/base-ui/layer-tree-value.js"
+    },
+    "./layout": {
+      "types": "./dist/ui/base-ui/layout.d.ts",
+      "default": "./dist/ui/base-ui/layout.js"
+    },
+    "./layout-properties": {
+      "types": "./dist/ui/base-ui/layout-properties.d.ts",
+      "default": "./dist/ui/base-ui/layout-properties.js"
+    },
+    "./link": {
+      "types": "./dist/ui/base-ui/link.d.ts",
+      "default": "./dist/ui/base-ui/link.js"
+    },
+    "./loading-screen": {
+      "types": "./dist/ui/base-ui/loading-screen.d.ts",
+      "default": "./dist/ui/base-ui/loading-screen.js"
+    },
+    "./discovery": {
+      "types": "./dist/discovery.d.ts",
+      "default": "./dist/discovery.js"
+    },
+    "./skills/agent-native-design-system/SKILL.md": "./skills/agent-native-design-system/SKILL.md",
+    "./manifest.json": "./dist/manifest.json",
+    "./menu": {
+      "types": "./dist/ui/base-ui/menu.d.ts",
+      "default": "./dist/ui/base-ui/menu.js"
+    },
+    "./menubar": {
+      "types": "./dist/ui/base-ui/menubar.d.ts",
+      "default": "./dist/ui/base-ui/menubar.js"
+    },
+    "./meter": {
+      "types": "./dist/ui/base-ui/meter.d.ts",
+      "default": "./dist/ui/base-ui/meter.js"
+    },
+    "./navigation-menu": {
+      "types": "./dist/ui/base-ui/navigation-menu.d.ts",
+      "default": "./dist/ui/base-ui/navigation-menu.js"
+    },
+    "./number-field": {
+      "types": "./dist/ui/base-ui/number-field.d.ts",
+      "default": "./dist/ui/base-ui/number-field.js"
+    },
+    "./otp-field": {
+      "types": "./dist/ui/base-ui/otp-field.d.ts",
+      "default": "./dist/ui/base-ui/otp-field.js"
+    },
+    "./overlay-scope": {
+      "types": "./dist/ui/base-ui/overlay-scope.d.ts",
+      "default": "./dist/ui/base-ui/overlay-scope.js"
+    },
+    "./package.json": "./package.json",
+    "./page-header": {
+      "types": "./dist/ui/base-ui/page-header.d.ts",
+      "default": "./dist/ui/base-ui/page-header.js"
+    },
+    "./paint-editor": {
+      "types": "./dist/ui/base-ui/paint-editor.d.ts",
+      "default": "./dist/ui/base-ui/paint-editor.js"
+    },
+    "./paint-picker": {
+      "types": "./dist/ui/base-ui/paint-picker.d.ts",
+      "default": "./dist/ui/base-ui/paint-picker.js"
+    },
+    "./popover": {
+      "types": "./dist/ui/base-ui/popover.d.ts",
+      "default": "./dist/ui/base-ui/popover.js"
+    },
+    "./preview-card": {
+      "types": "./dist/ui/base-ui/preview-card.d.ts",
+      "default": "./dist/ui/base-ui/preview-card.js"
+    },
+    "./progress": {
+      "types": "./dist/ui/base-ui/progress.d.ts",
+      "default": "./dist/ui/base-ui/progress.js"
+    },
+    "./property-list": {
+      "types": "./dist/ui/base-ui/property-list.d.ts",
+      "default": "./dist/ui/base-ui/property-list.js"
+    },
+    "./property-token": {
+      "types": "./dist/ui/base-ui/property-token.d.ts",
+      "default": "./dist/ui/base-ui/property-token.js"
+    },
+    "./property-token-combobox": {
+      "types": "./dist/ui/base-ui/property-token-combobox.d.ts",
+      "default": "./dist/ui/base-ui/property-token-combobox.js"
+    },
+    "./property-token-model": {
+      "types": "./dist/ui/base-ui/property-token-model.d.ts",
+      "default": "./dist/ui/base-ui/property-token-model.js"
+    },
+    "./radio-cards": {
+      "types": "./dist/ui/base-ui/radio-cards.d.ts",
+      "default": "./dist/ui/base-ui/radio-cards.js"
+    },
+    "./radio-group": {
+      "types": "./dist/ui/base-ui/radio-group.d.ts",
+      "default": "./dist/ui/base-ui/radio-group.js"
+    },
+    "./scroll-area": {
+      "types": "./dist/ui/base-ui/scroll-area.d.ts",
+      "default": "./dist/ui/base-ui/scroll-area.js"
+    },
+    "./segmented-control": {
+      "types": "./dist/ui/base-ui/segmented-control.d.ts",
+      "default": "./dist/ui/base-ui/segmented-control.js"
+    },
+    "./select": {
+      "types": "./dist/ui/base-ui/select.d.ts",
+      "default": "./dist/ui/base-ui/select.js"
+    },
+    "./separator": {
+      "types": "./dist/ui/base-ui/separator.d.ts",
+      "default": "./dist/ui/base-ui/separator.js"
+    },
+    "./shader-catalog": {
+      "types": "./dist/ui/base-ui/shader-catalog.d.ts",
+      "default": "./dist/ui/base-ui/shader-catalog.js"
+    },
+    "./sidebar": {
+      "types": "./dist/ui/base-ui/sidebar.d.ts",
+      "default": "./dist/ui/base-ui/sidebar.js"
+    },
+    "./skeleton": {
+      "types": "./dist/ui/base-ui/skeleton.d.ts",
+      "default": "./dist/ui/base-ui/skeleton.js"
+    },
+    "./slider": {
+      "types": "./dist/ui/base-ui/slider.d.ts",
+      "default": "./dist/ui/base-ui/slider.js"
+    },
+    "./spinner": {
+      "types": "./dist/ui/base-ui/spinner.d.ts",
+      "default": "./dist/ui/base-ui/spinner.js"
+    },
+    "./split-pane": {
+      "types": "./dist/ui/base-ui/split-pane.d.ts",
+      "default": "./dist/ui/base-ui/split-pane.js"
+    },
+    "./switch": {
+      "types": "./dist/ui/base-ui/switch.d.ts",
+      "default": "./dist/ui/base-ui/switch.js"
+    },
+    "./tab-nav": {
+      "types": "./dist/ui/base-ui/tab-nav.d.ts",
+      "default": "./dist/ui/base-ui/tab-nav.js"
+    },
+    "./table": {
+      "types": "./dist/ui/base-ui/table.d.ts",
+      "default": "./dist/ui/base-ui/table.js"
+    },
+    "./tabs": {
+      "types": "./dist/ui/base-ui/tabs.d.ts",
+      "default": "./dist/ui/base-ui/tabs.js"
+    },
+    "./text": {
+      "types": "./dist/ui/base-ui/text.d.ts",
+      "default": "./dist/ui/base-ui/text.js"
+    },
+    "./text-area": {
+      "types": "./dist/ui/base-ui/text-area.d.ts",
+      "default": "./dist/ui/base-ui/text-area.js"
+    },
+    "./theme-provider": {
+      "types": "./dist/ui/base-ui/theme-provider.d.ts",
+      "default": "./dist/ui/base-ui/theme-provider.js"
+    },
+    "./toast": {
+      "types": "./dist/ui/base-ui/toast.d.ts",
+      "default": "./dist/ui/base-ui/toast.js"
+    },
+    "./toggle": {
+      "types": "./dist/ui/base-ui/toggle.d.ts",
+      "default": "./dist/ui/base-ui/toggle.js"
+    },
+    "./toggle-group": {
+      "types": "./dist/ui/base-ui/toggle-group.d.ts",
+      "default": "./dist/ui/base-ui/toggle-group.js"
+    },
+    "./tool-hint": {
+      "types": "./dist/ui/base-ui/tool-hint.d.ts",
+      "default": "./dist/ui/base-ui/tool-hint.js"
+    },
+    "./toolbar": {
+      "types": "./dist/ui/base-ui/toolbar.d.ts",
+      "default": "./dist/ui/base-ui/toolbar.js"
+    },
+    "./tooltip": {
+      "types": "./dist/ui/base-ui/tooltip.d.ts",
+      "default": "./dist/ui/base-ui/tooltip.js"
+    },
+    "./visually-hidden": {
+      "types": "./dist/ui/base-ui/visually-hidden.d.ts",
+      "default": "./dist/ui/base-ui/visually-hidden.js"
+    },
+    "./components/*.md": "./dist/components/*.md",
+    "./references.json": "./dist/references.json",
+    "./llms.txt": "./dist/llms.txt",
+    "./llms-full.txt": "./dist/llms-full.txt",
+    "./audit.js": "./dist/audit.js"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "benchmark": "node benchmark/run.ts",
+    "build": "node scripts/build.ts",
+    "typecheck": "node scripts/build.ts && tsc --noEmit",
+    "test": "node scripts/build.ts && tsc --noEmit && tsc --noEmit -p tsconfig.examples.json && node scripts/check-consumer.ts && node benchmark/run.ts --check && node --test tools/*.test.ts benchmark/submission.test.ts"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@tabler/icons-react": "3.44.0",
+    "clsx": "catalog:"
+  },
+  "devDependencies": {
+    "@agent-native/design-system": "workspace:^",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@types/node": "^24.2.1",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "typescript": "6.0.3"
+  },
+  "peerDependencies": {
+    "@agent-native/design-system": ">=0.237.2-0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": ">=5.6 <7"
+  },
+  "peerDependenciesMeta": {
+    "typescript": {
+      "optional": true
+    },
+    "@modelcontextprotocol/sdk": {
+      "optional": true
+    }
+  }
+}

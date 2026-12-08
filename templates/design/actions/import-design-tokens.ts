@@ -376,7 +376,7 @@ const TOKEN_LABEL_LINE =
   /^(?:[-*]\s*)?(?:\*\*)?([A-Za-z][\w\s/().&'’.-]{1,64}?)(?:\*\*)?\s*[:=]\s*(.+?)\s*$/;
 
 function isStructuralConfigOpeningLine(line: string): boolean {
-  return /^(?:[\w$-]+|"[\w$-]+"|'[\w$-]+')\s*:\s*[\[{]\s*$/.test(line.trim());
+  return /^(?:[\w$-]+|"[\w$-]+"|'[\w$-]+')\s*:\s*[[{]\s*$/.test(line.trim());
 }
 
 function isConfigStructureOpenerValue(value: string): boolean {
@@ -701,7 +701,7 @@ function looksLikePastedJson(content: string): boolean {
       if (!(error instanceof SyntaxError)) throw error;
     }
 
-    return /^\{\s*(?:"[^\"]*"\s*:|})/.test(trimmed);
+    return /^\{\s*(?:"[^"]*"\s*:|})/.test(trimmed);
   }
   if (!trimmed.startsWith("[")) return false;
 
@@ -3414,10 +3414,10 @@ export default defineAction({
     "spacing, radii, and fonts. A DTCG `$type` is saved as the token's type; " +
     "other tokens get a type guessed from their name. Persists the imported values " +
     "through the same CSS-var tweak bridge used by " +
-    "apply-design-token-edit. For Figma/.fig and full local-code indexing, use " +
-    "the Builder-backed design-system import flow.",
+    "apply-design-token-edit.",
   schema: tokenImportSchema,
   maxBodyBytes: DESIGN_TOKEN_IMPORT_MAX_BODY_BYTES,
+  mcpTool: "search",
   run: async ({ designId, source, files, text }, context) => {
     await assertAccess("design", designId, "editor");
     await snapshotDesignBeforeAgentEdit(designId, context);

@@ -1,3 +1,9 @@
+import {
+  ORDERED_ITEM,
+  orderedItem,
+  orderedItems,
+  type OrderedItem,
+} from "./list-numbers.js";
 import { canonicalizeNfm } from "./nfm.js";
 import {
   suggestionFormattingChanges,
@@ -290,7 +296,7 @@ function absorbIncidentalEqualities(parts: DiffPart[]): DiffPart[] {
   });
 }
 
-function changeBoundaryRank(text: string, position: number): number {
+export function changeBoundaryRank(text: string, position: number): number {
   if (
     position === 0 ||
     position === text.length ||
@@ -572,8 +578,17 @@ function foldShortEqualities(parts: DiffPart[]): DiffPart[] {
     const merged = insertions
       ? left.inserted + equality + right.inserted
       : left.deleted + equality + right.deleted;
+    const leftText = insertions ? left.inserted : left.deleted;
+    const rightText = insertions ? right.inserted : right.deleted;
+    const keepsLineWord =
+      (/\n[^\p{L}\p{M}\n]*$/u.test(leftText) ||
+        /^[^\p{L}\p{M}\n]*\n/u.test(rightText)) &&
+      /^[\p{L}\p{M}\p{N}]+$/u.test(equality) &&
+      !WORD_CHARACTER.test(leftText.slice(-1)) &&
+      !WORD_CHARACTER.test(rightText.charAt(0));
     if (
       !oneSided ||
+      keepsLineWord ||
       (equality.includes("\n") &&
         !merged.startsWith(equality) &&
         !merged.endsWith(equality)) ||
@@ -979,6 +994,120 @@ export function markdownSuggestionOperation(
   );
 }
 
+const MAX_REWRITE_WORDS = 2_000;
+
+function visibleWords(markdown: string): string[] {
+  return (
+    markdown
+      .replace(/\]\([^)]*\)/gu, "]")
+      .replace(/<[^>]*>/gu, " ")
+      .match(/[\p{L}\p{M}\p{N}]+/gu) ?? []
+  );
+}
+
+function commonWordCount(left: string[], right: string[]): number {
+  const cells = right.map((word) => ({ word, kept: 0 }));
+  let kept = 0;
+  for (const word of left) {
+    let diagonal = 0;
+    kept = 0;
+    for (const cell of cells) {
+      const above = cell.kept;
+      cell.kept = cell.word === word ? diagonal + 1 : Math.max(above, kept);
+      diagonal = above;
+      kept = cell.kept;
+    }
+  }
+  return kept;
+}
+
+/**
+ * Whether a change strikes and inserts more words than it keeps. Diffed word
+ * by word, such a change strikes and inserts every few words, so neither
+ * version can be read; it reads as the old text struck and the new inserted.
+ */
+export function mostlyRewritten(before: string, after: string): boolean {
+  const words = visibleWords(before);
+  const rewritten = visibleWords(after);
+  if (words.length + rewritten.length > MAX_REWRITE_WORDS) return false;
+  const kept = commonWordCount(words, rewritten);
+  return words.length + rewritten.length - 2 * kept > kept;
+}
+
+/**
+ * One operation for the paragraph a line's word-sized operations mostly
+ * rewrite, or null when they leave most of it as it was.
+ */
+function rewrittenParagraph(
+  before: string,
+  group: MarkdownSuggestionOperation[],
+): MarkdownSuggestionOperation | null {
+  if (group.length < 2) return null;
+  const from = Math.min(...group.map(({ anchor }) => anchor.from));
+  const to = Math.max(...group.map(({ anchor }) => anchor.to));
+  const inserted = group.reduceRight(
+    (text, operation) =>
+      text.slice(0, operation.anchor.from - from) +
+      operation.after.changedText +
+      text.slice(operation.anchor.to - from),
+    before.slice(from, to),
+  );
+  const lineStart = before.lastIndexOf("\n", from - 1) + 1;
+  const lineStop = before.indexOf("\n", to);
+  const lineTo = lineStop < 0 ? before.length : lineStop;
+  if (
+    !mostlyRewritten(
+      before.slice(lineStart, lineTo),
+      before.slice(lineStart, from) + inserted + before.slice(to, lineTo),
+    )
+  )
+    return null;
+  return operationForChange(before, from, to, inserted, 0);
+}
+
+/**
+ * Joins the word-sized operations of each paragraph they mostly rewrite into
+ * one. A light edit keeps its word-sized operations, so "fix this throughout"
+ * stays one decision per occurrence.
+ */
+export function joinRewrittenParagraphs(
+  before: string,
+  operations: MarkdownSuggestionOperation[],
+): MarkdownSuggestionOperation[] {
+  const groups: MarkdownSuggestionOperation[][] = [];
+  let group: MarkdownSuggestionOperation[] | null = null;
+  let lineEnd = -1;
+  for (const operation of operations) {
+    const inLine =
+      operation.kind !== "set_inline_mark" &&
+      !operation.before.changedText.includes("\n") &&
+      !operation.after.changedText.includes("\n");
+    if (inLine && group && operation.anchor.from < lineEnd) {
+      group.push(operation);
+      continue;
+    }
+    group = [operation];
+    groups.push(group);
+    const end = before.indexOf("\n", operation.anchor.to);
+    lineEnd = inLine ? (end < 0 ? before.length : end) : -1;
+  }
+  const result: MarkdownSuggestionOperation[] = [];
+  let joined = false;
+  for (const line of groups) {
+    const rewrite = rewrittenParagraph(before, line);
+    if (rewrite) {
+      result.push(rewrite);
+      joined = true;
+    } else {
+      result.push(...line);
+    }
+  }
+  if (!joined) return operations;
+  return isolateSiblingAnchorContexts(
+    result.map((operation, ordinal) => ({ ...operation, ordinal })),
+  );
+}
+
 export function markdownSuggestionOperationsForFindReplace(input: {
   before: string;
   find: string;
@@ -1009,29 +1138,53 @@ export function markdownSuggestionOperationsForFindReplace(input: {
   ) {
     return [operationForChange(before, start, start + find.length, replace, 0)];
   }
-  return operations;
+  return joinRewrittenParagraphs(before, operations);
 }
 
 /**
  * Splits several non-overlapping find/replace edits against one source the
- * way one edit is split. Each operation's anchor context stops at its
- * neighbors, so accepting one never rewrites the text another is found by.
+ * way one edit is split, and joins a paragraph they rewrite between them.
+ * Each operation's anchor context stops at its neighbors, so accepting one
+ * never rewrites the text another is found by. Also says which edit each piece
+ * came from: edits can touch, so a piece's position alone can't.
  */
-export function markdownSuggestionOperationsForFindReplaceEdits(input: {
+export function findReplaceEditPieces(input: {
   before: string;
   edits: ReadonlyArray<{ find: string; replace: string; start: number }>;
-}): MarkdownSuggestionOperation[] {
-  return isolateSiblingAnchorContexts(
-    input.edits
-      .flatMap((edit) =>
-        markdownSuggestionOperationsForFindReplace({
-          before: input.before,
-          ...edit,
-        }),
-      )
-      .sort((left, right) => left.anchor.from - right.anchor.from)
-      .map((operation, ordinal) => ({ ...operation, ordinal })),
+}): { operations: MarkdownSuggestionOperation[]; editOfPiece: number[] } {
+  const pieces = input.edits
+    .flatMap((edit, editIndex) =>
+      markdownSuggestionOperationsForFindReplace({
+        before: input.before,
+        ...edit,
+      }).map((operation) => ({ operation, editIndex })),
+    )
+    .sort(
+      (left, right) => left.operation.anchor.from - right.operation.anchor.from,
+    );
+  const operations = isolateSiblingAnchorContexts(
+    joinRewrittenParagraphs(
+      input.before,
+      pieces.map(({ operation }) => operation),
+    ).map((operation, ordinal) => ({ ...operation, ordinal })),
   );
+  const unclaimed = [...pieces];
+  return {
+    operations,
+    // A joined piece counts as the edit its first change came from. Two edits
+    // can insert at one point, so each piece takes the next change, not any.
+    editOfPiece: operations.map(({ anchor }) => {
+      while ((unclaimed[0]?.operation.anchor.from ?? anchor.from) < anchor.from)
+        unclaimed.shift();
+      return unclaimed.shift()?.editIndex ?? 0;
+    }),
+  };
+}
+
+export function markdownSuggestionOperationsForFindReplaceEdits(
+  input: Parameters<typeof findReplaceEditPieces>[0],
+): MarkdownSuggestionOperation[] {
+  return findReplaceEditPieces(input).operations;
 }
 
 /**
@@ -1042,9 +1195,18 @@ export function findReplaceSuggestionSummary(
   find: string,
   replace: string,
 ): string {
-  return replace
-    ? `Replace "${find.slice(0, 80)}" with "${replace.slice(0, 80)}"`
-    : `Delete "${find.slice(0, 80)}"`;
+  return wellFormedText(
+    replace
+      ? `Replace "${find.slice(0, 80)}" with "${replace.slice(0, 80)}"`
+      : `Delete "${find.slice(0, 80)}"`,
+  );
+}
+
+export function wellFormedText(text: string): string {
+  return text.replace(
+    /[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDFFF]/g,
+    (unit) => (unit.length === 2 ? unit : "\uFFFD"),
+  );
 }
 
 /** A one-line review label for a single operation's change. */
@@ -1150,6 +1312,184 @@ export function markdownSuggestionOperationsForReplacements(input: {
   return isolateSiblingAnchorContexts(result);
 }
 
+const MAX_LIST_LINE_CELLS = 250_000;
+
+interface ListLine {
+  key: string;
+  indent: number;
+  line: string;
+  item: OrderedItem | null;
+}
+
+function itemAt<T>(items: readonly T[], index: number): T | undefined {
+  return items[index];
+}
+
+function listLines(markdown: string): ListLine[] {
+  const items = orderedItems(markdown);
+  return markdown.split("\n").map((line, index) => {
+    const indent = line.length - line.replace(/^\t+/, "").length;
+    const item = itemAt(items, index) ?? null;
+    return {
+      key: item
+        ? `\0${item.indent}${item.marker}${line.slice(
+            item.indent.length + item.digits.length + item.marker.length,
+          )}`
+        : line,
+      indent,
+      line,
+      item,
+    };
+  });
+}
+
+export function listNumberDifferences(
+  from: string,
+  to: string,
+): Array<{ from: number; to: number; number: string }> | null {
+  const fromLines = from.split("\n");
+  const toLines = to.split("\n");
+  if (fromLines.length !== toLines.length) return null;
+  const differences: Array<{ from: number; to: number; number: string }> = [];
+  let offset = 0;
+  for (const [index, line] of fromLines.entries()) {
+    const other = toLines[index] ?? "";
+    if (line !== other) {
+      const item = orderedItem(line);
+      const otherItem = orderedItem(other);
+      if (
+        !item ||
+        !otherItem ||
+        item.indent !== otherItem.indent ||
+        line.slice(item.indent.length + item.digits.length) !==
+          other.slice(otherItem.indent.length + otherItem.digits.length)
+      )
+        return null;
+      const start = offset + item.indent.length;
+      differences.push({
+        from: start,
+        to: start + item.digits.length,
+        number: otherItem.digits,
+      });
+    }
+    offset += line.length + 1;
+  }
+  return differences;
+}
+
+function sharedLines(
+  before: ListLine[],
+  after: ListLine[],
+): Array<[number, number]> {
+  const sameKey = (beforeIndex: number, afterIndex: number) =>
+    before[beforeIndex]?.key === after[afterIndex]?.key;
+  const pairs: Array<[number, number]> = [];
+  let start = 0;
+  while (
+    start < before.length &&
+    start < after.length &&
+    sameKey(start, start)
+  ) {
+    pairs.push([start, start]);
+    start += 1;
+  }
+  let end = 0;
+  while (
+    end < before.length - start &&
+    end < after.length - start &&
+    sameKey(before.length - 1 - end, after.length - 1 - end)
+  ) {
+    end += 1;
+  }
+  const rows = before.length - start - end;
+  const columns = after.length - start - end;
+  if (rows > 0 && columns > 0 && rows * columns <= MAX_LIST_LINE_CELLS) {
+    const width = columns + 1;
+    const common = new Uint32Array((rows + 1) * width);
+    const commonAt = (row: number, column: number) =>
+      common[row * width + column] ?? 0;
+    for (let row = rows - 1; row >= 0; row -= 1) {
+      for (let column = columns - 1; column >= 0; column -= 1) {
+        common[row * width + column] = sameKey(start + row, start + column)
+          ? commonAt(row + 1, column + 1) + 1
+          : Math.max(commonAt(row + 1, column), commonAt(row, column + 1));
+      }
+    }
+    for (let row = 0, column = 0; row < rows && column < columns; ) {
+      if (sameKey(start + row, start + column)) {
+        pairs.push([start + row, start + column]);
+        row += 1;
+        column += 1;
+      } else if (commonAt(row + 1, column) >= commonAt(row, column + 1)) {
+        row += 1;
+      } else {
+        column += 1;
+      }
+    }
+  }
+  for (let index = end; index > 0; index -= 1)
+    pairs.push([before.length - index, after.length - index]);
+  return pairs;
+}
+
+function withPageListNumbers(page: string, draft: string): string {
+  const draftLines = listLines(draft);
+  if (!draftLines.some((line) => line.item)) return draft;
+  const pageLines = listLines(page);
+  const pageNumbers = new Map<number, string>();
+  for (const [pageIndex, draftIndex] of sharedLines(pageLines, draftLines)) {
+    const pageItem = pageLines[pageIndex]?.item;
+    if (pageItem && draftLines[draftIndex]?.item)
+      pageNumbers.set(draftIndex, pageItem.digits);
+  }
+  const numbered = draft.split("\n");
+  const openListNumbers = new Map<number, number>();
+  let changed = false;
+  for (const [index, line] of draftLines.entries()) {
+    for (const indent of openListNumbers.keys())
+      if (indent > line.indent) openListNumbers.delete(indent);
+    if (!line.item) {
+      openListNumbers.delete(line.indent);
+      continue;
+    }
+    const { indent, digits } = line.item;
+    const previous = openListNumbers.get(line.indent);
+    const number =
+      pageNumbers.get(index) ??
+      (previous === undefined ? digits : String(previous + 1));
+    openListNumbers.set(line.indent, Number(number));
+    if (number === digits) continue;
+    numbered[index] =
+      indent + number + line.line.slice(indent.length + digits.length);
+    changed = true;
+  }
+  if (!changed) return draft;
+  const renumbered = numbered.join("\n");
+  return canonicalizeNfm(renumbered) === canonicalizeNfm(draft)
+    ? renumbered
+    : draft;
+}
+
+function listItemAfterLineEnd(
+  before: string,
+  operation: MarkdownSuggestionOperation,
+): MarkdownSuggestionOperation {
+  const { from, to } = operation.anchor;
+  const inserted = operation.after.changedText;
+  return from === to &&
+    before[from - 1] === "\n" &&
+    inserted.endsWith("\n") &&
+    ORDERED_ITEM.test(inserted)
+    ? operationForChange(
+        before,
+        from - 1,
+        from - 1,
+        `\n${inserted.slice(0, -1)}`,
+        operation.ordinal,
+      )
+    : operation;
+}
+
 export function markdownSuggestionOperationsForEditorRevision(input: {
   before: string;
   after: string;
@@ -1194,31 +1534,44 @@ export function markdownSuggestionOperationsForEditorRevision(input: {
     if (!range) throw new SuggestionFormattingMappingError();
     return range;
   });
-  const operations = markdownSuggestionOperationsForReplacements({
-    before: editorBefore,
-    after: input.after,
-    replacements,
-  });
-  return isolateSiblingAnchorContexts(
-    (alignment &&
-      alignedStoredOperations(
-        input.before,
-        input.after,
-        operations,
-        alignment,
-      )) ??
-      operations.map((operation, ordinal) => {
-        const range = resolveMarkdownSuggestionRange(input.before, operation);
-        if (!range) throw new SuggestionFormattingMappingError();
-        return operationForChange(
+  const operationsFor = (after: string) => {
+    const operations = markdownSuggestionOperationsForReplacements({
+      before: editorBefore,
+      after,
+      replacements,
+    }).map((operation) => listItemAfterLineEnd(editorBefore, operation));
+    return isolateSiblingAnchorContexts(
+      (alignment &&
+        alignedStoredOperations(
           input.before,
-          range.from,
-          range.to,
-          operation.after.changedText,
-          ordinal,
-        );
-      }),
-  );
+          input.after,
+          operations,
+          alignment,
+        )) ??
+        operations.map((operation, ordinal) => {
+          const range = resolveMarkdownSuggestionRange(input.before, operation);
+          if (!range) throw new SuggestionFormattingMappingError();
+          return operationForChange(
+            input.before,
+            range.from,
+            range.to,
+            operation.after.changedText,
+            ordinal,
+          );
+        }),
+    );
+  };
+  const numbered = withPageListNumbers(editorBefore, input.after);
+  if (numbered !== input.after) {
+    try {
+      const operations = operationsFor(numbered);
+      draftSuggestionAnchors(operations, input.after);
+      return operations;
+    } catch (error) {
+      if (!(error instanceof SuggestionFormattingMappingError)) throw error;
+    }
+  }
+  return operationsFor(input.after);
 }
 
 function alignedRange(
@@ -1353,7 +1706,7 @@ export function draftSuggestionAnchors(
     if (
       from === undefined ||
       to === undefined ||
-      draft.slice(from, to) !== operation.after.changedText
+      !listNumberDifferences(operation.after.changedText, draft.slice(from, to))
     )
       throw new SuggestionFormattingMappingError();
     delta +=

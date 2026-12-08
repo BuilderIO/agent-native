@@ -349,7 +349,7 @@ function layerButton(page: Page, name: string): Locator {
 
 function layerRow(page: Page, name: string): Locator {
   return layerButton(page, name).locator(
-    'xpath=ancestor::*[@role="treeitem"][1]',
+    'xpath=ancestor-or-self::*[@role="treeitem"][1]',
   );
 }
 
@@ -515,13 +515,12 @@ async function heldPanelDrag(
       steps: 24,
     });
     await page.waitForTimeout(350);
-    const indicators = page.locator("[data-layer-drop-indicator]");
+    // oracle-change: the tree marks the held drop on the target row itself as data-drop, with no separate indicator element.
+    const indicators = page.locator("[data-drop]");
     const count = await indicators.count();
     const placement =
       count > 0
-        ? ((await indicators
-            .first()
-            .getAttribute("data-layer-drop-indicator")) ?? "")
+        ? ((await indicators.first().getAttribute("data-drop")) ?? "")
         : "";
     await onHeld?.();
     return { indicator: { placement, count }, sourceBox, targetBox };
@@ -1049,9 +1048,7 @@ test.describe("Layers-panel auto-layout interaction", () => {
       "H Middle",
       "middle",
       async () => {
-        expect(await page.locator("[data-layer-drop-indicator]").count()).toBe(
-          0,
-        );
+        expect(await page.locator("[data-drop]").count()).toBe(0);
         expect(await directChildren(page, "hrow")).toEqual(before);
         expect(await fileHtml(request, design.id, design.primaryId)).toBe(
           original,

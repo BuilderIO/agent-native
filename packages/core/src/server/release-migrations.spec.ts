@@ -29,6 +29,7 @@ const mocks = vi.hoisted(() => {
     runAutomationSchedulerHealthMigrations: vi.fn(async () => {}),
     runFrameworkSchemaEnsures: vi.fn(async () => {}),
     ensureSharingAccessIndexes: vi.fn(async () => 0),
+    ensureSharesTableColumns: vi.fn(async () => 0),
     order: [] as string[],
     identitySsoMigrations: [
       {
@@ -68,6 +69,7 @@ vi.mock("../app-config/index.js", () => ({
   getAppConfig: mocks.getAppConfig,
 }));
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   isLocalDatabase: mocks.isLocalDatabase,
   getDatabaseUrl: mocks.getDatabaseUrl,
 }));
@@ -112,6 +114,9 @@ vi.mock("./better-auth-migrations.js", () => ({
 }));
 vi.mock("./release-schema.js", () => ({
   runFrameworkSchemaEnsures: mocks.runFrameworkSchemaEnsures,
+}));
+vi.mock("../sharing/share-columns.js", () => ({
+  ensureSharesTableColumns: mocks.ensureSharesTableColumns,
 }));
 vi.mock("../sharing/indexes.js", () => ({
   ensureSharingAccessIndexes: mocks.ensureSharingAccessIndexes,
@@ -265,6 +270,24 @@ describe("runFrameworkReleaseMigrations", () => {
     expect(mocks.runFrameworkSchemaEnsures).not.toHaveBeenCalled();
     expect(mocks.ensureSharingAccessIndexes).not.toHaveBeenCalled();
   });
+
+  it("rejects a local database when a production migration command runs outside a deploy", async () => {
+    mocks.getDatabaseUrl.mockReturnValue("pglite:/tmp/release-test");
+    await expect(
+      runFrameworkReleaseMigrations(null, { requirePostgres: true }),
+    ).rejects.toThrow(/unusable database/);
+    expect(mocks.runFrameworkSchemaEnsures).not.toHaveBeenCalled();
+  });
+
+  it.each(["pglite://memory", "https://example.com/database"])(
+    "rejects unsupported production database URL %s",
+    async (url) => {
+      mocks.getDatabaseUrl.mockReturnValue(url);
+      await expect(
+        runFrameworkReleaseMigrations(null, { requirePostgres: true }),
+      ).rejects.toThrow(/unusable database/);
+    },
+  );
 
   it("allows a local database on a beta branch-deploy build", async () => {
     mocks.getAppConfig.mockReturnValue({
