@@ -91,8 +91,6 @@ export function RecordingAccessScreen({
             }
           : { actions: goToLibrary })}
         onSwitchAccount={() => void signOut()}
-        landmark
-        className="min-h-screen"
       />
     );
   }
@@ -127,8 +125,6 @@ export function RecordingAccessScreen({
               description: t("sharePage.clipInTrashAskOwner"),
               actions: goToLibrary,
             })}
-        landmark
-        className="min-h-screen"
       />
     );
   }
@@ -143,8 +139,6 @@ export function RecordingAccessScreen({
       state="missing"
       title={t("sharePage.clipMissing")}
       actions={goToLibrary}
-      landmark
-      className="min-h-screen"
     />
   );
 }
