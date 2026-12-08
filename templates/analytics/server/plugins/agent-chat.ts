@@ -74,7 +74,8 @@ import {
   stripInjectedAnalyticsGuardContext,
 } from "../lib/real-data-actions";
 
-const GROUNDING_ACTION_NAMES = deriveGroundingActionNames(actionsRegistry);
+const ANALYTICS_ACTIONS = loadActionsFromStaticRegistry(actionsRegistry);
+const GROUNDING_ACTION_NAMES = deriveGroundingActionNames(ANALYTICS_ACTIONS);
 registerGroundingActions(GROUNDING_ACTION_NAMES);
 
 const ANALYTICS_BACKGROUND_RUN_SOFT_TIMEOUT_MS = 13 * 60_000;
@@ -5455,7 +5456,7 @@ export default createAgentChatPlugin({
     return { ...references, status: prefetchStatus };
   },
   leanPrompt: isProductionServerlessRuntime(),
-  actions: loadActionsFromStaticRegistry(actionsRegistry),
+  actions: ANALYTICS_ACTIONS,
   initialToolNames: INITIAL_TOOL_NAMES,
   corpusTools: "lazy",
   finalResponseGuard: dbtFinalResponseGuard,

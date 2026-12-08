@@ -1,6 +1,7 @@
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { loadActionsFromStaticRegistry } from "@agent-native/core/server";
 import { describe, expect, it } from "vitest";
 
 import getDataProgram from "../../actions/get-data-program";
@@ -28,7 +29,9 @@ const CORE_GROUNDING_ACTIONS = [
 
 describe("grounding derivation", () => {
   it("derives the core provider-api actions from the shipped registry", () => {
-    const derived = deriveGroundingActionNames(actionsRegistry);
+    const derived = deriveGroundingActionNames(
+      loadActionsFromStaticRegistry(actionsRegistry),
+    );
     expect(
       CORE_GROUNDING_ACTIONS.filter((name) => !derived.includes(name)),
     ).toEqual([]);
@@ -36,9 +39,11 @@ describe("grounding derivation", () => {
 
   it("leaves cached-result reads out of the derived set", () => {
     expect(getDataProgram.grounding).toBeUndefined();
-    expect(deriveGroundingActionNames(actionsRegistry)).not.toContain(
-      "get-data-program",
-    );
+    expect(
+      deriveGroundingActionNames(
+        loadActionsFromStaticRegistry(actionsRegistry),
+      ),
+    ).not.toContain("get-data-program");
   });
 
   it("fails at first use rather than at registration when the flag is missing", () => {
@@ -47,7 +52,7 @@ describe("grounding derivation", () => {
     );
     expect(() => registerGroundingActions([])).not.toThrow();
     expect(() => hasDataQueryAttempt([{ name: "gong-calls" }])).toThrow(
-      /cannot carry the flag/,
+      /no loaded action entry declares grounding/,
     );
   });
 });

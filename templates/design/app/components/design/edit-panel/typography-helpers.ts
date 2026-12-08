@@ -165,7 +165,7 @@ export function resolveLineHeightFieldValue(
   const raw = authored || computedLineHeight?.trim() || "normal";
   if (/^(?:normal|auto)$/i.test(raw)) {
     return {
-      text: "Auto",
+      text: "Normal",
       value: lineHeightPixels(computedLineHeight, fontSize, resolvedNormalPx),
       unit: "px",
     };
@@ -241,7 +241,7 @@ export function parseLineHeightInput(
   const raw = input.trim();
   if (/^(?:auto|normal)$/i.test(raw)) {
     return {
-      text: "Auto",
+      text: "Normal",
       value: current.value,
       unit: "px",
       cssValue: "normal",

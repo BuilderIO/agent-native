@@ -7221,6 +7221,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       "lineHeight",
       "letterSpacing",
       "fontSize",
+      "fontFamily",
+      "fontWeight",
       "opacity",
       "gridTemplateColumns",
       "gridTemplateRows",
@@ -8561,7 +8563,88 @@ export const editorChromeBridgeScript: string = `"use strict";
       componentTagOverlay.style.display = "none";
       componentTagOverlay.removeAttribute("data-component-node-id");
       componentTagOverlay.removeAttribute("data-component-name");
+      sourceChipOverlay.style.display = "none";
     }
+    var sourceChipText = null;
+    var sourceChipAltHeld = false;
+    var sourceChipOverlay = document.createElement("div");
+    sourceChipOverlay.setAttribute("role", "button");
+    sourceChipOverlay.setAttribute(
+      "data-agent-native-edit-overlay",
+      "source-chip"
+    );
+    sourceChipOverlay.className = "canvas-selection-label";
+    sourceChipOverlay.style.cssText = "position:fixed;z-index:100002;display:none;pointer-events:auto;cursor:pointer;margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;";
+    appendEditorChromeNode(sourceChipOverlay);
+    sourceChipOverlay.addEventListener("mousedown", function(e) {
+      e.stopPropagation();
+      e.preventDefault();
+    });
+    sourceChipOverlay.addEventListener("click", function(e) {
+      e.stopPropagation();
+      e.preventDefault();
+      window.parent.postMessage(
+        { type: "agent-native:selection-source-chip-click" },
+        "*"
+      );
+    });
+    function updateSourceChip(el, knownRect) {
+      if (!el || !sourceChipText || !sourceChipAltHeld) {
+        sourceChipOverlay.style.display = "none";
+        return;
+      }
+      var rect = knownRect || el.getBoundingClientRect();
+      var line = chromeLineScale();
+      var chipHeight = 20 * line;
+      var top = rect.top - chipHeight - 6 * line;
+      if (top < 4 * line) top = rect.bottom + 6 * line;
+      var left = rect.left;
+      if (componentTagOverlay.style.display !== "none") {
+        left = componentTagOverlay.getBoundingClientRect().right + 4 * line;
+      }
+      sourceChipOverlay.textContent = sourceChipText;
+      applySelectionTone(sourceChipOverlay, el);
+      sourceChipOverlay.style.display = "block";
+      sourceChipOverlay.style.fontSize = 11 * line + "px";
+      sourceChipOverlay.style.lineHeight = chipHeight + "px";
+      sourceChipOverlay.style.height = chipHeight + "px";
+      sourceChipOverlay.style.padding = "0 " + 6 * line + "px";
+      sourceChipOverlay.style.borderRadius = 4 * line + "px";
+      sourceChipOverlay.style.left = left + "px";
+      sourceChipOverlay.style.top = top + "px";
+    }
+    function setSourceChipAlt(held) {
+      if (held === sourceChipAltHeld) return;
+      sourceChipAltHeld = held;
+      updateSourceChip(selectedEl);
+    }
+    window.addEventListener(
+      "keydown",
+      function(e) {
+        if (e.key === "Alt") setSourceChipAlt(true);
+      },
+      true
+    );
+    window.addEventListener(
+      "keyup",
+      function(e) {
+        if (e.key === "Alt") setSourceChipAlt(false);
+      },
+      true
+    );
+    window.addEventListener("blur", function() {
+      setSourceChipAlt(false);
+    });
+    window.addEventListener("message", function(e) {
+      if (e.source !== window.parent) return;
+      var data = e.data ?? {};
+      if (data.type === "agent-native:selection-source-chip") {
+        sourceChipText = typeof data.text === "string" && data.text ? data.text : null;
+        updateSourceChip(selectedEl);
+      } else if (data.type === "agent-native:selection-source-alt") {
+        setSourceChipAlt(data.held === true);
+      }
+    });
     function applyElementOverlayChrome(overlay, el) {
       applySelectionTone(overlay, el);
       overlay.toggleAttribute(
@@ -12049,6 +12132,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
         if (!moving) {
           updateComponentTag(el, rect);
+          updateSourceChip(el, rect);
           updateParentAutoLayoutOverlay(el);
           showSizeBadge(el);
           syncTextBaselines(el);

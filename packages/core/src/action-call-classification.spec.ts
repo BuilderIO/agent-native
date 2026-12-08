@@ -6,9 +6,13 @@ import {
   actionCallIsAutomatic,
   actionCallIsRetrySafe,
   actionChangeResource,
+  classifyActionCall,
 } from "./action-call-classification.js";
+import { LazyActionNotLoadedError } from "./action-frame.js";
 import { defineAction } from "./action.js";
 import { createAgentEngineScriptEntries } from "./server/agent-chat/script-entries.js";
+import { deployedAction } from "./server/lazy-actions.harness.js";
+import { ensureActionEntryLoaded } from "./server/lazy-actions.js";
 
 const emits = (entry: object, params: unknown, fallbackReadOnly = false) =>
   actionCallEmitsChange(entry as never, params, fallbackReadOnly);
@@ -253,5 +257,47 @@ describe("actionChangeResource", () => {
     } finally {
       warn.mockRestore();
     }
+  });
+});
+
+describe("an action a deploy build has not loaded yet", () => {
+  const module = {
+    default: defineAction({
+      description: "Save a note",
+      schema: z.object({ title: z.string() }),
+      planMode: { effect: () => "read" as const },
+      retrySafe: () => true,
+      changeResource: (input: { title: string }) => ({
+        resourceType: "note",
+        resourceId: input.title,
+      }),
+      run: async () => ({ ok: true }),
+    }),
+  };
+
+  it("throws instead of answering for its predicates", async () => {
+    const entry = deployedAction("save-note", module);
+    const args = { title: "a" };
+
+    expect(() => classifyActionCall(entry, args)).toThrow(
+      LazyActionNotLoadedError,
+    );
+    expect(() => actionCallIsRetrySafe(entry, args)).toThrow(
+      LazyActionNotLoadedError,
+    );
+    expect(() => actionChangeResource(entry, args, {})).toThrow(
+      LazyActionNotLoadedError,
+    );
+
+    await ensureActionEntryLoaded(entry);
+    expect(classifyActionCall(entry, args)).toEqual({
+      readOnly: true,
+      planModeRead: true,
+    });
+    expect(actionCallIsRetrySafe(entry, args)).toBe(true);
+    expect(actionChangeResource(entry, args, {})).toEqual({
+      resourceType: "note",
+      resourceId: "a",
+    });
   });
 });

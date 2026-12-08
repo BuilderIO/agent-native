@@ -5814,6 +5814,42 @@ describe("mountActionRoutes", () => {
     expect(actions.mutate.run).not.toHaveBeenCalled();
   });
 
+  it("answers preflight and wrong-method requests without importing a deployed action", async () => {
+    const { mountActionRoutes } = await import("./action-routes.js");
+    const { deployedAction } = await import("./lazy-actions.harness.js");
+    type Handler = (event: object) => Promise<unknown>;
+    const handlers: Handler[] = [];
+    const nitroApp = {
+      use: vi.fn((_path: string, handler: Handler) => handlers.push(handler)),
+    };
+    const module = {
+      default: defineAction({
+        description: "Save a note",
+        schema: z.object({ title: z.string() }),
+        run: async () => ({ ok: true }),
+      }),
+    };
+    const load = vi.fn(async () => module);
+    const entry = deployedAction("save-note", module, load);
+    mountActionRoutes(nitroApp, { "save-note": entry });
+    const handler = handlers.at(0);
+    if (!handler) throw new Error("save-note route was not mounted");
+
+    const preflight = { _method: "OPTIONS" };
+    await handler(preflight);
+    const wrongMethod = {
+      _method: "GET",
+      req: { url: "http://app.test/_agent-native/actions/save-note" },
+    };
+    await expect(handler(wrongMethod)).resolves.toEqual({
+      error: "Method not allowed. Use POST.",
+    });
+
+    expect(preflight).toMatchObject({ _status: 204 });
+    expect(wrongMethod).toMatchObject({ _status: 405 });
+    expect(load).not.toHaveBeenCalled();
+  });
+
   it("rejects OPTIONS from disallowed cross-origin callers", async () => {
     const { mountActionRoutes } = await import("./action-routes.js");
     const mounted: Array<{ path: string; handler: any }> = [];

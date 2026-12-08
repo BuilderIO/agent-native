@@ -65,6 +65,8 @@ import {
     attributes: Record<string, string | null>;
   } | null = null;
   var darkAttributeNames: string[] = [];
+  var prefersDarkStyles = false;
+  var authored: PreviewColorScheme = "light";
   var lastReport = "";
 
   var nativeMatchMedia = window.matchMedia
@@ -222,15 +224,33 @@ import {
   function measureDarkStyles(): DarkStyleSupport {
     var scan = scanStyles();
     darkAttributeNames = findDarkAttributeNames(scan.css);
-    var support = detectDarkStyleSupport({
+    var result = detectDarkStyleSupport({
       css: scan.css,
       html: classSample(),
       unreadableStylesheets: scan.unreadable,
       // Sheets that have not loaded yet are not in document.styleSheets, so
       // an empty result before the document settles proves nothing.
       truncated: scan.truncated || document.readyState !== "complete",
-    }).support;
-    return support;
+    });
+    prefersDarkStyles = result.signals.indexOf("prefers-color-scheme") !== -1;
+    return result.support;
+  }
+
+  function readAuthoredScheme(): PreviewColorScheme {
+    var root = document.documentElement;
+    if (root.classList.contains("dark")) return "dark";
+    var dark = darkAttributeNames.concat(["data-theme"]).some(function (name) {
+      return root.getAttribute(name) === "dark";
+    });
+    if (dark) return "dark";
+    if (
+      prefersDarkStyles &&
+      nativeMatchMedia &&
+      nativeMatchMedia("(prefers-color-scheme: dark)").matches
+    ) {
+      return "dark";
+    }
+    return "light";
   }
 
   // ── <html> state ────────────────────────────────────────────────────────
@@ -426,6 +446,7 @@ import {
     var message = {
       type: STATE_MESSAGE,
       scheme: forced,
+      authored: authored,
       darkStyles: darkStyles,
     };
     var serialized = JSON.stringify(message);
@@ -440,10 +461,19 @@ import {
   }
 
   var darkStyles: DarkStyleSupport = "unknown";
+  var browserDark = nativeMatchMedia
+    ? nativeMatchMedia("(prefers-color-scheme: dark)")
+    : null;
+  browserDark?.addEventListener("change", function () {
+    if (forced) return;
+    authored = readAuthoredScheme();
+    report();
+  });
   function sync(): void {
     rewriteStylesheets();
     darkStyles = measureDarkStyles();
     applyRoot();
+    if (!forced) authored = readAuthoredScheme();
     notifyMatchMedia();
     report();
   }
