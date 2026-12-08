@@ -1935,6 +1935,10 @@ export function createAgentChatPlugin(
       const frameworkContextTool = createFrameworkContextEntry();
       const leanPrompt = options?.leanPrompt === true;
       const lazyContext = options?.lazyContext !== false && !leanPrompt;
+      // Delegated surfaces never get database tools or a schema block, so lean
+      // mode must not push them onto eager resources; only an explicit
+      // `lazyContext: false` does.
+      const delegatedLazyContext = options?.lazyContext !== false;
       const skipFilesContext =
         leanPrompt || (options?.skipFilesContext ?? lazyContext);
       const urlTools = createUrlTools();
@@ -3017,9 +3021,6 @@ export function createAgentChatPlugin(
 
           // Build the same system prompt the interactive agent uses
           const owner = userEmail;
-          const schemaBlock = lazyContext
-            ? ""
-            : await buildSchemaBlock(owner, "off");
           const extra = await resolveExtraContext(context.event, owner);
 
           const correlation = sanitizeA2ACorrelationMetadata(context.metadata);
@@ -3100,7 +3101,7 @@ export function createAgentChatPlugin(
                   ...templateScripts,
                   ...resourceScripts,
                   ...docsScripts,
-                  ...(lazyContext ? frameworkContextTool : {}),
+                  ...(delegatedLazyContext ? frameworkContextTool : {}),
                   ...urlTools,
                   ...chatScripts,
                   ...automationTools,
@@ -3123,7 +3124,7 @@ export function createAgentChatPlugin(
                   ...docsScripts,
                   ...dbScripts,
                   ...refreshScreenTool,
-                  ...(lazyContext ? frameworkContextTool : {}),
+                  ...(delegatedLazyContext ? frameworkContextTool : {}),
                   ...urlTools,
                   ...chatScripts,
                   ...automationTools,
@@ -3160,7 +3161,7 @@ export function createAgentChatPlugin(
 
           const resources = await loadResourcesForPrompt(
             owner,
-            lazyContext,
+            delegatedLazyContext,
             options?.appId,
             undefined,
             {
@@ -3183,7 +3184,6 @@ export function createAgentChatPlugin(
             delegatedBasePrompt +
             SYSTEM_PROMPT_CACHE_SPLIT +
             resources +
-            schemaBlock +
             extra +
             modelOverlay +
             selectedReceiverContext +
@@ -3743,7 +3743,7 @@ export function createAgentChatPlugin(
         generateActionsPrompt(
           filterDelegatedRegistry(templateScripts),
           "tool",
-          lazyContext ? effectiveInitialToolNames : undefined,
+          delegatedLazyContext ? effectiveInitialToolNames : undefined,
         );
       const getFrameworkPromptActions = (): Record<string, ActionEntry> =>
         Object.fromEntries(
@@ -3878,7 +3878,7 @@ export function createAgentChatPlugin(
                     ...templateScripts,
                     ...resourceScripts,
                     ...docsScripts,
-                    ...(lazyContext ? frameworkContextTool : {}),
+                    ...(delegatedLazyContext ? frameworkContextTool : {}),
                     ...urlTools,
                     ...chatScripts,
                     ...fetchTool,
@@ -3895,7 +3895,7 @@ export function createAgentChatPlugin(
                     ...docsScripts,
                     ...dbScripts,
                     ...refreshScreenTool,
-                    ...(lazyContext ? frameworkContextTool : {}),
+                    ...(delegatedLazyContext ? frameworkContextTool : {}),
                     ...urlTools,
                     ...chatScripts,
                     ...fetchTool,
@@ -3928,7 +3928,7 @@ export function createAgentChatPlugin(
 
             const resources = await loadResourcesForPrompt(
               SHARED_OWNER,
-              lazyContext,
+              delegatedLazyContext,
               options?.appId,
               undefined,
               {
@@ -3943,9 +3943,6 @@ export function createAgentChatPlugin(
                 runtimeToolHints: false,
               },
             );
-            const schemaBlock = lazyContext
-              ? ""
-              : await buildSchemaBlock(SHARED_OWNER, "off");
             // Stable-first ordering: runtime-context (which changes daily)
             // goes last so the cached prompt prefix survives as long as
             // possible — same pattern as the other prompt-assembly sites in
@@ -3956,7 +3953,6 @@ export function createAgentChatPlugin(
               delegatedBasePrompt +
               SYSTEM_PROMPT_CACHE_SPLIT +
               resources +
-              schemaBlock +
               buildRuntimeContextPrompt();
 
             const mcpEvents: AgentChatEvent[] = [];
