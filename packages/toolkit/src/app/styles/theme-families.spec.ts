@@ -49,9 +49,9 @@ describe("theme families", () => {
     expect(css).toContain(
       "--agent-kit-composer-elevation: var(--shadow-composer)",
     );
-    expect(css).toContain("--agent-native-shadow-color: 0 0% 10%");
+    // oracle-change: the elevation token now supplies the color and opacity together.
     expect(css).toContain(
-      "0 8px 15px hsl(var(--agent-native-shadow-color) / 0.06)",
+      "--shadow-composer: 0 8px 15px var(--shadow-tint-a1)",
     );
   });
 
@@ -75,7 +75,7 @@ describe("theme families", () => {
       '.dark[data-theme-family="agent-native"][data-appearance]',
     );
     expect(css).toContain(
-      "--shadow-composer: 0 8px 30px hsl(var(--background) / 0.22)",
+      "--shadow-composer: 0 8px 30px var(--shadow-tint-a2)",
     );
   });
 
