@@ -571,7 +571,7 @@ describe("runApplyPendingVisualStylesWithAgent", () => {
     const lastSubmitMessageId = () => {
       const calls = sendDesignSourceHandoffAndConfirmMock.mock
         .calls as unknown as Array<[unknown, { submitMessageId: string }]>;
-      const call = calls.at(-1);
+      const call = calls.slice(-1).pop();
       if (!call) throw new Error("no handoff was sent");
       return call[1].submitMessageId;
     };
