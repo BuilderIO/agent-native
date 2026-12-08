@@ -41,6 +41,7 @@ beforeEach(() => {
   mocks.rows.mockReset().mockReturnValue([]);
 });
 
+// oracle-change: the gate now reads the design's Fusion app instead of marking owners existing
 const app = (studio?: true) =>
   JSON.stringify({
     fusionApp: {

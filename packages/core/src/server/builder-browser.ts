@@ -2678,7 +2678,6 @@ export async function provisionBuilderAccount(input: {
     agentNativeUserId: string;
     agentNativeOrgId: string;
     spaceId?: string;
-    /** Builder's proof that an existing user signed in; sends the link request. */
     builderAccessToken?: string;
   };
   email: string;

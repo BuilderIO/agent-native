@@ -190,7 +190,6 @@ async function requestStudioKey(
     const code =
       error instanceof BuilderAccountProvisioningError ? error.code : null;
     if (code === "account_exists") {
-      // The next Builder connect for this owner links instead of saving OAuth.
       await putSetting(anStudioLinkPendingKey(email), { at: Date.now() });
       throw new AnStudioAccountError(
         "account_exists",

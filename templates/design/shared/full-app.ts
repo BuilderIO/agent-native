@@ -30,7 +30,6 @@ export interface DesignFusionApp {
   lastDeployId?: string;
   lastDeployStatus?: string;
   pendingPrompt?: string;
-  /** Created under an AN Studio key, so it keeps using Studio. */
   studio?: true;
   createdAt: string;
   updatedAt: string;

@@ -53,7 +53,6 @@ export async function getAnStudioOwner(
   ) {
     return null;
   }
-  // Apps made before Studio keep their Builder connection.
   const app = readFusionApp(row.data);
   const studio =
     !app || app.studio === true || (await isOwnerRecordedNew(owner.email));

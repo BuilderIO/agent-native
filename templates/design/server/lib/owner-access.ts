@@ -35,7 +35,6 @@ export async function withOwnerBuilderAccess<T>(
     studio = await getAnStudioKey(owner);
   } catch (error) {
     if (!(error instanceof AnStudioAccountError)) throw error;
-    // Core records the owner for a Builder link on their next connect.
     if (error.code === "account_exists") return fn(caller);
     fail(error.message, { statusCode: 503, errorCode: error.code });
   }

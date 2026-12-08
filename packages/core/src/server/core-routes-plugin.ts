@@ -4506,8 +4506,6 @@ export function createCoreRoutesPlugin(
               branchProjectId: projectId || undefined,
             };
 
-            // A Studio link saves no OAuth credential, so the connect flow
-            // learns it finished from this attempt-scoped row instead.
             if (
               userEmail &&
               connectAttemptId &&
@@ -5840,8 +5838,6 @@ export function createCoreRoutesPlugin(
           }
           const pendingOrgId =
             typeof pending.orgId === "string" ? pending.orgId : null;
-          // Linking proves the existing Builder account to builder-internal
-          // and stores only the Studio key; the OAuth token is never saved.
           if (
             pending.purpose === "an-studio-link" &&
             (await isAnStudioFlagEnabled({
@@ -5859,7 +5855,6 @@ export function createCoreRoutesPlugin(
               );
             }
             dropConnectStateCookie(state);
-            // A failed link falls back to normal Builder connect next time.
             await deleteSetting(anStudioLinkPendingKey(ownerEmail));
             try {
               await linkAnStudioKey(

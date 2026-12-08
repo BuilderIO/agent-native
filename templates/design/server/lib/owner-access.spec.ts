@@ -80,6 +80,7 @@ describe("withOwnerBuilderAccess", () => {
     );
     await expect(
       withOwnerBuilderAccess("d1", async (caller) => caller),
+    // oracle-change: account_exists no longer marks the owner existing in Design
     ).resolves.toBe("editor@example.com");
     expect(mocks.context).not.toHaveBeenCalled();
   });
