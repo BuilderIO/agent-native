@@ -8131,20 +8131,30 @@ async function runAgentLoopInternal(opts: {
   // recently needed loaded tools are evicted before any initial one. A tool
   // that still does not fit is returned as overflow and never becomes active,
   // so `activeTools` is exactly what the engine sends and nothing it dropped is
-  // reported as loaded.
+  // reported as loaded. With a provider tool catalog the request never grows:
+  // a load only marks the deferred tool callable, and only `promote` moves
+  // tools into the eager list.
+  const deferredLoadedNames = new Set<string>();
   const expandActiveTools = (
     names: string[],
     pinned: ReadonlySet<string> = new Set(),
+    promote = false,
   ): { added: string[]; overflow: string[] } => {
     const requested = new Set(names);
     for (const name of requested) noteToolNeeded(name);
     const added: string[] = [];
     const overflow: string[] = [];
+    const deferLoads = providerToolCatalog !== undefined && !promote;
+    const loadedNames = deferLoads
+      ? activeToolNames
+      : providerToolCatalog
+        ? new Set(activeTools.map((tool) => tool.name))
+        : activeToolNames;
     const wanted = [...requested].flatMap((name) => {
       const tool = availableToolMap.get(name);
       if (
         !tool ||
-        activeToolNames.has(name) ||
+        loadedNames.has(name) ||
         isUnavailableActionEntry(actions[name])
       ) {
         return [];
@@ -8155,7 +8165,15 @@ async function runAgentLoopInternal(opts: {
       }
       return [tool];
     });
-    if (wanted.length > 0) {
+    if (deferLoads) {
+      for (const tool of wanted) {
+        activeToolNames.add(tool.name);
+        deferredLoadedNames.add(tool.name);
+        loadedToolNames.add(tool.name);
+        added.push(tool.name);
+        expandedToolSchemaBytes += JSON.stringify(tool).length;
+      }
+    } else if (wanted.length > 0) {
       if (activeTools.length + wanted.length <= MAX_PROVIDER_TOOLS) {
         const wantedNames = new Set(wanted.map((tool) => tool.name));
         activeTools = [
@@ -8183,6 +8201,7 @@ async function runAgentLoopInternal(opts: {
       }
       activeToolNames.clear();
       for (const tool of activeTools) activeToolNames.add(tool.name);
+      for (const name of deferredLoadedNames) activeToolNames.add(name);
       for (const name of loadedToolNames) {
         if (!activeToolNames.has(name)) loadedToolNames.delete(name);
       }
@@ -8230,17 +8249,20 @@ async function runAgentLoopInternal(opts: {
   // Anthropic reads the tools array as part of the cached prefix, so a search
   // result must not change it: the rest of the catalog is sent deferred and a
   // loaded tool is revealed by a tool reference in its search result.
-  const buildProviderToolCatalog = (candidates: readonly EngineTool[]) => [
-    ...activeTools,
-    ...candidates
-      .filter(
-        (tool) =>
-          !activeToolNames.has(tool.name) &&
-          !isUnavailableActionEntry(actions[tool.name]),
-      )
-      .slice(0, MAX_DEFERRED_PROVIDER_TOOLS)
-      .map((tool) => ({ ...tool, deferLoading: true })),
-  ];
+  const buildProviderToolCatalog = (candidates: readonly EngineTool[]) => {
+    const eagerNames = new Set(activeTools.map((tool) => tool.name));
+    return [
+      ...activeTools,
+      ...candidates
+        .filter(
+          (tool) =>
+            !eagerNames.has(tool.name) &&
+            !isUnavailableActionEntry(actions[tool.name]),
+        )
+        .slice(0, MAX_DEFERRED_PROVIDER_TOOLS)
+        .map((tool) => ({ ...tool, deferLoading: true })),
+    ];
+  };
   if (engine.name === "anthropic" && engine.supportedModels.includes(model)) {
     setProviderToolCatalog(buildProviderToolCatalog(availableTools ?? tools));
   }
@@ -9941,7 +9963,11 @@ async function runAgentLoopInternal(opts: {
             : Math.max(0, Math.min(3, Math.trunc(guard.maxRetries ?? 1)));
         if (finalGuardRetries < maxGuardRetries) {
           if (typeof guard !== "string" && guard.expandToolSurface) {
-            expandActiveTools([...activeToolNames, ...availableToolMap.keys()]);
+            expandActiveTools(
+              [...activeToolNames, ...availableToolMap.keys()],
+              undefined,
+              true,
+            );
             if (providerToolCatalog) {
               setProviderToolCatalog(
                 buildProviderToolCatalog(providerToolCatalog),

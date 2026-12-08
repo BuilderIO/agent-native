@@ -594,6 +594,59 @@ describe("tool-search expansion on the Anthropic engine", () => {
       ]);
     });
 
+    it("loads more distinct tools in one step than the eager cap without overflow or a changed list", async () => {
+      const names = Object.keys(bulk(200));
+      const groups = Array.from({ length: 7 }, (_, index) =>
+        names.slice(index * 20, index * 20 + 20),
+      );
+      const { requests } = await runAnthropic(
+        [
+          groups.map((group, index) =>
+            searchCall(`s${index}`, { names: group }),
+          ),
+        ],
+        {},
+        { starter: tool("Starter tool"), ...bulk(200) },
+      );
+      expect(requests).toHaveLength(2);
+      expect(requests[1].tools).toEqual(requests[0].tools);
+      expect(requests[0].tools.filter((t) => !t.deferLoading)).toHaveLength(2);
+      expect(groups.flat().length).toBeGreaterThan(MAX_PROVIDER_TOOLS);
+      const results = toolResultsOf(requests[1].messages);
+      expect(results.map((result) => result.toolReferences)).toEqual(groups);
+      for (const result of results) {
+        expect(result.content).not.toContain("Could not load");
+      }
+    });
+
+    it("promotes a loaded tool to the eager list when a guard retry rebuilds the catalog", async () => {
+      let guardCalls = 0;
+      const { requests } = await runAnthropic(
+        [[searchCall("s1", { names: ["bulk-00199"] })]],
+        {
+          finalResponseGuard: () =>
+            guardCalls++ === 0
+              ? {
+                  retryMessage: "Look wider.",
+                  fallbackMessage: "Nothing found.",
+                  maxRetries: 1,
+                  expandToolSurface: true,
+                }
+              : null,
+        },
+        { starter: tool("Starter tool"), ...bulk(200) },
+      );
+      expect(requests).toHaveLength(3);
+      const retry = requests[2].tools;
+      expect(retry).toHaveLength(requests[0].tools.length);
+      expect(retry.filter((t) => !t.deferLoading)).toHaveLength(
+        MAX_PROVIDER_TOOLS,
+      );
+      expect(
+        retry.find((t) => t.name === "bulk-00199")?.deferLoading,
+      ).toBeFalsy();
+    });
+
     it("reports a name past the deferred-tool ceiling as not loaded", async () => {
       const { requests, events } = await runAnthropic(
         [[searchCall("s1", { names: ["bulk-10050"] })]],
