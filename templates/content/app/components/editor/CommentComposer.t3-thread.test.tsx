@@ -13,7 +13,7 @@ import { messagesByLocale } from "@/i18n-data";
 
 import { typeRichEditorText } from "./comment-composer-test-utils";
 import type { MentionEntry } from "./comment-drafts";
-import { CommentComposer } from "./CommentComposer";
+import { TestCommentComposer } from "./CommentComposer.fixture";
 
 vi.mock("@/hooks/use-mention-members", () => ({
   useMentionMembers: () => ({ data: [], isError: false, refetch: vi.fn() }),
@@ -90,7 +90,7 @@ describe("CommentComposer tagging a T3 Code agent", () => {
             unreachable: false,
           }}
         >
-          <CommentComposer
+          <TestCommentComposer
             value={value}
             onChange={setValue}
             mentions={mentions}
