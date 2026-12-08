@@ -73,15 +73,20 @@ fn even_dimension(value: u32) -> u32 {
     ((value.max(2)) / 2) * 2
 }
 
-/// The re-encode's output size: the source scaled down until its long edge
-/// fits, never scaled up, with even sides for H.264. `None` when the source
-/// size is unknown, and ffmpeg applies the same cap itself.
+/// The re-encode's output size: the source fitted to `max_long_edge`. `None`
+/// when the source size is unknown, and ffmpeg applies the same cap itself.
 pub(super) fn transcode_dimensions(
     width: Option<u32>,
     height: Option<u32>,
     max_long_edge: u32,
 ) -> Option<(u32, u32)> {
-    let (width, height) = (u64::from(width?.max(1)), u64::from(height?.max(1)));
+    Some(fit_long_edge(width?, height?, max_long_edge))
+}
+
+/// A size scaled down until its long edge fits, never scaled up, with even
+/// sides for H.264.
+pub(super) fn fit_long_edge(width: u32, height: u32, max_long_edge: u32) -> (u32, u32) {
+    let (width, height) = (u64::from(width.max(1)), u64::from(height.max(1)));
     let long_side = width.max(height);
     let max_long = u64::from(max_long_edge);
     // Integer math, so a side that should land on 1280 doesn't come out 1278.
@@ -90,10 +95,10 @@ pub(super) fn transcode_dimensions(
     } else {
         (1, 1)
     };
-    Some((
+    (
         even_dimension((width * num / den) as u32),
         even_dimension((height * num / den) as u32),
-    ))
+    )
 }
 
 /// The ffmpeg scale filter for the re-encode. A known size is scaled to

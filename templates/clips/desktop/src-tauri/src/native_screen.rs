@@ -137,10 +137,6 @@ mod fragment_fence_backend_tests {
             .is_err());
     }
 }
-/// Whether the signed-in server keeps clips in its own storage, as the
-/// renderer's last storage probe found. False until a probe says so, and on
-/// free hosted storage, where the per-clip cap needs the smaller picture.
-static RECORDING_FOR_OWN_STORAGE: AtomicBool = AtomicBool::new(false);
 const NATIVE_CAPTURE_FPS: u32 = 24;
 const NATIVE_MOTION_CAPTURE_FPS: u32 = 60;
 
@@ -440,16 +436,6 @@ mod capture_request_tests {
             Ok(())
         );
     }
-}
-
-/// The longest side recordings are captured at and re-encoded to.
-fn recording_max_long_edge() -> u32 {
-    max_long_edge(RECORDING_FOR_OWN_STORAGE.load(Ordering::Relaxed))
-}
-
-#[tauri::command]
-pub fn native_fullscreen_set_own_storage(own_storage: bool) {
-    RECORDING_FOR_OWN_STORAGE.store(own_storage, Ordering::Relaxed);
 }
 
 #[derive(Clone, Serialize)]
@@ -940,7 +926,7 @@ struct RestartInfo {
     target_window_id: Option<u32>,
     target_window_dimensions: Option<(u32, u32)>,
     capture_region: Option<NativeCaptureRegion>,
-    max_long_edge: u32,
+    own_storage: bool,
     frame_rate: u32,
 }
 
@@ -1830,6 +1816,8 @@ struct SavedNativeRecording {
     audio_cleanup_applied: bool,
     #[serde(default)]
     corrupt: bool,
+    #[serde(default)]
+    own_storage: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -1854,6 +1842,8 @@ struct NativeRecordingIntent {
     #[serde(default)]
     audio_cleanup_applied: bool,
     saved_at: String,
+    #[serde(default)]
+    own_storage: bool,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -2538,6 +2528,7 @@ pub(crate) struct FinalizedNativeArtifact {
     pub capture_frame_rate: u32,
     pub started_at_ms: Option<i64>,
     pub start_uncertainty_ms: Option<u64>,
+    pub own_storage: bool,
 }
 
 impl FinalizedNativeArtifact {
@@ -2556,6 +2547,7 @@ impl FinalizedNativeArtifact {
             capture_frame_rate: session.restart.frame_rate,
             started_at_ms: Some(session.started_at_ms),
             start_uncertainty_ms: Some(session.start_uncertainty_ms),
+            own_storage: session.restart.own_storage,
         }
     }
 
@@ -2581,6 +2573,7 @@ impl FinalizedNativeArtifact {
             capture_frame_rate: NATIVE_CAPTURE_FPS,
             started_at_ms: None,
             start_uncertainty_ms: None,
+            own_storage: false,
         }
     }
 }
@@ -3449,6 +3442,7 @@ fn start_native_session_locked(
     mic_device_id: Option<String>,
     mic_device_label: Option<String>,
     capture_region: Option<NativeCaptureRegion>,
+    own_storage: bool,
     frame_rate: u32,
     defer_recording_output: bool,
     expected_generation: Option<u64>,
@@ -3494,6 +3488,7 @@ fn start_native_session_locked(
         target_window_id,
         target_window_dimensions,
         capture_region,
+        own_storage,
         defer_recording_output,
         frame_rate,
         required_display_id,
@@ -3542,6 +3537,7 @@ fn start_native_session_locked(
                     include_audio,
                     capture_system_audio,
                     capture_region,
+                    own_storage,
                 )
                 .map_err(|fallback_err| {
                     format!(
@@ -3631,6 +3627,7 @@ fn persist_active_recording_intent(
         Some(session.start_uncertainty_ms),
         session.custom_pipeline,
         session.audio_cleanup_applied,
+        session.restart.own_storage,
     ) {
         eprintln!("[clips-tray] native recording recovery intent unavailable: {error}");
     }
@@ -3647,6 +3644,7 @@ pub async fn native_fullscreen_recording_warm(
     mic_device_label: Option<String>,
     capture_region: Option<NativeCaptureRegion>,
     capture_frame_rate: Option<u32>,
+    own_storage: bool,
 ) -> Result<(), String> {
     let capture_frame_rate = validated_capture_frame_rate(capture_frame_rate)?;
     #[cfg(not(target_os = "macos"))]
@@ -3661,6 +3659,7 @@ pub async fn native_fullscreen_recording_warm(
             mic_device_label,
             capture_region,
             capture_frame_rate,
+            own_storage,
         );
         Ok(())
     }
@@ -3690,6 +3689,7 @@ pub async fn native_fullscreen_recording_warm(
                 mic_device_id,
                 mic_device_label,
                 capture_region,
+                own_storage,
                 capture_frame_rate,
                 true,
                 Some(generation_before_warm),
@@ -3732,6 +3732,7 @@ pub async fn native_fullscreen_recording_begin(
     max_duration_ms: Option<u64>,
     upload_mode: Option<String>,
     display_id: Option<u32>,
+    own_storage: bool,
 ) -> Result<NativeFullscreenStartInfo, String> {
     let capture_frame_rate = validated_capture_frame_rate(capture_frame_rate)?;
     if max_duration_ms.is_some_and(|value| !(1_000..=120_000).contains(&value)) {
@@ -3757,6 +3758,7 @@ pub async fn native_fullscreen_recording_begin(
             max_duration_ms,
             upload_mode,
             display_id,
+            own_storage,
         );
         return Err("Native full-screen recording is currently macOS-only.".into());
     }
@@ -3851,6 +3853,7 @@ pub async fn native_fullscreen_recording_begin(
                 mic_device_id,
                 mic_device_label,
                 capture_region,
+                own_storage,
                 capture_frame_rate,
                 false,
                 Some(generation),
@@ -5426,7 +5429,7 @@ pub async fn native_fullscreen_recording_resume(
         restart.target_window_id,
         restart.target_window_dimensions,
         restart.capture_region,
-        restart.max_long_edge,
+        max_long_edge(restart.own_storage),
         restart.frame_rate,
         restart.require_target_display,
     );
@@ -5548,7 +5551,7 @@ fn rotate_screencapturekit_segment(
             restart.target_window_id,
             restart.target_window_dimensions,
             restart.capture_region,
-            restart.max_long_edge,
+            max_long_edge(restart.own_storage),
             false,
             None,
             restart.frame_rate,
@@ -5851,7 +5854,7 @@ mod detached_discard_tests {
                 target_window_id: None,
                 target_window_dimensions: None,
                 capture_region: None,
-                max_long_edge: 1280,
+                own_storage: false,
                 frame_rate: 24,
             },
             pending_recording_output: false,
@@ -6951,6 +6954,7 @@ fn orphan_recording_intent(
                 custom_pipeline: is_rewind,
                 audio_cleanup_applied: false,
                 saved_at: now_iso(),
+                own_storage: false,
             }
         }
     };
@@ -7057,6 +7061,7 @@ fn recover_orphaned_recording(
         custom_pipeline: intent.custom_pipeline,
         audio_cleanup_applied: intent.audio_cleanup_applied,
         corrupt: false,
+        own_storage: intent.own_storage,
     };
     write_saved_recording_metadata(app, &saved)?;
     Ok(true)
@@ -7200,6 +7205,7 @@ mod orphan_recovery_tests {
             None,
             None,
             true,
+            false,
             false,
         )
         .unwrap();
@@ -7636,6 +7642,7 @@ pub(crate) fn persist_recording_intent(
     start_uncertainty_ms: Option<u64>,
     custom_pipeline: bool,
     audio_cleanup_applied: bool,
+    own_storage: bool,
 ) -> Result<(), String> {
     if recording_id.trim().is_empty() || server_url.trim().is_empty() {
         return Err("recording recovery intent requires a recording ID and server URL".into());
@@ -7661,6 +7668,7 @@ pub(crate) fn persist_recording_intent(
         custom_pipeline,
         audio_cleanup_applied,
         saved_at: now_iso(),
+        own_storage,
     };
     let data = serde_json::to_vec_pretty(&intent)
         .map_err(|error| format!("recording recovery intent encode failed: {error}"))?;
@@ -8169,6 +8177,7 @@ fn saved_recording_from_path(
         custom_pipeline: session.custom_pipeline,
         audio_cleanup_applied: session.audio_cleanup_applied,
         corrupt: false,
+        own_storage: session.restart.own_storage,
     })
 }
 
@@ -8389,6 +8398,7 @@ pub(crate) fn persist_shared_clip_recording(
         custom_pipeline: true,
         audio_cleanup_applied,
         corrupt: false,
+        own_storage: false,
     };
     write_saved_recording_metadata(app, &saved)?;
     let _ = app.emit("clips:pending-uploads-changed", ());
@@ -8557,6 +8567,7 @@ fn start_screencapturekit_recording(
     target_window_id: Option<u32>,
     target_window_dimensions: Option<(u32, u32)>,
     capture_region: Option<NativeCaptureRegion>,
+    own_storage: bool,
     defer_recording_output: bool,
     frame_rate: u32,
     required_display_id: Option<u32>,
@@ -8599,7 +8610,7 @@ fn start_screencapturekit_recording(
         Some(display_id) => Some(require_capture_display(prefetched_content, display_id)?),
         None => prefetched_content,
     };
-    let max_long_edge = recording_max_long_edge();
+    let max_long_edge = max_long_edge(own_storage);
     let (backend, width, height) = if use_custom_sck_pipeline {
         start_custom_screencapturekit_backend_at(
             app,
@@ -8669,7 +8680,7 @@ fn start_screencapturekit_recording(
             target_window_id,
             target_window_dimensions,
             capture_region,
-            max_long_edge,
+            own_storage,
             frame_rate,
         },
     );
@@ -8688,6 +8699,7 @@ fn start_screencapture_recording(
     include_audio: bool,
     capture_system_audio: bool,
     capture_region: Option<NativeCaptureRegion>,
+    own_storage: bool,
 ) -> Result<NativeFullscreenSession, String> {
     let target_display_id = tray_display_id(app);
     let path = pending_recording_path(app, safe_id, "mov")?;
@@ -8740,7 +8752,7 @@ fn start_screencapture_recording(
             target_window_id: None,
             target_window_dimensions: None,
             capture_region,
-            max_long_edge: recording_max_long_edge(),
+            own_storage,
             frame_rate: NATIVE_CAPTURE_FPS,
         },
     );
@@ -8807,11 +8819,6 @@ pub(crate) fn primary_monitor_size(app: &AppHandle) -> (Option<u32>, Option<u32>
     )
 }
 
-#[cfg(any(target_os = "macos", test))]
-fn even_dimension(value: u32) -> u32 {
-    ((value.max(2)) / 2) * 2
-}
-
 /// How many pixels a display draws per point: 2 on a Retina display. Both
 /// sides come from the display's mode, so a rotated display reads the same.
 /// Falls back to 1, the size in points, when the mode can't be read.
@@ -8857,20 +8864,9 @@ fn capture_dimensions(
     } else {
         1.0
     };
-    let width = (f64::from(width_pt.max(1)) * pixels_per_point).round() as u64;
-    let height = (f64::from(height_pt.max(1)) * pixels_per_point).round() as u64;
-    let long_side = width.max(height);
-    let max_long = u64::from(max_long_edge);
-    // Integer math, so a side that should land on 1920 doesn't come out 1918.
-    let (num, den) = if long_side > max_long {
-        (max_long, long_side)
-    } else {
-        (1, 1)
-    };
-    (
-        even_dimension((width * num / den) as u32),
-        even_dimension((height * num / den) as u32),
-    )
+    let width = (f64::from(width_pt.max(1)) * pixels_per_point).round() as u32;
+    let height = (f64::from(height_pt.max(1)) * pixels_per_point).round() as u32;
+    upload_sizing::fit_long_edge(width, height, max_long_edge)
 }
 
 #[cfg(test)]
@@ -8896,6 +8892,102 @@ mod capture_dimensions_tests {
     fn an_unreadable_scale_falls_back_to_points() {
         assert_eq!(capture_dimensions(1470, 956, 0.0, 1920), (1470, 956));
         assert_eq!(capture_dimensions(1470, 956, f64::NAN, 1280), (1280, 832));
+    }
+}
+
+#[cfg(test)]
+mod take_storage_tests {
+    use super::detached_discard_tests::hardware_free_session;
+    use super::*;
+
+    #[test]
+    fn each_take_is_sized_for_its_own_storage_on_upload_retry_and_recovery() {
+        let root = std::env::temp_dir().join(format!(
+            "clips-take-storage-test-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        std::fs::create_dir_all(&root).unwrap();
+        for (own_storage, long_edge) in [(true, 1920), (false, 1280)] {
+            let path = root.join(format!("take-{own_storage}.mp4"));
+            std::fs::write(&path, b"take").unwrap();
+            let mut session = hardware_free_session(path.clone(), Vec::new());
+            session.restart.own_storage = own_storage;
+
+            let artifact = FinalizedNativeArtifact::from_session(&session, 1_000);
+            assert_eq!(max_long_edge(artifact.own_storage), long_edge);
+
+            let saved = saved_recording_from_path(
+                &session,
+                &path,
+                Vec::new(),
+                "https://clips.example.test",
+                "recording-1",
+                1_000,
+                false,
+                false,
+            )
+            .unwrap();
+            let saved: SavedNativeRecording =
+                serde_json::from_slice(&serde_json::to_vec(&saved).unwrap()).unwrap();
+            assert_eq!(max_long_edge(saved.own_storage), long_edge);
+
+            persist_recording_intent(
+                &path,
+                "recording-1",
+                "https://clips.example.test",
+                MP4_RECORDING_MIME_TYPE,
+                Some(long_edge),
+                Some(1080),
+                false,
+                false,
+                false,
+                false,
+                NATIVE_CAPTURE_FPS,
+                None,
+                None,
+                true,
+                false,
+                own_storage,
+            )
+            .unwrap();
+            let intent = read_recording_intent(&path).unwrap().unwrap();
+            assert_eq!(max_long_edge(intent.own_storage), long_edge);
+            remove_recording_intent(&path);
+        }
+        let _ = std::fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn a_take_saved_before_storage_was_recorded_keeps_the_hosted_size() {
+        let saved: SavedNativeRecording = serde_json::from_value(serde_json::json!({
+            "recordingId": "recording-1",
+            "serverUrl": "https://clips.example.test",
+            "filePath": "/tmp/take.mp4",
+            "mimeType": MP4_RECORDING_MIME_TYPE,
+            "durationMs": 1000,
+            "width": 1280,
+            "height": 832,
+            "bytes": 4,
+            "hasAudio": false,
+            "hasCamera": false,
+            "savedAt": "2026-12-08T00:00:00Z",
+            "retryCount": 0
+        }))
+        .unwrap();
+        assert_eq!(max_long_edge(saved.own_storage), 1280);
+        let rewind = FinalizedNativeArtifact::rewind_mp4(
+            PathBuf::from("/tmp/rewind.mp4"),
+            1_000,
+            Some(1280),
+            Some(832),
+            false,
+            false,
+        );
+        assert_eq!(max_long_edge(rewind.own_storage), 1280);
     }
 }
 
@@ -9439,6 +9531,7 @@ pub(crate) async fn upload_finalized_native_artifact(
         artifact.capture_frame_rate,
         artifact.custom_pipeline,
         artifact.audio_cleanup_applied,
+        artifact.own_storage,
     )?;
     let upload_result = upload_prepared_recording_file(
         app,
@@ -9511,6 +9604,7 @@ fn prepare_saved_recording_file(
         saved.capture_frame_rate,
         saved.custom_pipeline,
         saved.audio_cleanup_applied,
+        saved.own_storage,
     )?;
     Ok((prepared, retry_combined_path))
 }
@@ -11209,6 +11303,7 @@ fn prepare_recording_file(
     capture_frame_rate: u32,
     audio_premixed: bool,
     audio_cleanup_applied: bool,
+    own_storage: bool,
 ) -> Result<PreparedRecordingFile, String> {
     let downmix_audio = mic_captured_audio && system_audio_captured && !audio_premixed;
     let voice_cleanup_enabled = crate::config::feature_config(app).voice_cleanup_enabled;
@@ -11345,7 +11440,7 @@ fn prepare_recording_file(
         return Ok(original);
     }
 
-    let max_long_edge = recording_max_long_edge();
+    let max_long_edge = max_long_edge(own_storage);
     let dimensions = transcode_dimensions(width, height, max_long_edge);
     if let Some(ffmpeg_path) = ffmpeg_path.as_deref() {
         emit_native_upload_progress(
@@ -13152,7 +13247,7 @@ mod segment_recovery_tests {
                 target_window_id: None,
                 target_window_dimensions: None,
                 capture_region: None,
-                max_long_edge: 1280,
+                own_storage: false,
                 frame_rate: 24,
             },
             pending_recording_output: false,

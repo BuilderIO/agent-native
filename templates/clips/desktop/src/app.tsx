@@ -204,7 +204,6 @@ import {
   loadRecordFirstFiles,
   RecordFirstFileMissingError,
   recordFirstFilesKey,
-  ownStorageAfterIdentityChange,
   shouldPollVideoStorageStatus,
   stagedIdAfterFailure,
   transferRecordFirstFiles,
@@ -623,7 +622,6 @@ async function hasConfiguredVideoStorage(
   probe: FileUploadStatusProbe;
   maxClipDurationMs: number | null;
   hostedRemaining: number | null;
-  ownStorage: boolean;
 }> {
   const controller = new AbortController();
   const timeout = window.setTimeout(
@@ -633,7 +631,6 @@ async function hasConfiguredVideoStorage(
   let probe: FileUploadStatusProbe = "unavailable";
   let maxClipDurationMs: number | null = null;
   let hostedRemaining: number | null = null;
-  let ownStorage = false;
   try {
     const status = await callClipsActionFor<{
       configured: boolean;
@@ -663,7 +660,6 @@ async function hasConfiguredVideoStorage(
     }
     maxClipDurationMs = hostedClipDurationLimitMs(status);
     if (status.mode === "hosted") hostedRemaining = status.hostedRemaining;
-    ownStorage = status.mode === "own";
     if (status.mode === "own") {
       probe = "configured";
       if (account)
@@ -679,7 +675,7 @@ async function hasConfiguredVideoStorage(
   } finally {
     window.clearTimeout(timeout);
   }
-  return { probe, maxClipDurationMs, hostedRemaining, ownStorage };
+  return { probe, maxClipDurationMs, hostedRemaining };
 }
 
 function videoStorageConfiguredKey(serverUrl: string, account: string): string {
@@ -1523,42 +1519,17 @@ export function App({
   const [videoStorageProbedIdentity, setVideoStorageProbedIdentity] = useState<
     string | null
   >(null);
-  const [recordsForOwnStorage, setRecordsForOwnStorage] = useState<
-    boolean | null
-  >(null);
   useEffect(() => {
-    if (recordsForOwnStorage === null) return;
-    void invoke("native_fullscreen_set_own_storage", {
-      ownStorage: recordsForOwnStorage,
-    }).catch((error) => {
-      console.warn("[clips-tray] could not set the recording size", error);
-    });
-  }, [recordsForOwnStorage]);
-  const recordingSizeIdentityRef = useRef<{
-    identity: string;
-    signedIn: boolean;
-  } | null>(null);
-  useEffect(() => {
-    const ownStorageLastProbe = Boolean(
-      signedInAs &&
-      loadBool(videoStorageConfiguredKey(serverUrl, signedInAs), false),
-    );
-    const previous = recordingSizeIdentityRef.current;
-    const leftAnAccount = Boolean(
-      previous?.signedIn && previous.identity !== videoStorageIdentity,
-    );
-    recordingSizeIdentityRef.current = {
-      identity: videoStorageIdentity,
-      signedIn: Boolean(signedInAs),
-    };
     videoStorageIdentityRef.current = videoStorageIdentity;
     hostedClipLimitMsRef.current = null;
     setHostedClipsRemaining(null);
     setVideoStorageProbedIdentity(null);
-    setRecordsForOwnStorage(
-      ownStorageAfterIdentityChange(leftAnAccount, ownStorageLastProbe),
+    setVideoStorageStatus(
+      signedInAs &&
+        loadBool(videoStorageConfiguredKey(serverUrl, signedInAs), false)
+        ? "configured"
+        : "checking",
     );
-    setVideoStorageStatus(ownStorageLastProbe ? "configured" : "checking");
   }, [videoStorageIdentity, serverUrl, signedInAs]);
 
   const videoStorageProbeSeqRef = useRef(0);
@@ -1576,7 +1547,7 @@ export function App({
     // Probes are slow enough to overlap; only the newest result may land, or a
     // pre-connect "missing" overwrites the "configured" that came after it.
     const probeSeq = ++videoStorageProbeSeqRef.current;
-    const { probe, maxClipDurationMs, hostedRemaining, ownStorage } =
+    const { probe, maxClipDurationMs, hostedRemaining } =
       await hasConfiguredVideoStorage(serverUrl, signedInAs);
     if (videoStorageIdentityRef.current !== probedIdentity) return false;
     if (videoStorageProbeSeqRef.current !== probeSeq) return false;
@@ -1589,9 +1560,6 @@ export function App({
     }
     hostedClipLimitMsRef.current = maxClipDurationMs;
     setHostedClipsRemaining(hostedRemaining);
-    setRecordsForOwnStorage(ownStorage);
-    if (signedInAs && !ownStorage)
-      saveBool(videoStorageConfiguredKey(serverUrl, signedInAs), false);
     setVideoStorageStatus(probe);
     return probe === "configured";
   }, [authStatus, serverUrl, signedInAs, videoStorageIdentity]);
