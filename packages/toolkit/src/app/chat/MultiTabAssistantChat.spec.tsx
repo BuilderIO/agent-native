@@ -7393,6 +7393,64 @@ describe("MultiTabAssistantChat agent-team tabs", () => {
       }),
     );
   });
+
+  it("does not mark a restored idle tab as running while its thread is missing, and follows real run events", async () => {
+    window.localStorage.setItem(
+      openTabsStorageKey("agent-team-test"),
+      JSON.stringify(["thread-1", "thread-gone"]),
+    );
+    let tabs: Array<{ id: string; status: string }> = [];
+    const snapshots: Array<Array<{ id: string; status: string }>> = [];
+    await act(async () => {
+      root.render(
+        <MultiTabAssistantChat
+          storageKey="agent-team-test"
+          renderHeader={(props) => {
+            tabs = props.tabs;
+            snapshots.push(props.tabs.map((tab) => ({ ...tab })));
+            return null;
+          }}
+        />,
+      );
+    });
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    // thread-gone has no thread row and no run: in no render - including the
+    // first, before the thread list reconciles open tabs - may it spin.
+    const goneSnapshots = snapshots.filter((snapshot) =>
+      snapshot.some((tab) => tab.id === "thread-gone"),
+    );
+    expect(goneSnapshots.length).toBeGreaterThan(0);
+    for (const snapshot of goneSnapshots) {
+      expect(snapshot.find((tab) => tab.id === "thread-gone")?.status).not.toBe(
+        "running",
+      );
+    }
+    expect(tabs.find((tab) => tab.id === "thread-1")?.status).toBe("completed");
+
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent("agentNative.chatRunning", {
+          detail: { isRunning: true, tabId: "thread-1", runId: "run-1" },
+        }),
+      );
+    });
+    expect(tabs.find((tab) => tab.id === "thread-1")?.status).toBe("running");
+    expect(tabs.find((tab) => tab.id === "thread-gone")?.status).not.toBe(
+      "running",
+    );
+
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent("agentNative.chatRunning", {
+          detail: { isRunning: false, tabId: "thread-1", runId: "run-1" },
+        }),
+      );
+    });
+    expect(tabs.find((tab) => tab.id === "thread-1")?.status).toBe("completed");
+  });
 });
 
 describe("MultiTabAssistantChat tab close/open lifecycle", () => {

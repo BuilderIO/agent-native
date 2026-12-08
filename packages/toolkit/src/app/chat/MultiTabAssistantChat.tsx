@@ -3918,9 +3918,19 @@ export function MultiTabAssistantChat({
           (parentMap[id]
             ? translate("agentChat.tabs.subAgent")
             : (newChatTitle ?? translate("agentChat.tabs.newChat"))),
+        // Only a just-created sub-agent tab is running by default. A regular
+        // tab whose thread row has not landed yet is idle (or completed)
+        // until a chatRunning event says otherwise; defaulting it to
+        // "running" spun the indicator on restored idle chats.
         status:
           chatTabStatusFromAgentTeamStatus(subAgentStatuses[id]) ??
-          ("running" as const),
+          (parentMap[id]
+            ? ("running" as const)
+            : runningThreads.has(id)
+              ? ("running" as const)
+              : (messageCounts[id] ?? 0) > 0
+                ? ("completed" as const)
+                : ("idle" as const)),
         parentThreadId: parentMap[id],
         subAgentName: subAgentNames[id],
       });
@@ -4015,6 +4025,7 @@ export function MultiTabAssistantChat({
                               aria-selected={isActive}
                               tabIndex={isActive ? 0 : -1}
                               aria-keyshortcuts="Delete Backspace"
+                              title={tab.label}
                               onClick={() => switchThread(tab.id)}
                               onKeyDown={(event) =>
                                 closeAgentPanelTabOnKey(event, () =>
@@ -4123,6 +4134,7 @@ export function MultiTabAssistantChat({
                                 aria-selected={isActive}
                                 tabIndex={isActive ? 0 : -1}
                                 aria-keyshortcuts="Delete Backspace"
+                                title={tab.subAgentName || tab.label}
                                 onClick={() => switchThread(tab.id)}
                                 onKeyDown={(event) =>
                                   closeAgentPanelTabOnKey(event, () =>

@@ -163,6 +163,26 @@ describe("AgentPanelThreadSwitcher", () => {
     expect(trigger?.getAttribute("aria-haspopup")).toBe("menu");
   });
 
+  it("exposes the full active label as the switcher title and stays idle without a run", () => {
+    const longLabel =
+      "Quarterly planning, launch risks, and follow-up actions for the whole team";
+    render(
+      <AgentPanelThreadNav
+        {...navProps()}
+        items={[
+          { id: "long", label: longLabel, active: true },
+          { id: "b", label: "Short", active: false },
+        ]}
+        layout="switcher"
+      />,
+    );
+    const trigger = container?.querySelector<HTMLElement>(
+      "[data-agent-thread-switcher]",
+    );
+    expect(trigger?.getAttribute("title")).toBe(longLabel);
+    expect(trigger?.querySelector(".animate-pulse")).toBeNull();
+  });
+
   it("lists new chat first, then open chats with a check on the current one", () => {
     render(<AgentPanelThreadNav {...navProps()} layout="switcher" />);
     openMenu(container?.querySelector("[data-agent-thread-switcher]"));
@@ -260,7 +280,30 @@ describe("AgentPanelThreadTabStrip", () => {
     expect(document.activeElement).toBe(tabs[1]);
   });
 
-  it("never squeezes tabs below 112px and caps them at 200px", () => {
+  it("exposes the full label as the tab title when the label truncates", () => {
+    const longLabel =
+      "Quarterly planning, launch risks, and follow-up actions for the whole team";
+    render(
+      <AgentPanelThreadNav
+        {...navProps()}
+        items={[{ id: "long", label: longLabel, active: true }, ...ITEMS]}
+        layout="tabs"
+      />,
+    );
+    const tab = container?.querySelector<HTMLElement>('[role="tab"]');
+    expect(tab?.getAttribute("title")).toBe(longLabel);
+  });
+
+  it("lets a strip tab grow past a fixed cap to fill a wider panel", () => {
+    render(<AgentPanelThreadNav {...navProps()} layout="tabs" />);
+    const group = container?.querySelector<HTMLElement>(
+      "[data-agent-tab-item]",
+    );
+    expect(group?.className).not.toContain("max-w-[200px]");
+    expect(group?.className).toContain("grow");
+  });
+
+  it("never squeezes tabs below 112px and lets them grow to the panel width", () => {
     render(<AgentPanelThreadNav {...navProps()} layout="tabs" />);
     const groups = container?.querySelectorAll<HTMLElement>(
       "[data-agent-tab-item]",
@@ -268,7 +311,8 @@ describe("AgentPanelThreadTabStrip", () => {
     expect(groups).toHaveLength(3);
     for (const group of groups ?? []) {
       expect(group.className).toContain("min-w-28");
-      expect(group.className).toContain("max-w-[200px]");
+      expect(group.className).toContain("grow");
+      expect(group.className).not.toContain("max-w-[200px]");
     }
   });
 
