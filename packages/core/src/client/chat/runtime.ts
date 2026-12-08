@@ -12,6 +12,7 @@ import {
   AUTO_CONTINUE_OF_RUN_METADATA_KEY,
   CONTINUE_OF_RUN_METADATA_KEY,
 } from "../../agent/auto-continue.js";
+import { isGenericInternalServerErrorMessage } from "../../agent/engine/error-detail.js";
 import {
   AGENT_CALL_APPROVAL_WIDGET_KIND,
   ASSISTANT_RUN_DURATION_METADATA_KEY,
@@ -31,7 +32,10 @@ import {
 } from "../agent-engine-readiness.js";
 import { getOrCreateAnalyticsSessionId } from "../analytics-session.js";
 import { agentChatStreamingUrl, agentNativePath } from "../api-path.js";
-import { CHAT_REQUEST_TOO_LARGE_MESSAGE } from "../error-format.js";
+import {
+  CHAT_CAPABILITY_UNAVAILABLE_MESSAGE,
+  CHAT_REQUEST_TOO_LARGE_MESSAGE,
+} from "../error-format.js";
 import {
   appendMissingFinalResponseWarning,
   clearAssistantDraftContent,
@@ -1401,17 +1405,23 @@ function defaultHttpRuntimeRequest(input: {
 function runtimeErrorMessage(text: string, status: number): string {
   if (status === 413) return CHAT_REQUEST_TOO_LARGE_MESSAGE;
   if (!text) return `HTTP ${status}`;
+  let message = text.slice(0, 500);
   try {
     const parsed = asRecord(JSON.parse(text));
     const nestedError = asRecord(parsed?.error);
-    if (typeof parsed?.error === "string") return parsed.error;
-    if (typeof parsed?.message === "string") return parsed.message;
-    if (typeof parsed?.statusMessage === "string") return parsed.statusMessage;
-    if (typeof nestedError?.message === "string") return nestedError.message;
+    if (typeof parsed?.error === "string") message = parsed.error;
+    else if (typeof parsed?.message === "string") message = parsed.message;
+    else if (typeof parsed?.statusMessage === "string") {
+      message = parsed.statusMessage;
+    } else if (typeof nestedError?.message === "string") {
+      message = nestedError.message;
+    }
   } catch {
     // Keep raw text.
   }
-  return text.slice(0, 500);
+  return status >= 500 && isGenericInternalServerErrorMessage(message)
+    ? CHAT_CAPABILITY_UNAVAILABLE_MESSAGE
+    : message;
 }
 
 async function readErrorText(response: Response): Promise<string> {

@@ -701,6 +701,38 @@ describe("createHttpAgentChatRuntime", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("replaces a generic HTTP 500 with recoverable chat guidance", async () => {
+    const runtime = createHttpAgentChatRuntime({
+      endpoint: "/agent/chat",
+      fetch: vi.fn(
+        async () =>
+          new Response(JSON.stringify({ error: "Internal server error" }), {
+            status: 500,
+            headers: { "Content-Type": "application/json" },
+          }),
+      ) as typeof fetch,
+    });
+    let error: unknown;
+
+    try {
+      await (
+        await runtime.createSession({ id: "thread-1" })
+      ).startTurn({
+        prompt: "Update the slide",
+      });
+    } catch (caught) {
+      error = caught;
+    }
+
+    expect(error).toMatchObject({
+      message:
+        "We couldn't send your message right now. Please try again shortly.",
+      code: "http_500",
+      status: 500,
+      retryable: true,
+    });
+  });
+
   it("preserves setup error codes from non-streaming HTTP failures", async () => {
     const runtime = createHttpAgentChatRuntime({
       endpoint: "/agent/chat",
