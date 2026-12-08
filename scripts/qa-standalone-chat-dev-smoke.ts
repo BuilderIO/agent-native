@@ -3082,9 +3082,7 @@ async function assertAgentKitChatAcceptance(
   await approval.getByRole("button", { name: "Approve" }).waitFor({
     state: "visible",
   });
-  const approvalCardBounds = await approval
-    .locator("[data-action-card]")
-    .boundingBox();
+  const approvalCardBounds = await approval.boundingBox();
   const approvalButtonBounds = await approval
     .getByRole("button")
     .evaluateAll((buttons) =>

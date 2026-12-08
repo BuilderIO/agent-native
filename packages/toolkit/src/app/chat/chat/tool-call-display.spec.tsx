@@ -3411,9 +3411,8 @@ describe("ApprovalAffordance", () => {
     expect(approvalCard.className).toContain("rounded-panel");
     expect(approvalCopy.className).toContain("font-medium");
     // The card lets the question wrap instead of truncating it.
-    expect(
-      approvalCard.querySelector("[data-action-card]")?.className,
-    ).toContain("[&_p]:whitespace-normal");
+    expect(approvalCopy.className).toContain("whitespace-pre-line");
+    expect(approvalCopy.className).not.toContain("truncate");
     expect(actionButtons.map((button) => button.textContent)).toEqual([
       "Approve",
       "",
