@@ -4904,10 +4904,10 @@ describe("credentialOwnerForEntry", () => {
 });
 
 describe("resolveEngine under AN Studio", () => {
-  it("keeps a service-account user on the service account when the client submits an engine name", async () => {
+  it("keeps an AN Studio user on the Studio engine when the client submits an engine name", async () => {
     const studio = await import("../../server/an-studio-service-account.js");
     vi.mocked(studio.resolveAnStudioChatIdentity).mockResolvedValueOnce({
-      email: "an-service@example.com",
+      email: "new@example.com",
       orgId: "org1",
       anUserId: "an_user_1",
     });
@@ -4916,10 +4916,10 @@ describe("resolveEngine under AN Studio", () => {
     expect(studio.isAnStudioChatEngine(engine)).toBe(true);
   });
 
-  it("treats the service-account engine as usable without the user's own Builder connection", async () => {
+  it("treats the Studio engine as usable without a Builder connection", async () => {
     const studio = await import("../../server/an-studio-service-account.js");
     vi.mocked(studio.resolveAnStudioChatIdentity).mockResolvedValueOnce({
-      email: "an-service@example.com",
+      email: "new@example.com",
       orgId: "org1",
       anUserId: "an_user_1",
     });

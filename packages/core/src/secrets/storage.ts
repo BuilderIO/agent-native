@@ -520,7 +520,8 @@ export async function readAppSecret(
   return result;
 }
 
-async function readAppSecretUncached(
+/** Bypasses the request cache, for reads under a lock another writer held. */
+export async function readAppSecretUncached(
   ref: SecretRef,
 ): Promise<ReadSecretResult | null> {
   const { key, scope, scopeId } = ref;
