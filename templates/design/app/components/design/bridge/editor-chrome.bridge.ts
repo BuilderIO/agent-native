@@ -5065,6 +5065,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "lineHeight",
     "letterSpacing",
     "fontSize",
+    "fontFamily",
+    "fontWeight",
     "opacity",
     "gridTemplateColumns",
     "gridTemplateRows",

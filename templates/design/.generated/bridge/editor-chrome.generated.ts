@@ -7221,6 +7221,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       "lineHeight",
       "letterSpacing",
       "fontSize",
+      "fontFamily",
+      "fontWeight",
       "opacity",
       "gridTemplateColumns",
       "gridTemplateRows",
