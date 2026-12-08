@@ -691,8 +691,6 @@ async function collectResources(html: string, limits: ResourceLimits) {
     link.replaceWith(replacementStyle);
   }
 
-  // Replacement styles already reference export placeholders; re-processing
-  // them would fetch the placeholder URLs as real resources.
   var styledNodes = Array.from(
     parsed.querySelectorAll<HTMLElement>("[style], style"),
   ).filter(function (node) {

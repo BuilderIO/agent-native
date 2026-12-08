@@ -210,13 +210,11 @@ it.each(["direct", "runtime"])(
       }, serialized);
       expect(inlined.errorCode).toBeUndefined();
       expect(inlined.complete).toBe(true);
-      // Runtime snapshots are collected inside the bridge before this point.
-      if (mode === "direct")
-        expect([...requested].sort()).toEqual([
-          "/imported.css",
-          "/pixel.png",
-          "/theme.css",
-        ]);
+      expect([...requested].sort()).toEqual(
+        mode === "direct"
+          ? ["/imported.css", "/pixel.png", "/theme.css"]
+          : [],
+      );
       expect(
         await page.evaluate(
           (html) =>
