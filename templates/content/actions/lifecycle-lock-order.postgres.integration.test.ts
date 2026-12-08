@@ -233,6 +233,44 @@ const asOwner = async <T>(run: () => T | Promise<T>): Promise<T> =>
   runWithRequestContext({ userEmail: OWNER }, run);
 const agent = { caller: "mcp" as const, userEmail: OWNER };
 
+function observeQueries(
+  db: Db,
+  observed: (kind: string, value: unknown) => Promise<void>,
+): Db {
+  const wrap = (value: unknown, kind: string): unknown => {
+    if (typeof value !== "object" || value === null) return value;
+    return new Proxy(value, {
+      get(target, key) {
+        const member: unknown = Reflect.get(target, key, target);
+        if (key === "then" && typeof member === "function")
+          return (
+            resolve: (value: unknown) => unknown,
+            reject: (error: unknown) => unknown,
+          ) =>
+            Promise.resolve(target)
+              .then(async (result) => {
+                await observed(kind, result);
+                return result;
+              })
+              .then(resolve, reject);
+        if (typeof member === "function")
+          return (...args: unknown[]) =>
+            wrap(Reflect.apply(member, target, args), kind);
+        return member;
+      },
+    });
+  };
+  return new Proxy(db, {
+    get(target, key) {
+      const member: unknown = Reflect.get(target, key, target);
+      if (typeof member === "function")
+        return (...args: unknown[]) =>
+          wrap(Reflect.apply(member, target, args), String(key));
+      return member;
+    },
+  });
+}
+
 type LockKind = "collection" | "membership" | "page";
 type LockedRow = { label: string; kind: LockKind; id: string };
 
@@ -1896,6 +1934,73 @@ describe.skipIf(!POSTGRES_URL)(
     ? "Content row-lock order on PostgreSQL"
     : "Content row-lock order on PostgreSQL (skipped: set CONTENT_ROW_MUTATION_POSTGRES_URL or CONTENT_MIGRATION_POSTGRES_URL to a test database)",
   () => {
+    it(
+      "rolls back a Files remapping inside the caller's transaction after an injected delete failure",
+      async () =>
+        asOwner(async () => {
+          const seed = await seedSpaceMove();
+          const db = getDb();
+          await db
+            .update(schema.documents)
+            .set({ spaceId: seed.ids.toSpace })
+            .where(eq(schema.documents.id, seed.ids.moved));
+          await db.insert(schema.contentDatabaseBodyHydrationQueue).values({
+            id: `${seed.key}-queue`,
+            ownerEmail: OWNER,
+            sourceId: `${seed.key}-source`,
+            databaseItemId: seed.ids.movedItem,
+            documentId: seed.ids.moved,
+            sourceRowId: `${seed.key}-row`,
+            sourceTable: "diagnostic",
+          });
+          const before = await db
+            .select()
+            .from(schema.contentDatabaseItems)
+            .where(eq(schema.contentDatabaseItems.documentId, seed.ids.moved));
+          let deleted = false;
+          const reconcile = async (target: Db) => {
+            const observed = observeQueries(target, async (kind) => {
+              if (kind === "delete") {
+                deleted = true;
+                throw new Error("TEST_AFTER_WRONG_SPACE_DELETE");
+              }
+            });
+            return (
+              await import("./_content-files.js")
+            ).ensureDocumentsFilesMembership(
+              observed,
+              [seed.ids.moved, seed.ids.child],
+              STAMP,
+              OWNER,
+            );
+          };
+          const result = await Promise.allSettled([
+            db.transaction((tx) => reconcile(tx as unknown as Db)),
+          ]);
+          const after = await db
+            .select()
+            .from(schema.contentDatabaseItems)
+            .where(eq(schema.contentDatabaseItems.documentId, seed.ids.moved));
+          const queue = await db
+            .select()
+            .from(schema.contentDatabaseBodyHydrationQueue)
+            .where(
+              eq(
+                schema.contentDatabaseBodyHydrationQueue.id,
+                `${seed.key}-queue`,
+              ),
+            );
+          expect(deleted).toBe(true);
+          expect(result[0]?.status).toBe("rejected");
+          expect(
+            after,
+            "Root repair must not publish the removal without its replacement.",
+          ).toEqual(before);
+          expect(queue[0]?.databaseItemId).toBe(seed.ids.movedItem);
+        }),
+      120000,
+    );
+
     describe("lifecycle actions lock collections, then memberships, then pages, each by id", () => {
       it("guarded Trash", async () => {
         const report = await probeLockOrder(async () => {
@@ -3117,6 +3222,154 @@ describe.skipIf(!POSTGRES_URL)(
           .from(schema.contentDatabaseItems)
           .where(eq(schema.contentDatabaseItems.documentId, seed.ids.page)),
       ).toEqual([{ id: membership }]);
+    });
+
+    it("repairs a missing Files membership while syncing a removed file and permanently deleting another page", async () => {
+      const seed = await seedLocalFolderPage();
+      const db = getDb();
+      const missing = `${seed.ids.page}_missing`;
+      const removed = `${seed.ids.page}_removed`;
+      const trashed = `${seed.ids.page}_trashed`;
+      const removedMembership = seed.ids.filesItem.replace(/_m1$/, "_m0");
+      expect(compareRowIds(removedMembership, seed.ids.filesItem)).toBeLessThan(
+        0,
+      );
+      await db
+        .insert(schema.documents)
+        .values(
+          [missing, removed, trashed].map((id) =>
+            pageValues(id, null, "Folder race", { spaceId: seed.ids.space }),
+          ),
+        );
+      await db
+        .insert(schema.contentDatabaseItems)
+        .values([
+          itemValues(`${seed.ids.page}_m2`, seed.ids.files, missing, 1),
+          itemValues(removedMembership, seed.ids.files, removed, 2),
+          itemValues(`${seed.ids.page}_m9`, seed.ids.files, trashed, 3),
+        ]);
+      const file = (id: string) => `---\nid: "${id}"\n---\nFolder body.\n`;
+      const currentFiles = {
+        "page.md": file(seed.ids.page),
+        "missing.md": file(missing),
+      };
+      await asOwner(() =>
+        syncLocalFolder.run({
+          sourceId: seed.ids.source,
+          files: { ...currentFiles, "removed.md": file(removed) },
+        }),
+      );
+      await asOwner(() => deleteDocument.run({ id: trashed }));
+      const plan = await asOwner(() =>
+        planContentTrashPurge.run({
+          mode: "selection",
+          documentIds: [trashed],
+        }),
+      );
+      await db
+        .delete(schema.contentDatabaseItems)
+        .where(eq(schema.contentDatabaseItems.documentId, missing));
+      const holder = await holdRow({
+        label: "page with missing Files membership",
+        kind: "page",
+        id: missing,
+      });
+      const outcomes: Promise<unknown>[] = [];
+      let syncSettled = false;
+      let deleteSettled = false;
+      try {
+        const sync = asOwner(() =>
+          syncLocalFolder.run({
+            sourceId: seed.ids.source,
+            files: currentFiles,
+          }),
+        );
+        outcomes.push(sync);
+        void sync.then(
+          () => (syncSettled = true),
+          () => (syncSettled = true),
+        );
+        expect(await waitUntilBlockedBy(holder.pid, () => syncSettled)).toBe(
+          true,
+        );
+        const waiting = rowsOf(
+          await db.execute(
+            sql`SELECT pid FROM pg_stat_activity WHERE datname = current_database() AND ${holder.pid} = ANY(pg_blocking_pids(pid))`,
+          ),
+        );
+        expect(waiting).toHaveLength(1);
+        for (const session of waiting) {
+          const deletion = asOwner(() =>
+            permanentlyDeleteDocument.run({
+              id: trashed,
+              planId: plan.planId,
+              scopeToken: plan.scopeToken,
+            }),
+          );
+          outcomes.push(deletion);
+          void deletion.then(
+            () => (deleteSettled = true),
+            () => (deleteSettled = true),
+          );
+          expect(
+            await waitUntilBlockedBy(Number(session.pid), () => deleteSettled),
+          ).toBe(true);
+          expect(
+            await isRowLocked({
+              label: "removed file membership",
+              kind: "membership",
+              id: removedMembership,
+            }),
+          ).toBe(true);
+        }
+      } finally {
+        holder.release();
+        await holder.done;
+        const results = await Promise.allSettled(outcomes);
+        expect(results[0]?.status).toBe("fulfilled");
+        for (const result of results.slice(1)) {
+          if (result.status === "rejected") {
+            expect(result.reason).toMatchObject({
+              errorCode: "scope_changed",
+              statusCode: 409,
+            });
+          }
+        }
+      }
+      const remainingTrash = await db
+        .select({ id: schema.documents.id })
+        .from(schema.documents)
+        .where(eq(schema.documents.id, trashed));
+      if (remainingTrash.length > 0) {
+        const refreshedPlan = await asOwner(() =>
+          planContentTrashPurge.run({
+            mode: "selection",
+            documentIds: [trashed],
+          }),
+        );
+        await asOwner(() =>
+          permanentlyDeleteDocument.run({
+            id: trashed,
+            planId: refreshedPlan.planId,
+            scopeToken: refreshedPlan.scopeToken,
+          }),
+        );
+      }
+      expect(await readPage(missing)).toMatchObject({
+        content: "Folder body.\n",
+      });
+      expect(
+        await db
+          .select({ id: schema.contentDatabaseItems.id })
+          .from(schema.contentDatabaseItems)
+          .where(eq(schema.contentDatabaseItems.documentId, missing)),
+      ).toEqual([{ id: contentFilesItemId(seed.ids.files, missing) }]);
+      expect(
+        await db
+          .select({ id: schema.documents.id })
+          .from(schema.documents)
+          .where(eq(schema.documents.id, trashed)),
+      ).toEqual([]);
     });
 
     it("keeps the link another folder's sync makes while an accepted file deletion waits for the page", async () => {

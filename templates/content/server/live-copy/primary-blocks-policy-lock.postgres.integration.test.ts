@@ -50,6 +50,42 @@ vi.mock("./write.js", async (importOriginal) => {
   };
 });
 
+const builderEntries = vi.hoisted(() => new Map<string, unknown>());
+
+// A synthetic Builder model, so source attachment and hydration run offline.
+vi.mock(
+  "../../actions/_builder-cms-read-client.js",
+  async (importOriginal) => ({
+    ...(await importOriginal<
+      typeof import("../../actions/_builder-cms-read-client.js")
+    >()),
+    readBuilderCmsModelFields: vi.fn(async () => []),
+    readBuilderCmsContentEntryResult: vi.fn(
+      async (args: { entryId: string }) => {
+        const entry = builderEntries.get(args.entryId);
+        if (!entry) throw new Error("Missing synthetic Builder entry.");
+        return { state: "found", entry, providerStatus: "http_200" };
+      },
+    ),
+    readBuilderCmsContentEntries: vi.fn(async () => ({
+      state: "live",
+      entries: [],
+      fetchedAt: "2026-01-01T00:00:00.000Z",
+      message: null,
+      progress: {
+        requestedLimit: 10000,
+        pageSize: 100,
+        startOffset: 0,
+        nextOffset: 0,
+        fetchedEntryCount: 0,
+        hasMore: false,
+        partial: false,
+        readMode: "builder-api",
+      },
+    })),
+  }),
+);
+
 type Db = ReturnType<typeof import("../db/index.js").getDb>;
 let getDb: () => Db;
 let schema: typeof import("../db/schema.js");
@@ -1274,6 +1310,858 @@ describe.skipIf(!POSTGRES_URL)(
             expect(page?.content).toContain("after the write");
           else if (surface === "primary") expect(page?.content).toBe(WRITTEN);
           else expect(page?.liveBodySwitchedAt).not.toBeNull();
+        }),
+      120_000,
+    );
+
+    it(
+      "keeps the sweep conversion that a Files repair joins mid-conversion",
+      async () =>
+        runWithRequestContext({ userEmail: OWNER }, async () => {
+          const row = await switchedRowOwnedBySource({
+            switched: false,
+            source: false,
+          });
+          const db = getDb();
+          const { ensureDocumentFilesMembership } =
+            await import("../../actions/_content-files.js");
+          const { deleteSetting } = await import("@agent-native/core/settings");
+          await db
+            .delete(schema.contentDatabaseItems)
+            .where(eq(schema.contentDatabaseItems.documentId, row.id));
+          await putSetting("feature-flag:content.live-body-backfill", {
+            version: 1,
+            mode: "rules",
+            emails: [OWNER],
+            orgIds: [],
+            percentage: 0,
+            updatedAt: null,
+            updatedBy: null,
+          });
+          await deleteSetting(
+            "feature-flag-rollout-index:content.live-body-backfill",
+          );
+          // Starts the sweep's pass just before this page, whatever earlier
+          // tests left in the shared database and the sweep's state.
+          await putSetting("content-live-body-backfill-sweep", {
+            version: 2,
+            after: row.id.slice(0, -1),
+            passCompletedAt: null,
+            run: null,
+            inFlight: null,
+            held: {},
+            overHoldLimit: null,
+          });
+          onTestFinished(async () => {
+            await deleteSetting("feature-flag:content.live-body-backfill");
+            await deleteSetting("content-live-body-backfill-sweep");
+          });
+          const { runLiveBodyBackfillSweep } = await import("./backfill.js");
+          const sweep = (later = false) =>
+            runLiveBodyBackfillSweep({
+              deadlineAt: Date.now() + 120_000,
+              ...(later ? { now: Date.now() + 2 * 60 * 60 * 1000 } : {}),
+            });
+          const holder = holdRow(
+            sql`SELECT id FROM documents WHERE id = ${row.id} FOR UPDATE`,
+          );
+          let pending: Tracked | undefined;
+          let result: PromiseSettledResult<unknown>[] = [];
+          try {
+            pending = track(sweep());
+            await sessionBlockedBy(await holder.pid, pending);
+            await ensureDocumentFilesMembership(db, row.id);
+          } finally {
+            holder.release();
+            await holder.done;
+            result = await Promise.allSettled(pending ? [pending.promise] : []);
+          }
+          const page = async () =>
+            firstRow(
+              await db
+                .select()
+                .from(schema.documents)
+                .where(eq(schema.documents.id, row.id)),
+            );
+          const first = await page();
+          const retry = await Promise.allSettled([sweep(true)]);
+          const after = await page();
+          expect(failures(result)).toEqual([]);
+          expect(result[0]).toMatchObject({
+            status: "fulfilled",
+            value: { status: "ran", failed: [] },
+          });
+          expect(retry[0]?.status).toBe("fulfilled");
+          expect(first?.liveBodySwitchedAt).not.toBeNull();
+          expect(after).toMatchObject({
+            content: "The page's body before the write.",
+            liveBodySwitchedAt: first?.liveBodySwitchedAt,
+          });
+        }),
+      120_000,
+    );
+
+    it.each([
+      "source-lock-first",
+      "source-committed",
+      "repair-committed",
+      "repair-uncommitted",
+    ])(
+      "keeps the page's text when a Files repair and a source attachment meet with %s",
+      async (schedule) =>
+        runWithRequestContext({ userEmail: OWNER }, async () => {
+          const row = await switchedRowOwnedBySource({
+            source: false,
+            content: "",
+          });
+          const db = getDb();
+          await db
+            .delete(schema.contentDatabaseItems)
+            .where(eq(schema.contentDatabaseItems.documentId, row.id));
+          const { ensureDocumentFilesMembership } =
+            await import("../../actions/_content-files.js");
+          const attach = (
+            await import("../../actions/attach-content-database-source.js")
+          ).default;
+          const model = `model-${row.id}`;
+          const runAttach = () =>
+            attach.run(
+              {
+                databaseId: row.databaseId,
+                sourceType: "builder-cms",
+                sourceTable: model,
+                sourceName: "Synthetic source",
+                limit: 1,
+              },
+              { caller: "mcp", userEmail: OWNER },
+            );
+          let attached: PromiseSettledResult<unknown>[] = [];
+          if (schedule === "repair-committed") {
+            await ensureDocumentFilesMembership(db, row.id);
+            attached = await Promise.allSettled([runAttach()]);
+          } else if (schedule === "source-committed") {
+            attached = await Promise.allSettled([runAttach()]);
+            await ensureDocumentFilesMembership(db, row.id);
+          } else if (schedule === "source-lock-first") {
+            const holder = holdRow(
+              sql`LOCK TABLE content_database_sources IN SHARE MODE`,
+            );
+            let pending: Tracked | undefined;
+            try {
+              pending = track(runAttach());
+              await sessionBlockedBy(await holder.pid, pending);
+              await ensureDocumentFilesMembership(db, row.id);
+            } finally {
+              holder.release();
+              await holder.done;
+              attached = await Promise.allSettled(
+                pending ? [pending.promise] : [],
+              );
+            }
+          } else {
+            let release = () => {};
+            let ready = () => {};
+            const held = new Promise<void>((resolve) => {
+              release = resolve;
+            });
+            const started = new Promise<void>((resolve) => {
+              ready = resolve;
+            });
+            const repair = db.transaction(async (tx) => {
+              await ensureDocumentFilesMembership(tx as unknown as Db, row.id);
+              ready();
+              await held;
+            });
+            try {
+              await Promise.race([
+                started,
+                repair.then(() => {
+                  throw new Error("Repair ended before its latch.");
+                }),
+              ]);
+              attached = await Promise.allSettled([runAttach()]);
+            } finally {
+              release();
+              await repair;
+            }
+          }
+          const sources = await db
+            .select()
+            .from(schema.contentDatabaseSources)
+            .where(
+              eq(schema.contentDatabaseSources.databaseId, row.databaseId),
+            );
+          const memberships = await db
+            .select()
+            .from(schema.contentDatabaseItems)
+            .where(eq(schema.contentDatabaseItems.documentId, row.id));
+          const source = firstRow(sources);
+          const member = firstRow(memberships);
+          const before = await storedBody(row);
+          let hydrated: PromiseSettledResult<unknown>[] = [];
+          let queue: Array<{ attempts: number }> = [];
+          const writerRefusals: unknown[] = [];
+          if (source && member) {
+            const entry = {
+              id: `entry-${row.id}`,
+              model,
+              title: "Synthetic source entry",
+              urlPath: "/synthetic",
+              updatedAt: LONG_AGO,
+              sourceValues: {
+                "data.title": "Synthetic source entry",
+                lastUpdated: LONG_AGO,
+              },
+              rawEntry: {
+                id: `entry-${row.id}`,
+                model,
+                lastUpdated: LONG_AGO,
+                data: {
+                  blocks: [
+                    {
+                      "@type": "@builder.io/sdk:Element",
+                      "@version": 2,
+                      id: `source-text-${row.id}`,
+                      component: {
+                        name: "Text",
+                        options: { text: "<p>Source replacement body.</p>" },
+                      },
+                    },
+                  ],
+                },
+              },
+            };
+            builderEntries.set(entry.id, entry);
+            await db.insert(schema.contentDatabaseSourceRows).values({
+              id: `row-${row.id}`,
+              ownerEmail: OWNER,
+              sourceId: source.id,
+              databaseItemId: member.id,
+              documentId: row.id,
+              sourceRowId: entry.id,
+              sourceQualifiedId: `builder-cms://${model}/${entry.id}`,
+              sourceDisplayKey: entry.title,
+              sourceValuesJson: JSON.stringify(entry.sourceValues),
+              provenance: "Synthetic source-admission fixture",
+            });
+            await db.insert(schema.contentDatabaseBodyHydrationQueue).values({
+              id: `queue-${row.id}`,
+              ownerEmail: OWNER,
+              sourceId: source.id,
+              databaseItemId: member.id,
+              documentId: row.id,
+              sourceRowId: entry.id,
+              sourceTable: model,
+              sourceEntryJson: JSON.stringify(entry),
+              priority: 0,
+              attempts: 0,
+            });
+            const processHydration = (
+              await import("../../actions/process-builder-body-hydration.js")
+            ).default;
+            const legacy = await import("../lib/document-body-revision.js");
+            const original = legacy.lockLegacyBodyWrites;
+            const spy = vi
+              .spyOn(legacy, "lockLegacyBodyWrites")
+              .mockImplementation(async (...args) => {
+                try {
+                  return await original(...args);
+                } catch (error) {
+                  writerRefusals.push({
+                    code: failureCode(error),
+                    operation: args[2].operation,
+                  });
+                  throw error;
+                }
+              });
+            try {
+              hydrated = await Promise.allSettled([
+                processHydration.run(
+                  { sourceId: source.id, documentId: row.id, limit: 1 },
+                  ctx,
+                ),
+              ]);
+            } finally {
+              spy.mockRestore();
+            }
+            queue = await db
+              .select()
+              .from(schema.contentDatabaseBodyHydrationQueue)
+              .where(
+                eq(schema.contentDatabaseBodyHydrationQueue.documentId, row.id),
+              );
+          }
+          const page = firstRow(
+            await db
+              .select()
+              .from(schema.documents)
+              .where(eq(schema.documents.id, row.id)),
+          );
+          const { contentLiveCopy } = await import("./binding.js");
+          const { readLiveCopy } = await import("@agent-native/core/collab");
+          // The page's text is kept in every schedule.
+          expect(page?.liveBodySwitchedAt).toEqual(expect.any(String));
+          expect(page?.content).toBe(before);
+          expect(page?.content).toBe("<empty-block/>");
+          expect(await readLiveCopy(contentLiveCopy, row.id)).toMatchObject({
+            kind: "live",
+            text: before,
+          });
+          if (schedule === "repair-committed") {
+            expect(failures(attached)).toEqual([
+              "LIVE_BODY_WRITER_UNSUPPORTED",
+            ]);
+            expect(sources).toEqual([]);
+            return;
+          }
+          // Otherwise the repair admits the switched page into a collection
+          // with a source. The source's body job is then refused by the
+          // writer fence and stays queued; nothing is overwritten.
+          expect(failures(attached)).toEqual([]);
+          expect(sources).toHaveLength(1);
+          expect(memberships).toHaveLength(1);
+          expect(writerRefusals).toEqual([
+            {
+              code: "LIVE_BODY_WRITER_UNSUPPORTED",
+              operation: "Builder body hydration",
+            },
+          ]);
+          expect(hydrated).toMatchObject([
+            {
+              status: "fulfilled",
+              value: { processed: 1, succeeded: 0, failed: 1, remaining: 1 },
+            },
+          ]);
+          expect(queue).toMatchObject([{ attempts: 1 }]);
+        }),
+      120_000,
+    );
+
+    it("allows the supported switch action on an existing page missing its Files alias", async () =>
+      runWithRequestContext({ userEmail: OWNER }, async () => {
+        const row = await switchedRowOwnedBySource({
+          switched: false,
+          source: false,
+        });
+        await getDb()
+          .delete(schema.contentDatabaseItems)
+          .where(eq(schema.contentDatabaseItems.documentId, row.id));
+        const action = (await import("../../actions/set-live-body-switch.js"))
+          .default;
+        await expect(
+          action.run(
+            { id: row.id, switched: true },
+            { caller: "frontend", userEmail: OWNER },
+          ),
+        ).resolves.toMatchObject({ writePath: "live_copy" });
+        expect(
+          await getDb()
+            .select()
+            .from(schema.contentDatabaseItems)
+            .where(eq(schema.contentDatabaseItems.documentId, row.id)),
+        ).toEqual([]);
+      }));
+
+    it.each(
+      ["body", "uncommitted-membership", "committed-membership"].flatMap(
+        (first) =>
+          [false, true].flatMap((storedIdentity) =>
+            ["paragraph", "video-table", "existing-video-table"].map(
+              (shape) => ({
+                first,
+                storedIdentity,
+                shape,
+              }),
+            ),
+          ),
+      ),
+    )(
+      "preserves Files outcomes with $first first and stored identity $storedIdentity for $shape",
+      async ({ first, storedIdentity, shape }) =>
+        runWithRequestContext({ userEmail: OWNER }, async () => {
+          const { canonicalizeNfm, nfmToDoc } =
+            await import("../../shared/nfm.js");
+          const rich = shape !== "paragraph";
+          const richExisted = shape === "existing-video-table";
+          const videoId = `video-files-${crypto.randomUUID()}`;
+          const videoSource = "https://example.com/files-outcome.mp4";
+          const richBody = (paragraph: string) =>
+            canonicalizeNfm(
+              [
+                paragraph,
+                `<video src="${videoSource}" id="${videoId}">Synthetic video</video>`,
+                "",
+                "| Item | State |",
+                "| --- | --- |",
+                "| Alpha | Ready |",
+                "| Beta | Blocked |",
+              ].join("\n"),
+            );
+          const row = await switchedRowOwnedBySource({
+            source: false,
+            ...(richExisted
+              ? { content: richBody("The page's body before the write.") }
+              : {}),
+          });
+          const db = getDb();
+          const { ensureDocumentFilesMembership } =
+            await import("../../actions/_content-files.js");
+          const { persistBlocksFieldIdentity, readBlocksFieldIdentity } =
+            await import("../../actions/_blocks-field-identity.js");
+          const { editContentLiveCopy } = await import("./write.js");
+          const { contentLiveCopy, CONTENT_LIVE_COPY_EDITS } =
+            await import("./binding.js");
+          const { readLiveCopy } = await import("@agent-native/core/collab");
+          const { commentAnchorHoldsOn, commentAnchorText } =
+            await import("../../shared/comment-reanchor.js");
+          const { markdownSuggestionOperationsForFindReplace } =
+            await import("../../shared/suggestion-diff.js");
+          const getDocument = (await import("../../actions/get-document.js"))
+            .default;
+          const createSuggestion = (
+            await import("@agent-native/core/review/suggestions/actions/create-resource-suggestion")
+          ).default;
+          const listSuggestions = (
+            await import("@agent-native/core/review/suggestions/actions/list-resource-suggestions")
+          ).default;
+          const decideSuggestion = (
+            await import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion")
+          ).default;
+          const { CONTENT_DOCUMENT_SUGGESTION_ADAPTER } =
+            await import("../lib/suggested-edits.js");
+          const { nfmCommentAnchorBlocks } =
+            await import("../../shared/comment-block-anchor.js");
+          const addComment = (await import("../../actions/add-comment.js"))
+            .default;
+          const listComments = (await import("../../actions/list-comments.js"))
+            .default;
+          const before = await storedBody(row);
+          if (storedIdentity) {
+            await persistBlocksFieldIdentity({
+              db,
+              ownerEmail: OWNER,
+              documentId: row.id,
+              propertyId: row.propertyId,
+              previousMarkdown: before,
+              markdown: before,
+              now: LONG_AGO,
+            });
+          }
+          const pageBefore = firstRow(
+            await db
+              .select()
+              .from(schema.documents)
+              .where(eq(schema.documents.id, row.id)),
+          );
+          if (!pageBefore) throw new Error("Fixture page is missing.");
+          const document = await getDocument.run({ id: row.id }, ctx);
+          const operations = markdownSuggestionOperationsForFindReplace({
+            before: document.content,
+            find: "before",
+            replace: "after",
+            start: document.content.indexOf("before"),
+          });
+          expect(operations).toHaveLength(1);
+          const made = await createSuggestion.run(
+            {
+              resourceType: "document",
+              resourceId: row.id,
+              adapterKind: CONTENT_DOCUMENT_SUGGESTION_ADAPTER,
+              baseRevision: document.revision,
+              summary: "Change before to after",
+              idempotencyKey: `files-outcome-${row.id}`,
+              operations,
+            },
+            ctx,
+          );
+          const quote = "page's body";
+          const textBefore = commentAnchorText(before);
+          const commentId = `files-comment-${row.id}`;
+          await db.insert(schema.documentComments).values({
+            id: commentId,
+            ownerEmail: OWNER,
+            documentId: row.id,
+            threadId: `thread-${commentId}`,
+            content: "Check this wording.",
+            quotedText: quote,
+            anchorPrefix: textBefore.slice(0, textBefore.indexOf(quote)),
+            anchorSuffix: textBefore.slice(
+              textBefore.indexOf(quote) + quote.length,
+            ),
+            anchorStartOffset: textBefore.indexOf(quote),
+            authorEmail: OWNER,
+            createdAt: LONG_AGO,
+            updatedAt: LONG_AGO,
+          });
+          let videoThreadId: string | null = null;
+          const createVideoThread = async () => {
+            const created = await addComment.run(
+              {
+                documentId: row.id,
+                content: "Trim this video's intro.",
+                blockId: videoId,
+                idempotencyKey: `files-video-comment-${row.id}`,
+              },
+              { caller: "mcp", userEmail: OWNER },
+            );
+            expect(
+              firstRow(
+                await db
+                  .select()
+                  .from(schema.documentComments)
+                  .where(eq(schema.documentComments.id, created.id)),
+              ),
+            ).toMatchObject({
+              id: created.id,
+              threadId: created.id,
+              blockId: videoId,
+              blockType: "video",
+              quotedText: null,
+            });
+            return created.id;
+          };
+          if (richExisted) videoThreadId = await createVideoThread();
+          const initialField = await db
+            .select()
+            .from(schema.documentBlockFields)
+            .where(eq(schema.documentBlockFields.documentId, row.id));
+          expect(initialField.length > 0).toBe(storedIdentity);
+          await db
+            .delete(schema.contentDatabaseItems)
+            .where(eq(schema.contentDatabaseItems.documentId, row.id));
+          const written =
+            rich && !richExisted
+              ? canonicalizeNfm(
+                  [
+                    "Prefix added.",
+                    before,
+                    `<video src="${videoSource}" id="${videoId}">Synthetic video</video>`,
+                    "",
+                    "| Item | State |",
+                    "| --- | --- |",
+                    "| Alpha | Ready |",
+                    "| Beta | Blocked |",
+                    "",
+                    "New tail.",
+                  ].join("\n"),
+                )
+              : `Prefix added.\n${before}\nNew tail.`;
+          const richSnapshot = (markdown: string) => {
+            const doc = nfmToDoc(markdown);
+            const video = firstRow(
+              doc.content.filter((node) => node.type === "video"),
+            );
+            const table = firstRow(
+              doc.content.filter((node) => node.type === "table"),
+            );
+            if (!video || !table)
+              throw new Error("Rich body lost its video or table.");
+            expect(
+              doc.content.filter((node) => node.type === "video"),
+            ).toHaveLength(1);
+            expect(
+              doc.content.filter((node) => node.type === "table"),
+            ).toHaveLength(1);
+            expect(video.attrs).toMatchObject({
+              src: videoSource,
+              blockId: videoId,
+            });
+            const textOf = (
+              node: import("../../shared/nfm.js").PMNode,
+            ): string => node.text ?? node.content?.map(textOf).join("") ?? "";
+            const cells = (table.content ?? []).map((tableRow) =>
+              (tableRow.content ?? []).map(textOf),
+            );
+            expect(
+              (table.content ?? []).map((tableRow) =>
+                (tableRow.content ?? []).map((cell) => cell.type),
+              ),
+            ).toEqual([
+              ["tableHeader", "tableHeader"],
+              ["tableCell", "tableCell"],
+              ["tableCell", "tableCell"],
+            ]);
+            expect(cells).toEqual([
+              ["Item", "State"],
+              ["Alpha", "Ready"],
+              ["Beta", "Blocked"],
+            ]);
+            expect(nfmCommentAnchorBlocks(doc).get(videoId)).toEqual({
+              blockType: "video",
+              saved: true,
+              shared: false,
+            });
+            return { video, table, cells };
+          };
+          const originalRich = richExisted ? richSnapshot(before) : null;
+          const write = () =>
+            editContentLiveCopy(row.id, {
+              cause: { ctx, operation: "files-outcome-write" },
+              edit: CONTENT_LIVE_COPY_EDITS.replaceBody,
+              input: { expected: before, content: written },
+            });
+          if (first === "body") {
+            const holder = holdRow(
+              sql`SELECT doc_id FROM _collab_docs WHERE doc_id = ${row.id} FOR UPDATE`,
+            );
+            let body: Tracked | undefined;
+            try {
+              body = track(write());
+              await sessionBlockedBy(await holder.pid, body);
+              await ensureDocumentFilesMembership(db, row.id);
+            } finally {
+              holder.release();
+              expect(
+                failures(
+                  await Promise.allSettled([
+                    holder.done,
+                    ...(body ? [body.promise] : []),
+                  ]),
+                ),
+              ).toEqual([]);
+            }
+          } else if (first === "uncommitted-membership") {
+            let release = () => {};
+            const released = new Promise<void>((resolve) => {
+              release = resolve;
+            });
+            let ready = () => {};
+            const readyPromise = new Promise<void>((resolve) => {
+              ready = resolve;
+            });
+            const admission = db.transaction(async (transaction) => {
+              await ensureDocumentFilesMembership(
+                transaction as unknown as Db,
+                row.id,
+              );
+              ready();
+              await released;
+            });
+            try {
+              await Promise.race([
+                readyPromise,
+                admission.then(() => {
+                  throw new Error("Admission ended before its latch.");
+                }),
+              ]);
+              await write();
+            } finally {
+              release();
+              await admission;
+            }
+          } else {
+            await db.transaction(async (transaction) =>
+              ensureDocumentFilesMembership(
+                transaction as unknown as Db,
+                row.id,
+              ),
+            );
+            await expect(
+              db.transaction(async (transaction) =>
+                ensureDocumentFilesMembership(
+                  transaction as unknown as Db,
+                  row.id,
+                ),
+              ),
+            ).resolves.toEqual({ inserted: 0, removed: 0 });
+            await write();
+          }
+          const pageAfter = firstRow(
+            await db
+              .select()
+              .from(schema.documents)
+              .where(eq(schema.documents.id, row.id)),
+          );
+          expect(pageAfter).toMatchObject({
+            content: written,
+            bodyRevision: pageBefore.bodyRevision + 1,
+          });
+          expect(await readLiveCopy(contentLiveCopy, row.id)).toMatchObject({
+            kind: "live",
+            text: written,
+          });
+          const history = await db
+            .select()
+            .from(schema.documentVersions)
+            .where(eq(schema.documentVersions.documentId, row.id));
+          expect(history.map((version) => version.content)).toContain(before);
+          expect(history.map((version) => version.content)).toContain(written);
+          const alias = await readBlocksFieldIdentity({
+            documentId: row.id,
+            propertyId: row.propertyId,
+            markdown: written,
+          });
+          expect(alias.identityStatus).toBe(
+            first === "committed-membership"
+              ? "materialized"
+              : storedIdentity
+                ? "stale"
+                : "legacy",
+          );
+          expect(
+            await readBlocksFieldIdentity({
+              documentId: row.id,
+              propertyId: row.propertyId,
+              markdown: written,
+            }),
+          ).toEqual(alias);
+          const readAction = await getDocument.run(
+            { id: row.id, databaseId: row.databaseId },
+            ctx,
+          );
+          const exposedProperty = readAction.properties.find(
+            (property) => property.definition.id === row.propertyId,
+          );
+          expect(exposedProperty?.blocksField).toEqual(alias);
+          const membership = firstRow(
+            await db
+              .select()
+              .from(schema.contentDatabaseItems)
+              .where(eq(schema.contentDatabaseItems.documentId, row.id)),
+          );
+          if (!membership) throw new Error("Files membership is missing.");
+          const blockTarget = {
+            authorityScope: { kind: "personal" as const, id: OWNER },
+            spaceId: `space-${row.id}`,
+            databaseId: row.databaseId,
+            databaseDocumentId: `database-page-${row.id}`,
+            itemId: membership.id,
+            rowDocumentId: row.id,
+            propertyId: row.propertyId,
+          };
+          const listBlocks = (
+            await import("../../actions/list-content-database-blocks.js")
+          ).default;
+          await expect(
+            listBlocks.run({ target: blockTarget, limit: 50 }, ctx),
+          ).rejects.toMatchObject({
+            errorCode: "SYSTEM_DATABASE_UNSUPPORTED",
+            statusCode: 400,
+          });
+          let firstRich: ReturnType<typeof richSnapshot> | null = null;
+          if (rich) {
+            firstRich = richSnapshot(await storedBody(row));
+            if (richExisted) expect(firstRich).toEqual(originalRich);
+            const live = await readLiveCopy(contentLiveCopy, row.id);
+            if (live.kind !== "live")
+              throw new Error("Rich live copy is absent.");
+            richSnapshot(live.text);
+            if (videoThreadId === null)
+              videoThreadId = await createVideoThread();
+          }
+          const followup = `${written}\nFollow-up saved.`;
+          await setProperty.run(
+            {
+              documentId: row.id,
+              databaseId: row.databaseId,
+              propertyId: row.propertyId,
+              value: followup,
+              // An outside write to the main field sends the page's revision.
+              baseRevision: readAction.revision,
+            },
+            ctx,
+          );
+          expect(await storedBody(row)).toBe(followup);
+          expect(await readLiveCopy(contentLiveCopy, row.id)).toMatchObject({
+            kind: "live",
+            text: followup,
+          });
+          if (rich) richSnapshot(followup);
+          const nextAlias = await readBlocksFieldIdentity({
+            documentId: row.id,
+            propertyId: row.propertyId,
+            markdown: followup,
+          });
+          expect(nextAlias.identityStatus).toBe("materialized");
+          expect(nextAlias.revision).toBeGreaterThan(alias.revision);
+          const followupPage = firstRow(
+            await db
+              .select()
+              .from(schema.documents)
+              .where(eq(schema.documents.id, row.id)),
+          );
+          expect(followupPage?.bodyRevision).toBe(pageBefore.bodyRevision + 2);
+          const storedField = firstRow(
+            await db
+              .select()
+              .from(schema.documentBlockFields)
+              .where(eq(schema.documentBlockFields.documentId, row.id)),
+          );
+          expect(storedField?.revision).toBe(nextAlias.revision);
+          const anchor = firstRow(
+            await db
+              .select()
+              .from(schema.documentComments)
+              .where(eq(schema.documentComments.id, commentId)),
+          );
+          if (!anchor) throw new Error("Anchored comment disappeared.");
+          expect(
+            commentAnchorHoldsOn(
+              {
+                quotedText: anchor.quotedText ?? "",
+                prefix: anchor.anchorPrefix,
+                suffix: anchor.anchorSuffix,
+                startOffset: anchor.anchorStartOffset,
+              },
+              commentAnchorText(followup),
+            ),
+          ).toBe(true);
+          const pending = (
+            await listSuggestions.run(
+              { resourceType: "document", resourceId: row.id },
+              ctx,
+            )
+          ).suggestions;
+          const suggestion = pending.find(
+            (candidate) => candidate.id === made.id,
+          );
+          if (!suggestion) throw new Error("Tracked suggestion disappeared.");
+          expect(suggestion.status).toBe("pending");
+          const decision = await decideSuggestion.run(
+            {
+              id: suggestion.id,
+              decision: "accepted",
+              idempotencyKey: `accept-${row.id}`,
+              observedBase: suggestion.baseRevision,
+              observedRevision: suggestion.revision,
+            },
+            ctx,
+          );
+          expect(decision.suggestion.status).toBe("accepted");
+          const accepted = followup.replace("before", "after");
+          expect(await storedBody(row)).toBe(accepted);
+          expect(await readLiveCopy(contentLiveCopy, row.id)).toMatchObject({
+            kind: "live",
+            text: accepted,
+          });
+          let finalRich: ReturnType<typeof richSnapshot> | null = null;
+          if (rich) {
+            finalRich = richSnapshot(await storedBody(row));
+            const live = await readLiveCopy(contentLiveCopy, row.id);
+            if (live.kind !== "live")
+              throw new Error("Rich live copy disappeared.");
+            richSnapshot(live.text);
+            expect(finalRich).toEqual(firstRich);
+            expect(
+              (await listComments.run({ documentId: row.id }, ctx)).comments,
+            ).toEqual(
+              expect.arrayContaining([
+                expect.objectContaining({
+                  id: videoThreadId,
+                  block_id: videoId,
+                  block_type: "video",
+                  quoted_text: null,
+                }),
+              ]),
+            );
+          }
+          const afterHistory = await db
+            .select()
+            .from(schema.documentVersions)
+            .where(eq(schema.documentVersions.documentId, row.id));
+          expect(afterHistory.map((version) => version.content)).toContain(
+            followup,
+          );
         }),
       120_000,
     );
