@@ -262,6 +262,24 @@ function buildEventDedupKey(incoming: IncomingMessage): string {
   return `${incoming.platform}:${incoming.externalThreadId}:${eventReference}`;
 }
 
+function threadDataHasMessage(
+  threadData: string | null | undefined,
+  messageId: string,
+): boolean {
+  if (!threadData) return false;
+  try {
+    const repo = JSON.parse(threadData) as { messages?: unknown };
+    return (
+      Array.isArray(repo.messages) &&
+      repo.messages.some(
+        (message) => (message as { id?: unknown } | null)?.id === messageId,
+      )
+    );
+  } catch {
+    return false;
+  }
+}
+
 function buildDeliveryHistoryMessageIds(incoming: IncomingMessage): {
   userMessageId: string;
   assistantMessageId: string;
@@ -1114,7 +1132,17 @@ async function processIncomingMessage(
       : providerContext + incoming.text;
 
   const messages: EngineMessage[] = [...existingMessages];
-  if (campaign && campaign.row.chunkCount > 1) {
+  // A reclaimed chunk counts as a later chunk even when the earlier one died
+  // before saving anything, so continue only from history that holds this
+  // request. Otherwise the model gets no question and may answer another one.
+  if (
+    campaign &&
+    campaign.row.chunkCount > 1 &&
+    threadDataHasMessage(
+      thread?.threadData,
+      buildDeliveryHistoryMessageIds(incoming).userMessageId,
+    )
+  ) {
     await appendDurableContinuationContext(
       messages,
       checkpointContinuationReason(campaign.row.checkpoint),

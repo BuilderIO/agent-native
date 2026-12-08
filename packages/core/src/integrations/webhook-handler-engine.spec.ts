@@ -2317,6 +2317,18 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("resumes the same campaign turn and closes one native progress surface", async () => {
+    // An earlier chunk reached its boundary and saved the request to history.
+    getThreadMock.mockResolvedValueOnce({
+      threadData: JSON.stringify({
+        messages: [
+          {
+            id: "integration-fake:thread-qa:1001-user",
+            role: "user",
+            content: [{ type: "text", text: "hello from slack" }],
+          },
+        ],
+      }),
+    });
     claimIntegrationCampaignMock.mockResolvedValueOnce({
       kind: "claimed",
       campaign: {
@@ -2380,6 +2392,52 @@ describe("integration webhook handler engine resolution", () => {
       expect.any(Function),
       expect.any(Function),
       expect.objectContaining({ turnId: "integration-turn-task-campaign" }),
+    );
+  });
+
+  it("sends the request again when a reclaimed chunk finds no saved history for it", async () => {
+    // The first chunk died before its boundary, so it saved nothing and the
+    // reclaim counted a second chunk. Without the request, the model has no
+    // question to continue and can answer something else entirely.
+    getThreadMock.mockResolvedValueOnce({ threadData: "{}" });
+    claimIntegrationCampaignMock.mockResolvedValueOnce({
+      kind: "claimed",
+      campaign: {
+        id: "campaign-reclaimed",
+        integrationTaskId: "task-reclaimed",
+        threadId: "thread-qa",
+        turnId: "integration-turn-task-reclaimed",
+        status: "processing",
+        chunkCount: 2,
+        progressRef: null,
+        checkpoint: null,
+      },
+    });
+    const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
+    let modelMessages: Array<{ role: string; content: unknown }> = [];
+    runAgentLoopMock.mockImplementationOnce(async ({ messages, send }) => {
+      modelMessages = structuredClone(messages);
+      send({ type: "text", text: "Answer to the request" });
+    });
+
+    const result = await processIntegrationTask(
+      pendingTask({ id: "task-reclaimed" }),
+      {
+        adapter: createAdapter(sendResponse),
+        systemPrompt: "system",
+        actions: {},
+        model: "claude-sonnet-4-6",
+        apiKey: "",
+        ownerEmail: "dispatch+qa@integration.local",
+      },
+      { enabled: true, continuationInvocation: true },
+    );
+
+    expect(result).toEqual({ status: "completed" });
+    expect(appendDurableContinuationContextMock).not.toHaveBeenCalled();
+    expect(modelMessages.at(-1)?.role).toBe("user");
+    expect(JSON.stringify(modelMessages.at(-1)?.content)).toContain(
+      "hello from slack",
     );
   });
 
