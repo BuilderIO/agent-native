@@ -1,3 +1,6 @@
+import { fileURLToPath } from "node:url";
+
+import { build } from "vite";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const getAppConfigMock = vi.fn();
@@ -114,5 +117,30 @@ describe("closeLaunchDarklyClient", () => {
     });
     await getLaunchDarklyClient();
     expect(initMock).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("LaunchDarkly SSR bundle", () => {
+  it("bundles the installed optional SDK into server output", async () => {
+    const entry = fileURLToPath(new URL("./client.ts", import.meta.url));
+    const result = await build({
+      configFile: false,
+      root: process.cwd(),
+      ssr: { noExternal: true, external: [] },
+      build: { ssr: entry, write: false, minify: false },
+    });
+    const outputs = Array.isArray(result)
+      ? result.flatMap((item) => item.output ?? [])
+      : (result.output ?? []);
+
+    expect(
+      outputs.some(
+        (output) =>
+          output.type === "chunk" &&
+          Object.keys(output.modules).some((moduleId) =>
+            moduleId.includes("/@launchdarkly/node-server-sdk/"),
+          ),
+      ),
+    ).toBe(true);
   });
 });
