@@ -1,3 +1,5 @@
+import { describe, expect, it } from "vitest";
+
 import { calculateCost } from "./store.js";
 
 describe("Claude Sonnet 5.5 pricing", () => {
