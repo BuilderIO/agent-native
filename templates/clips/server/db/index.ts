@@ -76,6 +76,11 @@ registerShareableResource({
     }),
   getDb,
   ownerAccessIgnoresOrg: true,
+  accessRequests: true,
+  availability: {
+    columns: ["trashedAt"],
+    isAvailable: (recording) => !recording.trashedAt,
+  },
 });
 registerHostAccessResolver("recording", contentDocReaderRole, {
   includeSignedOut: true,
