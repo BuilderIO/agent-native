@@ -68,7 +68,7 @@ vi.mock("@agent-native/core/client/hooks", () => {
       data:
         name === "get-design"
           ? mocks.metadata.current
-          : name === "get-design-access-status"
+          : name === "get-resource-access-status"
             ? mocks.access.current.data
             : undefined,
       error: null,
@@ -76,7 +76,7 @@ vi.mock("@agent-native/core/client/hooks", () => {
       isLoading: false,
       isFetching: false,
       dataUpdatedAt:
-        name === "get-design-access-status"
+        name === "get-resource-access-status"
           ? mocks.access.current.updatedAt
           : 1,
       status: "success",

@@ -1,0 +1,229 @@
+// @vitest-environment happy-dom
+// oracle-change(templates/design/app/components/DesignAccessState.spec.tsx): Design's own access screen is gone; these tests cover the shared screen that replaces it.
+// oracle-change(templates/design/actions/request-design-access.test.ts): Design's own request action is gone; requests go through the framework's request-resource-access, covered by Core's tests.
+// oracle-change(templates/design/actions/get-design-access-status.test.ts): Design's own status action is gone; the framework's get-resource-access-status answers instead, covered by Core's tests.
+
+import { act } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { MemoryRouter } from "react-router";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import enUS from "../i18n/en-US";
+
+const mocks = vi.hoisted(() => ({
+  gateStatus: undefined as
+    | undefined
+    | { state: string; role?: string; canRequest?: boolean },
+  gateError: false,
+  onAccessGranted: undefined as undefined | (() => void),
+  gateRefetch: vi.fn(),
+  requestAccess: vi.fn(),
+  gateTargets: [] as string[],
+}));
+
+vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/client/i18n")>()),
+  useT: () => (key: string) => {
+    const text = key
+      .split(".")
+      .reduce<unknown>(
+        (node, part) => (node as Record<string, unknown> | undefined)?.[part],
+        enUS,
+      );
+    return typeof text === "string" ? text : key;
+  },
+}));
+
+vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/client/hooks")>()),
+  useSession: () => ({
+    session: { email: "viewer@example.com" },
+    isLoading: false,
+    status: "authenticated",
+    error: null,
+    retry: () => {},
+  }),
+  signOut: vi.fn(),
+}));
+
+vi.mock("@agent-native/core/client/sharing", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/core/client/sharing")
+  >()),
+  useResourceAccessGate: (options: {
+    resourceType: string;
+    resourceId: string;
+    onAccessGranted?: () => void;
+  }) => {
+    mocks.gateTargets.push(`${options.resourceType}:${options.resourceId}`);
+    mocks.onAccessGranted = options.onAccessGranted;
+    return {
+      status: mocks.gateStatus,
+      isLoading: !mocks.gateStatus && !mocks.gateError,
+      isError: mocks.gateError,
+      refetch: mocks.gateRefetch,
+      requestAccess: mocks.requestAccess,
+      isRequesting: false,
+      requestError: null,
+    };
+  },
+}));
+
+import { DesignAccessScreen } from "./DesignAccessScreen";
+
+describe("DesignAccessScreen", () => {
+  let container: HTMLDivElement;
+  let root: Root;
+  let onReload: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+    mocks.gateStatus = undefined;
+    mocks.gateError = false;
+    mocks.onAccessGranted = undefined;
+    mocks.gateRefetch.mockReset();
+    mocks.requestAccess.mockReset();
+    mocks.gateTargets = [];
+    onReload = vi.fn();
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    root = createRoot(container);
+  });
+
+  afterEach(() => {
+    act(() => root.unmount());
+    container.remove();
+    vi.unstubAllGlobals();
+  });
+
+  function mount(props: { reloading?: boolean; landmark?: boolean } = {}) {
+    act(() =>
+      root.render(
+        <MemoryRouter>
+          <DesignAccessScreen
+            designId="design-1"
+            onReload={onReload}
+            loading={<p data-testid="loading">loading</p>}
+            {...props}
+          />
+        </MemoryRouter>,
+      ),
+    );
+  }
+
+  function screen() {
+    return {
+      state:
+        container
+          .querySelector("[data-access-state]")
+          ?.getAttribute("data-access-state") ?? null,
+      heading: container.querySelector("h1")?.textContent ?? null,
+      buttons: [...container.querySelectorAll("button")].map(
+        (button) => button.textContent,
+      ),
+      links: [...container.querySelectorAll("a")].map((link) => ({
+        text: link.textContent,
+        href: link.getAttribute("href"),
+      })),
+      loading: container.querySelector("[data-testid=loading]") !== null,
+      main: container.querySelectorAll("main").length,
+    };
+  }
+
+  it("waits for the access status before saying anything", () => {
+    mount();
+    expect(screen()).toMatchObject({ state: null, loading: true });
+    expect(mocks.gateTargets).toContain("design:design-1");
+  });
+
+  it("asks a signed-out visitor to sign in to request access, as the page's main landmark in Present", () => {
+    mocks.gateStatus = { state: "signed-out" };
+    mount({ landmark: true });
+    expect(screen()).toMatchObject({ state: "signed-out", main: 1 });
+    expect(container.querySelector("input")).toBeNull();
+  });
+
+  it("leaves the landmark to the editor's layout", () => {
+    mocks.gateStatus = { state: "signed-out" };
+    mount();
+    expect(screen()).toMatchObject({ state: "signed-out", main: 0 });
+  });
+
+  it("offers Request access to a signed-in viewer without access", () => {
+    mocks.gateStatus = { state: "denied", canRequest: true };
+    mount();
+    expect(screen()).toMatchObject({
+      state: "denied",
+      heading: enUS.designEditor.noAccessTitle,
+    });
+    expect(screen().buttons).toContain("agentChat.accessGate.requestAccess");
+    expect(container.textContent).toContain("agentChat.accessGate.signedInAs");
+  });
+
+  it("sends people back to their designs when they can't ask again yet", () => {
+    mocks.gateStatus = { state: "denied", canRequest: false };
+    mount();
+    expect(screen().buttons).not.toContain(
+      "agentChat.accessGate.requestAccess",
+    );
+    expect(screen().links).toContainEqual({
+      text: enUS.designEditor.backToDesigns,
+      href: "/home",
+    });
+  });
+
+  it("says a missing design doesn't exist", () => {
+    mocks.gateStatus = { state: "missing" };
+    mount();
+    expect(screen()).toMatchObject({
+      state: "missing",
+      heading: enUS.designEditor.notFound,
+    });
+    expect(container.textContent).toContain(
+      enUS.designEditor.designNotFoundDescription,
+    );
+  });
+
+  it("reads the design again once access arrives, then offers a retry if it still can't load", () => {
+    mocks.gateStatus = { state: "denied", canRequest: true };
+    mount();
+
+    mocks.gateStatus = { state: "allowed", role: "viewer" };
+    act(() => mocks.onAccessGranted?.());
+    expect(onReload).toHaveBeenCalledTimes(1);
+
+    mount({ reloading: true });
+    expect(screen()).toMatchObject({ state: null, loading: true });
+
+    mount({ reloading: false });
+    expect(screen()).toMatchObject({
+      heading: enUS.common.genericError,
+      loading: false,
+    });
+    expect(container.textContent).toContain(enUS.designEditor.designLoadFailed);
+    act(() => {
+      [...container.querySelectorAll("button")]
+        .find(
+          (button) => button.textContent === enUS.designEditor.retryAccessCheck,
+        )
+        ?.click();
+    });
+    expect(onReload).toHaveBeenCalledTimes(2);
+  });
+
+  it("offers a retry when the access check fails", () => {
+    mocks.gateError = true;
+    mount();
+    expect(container.textContent).toContain(
+      enUS.designEditor.accessCheckFailed,
+    );
+    act(() => {
+      [...container.querySelectorAll("button")]
+        .find(
+          (button) => button.textContent === enUS.designEditor.retryAccessCheck,
+        )
+        ?.click();
+    });
+    expect(mocks.gateRefetch).toHaveBeenCalledTimes(1);
+  });
+});

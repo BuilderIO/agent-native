@@ -79,6 +79,7 @@ registerShareableResource({
   getDb,
   capabilityAccessRole: capabilityDesignAccessRole,
   ownerAccessIgnoresOrg: true,
+  accessRequests: true,
 });
 
 registerShareableResource({

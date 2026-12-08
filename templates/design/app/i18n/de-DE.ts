@@ -1570,28 +1570,7 @@ export default {
     backToDesigns: "Zurück zu Designs",
     designNotFoundDescription:
       "Dieses Design existiert nicht oder wurde gelöscht.",
-    requestAccessDescription: "Fordern Sie Zugriff beim Eigentümer an.",
-    requestAccess: "Zugriff anfordern",
     noAccessTitle: "Sie haben keinen Zugriff auf dieses Design",
-    accessRequestSentTitle: "Anfrage gesendet",
-    accessRequestSentDescription:
-      "Wir informieren den Eigentümer. Sie sind angemeldet als {{email}}.",
-    signInToViewTitle:
-      "Registrieren oder anmelden, um dieses Design anzuzeigen",
-    checkEmailTitle: "E-Mail prüfen",
-    checkEmailDescription:
-      "Wir haben einen Anmeldelink an {{email}} gesendet. Öffnen Sie ihn, um dieses Design anzuzeigen.",
-    useDifferentEmail: "Andere E-Mail-Adresse verwenden",
-    signInEmailLabel: "E-Mail",
-    continueWithEmail: "Mit E-Mail fortfahren",
-    signInOrDivider: "ODER",
-    continueWithGoogle: "Mit Google fortfahren",
-    noAccountQuestion: "Noch kein Konto?",
-    signUpLink: "Registrieren",
-    emailSignInFailed:
-      "Der Anmeldelink konnte nicht gesendet werden. Versuchen Sie es erneut.",
-    googleSignInFailed:
-      "Die Anmeldung mit Google konnte nicht gestartet werden. Versuchen Sie es erneut.",
     designLoadFailed: "Dieses Design konnte nicht geladen werden.",
     accessCheckFailed:
       "Der Zugriff auf dieses Design konnte nicht geprüft werden.",

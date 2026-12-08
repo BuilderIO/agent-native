@@ -1553,28 +1553,7 @@ export default {
     notFound: "デザインが見つかりません",
     backToDesigns: "デザインに戻る",
     designNotFoundDescription: "このデザインは存在しないか、削除されています。",
-    requestAccessDescription: "所有者にアクセスをリクエストしてください。",
-    requestAccess: "アクセスをリクエスト",
     noAccessTitle: "このデザインにアクセスする権限がありません",
-    accessRequestSentTitle: "リクエストを送信しました",
-    accessRequestSentDescription:
-      "所有者に通知します。{{email}} でログインしています。",
-    signInToViewTitle:
-      "このデザインを表示するには登録またはログインしてください",
-    checkEmailTitle: "メールを確認してください",
-    checkEmailDescription:
-      "{{email}} にログインリンクを送信しました。リンクを開いてこのデザインを表示してください。",
-    useDifferentEmail: "別のメールアドレスを使う",
-    signInEmailLabel: "メールアドレス",
-    continueWithEmail: "メールで続行",
-    signInOrDivider: "または",
-    continueWithGoogle: "Google で続行",
-    noAccountQuestion: "アカウントをお持ちでない場合",
-    signUpLink: "登録",
-    emailSignInFailed:
-      "ログインリンクを送信できませんでした。もう一度お試しください。",
-    googleSignInFailed:
-      "Google ログインを開始できませんでした。もう一度お試しください。",
     designLoadFailed: "このデザインを読み込めませんでした。",
     accessCheckFailed: "このデザインへのアクセスを確認できませんでした。",
     retryAccessCheck: "再試行",
