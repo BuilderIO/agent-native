@@ -1033,6 +1033,7 @@ export default {
     monthly:
       "Tu espacio de trabajo ha usado los créditos de este mes. Se restablecen a las {{time}}.",
     apps: "Has alcanzado el límite de {{count}} aplicaciones. Elimina una para crear otra.",
+    deleteApp: "Eliminar una app antigua",
   },
   appRuns: {
     title: "Turnos del agente",

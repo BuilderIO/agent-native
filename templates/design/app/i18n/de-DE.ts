@@ -1038,6 +1038,7 @@ export default {
     monthly:
       "Dein Workspace hat die Credits dieses Monats aufgebraucht. Sie werden um {{time}} zurückgesetzt.",
     apps: "Du hast das Limit von {{count}} Apps erreicht. Lösche eine, um eine neue zu erstellen.",
+    deleteApp: "Alte App löschen",
   },
   appRuns: {
     title: "Agenten-Durchläufe",
