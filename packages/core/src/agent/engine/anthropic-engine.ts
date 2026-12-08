@@ -264,12 +264,13 @@ class AnthropicEngine implements AgentEngine {
     if (volatile) systemBlocks.push({ type: "text", text: volatile });
 
     let cachedTools = tools;
-    let lastCacheableToolIndex = tools.length - 1;
-    while (tools[lastCacheableToolIndex]?.defer_loading) {
-      lastCacheableToolIndex -= 1;
-    }
-    const lastCacheableTool = tools[lastCacheableToolIndex];
-    if (cacheEnabled && lastCacheableTool) {
+    const lastCacheableToolIndex = tools.reduce(
+      (last, tool, index) => (tool.defer_loading ? last : index),
+      -1,
+    );
+    const lastCacheableTool =
+      lastCacheableToolIndex < 0 ? undefined : tools.at(lastCacheableToolIndex);
+    if (cacheEnabled && lastCacheableTool !== undefined) {
       cachedTools = [...tools];
       cachedTools[lastCacheableToolIndex] = {
         ...lastCacheableTool,

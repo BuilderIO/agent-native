@@ -340,7 +340,8 @@ describe("createAnthropicEngine", () => {
     const longName = `${"x".repeat(PROVIDER_TOOL_NAME_MAX_LENGTH)}-tool`;
     const alias = createProviderToolNameMap([
       { name: longName, description: "d", inputSchema },
-    ]).toProvider.get(longName)!;
+    ]).toProvider.get(longName);
+    if (alias === undefined) throw new Error("expected a long-name alias");
     const requestParams = await captureRequestParams({
       model: "claude-haiku-4-5-20251001",
       systemPrompt: "You are helpful.",

@@ -1,3 +1,4 @@
+import type Anthropic from "@anthropic-ai/sdk";
 import Ajv2020 from "ajv/dist/2020.js";
 import { describe, it, expect } from "vitest";
 import { z } from "zod";
@@ -8,6 +9,7 @@ import { actionsToEngineTools } from "../production-agent.js";
 import {
   createProviderToolNameMap,
   PROVIDER_TOOL_NAME_MAX_LENGTH,
+  type ProviderToolNameMap,
 } from "./tool-name.js";
 import {
   anthropicChunkToEngineEvents,
@@ -1145,15 +1147,22 @@ describe("tool-result tool references", () => {
       ],
     },
   ];
-  const resultBlock = (messages: EngineMessage[]) =>
-    (engineMessagesToAnthropic(messages)[2].content as any[]).find(
-      (part) => part.type === "tool_result",
-    );
+  const resultContent = (
+    messages: EngineMessage[],
+    toolNameMap?: ProviderToolNameMap,
+  ) => {
+    const content = engineMessagesToAnthropic(messages, toolNameMap)[2]
+      ?.content;
+    if (!Array.isArray(content)) return undefined;
+    return content.find(
+      (part): part is Anthropic.ToolResultBlockParam =>
+        part.type === "tool_result",
+    )?.content;
+  };
 
   it("emits tool_reference blocks after the readable result text", () => {
     expect(
-      resultBlock(withReferences({ toolReferences: ["alpha", "beta"] }))
-        .content,
+      resultContent(withReferences({ toolReferences: ["alpha", "beta"] })),
     ).toEqual([
       { type: "text", text: "Loaded matching tool schemas" },
       { type: "tool_reference", tool_name: "alpha" },
@@ -1166,33 +1175,34 @@ describe("tool-result tool references", () => {
     const longName = `${"x".repeat(PROVIDER_TOOL_NAME_MAX_LENGTH)}-tool`;
     const alias = createProviderToolNameMap([
       { name: longName, description: "d", inputSchema },
-    ]).toProvider.get(longName)!;
+    ]).toProvider.get(longName);
+    if (alias === undefined) throw new Error("expected a long-name alias");
     const catalog: EngineTool[] = [
       { name: alias, description: "short", inputSchema },
       { name: longName, description: "long", inputSchema },
     ];
     const toolNameMap = createProviderToolNameMap(catalog);
-    const [, sentLong] = engineToolsToAnthropic(catalog, toolNameMap);
-    expect(sentLong.name).not.toBe(alias);
-    const block = (
-      engineMessagesToAnthropic(
+    const sentLong = engineToolsToAnthropic(catalog, toolNameMap).at(1);
+    expect(sentLong?.name).not.toBe(alias);
+    expect(
+      resultContent(
         withReferences({ toolReferences: [longName] }),
         toolNameMap,
-      )[2].content as any[]
-    ).find((part) => part.type === "tool_result");
-    expect(block.content[1]).toEqual({
-      type: "tool_reference",
-      tool_name: sentLong.name,
-    });
+      ),
+    ).toEqual([
+      { type: "text", text: "Loaded matching tool schemas" },
+      { type: "tool_reference", tool_name: sentLong?.name },
+    ]);
   });
 
   it("keeps plain string content without references or on an error", () => {
-    expect(resultBlock(withReferences({ toolReferences: [] })).content).toBe(
+    expect(resultContent(withReferences({ toolReferences: [] }))).toBe(
       "Loaded matching tool schemas",
     );
     expect(
-      resultBlock(withReferences({ toolReferences: ["alpha"], isError: true }))
-        .content,
+      resultContent(
+        withReferences({ toolReferences: ["alpha"], isError: true }),
+      ),
     ).toBe("Loaded matching tool schemas");
   });
 });
