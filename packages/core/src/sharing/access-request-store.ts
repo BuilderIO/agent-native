@@ -287,7 +287,7 @@ export async function deleteAccessRequestsForResource(
 ): Promise<void> {
   await ensureTable();
   await getDbExec().execute({
-    sql: `DELETE FROM ${TABLE} WHERE resource_type = ? AND resource_id = ?`,
+    sql: "DELETE FROM resource_access_requests WHERE resource_type = ? AND resource_id = ?",
     args: [resourceType, resourceId],
   });
 }

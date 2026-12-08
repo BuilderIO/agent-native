@@ -275,8 +275,8 @@ export default defineAction({
       },
     );
     if (!deletion.deleted) return { id, deleted: false };
-    await deleteVisualEditSnapshotBlobs(deletion.privateBlobHandles);
     await deleteAccessRequestsForResource("design", id);
+    await deleteVisualEditSnapshotBlobs(deletion.privateBlobHandles);
 
     return { id, deleted: true };
   },

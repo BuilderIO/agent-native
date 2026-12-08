@@ -295,8 +295,8 @@ describe("delete-design snapshot cleanup", () => {
     expect(mocks.events).toEqual([
       "queue-cleanup",
       "commit",
-      "cleanup",
       "requests-cleanup",
+      "cleanup",
     ]);
   });
 

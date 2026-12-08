@@ -143,6 +143,7 @@ const requestableType = "qa-request-doc";
 const closedType = "qa-request-closed";
 const orgOnlyType = "qa-request-org-only";
 const selectiveType = "qa-request-selective";
+const takesNoRequests = new Set(["managed-elsewhere"]);
 const ownerEmail = "owner+request@example.com";
 const adminEmail = "admin+request@example.com";
 const editorEmail = "editor+request@example.com";
@@ -291,7 +292,7 @@ beforeAll(async () => {
   registerShareableResource({
     ...base,
     type: selectiveType,
-    accessRequests: (doc: { id: string }) => doc.id !== "managed-elsewhere",
+    accessRequests: (doc) => !takesNoRequests.has(String(doc.id)),
   });
 });
 
@@ -391,6 +392,50 @@ describe("a registration that takes requests for some resources", () => {
     ).toMatchObject({ errorCode: "access_requests_unsupported" });
     expect(await requestRow("managed-elsewhere")).toBeUndefined();
     expect(notifyWithDelivery).not.toHaveBeenCalled();
+  });
+
+  it("stops listing, keeping and approving a request once its resource takes none", async () => {
+    await insertDoc("later");
+    const ask = () =>
+      as(outsiderEmail, () =>
+        requestResourceAccess({
+          resourceType: selectiveType,
+          resourceId: "later",
+        }),
+      );
+    expect(await ask()).toMatchObject({ state: "requested", sent: true });
+    const row = await requestRow("later");
+
+    takesNoRequests.add("later");
+    try {
+      expect(
+        await as(outsiderEmail, () =>
+          resolveLinkStatus(selectiveType, "later"),
+        ),
+      ).toEqual({ state: "denied" });
+      expect(await errorOf(ask())).toMatchObject({
+        errorCode: "access_requests_unsupported",
+      });
+      expect(
+        await as(ownerEmail, () =>
+          listResourceAccessRequests(selectiveType, "later"),
+        ),
+      ).toEqual({ requests: [], hasMore: false });
+      expect(
+        await errorOf(
+          as(ownerEmail, () =>
+            approveAccessRequest({
+              requestId: row?.id,
+              generation: row?.generation,
+              role: "viewer",
+            }),
+          ),
+        ),
+      ).toMatchObject({ errorCode: "access_requests_unsupported" });
+      expect(await shareRole("later", outsiderEmail)).toBeNull();
+    } finally {
+      takesNoRequests.delete("later");
+    }
   });
 });
 

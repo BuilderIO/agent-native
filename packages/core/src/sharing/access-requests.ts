@@ -124,12 +124,7 @@ export async function resolveLinkStatus(
   if (status.state !== "denied" || !reg.accessRequests || !email) {
     return status;
   }
-  if (
-    typeof reg.accessRequests === "function" &&
-    !takesAccessRequests(reg, await loadResource(reg, resourceId))
-  ) {
-    return status;
-  }
+  if (!(await takesAccessRequests(reg, resourceId))) return status;
   const request = openRequestFor(
     await findAccessRequest(resourceType, resourceId, email),
     Date.now(),
@@ -156,14 +151,22 @@ async function loadResource(
   return resource;
 }
 
-function takesAccessRequests(
+async function takesAccessRequests(
   reg: ShareableResourceRegistration,
-  resource: any,
-): boolean {
+  resourceId: string,
+  loaded?: Record<string, unknown>,
+): Promise<boolean> {
   if (typeof reg.accessRequests !== "function") {
     return Boolean(reg.accessRequests);
   }
+  const resource = loaded ?? (await loadResource(reg, resourceId));
   return resource ? reg.accessRequests(resource) : false;
+}
+
+function requestsUnsupported(reg: ShareableResourceRegistration): never {
+  fail(`This ${reg.displayName.toLowerCase()} doesn't take access requests.`, {
+    errorCode: "access_requests_unsupported",
+  });
 }
 
 function resourceTitle(
@@ -396,17 +399,6 @@ export async function requestResourceAccess(input: {
     });
   }
 
-  const now = Date.now();
-  const existing = openRequestFor(
-    await findAccessRequest(
-      input.resourceType,
-      input.resourceId,
-      requesterEmail,
-    ),
-    now,
-  );
-  if (existing) return { state: "requested", request: existing, sent: false };
-
   const resource = await loadResource(reg, input.resourceId);
   const ownerEmail = String(resource?.ownerEmail ?? "")
     .trim()
@@ -417,12 +409,20 @@ export async function requestResourceAccess(input: {
       statusCode: 404,
     });
   }
-  if (!takesAccessRequests(reg, resource)) {
-    fail(
-      `This ${reg.displayName.toLowerCase()} doesn't take access requests.`,
-      { errorCode: "access_requests_unsupported" },
-    );
+  if (!(await takesAccessRequests(reg, input.resourceId, resource))) {
+    requestsUnsupported(reg);
   }
+
+  const now = Date.now();
+  const existing = openRequestFor(
+    await findAccessRequest(
+      input.resourceType,
+      input.resourceId,
+      requesterEmail,
+    ),
+    now,
+  );
+  if (existing) return { state: "requested", request: existing, sent: false };
 
   const profile = await getUserProfile(requesterEmail);
   const note = input.note?.trim().slice(0, ACCESS_REQUEST_NOTE_MAX_LENGTH);
@@ -570,7 +570,9 @@ export async function listResourceAccessRequests(
       statusCode: 403,
     });
   }
-  if (!reg.accessRequests) return { requests: [], hasMore: false };
+  if (!(await takesAccessRequests(reg, resourceId))) {
+    return { requests: [], hasMore: false };
+  }
   const rows = await listPendingAccessRequests(
     resourceType,
     resourceId,
@@ -673,6 +675,9 @@ export async function approveAccessRequest(input: {
   );
   if (request.state !== "pending" || request.generation !== input.generation) {
     staleRequest();
+  }
+  if (!(await takesAccessRequests(reg, request.resourceId))) {
+    requestsUnsupported(reg);
   }
   const approver = viewerEmail()!;
   const exec = getDbExec();
