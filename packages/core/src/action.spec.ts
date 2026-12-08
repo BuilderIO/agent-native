@@ -10,7 +10,7 @@ import {
   actionArgumentsHash,
   UnsupportedActionArgumentError,
 } from "./action-arguments-identity.js";
-import { LAZY_ACTION_ENTRY } from "./action-frame.js";
+import { LAZY_ACTION_ENTRY, LazyActionNotLoadedError } from "./action-frame.js";
 import {
   actionCallIntent,
   ActionInputValidationError,
@@ -40,10 +40,12 @@ import {
   isActionExposedToExternalAgents,
   isActionHiddenFromEveryAgentSurface,
   isMcpToolServed,
+  preparedCallApprovalLabel,
   preparedCallArguments,
   preparedCallIsFor,
   recordInvalidActionCall,
   runPreparedActionCall,
+  semanticInputSchema,
   validateActionArgs,
 } from "./action.js";
 import * as publicAction from "./action.js";
@@ -74,6 +76,8 @@ import {
 import { loadActionsFromStaticRegistry } from "./server/action-discovery.js";
 import { createUrlTools } from "./server/agent-chat/context-tools.js";
 import { filesystemActionEntry } from "./server/filesystem-action-entry.js";
+import { deployedAction } from "./server/lazy-actions.harness.js";
+import { ensureActionEntryLoaded } from "./server/lazy-actions.js";
 
 /** Runs `entry` as a dispatcher does: what it observed, and what it threw. */
 async function dispatch(
@@ -4802,5 +4806,39 @@ describe("preparedCallIsFor", () => {
     expect(
       preparedCallIsFor(prepared, { [LAZY_ACTION_ENTRY]: { entry: remove } }),
     ).toBe(false);
+  });
+});
+
+describe("schema and label readers on an action a deploy build has not loaded", () => {
+  const module = {
+    default: defineAction({
+      description: "Save a note",
+      schema: z.object({ title: z.string() }),
+      approvalLabel: (args: { title: string }) => `Save ${args.title}?`,
+      run: async () => ({ ok: true }),
+    }),
+  };
+
+  it("throw instead of falling back", async () => {
+    const loaded = deployedAction("save-note", module);
+    await ensureActionEntryLoaded(loaded);
+    const prepared = await actionCallIntent(loaded, { title: "Plan" });
+    if (!prepared.valid) throw prepared.error;
+    const unloaded = deployedAction("save-note", module);
+
+    expect(() => semanticInputSchema(unloaded.schema)).toThrow(
+      LazyActionNotLoadedError,
+    );
+    expect(() =>
+      preparedCallApprovalLabel(unloaded, prepared, { caller: "tool" }),
+    ).toThrow(LazyActionNotLoadedError);
+
+    await ensureActionEntryLoaded(unloaded);
+    expect(semanticInputSchema(unloaded.schema)).toMatchObject({
+      type: "object",
+    });
+    expect(
+      preparedCallApprovalLabel(unloaded, prepared, { caller: "tool" }),
+    ).toBe("Save Plan?");
   });
 });

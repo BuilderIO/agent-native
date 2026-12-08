@@ -50,6 +50,7 @@ interface LazyActionState extends LazyActionLink {
   readonly normalize: NormalizeActionModule;
   entry: ActionEntry | undefined;
   loading: Promise<ActionEntry> | undefined;
+  loadFailure: unknown;
 }
 
 const unloadedActions = new Set<LazyActionState>();
@@ -83,6 +84,7 @@ export function createLazyActionEntry(
     normalize,
     entry: undefined,
     loading: undefined,
+    loadFailure: undefined,
     loadEntry: () => loadLazyAction(state),
   };
   unloadedActions.add(state);
@@ -106,6 +108,7 @@ async function loadLazyAction(state: LazyActionState): Promise<ActionEntry> {
       );
     }
     state.entry = entry;
+    state.loadFailure = undefined;
     unloadedActions.delete(state);
     return entry;
   });
@@ -113,6 +116,7 @@ async function loadLazyAction(state: LazyActionState): Promise<ActionEntry> {
     return await state.loading;
   } catch (error) {
     state.loading = undefined;
+    state.loadFailure = error;
     throw error;
   }
 }
@@ -124,9 +128,22 @@ export async function ensureActionEntryLoaded(
   if (state) await loadLazyAction(state);
 }
 
+/**
+ * Loads every pending action. An action whose module fails to import stays
+ * unloaded and is logged: its own calls fail with that error, and every other
+ * action keeps working. The next call retries the import.
+ */
 export async function loadAllLazyActions(): Promise<void> {
   if (unloadedActions.size === 0) return;
-  await Promise.all([...unloadedActions].map(loadLazyAction));
+  const pending = [...unloadedActions];
+  const results = await Promise.allSettled(pending.map(loadLazyAction));
+  results.forEach((result, index) => {
+    if (result.status === "fulfilled") return;
+    console.error(
+      `[actions] Action "${pending[index]?.name}" failed to load; its calls fail until it loads.`,
+      result.reason,
+    );
+  });
 }
 
 function valueAt(root: unknown, path: Path): unknown {
@@ -184,7 +201,9 @@ function functionStub(state: LazyActionState, path: Path) {
       callAt(state, await loadLazyAction(state), path, args);
   }
   return (...args: unknown[]) => {
-    if (!state.entry) throw new LazyActionNotLoadedError(state.name, path);
+    if (!state.entry) {
+      throw new LazyActionNotLoadedError(state.name, path, state.loadFailure);
+    }
     return callAt(state, state.entry, path, args);
   };
 }
@@ -200,7 +219,11 @@ function schemaStub(state: LazyActionState, path: Path): object {
         if (prop === LAZY_SCHEMA_TARGET) return schema;
         if (schema) return Reflect.get(schema, prop, schema);
         if (prop === "then" || typeof prop === "symbol") return undefined;
-        throw new LazyActionNotLoadedError(state.name, [...path, prop]);
+        throw new LazyActionNotLoadedError(
+          state.name,
+          [...path, prop],
+          state.loadFailure,
+        );
       },
       has(_target, prop) {
         const schema = real();
