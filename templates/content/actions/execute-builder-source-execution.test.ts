@@ -2840,13 +2840,36 @@ describe("Builder unpublished saves", () => {
     expect(deps.executeWrite).not.toHaveBeenCalled();
   });
 
-  it("saves over a record of Content's earlier change once Builder has nothing pending", async () => {
+  it("saves over a record of Content's earlier change once Builder has published it", async () => {
     const { deps, run } = unpublishedSave({
       rows: [
         publishedRow({
           sourceValues: {
             published: "published",
             "data.title": "Old title",
+            [BUILDER_CMS_ENTRY_NAME_KEY]: "Old title",
+            [BUILDER_CMS_UNPUBLISHED_CHANGES_KEY]: JSON.stringify({
+              liveValues: { "data.blurb": "Live blurb" },
+              liveLastUpdated: STALE_BUILDER_LAST_UPDATED_MS,
+            }),
+          },
+        }),
+      ],
+      readLiveEntry: { ...publishedLive, hasAutosaves: false },
+    });
+
+    await expect(run()).resolves.toMatchObject(RESPONSE);
+    expect(deps.executeWrite).toHaveBeenCalledTimes(1);
+  });
+
+  it("blocks a save over Content's earlier change while Builder's update time hasn't moved since it", async () => {
+    const { deps, run } = unpublishedSave({
+      rows: [
+        publishedRow({
+          sourceValues: {
+            published: "published",
+            "data.title": "Old title",
+            "data.blurb": "Saved blurb",
             [BUILDER_CMS_ENTRY_NAME_KEY]: "Old title",
             [BUILDER_CMS_UNPUBLISHED_CHANGES_KEY]: JSON.stringify({
               liveValues: { "data.blurb": "Live blurb" },
@@ -2858,8 +2881,11 @@ describe("Builder unpublished saves", () => {
       readLiveEntry: { ...publishedLive, hasAutosaves: false },
     });
 
-    await expect(run()).resolves.toMatchObject(RESPONSE);
-    expect(deps.executeWrite).toHaveBeenCalledTimes(1);
+    await expect(run()).rejects.toMatchObject({
+      errorCode: "builder_entry_changed_since_review",
+      message: expect.stringContaining("isn't published yet"),
+    });
+    expect(deps.executeWrite).not.toHaveBeenCalled();
   });
 
   it("saves when Builder changed only a field this change does not write", async () => {

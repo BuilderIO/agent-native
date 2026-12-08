@@ -74,6 +74,7 @@ import {
   builderCmsEditConflictKey,
   builderCmsSourceFieldMatches,
   builderCmsUnpublishedChangesAfterWrite,
+  builderCmsUnpublishedChangesOutdated,
   hasBodyRecord,
   readBuilderCmsEditConflicts,
   readBuilderCmsPublicationIntent,
@@ -673,6 +674,7 @@ export function builderCmsReconciledSourceValuesJson(args: {
           values: livePreflight?.values ?? null,
           blocksHash: livePreflight?.blocksHash ?? null,
           bodyEmpty: livePreflight?.bodyEmpty === true,
+          hasAutosaves: livePreflight?.hasAutosaves ?? null,
           lastUpdated: livePreflight?.lastUpdated ?? null,
         },
       }),
@@ -872,7 +874,10 @@ function livePreflightBlockMessage(args: {
       return "This entry has unpublished changes saved in Builder's editor, which Content can't see. Publish or discard them in Builder, then save again.";
     }
     const pending =
-      savedOver && args.liveState.hasAutosaves !== false ? savedOver : null;
+      savedOver &&
+      !builderCmsUnpublishedChangesOutdated(savedOver, args.liveState)
+        ? savedOver
+        : null;
     const notSentAgain = pending
       ? Object.keys(pending.liveValues)
           .filter(
