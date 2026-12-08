@@ -43,6 +43,7 @@ test("a transparent Screen fill reveals the board without fading child layers", 
     );
   }
   await fill.getByRole("button", { name: "Open color picker" }).click();
+  await page.getByRole("tab", { name: "Custom" }).click();
   await expect(pickerOpacity).toHaveValue("50%");
   await pickerOpacity.fill("25");
   await pickerOpacity.press("Enter");
@@ -66,6 +67,7 @@ test("a transparent Screen fill reveals the board without fading child layers", 
     "rgba(15, 17, 21, 0.25)",
   );
   await fill.getByRole("button", { name: "Open color picker" }).click();
+  await page.getByRole("tab", { name: "Custom" }).click();
   await pickerOpacity.fill("0");
   await pickerOpacity.press("Enter");
   await page.keyboard.press("Escape");

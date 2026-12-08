@@ -339,6 +339,7 @@ test("Typography applies to a selected range after focus moves to its controls",
   });
   await fillPickerButton.click();
   await fillPickerButton.click();
+  await page.getByRole("tab", { name: "Custom" }).click();
   await expect(hexInput).toHaveValue("3366FF");
   // oracle-change: the color picker is a floating window that stays open until dismissed, and its outside press swallows the next click
   await hexInput.press("Escape");
