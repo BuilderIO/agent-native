@@ -13,7 +13,8 @@ import { safeExportBaseName } from "@shared/export-filename";
 import { MAX_EXPORT_RESOURCE_BYTES } from "@shared/export-limits";
 import { readFusionApp } from "@shared/full-app";
 import { normalizeDesignSourceType } from "@shared/source-mode";
-import { useState, useCallback, useRef, useMemo } from "react";
+import { handoffRecordSlot } from "@shared/visual-edit-handoff";
+import { useState, useCallback, useEffect, useRef, useMemo } from "react";
 
 import { type ExportSettingsValue } from "@/components/design/inspector";
 import { type LayersPanelHandle } from "@/components/design/LayersPanel";
@@ -160,6 +161,9 @@ export function useEditorExportAndHandoff({
     stagedHandoffStartTimerRef,
     stagedHandoffStartedRef,
     setApplyingViaHost,
+    applyHintDismissed,
+    applyHintDismissedRef,
+    setApplyHintDismissed,
     clearPendingLiveEditState,
     setActiveLeftPanel,
     setMinimalUi,
@@ -610,6 +614,46 @@ export function useEditorExportAndHandoff({
     pendingApplyPrompt,
     pendingTweakChanges.length,
   ]);
+  const { remoteVisualEditPending, remoteVisualEditSuggestion } =
+    editorFilesAndSaving;
+  const remoteBatch = remoteVisualEditPending
+    ? editorFilesAndSaving.visualEditPendingQuery.data
+    : undefined;
+  const { pendingVisualEditRecoveryVisible } = editorCore;
+  // Identity of everything the hint could submit; a key outside the submitted
+  // set is a new batch and re-exposes Apply.
+  const applyBatchKeys = useMemo(
+    () => [
+      ...localHandoffRecords.map(handoffRecordSlot),
+      ...(remoteBatch
+        ? [
+            `remote\u0000${remoteBatch.revision ?? ""}`,
+            ...(remoteBatch.records ?? []).map(handoffRecordSlot),
+          ]
+        : []),
+      ...(remoteVisualEditSuggestion
+        ? [
+            `suggestion\u0000${remoteVisualEditSuggestion.revision ?? ""}\u0000${remoteVisualEditSuggestion.text}`,
+          ]
+        : []),
+      ...(pendingVisualEditRecoveryVisible ? ["recovery"] : []),
+    ],
+    [
+      localHandoffRecords,
+      pendingVisualEditRecoveryVisible,
+      remoteBatch,
+      remoteVisualEditSuggestion,
+    ],
+  );
+  const submittedApplyBatchKeysRef = useRef<ReadonlySet<string>>(new Set());
+  useEffect(() => {
+    if (!applyHintDismissed) return;
+    if (
+      applyBatchKeys.some((key) => !submittedApplyBatchKeysRef.current.has(key))
+    ) {
+      setApplyHintDismissed(false);
+    }
+  }, [applyBatchKeys, applyHintDismissed, setApplyHintDismissed]);
   const handleApplyPendingVisualStylesWithAgent = useCallback(
     async (remote?: {
       prompt: string;
@@ -624,7 +668,10 @@ export function useEditorExportAndHandoff({
       )
         .filter((record) => record.kind === "style")
         .map((record) => record.key);
+      submittedApplyBatchKeysRef.current = new Set(applyBatchKeys);
       return runApplyPendingVisualStylesWithAgent({
+        applyHintDismissedRef,
+        setApplyHintDismissed,
         cancelPendingStructureVerification,
         id,
         overviewScreens,
@@ -707,6 +754,9 @@ export function useEditorExportAndHandoff({
       });
     },
     [
+      applyBatchKeys,
+      applyHintDismissedRef,
+      setApplyHintDismissed,
       cancelPendingStructureVerification,
       clearPendingLiveEditState,
       composeHandoff,

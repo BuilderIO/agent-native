@@ -35,6 +35,9 @@ import {
 import type { DesignLeftPanel } from "@/pages/design-editor/types";
 
 export interface ApplyPendingVisualStylesWithAgentArgs {
+  /** True once the submitted batch's agent turn finished; reset by the owner when a new batch appears. */
+  applyHintDismissedRef: RefObject<boolean>;
+  setApplyHintDismissed: (dismissed: boolean) => void;
   cancelPendingStructureVerification: (
     nextStatus?: PendingStructureVerificationStatus,
   ) => void;
@@ -94,7 +97,48 @@ export interface ApplyPendingVisualStylesWithAgentArgs {
   t: (key: string, options?: Record<string, unknown>) => string;
 }
 
+/** Mirrors the host's chat-state lifecycle for a local agent chat tab's turn. */
+function watchLocalHandoffTurn(
+  tabId: string,
+  {
+    stagedSourceHandoffRef,
+    stagedHandoffStartTimerRef,
+    onComplete,
+  }: {
+    stagedSourceHandoffRef: RefObject<"idle" | "awaiting-start" | "running">;
+    stagedHandoffStartTimerRef: RefObject<number | undefined>;
+    onComplete: () => void;
+  },
+) {
+  const handler = (event: Event) => {
+    const stage = stagedSourceHandoffRef.current;
+    // Released by the start timeout or an editor reset.
+    if (stage === "idle") {
+      window.removeEventListener("agentNative.chatRunning", handler);
+      return;
+    }
+    const detail = (
+      event as CustomEvent<{ isRunning?: boolean; tabId?: string } | undefined>
+    ).detail;
+    if (detail?.tabId !== tabId) return;
+    if (detail.isRunning && stage === "awaiting-start") {
+      stagedSourceHandoffRef.current = "running";
+      if (stagedHandoffStartTimerRef.current !== undefined) {
+        window.clearTimeout(stagedHandoffStartTimerRef.current);
+        stagedHandoffStartTimerRef.current = undefined;
+      }
+    } else if (!detail.isRunning && stage === "running") {
+      stagedSourceHandoffRef.current = "idle";
+      window.removeEventListener("agentNative.chatRunning", handler);
+      onComplete();
+    }
+  };
+  window.addEventListener("agentNative.chatRunning", handler);
+}
+
 export async function runApplyPendingVisualStylesWithAgent({
+  applyHintDismissedRef,
+  setApplyHintDismissed,
   cancelPendingStructureVerification,
   id,
   overviewScreens,
@@ -136,6 +180,8 @@ export async function runApplyPendingVisualStylesWithAgent({
     return;
   }
   if (
+    applyHintDismissedRef.current ||
+    stagedSourceHandoffRef.current !== "idle" ||
     pendingAgentHandoffBusyRef.current ||
     pendingStructureVerificationStatus === "checking-source" ||
     pendingStructureVerificationStatus === "awaiting-source" ||
@@ -218,12 +264,16 @@ export async function runApplyPendingVisualStylesWithAgent({
         }
         return;
       }
-      if (delivery.awaitingHostTurn) {
+      const localTurnTabId =
+        delivery.target === "local" ? delivery.tabId : undefined;
+      if (delivery.awaitingHostTurn || localTurnTabId) {
         stagedSourceHandoffRef.current = "awaiting-start";
-        stagedHandoffStartedRef.current = () => {
-          if (includedVisualEditIds.length > 0)
-            finalizeWithoutStructureVerification();
-        };
+        if (delivery.awaitingHostTurn) {
+          stagedHandoffStartedRef.current = () => {
+            if (includedVisualEditIds.length > 0)
+              finalizeWithoutStructureVerification();
+          };
+        }
         setApplyingViaHost(true);
         stagedHandoffStartTimerRef.current = window.setTimeout(() => {
           stagedHandoffStartTimerRef.current = undefined;
@@ -238,6 +288,19 @@ export async function runApplyPendingVisualStylesWithAgent({
             ),
           });
         }, HOST_TURN_START_TIMEOUT_MS);
+        if (localTurnTabId) {
+          watchLocalHandoffTurn(localTurnTabId, {
+            stagedSourceHandoffRef,
+            stagedHandoffStartTimerRef,
+            onComplete: () => {
+              setApplyingViaHost(false);
+              setApplyHintDismissed(true);
+            },
+          });
+        }
+      } else {
+        // Nothing observable to wait for: the accepted prompt is the submission.
+        setApplyHintDismissed(true);
       }
       if (!delivery.awaitingHostTurn && includedVisualEditIds.length > 0) {
         finalizeWithoutStructureVerification();
