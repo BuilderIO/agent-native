@@ -1,0 +1,405 @@
+[agent-native] Clips listening on http://127.0.0.1:41867/ (root: /Users/steve/Projects/worktrees/agent-native-clips-cutover-local/templates/clips)
+
+  VITE v8.1.0  ready in 5454 ms
+
+  ➜  Local:   http://127.0.0.1:41867/
+10:00:09 AM [vite] (nitro) warning: 
+/Users/steve/Projects/worktrees/agent-native-clips-cutover-local/packages/core/src/server/app-release-migrations.ts
+26 |  	const pluginPath = path.join(cwd, APP_DB_PLUGIN);
+27 |  	if (!existsSync(pluginPath)) return { status: "no-app-tables" };
+28 |  	const plugin = (await import(pathToFileURL(pluginPath).href)).default;
+   |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+29 |  	if (typeof plugin !== "function") {
+30 |  		throw new Error(`${APP_DB_PLUGIN} must default-export its migration plugin (export default runMigrations([...], { t...
+The above dynamic import cannot be analyzed by Vite.
+See https://github.com/rollup/plugins/tree/master/packages/dynamic-import-vars#limitations for supported dynamic import formats. If this is intended to be left as-is, you can use the /* @vite-ignore */ comment inside the import() call to suppress this warning.
+
+  Plugin: vite:import-analysis
+  File: /Users/steve/Projects/worktrees/agent-native-clips-cutover-local/packages/core/src/server/app-release-migrations.ts
+(node:45725) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[agent-native] AUTH_DISABLED — login/signup disabled; all requests run as dev@local.test
+{"event":"agent-native.slow_request","deployment_environment":"local","app":"127","agent_native_app":"127","template":"127","agent_native_template":"127","method":"GET","path":"/_agent-native/actions/get-recording-player-data","status":200,"duration_ms":1116,"cold_start":true,"request_sequence":1,"boot_to_module_ms":9685,"module_to_request_ms":10076,"process_age_ms":19761,"framework_ready_wait_ms":1077,"db_measured":true,"db_ms":5,"db_connect_ms":0,"db_operation_count":3,"db_error_count":0,"db_timeout_count":0,"shared_cacheable":false,"runtime_provider":"node","request_id":"42f7dd9f-4d89-4b39-b8be-5d2b22f00947"}
+{"event":"agent-native.slow_request","deployment_environment":"local","app":"127","agent_native_app":"127","template":"127","agent_native_template":"127","method":"GET","path":"/r/:id","status":200,"duration_ms":9976,"cold_start":false,"request_sequence":3,"boot_to_module_ms":9685,"module_to_request_ms":15652,"process_age_ms":25337,"framework_ready_wait_ms":0,"db_measured":true,"db_ms":0,"db_connect_ms":0,"db_operation_count":0,"db_error_count":0,"db_timeout_count":0,"shared_cacheable":true,"runtime_provider":"node","request_id":"5f5c8ace-a1a5-4788-9d05-94e53c0d8d2e"}
+Created recording "Local storage recovery QA" (26c9e2ae-5a09-45bd-8c4c-d39b12f9b253)
+[agent-native] No file upload provider configured. Use Builder.io (free tier available) in Settings → File uploads, or register a custom provider (S3, R2, GCS, …) via registerFileUploadProvider().
+Created recording "Local storage recovery QA" (6ff0bf65-1cb3-4632-839c-ab7ad6697d1b)
+[agent-native/secrets] SECRETS_ENCRYPTION_KEY not set — using a machine-local fallback. Set an app-scoped *_SECRETS_ENCRYPTION_KEY, SECRETS_ENCRYPTION_KEY, or BETTER_AUTH_SECRET for production. Production deploys without one of these env vars now hard-fail.
+[post-finalize] dispatching {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'media-ready',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'media-ready'
+}
+[post-finalize] dispatching {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'media-ready',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'media-ready'
+}
+[post-finalize] dispatching {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail'
+}
+[clips] recording thumbnail media fetch skipped {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  error: 'Recording media URL is blocked by server safety policy.'
+}
+[post-finalize] dispatching {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail'
+}
+[post-finalize] dispatching {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail'
+}
+[clips] recording thumbnail media fetch skipped {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  error: 'Recording media URL is blocked by server safety policy.'
+}
+[post-finalize] dispatching {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail'
+}
+[post-finalize] dispatching {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail'
+}
+[clips] recording thumbnail media fetch skipped {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  error: 'Recording media URL is blocked by server safety policy.'
+}
+[post-finalize] dispatching {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail'
+}
+[post-finalize] dispatching {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail'
+}
+[clips] recording thumbnail media fetch skipped {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  error: 'Recording media URL is blocked by server safety policy.'
+}
+[post-finalize] dispatching {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail'
+}
+[post-finalize] dispatching {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail'
+}
+[clips] recording thumbnail media fetch skipped {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  error: 'Recording media URL is blocked by server safety policy.'
+}
+[post-finalize] dispatching {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail'
+}
+[post-finalize] dispatching {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail'
+}
+[clips] recording thumbnail media fetch skipped {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  error: 'Recording media URL is blocked by server safety policy.'
+}
+[post-finalize-worker] thumbnail retries exhausted {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  status: 'skipped-media-fetch',
+  retryAttempt: 5
+}
+[post-finalize] dispatch accepted {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail',
+  status: 200
+}
+{"event":"agent-native.slow_request","deployment_environment":"local","app":"127","agent_native_app":"127","template":"127","agent_native_template":"127","method":"POST","path":"/api/_agent-native-background/post-finalize-worker","status":200,"duration_ms":30018,"cold_start":false,"request_sequence":305,"boot_to_module_ms":9685,"module_to_request_ms":226677,"process_age_ms":236362,"framework_ready_wait_ms":0,"db_measured":true,"db_ms":0,"db_connect_ms":0,"db_operation_count":0,"db_error_count":0,"db_timeout_count":0,"shared_cacheable":false,"runtime_provider":"node","request_id":"e34c73c8-0fd5-4fb4-b352-fa2e7394d2f3"}
+[post-finalize] dispatch accepted {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail',
+  status: 200
+}
+{"event":"agent-native.slow_request","deployment_environment":"local","app":"127","agent_native_app":"127","template":"127","agent_native_template":"127","method":"POST","path":"/api/_agent-native-background/post-finalize-worker","status":200,"duration_ms":30026,"cold_start":false,"request_sequence":304,"boot_to_module_ms":9685,"module_to_request_ms":226671,"process_age_ms":236356,"framework_ready_wait_ms":0,"db_measured":true,"db_ms":2,"db_connect_ms":0,"db_operation_count":2,"db_error_count":0,"db_timeout_count":0,"shared_cacheable":false,"runtime_provider":"node","request_id":"a63db4e5-7137-4a3c-bf27-58dc5728aaff"}
+[post-finalize] dispatch accepted {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail',
+  status: 200
+}
+{"event":"agent-native.slow_request","deployment_environment":"local","app":"127","agent_native_app":"127","template":"127","agent_native_template":"127","method":"POST","path":"/api/_agent-native-background/post-finalize-worker","status":200,"duration_ms":60034,"cold_start":false,"request_sequence":263,"boot_to_module_ms":9685,"module_to_request_ms":196664,"process_age_ms":206349,"framework_ready_wait_ms":0,"db_measured":true,"db_ms":0,"db_connect_ms":0,"db_operation_count":0,"db_error_count":0,"db_timeout_count":0,"shared_cacheable":false,"runtime_provider":"node","request_id":"c90cd971-ca46-4a6c-8030-82c28cc46f1f"}
+[post-finalize] dispatch accepted {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail',
+  status: 200
+}
+{"event":"agent-native.slow_request","deployment_environment":"local","app":"127","agent_native_app":"127","template":"127","agent_native_template":"127","method":"POST","path":"/api/_agent-native-background/post-finalize-worker","status":200,"duration_ms":60047,"cold_start":false,"request_sequence":262,"boot_to_module_ms":9685,"module_to_request_ms":196652,"process_age_ms":206337,"framework_ready_wait_ms":0,"db_measured":true,"db_ms":1,"db_connect_ms":0,"db_operation_count":2,"db_error_count":0,"db_timeout_count":0,"shared_cacheable":false,"runtime_provider":"node","request_id":"0c75e8ea-5524-4844-a62e-61cfbf417f15"}
+[post-finalize] dispatch accepted {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail',
+  status: 200
+}
+{"event":"agent-native.slow_request","deployment_environment":"local","app":"127","agent_native_app":"127","template":"127","agent_native_template":"127","method":"POST","path":"/api/_agent-native-background/post-finalize-worker","status":200,"duration_ms":80060,"cold_start":false,"request_sequence":241,"boot_to_module_ms":9685,"module_to_request_ms":176640,"process_age_ms":186325,"framework_ready_wait_ms":0,"db_measured":true,"db_ms":0,"db_connect_ms":0,"db_operation_count":0,"db_error_count":0,"db_timeout_count":0,"shared_cacheable":false,"runtime_provider":"node","request_id":"6e7e8f79-a55e-42d7-883a-9bf524598f66"}
+[post-finalize] dispatch accepted {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail',
+  status: 200
+}
+{"event":"agent-native.slow_request","deployment_environment":"local","app":"127","agent_native_app":"127","template":"127","agent_native_template":"127","method":"POST","path":"/api/_agent-native-background/post-finalize-worker","status":200,"duration_ms":80071,"cold_start":false,"request_sequence":240,"boot_to_module_ms":9685,"module_to_request_ms":176628,"process_age_ms":186313,"framework_ready_wait_ms":0,"db_measured":true,"db_ms":0,"db_connect_ms":0,"db_operation_count":2,"db_error_count":0,"db_timeout_count":0,"shared_cacheable":false,"runtime_provider":"node","request_id":"7c260c3b-e6e9-4f81-bc07-85fdf5cc015f"}
+[post-finalize] dispatch accepted {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail',
+  status: 200
+}
+{"event":"agent-native.slow_request","deployment_environment":"local","app":"127","agent_native_app":"127","template":"127","agent_native_template":"127","method":"POST","path":"/api/_agent-native-background/post-finalize-worker","status":200,"duration_ms":90091,"cold_start":false,"request_sequence":227,"boot_to_module_ms":9685,"module_to_request_ms":166610,"process_age_ms":176295,"framework_ready_wait_ms":0,"db_measured":true,"db_ms":0,"db_connect_ms":0,"db_operation_count":0,"db_error_count":0,"db_timeout_count":0,"shared_cacheable":false,"runtime_provider":"node","request_id":"3e246a27-3efa-4ea7-a139-d371be901cc1"}
+[post-finalize] dispatch accepted {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail',
+  status: 200
+}
+{"event":"agent-native.slow_request","deployment_environment":"local","app":"127","agent_native_app":"127","template":"127","agent_native_template":"127","method":"POST","path":"/api/_agent-native-background/post-finalize-worker","status":200,"duration_ms":90105,"cold_start":false,"request_sequence":226,"boot_to_module_ms":9685,"module_to_request_ms":166597,"process_age_ms":176282,"framework_ready_wait_ms":0,"db_measured":true,"db_ms":0,"db_connect_ms":0,"db_operation_count":2,"db_error_count":0,"db_timeout_count":0,"shared_cacheable":false,"runtime_provider":"node","request_id":"e77d4995-a523-4751-916c-84187f7ee91d"}
+[post-finalize] dispatch accepted {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail',
+  status: 200
+}
+{"event":"agent-native.slow_request","deployment_environment":"local","app":"127","agent_native_app":"127","template":"127","agent_native_template":"127","method":"POST","path":"/api/_agent-native-background/post-finalize-worker","status":200,"duration_ms":95134,"cold_start":false,"request_sequence":220,"boot_to_module_ms":9685,"module_to_request_ms":161569,"process_age_ms":171254,"framework_ready_wait_ms":0,"db_measured":true,"db_ms":0,"db_connect_ms":0,"db_operation_count":0,"db_error_count":0,"db_timeout_count":0,"shared_cacheable":false,"runtime_provider":"node","request_id":"6a758238-4dba-4cbe-beb1-482c827118f3"}
+[post-finalize] dispatch accepted {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail',
+  status: 200
+}
+{"event":"agent-native.slow_request","deployment_environment":"local","app":"127","agent_native_app":"127","template":"127","agent_native_template":"127","method":"POST","path":"/api/_agent-native-background/post-finalize-worker","status":200,"duration_ms":95143,"cold_start":false,"request_sequence":219,"boot_to_module_ms":9685,"module_to_request_ms":161560,"process_age_ms":171245,"framework_ready_wait_ms":0,"db_measured":true,"db_ms":1,"db_connect_ms":0,"db_operation_count":2,"db_error_count":0,"db_timeout_count":0,"shared_cacheable":false,"runtime_provider":"node","request_id":"0d2626e1-b0dd-4022-89ce-3ef87f227862"}
+[post-finalize] dispatch accepted {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'thumbnail',
+  status: 200
+}
+{"event":"agent-native.slow_request","deployment_environment":"local","app":"127","agent_native_app":"127","template":"127","agent_native_template":"127","method":"POST","path":"/api/_agent-native-background/post-finalize-worker","status":200,"duration_ms":95205,"cold_start":false,"request_sequence":218,"boot_to_module_ms":9685,"module_to_request_ms":161522,"process_age_ms":171207,"framework_ready_wait_ms":0,"db_measured":true,"db_ms":20,"db_connect_ms":0,"db_operation_count":32,"db_error_count":0,"db_timeout_count":0,"shared_cacheable":false,"runtime_provider":"node","request_id":"046f31f8-0f72-47df-b0fb-d94d8db1fc4b"}
+[post-finalize] dispatch accepted {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'media-ready',
+  status: 200
+}
+{"event":"agent-native.slow_request","deployment_environment":"local","app":"127","agent_native_app":"127","template":"127","agent_native_template":"127","method":"POST","path":"/api/_agent-native-background/post-finalize-worker","status":200,"duration_ms":100304,"cold_start":false,"request_sequence":212,"boot_to_module_ms":9685,"module_to_request_ms":156444,"process_age_ms":166129,"framework_ready_wait_ms":0,"db_measured":true,"db_ms":0,"db_connect_ms":0,"db_operation_count":0,"db_error_count":0,"db_timeout_count":0,"shared_cacheable":false,"runtime_provider":"node","request_id":"b3df0636-9c48-4f1e-ac33-cc6c7db587df"}
+[post-finalize] dispatch accepted {
+  recordingId: '6ff0bf65-1cb3-4632-839c-ab7ad6697d1b',
+  kind: 'media-ready',
+  status: 200
+}
+{"event":"agent-native.slow_request","deployment_environment":"local","app":"127","agent_native_app":"127","template":"127","agent_native_template":"127","method":"POST","path":"/_agent-native/actions/finalize-recording","status":200,"duration_ms":100507,"cold_start":false,"request_sequence":211,"boot_to_module_ms":9685,"module_to_request_ms":156249,"process_age_ms":165934,"framework_ready_wait_ms":0,"db_measured":true,"db_ms":20,"db_connect_ms":0,"db_operation_count":24,"db_error_count":0,"db_timeout_count":0,"shared_cacheable":false,"runtime_provider":"node","request_id":"994f5559-e465-4e08-980c-80e9c35aa781"}
+Created recording "Local storage recovery QA" (1bfb0435-0c04-49ef-b600-4e666816aec6)
+[post-finalize] dispatching {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'media-ready',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'media-ready'
+}
+[post-finalize] dispatching {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'media-ready',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'media-ready'
+}
+[post-finalize] dispatching {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'thumbnail',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'thumbnail'
+}
+[clips] recording thumbnail media fetch skipped {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  error: 'Recording media URL is blocked by server safety policy.'
+}
+[post-finalize] dispatching {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'thumbnail',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'thumbnail'
+}
+[post-finalize] dispatching {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'thumbnail',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'thumbnail'
+}
+[clips] recording thumbnail media fetch skipped {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  error: 'Recording media URL is blocked by server safety policy.'
+}
+[post-finalize] dispatching {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'thumbnail',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'thumbnail'
+}
+[post-finalize] dispatching {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'thumbnail',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'thumbnail'
+}
+[clips] recording thumbnail media fetch skipped {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  error: 'Recording media URL is blocked by server safety policy.'
+}
+[post-finalize] dispatching {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'thumbnail',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'thumbnail'
+}
+[post-finalize] dispatching {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'thumbnail',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'thumbnail'
+}
+[clips] recording thumbnail media fetch skipped {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  error: 'Recording media URL is blocked by server safety policy.'
+}
+[post-finalize] dispatching {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'thumbnail',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'thumbnail'
+}
+[post-finalize] dispatching {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'thumbnail',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'thumbnail'
+}
+[clips] recording thumbnail media fetch skipped {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  error: 'Recording media URL is blocked by server safety policy.'
+}
+[post-finalize] dispatching {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'thumbnail',
+  workerUrl: 'http://127.0.0.1:41867/api/_agent-native-background/post-finalize-worker',
+  usesDurableBackground: false
+}
+[post-finalize-worker] received job {
+  recordingId: '1bfb0435-0c04-49ef-b600-4e666816aec6',
+  kind: 'thumbnail'
+}

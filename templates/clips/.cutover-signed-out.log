@@ -1,0 +1,39 @@
+[agent-native] Clips listening on http://127.0.0.1:41867/ (root: /Users/steve/Projects/worktrees/agent-native-clips-cutover-local/templates/clips)
+
+  VITE v8.1.0  ready in 3061 ms
+
+  ➜  Local:   http://127.0.0.1:41867/
+10:06:56 AM [vite] (nitro) warning: 
+/Users/steve/Projects/worktrees/agent-native-clips-cutover-local/packages/core/src/server/app-release-migrations.ts
+26 |  	const pluginPath = path.join(cwd, APP_DB_PLUGIN);
+27 |  	if (!existsSync(pluginPath)) return { status: "no-app-tables" };
+28 |  	const plugin = (await import(pathToFileURL(pluginPath).href)).default;
+   |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+29 |  	if (typeof plugin !== "function") {
+30 |  		throw new Error(`${APP_DB_PLUGIN} must default-export its migration plugin (export default runMigrations([...], { t...
+The above dynamic import cannot be analyzed by Vite.
+See https://github.com/rollup/plugins/tree/master/packages/dynamic-import-vars#limitations for supported dynamic import formats. If this is intended to be left as-is, you can use the /* @vite-ignore */ comment inside the import() call to suppress this warning.
+
+  Plugin: vite:import-analysis
+  File: /Users/steve/Projects/worktrees/agent-native-clips-cutover-local/packages/core/src/server/app-release-migrations.ts
+(node:72270) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[agent-native] GET /_agent-native/application-state failed (401): Unauthenticated HTTPError: Unauthenticated
+    at createError (/Users/steve/Projects/worktrees/agent-native-clips-cutover-local/node_modules/.pnpm/h3@2.0.1_crossws@0.4.15_srvx@1.0.5__ocache@0.3.0/node_modules/h3/dist/h3.mjs:1690:9)
+    at getSessionId (/Users/steve/Projects/worktrees/agent-native-clips-cutover-local/packages/core/src/application-state/handlers.ts:52:9)
+    at /Users/steve/Projects/worktrees/agent-native-clips-cutover-local/packages/core/src/application-state/handlers.ts:121:21
+    at Array.<anonymous> (/Users/steve/Projects/worktrees/agent-native-clips-cutover-local/packages/core/src/server/framework-request-handler.ts:789:22)
+    at Module.fetch (file:///Users/steve/Projects/worktrees/agent-native-clips-cutover-local/node_modules/.pnpm/nitro@3.0.260903-beta/node_modules/nitro/dist/runtime/internal/vite/dev-worker.mjs:263:12)
+{"event":"agent-native.slow_request","deployment_environment":"local","app":"127","agent_native_app":"127","template":"127","agent_native_template":"127","method":"GET","path":"/_agent-native/application-state","status":401,"duration_ms":269,"cold_start":true,"request_sequence":1,"boot_to_module_ms":4942,"module_to_request_ms":5922,"process_age_ms":10864,"framework_ready_wait_ms":1,"db_measured":true,"db_ms":0,"db_connect_ms":0,"db_operation_count":0,"db_error_count":0,"db_timeout_count":0,"startup_db_ms":0,"shared_cacheable":false,"runtime_provider":"node","request_id":"9b100619-24b3-4f43-88ac-4784908853b2"}
+[agent-native] DELETE /_agent-native/application-state/browser-tab-used failed (401): Unauthenticated HTTPError: Unauthenticated
+    at createError (/Users/steve/Projects/worktrees/agent-native-clips-cutover-local/node_modules/.pnpm/h3@2.0.1_crossws@0.4.15_srvx@1.0.5__ocache@0.3.0/node_modules/h3/dist/h3.mjs:1690:9)
+    at getSessionId (/Users/steve/Projects/worktrees/agent-native-clips-cutover-local/packages/core/src/application-state/handlers.ts:52:9)
+    at /Users/steve/Projects/worktrees/agent-native-clips-cutover-local/packages/core/src/application-state/handlers.ts:294:21
+    at Array.<anonymous> (/Users/steve/Projects/worktrees/agent-native-clips-cutover-local/packages/core/src/server/framework-request-handler.ts:789:22)
+    at Module.fetch (file:///Users/steve/Projects/worktrees/agent-native-clips-cutover-local/node_modules/.pnpm/nitro@3.0.260903-beta/node_modules/nitro/dist/runtime/internal/vite/dev-worker.mjs:263:12)
+{"event":"agent-native.slow_request","deployment_environment":"local","app":"127","agent_native_app":"127","template":"127","agent_native_template":"127","method":"GET","path":"/r/:id","status":200,"duration_ms":7562,"cold_start":false,"request_sequence":4,"boot_to_module_ms":4942,"module_to_request_ms":12226,"process_age_ms":17168,"framework_ready_wait_ms":0,"db_measured":true,"db_ms":0,"db_connect_ms":0,"db_operation_count":0,"db_error_count":0,"db_timeout_count":0,"shared_cacheable":true,"runtime_provider":"node","request_id":"11a5e36e-5265-408e-8d86-9c2f64ed9185"}
+[agent-native] GET /_agent-native/webmcp/manifest failed (401): Unauthorized HTTPError: Unauthorized
+    at createError (/Users/steve/Projects/worktrees/agent-native-clips-cutover-local/node_modules/.pnpm/h3@2.0.1_crossws@0.4.15_srvx@1.0.5__ocache@0.3.0/node_modules/h3/dist/h3.mjs:1690:9)
+    at /Users/steve/Projects/worktrees/agent-native-clips-cutover-local/packages/core/src/server/action-routes.ts:2140:15
+    at Array.<anonymous> (/Users/steve/Projects/worktrees/agent-native-clips-cutover-local/packages/core/src/server/framework-request-handler.ts:789:22)
+    at Module.fetch (file:///Users/steve/Projects/worktrees/agent-native-clips-cutover-local/node_modules/.pnpm/nitro@3.0.260903-beta/node_modules/nitro/dist/runtime/internal/vite/dev-worker.mjs:263:12)
