@@ -127,6 +127,7 @@ import {
   DELETE_OLD_APP_CONTEXT,
   isAnStudioAppLimit,
 } from "@/lib/an-studio-limit";
+import { openDesignPath } from "@/lib/design-editor-route";
 import {
   parseDesignFilter,
   readStoredDesignFilter,
@@ -1046,7 +1047,7 @@ export default function Index() {
             })
             .catch(() => {});
           reportPromptSubmitted(result.id);
-          void navigate(`/design/${result.id}`);
+          openDesignPath(navigate, `/design/${result.id}`);
           return;
         } catch (error) {
           setNewDesignHandoffPending(false);
@@ -1181,7 +1182,7 @@ export default function Index() {
       homeSuggestionPromptTextRef.current = null;
       trace("persist", "new-design-handoff", { id });
       setNewDesignHandoffPending(true);
-      void navigate(`/design/${id}`);
+      openDesignPath(navigate, `/design/${id}`);
     },
     [
       createDesign,
@@ -1206,7 +1207,7 @@ export default function Index() {
     try {
       const { id, ready } = createDesign(t("home.untitledDesign"), "blank");
       await ready;
-      void navigate(`/design/${id}`);
+      openDesignPath(navigate, `/design/${id}`);
     } catch (error) {
       skipToEditorPendingRef.current = false;
       setNewDesignHandoffPending(false);
@@ -1270,7 +1271,7 @@ export default function Index() {
             queryKey: ["action", "list-designs"],
           });
           if (data?.id) {
-            void navigate(`/design/${data.id}`);
+            openDesignPath(navigate, `/design/${data.id}`);
           } else {
             setNewDesignHandoffPending(false);
           }
@@ -1620,7 +1621,9 @@ export default function Index() {
                         items={designs}
                         selectedIds={selectedDesignIds}
                         onSelectedIdsChange={setSelectedDesignIds}
-                        onOpen={(id) => void navigate(`/design/${id}`)}
+                        onOpen={(id) =>
+                          openDesignPath(navigate, `/design/${id}`)
+                        }
                         onIntent={warmDesignOpen}
                         presence={designPresence.data?.presence}
                         actions={{
