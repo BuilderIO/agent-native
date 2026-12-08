@@ -475,6 +475,8 @@ export interface AgentChatRuntimeApprovalRequestEvent extends AgentChatRuntimeEv
   readonly toolCallId?: AgentChatRuntimeToolCallId;
   readonly toolName?: string;
   readonly message: string;
+  /** The action wrote `message`, so it says what is being approved. */
+  readonly actionQuestion?: true;
   readonly input?: unknown;
   readonly allowPersistentApproval?: false;
   /** The server's approval row, when the agent-native store created one. */
@@ -4882,6 +4884,7 @@ function mapAgentNativeEvent(
         toolCallId: approvalToolCallId,
         toolName: ev.tool,
         message: ev.label ?? "Approve this tool call?",
+        ...(ev.label ? { actionQuestion: true as const } : {}),
         input: ev.input,
         ...(ev.allowPersistentApproval === false
           ? { allowPersistentApproval: false }

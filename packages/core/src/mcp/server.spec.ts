@@ -1153,6 +1153,30 @@ function renderedLinks(markdown: string): string[] {
   return links;
 }
 
+describe("delegated MCP credential issue time", () => {
+  it("rejects issue-time claims on arbitrary A2A user tokens", () => {
+    expect(
+      mcpBuildServer.acceptsDelegatedMcpCredentialIssueTime({
+        deploymentSecretVerified: false,
+        firstPartyMcp: false,
+        tokenScope: undefined,
+        audienceVerified: true,
+      }),
+    ).toBe(false);
+  });
+
+  it("does not accept the issue time when the audience was unchecked", () => {
+    expect(
+      mcpBuildServer.acceptsDelegatedMcpCredentialIssueTime({
+        deploymentSecretVerified: true,
+        firstPartyMcp: true,
+        tokenScope: "mcp-connect",
+        audienceVerified: false,
+      }),
+    ).toBe(false);
+  });
+});
+
 describe("handleMcpRequest — web-standard runtime fallback (no Node req/res)", () => {
   beforeEach(() => {
     vi.stubEnv(
