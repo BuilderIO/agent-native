@@ -902,9 +902,7 @@ export function TypographyProperties({
             labels={{
               popup: t("editPanel.labels.font"),
               mixed: MIXED_VALUE,
-              search: t("root.commandSearch"),
               catalogUnavailable: t("editPanel.fontPicker.catalogUnavailable"),
-              fonts: t("editPanel.fontPicker.fonts"),
               tokens: t("designEditor.tokens.field.open"),
               detach: t("designEditor.tokens.field.detach"),
               tokensLoading: t("designEditor.tokens.field.loading"),
@@ -942,9 +940,7 @@ export function TypographyProperties({
             labels={{
               popup: t("editPanel.labels.weight"),
               mixed: MIXED_VALUE,
-              weights: t("editPanel.fontPicker.weights"),
               tokens: t("designEditor.tokens.field.open"),
-              close: t("editPanel.fontPicker.close"),
               detach: t("designEditor.tokens.field.detach"),
               tokensLoading: t("designEditor.tokens.field.loading"),
               tokensError: t("editPanel.colorPicker.tokensFailed"),

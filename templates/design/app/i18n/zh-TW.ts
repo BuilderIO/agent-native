@@ -1032,9 +1032,6 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "無法載入完整字型庫。",
-      fonts: "字型",
-      weights: "字重",
-      close: "關閉",
       noTokens: "沒有字型權杖",
       noWeightTokens: "沒有字重權杖",
     },
@@ -1693,8 +1690,6 @@ export default {
       },
       field: {
         heading: "{{library}}/{{group}}",
-        search: "搜尋或輸入值",
-        searchLabel: "搜尋權杖",
         noMatches: "沒有與「{{query}}」相符的{{label}}權杖",
         use: "使用 {{value}}",
         createFrom: "從 {{value}} 建立權杖…",

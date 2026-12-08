@@ -828,7 +828,7 @@ async function runSession() {
       !(await step("select", async () => {
         const modifier = process.platform === "darwin" ? "Meta" : "Control";
         const details = page.getByRole("button", {
-          name: "Typography details",
+          name: "Formatting",
         });
         for (let attempt = 0; attempt < 2; attempt += 1) {
           await page.keyboard.press("Escape");

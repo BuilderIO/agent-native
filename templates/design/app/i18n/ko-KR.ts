@@ -847,9 +847,6 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "전체 글꼴 라이브러리를 불러오지 못했습니다.",
-      fonts: "글꼴",
-      weights: "굵기",
-      close: "닫기",
       noTokens: "글꼴 토큰 없음",
       noWeightTokens: "굵기 토큰 없음",
     },
@@ -1470,8 +1467,6 @@ export default {
       },
       field: {
         heading: "{{library}}/{{group}}",
-        search: "검색하거나 값 입력",
-        searchLabel: "토큰 검색",
         noMatches: '"{{query}}"과(와) 일치하는 {{label}} 토큰이 없습니다',
         use: "{{value}} 사용",
         createFrom: "{{value}}(으)로 토큰 만들기…",

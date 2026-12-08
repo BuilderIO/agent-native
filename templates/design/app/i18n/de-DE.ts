@@ -862,9 +862,6 @@ export default {
     fontPicker: {
       catalogUnavailable:
         "Die vollständige Schriftbibliothek konnte nicht geladen werden.",
-      fonts: "Schriftarten",
-      weights: "Gewichte",
-      close: "Schließen",
       noTokens: "Keine Schrift-Tokens",
       noWeightTokens: "Keine Gewichts-Tokens",
     },
@@ -1507,8 +1504,6 @@ export default {
       },
       field: {
         heading: "{{library}}/{{group}}",
-        search: "Suchen oder Wert eingeben",
-        searchLabel: "Tokens durchsuchen",
         noMatches: 'Keine {{label}}-Tokens passen zu "{{query}}"',
         use: "{{value}} verwenden",
         createFrom: "Token aus {{value}} erstellen…",

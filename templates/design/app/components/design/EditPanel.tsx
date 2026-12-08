@@ -1493,7 +1493,6 @@ function PageProperties({
                 options={fontFamilyOptions}
                 labels={{
                   popup: t("editPanel.labels.font"),
-                  search: t("root.commandSearch"),
                   catalogUnavailable: t(
                     "editPanel.fontPicker.catalogUnavailable",
                   ),

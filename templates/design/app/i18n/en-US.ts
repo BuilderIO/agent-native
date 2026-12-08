@@ -778,9 +778,6 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "Couldn't load the full font library.",
-      fonts: "Fonts",
-      weights: "Weights",
-      close: "Close",
       noTokens: "No font tokens",
       noWeightTokens: "No weight tokens",
     },
@@ -1411,8 +1408,6 @@ export default {
       },
       field: {
         heading: "{{library}}/{{group}}",
-        search: "Search or type a value",
-        searchLabel: "Search tokens",
         noMatches: 'No {{label}} tokens match "{{query}}"',
         use: "Use {{value}}",
         createFrom: "Create token from {{value}}…",

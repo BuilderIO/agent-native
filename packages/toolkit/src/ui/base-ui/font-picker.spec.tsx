@@ -311,7 +311,11 @@ describe("FontPicker tokens", () => {
       tokens: readyTokens,
       onDetach,
     });
-    expect(optionNames().slice(0, 3)).toEqual(["Detach token", "Heading", "Body"]);
+    expect(optionNames().slice(0, 3)).toEqual([
+      "Detach token",
+      "Heading",
+      "Body",
+    ]);
     await act(async () =>
       fireEvent.click(screen.getByRole("option", { name: "Detach token" })),
     );

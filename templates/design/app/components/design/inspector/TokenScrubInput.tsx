@@ -586,8 +586,6 @@ function TokenCombobox({
             label: propertyName,
             query,
           }),
-        search: t("designEditor.tokens.field.search"),
-        searchLabel: t("designEditor.tokens.field.searchLabel"),
       }}
     >
       {(field) => (

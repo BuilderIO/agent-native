@@ -859,9 +859,6 @@ export default {
     fontPicker: {
       catalogUnavailable:
         "No se pudo cargar la biblioteca completa de fuentes.",
-      fonts: "Fuentes",
-      weights: "Grosores",
-      close: "Cerrar",
       noTokens: "No hay tokens de fuente",
       noWeightTokens: "No hay tokens de grosor",
     },
@@ -1503,8 +1500,6 @@ export default {
       },
       field: {
         heading: "{{library}}/{{group}}",
-        search: "Busca o escribe un valor",
-        searchLabel: "Buscar tokens",
         noMatches: 'Ningún token de {{label}} coincide con "{{query}}"',
         use: "Usar {{value}}",
         createFrom: "Crear token a partir de {{value}}…",

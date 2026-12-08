@@ -2,14 +2,7 @@ import {
   type FontPickerOwnProps,
   fontPickerProps,
 } from "@agent-native/design-system";
-import {
-  IconAdjustmentsHorizontal,
-  IconCheck,
-  IconChevronDown,
-  IconPlus,
-  IconSearch,
-  IconX,
-} from "@tabler/icons-react";
+import { IconCheck, IconChevronDown } from "@tabler/icons-react";
 import * as React from "react";
 
 import {
@@ -79,14 +72,7 @@ const GENERIC_FAMILIES = new Set([
 export interface FontPickerLabels {
   popup: string;
   mixed: string;
-  fonts: string;
   tokens: string;
-  close: string;
-  search: string;
-  sources: string;
-  allFonts: string;
-  googleFonts: string;
-  inThisDesign: string;
   addFont: string;
   catalogUnavailable: string;
   noFonts: string;
@@ -98,10 +84,6 @@ export interface FontPickerLabels {
 
 /** Glyphs for the popup's buttons, the search field and the selected row. */
 export interface FontPickerIcons {
-  close: React.ReactNode;
-  sources: React.ReactNode;
-  addFont: React.ReactNode;
-  search: React.ReactNode;
   check: React.ReactNode;
 }
 
@@ -145,14 +127,7 @@ export interface FontPickerProps
 const DEFAULT_LABELS: FontPickerLabels = {
   popup: "Font",
   mixed: "Mixed",
-  fonts: "Fonts",
   tokens: "Tokens",
-  close: "Close",
-  search: "Search",
-  sources: "Font sources",
-  allFonts: "All fonts",
-  googleFonts: "Google Fonts",
-  inThisDesign: "In this design",
   addFont: "Add font",
   catalogUnavailable: "Couldn't load the full font library.",
   noFonts: "No fonts",
@@ -163,10 +138,6 @@ const DEFAULT_LABELS: FontPickerLabels = {
 };
 
 const DEFAULT_ICONS: FontPickerIcons = {
-  close: <IconX />,
-  sources: <IconAdjustmentsHorizontal />,
-  addFont: <IconPlus />,
-  search: <IconSearch />,
   check: <IconCheck />,
 };
 
@@ -224,12 +195,11 @@ function matchTokens(
 }
 
 /**
- * Picks a font for text. The trigger is a field that names the font; its
- * popover has a Fonts tab, which searches the Google Fonts catalog and the
- * caller's fonts with every name drawn in its own face, and a Tokens tab with
- * the design's font-family tokens. A menu narrows the fonts to one source, and
- * "Add font" hands off to the host's upload. Arrow keys move through the list
- * from the search field and Enter chooses.
+ * Picks a font for text. The field names the font and is a combobox: clicking
+ * it opens one list, the design's font-family tokens under a Tokens heading
+ * and then the fonts, each name drawn in its own face, and typing in the field
+ * filters it. "Add font" hands off to the host's upload. Arrow keys move
+ * through the list and Enter chooses.
  *
  * @import import { FontPicker } from "@agent-native/toolkit/ui/base-ui/font-picker";
  */
@@ -699,14 +669,14 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
               {note.text}
             </div>
           ))}
-          <div
-            id={listId}
-            role="listbox"
-            aria-label={labels.popup}
-            className="font-picker-listbox"
-          >
+          <div className="font-picker-listbox">
             <div
               ref={viewportRef}
+              id={listId}
+              role="listbox"
+              aria-label={labels.popup}
+              aria-owns={actionRow ? `${listId}-${actionIndex}` : undefined}
+              tabIndex={0}
               className="combobox-list font-picker-list"
               data-size="sm"
               data-variant="solid"

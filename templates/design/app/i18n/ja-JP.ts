@@ -855,9 +855,6 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "フォントライブラリ全体を読み込めませんでした。",
-      fonts: "フォント",
-      weights: "ウェイト",
-      close: "閉じる",
       noTokens: "フォントトークンがありません",
       noWeightTokens: "ウェイトトークンがありません",
     },
@@ -1488,8 +1485,6 @@ export default {
       },
       field: {
         heading: "{{library}}/{{group}}",
-        search: "検索または値を入力",
-        searchLabel: "トークンを検索",
         noMatches: "「{{query}}」に一致する{{label}}トークンはありません",
         use: "{{value}}を使用",
         createFrom: "{{value}}からトークンを作成…",

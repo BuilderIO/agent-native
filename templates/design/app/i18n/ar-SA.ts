@@ -847,9 +847,6 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "تعذّر تحميل مكتبة الخطوط الكاملة.",
-      fonts: "الخطوط",
-      weights: "الأوزان",
-      close: "إغلاق",
       noTokens: "لا توجد رموز خطوط",
       noWeightTokens: "لا توجد رموز أوزان",
     },
@@ -1489,8 +1486,6 @@ export default {
       },
       field: {
         heading: "{{library}}/{{group}}",
-        search: "ابحث أو اكتب قيمة",
-        searchLabel: "البحث في الرموز",
         noMatches: 'لا توجد رموز {{label}} تطابق "{{query}}"',
         use: "استخدام {{value}}",
         createFrom: "إنشاء رمز من {{value}}…",

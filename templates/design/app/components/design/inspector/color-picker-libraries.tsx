@@ -48,7 +48,10 @@ export function ColorLibraries({
 
   if (!tokens || tokens.status === "loading") {
     return (
-      <div className={cn("flex flex-col gap-1 p-3", LIBRARIES_HEIGHT)} aria-busy="true">
+      <div
+        className={cn("flex flex-col gap-1 p-3", LIBRARIES_HEIGHT)}
+        aria-busy="true"
+      >
         {[0, 1, 2].map((row) => (
           <div key={row} className="flex items-center gap-2 px-1">
             <Skeleton className="size-4" />

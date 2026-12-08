@@ -47,33 +47,55 @@ async function openPicker(props: Partial<FontWeightPickerProps>) {
       {...props}
     />,
   );
-  await act(async () => press(screen.getByRole("button", { name: "Weight" })));
+  await act(async () =>
+    press(screen.getByRole("combobox", { name: "Weight" })),
+  );
+  await screen.findByRole("listbox");
   return { onValueChange };
 }
 
 const optionNames = () =>
   screen.getAllByRole("option").map((option) => option.textContent);
 
-it("opens on Weights for a plain weight and on Tokens for a bound one", async () => {
+// oracle-change: one list, weights then tokens under a heading, instead of Weights and Tokens tabs
+it("lists the weights, then the tokens under a Tokens heading, with Detach first when bound", async () => {
   await openPicker({ value: "700" });
-  expect(optionNames()).toEqual(["Regular 400", "Bold 700"]);
+  expect(optionNames()).toEqual([
+    "Regular 400",
+    "Bold 700",
+    "font-weight-bold 700",
+  ]);
+  expect(screen.getByText("Tokens")).toBeTruthy();
   expect(screen.getByRole("option", { selected: true }).textContent).toBe(
     "Bold 700",
   );
   cleanup();
 
-  await openPicker({ value: "var(--font-weight-bold)", onDetach: vi.fn() });
-  expect(optionNames()).toEqual(["Detach token", "font-weight-bold700"]);
+  const onDetach = vi.fn();
+  const { onValueChange } = await openPicker({
+    value: "var(--font-weight-bold)",
+    onDetach,
+  });
+  expect(optionNames()).toEqual([
+    "Regular 400",
+    "Bold 700",
+    "Detach token",
+    "font-weight-bold 700",
+  ]);
   expect(screen.getByRole("option", { selected: true }).textContent).toBe(
-    "font-weight-bold700",
+    "font-weight-bold 700",
   );
+  await act(async () =>
+    press(screen.getByRole("option", { name: "Detach token" })),
+  );
+  expect(onDetach).toHaveBeenCalledTimes(1);
+  expect(onValueChange).not.toHaveBeenCalled();
 });
 
 it("names the bound token on its trigger and writes var() on choose", async () => {
   const { onValueChange } = await openPicker({ value: "400" });
-  await act(async () => press(screen.getByRole("button", { name: "Tokens" })));
   await act(async () =>
-    fireEvent.click(screen.getByRole("option", { name: /font-weight-bold/ })),
+    press(screen.getByRole("option", { name: /font-weight-bold/ })),
   );
   expect(onValueChange).toHaveBeenCalledWith("var(--font-weight-bold)");
   cleanup();
@@ -87,19 +109,18 @@ it("names the bound token on its trigger and writes var() on choose", async () =
       onValueChange={vi.fn()}
     />,
   );
-  expect(screen.getByRole("button", { name: "Weight" }).textContent).toBe(
+  expect(screen.getByRole("combobox", { name: "Weight" }).textContent).toBe(
     "font-weight-bold",
   );
 });
 
-it("moves with the arrow keys and chooses with Enter", async () => {
-  Object.defineProperty(HTMLElement.prototype, "scrollIntoView", {
-    configurable: true,
-    value: vi.fn(),
-  });
-  const { onValueChange } = await openPicker({ value: "400" });
-  const list = screen.getByRole("listbox");
-  fireEvent.keyDown(list, { key: "ArrowDown" });
-  fireEvent.keyDown(list, { key: "Enter" });
-  expect(onValueChange).toHaveBeenCalledWith("700");
+it("says when tokens are loading or failed", async () => {
+  await openPicker({ tokens: { status: "loading" } });
+  const loading = screen.getByRole("option", { name: "Loading tokens" });
+  expect(loading.getAttribute("aria-disabled")).toBe("true");
+  cleanup();
+  await openPicker({ tokens: { status: "error" } });
+  expect(
+    screen.getByRole("option", { name: "Couldn't load tokens." }),
+  ).toBeTruthy();
 });

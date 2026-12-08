@@ -448,44 +448,19 @@ it("names the query in the no-matches message", () => {
   expect(screen.getByRole("listbox").textContent).toBe('None match "zzz"');
 });
 
-it("commits a value typed in the search field through the field", async () => {
-  const onEdit = vi.fn();
-  draftField(onEdit);
-  act(() => input().focus());
-  // oracle-change: the chevron is decoration, so the field itself opens the list
-  act(() => {
-    fireEvent.click(input());
-  });
-  const search = screen.getByRole("combobox", { name: "Search tokens" });
-  act(() => search.focus());
-  act(() => {
-    fireEvent.change(search, { target: { value: "45" } });
-  });
-  act(() => {
-    fireEvent.keyDown(search, { key: "Enter" });
-  });
-  expect(onEdit).toHaveBeenLastCalledWith(
-    expect.objectContaining({ phase: "commit", value: 45 }),
-  );
-});
-
-it("opens from the field, filters in the search field, and Escape returns to the field", async () => {
+// oracle-change: the list has no search field of its own; typing in the field filters it
+it("opens from the field with no search field, filters as the field is typed in, and Escape closes", () => {
   field({});
   act(() => input().focus());
-  // oracle-change: the chevron is decoration; clicking the field opens the list and focus stays there
   act(() => {
     fireEvent.click(input());
   });
+  expect(input().getAttribute("aria-expanded")).toBe("true");
   expect(document.activeElement).toBe(input());
-  const search = screen.getByRole("combobox", { name: "Search tokens" });
-  act(() => search.focus());
-  act(() => {
-    fireEvent.change(search, { target: { value: "space-2" } });
-  });
+  expect(screen.queryByRole("combobox", { name: "Search tokens" })).toBeNull();
+  typeText("space-2");
   expect(optionIds()).toEqual(["space-2"]);
-  act(() => {
-    fireEvent.keyDown(search, { key: "Escape" });
-  });
+  key("Escape");
   expect(input().getAttribute("aria-expanded")).toBe("false");
   expect(document.activeElement).toBe(input());
 });

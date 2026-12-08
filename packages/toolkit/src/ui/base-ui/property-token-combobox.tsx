@@ -4,13 +4,11 @@ import {
   IconChevronDown,
   IconCornerDownLeft,
   IconPlus,
-  IconSearch,
   IconUnlink,
 } from "@tabler/icons-react";
 import * as React from "react";
 
 import { IconButton } from "./button.js";
-import { Input, InputSlot } from "./input.js";
 import type { PropertyNumberApi } from "./layout-properties.js";
 import { Popover, PopoverPopup } from "./popover.js";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "./tooltip.js";
@@ -51,10 +49,6 @@ export interface PropertyTokenComboboxLabels {
   empty: string;
   /** Shown when the query matches nothing; a function gets the query. */
   noMatches: string | ((query: string) => string);
-  /** The search field's placeholder. */
-  search: string;
-  /** Names the search field. */
-  searchLabel: string;
 }
 
 /**
@@ -113,8 +107,6 @@ const defaultLabels: PropertyTokenComboboxLabels = {
   error: "Could not load tokens",
   empty: "No tokens",
   noMatches: "No matches",
-  search: "Search or type a value",
-  searchLabel: "Search tokens",
 };
 
 function matches(option: PropertyTokenOption, needle: string) {
@@ -178,16 +170,12 @@ export function PropertyTokenCombobox({
   const apiRef = React.useRef<PropertyNumberApi | null>(null);
   const anchorRef = React.useRef<HTMLDivElement>(null);
   const popupRef = React.useRef<HTMLDivElement>(null);
-  const searchRef = React.useRef<HTMLInputElement>(null);
   const edited = React.useRef(false);
   const refocus = React.useRef(false);
-  const queryFromField = React.useRef(false);
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
   const [active, setActive] = React.useState(-1);
   const [creating, setCreating] = React.useState(false);
-  const [searchFocusRequest, setSearchFocusRequest] = React.useState(0);
-  const [openedForSearch, setOpenedForSearch] = React.useState(false);
   const detachable = mixed ? null : (bound ?? null);
   const detachRow = detachable
     ? { label: labels.detach, detach: detachable.detach }
@@ -258,20 +246,12 @@ export function PropertyTokenCombobox({
       .getElementById(selectedRowId)
       ?.scrollIntoView({ block: "nearest" });
   }, [open, selectedRowId]);
-  React.useEffect(() => {
-    if (searchFocusRequest) searchRef.current?.focus();
-  }, [searchFocusRequest]);
 
-  const openList = (focusSearch: boolean) => {
+  const openList = () => {
     onOpen?.();
     setActive(-1);
     setCreating(false);
-    setOpenedForSearch(focusSearch);
     setOpen(true);
-    if (focusSearch) {
-      apiRef.current?.resetDraft();
-      edited.current = false;
-    }
   };
   const closeList = () => {
     setOpen(false);
@@ -293,16 +273,9 @@ export function PropertyTokenCombobox({
   }, [refocusKey]);
 
   const commitTyped = () => {
-    const text = query;
-    const typedInField = queryFromField.current;
     closeList();
     edited.current = false;
-    if (typedInField) {
-      apiRef.current?.blur();
-    } else {
-      apiRef.current?.commitText(text);
-      apiRef.current?.focus();
-    }
+    apiRef.current?.blur();
   };
 
   const pick = (index: number) => {
@@ -351,7 +324,7 @@ export function PropertyTokenCombobox({
         (rows.length > 0 || status === "error")
       ) {
         event.preventDefault();
-        openList(event.altKey);
+        openList();
       } else if (backspace && detachRow && !edited.current) {
         event.preventDefault();
         finish();
@@ -360,10 +333,7 @@ export function PropertyTokenCombobox({
       }
       return;
     }
-    if (event.key === "ArrowDown" && event.altKey && plain) {
-      event.preventDefault();
-      setSearchFocusRequest((n) => n + 1);
-    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       if (!rows.length) {
         closeList();
         return;
@@ -385,33 +355,9 @@ export function PropertyTokenCombobox({
     }
   };
 
-  const onSearchKeyDown: React.KeyboardEventHandler<HTMLInputElement> = (
-    event,
-  ) => {
-    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      event.preventDefault();
-      move(event.key);
-    } else if (event.key === "Enter") {
-      event.preventDefault();
-      if (activeIndex >= 0) pick(activeIndex);
-      else if (typed?.use) commitTyped();
-    } else if (event.key === "Escape") {
-      event.preventDefault();
-      event.stopPropagation();
-      closeList();
-      apiRef.current?.focus();
-    } else if (event.key === "Tab") {
-      closeList();
-    }
-  };
-
   const onDraftChange = (draft: string) => {
     edited.current = true;
-    queryFromField.current = true;
-    if (!open) {
-      onOpen?.();
-      setOpenedForSearch(false);
-    }
+    if (!open) onOpen?.();
     setQuery(draft);
     setActive(draft.trim() ? 0 : -1);
     setCreating(false);
@@ -496,7 +442,7 @@ export function PropertyTokenCombobox({
         if (details.reason === "escape-key" && creating) {
           details.cancel();
           setCreating(false);
-          setSearchFocusRequest((n) => n + 1);
+          apiRef.current?.focus();
           return;
         }
         closeList();
@@ -515,7 +461,7 @@ export function PropertyTokenCombobox({
           if (disabled || open) return;
           const target = event.target as Element;
           if (target.closest(".number-field-scrub-area")) return;
-          openList(false);
+          openList();
         }}
         onBlurCapture={(event) => {
           if (!insideCombobox(event.relatedTarget as Node | null)) closeList();
@@ -535,7 +481,7 @@ export function PropertyTokenCombobox({
             ? "max(240px, var(--anchor-width))"
             : "max(200px, var(--anchor-width))"
         }
-        initialFocus={openedForSearch ? searchRef : false}
+        initialFocus={false}
         finalFocus={false}
         role="presentation"
         container={container}
@@ -544,32 +490,6 @@ export function PropertyTokenCombobox({
         }}
         {...popupProps}
       >
-        <div className="property-token-search">
-          <Input
-            ref={searchRef}
-            size="sm"
-            role="combobox"
-            aria-label={labels.searchLabel}
-            aria-expanded={open}
-            aria-controls={listId}
-            aria-autocomplete="list"
-            aria-activedescendant={activeRowId}
-            placeholder={labels.search}
-            value={query}
-            data-property-token-search=""
-            onValueChange={(next) => {
-              queryFromField.current = false;
-              setQuery(next);
-              setActive(next.trim() ? 0 : -1);
-              setCreating(false);
-            }}
-            onKeyDown={onSearchKeyDown}
-          >
-            <InputSlot side="left" aria-hidden>
-              <IconSearch />
-            </InputSlot>
-          </Input>
-        </div>
         <div
           id={listId}
           role="listbox"
@@ -630,7 +550,7 @@ export function PropertyTokenCombobox({
               {typed.create.form({
                 cancel: () => {
                   setCreating(false);
-                  setSearchFocusRequest((n) => n + 1);
+                  apiRef.current?.focus();
                 },
                 done: () => {
                   refocus.current = true;
