@@ -4,12 +4,10 @@ const mocks = vi.hoisted(() => ({
   flag: vi.fn(),
   getSetting: vi.fn(),
   putSetting: vi.fn(),
-  hasBuilder: vi.fn(),
   rows: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/server", () => ({
-  canAuthorizeBuilderApiRequest: mocks.hasBuilder,
   isAnStudioFlagEnabled: mocks.flag,
 }));
 vi.mock("@agent-native/core/server/request-context", () => ({
@@ -40,38 +38,21 @@ beforeEach(() => {
   mocks.flag.mockReset().mockResolvedValue(true);
   mocks.getSetting.mockReset().mockResolvedValue(null);
   mocks.putSetting.mockReset();
-  mocks.hasBuilder.mockReset().mockResolvedValue(false);
   mocks.rows.mockReset().mockReturnValue([]);
 });
 
+const app = (studio?: true) =>
+  JSON.stringify({
+    fusionApp: {
+      projectId: "p",
+      branchName: "b",
+      ...(studio ? { studio } : {}),
+    },
+  });
+
 describe("isAnStudioEnabled", () => {
-  it("records a user with no Builder credential and no app as new", async () => {
+  it("follows only the flag when no design is given", async () => {
     await expect(isAnStudioEnabled()).resolves.toBe(true);
-    expect(mocks.putSetting).toHaveBeenCalledWith(
-      "user@example.com",
-      "an-studio-new-user",
-      { isNew: true },
-    );
-  });
-
-  it("records a user who already connected Builder as not new", async () => {
-    mocks.hasBuilder.mockResolvedValue(true);
-    await expect(isAnStudioEnabled()).resolves.toBe(false);
-    expect(mocks.putSetting).toHaveBeenCalledWith(
-      "user@example.com",
-      "an-studio-new-user",
-      { isNew: false },
-    );
-  });
-
-  it("never re-checks a recorded user, even after Builder is disconnected", async () => {
-    mocks.getSetting.mockResolvedValue({ isNew: false });
-    await expect(isAnStudioEnabled()).resolves.toBe(false);
-    expect(mocks.hasBuilder).not.toHaveBeenCalled();
-    expect(mocks.putSetting).not.toHaveBeenCalled();
-  });
-
-  it("records nothing while the flag is off", async () => {
     mocks.flag.mockResolvedValue(false);
     await expect(isAnStudioEnabled()).resolves.toBe(false);
     expect(mocks.getSetting).not.toHaveBeenCalled();
@@ -79,18 +60,24 @@ describe("isAnStudioEnabled", () => {
 
   it("asks about the design's owner, not the viewer", async () => {
     mocks.rows.mockReturnValue([
-      { email: "owner@example.com", orgId: "owner-org" },
+      { email: "owner@example.com", orgId: "owner-org", data: null },
     ]);
-    mocks.getSetting.mockResolvedValue({ isNew: true });
     await expect(isAnStudioEnabled("design-1")).resolves.toBe(true);
     expect(mocks.flag).toHaveBeenCalledWith({
       userEmail: "owner@example.com",
       orgId: "owner-org",
     });
-    expect(mocks.getSetting).toHaveBeenCalledWith(
-      "owner@example.com",
-      "an-studio-new-user",
-    );
+  });
+
+  it("keeps an app made before Studio on Builder unless the owner is new", async () => {
+    const owner = { email: "owner@example.com", orgId: null };
+    mocks.rows.mockImplementation(() => [{ ...owner, data: app() }]);
+    await expect(isAnStudioEnabled("design-1")).resolves.toBe(false);
+    mocks.getSetting.mockResolvedValue({ isNew: true });
+    await expect(isAnStudioEnabled("design-1")).resolves.toBe(true);
+    mocks.getSetting.mockResolvedValue(null);
+    mocks.rows.mockImplementation(() => [{ ...owner, data: app(true) }]);
+    await expect(isAnStudioEnabled("design-1")).resolves.toBe(true);
     expect(mocks.putSetting).not.toHaveBeenCalled();
   });
 

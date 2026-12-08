@@ -10,7 +10,7 @@ import {
 } from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
 
-import { getAnStudioOwner, markAnStudioOwnerExisting } from "./an-studio.js";
+import { getAnStudioOwner } from "./an-studio.js";
 
 export async function withOwnerBuilderAccess<T>(
   designId: string,
@@ -35,10 +35,8 @@ export async function withOwnerBuilderAccess<T>(
     studio = await getAnStudioKey(owner);
   } catch (error) {
     if (!(error instanceof AnStudioAccountError)) throw error;
-    if (error.code === "account_exists") {
-      await markAnStudioOwnerExisting(owner.email);
-      return fn(caller);
-    }
+    // Core records the owner for a Builder link on their next connect.
+    if (error.code === "account_exists") return fn(caller);
     fail(error.message, { statusCode: 503, errorCode: error.code });
   }
   return runWithRequestContext(

@@ -5,7 +5,6 @@ const mocks = vi.hoisted(() => ({
   caller: vi.fn(),
   owner: vi.fn(),
   getKey: vi.fn(),
-  markExisting: vi.fn(),
   context: vi.fn(),
 }));
 
@@ -38,7 +37,6 @@ vi.mock("@agent-native/core/server/request-context", () => ({
 }));
 vi.mock("./an-studio.js", () => ({
   getAnStudioOwner: mocks.owner,
-  markAnStudioOwnerExisting: mocks.markExisting,
 }));
 
 import { AnStudioAccountError } from "@agent-native/core/server";
@@ -53,7 +51,6 @@ describe("withOwnerBuilderAccess", () => {
     mocks.assertAccess.mockReset().mockResolvedValue({});
     mocks.owner.mockReset().mockResolvedValue(owner);
     mocks.getKey.mockReset().mockResolvedValue({ key, anUserId: "an_owner" });
-    mocks.markExisting.mockReset();
     mocks.context.mockReset();
     mocks.caller.mockReset().mockReturnValue("editor@example.com");
   });
@@ -77,14 +74,13 @@ describe("withOwnerBuilderAccess", () => {
     expect(fn).not.toHaveBeenCalled();
   });
 
-  it("moves an owner who already has a Builder account back to today's Design", async () => {
+  it("runs today's Design for an owner who already has a Builder account", async () => {
     mocks.getKey.mockRejectedValue(
       new AnStudioAccountError("account_exists", "exists"),
     );
     await expect(
       withOwnerBuilderAccess("d1", async (caller) => caller),
     ).resolves.toBe("editor@example.com");
-    expect(mocks.markExisting).toHaveBeenCalledWith("owner@example.com");
     expect(mocks.context).not.toHaveBeenCalled();
   });
 

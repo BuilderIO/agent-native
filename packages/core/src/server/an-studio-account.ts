@@ -7,6 +7,7 @@ import {
   readAppSecretUncached,
   writeAppSecret,
 } from "../secrets/storage.js";
+import { putSetting } from "../settings/store.js";
 import { AN_USER_ID_HEADER } from "./an-studio-service-account.js";
 import {
   BuilderAccountProvisioningError,
@@ -48,6 +49,8 @@ const PROVISIONING_RETRY_DELAY_MS = 2_000;
 export type AnStudioAccountErrorCode =
   | "account_exists"
   | "account_unavailable"
+  | "wrong_builder_account"
+  | "account_linked"
   | "setup_failed";
 
 export class AnStudioAccountError extends Error {
@@ -155,6 +158,7 @@ async function requestStudioKey(
   user: AnUser,
   accountId: string,
   spaceId: string | null,
+  builderAccessToken?: string,
 ) {
   const request = () =>
     provisionBuilderAccount({
@@ -164,6 +168,7 @@ async function requestStudioKey(
         agentNativeUserId: user.id,
         agentNativeOrgId: accountId,
         ...(spaceId ? { spaceId } : {}),
+        ...(builderAccessToken ? { builderAccessToken } : {}),
       },
     });
   try {
@@ -185,9 +190,25 @@ async function requestStudioKey(
     const code =
       error instanceof BuilderAccountProvisioningError ? error.code : null;
     if (code === "account_exists") {
+      // The next Builder connect for this owner links instead of saving OAuth.
+      await putSetting(anStudioLinkPendingKey(email), { at: Date.now() });
       throw new AnStudioAccountError(
         "account_exists",
         "This email already has a Builder account. Connect Builder to continue.",
+        { cause: error },
+      );
+    }
+    if (code === "invalid_builder_token" || code === "email_mismatch") {
+      throw new AnStudioAccountError(
+        "wrong_builder_account",
+        "Sign in with the Builder account for this email.",
+        { cause: error },
+      );
+    }
+    if (code === "account_linked") {
+      throw new AnStudioAccountError(
+        "account_linked",
+        "This Builder account belongs to a different Agent-Native user.",
         { cause: error },
       );
     }
@@ -211,6 +232,7 @@ async function provisionAnStudioKey(
   user: AnUser,
   accountId: string,
   failingKey?: string,
+  builderAccessToken?: string,
 ): Promise<AnStudioKey> {
   const lockKey = (await readSpaceId(accountId))
     ? `an-studio-key:${email}`
@@ -221,7 +243,13 @@ async function provisionAnStudioKey(
       const stored = await readStoredKey(email, spaceId, readAppSecretUncached);
       if (stored && stored.privateKey !== failingKey) return stored;
     }
-    const credentials = await requestStudioKey(email, user, accountId, spaceId);
+    const credentials = await requestStudioKey(
+      email,
+      user,
+      accountId,
+      spaceId,
+      builderAccessToken,
+    );
     const issuedSpaceId = credentials.publicKey;
     if (
       !issuedSpaceId ||
@@ -275,6 +303,29 @@ export async function getAnStudioKey(
     key: stored ?? (await provisionAnStudioKey(email, user, accountId)),
     anUserId: user.id,
   };
+}
+
+export function anStudioLinkPendingKey(email: string): string {
+  return `an-studio-link:${email.trim().toLowerCase()}`;
+}
+
+/**
+ * Links the owner's existing Builder account (proved by a Builder OAuth access
+ * token) into their organization's Studio space and stores the key.
+ */
+export async function linkAnStudioKey(
+  owner: AnStudioOwner,
+  builderAccessToken: string,
+): Promise<AnStudioKey> {
+  const email = owner.email.trim().toLowerCase();
+  const user = await readAnUser(email);
+  return provisionAnStudioKey(
+    email,
+    user,
+    accountIdFor(owner, user),
+    undefined,
+    builderAccessToken,
+  );
 }
 
 /** Headers naming the AN user a Studio call is made for. */
