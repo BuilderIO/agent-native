@@ -245,6 +245,7 @@ async function recordSummaryUsage(
       outputTokens: result.usage.outputTokens ?? 0,
       cacheReadTokens: result.usage.cacheReadTokens ?? 0,
       cacheWriteTokens: result.usage.cacheWriteTokens ?? 0,
+      cacheWrite1hTokens: result.usage.cacheWrite1hTokens ?? 0,
       model: result.model,
       engineName: result.engine,
       label: "summary",

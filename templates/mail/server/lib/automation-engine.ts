@@ -1115,6 +1115,7 @@ async function callModel(
           outputTokens: number;
           cacheReadTokens?: number;
           cacheWriteTokens?: number;
+          cacheWrite1hTokens?: number;
         }
       | undefined;
 
@@ -1145,6 +1146,7 @@ async function callModel(
             outputTokens: event.outputTokens,
             cacheReadTokens: event.cacheReadTokens,
             cacheWriteTokens: event.cacheWriteTokens,
+            cacheWrite1hTokens: event.cacheWrite1hTokens,
           };
         } else if (event.type === "stop" && event.reason === "error") {
           if (abortSignal.aborted && abortSignal.reason instanceof Error) {
@@ -1169,6 +1171,7 @@ async function callModel(
           outputTokens: usage.outputTokens,
           cacheReadTokens: usage.cacheReadTokens ?? 0,
           cacheWriteTokens: usage.cacheWriteTokens ?? 0,
+          cacheWrite1hTokens: usage.cacheWrite1hTokens ?? 0,
           model,
           label: "automation",
           app: "mail",
