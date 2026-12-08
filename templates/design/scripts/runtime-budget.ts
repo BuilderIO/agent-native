@@ -932,6 +932,7 @@ async function runSession() {
         .getByRole("button", { name: "Open color picker" })
         .first()
         .click();
+      await page.getByRole("tab", { name: "Custom" }).click();
       // The picker opens in the notation its color was written in, and the
       // board's Tailwind v4 palette is OKLCH, so Hex is a mode to choose.
       const modeSelect = page.getByRole("combobox", { name: "Color model" });
