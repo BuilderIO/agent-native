@@ -1,9 +1,10 @@
 // @vitest-environment happy-dom
 
 import { getOnboardingHtml } from "@agent-native/core/server/onboarding-html";
-import { within } from "@testing-library/react";
+import { fireEvent, within } from "@testing-library/react";
 import { act } from "react";
-import { createRoot, type Root } from "react-dom/client";
+import { createRoot, hydrateRoot, type Root } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const beacon = vi.hoisted(() => ({ post: vi.fn() }));
@@ -49,6 +50,154 @@ describe("AuthPage interactions", () => {
     container.remove();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
+  });
+
+  it("enables the server-rendered email field on hydration and sends a sign-in link", async () => {
+    const sendLink = vi.fn();
+    const assignment = Promise.withResolvers<Response>();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        if (url.includes("builder-signup-experiment")) {
+          return assignment.promise;
+        }
+        if (url.endsWith("/_agent-native/auth/magic-link")) {
+          sendLink(init);
+          return Response.json({});
+        }
+        if (url.endsWith("/_agent-native/auth/local-dev")) {
+          return Response.json({ available: false });
+        }
+        return Response.json({ error: "Not authenticated" });
+      }),
+    );
+    const page = (
+      <AuthPage
+        {...propsFromHtml(
+          getOnboardingHtml({
+            authMode: "magic-link",
+            builderSignupEnabled: true,
+            requestPath: "/sign-in?c=%2Fhome",
+          }),
+        )}
+        identitySsoEnabled={false}
+        showGoogle={false}
+      />
+    );
+    act(() => root.unmount());
+    container.innerHTML = renderToString(page);
+    const screen = within(container);
+    const submit = screen.getByRole<HTMLButtonElement>("button", {
+      name: "Continue with email",
+    });
+    const emailForm = submit.closest("form");
+    if (!emailForm) throw new Error("Email sign-in button has no form");
+    const email = within(emailForm).getByRole<HTMLInputElement>("textbox", {
+      name: "Email",
+    });
+    expect(email.matches(":disabled, fieldset[disabled] *")).toBe(true);
+    expect(submit.matches(":disabled, fieldset[disabled] *")).toBe(true);
+
+    const onRecoverableError = vi.fn();
+    await act(async () => {
+      root = hydrateRoot(container, page, { onRecoverableError });
+    });
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    expect(email.matches(":disabled, fieldset[disabled] *")).toBe(false);
+
+    fireEvent.change(email, { target: { value: "Person@Example.com" } });
+    const waiting = screen.getByRole("status", { name: "Checking..." });
+    expect(waiting.getAttribute("aria-busy")).toBe("true");
+    expect(submit.matches(":disabled, fieldset[disabled] *")).toBe(true);
+    await act(async () => {
+      assignment.resolve(
+        Response.json({
+          status: "assigned",
+          id: "a".repeat(32),
+          variant: "control",
+          policy: "builder-signup-2026-11-06",
+        }),
+      );
+    });
+    expect(screen.queryByRole("status", { name: "Checking..." })).toBeNull();
+    expect(submit.matches(":disabled, fieldset[disabled] *")).toBe(false);
+    await act(async () => {
+      submit.click();
+    });
+    expect(sendLink).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({
+          email: "person@example.com",
+          callbackURL: "/home",
+        }),
+      }),
+    );
+    expect(
+      screen.getByRole("heading", { name: "Check your email" }),
+    ).toBeTruthy();
+    expect(
+      screen.getByText("person@example.com").closest('[aria-live="polite"]'),
+    ).not.toBeNull();
+  });
+
+  it("submits the labeled password form after switching from email links", async () => {
+    const login = vi.fn();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        if (url.endsWith("/_agent-native/auth/login")) {
+          login(init);
+          return Response.json(
+            { error: "Incorrect email or password" },
+            { status: 401 },
+          );
+        }
+        if (url.endsWith("/_agent-native/auth/local-dev")) {
+          return Response.json({ available: false });
+        }
+        return Response.json({ error: "Not authenticated" });
+      }),
+    );
+    await act(async () => {
+      root.render(
+        <AuthPage
+          {...propsFromHtml(getOnboardingHtml({ authMode: "magic-link" }))}
+          identitySsoEnabled={false}
+          showGoogle={false}
+        />,
+      );
+    });
+    const page = within(container);
+    fireEvent.click(
+      page.getByRole("button", { name: "Use a password instead" }),
+    );
+    const passwordForm = within(
+      page.getByRole("tabpanel", { name: "Sign in" }),
+    );
+    fireEvent.change(passwordForm.getByRole("textbox", { name: "Email" }), {
+      target: { value: "Person@Example.com" },
+    });
+    const password = passwordForm.getByLabelText("Password");
+    expect(password.getAttribute("autocomplete")).toBe("current-password");
+    fireEvent.change(password, { target: { value: "test-password" } });
+    await act(async () => {
+      passwordForm.getByRole("button", { name: "Sign in" }).click();
+    });
+    expect(login).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({
+          email: "person@example.com",
+          password: "test-password",
+        }),
+      }),
+    );
+    expect(passwordForm.getByRole("status").textContent).toBe(
+      "Incorrect email or password",
+    );
   });
 
   it("exposes one submit button per mode and supports keyboard tab switching", async () => {
@@ -408,7 +557,7 @@ describe("AuthPage interactions", () => {
     expect(toggle?.textContent?.trim()).toBe("Show full sign in options");
   });
 
-  it("uses a full-page Google redirect without a popup or desktop flow id", async () => {
+  it("uses a full-page Google redirect from email-link sign-in", async () => {
     const open = vi.spyOn(window, "open");
     const replace = vi
       .spyOn(window.location, "replace")
@@ -416,7 +565,12 @@ describe("AuthPage interactions", () => {
     await act(async () => {
       root.render(
         <AuthPage
-          {...propsFromHtml(getOnboardingHtml({ requestHost: "127.0.0.1" }))}
+          {...propsFromHtml(
+            getOnboardingHtml({
+              authMode: "magic-link",
+              requestHost: "127.0.0.1",
+            }),
+          )}
           identitySsoEnabled={false}
           googleViaIdentitySso={false}
           googleAuthMode="auto"
@@ -429,9 +583,11 @@ describe("AuthPage interactions", () => {
         .querySelector<HTMLButtonElement>("#local-dev-full-options")
         ?.click();
     });
-    const button = container.querySelector<HTMLButtonElement>("#google-btn");
-    expect(button?.disabled).toBe(false);
-    await act(async () => button?.click());
+    const button = within(container).getByRole<HTMLButtonElement>("button", {
+      name: "Sign in with Google",
+    });
+    expect(button.disabled).toBe(false);
+    await act(async () => button.click());
     expect(open).not.toHaveBeenCalled();
     expect(replace).toHaveBeenCalledOnce();
     const target = new URL(replace.mock.calls[0]![0], window.location.origin);
@@ -521,19 +677,20 @@ describe("AuthPage interactions", () => {
         ?.click();
     });
 
-    const googleButton =
-      container.querySelector<HTMLButtonElement>("#google-btn");
-    expect(googleButton).not.toBeNull();
-    expect(googleButton?.disabled).toBe(false);
+    const page = within(container);
+    const googleButton = page.getByRole<HTMLButtonElement>("button", {
+      name: "Sign in with Google",
+    });
+    expect(googleButton.disabled).toBe(false);
 
-    await act(async () => googleButton?.click());
+    await act(async () => googleButton.click());
 
-    expect(googleButton?.disabled).toBe(true);
-    expect(googleButton?.getAttribute("aria-busy")).toBe("true");
-    expect(googleButton?.querySelector("svg.animate-spin")).not.toBeNull();
-    expect(
-      googleButton?.querySelector('[data-i18n="googleButton"]'),
-    ).not.toBeNull();
+    expect(googleButton.disabled).toBe(true);
+    expect(googleButton.getAttribute("aria-busy")).toBe("true");
+    expect(googleButton.hasAttribute("data-loading")).toBe(true);
+    expect(page.getByRole("button", { name: "Sign in with Google" })).toBe(
+      googleButton,
+    );
   });
 
   // Once the popup reaches Google, Cross-Origin-Opener-Policy makes the

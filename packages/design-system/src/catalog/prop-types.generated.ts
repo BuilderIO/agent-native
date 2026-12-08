@@ -26,6 +26,7 @@ import type {
   dialogPopupProps,
   drawerProps,
   fontPickerProps,
+  gridBackdropProps,
   gridSizePickerProps,
   headingProps,
   iconButtonProps,
@@ -484,6 +485,14 @@ export interface FontPickerOwnProps {
    * Overrides the theme's corner radius for this component.
    */
   radius?: "none" | "small" | "medium" | "large" | "full";
+}
+
+export interface GridBackdropOwnProps {
+  /**
+   * Faint dots at each cell corner, or square grid lines.
+   * @default "dots"
+   */
+  pattern?: "dots" | "grid";
 }
 
 export interface GridSizePickerOwnProps {
@@ -1253,6 +1262,7 @@ export type PropTypesMatchDefinitions = [
   Expect<Equal<DialogPopupOwnProps, PropsOf<typeof dialogPopupProps>>>,
   Expect<Equal<DrawerOwnProps, PropsOf<typeof drawerProps>>>,
   Expect<Equal<FontPickerOwnProps, PropsOf<typeof fontPickerProps>>>,
+  Expect<Equal<GridBackdropOwnProps, PropsOf<typeof gridBackdropProps>>>,
   Expect<Equal<GridSizePickerOwnProps, PropsOf<typeof gridSizePickerProps>>>,
   Expect<Equal<HeadingOwnProps, PropsOf<typeof headingProps>>>,
   Expect<Equal<IconButtonOwnProps, PropsOf<typeof iconButtonProps>>>,

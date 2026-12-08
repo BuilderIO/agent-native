@@ -54,6 +54,7 @@ import {
   selectRootProps,
   selectTriggerProps,
   separatorProps,
+  gridBackdropProps,
   skeletonProps,
   sliderProps,
   spinnerProps,
@@ -76,6 +77,8 @@ import {
   designPropertyInspectorCssInputs,
   dockWorkspaceCssInputs,
   gridSizePickerCssInputs,
+  gridBackdropCssInputs,
+  loadingScreenCssInputs,
   insetCssInputs,
   inspectorCssInputs,
   layerTreeCssInputs,
@@ -643,6 +646,33 @@ export const PARTS: readonly PartDefinition[] = [
     status: "built",
     props: kbdProps,
   },
+  {
+    name: "grid-backdrop",
+    cssInputs: gridBackdropCssInputs,
+    kind: "component",
+    subParts: [],
+    toolkit: "@agent-native/toolkit/ui/base-ui/grid-backdrop",
+    status: "built",
+    props: gridBackdropProps,
+  },
+
+  {
+    name: "loading-screen",
+    cssInputs: loadingScreenCssInputs,
+    kind: "component",
+    subParts: ["mark", "progress"],
+    toolkit: "@agent-native/toolkit/ui/base-ui/loading-screen",
+    status: "built",
+  },
+
+  {
+    name: "sign-in-form",
+    kind: "pattern",
+    subParts: ["divider", "provider", "error", "footer"],
+    toolkit: "@agent-native/toolkit/ui/base-ui/sign-in-form",
+    status: "built",
+  },
+
   {
     name: "skeleton",
     kind: "component",

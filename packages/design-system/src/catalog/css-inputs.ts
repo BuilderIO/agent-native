@@ -259,3 +259,29 @@ export const toastCssInputs = {
     description: "Space between the stack and the viewport edge.",
   },
 } as const satisfies CssInputs;
+
+export const gridBackdropCssInputs = {
+  "--grid-backdrop-size": {
+    fallback: "var(--space-5)",
+    description: "Width and height of one cell.",
+  },
+  "--grid-backdrop-extent": {
+    fallback: "100%",
+    description:
+      "How far down the container the pattern reaches before it fades out; the calm center sits within it.",
+  },
+  "--grid-backdrop-mask": {
+    fallback:
+      "radial-gradient(ellipse 60% calc(var(--grid-backdrop-extent, 100%) * 0.55) at 50% calc(var(--grid-backdrop-extent, 100%) * 0.4), transparent, var(--fg-default)), linear-gradient(to bottom, var(--fg-default) calc(var(--grid-backdrop-extent, 100%) * 0.5), transparent var(--grid-backdrop-extent, 100%))",
+    description:
+      "Alpha mask that sets where the pattern shows: opaque where it is strongest. The default calms the center and fades the pattern out over the extent.",
+  },
+} as const satisfies CssInputs;
+
+export const loadingScreenCssInputs = {
+  "--loading-screen-delay": {
+    fallback: "200ms",
+    description:
+      "How long the screen stays invisible before it fades in, so a wait that ends sooner shows nothing.",
+  },
+} as const satisfies CssInputs;
