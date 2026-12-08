@@ -694,6 +694,7 @@ export function embedApp(
       try {
         const url = new URL(value, "https://agent-native.invalid");
         return url.protocol === "https:" || url.protocol === "http:";
+        // coercion-ok: a value that does not parse is not a web link
       } catch {
         return false;
       }
