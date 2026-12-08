@@ -53,7 +53,6 @@ export async function isAnStudioEnabled(designId?: string): Promise<boolean> {
   return (await getAnStudioOwner(designId)) !== null;
 }
 
-/** The design's owner when AN Studio is on for that design, else null. */
 export async function getAnStudioOwner(
   designId: string,
 ): Promise<AnStudioOwner | null> {
@@ -75,12 +74,10 @@ export async function getAnStudioOwner(
   return enabled ? owner : null;
 }
 
-/** An owner who already had a Builder account keeps today's Design. */
 export async function markAnStudioOwnerExisting(email: string): Promise<void> {
   await putUserSetting(email, NEW_USER_KEY, { isNew: false });
 }
 
-/** A successor who received a Studio key takes over the departed owner's apps. */
 export async function markAnStudioOwnerNew(email: string): Promise<void> {
   await putUserSetting(email, NEW_USER_KEY, { isNew: true });
 }

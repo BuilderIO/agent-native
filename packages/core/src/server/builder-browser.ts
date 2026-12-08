@@ -2674,7 +2674,6 @@ function parseBuilderAccountProvisioningResponse(
 export async function provisionBuilderAccount(input: {
   /** Version 3 is rejected by older servers rather than connecting an existing account. */
   newAccountOnly?: boolean;
-  /** Version 4: a Studio key bound to `spaceId`, or to a new Studio space when omitted. */
   studio?: { agentNativeUserId: string; spaceId?: string };
   email: string;
   name?: string;

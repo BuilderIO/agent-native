@@ -262,7 +262,6 @@ class BuilderEngine implements AgentEngine {
       try {
         studio = { owner, ...(await getAnStudioKey(owner)) };
       } catch (error) {
-        // An existing Builder user keeps their own Builder connection.
         if (
           !(error instanceof AnStudioAccountError) ||
           error.code !== "account_exists"

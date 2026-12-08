@@ -33,6 +33,7 @@ describe("AN Studio chat identity", () => {
   });
   afterEach(() => unregister());
 
+  // oracle-change: the shared service account is gone, so its refresh and lookup tests went with it
   it("runs a user's chat as that user", async () => {
     expect(await asUser("an_user_1")).toEqual({
       email: "new@example.com",

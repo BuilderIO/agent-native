@@ -81,8 +81,6 @@ async function readAnUser(email: string): Promise<AnUser> {
   return { id: row.id, name: typeof row.name === "string" ? row.name : null };
 }
 
-// A user with no organization gets their own space, keyed by the AN user id so
-// an email change keeps it.
 function accountIdFor(owner: AnStudioOwner, user: AnUser): string {
   return owner.orgId ?? `user:${user.id}`;
 }
@@ -212,8 +210,6 @@ async function provisionAnStudioKey(
   accountId: string,
   failingKey?: string,
 ): Promise<AnStudioKey> {
-  // Once the organization has a space it never changes, so only the first
-  // member needs the organization-wide lock.
   const lockKey = (await readSpaceId(accountId))
     ? `an-studio-key:${email}`
     : `an-studio-space:${accountId}`;
@@ -296,10 +292,7 @@ export async function fetchWithAnStudioKey(
   const response = await fetch(input, init);
   const studio = getRequestContext()?.anStudio;
   if (!studio || response.status !== 401) return response;
-  const text = await response
-    .clone()
-    .text()
-    .catch(() => "");
+  const text = await response.clone().text();
   if (!text.includes(INACTIVE_KEY_MESSAGE)) return response;
   const email = studio.owner.email.trim().toLowerCase();
   const user = await readAnUser(email);

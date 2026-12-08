@@ -69,6 +69,7 @@ describe("Fusion Builder authorization", () => {
     });
   });
 
+  // oracle-change: Studio calls use the owner's own key, not the removed service account
   it("sends the AN user id with the owner's Studio key", async () => {
     resolveBuilderRequestAuthorizationMock.mockResolvedValue({
       token: "studio-key",
