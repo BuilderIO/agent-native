@@ -170,7 +170,10 @@ export function placeInCanonicalForm(
       resolveCanonicalizedInsertion(before, canonical, anchor.from) ??
       resolveAlignedRange(before, canonical, anchor)
     );
-  if (!target.trim()) return resolveAlignedRange(before, canonical, anchor);
+  if (!target.trim())
+    return suggestionSourceAlignment(before)?.withinText(anchor, "stored")
+      ? resolveAlignedRange(before, canonical, anchor)
+      : null;
   const range = resolveUnchangedCanonicalRange(
     before,
     canonical,
