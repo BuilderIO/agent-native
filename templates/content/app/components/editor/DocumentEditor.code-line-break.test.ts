@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 
 import type { ResourceSuggestion } from "@agent-native/core/review";
-import { docToNfm, nfmToDoc } from "@shared/nfm";
+import { docToNfm, nfmToDoc, type PMDoc } from "@shared/nfm";
 import { Editor } from "@tiptap/core";
 import { describe, expect, it } from "vitest";
 
@@ -54,7 +54,7 @@ describe("a saved suggestion removing a line break inside a code block", () => {
     ["the stored page, as after a reload", () => storedWithBlankLines],
     [
       "the editor's own Markdown",
-      (editor: Editor) => docToNfm(editor.getJSON()),
+      (editor: Editor) => docToNfm(editor.getJSON() as PMDoc),
     ],
   ])("marks the removed break when drawn on %s", (_label, current) => {
     const editor = new Editor({
