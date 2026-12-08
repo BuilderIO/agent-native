@@ -2226,28 +2226,12 @@ const hiIN = {
     runFromSource: "अपना खुद का बनाएं",
     runFromSourceBody:
       "command line से एक Agent-Native ऐप बनाएं और इसे macOS, Windows या Linux पर स्थानीय रूप से चलाएं।",
+    comingSoon: "जल्द आ रहा है",
     platforms: {
       mac: {
         primary: "Apple Silicon के लिए डाउनलोड करें",
-        alternative: "Intel Mac संस्करण",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Windows के लिए डाउनलोड करें",
-        alternative: "ARM64",
-        gridPrimary: "x64 इंस्टॉलर",
-        gridAlternative: "Arm64 इंस्टॉलर",
-        note: "Windows 10 या उसके बाद।",
-      },
-      linux: {
-        primary: "Linux archive डाउनलोड करें",
-        appImage: "AppImage डाउनलोड करें",
-        deb: ".deb डाउनलोड करें",
-        gridPrimary: "x86_64",
-        gridAppImage: "Universal",
-        gridDeb: "Debian / Ubuntu",
-        note: "Archive FUSE के बिना काम करता है। कुछ distributions पर AppImage को FUSE 2 चाहिए हो सकता है।",
       },
     },
   },

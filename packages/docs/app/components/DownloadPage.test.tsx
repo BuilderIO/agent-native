@@ -42,19 +42,9 @@ vi.mock("@agent-native/core/client/i18n", () => ({
       "downloadPage.runFromSource": "Or run from source",
       "downloadPage.runFromSourceBody": "Run locally.",
       "downloadPage.platforms.mac.primary": "Download for Apple Silicon",
-      "downloadPage.platforms.mac.alternative": "Intel Mac",
       "downloadPage.platforms.mac.gridPrimary": "Apple Silicon",
       "downloadPage.platforms.mac.gridAlternative": "Intel",
-      "downloadPage.platforms.windows.primary": "Download for Windows",
-      "downloadPage.platforms.windows.alternative": "ARM64",
-      "downloadPage.platforms.windows.gridPrimary": "x64 installer",
-      "downloadPage.platforms.windows.gridAlternative": "Arm64 installer",
-      "downloadPage.platforms.linux.primary": "Download Linux archive",
-      "downloadPage.platforms.linux.appImage": "Download AppImage",
-      "downloadPage.platforms.linux.deb": "Download .deb",
-      "downloadPage.platforms.linux.gridPrimary": "x86_64",
-      "downloadPage.platforms.linux.gridAppImage": "Universal",
-      "downloadPage.platforms.linux.gridDeb": "Debian / Ubuntu",
+      "downloadPage.comingSoon": "Coming soon",
       "common.copyCommand": "Copy command",
       "common.copied": "Copied",
     };
@@ -185,6 +175,23 @@ describe("DownloadPage", () => {
           .getAttribute("href"),
       ).toBe(productionManifest.assets[0].url);
     });
+  });
+
+  it("offers only the Apple Silicon download to visitors on other platforms", async () => {
+    Object.defineProperty(window.navigator, "userAgent", {
+      configurable: true,
+      value: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+    });
+    render(<DownloadPage />);
+
+    await screen.findByRole("link", { name: "Download for Apple Silicon" });
+    expect(
+      screen
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href"))
+        .filter(Boolean),
+    ).toEqual(Array(2).fill(productionManifest.assets[0]?.url));
+    expect(screen.getAllByText("Coming soon")).toHaveLength(3);
   });
 
   it("shows a non-retryable error when workspace mount details are unavailable", async () => {
