@@ -79,6 +79,7 @@ import {
   gridSizePickerCssInputs,
   gridBackdropCssInputs,
   loadingScreenCssInputs,
+  inputCssInputs,
   insetCssInputs,
   inspectorCssInputs,
   layerTreeCssInputs,
@@ -199,7 +200,7 @@ export const PARTS: readonly PartDefinition[] = [
   {
     name: "button",
     kind: "component",
-    subParts: ["content", "spinner"],
+    subParts: ["content", "label", "spinner"],
     baseUi: "@base-ui/react/button",
     toolkit: "@agent-native/toolkit/ui/base-ui/button",
     status: "built",
@@ -343,6 +344,7 @@ export const PARTS: readonly PartDefinition[] = [
   },
   {
     name: "input",
+    cssInputs: inputCssInputs,
     kind: "component",
     subParts: ["control", "slot"],
     baseUi: "@base-ui/react/input",

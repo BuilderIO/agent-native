@@ -285,3 +285,11 @@ export const loadingScreenCssInputs = {
       "How long the screen stays invisible before it fades in, so a wait that ends sooner shows nothing.",
   },
 } as const satisfies CssInputs;
+
+export const inputCssInputs = {
+  "--input-background": {
+    fallback: "var(--fill-field)",
+    description:
+      "Fill of a surface field, for one that sits on a surface the default fill would not stand out from.",
+  },
+} as const satisfies CssInputs;
