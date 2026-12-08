@@ -77,6 +77,9 @@ const mocks = vi.hoisted(() => {
     isWorkspaceAppAccessAllowed: vi.fn(
       async (): Promise<boolean | "unavailable"> => true,
     ),
+    checkWorkspaceAppAccessFromRows: vi.fn(
+      async (..._args: unknown[]): Promise<boolean> => false,
+    ),
     resolveAccess: vi.fn(async () => ({
       role: "viewer",
       resource: {},
@@ -203,6 +206,8 @@ vi.mock("@agent-native/core/org", async (importOriginal) => {
     getOrgDomain: (...args: any[]) => mocks.getOrgDomain(...args),
     isWorkspaceAppAccessAllowed: (...args: any[]) =>
       mocks.isWorkspaceAppAccessAllowed(...args),
+    checkWorkspaceAppAccessFromRows: (...args: unknown[]) =>
+      mocks.checkWorkspaceAppAccessFromRows(...args),
   };
 });
 
@@ -273,6 +278,8 @@ afterEach(() => {
   mocks.getOrgA2ASecret.mockResolvedValue(null);
   mocks.isWorkspaceAppAccessAllowed.mockReset();
   mocks.isWorkspaceAppAccessAllowed.mockResolvedValue(true);
+  mocks.checkWorkspaceAppAccessFromRows.mockReset();
+  mocks.checkWorkspaceAppAccessFromRows.mockResolvedValue(false);
   mocks.mutateSetting.mockReset();
   mocks.mutateSetting.mockImplementation(
     async (key: string, updater: (current: any) => any) => {
@@ -2370,17 +2377,16 @@ describe("listWorkspaceApps", () => {
         path: "/clips",
         ...overrides,
       });
+      const listAs = (context: { userEmail: string; orgId?: string }) =>
+        runWithRequestContext(context, () =>
+          listWorkspaceApps({ includeAgentCards: false }),
+        );
       const listIdsAs = async (context: {
         userEmail: string;
         orgId?: string;
-      }) =>
-        (
-          await runWithRequestContext(context, () =>
-            listWorkspaceApps({ includeAgentCards: false }),
-          )
-        ).map((app) => app.id);
-      const gateAskedAbout = (appId: string) =>
-        mocks.isWorkspaceAppAccessAllowed.mock.calls.some(
+      }) => (await listAs(context)).map((app) => app.id);
+      const rowsAskedAbout = (appId: string) =>
+        mocks.checkWorkspaceAppAccessFromRows.mock.calls.some(
           ([id]) => (id as unknown) === appId,
         );
 
@@ -2391,9 +2397,10 @@ describe("listWorkspaceApps", () => {
           { id: "clips", name: "Clips", path: "/clips" },
         ]);
         mocks.resolveAccess.mockResolvedValue(null);
+        mocks.checkWorkspaceAppAccessFromRows.mockResolvedValue(true);
       });
 
-      it("lists it when the app's own gate admits the caller", async () => {
+      it("lists it when the access rows admit the caller", async () => {
         const execute = stubDb([firstOrgRecord()]);
 
         const ids = await listIdsAs({
@@ -2402,7 +2409,7 @@ describe("listWorkspaceApps", () => {
         });
 
         expect(ids).toEqual(["dispatch", "clips"]);
-        expect(mocks.isWorkspaceAppAccessAllowed).toHaveBeenCalledWith(
+        expect(mocks.checkWorkspaceAppAccessFromRows).toHaveBeenCalledWith(
           "clips",
           { email: "outside@example.test", orgId: "org-second" },
         );
@@ -2410,18 +2417,50 @@ describe("listWorkspaceApps", () => {
         expect(writesTo(execute, "UPDATE")).toHaveLength(0);
       });
 
-      it("does not show the first organization's owner to the caller", async () => {
+      it("does not show the first organization's owner or creator to the caller", async () => {
+        stubManifest([
+          { id: "dispatch", name: "Dispatch", path: "/dispatch" },
+          {
+            id: "clips",
+            name: "Clips",
+            path: "/clips",
+            createdBy: "first-creator@example.test",
+          } as { id: string; name: string; path: string },
+        ]);
         stubDb([firstOrgRecord({ owner_email: "first-owner@example.test" })]);
 
-        const apps = await runWithRequestContext(
-          { userEmail: "outside@example.test", orgId: "org-second" },
-          () => listWorkspaceApps({ includeAgentCards: false }),
-        );
+        const apps = await listAs({
+          userEmail: "outside@example.test",
+          orgId: "org-second",
+        });
 
         const clips = apps.find((app) => app.id === "clips");
         expect(clips).toBeDefined();
         expect(clips?.owner ?? null).toBeNull();
         expect(clips?.createdBy ?? null).toBeNull();
+      });
+
+      it("still shows the creator to the first organization", async () => {
+        stubManifest([
+          { id: "dispatch", name: "Dispatch", path: "/dispatch" },
+          {
+            id: "clips",
+            name: "Clips",
+            path: "/clips",
+            createdBy: "first-creator@example.test",
+          } as { id: string; name: string; path: string },
+        ]);
+        stubDb([firstOrgRecord()]);
+        mocks.resolveAccess.mockResolvedValue({ role: "viewer", resource: {} });
+
+        const apps = await listAs({
+          userEmail: "member@example.test",
+          orgId: "org-first",
+        });
+
+        expect(apps.find((app) => app.id === "clips")?.createdBy).toBe(
+          "first-creator@example.test",
+        );
       });
 
       it("lists it for a caller whose organization does not exist yet", async () => {
@@ -2430,19 +2469,17 @@ describe("listWorkspaceApps", () => {
         const ids = await listIdsAs({ userEmail: "new@example.test" });
 
         expect(ids).toEqual(["dispatch", "clips"]);
-        expect(mocks.isWorkspaceAppAccessAllowed).toHaveBeenCalledWith(
+        expect(mocks.checkWorkspaceAppAccessFromRows).toHaveBeenCalledWith(
           "clips",
-          { email: "new@example.test", orgId: undefined },
+          { email: "new@example.test" },
         );
         expect(writesTo(execute, "INSERT INTO")).toHaveLength(0);
         expect(writesTo(execute, "UPDATE")).toHaveLength(0);
       });
 
-      it("hides it when the app's own gate denies the caller", async () => {
+      it("hides it when the access rows deny the caller", async () => {
         stubDb([firstOrgRecord()]);
-        mocks.isWorkspaceAppAccessAllowed.mockImplementation(
-          async (appId: unknown) => appId === "dispatch",
-        );
+        mocks.checkWorkspaceAppAccessFromRows.mockResolvedValue(false);
 
         const ids = await listIdsAs({
           userEmail: "outside@example.test",
@@ -2452,19 +2489,16 @@ describe("listWorkspaceApps", () => {
         expect(ids).toEqual(["dispatch"]);
       });
 
-      it("hides it when the app's own gate cannot reach a verdict", async () => {
-        stubDb([firstOrgRecord()]);
-        mocks.isWorkspaceAppAccessAllowed.mockImplementation(
-          async (appId: unknown) =>
-            appId === "dispatch" ? true : "unavailable",
-        );
+      it("ignores the first organization's switch that turns the app off for itself", async () => {
+        stubDb([firstOrgRecord({ org_enabled: 0 })]);
 
-        const ids = await listIdsAs({
+        const apps = await listAs({
           userEmail: "outside@example.test",
           orgId: "org-second",
         });
 
-        expect(ids).toEqual(["dispatch"]);
+        expect(apps.map((app) => app.id)).toEqual(["dispatch", "clips"]);
+        expect(apps.find((app) => app.id === "clips")?.orgEnabled).toBe(true);
       });
 
       it("keeps the sharing verdict for a record in the caller's own organization", async () => {
@@ -2481,16 +2515,16 @@ describe("listWorkspaceApps", () => {
         });
 
         expect(ids).toEqual(["dispatch"]);
-        expect(gateAskedAbout("clips")).toBe(false);
+        expect(rowsAskedAbout("clips")).toBe(false);
       });
 
-      it("does not ask the app's gate about an app with no access record", async () => {
+      it("does not check the access rows for an app with no access record", async () => {
         const execute = stubDb([]);
 
         const ids = await listIdsAs({ userEmail: "new@example.test" });
 
         expect(ids).toEqual(["dispatch"]);
-        expect(gateAskedAbout("clips")).toBe(false);
+        expect(rowsAskedAbout("clips")).toBe(false);
         expect(writesTo(execute, "INSERT INTO")).toHaveLength(0);
       });
     });

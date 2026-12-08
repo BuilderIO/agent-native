@@ -18,6 +18,7 @@ import { getAppConfig } from "@agent-native/core/app-config";
 import { getDbExec } from "@agent-native/core/db";
 import { and, eq, inArray } from "@agent-native/core/db/schema";
 import {
+  checkWorkspaceAppAccessFromRows,
   getOrgA2ASecret,
   getOrgDomain,
   isWorkspaceAppAccessAllowed,
@@ -1872,7 +1873,7 @@ async function ensureWorkspaceAppRecords(
 
 async function filterWorkspaceAppsByAccess(
   apps: WorkspaceAppSummary[],
-  recordOrgIds: ReadonlyMap<string, string | null> = new Map(),
+  recordOrgIds: ReadonlyMap<string, string | null>,
 ): Promise<WorkspaceAppSummary[]> {
   let userEmail: string;
   try {
@@ -1884,11 +1885,15 @@ async function filterWorkspaceAppsByAccess(
     return [];
   }
   const orgId = currentOrgId() ?? undefined;
+  const hasOtherOrgRecord = (app: WorkspaceAppSummary) => {
+    const recordOrgId = recordOrgIds.get(app.id);
+    return !!recordOrgId && recordOrgId !== orgId;
+  };
   const visibleIds = new Set<string>();
-  const sharedFromAnotherOrgIds = new Set<string>();
+  const admittedFromRowsIds = new Set<string>();
   const candidates: WorkspaceAppSummary[] = [];
   for (const app of apps) {
-    if (app.orgEnabled === false) {
+    if (app.orgEnabled === false && !hasOtherOrgRecord(app)) {
       if (app.owner?.trim().toLowerCase() === userEmail.toLowerCase()) {
         visibleIds.add(app.id);
       }
@@ -1933,37 +1938,33 @@ async function filterWorkspaceAppsByAccess(
       console.warn("[dispatch] workspace app access lookup failed", error);
     }
 
-    const admittedByAppGate = await Promise.all(
+    const admittedFromRows = await Promise.all(
       candidates
-        .filter((app) => {
-          const recordOrgId = recordOrgIds.get(app.id);
-          return (
-            !visibleIds.has(app.id) && !!recordOrgId && recordOrgId !== orgId
-          );
-        })
+        .filter((app) => !visibleIds.has(app.id) && hasOtherOrgRecord(app))
         .map(async (app) =>
-          (await isWorkspaceAppAccessAllowed(app.id, {
+          (await checkWorkspaceAppAccessFromRows(app.id, {
             email: userEmail,
-            orgId,
-          })) === true
+            ...(orgId ? { orgId } : {}),
+          }))
             ? app.id
             : null,
         ),
     );
-    for (const id of admittedByAppGate) {
+    for (const id of admittedFromRows) {
       if (!id) continue;
       visibleIds.add(id);
-      sharedFromAnotherOrgIds.add(id);
+      admittedFromRowsIds.add(id);
     }
   }
 
   return apps
     .filter((app) => visibleIds.has(app.id))
-    .map((app) =>
-      sharedFromAnotherOrgIds.has(app.id)
-        ? { ...app, owner: null, createdBy: null }
-        : app,
-    );
+    .map((app) => {
+      if (!hasOtherOrgRecord(app)) return app;
+      return admittedFromRowsIds.has(app.id)
+        ? { ...app, orgEnabled: true, owner: null, createdBy: null }
+        : { ...app, orgEnabled: true };
+    });
 }
 
 async function filterOrganizationVisibleWorkspaceApps(
