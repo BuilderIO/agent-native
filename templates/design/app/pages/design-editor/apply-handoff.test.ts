@@ -6,6 +6,7 @@ import {
   deliveredLocalRecords,
   getDurableApplyHandoff,
   styleHandoffRecord,
+  submittedApplyBatchKeys,
   tweakHandoffRecord,
 } from "./apply-handoff";
 import type { PendingEditSessionMarkerResult } from "./pending-edit-session-marker";
@@ -221,6 +222,59 @@ const batchTweak = (newValue: number | string) =>
 /** Mirrors the dismissal check: a key outside the submitted set re-exposes Apply. */
 const isNewBatch = (submitted: string[], next: string[]) =>
   next.some((key) => !submitted.includes(key));
+
+describe("submittedApplyBatchKeys", () => {
+  it("does not mark local edits as submitted by a review-only prompt", () => {
+    const suggestion = { revision: 8, text: "Review this suggestion" };
+    const local = batchTweak(1.5);
+    const submitted = submittedApplyBatchKeys({
+      handoff: { prompt: "review prompt", records: [], remote: false },
+      remote: { revision: 8, reviewOnly: true },
+      suggestion,
+    });
+
+    expect(submitted).toEqual(applyBatchKeys({ local: [], suggestion }));
+    expect(
+      isNewBatch(
+        submitted,
+        applyBatchKeys({
+          local: [local],
+          suggestion,
+          recovery: {
+            visible: true,
+            marker: { status: "present", marker: { count: 1, updatedAt: 10 } },
+          },
+        }),
+      ),
+    ).toBe(true);
+  });
+
+  it("tracks delivered remote records without consuming a separate suggestion", () => {
+    const suggestion = { revision: 9, text: "Another suggestion" };
+    const remote = batchTweak(2);
+    const submitted = submittedApplyBatchKeys({
+      handoff: { prompt: "apply prompt", records: [remote], remote: true },
+      remote: { revision: 8 },
+    });
+
+    expect([...submitted].sort()).toEqual(
+      applyBatchKeys({
+        local: [],
+        remote: { revision: 8, records: [remote] },
+      }).sort(),
+    );
+    expect(
+      isNewBatch(
+        submitted,
+        applyBatchKeys({
+          local: [],
+          remote: { revision: 8, records: [remote] },
+          suggestion,
+        }),
+      ),
+    ).toBe(true);
+  });
+});
 
 describe("applyBatchKeys", () => {
   it("treats a later value for an already submitted tweak as a new batch", () => {

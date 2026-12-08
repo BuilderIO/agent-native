@@ -32,6 +32,7 @@ import {
   deliveredLocalRecords,
   getDurableApplyHandoff,
   styleHandoffRecord,
+  submittedApplyBatchKeys,
   tweakHandoffRecord,
   type ApplyHandoff,
   type VisualEditHandoffRecord,
@@ -664,7 +665,15 @@ export function useEditorExportAndHandoff({
       )
         .filter((record) => record.kind === "style")
         .map((record) => record.key);
-      submittedApplyBatchKeysRef.current = new Set(applyBatchKeys);
+      submittedApplyBatchKeysRef.current = new Set(
+        submittedApplyBatchKeys({
+          handoff,
+          ...(remote ? { remote } : {}),
+          ...(remote?.reviewOnly && remoteVisualEditSuggestion
+            ? { suggestion: remoteVisualEditSuggestion }
+            : {}),
+        }),
+      );
       return runApplyPendingVisualStylesWithAgent({
         applyHintDismissedRef,
         setApplyHintDismissed,
@@ -750,7 +759,6 @@ export function useEditorExportAndHandoff({
       });
     },
     [
-      applyBatchKeys,
       applyHintDismissedRef,
       setApplyHintDismissed,
       cancelPendingStructureVerification,
@@ -763,6 +771,7 @@ export function useEditorExportAndHandoff({
       pendingStructureVerificationStatus,
       pendingVisualStyleEdits,
       pendingTweakChanges,
+      remoteVisualEditSuggestion,
       t,
     ],
   );
