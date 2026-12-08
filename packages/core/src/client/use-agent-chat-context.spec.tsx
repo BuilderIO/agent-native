@@ -94,6 +94,23 @@ describe("useAgentChatContext", () => {
     ]);
   });
 
+  it("returns scoped context to app code", async () => {
+    agentChatContextState.items = [
+      {
+        key: "dashboard",
+        title: "Dashboard",
+        context: "Open dashboard",
+        contextNamespace: "scope:dashboard:1",
+      },
+    ];
+
+    await act(async () => {
+      root.render(<Probe enabled />);
+    });
+
+    expect(container.textContent).toBe("dashboard");
+  });
+
   it("refreshes for agent chat context and wildcard state changes only", async () => {
     await act(async () => {
       root.render(<Probe enabled />);
