@@ -53,7 +53,10 @@ import {
   type LinkedComponentActionResult,
   type LinkedComponentMutationQueueArgs,
 } from "../commands/linked-component-mutation";
-import { resolveLinkedComponentSelection } from "../commands/linked-component-structure";
+import {
+  linkedComponentSelectionContent,
+  resolveLinkedComponentSelection,
+} from "../commands/linked-component-structure";
 import { runOverviewPrimitiveReparent } from "../commands/overview-primitive-reparent";
 import { runShaderSourceEdit } from "../commands/shader-source-edit";
 import { runtimeMultiplicityForElementProvenance } from "../editor-helpers";
@@ -1075,11 +1078,12 @@ export function useEditorContentAndComponents({
       ) {
         throw new Error(t("common.genericError"));
       }
-      const content =
-        file && file.sourceState !== "error"
-          ? getScreenContent(selection.fileId)
-          : hydratedContent;
-      if (content === undefined) throw new Error(t("common.genericError"));
+      const currentContent = getScreenContent(selection.fileId);
+      const content = linkedComponentSelectionContent({
+        sourceState: file?.sourceState,
+        currentContent,
+        hydratedContent,
+      });
       const { snapshot, nodes } = resolveLinkedComponentSelection({
         ...selection,
         content,

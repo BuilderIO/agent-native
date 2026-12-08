@@ -13,6 +13,7 @@ import {
 import { IconClipboard, IconSearch } from "@tabler/icons-react";
 import { memo, type ReactElement } from "react";
 
+import { ComponentsPanel } from "@/components/design/ComponentsPanel";
 import {
   AssetLibraryPanel,
   DesignExtensionsPanel,
@@ -22,7 +23,6 @@ import { ReadOnlyEditorPanel } from "@/components/design/editor/ReadOnlyEditorPa
 import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
 import { SidebarResizeHandle } from "@/components/design/editor/SidebarResizeHandle";
 import { FirstRunStart } from "@/components/design/FirstRunStart";
-import { ComponentsPanel } from "@/components/design/ComponentsPanel";
 import { LayersPanel } from "@/components/design/LayersPanel";
 import { TokensPanel } from "@/components/design/TokensPanel";
 import { DesignComposerContextProvider } from "@/components/editor/DesignComposerContextProvider";
@@ -187,10 +187,8 @@ export function renderLeftSidebar({
   const { handleLayerLeave } = editorCanvasAndScreens;
   const { initialGenerationChromeLimited, resolveAssetScreenPoint } =
     editorLiveEditsAndPresence;
-  const {
-    hoveredCodeLayerNode,
-    handleSelectComponentFromLibrary,
-  } = editorContentAndComponents;
+  const { hoveredCodeLayerNode, handleSelectComponentFromLibrary } =
+    editorContentAndComponents;
   const { designExtensionContext } = editorSelectionAndStyles;
   const { layersPanelRef } = editorExportAndHandoff;
   const {

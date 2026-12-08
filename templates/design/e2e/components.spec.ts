@@ -128,7 +128,9 @@ test("a promoted component is discoverable and selectable from the File panel", 
     name: "Login",
   });
 
-  await app.page.getByRole("button", { name: "Components", exact: true }).click();
+  await app.page
+    .getByRole("button", { name: "Components", exact: true })
+    .click();
   const login = app.page.getByRole("button", { name: "Login", exact: true });
   await expect(login).toBeVisible();
   await login.click();

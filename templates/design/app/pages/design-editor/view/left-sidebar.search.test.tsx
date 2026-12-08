@@ -152,7 +152,9 @@ describe("left column component library", () => {
     );
 
     const componentsSection = Array.from(
-      container.querySelectorAll<HTMLElement>(".design-file-panel-section-header"),
+      container.querySelectorAll<HTMLElement>(
+        ".design-file-panel-section-header",
+      ),
     ).find((header) => header.textContent?.includes("layersPanel.components"));
     const componentsToggle = componentsSection?.querySelector("button");
     if (!componentsToggle) throw new Error("Components section is missing");

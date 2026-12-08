@@ -54,7 +54,9 @@ export function ComponentsPanel({
               type="button"
               className="design-file-panel-page"
               aria-current={
-                selectedIds.includes(component.sampleLayerId) ? "true" : undefined
+                selectedIds.includes(component.sampleLayerId)
+                  ? "true"
+                  : undefined
               }
               onClick={() =>
                 onSelectComponent({
