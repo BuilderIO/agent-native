@@ -31,6 +31,7 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import {
   IconAlignCenter,
+  IconBold,
   IconAlignJustified,
   IconAlignLeft,
   IconAlignRight,
@@ -49,6 +50,7 @@ import {
   IconStrikethrough,
   IconTextSize,
   IconTextWrap,
+  IconTypography,
   IconUnderline,
 } from "@tabler/icons-react";
 import { useEffect, useId, useState, type ReactNode } from "react";
@@ -880,6 +882,7 @@ export function TypographyProperties({
       <InspectorGrid className="items-center">
         <div className="col-span-3 min-w-0">
           <FontPicker
+            icon={<IconTypography />}
             googleFonts
             aria-label={t("editPanel.labels.font")}
             value={
@@ -916,6 +919,7 @@ export function TypographyProperties({
       <InspectorGrid className="items-center">
         <div className="min-w-0">
           <FontWeightPicker
+            icon={<IconBold />}
             aria-label={t("editPanel.labels.weight")}
             className="w-full"
             value={

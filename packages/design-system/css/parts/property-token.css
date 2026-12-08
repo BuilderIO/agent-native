@@ -89,8 +89,13 @@
     flex-shrink: 1;
     min-inline-size: 0;
   }
+  /* The chip's text sits where the unbound value's text does: binding a
+     token never moves the value. */
   .badge.property-token-badge[data-variant="surface"] {
-    background-color: var(--gray-a3);
+    block-size: var(--control-line-height-2);
+    padding-inline: var(--space-1);
+    margin-inline-start: calc(var(--space-1) * -1);
+    background-color: var(--gray-a2);
   }
   :is(.input[data-token-chip], .input:has(> [data-token-chip]))
     > .input-control {
@@ -99,10 +104,11 @@
     padding-inline: 0;
     color: transparent;
   }
-  .property-token-chip {
+  .input-slot.property-token-chip {
     min-inline-size: 0;
     flex-shrink: 1;
     margin-inline-end: auto;
+    padding-inline: 0;
   }
   .property-token-badge > span {
     overflow: hidden;

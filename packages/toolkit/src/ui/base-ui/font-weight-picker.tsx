@@ -74,6 +74,8 @@ export interface FontWeightPickerProps {
   "aria-label": string;
   /** Attributes for the popup, such as a host's `data-*` region marker. */
   popupProps?: Record<`data-${string}`, string>;
+  /** A leading glyph inside the trigger, before the weight. */
+  icon?: React.ReactNode;
 }
 
 /**
@@ -95,6 +97,7 @@ export function FontWeightPicker({
   className,
   "aria-label": ariaLabel,
   popupProps,
+  icon,
 }: FontWeightPickerProps) {
   const labels = { ...DEFAULT_LABELS, ...labelsProp };
   const boundVar = mixed ? undefined : TOKEN_VALUE.exec(value.trim())?.[1];
@@ -136,6 +139,11 @@ export function FontWeightPicker({
       {...(onOpenChange ? { onOpenChange: (open) => onOpenChange(open) } : {})}
     >
       <SelectTrigger title={triggerLabel} className={className}>
+        {icon ? (
+          <span className="select-leading" aria-hidden>
+            {icon}
+          </span>
+        ) : null}
         <SelectValue>
           {boundVar !== undefined ? (
             <Badge

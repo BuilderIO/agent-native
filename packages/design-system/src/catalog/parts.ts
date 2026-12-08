@@ -703,6 +703,7 @@ export const PARTS: readonly PartDefinition[] = [
     kind: "component",
     subParts: [
       "trigger",
+      "leading",
       "value",
       "icon",
       "positioner",

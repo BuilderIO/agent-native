@@ -110,6 +110,8 @@ export interface FontPickerProps
   googleFonts?: boolean;
   /** A host-supplied catalog. Searching it never requires remote previews. */
   catalog?: GoogleFontCatalogState;
+  /** A leading glyph inside the field, before the font. */
+  icon?: React.ReactNode;
   /** The design's font tokens. Without them the list has no Tokens group. */
   tokens?: FontPickerTokens;
   /** Lists Detach first under Tokens while `value` is a token. */
@@ -219,6 +221,7 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
         googleFonts = false,
         catalog,
         tokens,
+        icon,
         onDetach,
         onUpload,
         uploading = false,
@@ -650,6 +653,11 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
             }}
             onKeyDown={onFieldKeyDown}
           >
+            {icon ? (
+              <InputSlot side="left" aria-hidden>
+                {icon}
+              </InputSlot>
+            ) : null}
             {tokenChip && !open && !typing ? (
               <InputSlot
                 side="left"

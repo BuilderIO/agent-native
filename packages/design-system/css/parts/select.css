@@ -187,6 +187,17 @@
     color: var(--fg-muted);
   }
 
+  .select-leading {
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-inline-end: var(--space-1);
+    color: var(--fg-muted);
+  }
+  .select-leading svg {
+    width: var(--_icon);
+    height: var(--_icon);
+  }
+
   .select-trigger:is([data-variant="soft"], [data-variant="ghost"])
     .select-icon {
     color: inherit;

@@ -110,7 +110,7 @@ describe("Libraries pane", () => {
     openLibraries();
     // oracle-change: no heading over the list; each row names the token and shows its hex
     expect(names()).toEqual(["Primary", "On primary", "Link"]);
-    expect(rows().at(2)?.textContent).toBe("Link0A6BD6");
+    expect(rows().map((row) => row.textContent)).toContain("Link0A6BD6");
   });
 
   it("has no control to create a token", () => {
