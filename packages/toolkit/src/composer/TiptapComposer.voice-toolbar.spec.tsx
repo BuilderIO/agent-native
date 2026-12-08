@@ -343,6 +343,31 @@ describe("TiptapComposer dictation", () => {
     expect(slot("editor")?.textContent).toContain("make the header blue");
   });
 
+  it("keeps an edit before the live preview and inserts the final transcript once", async () => {
+    const focusRef =
+      React.createRef<import("./TiptapComposer.js").TiptapComposerHandle>();
+    voice.state = "recording";
+    await act(async () => root.render(<Harness focusRef={focusRef} />));
+
+    await act(async () => voice.options?.onLiveUpdate("dictated phrase", ""));
+    await act(async () => {
+      focusRef.current?.setSelection(1);
+      focusRef.current?.insertTextAtCursor("Manual edit ");
+    });
+    await act(async () =>
+      voice.options?.onLiveUpdate("dictated phrase", " updated"),
+    );
+    await act(async () => {
+      voice.options?.onTranscript("dictated phrase updated");
+      voice.state = "idle";
+      root.render(<Harness focusRef={focusRef} />);
+    });
+
+    expect(slot("editor")?.textContent).toBe(
+      "Manual edit dictated phrase updated. ",
+    );
+  });
+
   it("cancels dictation on Escape without inserting anything", async () => {
     voice.state = "recording";
     await act(async () => root.render(<Harness />));
