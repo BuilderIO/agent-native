@@ -93,9 +93,15 @@
      token never moves the value. */
   .badge.property-token-badge[data-variant="surface"] {
     block-size: var(--control-line-height-2);
-    padding-inline: var(--space-1);
+    padding-inline: var(--space-2);
     margin-inline-start: calc(var(--space-1) * -1);
     background-color: var(--gray-a2);
+  }
+  .select-value:has(> .property-token-badge) {
+    margin-inline-start: calc(var(--space-1) * -1);
+  }
+  .select-value > .badge.property-token-badge[data-variant="surface"] {
+    margin-inline-start: 0;
   }
   :is(.input[data-token-chip], .input:has(> [data-token-chip]))
     > .input-control {

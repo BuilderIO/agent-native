@@ -25,7 +25,6 @@ import {
   type AlignmentPickerProps,
   type AlignmentValue,
 } from "./alignment-picker.js";
-import { Badge } from "./badge.js";
 import { Checkbox } from "./checkbox.js";
 import {
   GridSizePicker,
@@ -47,6 +46,7 @@ import { SegmentedControl, SegmentedControlItem } from "./segmented-control.js";
 import { activeElementInRoot } from "./surface-target.js";
 import { Text } from "./text.js";
 import { Toggle } from "./toggle.js";
+import { TokenChip } from "./token-chip.js";
 
 /** Evaluate a mixed edit against one original value. Reject the edit if any result is null. */
 export function evaluateRelativeEdit(
@@ -196,7 +196,6 @@ export function PropertyNumber({
   const [draftText, setDraft] = React.useState<string | null>(null);
   const [held, setHeld] = React.useState<string | null>(null);
   const [scrubbed, setScrubbed] = React.useState<number | null>(null);
-  const [focused, setFocused] = React.useState(false);
   const input = React.useRef<HTMLInputElement>(null);
   const restoreSelection = React.useRef<{
     start: number;
@@ -251,10 +250,7 @@ export function PropertyNumber({
     return next === null || !math ? "" : formatScrubValue(next, math);
   }
   const chip =
-    tokenChip !== undefined &&
-    !focused &&
-    draftText === null &&
-    scrubbed === null;
+    tokenChip !== undefined && draftText === null && scrubbed === null;
   const currentText = math
     ? scrubbed !== null
       ? show(scrubbed)
@@ -431,7 +427,6 @@ export function PropertyNumber({
       placeholder={placeholder}
       data-token-chip={chip ? "" : undefined}
       onFocus={(event) => {
-        setFocused(true);
         const field = event.currentTarget;
         if (math) field.select();
         const win = field.ownerDocument.defaultView;
@@ -524,7 +519,6 @@ export function PropertyNumber({
         }
       }}
       onBlur={(event) => {
-        setFocused(false);
         fieldsetObserver.current?.disconnect();
         if (!event.currentTarget.matches(":disabled, [readonly]")) applyText();
         queueMicrotask(() => {
@@ -557,13 +551,7 @@ export function PropertyNumber({
         ))}
       {chip && (
         <InputSlot side="left" className="property-token-chip" aria-hidden>
-          <Badge
-            variant="surface"
-            color="gray"
-            className="property-token-badge"
-          >
-            <span>{tokenChip}</span>
-          </Badge>
+          <TokenChip>{tokenChip}</TokenChip>
         </InputSlot>
       )}
       {suffix != null && <InputSlot side="right">{suffix}</InputSlot>}

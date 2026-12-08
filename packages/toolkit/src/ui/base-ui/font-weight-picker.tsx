@@ -1,7 +1,6 @@
 import { IconBackspace } from "@tabler/icons-react";
 import * as React from "react";
 
-import { Badge } from "./badge.js";
 import {
   Select,
   SelectGroup,
@@ -11,6 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "./select.js";
+import { TokenChip } from "./token-chip.js";
 
 /** One weight, such as `{ value: "700", label: "Bold 700" }`. */
 export interface FontWeightPickerOption {
@@ -146,13 +146,7 @@ export function FontWeightPicker({
         ) : null}
         <SelectValue>
           {boundVar !== undefined ? (
-            <Badge
-              variant="surface"
-              color="gray"
-              className="property-token-badge"
-            >
-              <span>{tokenChip}</span>
-            </Badge>
+            <TokenChip>{tokenChip}</TokenChip>
           ) : (
             triggerLabel
           )}

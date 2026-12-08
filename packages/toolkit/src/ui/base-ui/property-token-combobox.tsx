@@ -460,6 +460,7 @@ export function PropertyTokenCombobox({
           if (disabled || open) return;
           const target = event.target as Element;
           if (target.closest(".number-field-scrub-area")) return;
+          apiRef.current?.focus();
           openList();
         }}
         onBlurCapture={(event) => {

@@ -27,10 +27,10 @@ import {
 } from "../../design-tweaks/google-fonts.js";
 import { cn } from "../../utils.js";
 import { isComposingKey } from "../is-composing-key.js";
-import { Badge } from "./badge.js";
 import { Input, InputSlot } from "./input.js";
 import { Popover, PopoverPopup } from "./popover.js";
 import { splitProps } from "./props.js";
+import { TokenChip } from "./token-chip.js";
 
 export type { FontPickerSource } from "../../design-tweaks/font-picker-support.js";
 
@@ -631,7 +631,7 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
             aria-activedescendant={open ? activeRowId : undefined}
             title={rest.title ?? selectedLabel}
             value={typing ? search : selectedLabel}
-            data-token-chip={tokenChip && !open && !typing ? "" : undefined}
+            data-token-chip={tokenChip && !typing ? "" : undefined}
             onValueChange={(next) => {
               if (!open) changeOpen(true);
               setTyping(true);
@@ -658,19 +658,13 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
                 {icon}
               </InputSlot>
             ) : null}
-            {tokenChip && !open && !typing ? (
+            {tokenChip && !typing ? (
               <InputSlot
                 side="left"
                 className="property-token-chip"
                 aria-hidden
               >
-                <Badge
-                  variant="surface"
-                  color="gray"
-                  className="property-token-badge"
-                >
-                  <span>{tokenChip}</span>
-                </Badge>
+                <TokenChip>{tokenChip}</TokenChip>
               </InputSlot>
             ) : null}
             <InputSlot side="right" aria-hidden>

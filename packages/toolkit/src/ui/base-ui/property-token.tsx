@@ -2,7 +2,6 @@ import { IconBackspace, IconCircles } from "@tabler/icons-react";
 import * as React from "react";
 
 import { isComposingKey } from "../is-composing-key.js";
-import { Badge } from "./badge.js";
 import { InspectorSelectPopup } from "./inspector.js";
 import {
   bindPropertyToken,
@@ -17,6 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "./select.js";
+import { TokenChip } from "./token-chip.js";
 import { VisuallyHidden } from "./visually-hidden.js";
 export {
   bindPropertyToken,
@@ -170,14 +170,7 @@ export function PropertyTokenField<T>({
                 {mixed ? (
                   <span>{text}</span>
                 ) : (
-                  <Badge
-                    variant="surface"
-                    color="gray"
-                    className="property-token-badge"
-                    title={text}
-                  >
-                    <span>{text}</span>
-                  </Badge>
+                  <TokenChip title={text}>{text}</TokenChip>
                 )}
                 {binding.token && (
                   <VisuallyHidden>{format(binding.resolved)}</VisuallyHidden>

@@ -1,5 +1,5 @@
-import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
 import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
+import { TokenChip } from "@agent-native/toolkit/ui/base-ui/token-chip";
 import type { ReactElement, ReactNode, Ref } from "react";
 
 import { InlinePaintField } from "./color-picker-fields";
@@ -139,13 +139,7 @@ export function PaintField({
         <InputSlot>{trigger}</InputSlot>
         {reading.kind === "token" ? (
           <InputSlot side="left" className="property-token-chip" aria-hidden>
-            <Badge
-              variant="surface"
-              color="gray"
-              className="property-token-badge"
-            >
-              <span>{reading.name}</span>
-            </Badge>
+            <TokenChip>{reading.name}</TokenChip>
           </InputSlot>
         ) : null}
         {tail}
