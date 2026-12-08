@@ -16,6 +16,8 @@ import {
   type Eol,
   eolLengthAt,
   eolLengthBefore,
+  firstOf,
+  lastOf,
   lineEndAt,
   lineStartAt,
   type MdNode,
@@ -462,7 +464,7 @@ class BodySplicer {
   }
 
   private matchListMarker(text: string, list: MdNode): string {
-    const first = (list.children ?? []).find(() => true);
+    const first = firstOf(list.children ?? []);
     if (!first) return text;
     const start = startOf(first);
     const sample = this.orig.text.slice(start, start + 12);
@@ -518,7 +520,7 @@ class BodySplicer {
       raws.push(raw);
     }
     const joined = raws.join(gap);
-    const first = deletes.find(() => true);
+    const first = firstOf(deletes);
     if (first) {
       const last = must(deletes[deletes.length - 1]);
       if (raws.length > 0 && this.adjacent(parent, first, last)) {
@@ -578,7 +580,7 @@ class BodySplicer {
       this.edit(startOf(after), startOf(after), joined + gap);
       return true;
     }
-    const lastChild = (parent.children ?? []).findLast(() => true);
+    const lastChild = lastOf(parent.children ?? []);
     if (lastChild) {
       const at = endOf(lastChild);
       this.edit(at, at, gap + joined);
@@ -689,7 +691,7 @@ class BodySplicer {
     after: MdNode | null,
   ): boolean {
     let raw = "";
-    const firstInsert = inserts.find(() => true);
+    const firstInsert = firstOf(inserts);
     if (firstInsert) {
       const nextParent = this.next.parent(firstInsert);
       const text = reindent(
@@ -704,7 +706,7 @@ class BodySplicer {
       if (text === null) return false;
       raw = text;
     }
-    const firstDelete = deletes.find(() => true);
+    const firstDelete = firstOf(deletes);
     if (firstDelete) {
       this.edit(
         startOf(firstDelete),
@@ -865,8 +867,8 @@ class BodySplicer {
     }
     const rows = original.children ?? [];
     const nextRows = next.children ?? [];
-    const header = rows.find(() => true);
-    const nextHeader = nextRows.find(() => true);
+    const header = firstOf(rows);
+    const nextHeader = firstOf(nextRows);
     if (!header || !nextHeader) return false;
     const mark = this.edits.length;
     if (
@@ -900,7 +902,7 @@ class BodySplicer {
     if (raws.some((raw) => raw.includes("\n"))) return false;
     const joined = raws.join(this.eol + prefix);
     const text = this.orig.text;
-    const first = deletes.find(() => true);
+    const first = firstOf(deletes);
     if (first) {
       const last = must(deletes[deletes.length - 1]);
       if (raws.length > 0) {
@@ -972,7 +974,7 @@ class BodySplicer {
     }
     if (added.length === 0) return;
     const root = this.orig.root;
-    const lastChild = (root.children ?? []).findLast(() => true);
+    const lastChild = lastOf(root.children ?? []);
     const block = added.join(this.eol);
     if (lastChild) {
       const at = endOf(lastChild);

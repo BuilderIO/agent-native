@@ -55,6 +55,14 @@ export function maybe<T>(value: T | undefined): T | undefined {
   return value;
 }
 
+export function firstOf<T>(items: readonly T[]): T | undefined {
+  return maybe(items[0]);
+}
+
+export function lastOf<T>(items: readonly T[]): T | undefined {
+  return maybe(items[items.length - 1]);
+}
+
 export function orZero(value: number | undefined): number {
   return value ?? 0;
 }
