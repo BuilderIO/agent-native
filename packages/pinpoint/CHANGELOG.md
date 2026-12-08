@@ -1,5 +1,11 @@
 # @agent-native/pinpoint
 
+## 0.1.129
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.1.128
 
 ### Patch Changes
@@ -596,12 +602,6 @@
 - 4776e61: Reduce CI lint warnings with safer type narrowing, callback binding, and explicit async intent.
 
 ## 0.1.30
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.29
 
 ### Patch Changes
 

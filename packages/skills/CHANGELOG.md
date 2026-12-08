@@ -1,5 +1,22 @@
 # @agent-native/skills
 
+## 0.4.21
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [2a3b0ac]
+- Updated dependencies [07f8a63]
+- Updated dependencies [415eb9b]
+- Updated dependencies [1acc077]
+- Updated dependencies [4dd6229]
+- Updated dependencies
+- Updated dependencies [6bd3faa]
+- Updated dependencies [d5fe041]
+- Updated dependencies [cd0d30d]
+- Updated dependencies [21a0abf]
+  - @agent-native/core@0.239.0
+
 ## 0.4.20
 
 ### Patch Changes
@@ -3296,20 +3313,5 @@
 - Updated dependencies [24348cb]
 - Updated dependencies [bda7ef3]
   - @agent-native/core@0.175.5
-
-## 0.2.712
-
-### Patch Changes
-
-- db91905: Standardize Agent-Native product naming while preserving compatibility aliases for existing releases and profiles.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [20be465]
-- Updated dependencies [9426034]
-- Updated dependencies
-- Updated dependencies [db91905]
-- Updated dependencies [5ef18e1]
-- Updated dependencies [557e694]
-- Updated dependencies [318819b]
-  - @agent-native/core@0.175.4
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).
