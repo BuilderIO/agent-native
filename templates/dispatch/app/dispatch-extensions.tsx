@@ -7,5 +7,4 @@ export const dispatchExtensions: DispatchExtensionConfig = {
   queryKeys: [],
 };
 
-/** Rendered over the signed-in shell, for an app's own start-up screen. */
 export const dispatchOverlay: ReactNode = null;
