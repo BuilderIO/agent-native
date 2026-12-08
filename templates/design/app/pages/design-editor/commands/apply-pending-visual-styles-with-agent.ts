@@ -97,30 +97,30 @@ export interface ApplyPendingVisualStylesWithAgentArgs {
   t: (key: string, options?: Record<string, unknown>) => string;
 }
 
-/** Mirrors the host's chat-state lifecycle for a local agent chat tab's turn. */
-function watchLocalHandoffTurn(
-  tabId: string,
-  {
-    stagedSourceHandoffRef,
-    stagedHandoffStartTimerRef,
-    onComplete,
-  }: {
-    stagedSourceHandoffRef: RefObject<"idle" | "awaiting-start" | "running">;
-    stagedHandoffStartTimerRef: RefObject<number | undefined>;
-    onComplete: () => void;
-  },
-) {
-  const handler = (event: Event) => {
+/**
+ * Mirrors the host's chat-state lifecycle for a local agent chat turn. The tab
+ * id is only known once delivery resolves, but the chat can report the turn
+ * starting or finishing before then, so events are buffered until `bind`.
+ */
+function observeLocalChatTurns({
+  stagedSourceHandoffRef,
+  stagedHandoffStartTimerRef,
+  onComplete,
+}: {
+  stagedSourceHandoffRef: RefObject<"idle" | "awaiting-start" | "running">;
+  stagedHandoffStartTimerRef: RefObject<number | undefined>;
+  onComplete: () => void;
+}) {
+  type Detail = { isRunning?: boolean; tabId?: string } | undefined;
+  let tabId: string | undefined;
+  const buffered: Detail[] = [];
+  const dispose = () =>
+    window.removeEventListener("agentNative.chatRunning", handler);
+  const advance = (detail: Detail) => {
     const stage = stagedSourceHandoffRef.current;
     // Released by the start timeout or an editor reset.
-    if (stage === "idle") {
-      window.removeEventListener("agentNative.chatRunning", handler);
-      return;
-    }
-    const detail = (
-      event as CustomEvent<{ isRunning?: boolean; tabId?: string } | undefined>
-    ).detail;
-    if (detail?.tabId !== tabId) return;
+    if (stage === "idle") return dispose();
+    if (!detail || detail.tabId !== tabId) return;
     if (detail.isRunning && stage === "awaiting-start") {
       stagedSourceHandoffRef.current = "running";
       if (stagedHandoffStartTimerRef.current !== undefined) {
@@ -129,11 +129,23 @@ function watchLocalHandoffTurn(
       }
     } else if (!detail.isRunning && stage === "running") {
       stagedSourceHandoffRef.current = "idle";
-      window.removeEventListener("agentNative.chatRunning", handler);
+      dispose();
       onComplete();
     }
   };
+  const handler = (event: Event) => {
+    const detail = (event as CustomEvent<Detail>).detail;
+    if (tabId === undefined) buffered.push(detail);
+    else advance(detail);
+  };
   window.addEventListener("agentNative.chatRunning", handler);
+  return {
+    bind(id: string) {
+      tabId = id;
+      for (const detail of buffered.splice(0)) advance(detail);
+    },
+    dispose,
+  };
 }
 
 export async function runApplyPendingVisualStylesWithAgent({
@@ -238,15 +250,54 @@ export async function runApplyPendingVisualStylesWithAgent({
     };
 
     if (structureEdits.length === 0) {
-      const delivery = await sendDesignSourceHandoffAndConfirm(
-        {
-          message: t("designEditor.pendingVisualStyles.agentMessage"),
-          context: pendingVisualStylePrompt,
-          submit: true,
-          openSidebar: true,
+      const finalizeIncluded = () => {
+        if (includedVisualEditIds.length > 0)
+          finalizeWithoutStructureVerification();
+      };
+      // Stage the turn before sending: the host or local chat can report it
+      // starting or finishing before the delivery promise resolves.
+      let accepted = false;
+      let startedBeforeAcceptance = false;
+      stagedSourceHandoffRef.current = "awaiting-start";
+      stagedHandoffStartedRef.current = () => {
+        if (accepted) finalizeIncluded();
+        else startedBeforeAcceptance = true;
+      };
+      setApplyingViaHost(true);
+      const localTurn = observeLocalChatTurns({
+        stagedSourceHandoffRef,
+        stagedHandoffStartTimerRef,
+        onComplete: () => {
+          setApplyingViaHost(false);
+          setApplyHintDismissed(true);
         },
-        { timeoutMs: 10_000 },
-      );
+      });
+      const releaseStage = () => {
+        localTurn.dispose();
+        stagedSourceHandoffRef.current = "idle";
+        stagedHandoffStartedRef.current = undefined;
+        setApplyingViaHost(false);
+      };
+      let delivery:
+        | Awaited<ReturnType<typeof sendDesignSourceHandoffAndConfirm>>
+        | undefined;
+      try {
+        delivery = await sendDesignSourceHandoffAndConfirm(
+          {
+            message: t("designEditor.pendingVisualStyles.agentMessage"),
+            context: pendingVisualStylePrompt,
+            submit: true,
+            openSidebar: true,
+          },
+          { timeoutMs: 10_000 },
+        );
+      } finally {
+        if (!delivery?.delivered) {
+          releaseStage();
+          // A turn that finished while delivery was unconfirmed is not ours.
+          setApplyHintDismissed(false);
+        }
+      }
       if (!delivery.delivered) {
         if (await writeClipboardText(pendingVisualStylePrompt)) {
           toast.add({
@@ -264,47 +315,37 @@ export async function runApplyPendingVisualStylesWithAgent({
         }
         return;
       }
+      accepted = true;
       const localTurnTabId =
         delivery.target === "local" ? delivery.tabId : undefined;
-      if (delivery.awaitingHostTurn || localTurnTabId) {
-        stagedSourceHandoffRef.current = "awaiting-start";
-        if (delivery.awaitingHostTurn) {
-          stagedHandoffStartedRef.current = () => {
-            if (includedVisualEditIds.length > 0)
-              finalizeWithoutStructureVerification();
-          };
-        }
-        setApplyingViaHost(true);
-        stagedHandoffStartTimerRef.current = window.setTimeout(() => {
-          stagedHandoffStartTimerRef.current = undefined;
-          if (stagedSourceHandoffRef.current !== "awaiting-start") return;
-          stagedSourceHandoffRef.current = "idle";
-          stagedHandoffStartedRef.current = undefined;
-          setApplyingViaHost(false);
-          toast.add({
-            type: "error",
-            title: t(
-              "designEditor.pendingVisualStyles.agentHandoffFailedToast",
-            ),
-          });
-        }, HOST_TURN_START_TIMEOUT_MS);
-        if (localTurnTabId) {
-          watchLocalHandoffTurn(localTurnTabId, {
-            stagedSourceHandoffRef,
-            stagedHandoffStartTimerRef,
-            onComplete: () => {
-              setApplyingViaHost(false);
-              setApplyHintDismissed(true);
-            },
-          });
-        }
-      } else {
+      if (!delivery.awaitingHostTurn && !localTurnTabId) {
         // Nothing observable to wait for: the accepted prompt is the submission.
+        releaseStage();
         setApplyHintDismissed(true);
+      } else {
+        if (localTurnTabId) {
+          stagedHandoffStartedRef.current = undefined;
+          localTurn.bind(localTurnTabId);
+        } else {
+          localTurn.dispose();
+          if (startedBeforeAcceptance) finalizeIncluded();
+        }
+        if (stagedSourceHandoffRef.current === "awaiting-start") {
+          stagedHandoffStartTimerRef.current = window.setTimeout(() => {
+            stagedHandoffStartTimerRef.current = undefined;
+            if (stagedSourceHandoffRef.current !== "awaiting-start") return;
+            localTurn.dispose();
+            releaseStage();
+            toast.add({
+              type: "error",
+              title: t(
+                "designEditor.pendingVisualStyles.agentHandoffFailedToast",
+              ),
+            });
+          }, HOST_TURN_START_TIMEOUT_MS);
+        }
       }
-      if (!delivery.awaitingHostTurn && includedVisualEditIds.length > 0) {
-        finalizeWithoutStructureVerification();
-      }
+      if (!delivery.awaitingHostTurn) finalizeIncluded();
       if (delivery.target === "local") setActiveLeftPanel("agent");
       toast.add({
         type: "success",

@@ -623,7 +623,8 @@ describe("runApplyPendingVisualStylesWithAgent", () => {
       await run(setup);
 
       expect(sendDesignSourceHandoffAndConfirmMock).toHaveBeenCalledTimes(2);
-      expect(setup.args.setApplyHintDismissed).not.toHaveBeenCalled();
+      expect(setup.args.setApplyHintDismissed).not.toHaveBeenCalledWith(true);
+      expect(setup.applyHintDismissedRef.current).toBe(false);
     });
 
     it("releases the lock without dismissing when the accepted turn never starts", async () => {
@@ -638,6 +639,129 @@ describe("runApplyPendingVisualStylesWithAgent", () => {
       chatRunning(true);
       chatRunning(false);
       expect(setup.args.setApplyHintDismissed).not.toHaveBeenCalled();
+    });
+
+    const deferredDelivery = () => {
+      let resolve!: (value: unknown) => void;
+      sendDesignSourceHandoffAndConfirmMock.mockReturnValueOnce(
+        new Promise((r) => {
+          resolve = r;
+        }) as never,
+      );
+      return resolve;
+    };
+    const hostChat = (
+      setup: ReturnType<typeof tweakArgs>,
+      generatingRef: { current: boolean },
+      next: string,
+    ) =>
+      handleHostChatState({
+        next,
+        hostChatGeneratingRef: generatingRef,
+        stagedSourceHandoffRef: setup.args.stagedSourceHandoffRef,
+        stagedHandoffStartedRef: setup.stagedHandoffStartedRef,
+        clearStartTimer: vi.fn(),
+        setApplyingViaHost: setup.args.setApplyingViaHost,
+        reloadRunningAppPreviewFrames: vi.fn(),
+        onStagedTurnComplete: () => setup.args.setApplyHintDismissed(true),
+      });
+
+    it("tracks a local turn that starts and finishes before delivery resolves", async () => {
+      const resolve = deferredDelivery();
+      const setup = tweakArgs();
+      const first = run(setup);
+      await run(setup);
+      chatRunning(true);
+      chatRunning(false);
+      expect(setup.args.setApplyHintDismissed).not.toHaveBeenCalled();
+      resolve({ target: "local", delivered: true, tabId: "chat-1" });
+      await first;
+
+      expect(setup.args.setApplyHintDismissed).toHaveBeenCalledExactlyOnceWith(
+        true,
+      );
+      expect(setup.args.setApplyingViaHost).toHaveBeenLastCalledWith(false);
+      expect(setup.args.stagedSourceHandoffRef.current).toBe("idle");
+      await vi.advanceTimersByTimeAsync(HOST_TURN_START_TIMEOUT_MS * 2);
+      expect(setup.args.setApplyHintDismissed).toHaveBeenCalledOnce();
+      await run(setup);
+      expect(sendDesignSourceHandoffAndConfirmMock).toHaveBeenCalledOnce();
+    });
+
+    it("keeps a local turn that started before delivery resolved running until it completes", async () => {
+      const resolve = deferredDelivery();
+      const setup = tweakArgs();
+      const first = run(setup);
+      chatRunning(true);
+      resolve({ target: "local", delivered: true, tabId: "chat-1" });
+      await first;
+      await vi.advanceTimersByTimeAsync(HOST_TURN_START_TIMEOUT_MS * 2);
+
+      expect(setup.args.stagedSourceHandoffRef.current).toBe("running");
+      expect(setup.args.setApplyHintDismissed).not.toHaveBeenCalled();
+      await run(setup);
+      expect(sendDesignSourceHandoffAndConfirmMock).toHaveBeenCalledOnce();
+      chatRunning(false);
+      expect(setup.args.setApplyHintDismissed).toHaveBeenCalledExactlyOnceWith(
+        true,
+      );
+    });
+
+    it("tracks a host turn reported before delivery resolves and finalizes only after acceptance", async () => {
+      const resolve = deferredDelivery();
+      const setup = tweakArgs();
+      const edit = {
+        screenId: "s",
+        filename: "a",
+        screenName: "A",
+        selector: "a",
+        classes: [],
+        styles: { color: "red" },
+        originalStyles: {},
+        updatedAt: 1,
+      } satisfies PendingVisualStyleEdit;
+      setup.pendingStyleEditsRef.current = [edit];
+      const first = runApplyPendingVisualStylesWithAgent({
+        ...setup.args,
+        pendingVisualStyleEdits: [edit],
+        includedVisualEditIds: ["style:s:a:1"],
+        hasStandalonePrompt: true,
+      });
+      const generating = { current: false };
+      hostChat(setup, generating, "generating");
+      hostChat(setup, generating, "idle");
+      expect(setup.args.setPendingVisualStyleEdits).not.toHaveBeenCalled();
+      resolve({ target: "host", delivered: true, awaitingHostTurn: true });
+      await first;
+
+      expect(setup.args.setPendingVisualStyleEdits).toHaveBeenCalledWith([]);
+      expect(setup.args.setApplyHintDismissed).toHaveBeenCalledExactlyOnceWith(
+        true,
+      );
+      expect(setup.args.stagedSourceHandoffRef.current).toBe("idle");
+      await vi.advanceTimersByTimeAsync(HOST_TURN_START_TIMEOUT_MS * 2);
+      await run(setup);
+      expect(sendDesignSourceHandoffAndConfirmMock).toHaveBeenCalledOnce();
+    });
+
+    it("ignores unrelated turns seen while delivery is rejected and stays retryable", async () => {
+      const resolve = deferredDelivery();
+      const setup = tweakArgs();
+      const first = run(setup);
+      const generating = { current: false };
+      hostChat(setup, generating, "generating");
+      hostChat(setup, generating, "idle");
+      chatRunning(true);
+      chatRunning(false);
+      resolve({ target: "host", delivered: false, reason: "host-rejected" });
+      await first;
+
+      expect(setup.args.stagedSourceHandoffRef.current).toBe("idle");
+      expect(setup.args.setApplyingViaHost).toHaveBeenLastCalledWith(false);
+      expect(setup.applyHintDismissedRef.current).toBe(false);
+      localAccepted();
+      await run(setup);
+      expect(sendDesignSourceHandoffAndConfirmMock).toHaveBeenCalledTimes(2);
     });
 
     it("dismisses immediately when the accepted target reports no turn to track", async () => {
