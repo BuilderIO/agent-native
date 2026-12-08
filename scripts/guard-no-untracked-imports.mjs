@@ -56,13 +56,6 @@ export function resolveImport(repoRoot, fromFile, specifier) {
   return undefined;
 }
 
-/**
- * A deployment that overlays this repo's packages from a pinned checkout keeps
- * those files out of its own git, so imports into them look untracked. It lists
- * the overlaid source roots in this file. Absent upstream. Build output is
- * never a root: a `dist/` import is accepted only through its owning package's
- * build script (see isPackageBuildOutput).
- */
 export const PROVIDED_ROOTS_FILE =
   "guard-allowlists/untracked-import-roots.json";
 
@@ -88,11 +81,6 @@ export function readProvidedRoots(repoRoot) {
   return roots;
 }
 
-/**
- * An import of `<pkg>/dist/...` is build output, not a missing source module,
- * when `<pkg>/package.json` is tracked and defines a `build` script: anyone who
- * runs that package's build gets the file.
- */
 export function isPackageBuildOutput(repoRoot, tracked, resolved, cache) {
   const index = resolved.indexOf("/dist/");
   if (index <= 0) return false;
