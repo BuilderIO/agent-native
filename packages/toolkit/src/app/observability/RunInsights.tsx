@@ -34,6 +34,8 @@ interface CostBreakdown {
   totalCents: number;
   estimatedCents: number;
   noCacheCents: number;
+  /** False when the split could not be priced per request; the split fields are then not real zeros. */
+  splitKnown?: boolean;
 }
 
 interface TokenTotals {
@@ -705,48 +707,50 @@ function CostDetails({ run }: { run: RunDetail }) {
   const estimated = run.cost.estimatedCents;
   return (
     <div className="space-y-4 text-xs">
-      <div>
-        {formatUsd(run.cost.noCacheCents) !== formatUsd(estimated) ? (
-          <p className="text-muted-foreground">
-            {t("agentChat.observability.insights.noCacheCompare", {
-              noCache: formatUsd(run.cost.noCacheCents),
-              estimated: formatUsd(estimated),
-            })}
-          </p>
-        ) : null}
-        <div className="mt-2 flex h-2 w-full gap-[2px] overflow-hidden rounded-full">
-          {parts.map((part) =>
-            part.cents > 0 && estimated > 0 ? (
-              <div
-                key={part.label}
-                style={{
-                  width: `${(part.cents / estimated) * 100}%`,
-                  minWidth: 3,
-                  background: part.color,
-                }}
-              />
-            ) : null,
-          )}
+      {run.cost.splitKnown === false ? null : (
+        <div>
+          {formatUsd(run.cost.noCacheCents) !== formatUsd(estimated) ? (
+            <p className="text-muted-foreground">
+              {t("agentChat.observability.insights.noCacheCompare", {
+                noCache: formatUsd(run.cost.noCacheCents),
+                estimated: formatUsd(estimated),
+              })}
+            </p>
+          ) : null}
+          <div className="mt-2 flex h-2 w-full gap-[2px] overflow-hidden rounded-full">
+            {parts.map((part) =>
+              part.cents > 0 && estimated > 0 ? (
+                <div
+                  key={part.label}
+                  style={{
+                    width: `${(part.cents / estimated) * 100}%`,
+                    minWidth: 3,
+                    background: part.color,
+                  }}
+                />
+              ) : null,
+            )}
+          </div>
+          <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5">
+            {parts.map((part) => (
+              <div key={part.label} className="flex items-center gap-2">
+                <span
+                  aria-hidden
+                  className="size-2 shrink-0 rounded-[2px]"
+                  style={{ background: part.color }}
+                />
+                <span className="text-muted-foreground">{part.label}</span>
+                <span className="ml-auto tabular-nums text-foreground">
+                  {formatUsd(part.cents)}
+                </span>
+                <span className="w-12 text-right tabular-nums text-muted-foreground">
+                  {compactTokens(part.tokens)}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5">
-          {parts.map((part) => (
-            <div key={part.label} className="flex items-center gap-2">
-              <span
-                aria-hidden
-                className="size-2 shrink-0 rounded-[2px]"
-                style={{ background: part.color }}
-              />
-              <span className="text-muted-foreground">{part.label}</span>
-              <span className="ml-auto tabular-nums text-foreground">
-                {formatUsd(part.cents)}
-              </span>
-              <span className="w-12 text-right tabular-nums text-muted-foreground">
-                {compactTokens(part.tokens)}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
+      )}
       <div>
         <div className="font-medium text-foreground">
           {t("agentChat.observability.insights.checksHeading")}

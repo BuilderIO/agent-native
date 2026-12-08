@@ -102,7 +102,9 @@ function scoreLatency(summary: TraceSummary): EvalResult {
   });
 }
 
-function scoreCostEfficiency(summary: TraceSummary): EvalResult {
+// An unpriced run has no measurable cost, so it gets no score rather than a perfect one.
+function scoreCostEfficiency(summary: TraceSummary): EvalResult | null {
+  if (summary.costUnavailable) return null;
   const expectedCx100 = Math.max(
     COST_BASELINE_PER_TOOL_CX100,
     summary.toolCalls * COST_BASELINE_PER_TOOL_CX100,
@@ -148,7 +150,7 @@ export async function runAutomatedEvals(runId: string): Promise<EvalResult[]> {
     scoreLatency(summary),
     scoreCostEfficiency(summary),
     scoreErrorRecovery(summary, runStatus),
-  ];
+  ].filter((result): result is EvalResult => result !== null);
 
   for (const result of results) {
     insertEvalResult(result).catch(() => {});

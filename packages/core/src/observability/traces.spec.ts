@@ -3647,6 +3647,78 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
     expect(modelSpan?.attributes["llm.cost_cents_x100"]).toBe(50 + 160);
   });
 
+  it.each([
+    ["claude-test", true],
+    ["claude-sonnet-4-5", false],
+  ])(
+    "persists %s with cost unavailable = %s on its span, run span and summary",
+    async (model, unavailable) => {
+      const { runtime } = createRecordingTracer();
+      __setAgentTraceRuntimeForTests(runtime as any);
+      const persistedSpans: Parameters<typeof traceStore.insertTraceSpan>[0][] =
+        [];
+      vi.spyOn(traceStore, "insertTraceSpan").mockImplementation(
+        async (span) => {
+          persistedSpans.push(span);
+        },
+      );
+      const summaries: Parameters<typeof traceStore.upsertTraceSummary>[0][] =
+        [];
+      vi.spyOn(traceStore, "upsertTraceSummary").mockImplementation(
+        async (summary) => {
+          summaries.push(summary);
+        },
+      );
+      const callUsage = {
+        inputTokens: 1_000,
+        outputTokens: 100,
+        cacheReadTokens: 0,
+        cacheWriteTokens: 0,
+        model,
+      };
+
+      await instrumentAgentLoop({
+        runAgentLoop: async ({ send, onUsage }) => {
+          send({ type: "model_stream", status: "start" });
+          await new Promise((resolve) => setTimeout(resolve, 0));
+          onUsage?.(callUsage as any);
+          send({ type: "model_stream", status: "end", reason: "end_turn" });
+          await new Promise((resolve) => setTimeout(resolve, 0));
+          return { ...callUsage, usageReported: true, llmCalls: 1 };
+        },
+        loopOpts: {
+          engine: { name: "anthropic" },
+          model,
+          systemPrompt: "",
+          tools: [],
+          messages: [],
+          actions: {},
+          send: () => {},
+          signal: new AbortController().signal,
+        } as any,
+        runId: `run-cost-unavailable-${unavailable}`,
+        threadId: "thread-1",
+        userId: "user@example.com",
+        config: { ...DEFAULT_OBSERVABILITY_CONFIG, enabled: true },
+      });
+      await new Promise((resolve) => setTimeout(resolve, 0));
+
+      const llmSpan = persistedSpans.find((s) => s.spanType === "llm_call");
+      const runSpan = persistedSpans.find((s) => s.spanType === "agent_run");
+      const flag = (value: { costUnavailable?: boolean } | undefined) =>
+        value?.costUnavailable === true;
+      expect(llmSpan).toBeDefined();
+      expect(flag(llmSpan)).toBe(unavailable);
+      expect(flag(runSpan)).toBe(unavailable);
+      expect(flag(summaries[0])).toBe(unavailable);
+      if (unavailable) {
+        expect(summaries[0]?.totalCostCentsX100).toBe(0);
+      } else {
+        expect(llmSpan!.costCentsX100).toBeGreaterThan(0);
+      }
+    },
+  );
+
   it("ends an interrupted model attempt before a retry starts", async () => {
     const { spans, runtime } = createRecordingTracer();
     __setAgentTraceRuntimeForTests(runtime as any);

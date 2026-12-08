@@ -817,6 +817,14 @@
     {
       "name": "trace-span-cache-write-1h-tokens",
       "checksum": "3efc9fc098817a2a"
+    },
+    {
+      "name": "trace-span-cost-unavailable",
+      "checksum": "2bc15a0db7a887a4"
+    },
+    {
+      "name": "trace-summary-cost-unavailable",
+      "checksum": "4494d691d5aa6bc7"
     }
   ],
   "observational_memory": [

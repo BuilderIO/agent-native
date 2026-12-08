@@ -15,6 +15,7 @@ import {
   builderCreditsFromCostCents,
   ensureUsageTable,
   estimateUsageCost,
+  hasRequestSizePricing,
   type UsageCostInput,
 } from "./store.js";
 
@@ -38,6 +39,13 @@ export interface UsageCostBreakdown {
   estimatedCents: number;
   /** What the same tokens would have cost with no prompt caching. */
   noCacheCents: number;
+  /**
+   * False when the splits above could not be priced per request: summed
+   * tokens cannot be priced for a model whose rate depends on each request's
+   * prompt size, and no per-call trace covers them. The split fields are then
+   * zero, `estimatedCents` is the recorded spend and `noCacheCents` equals it.
+   */
+  splitKnown: boolean;
 }
 
 export interface UsageTokenTotals {
@@ -205,17 +213,77 @@ function costBreakdown(
     breakdown.cacheWriteCents +
     breakdown.uncachedInputCents +
     breakdown.outputCents;
-  return { ...breakdown, estimatedCents, totalCents: estimatedCents };
+  return {
+    ...breakdown,
+    estimatedCents,
+    totalCents: estimatedCents,
+    splitKnown: true,
+  };
+}
+
+function sameTokens(a: UsageTokenTotals, b: UsageTokenTotals): boolean {
+  return (
+    a.inputTokens === b.inputTokens &&
+    a.outputTokens === b.outputTokens &&
+    a.cacheReadTokens === b.cacheReadTokens &&
+    a.cacheWriteTokens === b.cacheWriteTokens &&
+    a.cacheWrite1hTokens === b.cacheWrite1hTokens
+  );
 }
 
 /**
- * Token-priced breakdown for one model's rows, carrying their recorded spend.
- * Unpriced rows are stored as 0, so they fall back to the token estimate.
+ * Category split for one model's summed rows. Summed tokens are one request's
+ * worth only for a model whose price does not depend on request size; otherwise
+ * the split is the sum of that model's per-call spans, and only when those spans
+ * account for every recorded token. Anything else is unknown, never approximated.
  */
-function recordedBreakdown(row: Record<string, unknown>): UsageCostBreakdown {
-  const estimate = costBreakdown(tokensFromRow(row), stringField(row, "model"));
-  if (numberField(row, "unpriced") > 0) return estimate;
-  return { ...estimate, totalCents: numberField(row, "cost_cents_x100") / 100 };
+function aggregateSplit(
+  tokens: UsageTokenTotals,
+  model: string,
+  turns: UsageRunTurn[],
+): UsageCostBreakdown | null {
+  if (!hasRequestSizePricing(model)) return costBreakdown(tokens, model);
+  const modelTurns = turns.filter((turn) => turn.model === model);
+  const covered = modelTurns.reduce(
+    (sum, turn) => addTokens(sum, turn.tokens),
+    emptyTokens(),
+  );
+  if (modelTurns.length === 0 || !sameTokens(covered, tokens)) return null;
+  return modelTurns.reduce(
+    (sum, turn) => addBreakdown(sum, turn.cost),
+    EMPTY_BREAKDOWN,
+  );
+}
+
+/**
+ * Breakdown for one model's rows, carrying their recorded spend. Unpriced rows
+ * are stored as 0, so they fall back to the token estimate. `turns` are the
+ * run's per-call spans, the only exact source of a split for request-size
+ * priced models.
+ */
+function recordedBreakdown(
+  row: Record<string, unknown>,
+  turns: UsageRunTurn[] = [],
+): UsageCostBreakdown {
+  const unpriced = numberField(row, "unpriced") > 0;
+  const recordedCents = unpriced
+    ? 0
+    : numberField(row, "cost_cents_x100") / 100;
+  const split = aggregateSplit(
+    tokensFromRow(row),
+    stringField(row, "model"),
+    turns,
+  );
+  if (!split) {
+    return {
+      ...EMPTY_BREAKDOWN,
+      totalCents: recordedCents,
+      estimatedCents: recordedCents,
+      noCacheCents: recordedCents,
+      splitKnown: false,
+    };
+  }
+  return unpriced ? split : { ...split, totalCents: recordedCents };
 }
 
 const UNPRICED = `CASE WHEN cost_source = 'unavailable' THEN 1 ELSE 0 END`;
@@ -232,6 +300,7 @@ function addBreakdown(
     totalCents: a.totalCents + b.totalCents,
     estimatedCents: a.estimatedCents + b.estimatedCents,
     noCacheCents: a.noCacheCents + b.noCacheCents,
+    splitKnown: a.splitKnown && b.splitKnown,
   };
 }
 
@@ -243,6 +312,7 @@ const EMPTY_BREAKDOWN: UsageCostBreakdown = {
   totalCents: 0,
   estimatedCents: 0,
   noCacheCents: 0,
+  splitKnown: true,
 };
 
 function emptyTokens(): UsageTokenTotals {
@@ -703,6 +773,7 @@ function runListItem(
 async function costsByRun(
   runIds: string[],
   scope: { where: string; args: unknown[] },
+  traces: Map<string, RunTrace>,
 ): Promise<Map<string, UsageCostBreakdown>> {
   const costs = new Map<string, UsageCostBreakdown>();
   if (runIds.length === 0) return costs;
@@ -723,7 +794,10 @@ async function costsByRun(
     const runId = String(row.run_id);
     costs.set(
       runId,
-      addBreakdown(costs.get(runId) ?? EMPTY_BREAKDOWN, recordedBreakdown(row)),
+      addBreakdown(
+        costs.get(runId) ?? EMPTY_BREAKDOWN,
+        recordedBreakdown(row, traces.get(runId)?.turns),
+      ),
     );
   }
   return costs;
@@ -799,12 +873,16 @@ export async function getUsageInsights(
 
   const rawRuns = runRows.rows as Array<Record<string, unknown>>;
   const runIds = rawRuns.map((row) => String(row.run_id));
-  const [exchanges, traces, feedback, costs] = await Promise.all([
+  const [exchanges, traces, feedback] = await Promise.all([
     loadRunExchanges(rawRuns),
     tracesByRun(runIds),
     feedbackByRun(runIds),
-    costsByRun(runIds, { where: scopeWhere, args: scopeArgs }),
   ]);
+  const costs = await costsByRun(
+    runIds,
+    { where: scopeWhere, args: scopeArgs },
+    traces,
+  );
 
   return {
     sinceDays,
@@ -854,15 +932,14 @@ export async function getUsageRun(
     where: `${appScope.where} AND ${resolved.ownerScope.where}`,
     args: [...appScope.args, ...resolved.ownerScope.args],
   };
-  const [exchanges, traces, scores, feedback, costs, billing] =
-    await Promise.all([
-      loadRunExchanges([row]),
-      tracesByRun([input.runId]),
-      scoresByRun([input.runId]),
-      feedbackByRun([input.runId]),
-      costsByRun([input.runId], runScope),
-      billingByRun(input.runId, runScope),
-    ]);
+  const [exchanges, traces, scores, feedback, billing] = await Promise.all([
+    loadRunExchanges([row]),
+    tracesByRun([input.runId]),
+    scoresByRun([input.runId]),
+    feedbackByRun([input.runId]),
+    billingByRun(input.runId, runScope),
+  ]);
+  const costs = await costsByRun([input.runId], runScope, traces);
   const exchange = exchanges.get(input.runId);
   const trace = traces.get(input.runId);
   return {

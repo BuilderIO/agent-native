@@ -116,12 +116,14 @@ export function builderCreditsFromCostCents(cents: number): number {
 
 // A version only matches when no further minor version follows, so a model
 // that is not listed stays unpriced instead of inheriting its neighbour's rate.
+// The `(?!\d)` after the version keeps a dated id (`fable-5-20261001`) from
+// reading its date as a minor version (`5-2`).
 function claudeModel(family: string, ...versions: string[]): RegExp {
   const alternatives = versions
     .map((version) => version.replace(".", "[.-]"))
     .join("|");
   return new RegExp(
-    `(?:${family})-(?:${alternatives})(?![.-]?\\d{1,2}(?!\\d))`,
+    `(?:${family})-(?:${alternatives})(?!\\d)(?![.-]?\\d{1,2}(?!\\d))`,
     "i",
   );
 }
@@ -274,6 +276,11 @@ export class UnpricedModelError extends Error {
 
 export function hasModelPricing(model: string): boolean {
   return PRICING.some((entry) => entry.match.test(model));
+}
+
+/** True when a request's price depends on its own prompt size, so summed tokens cannot be priced. */
+export function hasRequestSizePricing(model: string): boolean {
+  return !!PRICING.find((entry) => entry.match.test(model))?.longPrompt;
 }
 
 export interface UsageRecord {

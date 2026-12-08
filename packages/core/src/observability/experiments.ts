@@ -222,7 +222,7 @@ export async function computeExperimentResults(
     const placeholders = userIds.map(() => "?").join(", ");
 
     const { rows: userTraceRows } = await client.execute({
-      sql: `SELECT s.total_cost_cents_x100, s.total_duration_ms, s.successful_tools, s.tool_calls, s.run_id
+      sql: `SELECT s.total_cost_cents_x100, s.cost_unavailable, s.total_duration_ms, s.successful_tools, s.tool_calls, s.run_id
             FROM agent_trace_summaries s
             WHERE s.user_id IN (${placeholders})
             ${experiment.startedAt ? "AND s.created_at >= ?" : ""}`,
@@ -234,7 +234,9 @@ export async function computeExperimentResults(
     const toolRates: number[] = [];
 
     for (const row of userTraceRows as any[]) {
-      costs.push(Number(row.total_cost_cents_x100) / 100);
+      if (row.cost_unavailable !== true) {
+        costs.push(Number(row.total_cost_cents_x100) / 100);
+      }
       latencies.push(Number(row.total_duration_ms));
       const totalTools = Number(row.tool_calls);
       const successTools = Number(row.successful_tools);

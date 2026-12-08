@@ -248,6 +248,20 @@ describe("calculateCost pricing tiers", () => {
     ]);
   });
 
+  it("keeps a dated Claude id on its major version instead of reading the date as a minor version", () => {
+    const inputRate = (model: string) => calculateCost(1_000_000, 0, model);
+    expect(inputRate("claude-fable-5-20261001")).toBe(100_000);
+    expect(inputRate("claude-mythos-5-20261001")).toBe(100_000);
+    expect(inputRate("claude-fable-5-2")).toBe(80_000);
+    expect(inputRate("claude-fable-5-2-20261001")).toBe(80_000);
+    expect(inputRate("claude-mythos-5-1-20261001")).toBe(100_000);
+    expect(inputRate("claude-opus-5-20261001")).toBe(50_000);
+    expect(inputRate("claude-sonnet-5-20261001")).toBe(20_000);
+    expect(calculateCost(100_000, 0, "claude-haiku-5-5-20261001")).toBe(100);
+    expect(hasModelPricing("claude-fable-5-3-20261001")).toBe(false);
+    expect(hasModelPricing("claude-haiku-5-20261001")).toBe(false);
+  });
+
   it("prices 5m and 1h cache writes separately within one call", () => {
     const cost = calculateCost(
       1_000_000,
