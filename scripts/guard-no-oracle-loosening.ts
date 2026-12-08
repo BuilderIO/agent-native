@@ -12,6 +12,8 @@
  *                       when chained after a call such as it.each(rows).skip(,
  *                       and with a literal key: it["skip"](
  *   expect-anything     test files: expect.anything()
+ *   assertion-weakened  test files: exact equality replaced by toBeDefined()
+ *                       on the same value in the same test
  *   runner-loosened     vitest.config.* / vitest.*.config.* / playwright.config.*:
  *                       retry / retries set to anything but 0, passWithNoTests.
  *                       Test files: retry / retries in a test API's options
@@ -81,6 +83,7 @@ export const FIX_HINT =
 const rootDir = path.resolve(import.meta.dirname, "..");
 
 const PRAGMA_MARKER = "oracle-change:";
+const EQUALITY_MATCHERS = new Set(["toEqual", "toStrictEqual", "toBe"]);
 const TEST_FILE =
   /(?:\.(?:spec|test)\.(?:tsx?|jsx?|mjs|cjs|mts|cts)|\.e2e\.(?:tsx?|jsx?|mjs|cjs|mts|cts))$|(?:^|\/)e2e\//;
 const SNAPSHOT_FILE = /\.snap$/;
@@ -819,6 +822,44 @@ function expectationReceiver(
   }
 }
 
+function equalityAndPresenceChecks(file: string, source: string) {
+  const sourceFile = ts.createSourceFile(
+    file,
+    source,
+    ts.ScriptTarget.Latest,
+    true,
+    scriptKind(file),
+  );
+  const scope = importScope(sourceFile);
+  const equality = new Set<string>();
+  const presence: { key: string; line: number }[] = [];
+  const visit = (node: ts.Node) => {
+    if (
+      ts.isCallExpression(node) &&
+      ts.isPropertyAccessExpression(node.expression)
+    ) {
+      const { name, expression: receiver } = node.expression;
+      const definedOnly = name.text === "toBeDefined";
+      if (
+        (definedOnly || EQUALITY_MATCHERS.has(name.text)) &&
+        ts.isCallExpression(receiver) &&
+        isExpectReceiver(receiver.expression, scope) &&
+        receiver.arguments.length === 1
+      ) {
+        const key = `${testContext(node, scope)}\u0000${receiver.arguments[0].getText(sourceFile)}`;
+        if (definedOnly) {
+          presence.push({ key, line: lineOf(sourceFile, name) });
+        } else {
+          equality.add(key);
+        }
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sourceFile);
+  return { equality, presence };
+}
+
 function inlineSnapshots(file: string, source: string): InlineSnapshot[] {
   const sourceFile = ts.createSourceFile(
     file,
@@ -1014,9 +1055,26 @@ function checkTestFile(
     removedLines,
     report,
   );
-  for (const site of findDisabledTests(rel, file.source.join("\n"))) {
+  const next = file.source.join("\n");
+  for (const site of findDisabledTests(rel, next)) {
     if (!file.added.has(site.line)) continue;
     report(site.line, site.rule, site.message, optOutFor(file, site.line));
+  }
+  if (sources?.base == null) return;
+  const after = equalityAndPresenceChecks(rel, next);
+  const addedPresence = after.presence.filter(
+    ({ line, key }) => file.added.has(line) && !after.equality.has(key),
+  );
+  if (addedPresence.length === 0) return;
+  const before = equalityAndPresenceChecks(oldPath, sources.base);
+  for (const { key, line } of addedPresence) {
+    if (!before.equality.has(key)) continue;
+    report(
+      line,
+      "assertion-weakened",
+      "replaced an equality assertion with toBeDefined() on the same value",
+      optOutFor(file, line),
+    );
   }
 }
 
