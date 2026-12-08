@@ -458,7 +458,7 @@
     "typescript": "6.0.3"
   },
   "peerDependencies": {
-    "@agent-native/design-system": "workspace:^",
+    "@agent-native/design-system": ">=0.237.2-0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   }
