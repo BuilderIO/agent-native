@@ -153,6 +153,7 @@ async function withAdvisoryLock<T>(
 async function requestStudioKey(
   email: string,
   user: AnUser,
+  accountId: string,
   spaceId: string | null,
 ) {
   const request = () =>
@@ -161,6 +162,7 @@ async function requestStudioKey(
       ...(user.name ? { name: user.name } : {}),
       studio: {
         agentNativeUserId: user.id,
+        agentNativeOrgId: accountId,
         ...(spaceId ? { spaceId } : {}),
       },
     });
@@ -219,7 +221,7 @@ async function provisionAnStudioKey(
       const stored = await readStoredKey(email, spaceId, readAppSecretUncached);
       if (stored && stored.privateKey !== failingKey) return stored;
     }
-    const credentials = await requestStudioKey(email, user, spaceId);
+    const credentials = await requestStudioKey(email, user, accountId, spaceId);
     const issuedSpaceId = credentials.publicKey;
     if (
       !issuedSpaceId ||

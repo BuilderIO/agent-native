@@ -86,7 +86,11 @@ describe("fetchWithAnStudioKey", () => {
     expect(await (await result).text()).toBe("ok");
     expect(mocks.provision).toHaveBeenCalledWith(
       expect.objectContaining({
-        studio: { agentNativeUserId: "an_owner", spaceId: "space-1" },
+        studio: {
+          agentNativeUserId: "an_owner",
+          agentNativeOrgId: "org1",
+          spaceId: "space-1",
+        },
       }),
     );
     const retry = fetchSpy.mock.calls[1]?.[1] as RequestInit;

@@ -279,7 +279,11 @@ describe("Builder account provisioning", () => {
       provisionBuilderAccount({
         email: "new@example.com",
         name: "New",
-        studio: { agentNativeUserId: "an_user_1", spaceId: "space-1" },
+        studio: {
+          agentNativeUserId: "an_user_1",
+          agentNativeOrgId: "org1",
+          spaceId: "space-1",
+        },
       }),
     ).rejects.toThrow();
     const init = fetchSpy.mock.calls[0]?.[1] as RequestInit;
@@ -298,6 +302,7 @@ describe("Builder account provisioning", () => {
             "studio",
             "space-1",
             "an_user_1",
+            "org1",
           ].join("\n"),
         )
         .digest("base64url"),
@@ -307,6 +312,7 @@ describe("Builder account provisioning", () => {
       name: "New",
       studio: true,
       agentNativeUserId: "an_user_1",
+      agentNativeOrgId: "org1",
       spaceId: "space-1",
     });
   });

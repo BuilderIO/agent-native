@@ -2674,7 +2674,11 @@ function parseBuilderAccountProvisioningResponse(
 export async function provisionBuilderAccount(input: {
   /** Version 3 is rejected by older servers rather than connecting an existing account. */
   newAccountOnly?: boolean;
-  studio?: { agentNativeUserId: string; spaceId?: string };
+  studio?: {
+    agentNativeUserId: string;
+    agentNativeOrgId: string;
+    spaceId?: string;
+  };
   email: string;
   name?: string;
   agentNativeApp?: string;
@@ -2705,7 +2709,12 @@ export async function provisionBuilderAccount(input: {
           : []),
         ...(input.newAccountOnly && !studio ? ["new-account-only"] : []),
         ...(studio
-          ? ["studio", studio.spaceId ?? "", studio.agentNativeUserId]
+          ? [
+              "studio",
+              studio.spaceId ?? "",
+              studio.agentNativeUserId,
+              studio.agentNativeOrgId,
+            ]
           : []),
       ],
       {
@@ -2716,6 +2725,7 @@ export async function provisionBuilderAccount(input: {
           ? {
               studio: true,
               agentNativeUserId: studio.agentNativeUserId,
+              agentNativeOrgId: studio.agentNativeOrgId,
               ...(studio.spaceId ? { spaceId: studio.spaceId } : {}),
             }
           : {}),
