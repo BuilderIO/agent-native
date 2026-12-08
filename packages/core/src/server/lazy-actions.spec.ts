@@ -368,12 +368,13 @@ describe("lazy action entries", () => {
       await expect(
         recordInvalidActionCall(loaded, {}, ctx, new Error("invalid")),
       ).resolves.toBe(true);
+      await ensureActionEntryLoaded(unloaded);
     } finally {
       errors.mockRestore();
     }
   });
 
-  it("returns a module that fails to load as an invalid call", async () => {
+  it("throws a module that fails to load from preparing a call", async () => {
     let broken = true;
     const module = makeModule().module;
     const entry = deployedAction("save-note", module, async () => {
@@ -381,10 +382,7 @@ describe("lazy action entries", () => {
       return module;
     });
     try {
-      const prepared = await actionCallIntent(entry, { title: "Plan" });
-
-      expect(prepared.valid).toBe(false);
-      expect(String(!prepared.valid && prepared.error)).toContain(
+      await expect(actionCallIntent(entry, { title: "Plan" })).rejects.toThrow(
         "Cannot find module",
       );
     } finally {
@@ -392,6 +390,7 @@ describe("lazy action entries", () => {
       await ensureActionEntryLoaded(entry);
     }
   });
+
   it("refuses to serialize a symbol on a function the manifest would drop", () => {
     const needsApproval = Object.assign(async () => true, {
       [Symbol("approval.marker")]: true,
@@ -435,11 +434,16 @@ describe("lazy action entries", () => {
     }
   });
 
-  it("matches no prepared call against an entry that has not loaded", async () => {
+  it("throws when a prepared call is checked against an entry that has not loaded", async () => {
     const { entry: loaded } = lazyRegistry();
     const { entry: unloaded } = lazyRegistry();
     const prepared = await actionCallIntent(loaded, { title: "Plan" });
-
-    expect(prepared.valid && preparedCallIsFor(prepared, unloaded)).toBe(false);
+    try {
+      expect(() =>
+        prepared.valid ? preparedCallIsFor(prepared, unloaded) : undefined,
+      ).toThrow(LazyActionNotLoadedError);
+    } finally {
+      await ensureActionEntryLoaded(unloaded);
+    }
   });
 });

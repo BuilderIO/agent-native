@@ -3894,13 +3894,7 @@ export async function actionCallIntent(
   input: unknown,
 ): Promise<ActionCallIntent> {
   const loading = pendingActionEntryLoad(entry);
-  if (loading) {
-    try {
-      await loading;
-    } catch (error) {
-      return { valid: false, error };
-    }
-  }
+  if (loading) await loading;
   let args = input;
   const entrySchema = resolvedActionSchema(entry.schema);
   const schema =
@@ -3961,7 +3955,7 @@ export function preparedCallIsFor(
   entry: object,
 ): boolean {
   const prepared = preparedIntents.get(call);
-  if (!prepared || actionEntryNotLoaded(entry)) return false;
+  if (!prepared) return false;
   const key = actionExecutionKey(entry);
   return key ? prepared.key === key : true;
 }
