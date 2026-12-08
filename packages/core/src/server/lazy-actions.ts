@@ -246,12 +246,33 @@ export function serializeLazyActionManifest(entry: ActionEntry): unknown {
   return manifest;
 }
 
+const WELL_KNOWN_SYMBOLS = new Set(
+  Object.getOwnPropertyNames(Symbol)
+    .map((name) => (Symbol as unknown as Record<string, unknown>)[name])
+    .filter((value): value is symbol => typeof value === "symbol"),
+);
+
+function refuseDroppedSymbols(value: object, path: Path): void {
+  const dropped = Object.getOwnPropertySymbols(value).find(
+    (symbol) =>
+      symbol !== ACTION_EXECUTION_KEY && !WELL_KNOWN_SYMBOLS.has(symbol),
+  );
+  if (dropped) {
+    throw new Error(
+      `${path.join(".") || "the entry"} has a ${String(dropped)} property`,
+    );
+  }
+}
+
 function serializeValue(
   value: unknown,
   path: Path,
   seen: Set<object>,
 ): unknown {
-  if (typeof value === "function") return { [FUNCTION_MARKER]: true };
+  if (typeof value === "function") {
+    refuseDroppedSymbols(value, path);
+    return { [FUNCTION_MARKER]: true };
+  }
   if (value === undefined || value === null) return value;
   if (typeof value === "number" && !Number.isFinite(value)) {
     throw new Error(`${path.join(".")} is a non-finite number`);
@@ -263,14 +284,7 @@ function serializeValue(
     return value;
   }
   if (isStandardSchema(value)) return { [SCHEMA_MARKER]: true };
-  const dropped = Object.getOwnPropertySymbols(value).find(
-    (symbol) => symbol !== ACTION_EXECUTION_KEY,
-  );
-  if (dropped) {
-    throw new Error(
-      `${path.join(".") || "the entry"} has a ${String(dropped)} property`,
-    );
-  }
+  refuseDroppedSymbols(value, path);
   if (seen.has(value)) throw new Error(`${path.join(".")} is circular`);
   seen.add(value);
   try {

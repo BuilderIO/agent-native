@@ -65,12 +65,19 @@ function lazyActionLink(entry: object): LazyActionLink | undefined {
   return (entry as { [LAZY_ACTION_ENTRY]?: LazyActionLink })[LAZY_ACTION_ENTRY];
 }
 
+/** Whether `entry` is a lazy entry whose action has not loaded yet. */
+export function actionEntryNotLoaded(entry: object): boolean {
+  const link = lazyActionLink(entry);
+  return link !== undefined && !link.entry;
+}
+
 /** The load still pending for `entry`, if it is a lazy entry not loaded yet. */
 export function pendingActionEntryLoad(
   entry: object,
 ): Promise<unknown> | undefined {
-  const link = lazyActionLink(entry);
-  return link && !link.entry ? link.loadEntry() : undefined;
+  return actionEntryNotLoaded(entry)
+    ? lazyActionLink(entry)?.loadEntry()
+    : undefined;
 }
 
 /**

@@ -373,4 +373,55 @@ describe("lazy action entries", () => {
       errors.mockRestore();
     }
   });
+
+  it("refuses to serialize a symbol on a function the manifest would drop", () => {
+    const needsApproval = Object.assign(async () => true, {
+      [Symbol("approval.marker")]: true,
+    });
+    const entry = {
+      tool: { description: "x", parameters: { type: "object" } },
+      run: async () => null,
+      needsApproval,
+    } as unknown as ActionEntry;
+
+    expect(() => serializeLazyActionManifest(entry)).toThrow(
+      /approval\.marker/,
+    );
+  });
+
+  it("reads a module that fails to load as a call that never ran", async () => {
+    let broken = true;
+    const module = makeModule().module;
+    const entry = deployedAction("save-note", module, async () => {
+      if (broken) throw new Error("Cannot find module");
+      return module;
+    });
+    const outcome: ActionExecutionOutcome = { refused: false };
+    try {
+      const error = await runActionWithExecutionOutcome(
+        entry.run,
+        { title: "Plan" },
+        { caller: "tool", actionName: "save-note" },
+        outcome,
+        entry,
+      ).catch((thrown: unknown) => thrown);
+
+      expect(String(error)).toContain("Cannot find module");
+      expect(invocationEffect(entry, outcome, { failed: { error } })).toEqual({
+        effect: "none",
+        changed: false,
+      });
+    } finally {
+      broken = false;
+      await ensureActionEntryLoaded(entry);
+    }
+  });
+
+  it("matches no prepared call against an entry that has not loaded", async () => {
+    const { entry: loaded } = lazyRegistry();
+    const { entry: unloaded } = lazyRegistry();
+    const prepared = await actionCallIntent(loaded, { title: "Plan" });
+
+    expect(prepared.valid && preparedCallIsFor(prepared, unloaded)).toBe(false);
+  });
 });

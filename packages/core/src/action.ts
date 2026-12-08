@@ -24,6 +24,7 @@ import {
 } from "./action-call-classification.js";
 import {
   ACTION_EXECUTION_KEY,
+  actionEntryNotLoaded,
   actionExecutionKey,
   pendingActionEntryLoad,
   actionExecutionStorage,
@@ -3581,7 +3582,14 @@ export async function runActionWithExecutionOutcome(
   delete outcome.evidence;
   delete outcome.keyed;
   const loading = entry ? pendingActionEntryLoad(entry) : undefined;
-  if (loading) await loading;
+  if (loading) {
+    try {
+      await loading;
+    } catch (error) {
+      outcome.refused = true;
+      throw error;
+    }
+  }
   const vouched = takeVouchedEvidence(outcome);
   // A mutable async stack cannot safely attribute overlapping invocations,
   // so without one no row records the evidence vouched for this one.
@@ -3943,7 +3951,7 @@ export function preparedCallIsFor(
   entry: object,
 ): boolean {
   const prepared = preparedIntents.get(call);
-  if (!prepared) return false;
+  if (!prepared || actionEntryNotLoaded(entry)) return false;
   const key = actionExecutionKey(entry);
   return key ? prepared.key === key : true;
 }
