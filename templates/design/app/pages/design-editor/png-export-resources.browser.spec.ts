@@ -212,7 +212,7 @@ it.each(["direct", "runtime"])(
       expect(inlined.complete).toBe(true);
       // Runtime snapshots are collected inside the bridge before this point.
       if (mode === "direct")
-        expect(requested.toSorted()).toEqual([
+        expect([...requested].sort()).toEqual([
           "/imported.css",
           "/pixel.png",
           "/theme.css",
