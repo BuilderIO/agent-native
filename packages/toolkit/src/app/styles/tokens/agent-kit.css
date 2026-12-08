@@ -2,31 +2,6 @@
   --agent-kit-conversation-max-width: 47rem;
   --agent-kit-composer-adjacent-inline-inset: 1.5rem;
 
-  --agent-kit-recessed-surface: hsl(var(--background));
-  --agent-kit-nav-surface: hsl(var(--sidebar-background, var(--background)));
-  --agent-kit-raised-surface: hsl(var(--card));
-  --agent-kit-subtle-surface: hsl(var(--muted));
-  --agent-kit-popover-surface: hsl(var(--popover, var(--card)));
-  --agent-kit-text: hsl(var(--foreground));
-  --agent-kit-muted-text: hsl(var(--muted-foreground));
-  --agent-kit-popover-text: hsl(var(--popover-foreground, var(--foreground)));
-  --agent-kit-border: hsl(var(--border));
-  --agent-kit-accent: hsl(var(--primary));
-  --agent-kit-accent-text: hsl(var(--primary-foreground));
-  --agent-kit-danger: hsl(var(--destructive));
-  /* Themes size --destructive as a fill; as text it can sit under 3:1. */
-  --agent-kit-danger-text: color-mix(
-    in srgb,
-    hsl(var(--destructive)) 60%,
-    hsl(var(--foreground))
-  );
-  --agent-kit-success: hsl(var(--success, var(--primary)));
-  --agent-kit-warning-color: hsl(var(--agent-kit-warning));
-  --agent-kit-focus: hsl(var(--ring));
-  --agent-kit-progress-color: hsl(217 91% 60%);
-  --agent-kit-diff-added-color: hsl(var(--agent-kit-positive));
-  --agent-kit-diff-removed-color: hsl(var(--destructive));
-
   --agent-kit-body-font-size: 0.875rem;
   --agent-kit-density-font-size: 0.8125rem;
   --agent-kit-density-line-height: 1.25rem;
@@ -53,25 +28,49 @@
   --agent-kit-composer-block-padding-start: 0.5rem;
   --agent-kit-composer-block-padding-end: 1rem;
   --agent-kit-composer-min-height: 4.75rem;
-  /* agentkit/react/styles.css maps elements onto this scale. */
-  --agent-kit-radius-xs: 0.25rem;
-  --agent-kit-radius-sm: 0.5rem;
-  --agent-kit-radius-md: 0.75rem;
-  --agent-kit-radius-lg: 1rem;
+  /* AgentKit chat maps elements onto this scale. */
+  --agent-kit-radius-xs: var(--radius-2);
+  --agent-kit-radius-sm: var(--radius-4);
+  --agent-kit-radius-md: var(--radius-5);
+  --agent-kit-radius-lg: var(--radius-6);
   --agent-kit-composer-radius: var(--agent-kit-radius-lg);
+}
+
+:where(.light, .dark, [data-app-theme], [data-palette]),
+:root {
+  --agent-kit-recessed-surface: var(--surface-canvas);
+  --agent-kit-nav-surface: var(--surface-nav);
+  --agent-kit-raised-surface: var(--surface-raised);
+  --agent-kit-subtle-surface: var(--surface-sunken);
+  --agent-kit-popover-surface: var(--surface-raised);
+  --agent-kit-text: var(--fg-default);
+  --agent-kit-muted-text: var(--fg-muted);
+  --agent-kit-popover-text: var(--fg-default);
+  --agent-kit-border: var(--line-default);
+  --agent-kit-accent: var(--fill-brand);
+  --agent-kit-accent-text: var(--fg-on-brand);
+  --agent-kit-danger: var(--fill-danger);
+  --agent-kit-danger-text: var(--fg-danger);
+  --agent-kit-success: var(--status-success-fg);
+  --agent-kit-warning-color: var(--status-warning-fg);
+  --agent-kit-focus: var(--line-focus);
+  --agent-kit-progress-color: var(--status-info-fg);
+  --agent-kit-diff-added-color: var(--status-success-fg);
+  --agent-kit-diff-removed-color: var(--status-danger-fg);
+
   --agent-kit-composer-surface: var(--agent-kit-raised-surface);
   --agent-kit-composer-border-mix: 82%;
   /* Keeps the focus border at 3:1+; the editor has no other focus indicator. */
   --agent-kit-composer-focus-ring-mix: 70%;
   --agent-kit-composer-border-color: color-mix(
     in srgb,
-    hsl(var(--border)) var(--agent-kit-composer-border-mix),
+    var(--line-default) var(--agent-kit-composer-border-mix),
     transparent
   );
   --agent-kit-composer-focus-border-color: color-mix(
     in srgb,
-    hsl(var(--ring)) var(--agent-kit-composer-focus-ring-mix),
-    hsl(var(--border))
+    var(--line-focus) var(--agent-kit-composer-focus-ring-mix),
+    var(--line-default)
   );
   --agent-kit-composer-editor-padding-inline: 1rem;
   --agent-kit-composer-editor-padding-block-start: 0.75rem;
@@ -96,60 +95,46 @@
   );
   --agent-kit-composer-toolbar-control-font-weight: 500;
   --agent-kit-composer-control-size: 2rem;
-  --agent-kit-shadow-color: var(--foreground);
+  --agent-kit-shadow-color: var(--fg-default);
   --agent-kit-control-elevation: 0 0.0625rem 0.125rem
-    hsl(var(--agent-kit-shadow-color) / 0.06);
+    color-mix(in srgb, var(--agent-kit-shadow-color) 6%, transparent);
   --agent-kit-composer-elevation: 0 0.5rem 1.875rem
-    hsl(var(--agent-kit-shadow-color) / 0.06);
+    color-mix(in srgb, var(--agent-kit-shadow-color) 6%, transparent);
   --agent-kit-overlay-elevation: 0 0.625rem 1.875rem
-    hsl(var(--agent-kit-shadow-color) / 0.14);
+    color-mix(in srgb, var(--agent-kit-shadow-color) 14%, transparent);
   --agent-kit-drawer-elevation: -0.75rem 0 1.875rem
-    hsl(var(--agent-kit-shadow-color) / 0.14);
+    color-mix(in srgb, var(--agent-kit-shadow-color) 14%, transparent);
   --agent-kit-drawer-elevation-block: 0 1.125rem 2.5rem
-    hsl(var(--agent-kit-shadow-color) / 0.14);
-
-  --agent-kit-positive: 142 72% 38%;
-  --agent-kit-warning: 30 90% 32%;
-}
-
-@supports (background: color-mix(in srgb, white, black)) {
-  :root {
-    --agent-kit-recessed-surface: hsl(var(--background));
-    --agent-kit-nav-surface: hsl(var(--sidebar-background, var(--background)));
-  }
+    color-mix(in srgb, var(--agent-kit-shadow-color) 14%, transparent);
 }
 
 :is(.dark, :root[data-theme="dark"]:not(.light)) {
-  --agent-kit-progress-color: hsl(213 94% 68%);
   --agent-kit-composer-surface: var(--agent-kit-subtle-surface);
   --agent-kit-composer-border-mix: 80%;
   --agent-kit-composer-focus-ring-mix: 70%;
   --agent-kit-composer-border-color: color-mix(
     in srgb,
-    hsl(var(--border)) var(--agent-kit-composer-border-mix),
+    var(--line-default) var(--agent-kit-composer-border-mix),
     transparent
   );
   --agent-kit-composer-focus-border-color: color-mix(
     in srgb,
-    hsl(var(--ring)) var(--agent-kit-composer-focus-ring-mix),
-    hsl(var(--border))
+    var(--line-focus) var(--agent-kit-composer-focus-ring-mix),
+    var(--line-default)
   );
-  --agent-kit-shadow-color: var(--background);
+  --agent-kit-shadow-color: var(--surface-canvas);
   --agent-kit-control-elevation: 0 0.0625rem 0.125rem
-    hsl(var(--agent-kit-shadow-color) / 0.18);
+    color-mix(in srgb, var(--agent-kit-shadow-color) 18%, transparent);
   --agent-kit-composer-elevation: 0 0.5rem 1.875rem
-    hsl(var(--agent-kit-shadow-color) / 0.22);
+    color-mix(in srgb, var(--agent-kit-shadow-color) 22%, transparent);
   --agent-kit-overlay-elevation: 0 0.625rem 1.875rem
-    hsl(var(--agent-kit-shadow-color) / 0.24);
+    color-mix(in srgb, var(--agent-kit-shadow-color) 24%, transparent);
   --agent-kit-drawer-elevation: -0.75rem 0 1.875rem
-    hsl(var(--agent-kit-shadow-color) / 0.26);
+    color-mix(in srgb, var(--agent-kit-shadow-color) 26%, transparent);
   --agent-kit-drawer-elevation-block: 0 1.125rem 2.5rem
-    hsl(var(--agent-kit-shadow-color) / 0.26);
-  --agent-kit-positive: 142 62% 56%;
-  --agent-kit-warning: 38 92% 58%;
-  --agent-kit-warning-color: hsl(var(--agent-kit-warning));
+    color-mix(in srgb, var(--agent-kit-shadow-color) 26%, transparent);
 }
 
 .agent-kit-tone-warning {
-  color: hsl(var(--agent-kit-warning));
+  color: var(--status-warning-fg);
 }

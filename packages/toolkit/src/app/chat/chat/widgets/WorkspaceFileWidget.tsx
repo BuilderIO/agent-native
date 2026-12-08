@@ -49,20 +49,20 @@ export function WorkspaceFileWidget({
   const href = resourceDownloadUrl(file.resourceId);
 
   return (
-    <div className="flex items-center gap-3 rounded-lg border border-border bg-card p-3 text-card-foreground shadow-sm">
-      <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
+    <div className="flex items-center gap-3 rounded-lg border border-line bg-surface-raised p-3 text-fg shadow-sm">
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-fill-neutral text-fg-muted">
         <FileIcon className="size-5" aria-hidden="true" />
       </div>
       <div className="min-w-0 flex-1">
         <div className="truncate text-sm font-medium">{file.name}</div>
-        <div className="truncate text-xs text-muted-foreground">
+        <div className="truncate text-xs text-fg-muted">
           {formatFileSize(file.sizeBytes, formatNumber)} · {file.path}
         </div>
       </div>
       <a
         href={href}
         download={file.name}
-        className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground no-underline transition-colors hover:bg-primary/90 hover:no-underline"
+        className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-fill-brand px-3 py-1.5 text-xs font-medium text-fg-on-brand no-underline transition-colors hover:bg-fill-brand/90 hover:no-underline"
       >
         <IconDownload className="size-3.5" aria-hidden="true" />
         {t("workspaceFile.download")}

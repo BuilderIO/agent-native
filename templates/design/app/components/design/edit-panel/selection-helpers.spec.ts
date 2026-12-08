@@ -309,3 +309,34 @@ describe("mixedElementFromSelection", () => {
     });
   });
 });
+
+describe("mixedElementFromSelection tokens", () => {
+  it("lists the inline styles every layer binds to a different token", () => {
+    const merged = mixedElementFromSelection([
+      makeElement({
+        inlineStyles: {
+          fontSize: "var(--font-size-sm)",
+          lineHeight: "var(--leading-tight)",
+          letterSpacing: "1px",
+        },
+      }),
+      makeElement({
+        inlineStyles: {
+          fontSize: "var(--font-size-4xl)",
+          lineHeight: "var(--leading-tight)",
+          letterSpacing: "var(--tracking-wide)",
+        },
+      }),
+    ]);
+    expect(merged?.mixedTokenStyles).toEqual(["fontSize"]);
+    expect(merged?.inlineStyles?.letterSpacing).toBe(MIXED_VALUE);
+  });
+
+  it("leaves it out when no property mixes tokens", () => {
+    const merged = mixedElementFromSelection([
+      makeElement({ inlineStyles: { fontSize: "12px" } }),
+      makeElement({ inlineStyles: { fontSize: "14px" } }),
+    ]);
+    expect(merged?.mixedTokenStyles).toBeUndefined();
+  });
+});

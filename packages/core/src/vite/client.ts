@@ -1264,10 +1264,6 @@ function getDefaultOptimizeDeps(cwd: string): string[] {
     ...(hasDep("@sentry/browser", cwd)
       ? [{ specifier: "@sentry/browser" }]
       : []),
-    {
-      specifier: "@shadcn/react/message-scroller",
-      packageName: "@shadcn/react",
-    },
     { specifier: "@tanstack/react-query" },
     { specifier: "@tabler/icons-react" },
     { specifier: "@uiw/react-codemirror" },

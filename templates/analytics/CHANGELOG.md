@@ -3,6 +3,28 @@
 All notable user-facing changes to Agent-Native Analytics are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-04
+
+### Improved
+
+- When Analytics rechecks an answer before finishing, the chat now says what it's checking instead of going blank.
+
+### Fixed
+
+- Answers that didn't use dbt are no longer replaced with a message about a dbt date-range mismatch.
+
+## 2026-12-03
+
+### Added
+
+- Agents connected to Analytics through MCP can now read monitors, status pages, usage stats, SEO reports and the dbt repository and index schedule, and find and use its tools for explorer views, session reports, data notes and key dates, the Content view's collection setup, dashboard copies and certification, and GitHub folder sync. They ask you first before saving a data note, key date or explorer view, updating a session report, setting up the Content view's collection, certifying a dashboard, or applying or exporting a dashboard folder's GitHub sync. Deleting things, setting up alerts, monitors and status pages, editing the data dictionary, relinking a folder to GitHub and running the Content view's collection stay in the app.
+
+## 2026-12-02
+
+### Fixed
+
+- X collection on the Content view now reads posts through TwitterAPI.io with the saved TwitterAPI.io API key, still stopping before $25 a month.
+
 ## 2026-11-26
 
 ### Added
@@ -1288,50 +1310,5 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 - Account deep dives now finish with partial data when HubSpot pipeline or owner lookups fail, and failed deal searches report a clear error.
 - Dashboard email reports now include an image when a single panel is still loading.
 - Fixed Analytics dashboard requests that stall without visible progress.
-
-## 2026-07-17
-
-### Added
-
-- Analytics now includes a default inbox alert for spikes in agent chats detected as stuck.
-- Dashboards can now host installed extensions as contextual, slot-backed boxes.
-- Manage feature flag rollouts across your organization’s apps from one Analytics control panel.
-- Resources can be added to Creative Context from their action menus.
-- You can add exact, approved artifact versions to governed Creative Contexts for safe reuse.
-
-### Improved
-
-- Dashboard editors can add shared extensions or opt into per-viewer widget slots.
-- Dashboard extensions now show a loading skeleton while their content loads.
-- Gong reviews now batch transcript evidence, use provider-native synthesis when connected, and support fast direct reads from sibling apps.
-- HubSpot deal filters now run in HubSpot before paging results, avoiding full-corpus scans.
-- Library now flags published dashboards with newer versions and lets you submit the update in place.
-
-### Fixed
-
-- Errors now group repeat failures consistently and keep private replay links protected
-- Notion content calendars now discover the matching database by schema instead of relying on one workspace's database ID.
-- Pylon dashboard reads now use the paginated issue search API while preserving existing dashboard compatibility.
-- Slack reads no longer join channels automatically, resolve message authors in bulk, and report pagination coverage explicitly.
-
-## 2026-07-16
-
-### Improved
-
-- Dashboard lists load in one stable order without popping between intermediate results
-- Recurring signed-in users can now be viewed as weekly bars by template.
-
-### Fixed
-
-- Dashboard filter defaults can now be changed reliably without unrelated chart errors blocking the edit.
-- Fixed dashboard filter dropdown text alignment
-- The Analytics agent can now duplicate a chart and place the copy beside it in one edit.
-
-## 2026-07-15
-
-### Fixed
-
-- Daily dashboard emails now include the complete dashboard screenshot
-- Fixed the agent discarding a successful dashboard edit and replacing it with an unrelated data-source message
 
 For the full list of updates, see the [changelog folder](./changelog/).

@@ -397,7 +397,12 @@ suggestions leave the Page unchanged and drop out of review. Call
 `baseRevision` as `observedBase`. An accept that fails with `suggestion_stale`
 didn't land because the text around it changed; the Page is unchanged and the
 suggestion stays pending, so tell the user which suggestion it was instead of
-counting it as accepted. To undo an accept the user asks to take back, call
+counting it as accepted. Suggestions in one proposal that share a
+`metadata.reviewUnit` are pieces of one edit, such as the halves of a reworded
+sentence: accept them together with one `decide-resource-suggestion-proposal`
+call listing every pending piece. Accepting a piece alone fails with
+`suggestion_partial_unit` and changes nothing, and once a piece is rejected or
+withdrawn, the rest can only be rejected. To undo an accept the user asks to take back, call
 `reopen-resource-suggestion` with a fresh idempotency key: it puts the old
 words back and makes the suggestion pending again, or fails with
 `suggestion_stale`, changing nothing, when those words were edited since.

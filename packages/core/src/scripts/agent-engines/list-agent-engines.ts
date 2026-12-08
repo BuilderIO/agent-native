@@ -34,6 +34,7 @@ import type { ActionTool } from "../../agent/types.js";
 import { getAppConfig } from "../../app-config/index.js";
 import { CHATGPT_SUBSCRIPTION_LAB } from "../../labs/core-labs.js";
 import { getUserLabEnabled } from "../../labs/store.js";
+import { isAnStudioChatActive } from "../../server/an-studio-service-account.js";
 import {
   CredentialStoreUnavailableError,
   prefetchSecrets,
@@ -272,10 +273,12 @@ export async function run(args: Record<string, string> = {}): Promise<string> {
       let configured: boolean | undefined;
       let configuredError: string | undefined;
       try {
-        configured = await isStoredEngineUsableForRequest(
-          { engine: e.name, model: e.defaultModel },
-          e,
-        );
+        configured =
+          (e.name === "builder" && (await isAnStudioChatActive())) ||
+          (await isStoredEngineUsableForRequest(
+            { engine: e.name, model: e.defaultModel },
+            e,
+          ));
       } catch (error) {
         if (error instanceof ForbiddenError) throw error;
         configuredError =

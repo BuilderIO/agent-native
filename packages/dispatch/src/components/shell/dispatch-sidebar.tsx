@@ -3,19 +3,23 @@ import { useT } from "@agent-native/core/client/i18n";
 import type { ChatFirstAppItem } from "@agent-native/toolkit/app/chat/chat-first/types";
 import { AgentNativeIcon } from "@agent-native/toolkit/app/shared";
 import {
-  IconApps,
+  IconArrowLeft,
+  IconArrowRight,
   IconChartBar,
-  IconDeviceDesktop,
   IconLayoutSidebar,
   IconLayoutSidebarLeftCollapse,
   IconPlus,
   IconRefresh,
   IconSearch,
   IconSettings,
-  IconWorld,
 } from "@tabler/icons-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Link } from "react-router";
+import {
+  Link,
+  useLocation,
+  useNavigate,
+  useNavigationType,
+} from "react-router";
 
 import { buildAppGroups, type AppGroup } from "../../lib/app-groups";
 import type { WorkspaceAppsStatus } from "../../lib/workspace-app-layout";
@@ -33,15 +37,6 @@ const NO_LAYOUT: ChatFirstAppLayoutPreference = {
   orderedIds: [],
 };
 const SKELETON_ROWS = [0, 1, 2];
-
-export interface SidebarFooterLink {
-  id: string;
-  label: string;
-  to: string;
-  icon: ReactNode;
-}
-
-const NO_FOOTER_LINKS: readonly SidebarFooterLink[] = [];
 
 export interface DispatchSidebarProps {
   brandName: ReactNode;
@@ -68,13 +63,6 @@ export interface DispatchSidebarProps {
   onRefreshApps: () => void;
   /** Turns an app path into the router target the shell links to. */
   navTarget: (path: string) => string;
-  /** Chats from Slack, Telegram and other channels are listed too. */
-  includeExternal: boolean;
-  onIncludeExternalChange: (includeExternal: boolean) => void;
-  /** Destinations beside Settings and Usage, with translated labels. */
-  footerLinks?: readonly SidebarFooterLink[];
-  /** Label for the Apps header link to the full app catalog. */
-  allAppsLabel: string;
   /** The notifications bell and account menu, rendered in the footer and rail. */
   notifications?: ReactNode;
   account?: ReactNode;
@@ -101,14 +89,14 @@ export function DispatchSidebar({
   onTogglePinned,
   onRefreshApps,
   navTarget,
-  includeExternal,
-  onIncludeExternalChange,
   notifications,
   account,
-  footerLinks = NO_FOOTER_LINKS,
-  allAppsLabel,
 }: DispatchSidebarProps) {
   const t = useT();
+  const navigate = useNavigate();
+  const history = useHistoryReach();
+  const searchShortcut = useSearchShortcut();
+  const rootRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
   const [chatsOpen, setChatsOpen] = useState(true);
   const [appsOpen, setAppsOpen] = useState(true);
@@ -151,6 +139,31 @@ export function DispatchSidebar({
     else chatsRef.current?.scrollIntoView({ block: "nearest" });
   }, [collapsed]);
 
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (
+        !(event.metaKey || event.ctrlKey) ||
+        event.altKey ||
+        event.shiftKey ||
+        event.key.toLowerCase() !== "k"
+      ) {
+        return;
+      }
+      if (!rootRef.current?.getClientRects().length) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (collapsed) {
+        pending.current = "search";
+        onCollapsedChange?.(false);
+        return;
+      }
+      searchRef.current?.focus();
+      searchRef.current?.select();
+    };
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => window.removeEventListener("keydown", onKeyDown, true);
+  }, [collapsed, onCollapsedChange]);
+
   const settingsHref = navTarget("/settings");
   const usageHref = navTarget("/admin/metrics");
   const activeRowAppId = chats.activeId ? undefined : activeAppId;
@@ -163,6 +176,7 @@ export function DispatchSidebar({
     };
     return (
       <CollapsedRail
+        rootRef={rootRef}
         groups={groups}
         homeGroupLabel={(app) =>
           t(
@@ -182,18 +196,11 @@ export function DispatchSidebar({
         onSearch={() => expandTo("search")}
         onShowChats={() => expandTo("chats")}
         onOpenApp={onOpenApp}
-        footerLinks={footerLinks}
         notifications={notifications}
         account={account}
       />
     );
   }
-
-  const sourceLabel = t(
-    includeExternal
-      ? "dispatch.sidebar.showLocalChats"
-      : "dispatch.sidebar.showAllChats",
-  );
 
   const rowActions: ChatRowActions = {
     togglePin: chats.togglePin,
@@ -204,7 +211,7 @@ export function DispatchSidebar({
   };
 
   return (
-    <div className="dispatch-shell dispatch-side">
+    <div ref={rootRef} className="dispatch-shell dispatch-side">
       <div className="dispatch-side-top">
         {onClose ? (
           <ShellTooltip label={t("mvpShell.closeSidebar")} side="bottom">
@@ -242,6 +249,28 @@ export function DispatchSidebar({
             </button>
           </ShellTooltip>
         ) : null}
+        <ShellTooltip label={t("mvpShell.back")} side="bottom">
+          <button
+            type="button"
+            className="dispatch-side-ib"
+            aria-label={t("mvpShell.back")}
+            disabled={!history.back}
+            onClick={() => void navigate(-1)}
+          >
+            <IconArrowLeft className="rtl:-scale-x-100" aria-hidden="true" />
+          </button>
+        </ShellTooltip>
+        <ShellTooltip label={t("mvpShell.forward")} side="bottom">
+          <button
+            type="button"
+            className="dispatch-side-ib"
+            aria-label={t("mvpShell.forward")}
+            disabled={!history.forward}
+            onClick={() => void navigate(1)}
+          >
+            <IconArrowRight className="rtl:-scale-x-100" aria-hidden="true" />
+          </button>
+        </ShellTooltip>
       </div>
 
       <div className="dispatch-side-search">
@@ -253,6 +282,7 @@ export function DispatchSidebar({
             value={query}
             placeholder={t("mvpShell.searchPlaceholder")}
             aria-label={t("mvpShell.searchLabel")}
+            aria-keyshortcuts={searchShortcut?.keys}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={(event) => {
               if (event.key === "Escape" && query) {
@@ -261,6 +291,11 @@ export function DispatchSidebar({
               }
             }}
           />
+          {searchShortcut ? (
+            <kbd className="dispatch-side-kbd" aria-hidden="true">
+              {t(searchShortcut.label)}
+            </kbd>
+          ) : null}
         </label>
       </div>
 
@@ -272,34 +307,16 @@ export function DispatchSidebar({
           open={chatsOpen || Boolean(needle)}
           onOpenChange={setChatsOpen}
           action={
-            <>
-              <ShellTooltip label={sourceLabel}>
-                <button
-                  type="button"
-                  className="dispatch-side-ib dispatch-side-ib-sm"
-                  data-dispatch-chat-source-toggle
-                  aria-pressed={includeExternal}
-                  aria-label={sourceLabel}
-                  onClick={() => onIncludeExternalChange(!includeExternal)}
-                >
-                  {includeExternal ? (
-                    <IconWorld aria-hidden="true" />
-                  ) : (
-                    <IconDeviceDesktop aria-hidden="true" />
-                  )}
-                </button>
-              </ShellTooltip>
-              <ShellTooltip label={t("mvpShell.newChat")}>
-                <button
-                  type="button"
-                  className="dispatch-side-ib dispatch-side-ib-sm"
-                  aria-label={t("mvpShell.newChat")}
-                  onClick={onNewChat}
-                >
-                  <IconPlus aria-hidden="true" />
-                </button>
-              </ShellTooltip>
-            </>
+            <ShellTooltip label={t("mvpShell.newChat")}>
+              <button
+                type="button"
+                className="dispatch-side-ib dispatch-side-ib-sm"
+                aria-label={t("mvpShell.newChat")}
+                onClick={onNewChat}
+              >
+                <IconPlus aria-hidden="true" />
+              </button>
+            </ShellTooltip>
           }
         >
           {chats.error ? (
@@ -355,30 +372,19 @@ export function DispatchSidebar({
           open={appsOpen || Boolean(needle)}
           onOpenChange={setAppsOpen}
           action={
-            <>
-              <ShellTooltip label={allAppsLabel}>
-                <Link
-                  to={navTarget("/apps")}
+            <CreateAppPopover
+              align="end"
+              trigger={
+                <button
+                  type="button"
                   className="dispatch-side-ib dispatch-side-ib-sm"
-                  aria-label={allAppsLabel}
+                  aria-label={t("mvpShell.createApp")}
+                  title={t("mvpShell.createApp")}
                 >
-                  <IconApps aria-hidden="true" />
-                </Link>
-              </ShellTooltip>
-              <CreateAppPopover
-                align="end"
-                trigger={
-                  <button
-                    type="button"
-                    className="dispatch-side-ib dispatch-side-ib-sm"
-                    aria-label={t("mvpShell.createApp")}
-                    title={t("mvpShell.createApp")}
-                  >
-                    <IconPlus aria-hidden="true" />
-                  </button>
-                }
-              />
-            </>
+                  <IconPlus aria-hidden="true" />
+                </button>
+              }
+            />
           }
         >
           {appsError ? (
@@ -432,18 +438,6 @@ export function DispatchSidebar({
             <IconChartBar aria-hidden="true" />
           </Link>
         </ShellTooltip>
-        {footerLinks.map((link) => (
-          <ShellTooltip key={link.id} label={link.label}>
-            <Link
-              to={link.to}
-              className="dispatch-side-ib"
-              aria-label={link.label}
-              data-dispatch-footer-link={link.id}
-            >
-              {link.icon}
-            </Link>
-          </ShellTooltip>
-        ))}
         {notifications}
         <span className="dispatch-side-spacer" />
         <ShellTooltip label={t("mvpShell.refresh")}>
@@ -473,4 +467,36 @@ function SkeletonRows() {
       ))}
     </div>
   );
+}
+
+function useHistoryReach(): { back: boolean; forward: boolean } {
+  const location = useLocation();
+  const navigationType = useNavigationType();
+  const furthest = useRef(0);
+  const [reach, setReach] = useState({ back: false, forward: false });
+  useEffect(() => {
+    const idx = (window.history.state as { idx?: unknown } | null)?.idx;
+    if (typeof idx !== "number") {
+      setReach({ back: false, forward: false });
+      return;
+    }
+    furthest.current =
+      navigationType === "POP" ? Math.max(furthest.current, idx) : idx;
+    setReach({ back: idx > 0, forward: idx < furthest.current });
+  }, [location.key, navigationType]);
+  return reach;
+}
+
+function useSearchShortcut(): {
+  label: "mvpShell.searchShortcutMac" | "mvpShell.searchShortcutOther";
+  keys: string;
+} | null {
+  const [apple, setApple] = useState<boolean | null>(null);
+  useEffect(() => {
+    setApple(/Mac|iPhone|iPad/.test(navigator.userAgent));
+  }, []);
+  if (apple === null) return null;
+  return apple
+    ? { label: "mvpShell.searchShortcutMac", keys: "Meta+K" }
+    : { label: "mvpShell.searchShortcutOther", keys: "Control+K" };
 }

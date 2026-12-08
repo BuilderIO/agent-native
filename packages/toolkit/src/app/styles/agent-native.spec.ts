@@ -21,13 +21,16 @@ describe("agent-native shell surface tokens", () => {
     expect(conversationCss).toContain(".dark .agent-markdown-shiki pre");
   });
 
-  it("keeps the composer surface opaque while preserving its muted blend", () => {
+  it("maps the composer frame to the host's opaque composer surface and focused edge", () => {
     const css = readFileSync(new URL("./agent-native.css", import.meta.url), {
       encoding: "utf8",
     });
 
     expect(css).toMatch(
-      /\.agent-composer-root\s*\{[^}]*background:\s*color-mix\(\s*in srgb,\s*var\(--agent-kit-subtle-surface\) 45%,\s*var\(--agent-kit-recessed-surface\)\s*\);/s,
+      /\.agent-composer-root\s*\{[^}]*--composer-surface: var\(--agent-kit-composer-surface\);/,
+    );
+    expect(css).toContain(
+      "--composer-focus-line: var(--agent-kit-composer-focus-border-color);",
     );
   });
 
@@ -217,14 +220,14 @@ describe("agent-native shell surface tokens", () => {
       /\.agent-sidebar-panel\[data-agent-sidebar-animation="drawer"\][\s\S]*?box-shadow: var\(--agent-kit-drawer-elevation\);/s,
     );
     expect(tokens).toMatch(
-      /:is\(\.dark, :root\[data-theme="dark"\]:not\(\.light\)\)\s*\{[\s\S]*?--agent-kit-shadow-color: var\(--background\);[\s\S]*?--agent-kit-drawer-elevation:/s,
+      /:is\(\.dark, :root\[data-theme="dark"\]:not\(\.light\)\)\s*\{[\s\S]*?--agent-kit-shadow-color: var\(--surface-canvas\);[\s\S]*?--agent-kit-drawer-elevation:/s,
     );
     expect(css).not.toContain("hsl(var(--foreground) / 0.07)");
     expect(css).not.toContain("hsl(var(--foreground) / 0.12)");
     expect(css).not.toContain("hsl(var(--agent-shadow)");
-    expect(tokens).toContain("--agent-kit-shadow-color: var(--foreground);");
+    expect(tokens).toContain("--agent-kit-shadow-color: var(--fg-default);");
     expect(tokens).toMatch(
-      /:is\(\.dark, :root\[data-theme="dark"\]:not\(\.light\)\)\s*\{[\s\S]*?--agent-kit-shadow-color: var\(--background\);[\s\S]*?--agent-kit-composer-elevation:[\s\S]*?hsl\(var\(--agent-kit-shadow-color\) \/ 0\.22\)/s,
+      /:is\(\.dark, :root\[data-theme="dark"\]:not\(\.light\)\)\s*\{[\s\S]*?--agent-kit-shadow-color: var\(--surface-canvas\);[\s\S]*?--agent-kit-composer-elevation:[\s\S]*?color-mix\(\s*in srgb,\s*var\(--agent-kit-shadow-color\) 22%,\s*transparent\s*\)/s,
     );
     expect(css).toMatch(
       /::view-transition-old\(agent-native-sidebar-drawer\),\s*::view-transition-new\(agent-native-sidebar-drawer\)[\s\S]*?height: 100%;/s,
@@ -236,7 +239,7 @@ describe("agent-native shell surface tokens", () => {
       encoding: "utf8",
     });
     const agentkitCss = readFileSync(
-      new URL("../agentkit/react/styles.css", import.meta.url),
+      new URL("../agentkit/react/chat.css", import.meta.url),
       { encoding: "utf8" },
     );
     const tokens = readFileSync(
@@ -251,7 +254,7 @@ describe("agent-native shell surface tokens", () => {
       /:is\(\.dark, :root\[data-theme="dark"\]:not\(\.light\)\)\s*\{[\s\S]*?--agent-kit-composer-surface: var\(--agent-kit-subtle-surface\);[\s\S]*?--agent-kit-composer-border-mix: 80%;[\s\S]*?--agent-kit-composer-focus-ring-mix: 70%;[\s\S]*?--agent-kit-composer-border-color: color-mix\([\s\S]*?--agent-kit-composer-focus-border-color: color-mix\(/s,
     );
     expect(css).toMatch(
-      /background:\s*var\(\s*--agent-kit-composer-surface,\s*var\(--agent-kit-raised-surface\)\s*\);/,
+      /--composer-surface: var\(--agent-kit-composer-surface\);/,
     );
     expect(agentkitCss).toMatch(
       /--agent-kit-composer-surface,\s*var\(--agentkit-surface\)/,
@@ -263,7 +266,7 @@ describe("agent-native shell surface tokens", () => {
       encoding: "utf8",
     });
     const agentkitCss = readFileSync(
-      new URL("../agentkit/react/styles.css", import.meta.url),
+      new URL("../agentkit/react/chat.css", import.meta.url),
       { encoding: "utf8" },
     );
     const tokens = readFileSync(
@@ -277,7 +280,7 @@ describe("agent-native shell surface tokens", () => {
     expect(tokens).toContain("--agent-kit-composer-editor-min-height: 1lh;");
     expect(tokens).toContain("--agent-kit-composer-editor-max-height: 12rem;");
     expect(tokens).toMatch(
-      /--agent-kit-composer-focus-border-color: color-mix\(\s*in srgb,\s*hsl\(var\(--ring\)\) var\(--agent-kit-composer-focus-ring-mix\),\s*hsl\(var\(--border\)\)\s*\);/,
+      /--agent-kit-composer-focus-border-color: color-mix\(\s*in srgb,\s*var\(--line-focus\) var\(--agent-kit-composer-focus-ring-mix\),\s*var\(--line-default\)\s*\);/,
     );
     for (const [scoped, root] of [
       ["primary-control-size", "control-size"],
@@ -320,7 +323,7 @@ describe("agent-native shell surface tokens", () => {
       );
     }
     expect(css).toMatch(
-      /\.agent-composer-root--hero \{\s*min-height: var\(--agent-kit-composer-min-height\);\s*border-radius: var\(\s*--agentkit-composer-radius,\s*var\(--agent-kit-composer-radius\)\s*\);/,
+      /\.agent-composer-root--hero \{\s*min-height: var\(--agent-kit-composer-min-height\);\s*--composer-radius: var\(\s*--agentkit-composer-radius,\s*var\(--agent-kit-composer-radius\)\s*\);/,
     );
     // The side panel composer keeps AgentKit's composer radius.
     const panelComposer = css.match(
@@ -368,16 +371,12 @@ describe("agent-native shell surface tokens", () => {
     const css = readFileSync(new URL("./agent-native.css", import.meta.url), {
       encoding: "utf8",
     });
-    const source = readFileSync(
-      new URL("../chat/components/ui/message-scroller.tsx", import.meta.url),
-      { encoding: "utf8" },
-    );
-
     expect(css).toContain(".message-scroller-viewport--top-fade");
     expect(css).toContain("-webkit-mask-image: linear-gradient(");
+    expect(css).toMatch(
+      /\.message-scroller-viewport\s*\{[^}]*\s+mask-image:\s*linear-gradient\(/,
+    );
     expect(css).toContain("black var(--message-scroller-top-fade-size)");
-    expect(source).toContain("message-scroller-viewport--top-fade");
-    expect(source).not.toContain("bg-gradient-to-b from-background");
   });
 
   it("restores markers for standard markdown lists without affecting task lists", () => {

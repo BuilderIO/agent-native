@@ -65,6 +65,9 @@ export default defineAction({
             ? tweaks.filter((entry) => entry !== tweak)
             : prev.tweaks,
           tweakSelections: without(selections, key),
+          tokenOrder: Array.isArray(prev.tokenOrder)
+            ? prev.tokenOrder.filter((name) => name !== cssVar)
+            : prev.tokenOrder,
           tokenTypes: without(record(prev.tokenTypes), cssVar),
           tokenImportSources: without(record(prev.tokenImportSources), cssVar),
           tweaksAppliedAt: updatedAt,

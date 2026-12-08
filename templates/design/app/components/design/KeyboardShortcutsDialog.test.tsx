@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   DESIGN_SHORTCUT_CATEGORIES,
+  DESIGN_HELD_SHORTCUTS,
   DESIGN_SHORTCUTS,
 } from "@/components/design/keyboard-shortcuts";
 import { isApplePlatform } from "@/hooks/useDesignHotkeys";
@@ -155,7 +156,12 @@ describe("KeyboardShortcutsDialog", () => {
       document.querySelectorAll<HTMLElement>("[data-shortcut-id]"),
     ).map((row) => row.dataset.shortcutId);
     expect(all.sort()).toEqual(
-      DESIGN_SHORTCUTS.filter((item) => isApplePlatform() || !item.appleOnly)
+      [
+        ...DESIGN_SHORTCUTS.filter(
+          (item) => isApplePlatform() || !item.appleOnly,
+        ),
+        ...DESIGN_HELD_SHORTCUTS,
+      ]
         .map((item) => item.id)
         .sort(),
     );

@@ -19,6 +19,9 @@ tokens live on the design.
   list. Call it before authoring or restyling an existing design so new work
   reuses real values instead of inventing a palette. When files disagree on a
   variable it also returns `sources` and `sourceValues`.
+- `reorder-design-tokens { designId, cssVars }` saves the panel order within
+  each type group. Pass all CSS variable names from `index-design-tokens`
+  once each, in the desired order. Values and source files stay unchanged.
 - `import-design-tokens` — import pasted text or files: CSS variables,
   design.md-style notes, Tailwind/theme JSON, DTCG (W3C) JSON, hard-coded
   colors, spacing, radii, and fonts. A DTCG `$type` is saved as the token type;
@@ -27,7 +30,11 @@ tokens live on the design.
 - `preview-design-token-edit` — returns the `{ '--var': 'value' }` payload the
   client pushes into the iframe. No writes.
 - `apply-design-token-edit` — persists edits through the same tweak bridge as
-  `apply-tweaks`. Pass `type` on new tokens to save it in `tokenTypes`.
+  `apply-tweaks`. Pass `type` on new tokens to save it in `tokenTypes`, and
+  `source` to file a new token under a library: one of the `source` values
+  `index-design-tokens` returns (an imported file's name, or the starter set's
+  `starter-tokens.dtcg.json`, which the inspector calls "Agent-Native brand").
+  Without `source` the token stays in this design file.
 
 ## Brand extraction and Figma
 

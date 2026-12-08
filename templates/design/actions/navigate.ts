@@ -105,6 +105,18 @@ export default defineAction({
         .describe(
           `Interact mode device preset (${interactDeviceNames.join(", ")})`,
         ),
+      interactFormat: z
+        .enum(["responsive", "fixed"])
+        .optional()
+        .describe(
+          "Interact mode screen size: responsive fills the space beside the panels (the default); fixed uses the device preset's exact size. Naming an interactDevice implies fixed.",
+        ),
+      interactOrientation: z
+        .enum(["portrait", "landscape"])
+        .optional()
+        .describe(
+          "Interact mode orientation for a tablet or phone preset, like the Screen panel's Rotate. Ignored for desktop presets.",
+        ),
       interactTheme: z
         .enum(INTERACT_THEME_MODES)
         .optional()
@@ -180,6 +192,10 @@ export default defineAction({
     if (args.zoom !== undefined) nav.zoom = args.zoom;
     if (args.tool) nav.tool = args.tool;
     if (args.interactDevice) nav.interactDevice = args.interactDevice;
+    if (args.interactFormat) nav.interactFormat = args.interactFormat;
+    if (args.interactOrientation) {
+      nav.interactOrientation = args.interactOrientation;
+    }
     if (args.interactTheme) nav.interactTheme = args.interactTheme;
     if (args.templateId) nav.templateId = args.templateId;
     if (args.path) nav.path = args.path;
@@ -195,6 +211,8 @@ export default defineAction({
         : ""
     }${args.search ? ` (search: ${JSON.stringify(args.search)})` : ""}${args.tool ? ` (${args.tool} tool)` : ""}${
       args.interactDevice ? ` (device: ${args.interactDevice})` : ""
+    }${args.interactFormat ? ` (${args.interactFormat})` : ""}${
+      args.interactOrientation ? ` (${args.interactOrientation})` : ""
     }${args.interactTheme ? ` (theme: ${args.interactTheme})` : ""}`;
   },
 });

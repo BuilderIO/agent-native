@@ -23,7 +23,10 @@ import type { IframeContextMenuPayload } from "@/components/design/design-canvas
 import { recordDesignPerformance } from "@/components/design/design-trace";
 import { type DesignExtensionSlotContext } from "@/components/design/DesignExtensionsPanel";
 import { sizeNeedsMeasurement } from "@/components/design/edit-panel/element-classification";
-import type { CapturedStyleTarget } from "@/components/design/edit-panel/style-change-types";
+import type {
+  CapturedStyleTarget,
+  StyleTargetPatch,
+} from "@/components/design/edit-panel/style-change-types";
 import {
   mergeRotationValue,
   parseRotationValue,
@@ -43,6 +46,7 @@ import type {
   ElementSelectionIntent,
 } from "@/components/design/types";
 import { type RepromptDraftRequest } from "@/components/visual-editor";
+import { noteUserAction } from "@/lib/app-events";
 import type { UploadedFont } from "@/lib/font-upload";
 
 import {
@@ -52,7 +56,10 @@ import {
   ensureUploadedFontFaceInHtml,
   type SelectedLayerTarget,
 } from "../code-layer-state";
-import { runCommitRelativeStyleDeltaToSelectedLayers } from "../commands/commit-relative-style-delta-to-selected-layers";
+import {
+  runCommitRelativeStyleDeltaToSelectedLayers,
+  runCommitStylesToEachSelectedLayer,
+} from "../commands/commit-relative-style-delta-to-selected-layers";
 import {
   runCommitStylesToSelectedLayers,
   type CapturedStyleTargetCommitOptions,
@@ -544,6 +551,14 @@ export function useEditorSelectionAndStyles({
         ) {
           return;
         }
+        if (intent && info.sourceId) {
+          noteUserAction({
+            kind: "select",
+            frameId: screenId,
+            nodeId: info.sourceId,
+            source: intent.source,
+          });
+        }
         handleScreenElementSelect(screenId, info, intent);
         return;
       }
@@ -1018,6 +1033,77 @@ export function useEditorSelectionAndStyles({
         operation,
         pendingUndoGestureId,
         constantStyles,
+      );
+    },
+    [
+      activeCanvasSourceType,
+      activeContent,
+      activeFile?.id,
+      applyFileContentUpdate,
+      applyLinkedComponentEdit,
+      commitVisualStyles,
+      canEditDesign,
+      canEditLiveScreen,
+      getScreenContent,
+      getProjectionContentForScreen,
+      t,
+    ],
+  );
+
+  const commitStylesByTarget = useCallback(
+    (patches: readonly StyleTargetPatch[]) => {
+      if (!activeFile) return false;
+      const canEditSelectedVisualLayers =
+        canEditDesign ||
+        (selectedLayerTargetsRef.current.length > 0 &&
+          selectedLayerTargetsRef.current.every((target) =>
+            canEditLiveScreen(target.fileId),
+          ));
+      const stylesByLayer = new Map(
+        patches.map((patch) => [
+          `${patch.fileId}:${patch.layerId}`,
+          patch.styles,
+        ]),
+      );
+      return runCommitStylesToEachSelectedLayer(
+        {
+          activeCanvasSourceType,
+          activeContent,
+          activeFile,
+          applyFileContentUpdate,
+          applyLinkedComponentEdit,
+          commitVisualStyles,
+          canEditDesign: canEditSelectedVisualLayers,
+          effectiveCodeLayerStateRef,
+          getScreenContent,
+          getProjectionContentForScreen,
+          lastLocalContentRef,
+          latestActiveContentRef,
+          selectedLayerTargetsRef,
+          reportLinkedEditUnavailable: (reason) =>
+            toast.add({
+              type: "error",
+              title: t(
+                {
+                  scope:
+                    "designEditor.componentInstances.linkedEditScopeUnsupported",
+                  source:
+                    "designEditor.componentInstances.linkedEditSourceUnsupported",
+                  targets:
+                    "designEditor.componentInstances.linkedEditTargetsUnavailable",
+                }[reason],
+              ),
+            }),
+          setSelectedElement,
+        },
+        (target) =>
+          stylesByLayer.get(`${target.fileId}:${target.layerId}`) ??
+          stylesByLayer.get(
+            `${target.fileId}:${target.elementInfo.sourceLayerIdentity?.nodeId}`,
+          ) ??
+          null,
+        undefined,
+        true,
       );
     },
     [
@@ -1692,6 +1778,7 @@ export function useEditorSelectionAndStyles({
     handleToggleUnderlineHotkey,
     handleToggleStrikethroughHotkey,
     handleStylesChange,
+    commitStylesByTarget,
     handleFontUploaded,
     handleTextContentChange,
     handleScreenGridGroupChange,

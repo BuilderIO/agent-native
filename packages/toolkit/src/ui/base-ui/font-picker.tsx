@@ -35,6 +35,7 @@ import {
 import { cn } from "../../utils.js";
 import { isComposingKey } from "../is-composing-key.js";
 import { IconButton } from "./button.js";
+import { FontPickerHeader, FontPickerStatus } from "./font-picker-shell.js";
 import { Input, InputSlot } from "./input.js";
 import {
   Menu,
@@ -43,14 +44,8 @@ import {
   MenuRadioItem,
   MenuTrigger,
 } from "./menu.js";
-import {
-  Popover,
-  PopoverClose,
-  PopoverPopup,
-  PopoverTrigger,
-} from "./popover.js";
+import { Popover, PopoverPopup, PopoverTrigger } from "./popover.js";
 import { splitProps } from "./props.js";
-import { SegmentedControl, SegmentedControlItem } from "./segmented-control.js";
 
 export type { FontPickerSource } from "../../design-tweaks/font-picker-support.js";
 
@@ -107,6 +102,7 @@ export interface FontPickerLabels {
   tokensLoading: string;
   tokensError: string;
   noTokens: string;
+  detach: string;
 }
 
 /** Glyphs for the popup's buttons, the search field and the selected row. */
@@ -142,6 +138,8 @@ export interface FontPickerProps
   catalog?: GoogleFontCatalogState;
   /** The design's font tokens. Without them the popup has no Tokens tab. */
   tokens?: FontPickerTokens;
+  /** Lists Detach first on the Tokens tab while `value` is a token. */
+  onDetach?: () => void;
   /** Adds an "Add font" button that calls this, after the popover closes. */
   onUpload?: () => void;
   /** Disables "Add font" while an upload runs. */
@@ -170,6 +168,7 @@ const DEFAULT_LABELS: FontPickerLabels = {
   tokensLoading: "Loading tokens",
   tokensError: "Couldn't load tokens.",
   noTokens: "No font tokens",
+  detach: "Detach token",
 };
 
 const DEFAULT_ICONS: FontPickerIcons = {
@@ -192,6 +191,8 @@ const LIST_HEIGHT = 368;
 const POPUP_CLEARANCE = 448 + 8;
 const SCREEN_ROWS = Math.ceil(LIST_HEIGHT / ROW_HEIGHT);
 const OVERSCAN = 4;
+
+const DETACH_KEY = "detach";
 
 const TOKEN_VALUE = /^var\(\s*(--[\w-]+)\s*(?:,[\s\S]*)?\)$/;
 
@@ -253,6 +254,7 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
         googleFonts = false,
         catalog,
         tokens,
+        onDetach,
         onUpload,
         uploading = false,
         onOpenChange,
@@ -332,12 +334,26 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
         ),
       [optionsKey, catalogFonts, documentFontsKey, search, source],
     );
+    const detachable = onDetach !== undefined && selectedVar !== undefined;
     const tokenRows = React.useMemo(
       () =>
         tokens?.status === "ready"
-          ? matchTokens(tokens.tokens, search, catalogState)
+          ? [
+              ...(detachable && !search.trim()
+                ? [
+                    {
+                      kind: "option" as const,
+                      key: DETACH_KEY,
+                      value: DETACH_KEY,
+                      label: labels.detach,
+                      previewFamily: "inherit",
+                    },
+                  ]
+                : []),
+              ...matchTokens(tokens.tokens, search, catalogState),
+            ]
           : [],
-      [tokens, search, catalogState],
+      [tokens, search, catalogState, detachable, labels.detach],
     );
     const selectedIn = (list: readonly FontPickerRow[], inTab: FontPickerTab) =>
       list.findIndex((row) =>
@@ -444,7 +460,8 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
     };
 
     const choose = (nextValue: string) => {
-      onValueChange(nextValue);
+      if (nextValue === DETACH_KEY) onDetach?.();
+      else onValueChange(nextValue);
       changeOpen(false);
     };
 
@@ -540,34 +557,24 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
           aria-label={labels.popup}
           initialFocus={searchRef}
         >
-          <div className="font-picker-header">
-            {tokens === undefined ? (
-              <span />
-            ) : (
-              <SegmentedControl
-                className="font-picker-tabs"
-                aria-label={labels.popup}
-                value={activeTab}
-                onValueChange={(next) => {
-                  setTab(next === "tokens" ? "tokens" : "fonts");
-                  resetList();
-                }}
-              >
-                <SegmentedControlItem value="fonts">
-                  {labels.fonts}
-                </SegmentedControlItem>
-                <SegmentedControlItem value="tokens">
-                  {labels.tokens}
-                </SegmentedControlItem>
-              </SegmentedControl>
-            )}
-            <PopoverClose
-              render={<IconButton variant="ghost" color="gray" />}
-              aria-label={labels.close}
-            >
-              {icons.close}
-            </PopoverClose>
-          </div>
+          <FontPickerHeader
+            label={labels.popup}
+            tabs={
+              tokens === undefined
+                ? undefined
+                : [
+                    { value: "fonts" as const, label: labels.fonts },
+                    { value: "tokens" as const, label: labels.tokens },
+                  ]
+            }
+            value={activeTab}
+            onValueChange={(next) => {
+              setTab(next);
+              resetList();
+            }}
+            closeLabel={labels.close}
+            closeIcon={icons.close}
+          />
           <div className="font-picker-toolbar">
             <Input
               ref={searchRef}
@@ -663,13 +670,9 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
             }}
           >
             {status ? (
-              <div
-                role="status"
-                className="font-picker-status"
-                data-state={status.state}
-              >
+              <FontPickerStatus state={status.state}>
                 {status.text}
-              </div>
+              </FontPickerStatus>
             ) : (
               <div
                 className="font-picker-rows"

@@ -51,7 +51,10 @@ import type { ElementInfo } from "../types";
 import { elementIdentityKey } from "./element-identity";
 import { FieldTrailer } from "./field-primitives";
 import { SectionIconButton, SectionIconToggle } from "./inspector-controls";
-import { authoredStyleValue } from "./interaction-state-helpers";
+import {
+  authoredBorderRadiusValue,
+  authoredStyleValue,
+} from "./interaction-state-helpers";
 import { PanelSection } from "./panel-primitives";
 import { cssLengthNumber, fourValuesEqual } from "./position-helpers";
 import { isMixedValue, MIXED_VALUE } from "./selection-helpers";
@@ -253,7 +256,7 @@ export function CornerRadiusControl({
     element && !cornersDiffer
       ? {
           accepts: ["radius"],
-          authored: authoredStyleValue(element, "borderRadius"),
+          authored: authoredBorderRadiusValue(element),
           onBind: (cssVar) => writeRadius(`var(${cssVar})`),
           onDetach: (resolved) =>
             resolved ? writeRadius(resolved) : commitRadius(radius),

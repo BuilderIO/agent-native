@@ -1331,6 +1331,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "분기 중...",
   "recovery.newChatHint":
     "다시 시도해도 같은 오류가 발생하면 새 채팅 세션을 시작하고 이미 변경된 내용부터 계속하세요.",
+  "recovery.peerEndpointBlocked": "다른 에이전트에 대한 연결이 차단됨",
+  "recovery.peerEndpointBlockedHint":
+    "네트워크 정책에 따라 다른 에이전트에 설정된 주소가 차단되었습니다. 워크스페이스 관리자가 연결을 검토할 수 있습니다.",
+  "recovery.timeoutHistory": "시간 초과 기록",
   "recovery.backgroundTimeout":
     "이전 백그라운드 에이전트 실행이 완료 전에 시간 제한에 도달했습니다. 부분 작업은 보존되었습니다. 여기서 계속하거나 다시 시도하세요.",
   "recovery.noProgress":
@@ -3570,6 +3574,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "이전 {{count}}줄 보기",
   "toolCells.showMoreLines": "{{count}}줄 더 보기",
   "toolCells.partial": "부분",
+  "toolCells.callPeer": "{{agent}} 호출",
+  "toolCells.notRun": "실행되지 않음",
   "toolCells.timedOut": "시간 초과",
   "toolCells.exitCode": "종료 코드 {{code}}",
   "toolCells.copyOutput": "출력 복사",

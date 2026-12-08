@@ -1669,6 +1669,14 @@ const comments = {
   suggestionFormat: "Mettre en forme «\u00a0{{text}}\u00a0»\u00a0: {{formats}}",
   suggestionRemoveFormat:
     "Supprimer la mise en forme de «\u00a0{{text}}\u00a0»\u00a0: {{formats}}",
+  suggestionAddLineBreak:
+    "Ajouter un saut de ligne après «\u00a0{{text}}\u00a0»",
+  suggestionRemoveLineBreak:
+    "Supprimer le saut de ligne après «\u00a0{{text}}\u00a0»",
+  suggestionAddParagraphBreak:
+    "Ajouter un saut de paragraphe après «\u00a0{{text}}\u00a0»",
+  suggestionRemoveParagraphBreak:
+    "Supprimer le saut de paragraphe après «\u00a0{{text}}\u00a0»",
   suggestionDetails: "Détails de la suggestion",
   proposalEditCount_one: "{{count}} modification",
   proposalEditCount_many: "{{count}} modifications",
