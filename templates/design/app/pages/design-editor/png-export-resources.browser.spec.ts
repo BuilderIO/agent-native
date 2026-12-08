@@ -211,9 +211,7 @@ it.each(["direct", "runtime"])(
       expect(inlined.errorCode).toBeUndefined();
       expect(inlined.complete).toBe(true);
       expect([...requested].sort()).toEqual(
-        mode === "direct"
-          ? ["/imported.css", "/pixel.png", "/theme.css"]
-          : [],
+        mode === "direct" ? ["/imported.css", "/pixel.png", "/theme.css"] : [],
       );
       expect(
         await page.evaluate(
