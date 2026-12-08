@@ -27,7 +27,6 @@ export function handoffRecordSlot(record: {
   return `${record.kind}\u0000${record.key}`;
 }
 
-/** A slot plus the value it carries: changes when the same change is edited again. */
 export function handoffRecordIdentity(record: VisualEditHandoffRecord): string {
   return `${handoffRecordSlot(record)}\u0000${typeof record.value}\u0000${String(record.value)}`;
 }

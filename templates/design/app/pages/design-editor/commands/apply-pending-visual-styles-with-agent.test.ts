@@ -562,8 +562,6 @@ describe("runApplyPendingVisualStylesWithAgent", () => {
           window: { dispatchEvent: (event: Event) => boolean };
         }
       ).window;
-    // The chat reports the thread it routed a submit to, which can be an
-    // existing thread rather than the tab id the submit was created with.
     const routeSubmit = (submitMessageId: string, threadId: string) =>
       fakeWindow().dispatchEvent(
         new CustomEvent("agentNative.chatSubmitTarget", {
@@ -573,7 +571,7 @@ describe("runApplyPendingVisualStylesWithAgent", () => {
     const lastSubmitMessageId = () => {
       const calls = sendDesignSourceHandoffAndConfirmMock.mock
         .calls as unknown as Array<[unknown, { submitMessageId: string }]>;
-      const call = calls[calls.length - 1];
+      const call = calls.at(-1);
       if (!call) throw new Error("no handoff was sent");
       return call[1].submitMessageId;
     };
@@ -700,8 +698,6 @@ describe("runApplyPendingVisualStylesWithAgent", () => {
       chatRunning(true, "other-thread");
       chatRunning(false, "other-thread");
 
-      // No route for this submit: nothing observable, so the accepted prompt is
-      // the submission.
       expect(setup.args.stagedSourceHandoffRef.current).toBe("idle");
       expect(setup.args.setApplyHintDismissed).toHaveBeenCalledExactlyOnceWith(
         true,
@@ -913,13 +909,9 @@ describe("runApplyPendingVisualStylesWithAgent", () => {
           reloadRunningAppPreviewFrames: vi.fn(),
           onStagedTurnComplete,
         });
-        if (next === "generating") {
-          await run(setup);
-          expect(sendDesignSourceHandoffAndConfirmMock).toHaveBeenCalledTimes(
-            1,
-          );
-        }
+        if (next === "generating") await run(setup);
       }
+      expect(sendDesignSourceHandoffAndConfirmMock).toHaveBeenCalledTimes(1);
       expect(onStagedTurnComplete).toHaveBeenCalledOnce();
     });
   });

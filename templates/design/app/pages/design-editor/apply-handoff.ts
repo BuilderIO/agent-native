@@ -64,11 +64,6 @@ export function deliveredLocalRecords(
   );
 }
 
-/**
- * Identity of everything the Apply hint could submit. A key outside the
- * submitted set is a new batch and re-exposes Apply, so every key carries the
- * content the agent would be asked to apply, not just where it lives.
- */
 export function applyBatchKeys(input: {
   local: VisualEditHandoffRecord[];
   remote?: {

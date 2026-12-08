@@ -219,7 +219,6 @@ const batchTweak = (newValue: number | string) =>
     cssVar: "--sail-twist",
   });
 
-/** Mirrors the dismissal check: a key outside the submitted set re-exposes Apply. */
 const isNewBatch = (submitted: string[], next: string[]) =>
   next.some((key) => !submitted.includes(key));
 

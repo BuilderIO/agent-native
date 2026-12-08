@@ -39,7 +39,6 @@ import {
 import type { DesignLeftPanel } from "@/pages/design-editor/types";
 
 export interface ApplyPendingVisualStylesWithAgentArgs {
-  /** True once the submitted batch's agent turn finished; reset by the owner when a new batch appears. */
   applyHintDismissedRef: RefObject<boolean>;
   setApplyHintDismissed: (dismissed: boolean) => void;
   cancelPendingStructureVerification: (
@@ -101,13 +100,6 @@ export interface ApplyPendingVisualStylesWithAgentArgs {
   t: (key: string, options?: Record<string, unknown>) => string;
 }
 
-/**
- * Mirrors the host's chat-state lifecycle for a local agent chat turn. The chat
- * may route the submit to an existing thread, so the thread that owns the run
- * is the one the chat reports for `submitMessageId`, not the id the submit was
- * created with. The chat reports that target before it hands the prompt off,
- * so run events seen after it are buffered until `bind` confirms acceptance.
- */
 function observeLocalChatTurns({
   submitMessageId,
   stagedSourceHandoffRef,
@@ -131,7 +123,6 @@ function observeLocalChatTurns({
   };
   const advance = (detail: Detail) => {
     const stage = stagedSourceHandoffRef.current;
-    // Released by the start timeout or an editor reset.
     if (stage === "idle") return dispose();
     if (!detail || (detail.threadId !== routedTo && detail.tabId !== routedTo))
       return;
@@ -152,7 +143,6 @@ function observeLocalChatTurns({
       .detail;
     if (detail?.submitMessageId !== submitMessageId || !detail.tabId) return;
     routedTo = detail.tabId;
-    // Anything earlier belongs to a run that predates this submit.
     buffered.length = 0;
   };
   const handler = (event: Event) => {
@@ -164,7 +154,6 @@ function observeLocalChatTurns({
   window.addEventListener(AGENT_CHAT_SUBMIT_TARGET_EVENT, targetHandler);
   window.addEventListener("agentNative.chatRunning", handler);
   return {
-    /** False when the chat never reported where it routed the submit. */
     bind() {
       if (routedTo === undefined) return false;
       bound = true;
@@ -281,14 +270,14 @@ export async function runApplyPendingVisualStylesWithAgent({
         if (includedVisualEditIds.length > 0)
           finalizeWithoutStructureVerification();
       };
-      // Stage the turn before sending: the host or local chat can report it
-      // starting or finishing before the delivery promise resolves.
       let accepted = false;
-      let startedBeforeAcceptance = false;
+      const startedBeforeAcceptance = { current: false };
+      const isAwaitingStart = (stage: "idle" | "awaiting-start" | "running") =>
+        stage === "awaiting-start";
       stagedSourceHandoffRef.current = "awaiting-start";
       stagedHandoffStartedRef.current = () => {
         if (accepted) finalizeIncluded();
-        else startedBeforeAcceptance = true;
+        else startedBeforeAcceptance.current = true;
       };
       setApplyingViaHost(true);
       const submitMessageId = `design-apply-${globalThis.crypto.randomUUID()}`;
@@ -323,7 +312,6 @@ export async function runApplyPendingVisualStylesWithAgent({
       } finally {
         if (!delivery?.delivered) {
           releaseStage();
-          // A turn that finished while delivery was unconfirmed is not ours.
           setApplyHintDismissed(false);
         }
       }
@@ -347,7 +335,6 @@ export async function runApplyPendingVisualStylesWithAgent({
       accepted = true;
       const localTurnObserved = delivery.target === "local" && localTurn.bind();
       if (!delivery.awaitingHostTurn && !localTurnObserved) {
-        // Nothing observable to wait for: the accepted prompt is the submission.
         releaseStage();
         setApplyHintDismissed(true);
       } else {
@@ -355,9 +342,9 @@ export async function runApplyPendingVisualStylesWithAgent({
           stagedHandoffStartedRef.current = undefined;
         } else {
           localTurn.dispose();
-          if (startedBeforeAcceptance) finalizeIncluded();
+          if (startedBeforeAcceptance.current) finalizeIncluded();
         }
-        if (stagedSourceHandoffRef.current === "awaiting-start") {
+        if (isAwaitingStart(stagedSourceHandoffRef.current)) {
           stagedHandoffStartTimerRef.current = window.setTimeout(() => {
             stagedHandoffStartTimerRef.current = undefined;
             if (stagedSourceHandoffRef.current !== "awaiting-start") return;
