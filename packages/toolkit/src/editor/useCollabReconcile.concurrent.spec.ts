@@ -2659,13 +2659,13 @@ describe("useCollabReconcile — concurrent edit / lost-update guards", () => {
     vi.useFakeTimers();
     act(() => root.render(React.createElement(Probe)));
     await act(async () => vi.advanceTimersByTimeAsync(0));
-    expect(getEditorMarkdown(capturedEditor!)).toBe("");
+    const editor = capturedEditor as Editor;
+    expect(getEditorMarkdown(editor)).toBe("");
 
     act(() => Y.applyUpdate(liveYdoc, peerUpdate, "remote"));
-    expect(getEditorMarkdown(capturedEditor!)).toBe("peer text");
+    expect(getEditorMarkdown(editor)).toBe("peer text");
     await act(async () => vi.advanceTimersByTimeAsync(6000));
 
-    // The peer's tab hides, so this tab leads with no visible peer.
     act(() => {
       peerState.visible = false;
       emitPeerChange("updated");
@@ -2673,7 +2673,7 @@ describe("useCollabReconcile — concurrent edit / lost-update guards", () => {
     await act(async () => vi.advanceTimersByTimeAsync(6000));
 
     expect(setContentValues).toEqual([]);
-    expect(getEditorMarkdown(capturedEditor!)).toBe("peer text");
+    expect(getEditorMarkdown(editor)).toBe("peer text");
     expect(liveYdoc.getXmlFragment("default").length).toBeGreaterThan(0);
     expect(localUpdates).toEqual([]);
     vi.useRealTimers();
