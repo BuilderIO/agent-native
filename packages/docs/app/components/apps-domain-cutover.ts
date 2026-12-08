@@ -6,11 +6,16 @@ const ENV_OVERRIDE =
   import.meta.env.VITE_APPS_DOMAIN_CUTOVER?.trim().toLowerCase();
 
 const APP_ROUTES = new Map([
-  ["mail", "mail-2"],
+  ["analytics", "analytics-2"],
   ["calendar", "calendar-2"],
-  ["content", "content-2"],
   ["chat", "slack-2"],
+  ["clips", "clips"],
+  ["content", "content-2"],
+  ["design", "design"],
   ["dispatch", "dispatch"],
+  ["forms", "forms-2"],
+  ["mail", "mail-2"],
+  ["slides", "decks-2"],
 ]);
 
 export const LEGACY_APP_SLUGS = [

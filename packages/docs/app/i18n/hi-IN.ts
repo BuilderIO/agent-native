@@ -616,6 +616,7 @@ const hiIN = {
     eyebrow: "एक working app से शुरू करें और agent को इसे evolve करने दें।",
     body: "आप हर चीज़ customize कर सकते हैं।",
     firstPartyTitle: "Agent-Native द्वारा बनाए गए",
+    downloadDesktopApp: "डेस्कटॉप ऐप डाउनलोड करें",
     viewLegacyApps: "पुराने ऐप देखें",
     community: "Blank app चाहिए? Framework guide से scratch से शुरू करें।",
     createYourOwn: "Scratch से शुरू करें",

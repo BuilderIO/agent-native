@@ -615,6 +615,7 @@ const koKR = {
     eyebrow: "작동하는 app에서 시작하고 agent가 발전시키게 하세요.",
     body: "모든 것을 맞춤 설정할 수 있습니다.",
     firstPartyTitle: "Agent-Native가 만든 앱",
+    downloadDesktopApp: "데스크톱 앱 다운로드",
     viewLegacyApps: "이전 앱 보기",
     community:
       "빈 앱에서 시작하고 싶다면 프레임워크 가이드로 처음부터 시작하세요.",

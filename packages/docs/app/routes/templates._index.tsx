@@ -89,6 +89,15 @@ export default function TemplatesPage() {
                 {t("templatesPage.body")}
               </span>
             </p>
+            {appsCutover ? (
+              <Button
+                variant="cta"
+                href="https://github.com/BuilderIO/agent-native-desktop-releases/releases/latest"
+                className="mt-6"
+              >
+                {t("templatesPage.downloadDesktopApp")}
+              </Button>
+            ) : null}
           </header>
 
           {/* The section breaks out of the page's horizontal padding so its top

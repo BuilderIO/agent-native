@@ -617,6 +617,7 @@ const jaJP = {
     eyebrow: "動く app から始め、agent に進化させます。",
     body: "すべてをカスタマイズできます。",
     firstPartyTitle: "Agent-Native が作成",
+    downloadDesktopApp: "デスクトップアプリをダウンロード",
     viewLegacyApps: "旧アプリを表示",
     community:
       "空のアプリから始めたい場合は、フレームワークガイドでゼロから始められます。",
