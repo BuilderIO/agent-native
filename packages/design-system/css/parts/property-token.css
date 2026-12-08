@@ -96,6 +96,7 @@
     padding-inline: var(--space-2);
     margin-inline-start: calc(var(--space-1) * -1);
     background-color: var(--gray-a2);
+    color: var(--fg-default);
   }
   .select-value:has(> .property-token-badge) {
     margin-inline-start: calc(var(--space-1) * -1);
