@@ -502,6 +502,7 @@ async function collectResources(html: string, limits: ResourceLimits) {
       if (
         !rawUrl ||
         rawUrl.startsWith("#") ||
+        rawUrl.startsWith(EXPORT_RESOURCE_PLACEHOLDER_PREFIX) ||
         /^(?:data|about):/i.test(rawUrl)
       ) {
         groupKeys.push(null);
@@ -654,8 +655,10 @@ async function collectResources(html: string, limits: ResourceLimits) {
   var externalStylesheets = Array.from(
     parsed.querySelectorAll<HTMLLinkElement>("link[rel~='stylesheet']"),
   );
+  var inlinedStylesheets = new Set<Element>();
   for (var link of externalStylesheets) {
     var replacementStyle = parsed.createElement("style");
+    inlinedStylesheets.add(replacementStyle);
     if (link.media) replacementStyle.media = link.media;
     if (link.title) replacementStyle.title = link.title;
     try {
@@ -688,9 +691,13 @@ async function collectResources(html: string, limits: ResourceLimits) {
     link.replaceWith(replacementStyle);
   }
 
+  // Replacement styles already reference export placeholders; re-processing
+  // them would fetch the placeholder URLs as real resources.
   var styledNodes = Array.from(
     parsed.querySelectorAll<HTMLElement>("[style], style"),
-  );
+  ).filter(function (node) {
+    return !inlinedStylesheets.has(node);
+  });
   for (var styledNode of styledNodes) {
     if (styledNode.localName === "style") {
       var stylesheetBaseUrl =

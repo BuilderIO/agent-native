@@ -40,6 +40,11 @@ async function bundleExporter(contents: string): Promise<string> {
   return exporter.outputFiles.map((file) => file.text).join("\n");
 }
 
+const pixelPng = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/0yoAAAAASUVORK5CYII=",
+  "base64",
+);
+
 type RenderRequest = {
   html: string;
   resources?: Array<{ key: string; ownedUrl?: string; handle?: string }>;
@@ -91,13 +96,29 @@ it.each(["direct", "runtime"])(
   { timeout: 30_000 },
   async (mode) => {
     let unavailable = false;
+    const requested: string[] = [];
     const server = createServer((request, response) => {
+      requested.push(request.url ?? "");
       if (request.url === "/theme.css") {
         response.writeHead(unavailable ? 503 : 200, {
           "content-type": "text/css",
           "access-control-allow-origin": "*",
         });
-        response.end("#promo { color: rgb(12, 34, 56); font-size: 32px; }");
+        response.end(
+          '@import url("/imported.css"); #promo { color: rgb(12, 34, 56); font-size: 32px; background: url("/pixel.png") no-repeat; }',
+        );
+      } else if (request.url === "/imported.css") {
+        response.writeHead(200, {
+          "content-type": "text/css",
+          "access-control-allow-origin": "*",
+        });
+        response.end("#promo { letter-spacing: 3px; }");
+      } else if (request.url === "/pixel.png") {
+        response.writeHead(200, {
+          "content-type": "image/png",
+          "access-control-allow-origin": "*",
+        });
+        response.end(pixelPng);
       } else {
         response.writeHead(200, { "content-type": "text/html" });
         response.end(`<!doctype html><html><head>
@@ -172,6 +193,8 @@ it.each(["direct", "runtime"])(
         (window as any).exportResources.preserveLiveStylesheets(source, clone);
         return "<!doctype html>" + clone.documentElement.outerHTML;
       }, mode);
+      await page.waitForLoadState("networkidle");
+      requested.length = 0;
       const inlined = await page.evaluate(async (html) => {
         const win = window as unknown as ExportFixtureWindow;
         const result =
@@ -185,7 +208,15 @@ it.each(["direct", "runtime"])(
           ),
         };
       }, serialized);
+      expect(inlined.errorCode).toBeUndefined();
       expect(inlined.complete).toBe(true);
+      // Runtime snapshots are collected inside the bridge before this point.
+      if (mode === "direct")
+        expect(requested.toSorted()).toEqual([
+          "/imported.css",
+          "/pixel.png",
+          "/theme.css",
+        ]);
       expect(
         await page.evaluate(
           (html) =>
@@ -209,6 +240,17 @@ it.each(["direct", "runtime"])(
           .locator("#promo")
           .evaluate((element) => getComputedStyle(element).color),
       ).toBe("rgb(12, 34, 56)");
+      expect(
+        await rendered
+          .locator("#promo")
+          .evaluate((element) => getComputedStyle(element).letterSpacing),
+      ).toBe("3px");
+      expect(
+        await rendered
+          .locator("#promo")
+          .evaluate((element) => getComputedStyle(element).backgroundImage),
+      ).toContain("data:image/png;base64,");
+      expect(inlined.html).not.toContain("export.invalid");
       expect(external).toEqual([]);
 
       unavailable = true;

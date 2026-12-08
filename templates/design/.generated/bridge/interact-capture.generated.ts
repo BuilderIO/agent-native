@@ -1815,7 +1815,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
           resourceFragments.push("");
           continue;
         }
-        if (!rawUrl || rawUrl.startsWith("#") || /^(?:data|about):/i.test(rawUrl)) {
+        if (!rawUrl || rawUrl.startsWith("#") || rawUrl.startsWith(EXPORT_RESOURCE_PLACEHOLDER_PREFIX) || /^(?:data|about):/i.test(rawUrl)) {
           groupKeys.push(null);
           resourceFragments.push("");
           continue;
@@ -1944,8 +1944,10 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var externalStylesheets = Array.from(
       parsed.querySelectorAll("link[rel~='stylesheet']")
     );
+    var inlinedStylesheets = /* @__PURE__ */ new Set();
     for (var link of externalStylesheets) {
       var replacementStyle = parsed.createElement("style");
+      inlinedStylesheets.add(replacementStyle);
       if (link.media) replacementStyle.media = link.media;
       if (link.title) replacementStyle.title = link.title;
       try {
@@ -1975,7 +1977,9 @@ export const interactCaptureBridgeScript: string = `"use strict";
     }
     var styledNodes = Array.from(
       parsed.querySelectorAll("[style], style")
-    );
+    ).filter(function(node) {
+      return !inlinedStylesheets.has(node);
+    });
     for (var styledNode of styledNodes) {
       if (styledNode.localName === "style") {
         var stylesheetBaseUrl = styledNode.getAttribute("data-agent-native-stylesheet-base") || document.baseURI;
