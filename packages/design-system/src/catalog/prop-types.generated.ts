@@ -212,7 +212,7 @@ export interface BlockquoteOwnProps {
 
 export interface ButtonLinkOwnProps {
   /**
-   * Control height: sm is 20px, md is 24px, lg is undefinedpx.
+   * Control height: sm is 20px, md is 24px, lg is 32px.
    * @default "md"
    */
   size?: "sm" | "md" | "lg";
@@ -238,7 +238,7 @@ export interface ButtonLinkOwnProps {
 
 export interface ButtonOwnProps {
   /**
-   * Control height: sm is 20px, md is 24px, lg is undefinedpx.
+   * Control height: sm is 20px, md is 24px, lg is 32px.
    * @default "md"
    */
   size?: "sm" | "md" | "lg";
@@ -560,7 +560,7 @@ export interface HeadingOwnProps {
 
 export interface IconButtonOwnProps {
   /**
-   * Control height: sm is 20px, md is 24px, lg is undefinedpx.
+   * Control height: sm is 20px, md is 24px, lg is 32px.
    * @default "md"
    */
   size?: "sm" | "md" | "lg";
@@ -591,7 +591,7 @@ export interface IconButtonOwnProps {
 
 export interface InputOwnProps {
   /**
-   * Control height: sm is 20px, md is 24px, lg is undefinedpx.
+   * Control height: sm is 20px, md is 24px, lg is 32px.
    * @default "md"
    */
   size?: "sm" | "md" | "lg";
