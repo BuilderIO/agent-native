@@ -63,7 +63,7 @@ jobs:
       group: ${{ github.event_name == 'push' && format('storybook-baselines-{0}', github.ref) || format('storybook-tests-{0}', github.run_id) }}
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -250,7 +250,7 @@ jobs:
       group: ${{ github.event_name == 'push' && 'storybook-deploy-production' || format('storybook-deploy-pr-{0}', github.event.pull_request.number) }}
       cancel-in-progress: ${{ github.event_name != 'push' }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           sparse-checkout: .nvmrc
