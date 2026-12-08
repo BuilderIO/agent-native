@@ -329,6 +329,14 @@ describe.each([
           retryable ? "5" : null,
         );
         const body = await response.json();
+        expect(body).toMatchObject(
+          code === "credential_store_lookup_failed"
+            ? {
+                error:
+                  "Could not read your saved connections. Reconnect the connection if the issue continues.",
+              }
+            : {},
+        );
         if (cause) {
           const error = await resolve().catch((error: unknown) => error);
           if (cause instanceof ForbiddenError) expect(error).toBe(cause);
@@ -357,12 +365,6 @@ describe.each([
           expect(JSON.stringify(body)).not.toContain(cause.message);
           if (!retryable) {
             expect(JSON.stringify(body)).not.toMatch(/temporary|try again/i);
-            if (code === "credential_store_lookup_failed") {
-              expect(body).toMatchObject({
-                error:
-                  "Could not read your saved connections. Reconnect the connection if the issue continues.",
-              });
-            }
           }
         }
       },
