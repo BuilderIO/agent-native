@@ -1816,28 +1816,19 @@ function findUnverifiedArtifactReferences(
 const MAX_FAILED_STEP_LINES = 3;
 const MAX_FAILED_STEP_REASON_CHARS = 300;
 
-/**
- * Why a failed step failed, as one short line, or undefined when nothing safe
- * is left. Links are removed, and a reason that still names an artifact is
- * dropped: an unverified artifact is exactly what this guard holds back.
- */
 function failedStepReason(
   result: string,
   baseUrl: string | undefined,
 ): string | undefined {
-  let text = result.trim();
-  try {
-    const parsed = asRecord(JSON.parse(text));
-    const nested = asRecord(parsed?.error);
-    const message =
-      stringValue(parsed?.error) ??
-      stringValue(nested?.message) ??
-      stringValue(parsed?.message);
-    if (message) text = message;
-  } catch {
-    // Plain-text error results are used as they are.
-  }
-  text = text
+  const parsed = parseToolResultJson(result);
+  const record = parsed.status === "parsed" ? parsed.value : null;
+  const nested = asRecord(record?.error);
+  const message =
+    stringValue(record?.error) ??
+    stringValue(nested?.message) ??
+    stringValue(record?.message);
+  const text = (message ?? result)
+    .trim()
     .replace(/^Error\b:?\s*/i, "")
     .replace(/\bhttps?:\/\/\S+/gi, "(link removed)")
     .replace(/\s+/g, " ")
@@ -1850,11 +1841,6 @@ function failedStepReason(
     : text;
 }
 
-/**
- * The last few distinct failed steps of this turn. When the final answer is
- * replaced, these keep the reason the agent was giving, such as an access
- * refusal, instead of leaving only "could not verify".
- */
 function formatFailedStepLines(
   toolResults: A2AToolResultSummary[],
   baseUrl: string | undefined,

@@ -1693,8 +1693,7 @@ describe("A2AClient", () => {
           },
         },
       },
-      () =>
-        signA2AToken("integration@slack", "builder.io", undefined, forged),
+      () => signA2AToken("integration@slack", "builder.io", undefined, forged),
     );
     expect(await decode(inside)).toMatchObject({
       sub: "integration@slack",

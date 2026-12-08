@@ -60,7 +60,9 @@ export function channelRequesterForOutgoingToken(
   if (
     incoming.senderVerified !== true ||
     incoming.actorTrust?.verified !== true ||
-    (memberType !== "owner" && memberType !== "admin" && memberType !== "member")
+    (memberType !== "owner" &&
+      memberType !== "admin" &&
+      memberType !== "member")
   ) {
     return undefined;
   }

@@ -901,7 +901,6 @@ class A2AArtifactStorageError extends Error {
   }
 }
 
-/** The verified channel grant for this identity, or undefined when any part is missing. */
 function channelMemberGrant(
   verifiedEmail: string | undefined,
   verifiedOrgId: string | undefined,
@@ -924,7 +923,7 @@ function channelMemberGrant(
 }
 
 function channelMemberFromEvent(
-  event: any,
+  event: { context?: Record<string, unknown> } | undefined,
   verifiedEmail: string | undefined,
   verifiedOrgId: string | undefined,
   identityAssurance: string | undefined,

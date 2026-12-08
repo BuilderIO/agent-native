@@ -105,44 +105,30 @@ async function revalidateFederatedMembership(
   };
 }
 
-/**
- * A chat channel's shared account holds no membership rows. When the request
- * carries a verified channel grant for this org, it counts as a plain member.
- */
-async function channelMemberOrganization(
+type ChannelOrganizationRow = {
+  name?: unknown;
+  createdBy?: unknown;
+  identityAuthority?: unknown;
+  identityId?: unknown;
+};
+
+async function readChannelOrganizationRow(
   orgId: string,
-  source: { db?: any; exec?: DbExec },
-): Promise<ContentOrganizationMembership | null> {
-  let row:
-    | {
-        name?: unknown;
-        createdBy?: unknown;
-        identityAuthority?: unknown;
-        identityId?: unknown;
-      }
-    | undefined;
-  if (source.db) {
-    const { organizations } = await import("@agent-native/core/org");
-    [row] = await source.db
-      .select({
-        name: organizations.name,
-        createdBy: organizations.createdBy,
-        identityAuthority: organizations.identityAuthority,
-        identityId: organizations.identityId,
-      })
-      .from(organizations)
-      .where(eq(organizations.id, orgId))
-      .limit(1);
-  } else {
-    const result = await (source.exec ?? getDbExec()).execute({
-      sql: `SELECT name, created_by AS "createdBy",
-                   identity_authority AS "identityAuthority",
-                   identity_id AS "identityId"
-            FROM organizations WHERE id = $1 LIMIT 1`,
-      args: [orgId],
-    });
-    row = result.rows[0] as typeof row;
-  }
+  exec?: DbExec,
+): Promise<ChannelOrganizationRow | undefined> {
+  const result = await (exec ?? getDbExec()).execute({
+    sql: `SELECT name, created_by AS "createdBy",
+                 identity_authority AS "identityAuthority",
+                 identity_id AS "identityId"
+          FROM organizations WHERE id = $1 LIMIT 1`,
+    args: [orgId],
+  });
+  return result.rows[0] as ChannelOrganizationRow | undefined;
+}
+
+function channelMemberOrganization(
+  row: ChannelOrganizationRow | undefined,
+): ContentOrganizationMembership | null {
   if (
     !row ||
     typeof row.name !== "string" ||
@@ -166,7 +152,21 @@ export async function getContentOrganizationMembership(
 ): Promise<{ role: string; name: string; createdBy: string } | null> {
   if (isDelegatedIdentityMismatch(orgId, userEmail)) return null;
   if (verifiedChannelMemberOrgRole(userEmail, orgId)) {
-    return channelMemberOrganization(orgId, { db: options.db });
+    if (!options.db) {
+      return channelMemberOrganization(await readChannelOrganizationRow(orgId));
+    }
+    const { organizations } = await import("@agent-native/core/org");
+    const [row] = await options.db
+      .select({
+        name: organizations.name,
+        createdBy: organizations.createdBy,
+        identityAuthority: organizations.identityAuthority,
+        identityId: organizations.identityId,
+      })
+      .from(organizations)
+      .where(eq(organizations.id, orgId))
+      .limit(1);
+    return channelMemberOrganization(row);
   }
 
   const verifiedRole = await readOrgMemberRole(orgId, userEmail);
@@ -277,9 +277,9 @@ export async function listContentOrganizationMemberships(
     channelOrgId &&
     verifiedChannelMemberOrgRole(normalizedEmail, channelOrgId)
   ) {
-    const membership = await channelMemberOrganization(channelOrgId, {
-      exec: transaction,
-    });
+    const membership = channelMemberOrganization(
+      await readChannelOrganizationRow(channelOrgId, transaction),
+    );
     return membership ? [{ orgId: channelOrgId, ...membership }] : [];
   }
   const delegated = request?.a2aIdentityAssurance === "org-member";

@@ -225,7 +225,6 @@ export async function signA2AToken(
 
   const appUrl = getAppConfig().app.url ?? "http://localhost:3000";
 
-  // Only the signer derives this claim, from the verified chat sender.
   const extraClaims = { ...(options?.extraClaims ?? {}) };
   delete extraClaims[A2A_CHANNEL_REQUESTER_CLAIM];
   const channelRequester = channelRequesterForOutgoingToken(email);

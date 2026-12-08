@@ -48,16 +48,16 @@ import { generateAgentCard } from "./agent-card.js";
 import { addAgentProfileExamples } from "./app-profile.js";
 import { canonicalA2AAudience } from "./audience.js";
 import {
-  A2A_CHANNEL_REQUESTER_CLAIM,
-  isChannelAccountEmail,
-  normalizeChannelRequesterEmail,
-} from "./channel-requester.js";
-import {
   hasConfiguredA2ASecret,
   isA2AProductionRuntime,
   isTrustedLocalRequest,
   UNSIGNED_REMOTE_REQUEST_REFUSED,
 } from "./auth-policy.js";
+import {
+  A2A_CHANNEL_REQUESTER_CLAIM,
+  isChannelAccountEmail,
+  normalizeChannelRequesterEmail,
+} from "./channel-requester.js";
 import { handleJsonRpcH3, processA2ATaskFromQueue } from "./handlers.js";
 import {
   A2A_ORG_MEMBER_DELEGATION_TYPE,
