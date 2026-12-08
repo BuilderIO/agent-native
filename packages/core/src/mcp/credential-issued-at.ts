@@ -1,5 +1,3 @@
-export const MAX_MCP_CREDENTIAL_LIFETIME_MS = 365 * 24 * 60 * 60 * 1000;
-
 export function isValidDelegatedMcpCredentialIssuedAt(input: {
   issuedAtMs: unknown;
   tokenIatMs?: unknown;
@@ -15,7 +13,6 @@ export function isValidDelegatedMcpCredentialIssuedAt(input: {
     (input.tokenIatMs === undefined ||
       (typeof input.tokenIatMs === "number" &&
         Number.isFinite(input.tokenIatMs) &&
-        issuedAtMs <= input.tokenIatMs + 1000)) &&
-    nowMs - issuedAtMs <= MAX_MCP_CREDENTIAL_LIFETIME_MS
+        issuedAtMs <= input.tokenIatMs + 1000))
   );
 }

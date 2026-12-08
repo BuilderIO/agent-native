@@ -388,6 +388,30 @@ describe("Dispatch direct app actions", () => {
     expect(mocks.managerCallTool).not.toHaveBeenCalled();
   });
 
+  it.each([null, undefined])(
+    "allows a write action when MCP OAuth scopes are %s",
+    async (mcpOAuthScopes) => {
+      defineAppConfig({ dispatch: { directAppActions: true } });
+      mocks.managerGetTool.mockReturnValue({
+        name: "mcp__target__send-email",
+        annotations: { readOnlyHint: false },
+      });
+      mocks.managerCallTool.mockResolvedValueOnce({ content: [] });
+      await runWithRequestContext(
+        {
+          userEmail: "owner@example.test",
+          requestOrigin: "http://localhost:8092",
+          ...(mcpOAuthScopes === undefined ? {} : { mcpOAuthScopes }),
+        },
+        () => callGrantedDispatchMcpAppAction("analytics", "send-email", {}),
+      );
+      expect(mocks.managerCallTool).toHaveBeenCalledWith(
+        "mcp__target__send-email",
+        {},
+      );
+    },
+  );
+
   it("keeps first-party assertion connections independent of the OAuth store", async () => {
     defineAppConfig({ dispatch: { directAppActions: true } });
     mocks.discoverAgents.mockResolvedValue([
@@ -750,7 +774,7 @@ describe("Dispatch direct app actions", () => {
     expect(mocks.managerCallTool).not.toHaveBeenCalled();
   });
 
-  it("passes the caller credential issue time into org-member delegation", async () => {
+  it("does not pass the caller credential issue time into org-member delegation", async () => {
     defineAppConfig({ dispatch: { directAppActions: true } });
     mocks.getOrgDomain.mockResolvedValue("builder.io");
     mocks.getOrgA2ASecret.mockResolvedValue("org-specific-secret");
@@ -772,7 +796,6 @@ describe("Dispatch direct app actions", () => {
       "builder.io",
       "org-specific-secret",
       expect.any(String),
-      { sourceCredentialIssuedAtMs: sourceIssuedAtMs },
     );
   });
 
@@ -2739,6 +2762,24 @@ describe("openGrantedDispatchMcpApp", () => {
       embedStartUrl:
         "http://localhost:8086/_agent-native/embed/start?ticket=remote",
     });
+  });
+
+  it("does not mint an embed session for a read-only OAuth grant", async () => {
+    await expect(
+      runWithRequestContext(
+        {
+          userEmail: "reader@example.test",
+          requestOrigin: "http://localhost:8092",
+          mcpOAuthScopes: ["mcp:read"],
+        },
+        () =>
+          createGrantedDispatchMcpEmbedSession({
+            url: "http://localhost:8092/analytics/dashboards",
+          }),
+      ),
+    ).rejects.toThrow("This MCP grant does not allow embed sessions.");
+    expect(mocks.managerCallTool).not.toHaveBeenCalled();
+    expect(mocks.createEmbedSessionTicket).not.toHaveBeenCalled();
   });
 
   it("hands off first-party opens within one second and shares the pending mint with the pane", async () => {

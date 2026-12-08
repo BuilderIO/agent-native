@@ -5737,6 +5737,21 @@ interface VerifiedMcpA2AIdentity {
   payload: Record<string, unknown>;
   identityAssurance?: "org-member";
   deploymentSecretVerified?: boolean;
+  audienceVerified?: boolean;
+}
+
+export function acceptsDelegatedMcpCredentialIssueTime(input: {
+  deploymentSecretVerified: boolean;
+  firstPartyMcp: boolean;
+  tokenScope: string | undefined;
+  audienceVerified: boolean;
+}): boolean {
+  return (
+    input.deploymentSecretVerified &&
+    input.firstPartyMcp &&
+    input.tokenScope === MCP_CONNECT_SCOPE &&
+    input.audienceVerified
+  );
 }
 
 async function verifyA2AJwtForMcp(
@@ -5771,7 +5786,6 @@ async function verifyA2AJwtForMcp(
       delegatedIdentity = await verifyA2AToken(token, event, {
         expectedAudience: audiences,
         requireAudience: true,
-        includeClaims: true,
       });
     } catch (error) {
       if (isA2AIdentityVerificationUnavailableError(error)) {
@@ -5806,7 +5820,10 @@ async function verifyA2AJwtForMcp(
           new TextEncoder().encode(secret),
           audience ? { audience } : undefined,
         );
-        return payload as Record<string, unknown>;
+        return {
+          payload: payload as Record<string, unknown>,
+          audienceVerified: audience !== undefined,
+        };
       } catch {
         // coercion-ok: bad signature or audience rejects this candidate; credential lookup failures throw separately.
       }
@@ -5816,8 +5833,9 @@ async function verifyA2AJwtForMcp(
 
   const globalSecret = readDeployCredentialEnv("A2A_SECRET")?.trim();
   if (globalSecret) {
-    const payload = await verifyWithSecret(globalSecret);
-    if (payload) {
+    const verified = await verifyWithSecret(globalSecret);
+    if (verified) {
+      const { payload } = verified;
       if (orgDomain) {
         let organization: {
           orgId: string;
@@ -5840,7 +5858,9 @@ async function verifyA2AJwtForMcp(
             payload as JWTPayload,
             organization,
           ) as Record<string, unknown> | null;
-          return claims ? { payload: claims } : null;
+          return claims
+            ? { payload: claims, audienceVerified: verified.audienceVerified }
+            : null;
         }
       }
 
@@ -5856,7 +5876,11 @@ async function verifyA2AJwtForMcp(
         !hasOrganizationClaim &&
         !hasOrganizationDomainClaim
       ) {
-        return { payload, deploymentSecretVerified: true };
+        return {
+          payload,
+          deploymentSecretVerified: true,
+          audienceVerified: verified.audienceVerified,
+        };
       }
 
       let verifiedOrganization:
@@ -5880,6 +5904,7 @@ async function verifyA2AJwtForMcp(
             }
           : payload,
         deploymentSecretVerified: true,
+        audienceVerified: verified.audienceVerified,
       };
     }
   }
@@ -5902,13 +5927,15 @@ async function verifyA2AJwtForMcp(
   }
   if (!organization) return null;
 
-  const payload = await verifyWithSecret(organization.secret);
-  if (!payload) return null;
+  const verified = await verifyWithSecret(organization.secret);
+  if (!verified) return null;
   const claims = organizationPrincipalClaims(
-    payload as JWTPayload,
+    verified.payload as JWTPayload,
     organization,
   ) as Record<string, unknown> | null;
-  return claims ? { payload: claims } : null;
+  return claims
+    ? { payload: claims, audienceVerified: verified.audienceVerified }
+    : null;
 }
 
 async function isOrgMemberDelegationToken(token: string): Promise<boolean> {
@@ -6427,12 +6454,13 @@ export async function verifyAuth(
         : firstPartyMcp || tokenScope === MCP_CONNECT_SCOPE
           ? null
           : undefined;
-    const acceptsDelegatedIssueTime =
-      verifiedA2AIdentity.deploymentSecretVerified === true &&
-      firstPartyMcp &&
-      tokenScope === MCP_CONNECT_SCOPE &&
-      payload.aud !== undefined &&
-      (typeof payload.aud === "string" || Array.isArray(payload.aud));
+    const acceptsDelegatedIssueTime = acceptsDelegatedMcpCredentialIssueTime({
+      deploymentSecretVerified:
+        verifiedA2AIdentity.deploymentSecretVerified === true,
+      firstPartyMcp,
+      tokenScope,
+      audienceVerified: verifiedA2AIdentity.audienceVerified === true,
+    });
     const sourceCredentialIssuedAtMs =
       payload.agent_native_mcp_credential_issued_at_ms;
     const hasDelegatedUserSubject =
@@ -6442,11 +6470,15 @@ export async function verifyAuth(
       acceptsDelegatedIssueTime &&
       hasDelegatedUserSubject &&
       typeof sourceCredentialIssuedAtMs === "number" &&
-      isValidDelegatedMcpCredentialIssuedAt({
-        issuedAtMs: sourceCredentialIssuedAtMs,
-        tokenIatMs:
-          typeof payload.iat === "number" ? payload.iat * 1000 : Number.NaN,
-      })
+      (verifiedA2AIdentity.identityAssurance === "org-member"
+        ? isValidDelegatedMcpCredentialIssuedAt({
+            issuedAtMs: sourceCredentialIssuedAtMs,
+          })
+        : isValidDelegatedMcpCredentialIssuedAt({
+            issuedAtMs: sourceCredentialIssuedAtMs,
+            tokenIatMs:
+              typeof payload.iat === "number" ? payload.iat * 1000 : Number.NaN,
+          }))
         ? (sourceCredentialIssuedAtMs as number)
         : undefined;
     if (
