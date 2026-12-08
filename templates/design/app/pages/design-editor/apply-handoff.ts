@@ -101,14 +101,16 @@ export function submittedApplyBatchKeys(input: {
   handoff: ApplyHandoff;
   remote?: { revision?: number | null; reviewOnly?: boolean };
   suggestion?: { revision?: number | null; text: string };
+  recovery?: { visible: boolean; marker: PendingEditSessionMarkerResult };
 }): string[] {
-  const { handoff, remote, suggestion } = input;
+  const { handoff, remote, suggestion, recovery } = input;
   return [
     ...handoff.records.map(handoffRecordIdentity),
     ...(handoff.remote ? [`remote\u0000${remote?.revision ?? ""}`] : []),
     ...(remote?.reviewOnly && suggestion
       ? [`suggestion\u0000${suggestion.revision ?? ""}\u0000${suggestion.text}`]
       : []),
+    ...(recovery?.visible ? [recoveryBatchKey(recovery.marker)] : []),
   ];
 }
 

@@ -669,6 +669,10 @@ export function useEditorExportAndHandoff({
         submittedApplyBatchKeys({
           handoff,
           ...(remote ? { remote } : {}),
+          recovery: {
+            visible: pendingVisualEditRecoveryVisible,
+            marker: pendingEditSessionRecoveryMarker,
+          },
           ...(remote?.reviewOnly && remoteVisualEditSuggestion
             ? { suggestion: remoteVisualEditSuggestion }
             : {}),
@@ -767,8 +771,10 @@ export function useEditorExportAndHandoff({
       id,
       localHandoffRecords,
       overviewScreens,
+      pendingEditSessionRecoveryMarker,
       pendingLiveNonStyleEdits,
       pendingStructureVerificationStatus,
+      pendingVisualEditRecoveryVisible,
       pendingVisualStyleEdits,
       pendingTweakChanges,
       remoteVisualEditSuggestion,

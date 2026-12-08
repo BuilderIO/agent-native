@@ -231,9 +231,22 @@ describe("submittedApplyBatchKeys", () => {
       handoff: { prompt: "review prompt", records: [], remote: false },
       remote: { revision: 8, reviewOnly: true },
       suggestion,
+      recovery: {
+        visible: true,
+        marker: { status: "present", marker: { count: 1, updatedAt: 10 } },
+      },
     });
 
-    expect(submitted).toEqual(applyBatchKeys({ local: [], suggestion }));
+    expect([...submitted].sort()).toEqual(
+      applyBatchKeys({
+        local: [],
+        suggestion,
+        recovery: {
+          visible: true,
+          marker: { status: "present", marker: { count: 1, updatedAt: 10 } },
+        },
+      }).sort(),
+    );
     expect(
       isNewBatch(
         submitted,
@@ -292,6 +305,32 @@ describe("applyBatchKeys", () => {
     expect(applyBatchKeys({ local: [batchTweak(2)] })).not.toEqual(
       applyBatchKeys({ local: [batchTweak("2")] }),
     );
+  });
+
+  it("tracks a visible recovery marker alongside a submitted edit batch", () => {
+    const marker = {
+      status: "present",
+      marker: { count: 2, updatedAt: 10 },
+    } satisfies PendingEditSessionMarkerResult;
+    const handoff = {
+      prompt: "apply prompt",
+      records: [batchTweak(2)],
+      remote: false,
+    };
+    const submitted = submittedApplyBatchKeys({
+      handoff,
+      recovery: { visible: true, marker },
+    });
+
+    expect(
+      isNewBatch(
+        submitted,
+        applyBatchKeys({
+          local: handoff.records,
+          recovery: { visible: true, marker },
+        }),
+      ),
+    ).toBe(false);
   });
 
   it("does not keep a remote record pending when a local edit supersedes it", () => {
