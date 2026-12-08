@@ -93,6 +93,7 @@ export interface FontPickerLabels {
   tokensLoading: string;
   tokensError: string;
   noTokens: string;
+  detach: string;
 }
 
 /** Glyphs for the popup's buttons, the search field and the selected row. */
@@ -126,8 +127,10 @@ export interface FontPickerProps
   googleFonts?: boolean;
   /** A host-supplied catalog. Searching it never requires remote previews. */
   catalog?: GoogleFontCatalogState;
-  /** The design's font tokens. Without them the popup has no Tokens tab. */
+  /** The design's font tokens. Without them the list has no Tokens group. */
   tokens?: FontPickerTokens;
+  /** Lists Detach first under Tokens while `value` is a token. */
+  onDetach?: () => void;
   /** Adds an "Add font" button that calls this, after the popover closes. */
   onUpload?: () => void;
   /** Disables "Add font" while an upload runs. */
@@ -156,6 +159,7 @@ const DEFAULT_LABELS: FontPickerLabels = {
   tokensLoading: "Loading tokens",
   tokensError: "Couldn't load tokens.",
   noTokens: "No font tokens",
+  detach: "Detach token",
 };
 
 const DEFAULT_ICONS: FontPickerIcons = {
@@ -180,6 +184,8 @@ const SCREEN_ROWS = Math.ceil(LIST_HEIGHT / ROW_HEIGHT);
 const OVERSCAN = 4;
 
 type ListRow = FontPickerRow | { kind: "action"; key: string; label: string };
+
+const DETACH_KEY = "detach";
 
 const TOKEN_VALUE = /^var\(\s*(--[\w-]+)\s*(?:,[\s\S]*)?\)$/;
 
@@ -241,6 +247,7 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
         googleFonts = false,
         catalog,
         tokens,
+        onDetach,
         onUpload,
         uploading = false,
         onOpenChange,
@@ -317,12 +324,26 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
         ),
       [optionsKey, catalogFonts, documentFontsKey, search, source],
     );
+    const detachable = onDetach !== undefined && selectedVar !== undefined;
     const tokenRows = React.useMemo(
       () =>
         tokens?.status === "ready"
-          ? matchTokens(tokens.tokens, search, catalogState)
+          ? [
+              ...(detachable && !search.trim()
+                ? [
+                    {
+                      kind: "option" as const,
+                      key: DETACH_KEY,
+                      value: DETACH_KEY,
+                      label: labels.detach,
+                      previewFamily: "inherit",
+                    },
+                  ]
+                : []),
+              ...matchTokens(tokens.tokens, search, catalogState),
+            ]
           : [],
-      [tokens, search, catalogState],
+      [tokens, search, catalogState, detachable, labels.detach],
     );
     const rows: readonly ListRow[] = React.useMemo(
       () => [
@@ -462,6 +483,7 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
       if (row.kind === "header") return;
       changeOpen(false);
       if (row.kind === "action") onUpload?.();
+      else if (row.value === DETACH_KEY) onDetach?.();
       else onValueChange(row.value);
     };
 

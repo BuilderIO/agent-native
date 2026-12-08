@@ -34,7 +34,6 @@ import {
   DesignToolHintDock,
   resolveDesignToolHintTool,
 } from "@/components/design/editor/DesignToolHint";
-import { InteractZoomControl } from "@/components/design/editor/InteractZoomControl";
 import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
 import { UrlScreenControls } from "@/components/design/editor/UrlScreenControls";
 import { FusionAppEditsMenu } from "@/components/design/FusionAppEditsMenu";
@@ -112,7 +111,12 @@ import { renderEditorCanvasArea } from "./view/editor-canvas-area";
 import { editorCommands } from "./view/editor-commands";
 import { renderEditorDialogs } from "./view/editor-dialogs";
 import { DesignFirstOutputNextStep } from "./view/first-output-next-step";
+import {
+  InteractPinBadges,
+  useInteractBatchComposerHeader,
+} from "./view/interact-batch";
 import { InteractPickTag } from "./view/interact-pick-tag";
+import { InteractSelectionToolbar } from "./view/interact-selection-toolbar";
 import { renderLeftSidebar } from "./view/left-sidebar";
 import { renderMinimalPageSwitcher } from "./view/minimal-page-switcher";
 import {
@@ -294,6 +298,7 @@ export function useDesignEditorView(editor: {
     unsavedChangeCount,
     retryUnsavedChanges,
     tweakMutationsEnabled,
+    handleTokensApplied,
   } = editorFilesAndSaving;
   const {
     activeFile,
@@ -359,6 +364,7 @@ export function useDesignEditorView(editor: {
     applyLinkedComponentEdit,
     handleStyleChange,
     handleStylesChange,
+    commitStylesByTarget,
   } = editorSelectionAndStyles;
   const { breakpointContext } = editorScreenChangeHandlers;
   const {
@@ -381,10 +387,8 @@ export function useDesignEditorView(editor: {
     handleModeChange,
     handlePinToolToggle,
     handleScreenReload,
-    interactZoom,
-    interactZoomChoice,
-    handleInteractZoomChange,
     handleCloseKeyboardShortcuts,
+    trackUndoableEdit,
   } = editorModes;
   const {
     pngExporting,
@@ -434,6 +438,8 @@ export function useDesignEditorView(editor: {
     activeLocalhostSourceSnapshotHtml,
     handleToggleHiddenForSelection,
     interactCapture,
+    interactBatch,
+    interactPickSource,
   } = editorLayerActions;
   const {
     frameToolDraws,
@@ -569,6 +575,11 @@ export function useDesignEditorView(editor: {
           color: currentUser.color,
         }
       : null,
+  );
+
+  const interactComposerHeader = useInteractBatchComposerHeader(
+    mode === "interact",
+    interactBatch,
   );
 
   if (!id) return null;
@@ -966,15 +977,9 @@ export function useDesignEditorView(editor: {
     setSwitchTarget(null);
   };
   const toolbarZoomControl =
-    !chromeControlsVisible ? null : responsiveInteractActive ? (
-      <InteractZoomControl
-        zoom={interactZoom}
-        choice={interactZoomChoice}
-        onChange={handleInteractZoomChange}
-      />
-    ) : (
-      renderZoomControl("toolbar")
-    );
+    !chromeControlsVisible || responsiveInteractActive
+      ? null
+      : renderZoomControl("toolbar");
 
   const interactBrowserControls = responsiveInteractActive
     ? renderInteractBrowserControls({
@@ -1107,8 +1112,16 @@ export function useDesignEditorView(editor: {
     selectedLayerIds.length === 1
       ? findLayerPanelNodeName(activeLayerPanelNodes, selectedLayerIds[0])
       : undefined;
+  const selectedSourceAnchor =
+    anStudioEnabled && fullAppBuildingEnabled && copiesFrameId && copiesNodeId
+      ? pendingChanges.anchorOf(copiesFrameId, copiesNodeId)
+      : null;
   const editPanelProps = {
     designSystem,
+    codeSource:
+      id && selectedSourceAnchor
+        ? { designId: id, anchor: selectedSourceAnchor }
+        : undefined,
     appFrameOrigin: appFrameOriginFor({
       designId: id,
       selectedScreenId: selectedScreenGeometry?.id,
@@ -1254,6 +1267,9 @@ export function useDesignEditorView(editor: {
     onShaderSourceEdit: handleShaderSourceEdit,
     onStyleChange: handleStyleChange,
     onStylesChange: handleStylesChange,
+    onStylesChangeByTarget: commitStylesByTarget,
+    trackUndoableEdit,
+    onTokensApplied: handleTokensApplied,
     breakpointContext,
     onExport: handleInspectorExport,
     onRenderExportPreview: handleRenderExportPreview,
@@ -1388,6 +1404,7 @@ export function useDesignEditorView(editor: {
           minimalUiToggle,
           leftContentWidth,
           leftSidebarVisible,
+          agentComposerHeader: interactComposerHeader,
         })}
 
         {!hostOwnsChrome &&
@@ -1515,11 +1532,25 @@ export function useDesignEditorView(editor: {
           </DesignToolHintDock>
         ) : null}
 
+        {mode === "interact" ? (
+          <InteractPinBadges batch={interactBatch} />
+        ) : null}
         {mode === "interact" && interactCapture.pick ? (
-          <InteractPickTag
-            pick={interactCapture.pick}
-            onSelectStep={interactCapture.selectPickStep}
-          />
+          <>
+            <InteractPickTag
+              pick={interactCapture.pick}
+              onSelectStep={interactCapture.selectPickStep}
+            />
+            {canEditDesign ? (
+              <InteractSelectionToolbar
+                pick={interactCapture.pick}
+                batch={interactBatch}
+                source={interactPickSource}
+                onEditInDesign={() => handleToolbarModeChange("edit")}
+                onClose={interactCapture.stopSelect}
+              />
+            ) : null}
+          </>
         ) : null}
 
         {!hostOwnsChrome ? (

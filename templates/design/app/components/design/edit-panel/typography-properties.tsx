@@ -2,6 +2,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import { FONT_SIZE_SCALE } from "@agent-native/toolkit/design-tweaks";
 import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import { FontPicker } from "@agent-native/toolkit/ui/base-ui/font-picker";
+import { FontWeightPicker } from "@agent-native/toolkit/ui/base-ui/font-weight-picker";
 import {
   InspectorGrid,
   InspectorSelectPopup,
@@ -50,7 +51,7 @@ import {
   IconTextWrap,
   IconUnderline,
 } from "@tabler/icons-react";
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 
 import { formatShortcutLabel } from "@/components/design/keyboard-shortcuts";
 import { useApplePlatform } from "@/hooks/use-shortcut-label";
@@ -61,8 +62,18 @@ import {
   InspectorControlField,
   InspectorControlPopoverContent,
 } from "../inspector/InspectorControlPopover";
-import { TokenScrubInput } from "../inspector/TokenScrubInput";
+import {
+  boundTokenVar,
+  resolveTokenValue,
+  tokenFieldName,
+} from "../inspector/token-field-options";
+import {
+  showTokenUndoToast,
+  TokenScrubInput,
+  useTrackUndoableEdit,
+} from "../inspector/TokenScrubInput";
 import type { ElementInfo } from "../types";
+import { useDesignTokenSource } from "./design-color-tokens";
 import { commitStylePatch } from "./field-primitives";
 import { DESIGN_FONT_SIZE_MIN } from "./font-size-scale";
 import { authoredStyleValue } from "./interaction-state-helpers";
@@ -560,6 +571,8 @@ export function TypographyProperties({
   isMultiSelection?: boolean;
 }) {
   const t = useT();
+  const tokenSource = useDesignTokenSource();
+  const trackUndoableEdit = useTrackUndoableEdit();
   const styles = element.computedStyles;
   const baseFontFamilyOptions = sortFontFamilyOptions([
     ...FONT_FAMILY_OPTIONS.map((option) => ({
@@ -631,6 +644,52 @@ export function TypographyProperties({
     : optionValue(TEXT_CASE_OPTIONS, styles.textTransform, "none");
   const setTextCase = (value: string) => onStyleChange("textTransform", value);
 
+  const tokenList =
+    tokenSource?.tokens.status === "ready" ? tokenSource.tokens.tokens : [];
+  const tokensByVar = new Map(tokenList.map((token) => [token.cssVar, token]));
+  const tokensOfType = (type: string) =>
+    tokenSource?.tokens.status === "ready"
+      ? {
+          status: "ready" as const,
+          tokens: tokenList
+            .filter((token) => token.type === type)
+            .map((token) => ({
+              name: tokenFieldName(token.cssVar),
+              cssVar: token.cssVar,
+              value: resolveTokenValue(token.value, tokensByVar) ?? token.value,
+            })),
+        }
+      : tokenSource?.tokens.status === "error"
+        ? { status: "error" as const }
+        : { status: "loading" as const };
+  const detachToken = (property: string, authored: string | undefined) => {
+    const cssVar = boundTokenVar(authored);
+    if (!cssVar) return;
+    const resolved =
+      resolveTokenValue(`var(${cssVar})`, tokensByVar) ?? styles[property];
+    if (!resolved) return;
+    const edit = trackUndoableEdit(() => onStyleChange(property, resolved));
+    showTokenUndoToast(t, {
+      title: t("designEditor.tokens.field.detached", {
+        name: tokenFieldName(cssVar),
+      }),
+      edit,
+    });
+  };
+  const authoredFontFamily = authoredStyleValue(element, "fontFamily");
+  const authoredFontWeight = authoredStyleValue(element, "fontWeight");
+  const fontFamilyBound =
+    !fontFamilyIsMixed && boundTokenVar(authoredFontFamily);
+  const fontWeightBound =
+    !fontWeightIsMixed && boundTokenVar(authoredFontWeight);
+  const requestTokens = tokenSource?.request;
+  useEffect(() => {
+    if (fontFamilyBound || fontWeightBound) requestTokens?.();
+  }, [fontFamilyBound, fontWeightBound, requestTokens]);
+  const mixedTokens = (property: string) => ({
+    property,
+    mixedTokens: Boolean(element.mixedTokenStyles?.includes(property)),
+  });
   const fontFamily = resolveFontFamilyFieldValue(styles.fontFamily);
   const fontFamilyOptions = sortFontFamilyOptions(
     fontFamilyIsMixed
@@ -648,7 +707,10 @@ export function TypographyProperties({
   );
   const baseFontWeightOptions = FONT_WEIGHT_OPTIONS.map((option) => ({
     value: option.value,
-    label: t(`editPanel.fontWeights.${option.key}`),
+    label: t("editPanel.fontWeightOption", {
+      name: t(`editPanel.fontWeights.${option.key}`),
+      value: option.value,
+    }),
   }));
   const currentFontWeight = styles.fontWeight || "400";
   const fontWeightOptions =
@@ -823,14 +885,31 @@ export function TypographyProperties({
           <FontPicker
             googleFonts
             aria-label={t("editPanel.labels.font")}
-            value={fontFamily}
+            value={
+              fontFamilyBound && authoredFontFamily
+                ? authoredFontFamily
+                : fontFamily
+            }
             options={fontFamilyOptions}
             mixed={fontFamilyIsMixed}
+            tokens={tokensOfType("font-family")}
+            onOpenChange={(open) => {
+              if (open) requestTokens?.();
+            }}
+            {...(fontFamilyBound && {
+              onDetach: () => detachToken("fontFamily", authoredFontFamily),
+            })}
             labels={{
               popup: t("editPanel.labels.font"),
               mixed: MIXED_VALUE,
               search: t("root.commandSearch"),
               catalogUnavailable: t("editPanel.fontPicker.catalogUnavailable"),
+              fonts: t("editPanel.fontPicker.fonts"),
+              tokens: t("designEditor.tokens.field.open"),
+              detach: t("designEditor.tokens.field.detach"),
+              tokensLoading: t("designEditor.tokens.field.loading"),
+              tokensError: t("editPanel.colorPicker.tokensFailed"),
+              noTokens: t("editPanel.fontPicker.noTokens"),
             }}
             popupProps={{ "data-design-chrome-region": "right-panel" }}
             className="w-full"
@@ -841,37 +920,37 @@ export function TypographyProperties({
 
       <InspectorGrid className="items-center">
         <div className="min-w-0">
-          <Select
+          <FontWeightPicker
             aria-label={t("editPanel.labels.weight")}
-            value={fontWeightIsMixed ? MIXED_VALUE : currentFontWeight}
-            items={
-              fontWeightIsMixed
-                ? [
-                    { value: MIXED_VALUE, label: MIXED_VALUE },
-                    ...fontWeightOptions,
-                  ]
-                : fontWeightOptions
+            className="w-full"
+            value={
+              fontWeightBound && authoredFontWeight
+                ? authoredFontWeight
+                : currentFontWeight
             }
-            onValueChange={(v) => {
-              if (v !== null) onStyleChange("fontWeight", v);
+            mixed={fontWeightIsMixed}
+            options={fontWeightOptions}
+            tokens={tokensOfType("font-weight")}
+            onOpenChange={(open) => {
+              if (open) requestTokens?.();
             }}
-          >
-            <SelectTrigger className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <InspectorSelectPopup data-design-chrome-region="right-panel">
-              {fontWeightIsMixed ? (
-                <SelectItem value={MIXED_VALUE} disabled>
-                  {MIXED_VALUE}
-                </SelectItem>
-              ) : null}
-              {fontWeightOptions.map((opt) => (
-                <SelectItem key={opt.value} value={opt.value}>
-                  {opt.label}
-                </SelectItem>
-              ))}
-            </InspectorSelectPopup>
-          </Select>
+            {...(fontWeightBound && {
+              onDetach: () => detachToken("fontWeight", authoredFontWeight),
+            })}
+            onValueChange={(value) => onStyleChange("fontWeight", value)}
+            popupProps={{ "data-design-chrome-region": "right-panel" }}
+            labels={{
+              popup: t("editPanel.labels.weight"),
+              mixed: MIXED_VALUE,
+              weights: t("editPanel.fontPicker.weights"),
+              tokens: t("designEditor.tokens.field.open"),
+              close: t("editPanel.fontPicker.close"),
+              detach: t("designEditor.tokens.field.detach"),
+              tokensLoading: t("designEditor.tokens.field.loading"),
+              tokensError: t("editPanel.colorPicker.tokensFailed"),
+              noTokens: t("editPanel.fontPicker.noWeightTokens"),
+            }}
+          />
         </div>
         <div className="min-w-0 col-span-2">
           <TokenScrubInput
@@ -895,6 +974,7 @@ export function TypographyProperties({
             tokenBinding={{
               accepts: ["font-size"],
               authored: authoredStyleValue(element, "fontSize"),
+              ...mixedTokens("fontSize"),
               onBind: (cssVar) => onStyleChange("fontSize", `var(${cssVar})`),
               onDetach: (resolved) =>
                 onStyleChange(
@@ -930,6 +1010,19 @@ export function TypographyProperties({
               tokenBinding={{
                 accepts: ["line-height"],
                 authored: authoredStyleValue(element, "lineHeight"),
+                ...mixedTokens("lineHeight"),
+                leadingRows: [
+                  {
+                    key: "normal",
+                    label: t("designEditor.tokens.field.normal"),
+                    active:
+                      !lineHeightIsMixed &&
+                      /^(?:normal|auto)$/i.test(
+                        authoredStyleValue(element, "lineHeight") ?? "",
+                      ),
+                    onSelect: () => onStyleChange("lineHeight", "normal"),
+                  },
+                ],
                 onBind: (cssVar) =>
                   onStyleChange("lineHeight", `var(${cssVar})`),
                 onDetach: (resolved) =>
@@ -971,6 +1064,7 @@ export function TypographyProperties({
               tokenBinding={{
                 accepts: ["letter-spacing"],
                 authored: authoredStyleValue(element, "letterSpacing"),
+                ...mixedTokens("letterSpacing"),
                 onBind: (cssVar) =>
                   onStyleChange("letterSpacing", `var(${cssVar})`),
                 onDetach: (resolved) =>

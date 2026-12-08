@@ -1713,7 +1713,7 @@ export function SizingConstraintRows({
   return Array.from({ length: rowCount }, (_, row) => (
     <Fragment key={row}>
       {(["horizontal", "vertical"] as const).map((axis) => {
-        const kind = cellKinds(axis).at(row);
+        const kind = cellKinds(axis).find((_, index) => index === row);
         return kind ? field(axis, kind) : <div key={axis} />;
       })}
       <div />

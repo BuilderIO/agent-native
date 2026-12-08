@@ -32,15 +32,54 @@ const TOKEN_QUERY = vi.hoisted(() => ({
         value: "640px",
         type: "container",
       },
+      {
+        name: "Font Size Base",
+        cssVar: "--font-size-base",
+        value: "16px",
+        type: "font-size",
+      },
+      {
+        name: "Font Size 4xl",
+        cssVar: "--font-size-4xl",
+        value: "36px",
+        type: "font-size",
+        source: "starter-tokens.dtcg.json",
+      },
+      {
+        name: "Font Size Sm",
+        cssVar: "--font-size-sm",
+        value: "14px",
+        type: "font-size",
+        source: "starter-tokens.dtcg.json",
+      },
     ],
   },
 }));
 
-vi.mock("@agent-native/core/client/hooks", () => ({
-  useActionQuery: () => TOKEN_QUERY,
+const MUTATIONS = vi.hoisted(() => ({
+  apply: vi.fn(async () => ({ resolvedCssVars: {} })),
+  remove: vi.fn(async () => ({ deleted: true })),
 }));
 
+vi.mock("@agent-native/core/client/hooks", () => ({
+  useActionQuery: () => TOKEN_QUERY,
+  useActionMutation: (name: string) => ({
+    mutateAsync:
+      name === "delete-design-token" ? MUTATIONS.remove : MUTATIONS.apply,
+  }),
+}));
+
+import {
+  toast,
+  type ToastOptions,
+} from "@agent-native/toolkit/ui/base-ui/toast";
+
 import { DesignColorTokensProvider } from "../edit-panel/design-color-tokens";
+import {
+  InspectorEditProvider,
+  type InspectorEditContextValue,
+} from "../edit-panel/inspector-edit-context";
+import type { ElementInfo } from "../types";
 import { TokenScrubInput, type TokenFieldBinding } from "./TokenScrubInput";
 
 // oracle-change(templates/design/app/components/design/inspector/ScrubInput.gesture.test.ts): the scrub field is now a Base UI number field that owns pending-commit handling and gestures
@@ -176,9 +215,9 @@ describe("TokenScrubInput", () => {
       "space-14",
     ]);
     expect(headings()).toEqual([
-      "designEditor.tokens.types.container",
-      "designEditor.tokens.types.spacing",
-      "designEditor.tokens.field.primitives:designEditor.tokens.types.spacing",
+      "designEditor.tokens.field.heading:designEditor.tokens.library.thisFile,designEditor.tokens.field.primitives:designEditor.tokens.types.container",
+      "designEditor.tokens.field.heading:designEditor.tokens.library.thisFile,designEditor.tokens.types.spacing",
+      "designEditor.tokens.field.heading:designEditor.tokens.library.thisFile,designEditor.tokens.field.primitives:designEditor.tokens.types.spacing",
     ]);
   });
 
@@ -273,6 +312,7 @@ describe("TokenScrubInput", () => {
     const { input } = render(undefined);
     act(() => input.focus());
     key(input, "ArrowDown");
+    key(input, "ArrowDown");
     key(input, "Enter");
     expect(document.activeElement).not.toBe(input);
 
@@ -294,7 +334,7 @@ describe("TokenScrubInput", () => {
               onChange={vi.fn()}
               unit="px"
               tokenBinding={{
-                accepts: ["font-size"],
+                accepts: ["breakpoint"],
                 authored,
                 onBind: vi.fn(),
                 onDetach: vi.fn(),
@@ -315,6 +355,7 @@ describe("TokenScrubInput", () => {
     );
     if (!input) throw new Error("missing field");
     act(() => input.focus());
+    key(input, "ArrowDown");
     key(input, "ArrowDown");
     key(input, "Enter");
     expect(onSelect).toHaveBeenCalled();
@@ -347,6 +388,7 @@ describe("TokenScrubInput", () => {
     );
     const { input } = render(undefined);
     act(() => input.focus());
+    key(input, "ArrowDown");
     key(input, "ArrowDown");
     key(input, "ArrowDown");
     key(input, "ArrowDown");
@@ -402,5 +444,271 @@ describe("TokenScrubInput", () => {
       117,
       expect.objectContaining({ phase: "commit" }),
     );
+  });
+
+  describe("font size", () => {
+    function renderSize(
+      binding: Partial<TokenFieldBinding> = {},
+      inspector: InspectorEditContextValue = { targets: [] },
+      mixed = false,
+    ) {
+      const full: TokenFieldBinding = {
+        accepts: ["font-size"],
+        authored: "20px",
+        onBind: vi.fn(),
+        onDetach: vi.fn(),
+        ...binding,
+      };
+      const onChange = vi.fn();
+      act(() =>
+        root.render(
+          <DesignColorTokensProvider designId="design-1">
+            <InspectorEditProvider value={inspector}>
+              <TokenScrubInput
+                label="Size"
+                ariaLabel="Size"
+                value={20}
+                mixed={mixed}
+                onChange={onChange}
+                unit="px"
+                tokenBinding={full}
+              />
+            </InspectorEditProvider>
+          </DesignColorTokensProvider>,
+        ),
+      );
+      const input = container.querySelector<HTMLInputElement>(
+        'input[aria-label="Size"]',
+      );
+      if (!input) throw new Error("missing field");
+      return { input, binding: full, onChange };
+    }
+
+    function lastToast(spy: {
+      mock: { calls: [ToastOptions][] };
+    }): ToastOptions | undefined {
+      return spy.mock.calls[spy.mock.calls.length - 1]?.[0];
+    }
+
+    function layer(id: string, fontSize: string): ElementInfo {
+      return {
+        tagName: "p",
+        selector: `[data-agent-native-node-id="${id}"]`,
+        classes: [],
+        computedStyles: { fontSize: "16px" },
+        inlineStyles: { fontSize },
+        boundingRect: { x: 0, y: 0, width: 10, height: 10 },
+        sourceLayerIdentity: { screenId: "screen", nodeId: id },
+        isFlexChild: false,
+        isFlexContainer: false,
+      };
+    }
+
+    it("lists the token that equals a typed number first, then Use, and no Create", () => {
+      const { input } = renderSize();
+      act(() => input.focus());
+      type(input, "36");
+      expect(options()).toEqual(["font-size-4xl", "use"]);
+      type(input, "45");
+      expect(options()).toEqual(["use", "create"]);
+      expect(
+        document.querySelector('[data-property-token-option="use"]')
+          ?.textContent,
+      ).toBe("designEditor.tokens.field.use:45");
+    });
+
+    it("heads each group with its library and type", () => {
+      const { input } = renderSize();
+      act(() => input.focus());
+      key(input, "ArrowDown");
+      expect(headings()).toEqual([
+        "designEditor.tokens.field.heading:designEditor.tokens.library.thisFile,designEditor.tokens.field.primitives:designEditor.tokens.types.fontSize",
+        "designEditor.tokens.field.heading:designEditor.tokens.library.starter,designEditor.tokens.field.primitives:designEditor.tokens.types.fontSize",
+      ]);
+    });
+
+    it("creates a token into the chosen library and binds the field to it", async () => {
+      const toastAdd = vi.spyOn(toast, "add").mockReturnValue("token-undo");
+      const undo = vi.fn(() => true);
+      const { input, binding } = renderSize(
+        {},
+        {
+          targets: [],
+          trackUndoableEdit: (edit) => {
+            edit();
+            return { undo };
+          },
+        },
+      );
+      act(() => input.focus());
+      type(input, "45");
+      key(input, "ArrowDown");
+      key(input, "Enter");
+      const name = document.querySelector<HTMLInputElement>(
+        'input[aria-label="designEditor.tokens.name"]',
+      );
+      expect(name?.value).toBe("font-size-45");
+      expect(name?.selectionStart).toBe("font-size-".length);
+      expect(
+        document.querySelector(
+          '[aria-label="designEditor.tokens.field.library"]',
+        )?.textContent,
+      ).toBe("designEditor.tokens.library.starter");
+      const create = Array.from(document.querySelectorAll("button")).find(
+        (button) => button.textContent === "designEditor.tokens.field.create",
+      );
+      await act(async () => create?.click());
+
+      expect(MUTATIONS.apply).toHaveBeenCalledWith({
+        designId: "design-1",
+        edits: [
+          {
+            cssVar: "--font-size-45",
+            value: "45px",
+            type: "font-size",
+            source: "starter-tokens.dtcg.json",
+          },
+        ],
+      });
+      expect(binding.onBind).toHaveBeenCalledWith("--font-size-45", "45px");
+      const raised = lastToast(toastAdd);
+      expect(raised).toMatchObject({
+        id: "token-undo",
+        title: "designEditor.tokens.field.created:font-size-45",
+        description:
+          "designEditor.tokens.field.createdIn:designEditor.tokens.library.starter,Size",
+      });
+      await act(async () =>
+        (raised?.actionProps as { onClick: () => void }).onClick(),
+      );
+      expect(undo).toHaveBeenCalledTimes(1);
+      expect(MUTATIONS.remove).toHaveBeenCalledWith({
+        designId: "design-1",
+        cssVar: "--font-size-45",
+        force: true,
+      });
+      toastAdd.mockRestore();
+    });
+
+    it("keeps the create form open and says so when the token can't be saved", async () => {
+      MUTATIONS.apply.mockRejectedValueOnce(new Error("offline"));
+      const { input, binding } = renderSize();
+      act(() => input.focus());
+      type(input, "45");
+      key(input, "ArrowDown");
+      key(input, "Enter");
+      const create = Array.from(document.querySelectorAll("button")).find(
+        (button) => button.textContent === "designEditor.tokens.field.create",
+      );
+      await act(async () => create?.click());
+      expect(binding.onBind).not.toHaveBeenCalled();
+      expect(document.querySelector('[role="alert"]')?.textContent).toBe(
+        "designEditor.tokens.addFailed:offline",
+      );
+    });
+
+    it("refuses a taken name with the Tokens panel's message", async () => {
+      const { input, binding } = renderSize();
+      act(() => input.focus());
+      type(input, "45");
+      key(input, "ArrowDown");
+      key(input, "Enter");
+      const name = document.querySelector<HTMLInputElement>(
+        'input[aria-label="designEditor.tokens.name"]',
+      );
+      if (!name) throw new Error("missing name");
+      type(name, "font-size-4xl");
+      await act(async () => {
+        name.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+        );
+      });
+      expect(document.querySelector('[role="alert"]')?.textContent).toBe(
+        "designEditor.tokens.nameError.taken",
+      );
+      expect(binding.onBind).not.toHaveBeenCalled();
+    });
+
+    it("lists a leading row after Detach and before the tokens", () => {
+      const { input } = renderSize({
+        authored: "var(--font-size-sm)",
+        leadingRows: [{ key: "normal", label: "Normal", onSelect: vi.fn() }],
+      });
+      act(() => input.focus());
+      key(input, "ArrowDown");
+      expect(options()).toEqual([
+        "detach",
+        "normal",
+        "font-size-base",
+        "font-size-4xl",
+        "font-size-sm",
+      ]);
+    });
+
+    it("raises a Detached toast whose Undo runs the tracked edit", () => {
+      const toastAdd = vi.spyOn(toast, "add").mockReturnValue("token-undo");
+      const undo = vi.fn(() => true);
+      const { input, binding } = renderSize(
+        { authored: "var(--font-size-sm)" },
+        {
+          targets: [],
+          trackUndoableEdit: (edit) => {
+            edit();
+            return { undo };
+          },
+        },
+      );
+      act(() => input.focus());
+      key(input, "Backspace");
+      expect(binding.onDetach).toHaveBeenCalledWith("14px");
+      const raised = lastToast(toastAdd);
+      expect(raised).toMatchObject({
+        id: "token-undo",
+        title: "designEditor.tokens.field.detached:font-size-sm",
+      });
+      (raised?.actionProps as { onClick: () => void }).onClick();
+      expect(undo).toHaveBeenCalledTimes(1);
+      toastAdd.mockRestore();
+    });
+
+    it("says Mixed tokens and detaches each layer to its own value", () => {
+      const toastAdd = vi.spyOn(toast, "add").mockReturnValue("token-undo");
+      const commitByTarget = vi.fn(() => true);
+      const layers: [string, string][] = [
+        ["a", "var(--font-size-sm)"],
+        ["b", "var(--font-size-4xl)"],
+      ];
+      const targets = layers.map(([id, fontSize]) => ({
+        fileId: "screen",
+        layerId: id,
+        elementInfo: layer(id, fontSize),
+      }));
+      const { input, binding } = renderSize(
+        { authored: "Mixed", property: "fontSize", mixedTokens: true },
+        { targets, commitByTarget },
+      );
+      expect(input.placeholder).toBe("designEditor.tokens.field.mixedTokens");
+      act(() => input.focus());
+      key(input, "ArrowDown");
+      expect(options()[0]).toBe("detach");
+      expect(
+        document.querySelector('[data-property-token-option="detach"]')
+          ?.textContent,
+      ).toBe("designEditor.tokens.field.detachFromLayers:2");
+      expect(
+        document.querySelectorAll('[role="option"][aria-selected="true"]'),
+      ).toHaveLength(0);
+      key(input, "Escape");
+      key(input, "Backspace");
+      expect(commitByTarget).toHaveBeenCalledWith([
+        { fileId: "screen", layerId: "a", styles: { fontSize: "14px" } },
+        { fileId: "screen", layerId: "b", styles: { fontSize: "36px" } },
+      ]);
+      expect(binding.onDetach).not.toHaveBeenCalled();
+      expect(lastToast(toastAdd)).toMatchObject({
+        title: "designEditor.tokens.field.detachedFromLayers:size,2",
+      });
+      toastAdd.mockRestore();
+    });
   });
 });

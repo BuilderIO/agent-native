@@ -98,6 +98,7 @@ export function renderLeftSidebar({
   minimalUiToggle,
   leftContentWidth,
   leftSidebarVisible,
+  agentComposerHeader,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -121,6 +122,7 @@ export function renderLeftSidebar({
   minimalUiToggle: ReactElement | null;
   leftContentWidth: number;
   leftSidebarVisible: boolean;
+  agentComposerHeader: ReactElement | null;
 }) {
   const {
     hostEmbeddedEditor,
@@ -407,6 +409,7 @@ export function renderLeftSidebar({
                       />
                     ) : null
                   }
+                  composerHeaderSlot={agentComposerHeader}
                   composerSlot={
                     detectedFigmaComposerLink ? (
                       <FigmaLinkComposerBubble

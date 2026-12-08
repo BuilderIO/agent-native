@@ -14,6 +14,8 @@ export const AUTHORED_INLINE_STYLE_PROPERTIES = [
   "lineHeight",
   "letterSpacing",
   "fontSize",
+  "fontFamily",
+  "fontWeight",
   "opacity",
   "gridTemplateColumns",
   "gridTemplateRows",

@@ -100,11 +100,11 @@ import {
   truncateOpeningTag,
   vscodeDeepLink,
 } from "./edit-panel/code-inspect-helpers";
+import { CodeSection, type CodeSectionProps } from "./edit-panel/code-section";
 import {
   ComponentSection,
   type RuntimeComponentDetails,
 } from "./edit-panel/component-section";
-import { DesignColorTokensProvider } from "./edit-panel/design-color-tokens";
 import {
   DesignSystemSection,
   type DesignSystemSectionProps,
@@ -154,6 +154,7 @@ import {
   InspectorSegment,
   SectionIconButton,
 } from "./edit-panel/inspector-controls";
+import { InspectorProviders } from "./edit-panel/inspector-edit-context";
 import {
   authoredStyleValue,
   elementWithInteractionStateStyles,
@@ -194,7 +195,9 @@ import {
   type SelectionColorChangeHandler,
   type StyleChangeHandler,
   type StyleChangeMeta,
+  type StylesByTargetHandler,
   type StylesChangeHandler,
+  type TrackUndoableEdit,
 } from "./edit-panel/style-change-types";
 import type { TextContrastContext } from "./edit-panel/text-contrast";
 import {
@@ -346,6 +349,7 @@ const EMPTY_SCREEN_SIZE_CONSTRAINTS: ScreenSizeConstraints = {
 
 interface EditPanelProps {
   designSystem?: DesignSystemSectionProps | undefined;
+  codeSource?: CodeSectionProps | undefined;
   selectedElement: ElementInfo | null;
   selectedLayerName?: string;
   textEditingState?: TextEditingState;
@@ -414,6 +418,8 @@ interface EditPanelProps {
   readOnly?: boolean;
   onStyleChange: StyleChangeHandler;
   onStylesChange?: StylesChangeHandler;
+  onStylesChangeByTarget?: StylesByTargetHandler;
+  trackUndoableEdit?: TrackUndoableEdit;
   onExport?: (settings: ExportSettingsValue[]) => void;
   onRenderExportPreview?: () => Promise<Blob>;
   exporting?: boolean;
@@ -1960,6 +1966,7 @@ export function SelectionColorsProperties({
 
 export const EditPanel = memo(function EditPanel({
   designSystem,
+  codeSource,
   selectedElement,
   selectedLayerName,
   textEditingState,
@@ -2003,6 +2010,9 @@ export const EditPanel = memo(function EditPanel({
   readOnly = false,
   onStyleChange: onStyleChangeProp,
   onStylesChange: onStylesChangeProp,
+  onStylesChangeByTarget,
+  trackUndoableEdit,
+  onTokensApplied,
   onExport,
   onRenderExportPreview,
   exporting = false,
@@ -2088,6 +2098,21 @@ export const EditPanel = memo(function EditPanel({
         elementInfo: element,
       })),
     [effectiveSelectedElements],
+  );
+  const inspectorEdit = useMemo(
+    () => ({
+      targets: capturedStyleTargets,
+      commitByTarget: interactionState ? undefined : onStylesChangeByTarget,
+      trackUndoableEdit,
+      onTokensApplied,
+    }),
+    [
+      capturedStyleTargets,
+      interactionState,
+      onStylesChangeByTarget,
+      trackUndoableEdit,
+      onTokensApplied,
+    ],
   );
   const sharedSelectionRotation = useMemo(
     () =>
@@ -2516,7 +2541,7 @@ export const EditPanel = memo(function EditPanel({
     ) : null;
   return (
     <TooltipProvider delay={300} timeout={400}>
-      <DesignColorTokensProvider designId={designId}>
+      <InspectorProviders designId={designId} edit={inspectorEdit}>
         <div
           data-design-inspector-frame
           className={cn(
@@ -2722,6 +2747,10 @@ export const EditPanel = memo(function EditPanel({
 
                   {designSystem && selectedCount <= 1 ? (
                     <DesignSystemSection {...designSystem} />
+                  ) : null}
+
+                  {codeSource && inspectorElement && selectedCount <= 1 ? (
+                    <CodeSection {...codeSource} />
                   ) : null}
 
                   {aiActions ? (
@@ -3188,7 +3217,7 @@ export const EditPanel = memo(function EditPanel({
             </>
           )}
         </div>
-      </DesignColorTokensProvider>
+      </InspectorProviders>
     </TooltipProvider>
   );
 });

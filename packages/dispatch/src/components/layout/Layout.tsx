@@ -812,6 +812,7 @@ function DispatchChatFirstNav({
   onNewChat,
   onOpenApp,
   onRefreshApps,
+  utilityLinks,
 }: {
   brandName: ReactNode;
   brandIcon?: ReactNode;
@@ -829,6 +830,7 @@ function DispatchChatFirstNav({
   onNewChat?: (() => void) | undefined;
   onOpenApp?: ((app: ChatFirstAppItem) => void) | undefined;
   onRefreshApps?: (() => void) | undefined;
+  utilityLinks?: readonly AccountMenuUtilityLink[] | undefined;
 }) {
   const location = useLocation();
   const localPathname = localDispatchPath(location.pathname);
@@ -893,6 +895,7 @@ function DispatchChatFirstNav({
           compact
           reserveSpace
           currentAppId="dispatch"
+          utilityLinks={utilityLinks}
           className="dispatch-side-account"
         />
       }
@@ -940,6 +943,7 @@ export function NavContent({
         onNewChat={onChatFirstNewChat}
         onOpenApp={onChatFirstAppOpen}
         onRefreshApps={onChatFirstAppsRetry}
+        utilityLinks={extensions?.utilityLinks}
       />
     );
   }

@@ -122,4 +122,12 @@
     border-radius: var(--radius-1);
     box-shadow: inset 0 0 0 1px var(--line-subtle);
   }
+  .property-token-search {
+    padding: var(--space-1) var(--space-1) 0;
+  }
+  .property-token-create {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-2) var(--space-2);
+  }
 }
