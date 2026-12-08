@@ -15,6 +15,7 @@ import { usesOrganizationLogoRoute } from "../../shared/organization-logo.js";
 import { recordingSharePath } from "../../shared/recording-link.js";
 import { contentDocReaderRole } from "../lib/content-doc-grant.js";
 import { organizationLogoAbsoluteUrl } from "../lib/organization-logo.js";
+import { isRecordingExpired } from "../lib/recording-page-access.js";
 import {
   absoluteUrl,
   recordingShareEmailExtras,
@@ -78,8 +79,9 @@ registerShareableResource({
   ownerAccessIgnoresOrg: true,
   accessRequests: true,
   availability: {
-    columns: ["trashedAt"],
-    isAvailable: (recording) => !recording.trashedAt,
+    columns: ["trashedAt", "expiresAt"],
+    isAvailable: (recording) =>
+      !recording.trashedAt && !isRecordingExpired(recording.expiresAt),
   },
 });
 registerHostAccessResolver("recording", contentDocReaderRole, {

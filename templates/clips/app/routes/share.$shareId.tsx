@@ -2231,14 +2231,12 @@ function EndState({
   icon,
   title,
   message,
-  error,
   action,
   homeHref,
 }: {
   icon?: ReactNode;
   title: string;
   message: string;
-  error?: string | null;
   action?: ReactNode;
   homeHref: string;
 }) {
@@ -2255,14 +2253,6 @@ function EndState({
       <p className="mb-6 max-w-md text-center text-sm text-muted-foreground">
         {message}
       </p>
-      {error ? (
-        <p
-          className="mb-6 max-w-md text-center text-sm text-destructive"
-          role="alert"
-        >
-          {error}
-        </p>
-      ) : null}
       <div className="flex flex-wrap items-center justify-center gap-2">
         {action}
         <Button asChild variant="ghost" size="sm">

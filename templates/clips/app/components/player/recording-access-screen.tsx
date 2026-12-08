@@ -100,11 +100,13 @@ export function RecordingAccessScreen({
     const restoreClip = async () => {
       try {
         await restore.mutateAsync({ id: recordingId });
-        toast.success(t("trashRoute.restored"));
-        void gate.refetch();
       } catch {
         toast.error(t("trashRoute.restoreFailed"));
+        return;
       }
+      toast.success(t("trashRoute.restored"));
+      await gate.refetch();
+      restore.reset();
     };
     return (
       <ResourceAccessScreen

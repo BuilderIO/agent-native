@@ -11,12 +11,20 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   loaderData: {} as Record<string, unknown>,
-  sessionStatus: "unauthenticated" as "unauthenticated" | "loading",
+  sessionStatus: "unauthenticated" as
+    | "unauthenticated"
+    | "loading"
+    | "authenticated",
+  session: null as null | { email: string },
   recordingRows: [] as Record<string, unknown>[],
   gateStatus: undefined as
     | undefined
     | { state: string; role?: string; canRequest?: boolean },
   gateTargets: [] as string[],
+  onAccessGranted: undefined as undefined | (() => void),
+  gateRefetch: vi.fn(),
+  restoreRecording: vi.fn(),
+  resetRestore: vi.fn(),
 }));
 
 vi.mock("react-router", async (importOriginal) => ({
@@ -27,13 +35,19 @@ vi.mock("react-router", async (importOriginal) => ({
 vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/client/hooks")>()),
   useSession: () => ({
-    session: null,
+    session: mocks.session,
     isLoading: mocks.sessionStatus === "loading",
     status: mocks.sessionStatus,
     error: null,
     retry: () => {},
   }),
-  useActionMutation: () => ({ isPending: false, mutate: vi.fn() }),
+  useActionMutation: () => ({
+    isPending: false,
+    isSuccess: false,
+    mutate: vi.fn(),
+    mutateAsync: mocks.restoreRecording,
+    reset: mocks.resetRestore,
+  }),
 }));
 
 vi.mock("@agent-native/core/client/sharing", async (importOriginal) => ({
@@ -43,13 +57,15 @@ vi.mock("@agent-native/core/client/sharing", async (importOriginal) => ({
   useResourceAccessGate: (options: {
     resourceType: string;
     resourceId: string;
+    onAccessGranted?: () => void;
   }) => {
     mocks.gateTargets.push(`${options.resourceType}:${options.resourceId}`);
+    mocks.onAccessGranted = options.onAccessGranted;
     return {
       status: mocks.gateStatus,
       isLoading: !mocks.gateStatus,
       isError: false,
-      refetch: vi.fn(),
+      refetch: mocks.gateRefetch,
       requestAccess: vi.fn(),
       isRequesting: false,
       requestError: null,
@@ -131,8 +147,13 @@ describe("share page when the public recording read answers Not found", () => {
   beforeEach(() => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     mocks.sessionStatus = "unauthenticated";
+    mocks.session = null;
     mocks.gateStatus = undefined;
     mocks.gateTargets = [];
+    mocks.onAccessGranted = undefined;
+    mocks.gateRefetch.mockReset();
+    mocks.restoreRecording.mockReset();
+    mocks.resetRestore.mockReset();
     fetchMock = vi.fn(
       async () =>
         new Response(JSON.stringify({ error: "Not found" }), {
@@ -166,6 +187,17 @@ describe("share page when the public recording read answers Not found", () => {
         </QueryClientProvider>,
       );
     });
+  }
+
+  function signIn() {
+    mocks.sessionStatus = "authenticated";
+    mocks.session = { email: "viewer@example.com" };
+  }
+
+  function buttonNamed(name: string) {
+    return Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === name,
+    );
   }
 
   function publicRecordingReads() {
@@ -240,6 +272,7 @@ describe("share page when the public recording read answers Not found", () => {
   });
 
   it("offers Request access to a signed-in viewer without access", async () => {
+    signIn();
     mocks.gateStatus = { state: "denied", canRequest: true };
     mocks.loaderData = loaderData({ accessDeniedStatus: 403 });
     render();
@@ -257,9 +290,33 @@ describe("share page when the public recording read answers Not found", () => {
         (button) => button.textContent,
       ),
     ).toContain("agentChat.accessGate.requestAccess");
+    expect(container.textContent).toContain("agentChat.accessGate.signedInAs");
+  });
+
+  it("reads the clip again once access arrives, then says it's unavailable if it still can't load", async () => {
+    signIn();
+    mocks.gateStatus = { state: "denied", canRequest: true };
+    mocks.loaderData = loaderData({ accessDeniedStatus: 403 });
+    render();
+
+    await vi.waitFor(() => expect(publicRecordingReads()).toBe(1));
+    await settle(400);
+
+    mocks.gateStatus = { state: "allowed", role: "viewer" };
+    act(() => mocks.onAccessGranted?.());
+
+    await vi.waitFor(() => expect(publicRecordingReads()).toBe(2));
+    await settle(400);
+
+    expect(pageState()).toMatchObject({
+      heading: "sharePage.clipUnavailable",
+      accessState: null,
+      publicRecordingReads: 2,
+    });
   });
 
   it("offers Restore on a trashed clip to an editor who could open it", async () => {
+    signIn();
     mocks.gateStatus = { state: "trashed", role: "editor" };
     mocks.loaderData = loaderData({});
     render();
@@ -278,7 +335,27 @@ describe("share page when the public recording read answers Not found", () => {
     ).toContain("trashRoute.restore");
   });
 
+  it("restores the clip, checks access again, then clears the restore", async () => {
+    signIn();
+    mocks.gateStatus = { state: "trashed", role: "editor" };
+    mocks.restoreRecording.mockResolvedValue({ status: "restored" });
+    mocks.loaderData = loaderData({});
+    render();
+
+    await vi.waitFor(() => expect(publicRecordingReads()).toBe(1));
+    await settle(400);
+
+    await act(async () => {
+      buttonNamed("trashRoute.restore")?.click();
+    });
+
+    expect(mocks.restoreRecording).toHaveBeenCalledWith({ id: SHARE_ID });
+    expect(mocks.gateRefetch).toHaveBeenCalledTimes(1);
+    expect(mocks.resetRestore).toHaveBeenCalledTimes(1);
+  });
+
   it("tells a viewer who can't restore a trashed clip to ask the owner", async () => {
+    signIn();
     mocks.gateStatus = { state: "trashed", role: "viewer" };
     mocks.loaderData = loaderData({});
     render();

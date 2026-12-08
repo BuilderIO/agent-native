@@ -8,7 +8,7 @@ export function meta() {
   return [{ title: enMessages.recordingRoute.pageTitle }];
 }
 
-export function legacyApprovalRedirectPath(search: URLSearchParams): string {
+function legacyApprovalRedirectPath(search: URLSearchParams): string {
   const recordingId = search.get("recordingId")?.trim();
   return recordingId ? `/r/${encodeURIComponent(recordingId)}` : "/library";
 }
