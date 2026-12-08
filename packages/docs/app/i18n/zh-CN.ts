@@ -599,6 +599,7 @@ const zhCN = {
     },
   },
   templatesPage: {
+    previewBadge: "预览",
     title: "您拥有的开源、代理本机应用程序",
     eyebrow: "从一个可运行的 app 开始，让 agent 继续改进它。",
     body: "你可以自定义一切。",

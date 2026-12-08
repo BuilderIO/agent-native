@@ -251,7 +251,7 @@ const messages = {
     noSpaces: "Reúne los Clips de tu equipo en un solo lugar",
     noSpacesAdminCta:
       "Pide a un administrador de la organización que cree el primer espacio.",
-    desktopCta: "Obtener la app de escritorio",
+    desktopCta: "Aplicación de escritorio de Agent-Native",
     desktopTitle: "Obtén la app de escritorio de Clips.",
     desktopBody:
       "Graba desde la barra de menús, con atajo global y actualizaciones automáticas.",
@@ -1004,36 +1004,10 @@ const messages = {
     saved: "Guardado",
   },
   downloadRoute: {
-    pageTitle: "Descargar Clips Desktop",
-    description:
-      "Graba tu pantalla desde la bandeja del sistema. Aplicación de escritorio con actualización automática para macOS, Windows y Linux.",
-    macSublabel: "Traducido: Universal (Apple Silicon + Intel)",
-    windowsSublabel: "Instalador MSI de 64 bits",
+    pageTitle: "Descargar Agent-Native para escritorio",
     downloadFor: "Descargar para {{platform}}",
-    downloadStarted: "Descarga iniciada",
-    downloadAgain: "¿No funcionó? Intenta descargar de nuevo",
-    alsoFor: "También disponible para {{platform}}",
     backToLibrary: "Volver a la biblioteca",
-    clipsDesktop: "Descargar Clips",
-    stable: "Estable",
-    nightly: "Nightly",
-    allPlatforms: "Todas las plataformas",
-    releaseChannel: "Canal de lanzamiento",
-    switchToNightly: "Cambiar a compilaciones Nightly",
-    switchToStable: "Cambiar a compilaciones estables",
-    retry: "Intentar de nuevo",
-    mountError:
-      "Clips no pudo encontrar su ruta en este espacio de trabajo. Pide al administrador del espacio que revise la configuración de la ruta de la aplicación.",
-    heroDescription:
-      "Una grabadora de barra de menú para pantalla, cámara y pantalla + cámara. Inicio con un clic, burbuja de cámara que se puede arrastrar, enlace para compartir instantáneamente cuando se detiene.",
-    versionReleased: "Versión {{version}} - lanzada {{date}}",
-    version: "Versión {{version}}",
-    manifestError:
-      "No se pudo cargar el manifiesto de lanzamiento. Inténtalo de nuevo.",
-    loadingRelease: "Cargando la última versión...",
     chromeTitle: "Extensión Chrome para registros del navegador",
-    chromeDescription:
-      "Utilice la extensión cuando desee una grabación más una consola redactada y obtenga diagnósticos/XHR desde la pestaña desde la que inicia. La aplicación de escritorio sigue siendo la grabadora diaria más fluida.",
     installChrome: "Instalar la extensión Chrome",
     chromePending: "Chrome Web Store URL pendiente",
   },
@@ -1865,8 +1839,7 @@ const messages = {
       "Captura pestañas del navegador con la extensión de Chrome.",
     chromePendingDescription:
       "Browser logs option is ready, pending the Chrome Web Store URL.",
-    desktopTitle: "Desktop app",
-    desktopDescription: "Graba con atajos globales y audio del sistema.",
+    desktopTitle: "Aplicación de escritorio de Agent-Native",
     openDesktopApp: "Open desktop app",
   },
   editableTitle: {

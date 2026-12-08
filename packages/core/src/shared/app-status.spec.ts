@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { APP_STATUS, getAppStatus } from "./app-status.js";
+import {
+  APP_STATUS,
+  getAppStatus,
+  getWorkspaceAppStatus,
+} from "./app-status.js";
 
 describe("getAppStatus", () => {
   it("defaults unknown and unmapped apps to alpha", () => {
@@ -19,4 +23,20 @@ describe("getAppStatus", () => {
   it("labels Clips as beta", () => {
     expect(getAppStatus("clips")).toBe("beta");
   });
+});
+
+describe("getWorkspaceAppStatus", () => {
+  it.each(["mail", "calendar", "content", "chat", "design", "dispatch"])(
+    "shows no badge for %s",
+    (appId) => expect(getWorkspaceAppStatus(appId)).toBeUndefined(),
+  );
+
+  it("keeps the Clips beta badge", () => {
+    expect(getWorkspaceAppStatus(" CLIPS ")).toBe("beta");
+  });
+
+  it.each(["slides", "analytics", "forms", "plan", "assets", "tasks", "brain"])(
+    "shows Preview for %s",
+    (appId) => expect(getWorkspaceAppStatus(appId)).toBe("preview"),
+  );
 });

@@ -393,13 +393,15 @@ describe("agent-native skills", () => {
           path.join(codexHome, "skills", "rewind", "SKILL.md"),
           "utf-8",
         ),
-      ).toContain("ask permission\n   before opening or downloading anything");
+      ).toContain("an existing standalone Clips Desktop");
       expect(
         fs.readFileSync(
           path.join(codexHome, "skills", "rewind", "SKILL.md"),
           "utf-8",
         ),
-      ).toContain("https://clips.agent-native.com/download");
+      ).toContain(
+        "If the standalone app is absent, report that setup is unavailable",
+      );
       const config = fs.readFileSync(
         path.join(codexHome, "config.toml"),
         "utf-8",
@@ -577,7 +579,7 @@ describe("agent-native skills", () => {
           { baseDir: root },
         ),
       ).rejects.toThrow(
-        /https:\/\/clips\.agent-native\.com\/download.*was not installed or enabled automatically/,
+        /Rewind setup requires an existing standalone Clips Desktop installation/,
       );
 
       expect(
@@ -625,7 +627,7 @@ describe("agent-native skills", () => {
           { baseDir: root, telemetry },
         ),
       ).rejects.toThrow(
-        /https:\/\/clips\.agent-native\.com\/download.*was not installed or enabled automatically/,
+        /Rewind setup requires an existing standalone Clips Desktop installation/,
       );
       await expect(
         runSkills(
@@ -642,7 +644,7 @@ describe("agent-native skills", () => {
           { baseDir: root, telemetry },
         ),
       ).rejects.toThrow(
-        /https:\/\/clips\.agent-native\.com\/download.*was not installed or enabled automatically/,
+        /Rewind setup requires an existing standalone Clips Desktop installation/,
       );
 
       expect(telemetry.track).not.toHaveBeenCalled();

@@ -967,7 +967,7 @@ function explicitlyTargetsRewind(parsed: ParsedSkillsArgs): boolean {
 }
 
 const REWIND_MISSING_STORE_ERROR =
-  "No local Clips Screen Memory store was found. Clips Desktop is required for Rewind. Download and launch the signed app from https://clips.agent-native.com/download, turn Rewind on, then run the setup again. Clips Desktop was not installed or enabled automatically.";
+  "No local Clips Screen Memory store was found. Rewind setup requires an existing standalone Clips Desktop installation. If you already have it, launch it, enable Rewind, then run the setup again.";
 
 function preflightRewindStore(parsed: ParsedSkillsArgs): string | undefined {
   if (parsed.command !== "add" || !explicitlyTargetsRewind(parsed))

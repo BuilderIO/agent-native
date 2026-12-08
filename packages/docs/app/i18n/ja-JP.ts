@@ -612,6 +612,7 @@ const jaJP = {
     },
   },
   templatesPage: {
+    previewBadge: "プレビュー",
     title: "あなたが所有するオープンソースのエージェントネイティブ アプリ",
     eyebrow: "動く app から始め、agent に進化させます。",
     body: "すべてをカスタマイズできます。",

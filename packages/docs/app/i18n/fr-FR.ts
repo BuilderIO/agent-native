@@ -620,6 +620,7 @@ const frFR = {
     },
   },
   templatesPage: {
+    previewBadge: "Aperçu",
     title: "Applications open source natives pour agents que vous possédez",
     eyebrow:
       "Partez d'une app fonctionnelle et laissez l'agent la faire évoluer.",

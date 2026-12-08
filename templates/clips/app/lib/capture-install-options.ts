@@ -1,6 +1,8 @@
 import { appPath } from "@agent-native/core/client/api-path";
 import { useEffect, useState } from "react";
 
+import { desktopDownloadPath } from "./desktop-download";
+
 const DESKTOP_PROMO_DISMISSED_STORAGE_KEY = "clips.desktop-promo.dismissed";
 const DESKTOP_DOWNLOADED_STORAGE_KEY = "clips.desktop-app.downloaded";
 
@@ -70,7 +72,9 @@ export function markDesktopPromoDismissed(): void {
   }
 }
 
-export function attemptOpenDesktopApp(fallbackHref = "/download"): void {
+export function attemptOpenDesktopApp(
+  fallbackHref = desktopDownloadPath,
+): void {
   if (typeof window === "undefined") return;
   const fallbackUrl = appPath(fallbackHref);
 

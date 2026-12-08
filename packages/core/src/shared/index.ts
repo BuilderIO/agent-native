@@ -31,6 +31,7 @@ export {
   APP_STATUS,
   DEFAULT_APP_STATUS,
   getAppStatus,
+  getWorkspaceAppStatus,
   type AppStatus,
 } from "./app-status.js";
 export {
