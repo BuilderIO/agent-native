@@ -40,17 +40,19 @@ export function CodeViewButton({ designId }: { designId: string }) {
   );
 }
 
-function CodeViewDialog({
+export function CodeViewDialog({
   designId,
   open,
   onOpenChange,
+  initialPath,
 }: {
   designId: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  initialPath?: string;
 }) {
   const t = useT();
-  const [path, setPath] = useState<string | undefined>();
+  const [path, setPath] = useState<string | undefined>(initialPath);
   const { data, error } = useActionQuery<CodeViewResult>(
     "read-builder-code",
     { designId, path },

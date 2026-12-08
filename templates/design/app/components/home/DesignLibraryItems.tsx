@@ -2,6 +2,7 @@ import type { ComponentProps } from "react";
 
 import type { DesignLibraryView } from "@/lib/design-library-prefs";
 
+import { type DesignFileActions, useDesignFileMenu } from "./DesignFileMenu";
 import {
   DesignRecentGrid,
   type DesignRecentGridItem,
@@ -17,12 +18,17 @@ type Items = DesignRecentGridItem & DesignRecentTableItem;
 
 export function DesignLibraryItems<T extends Items>({
   view,
+  actions,
   ...props
-}: { view: DesignLibraryView } & ComponentProps<typeof DesignRecentTable<T>>) {
+}: { view: DesignLibraryView; actions: DesignFileActions } & Omit<
+  ComponentProps<typeof DesignRecentTable<T>>,
+  "renderMenu" | "onItemKeyDown"
+>) {
+  const menu = useDesignFileMenu(props.onOpen, actions);
   return view === "list" ? (
-    <DesignRecentTable {...props} />
+    <DesignRecentTable {...props} {...menu} />
   ) : (
-    <DesignRecentGrid {...props} />
+    <DesignRecentGrid {...props} {...menu} />
   );
 }
 

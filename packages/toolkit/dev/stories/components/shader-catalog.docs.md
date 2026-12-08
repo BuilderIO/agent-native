@@ -8,15 +8,22 @@ import {
   ShaderCatalogItem,
   ShaderCatalogSection,
 } from "@agent-native/toolkit/ui/base-ui/shader-catalog";
+import { useState } from "react";
 
-<ShaderCatalog query={query} onQueryChange={setQuery}>
-  <ShaderCatalogSection heading="Presets">
-    <ShaderCatalogItem
-      name="Nebula"
-      previewBackground={gradient}
-      selected
-      onClick={pick}
-    />
-  </ShaderCatalogSection>
-</ShaderCatalog>;
+export function ShaderCatalogExample({ pick }: { pick: () => void }) {
+  const [query, setQuery] = useState("");
+  const gradient = "linear-gradient(45deg,var(--accent-9),var(--accent-4))";
+  return (
+    <ShaderCatalog query={query} onQueryChange={setQuery}>
+      <ShaderCatalogSection heading="Presets">
+        <ShaderCatalogItem
+          name="Nebula"
+          previewBackground={gradient}
+          selected
+          onClick={pick}
+        />
+      </ShaderCatalogSection>
+    </ShaderCatalog>
+  );
+}
 ```

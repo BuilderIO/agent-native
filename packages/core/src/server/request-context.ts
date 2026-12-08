@@ -164,6 +164,24 @@ export interface RequestRunContext {
   excludedActionNames?: readonly string[];
 }
 
+export interface AnStudioOwner {
+  email: string;
+  orgId: string | null;
+}
+
+export interface AnStudioKey {
+  privateKey: string;
+  spaceId: string;
+  builderUserId: string;
+}
+
+export interface AnStudioRequestContext {
+  owner: AnStudioOwner;
+  anUserId: string;
+  /** Replaced in place when Builder refuses the key as inactive. */
+  key: AnStudioKey;
+}
+
 export interface RequestContext {
   /** Set by the action HTTP boundary after cookie-session and UI-capability proof. */
   provenUiRequest?: boolean;
@@ -197,9 +215,11 @@ export interface RequestContext {
   identitySessionToken?: string;
   /** Signed MCP credential issue time, used to revoke derived widget grants. */
   mcpCredentialIssuedAtMs?: number | null;
+  /** OAuth scopes of the MCP caller, preserved for forwarded Dispatch actions. */
+  mcpOAuthScopes?: string[] | null;
   authUserId?: string;
-  /** The AN user a service-account Fusion call is made for; sent as `x-agent-native-user-id`. */
-  anStudioUserId?: string;
+  /** The design owner whose Studio key every Builder call in this context uses. */
+  anStudio?: AnStudioRequestContext;
   agentRunAnonymous?: boolean;
   userName?: string;
   orgId?: string;

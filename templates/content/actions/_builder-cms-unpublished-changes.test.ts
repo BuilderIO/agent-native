@@ -571,6 +571,40 @@ describe("Builder unpublished changes", () => {
     });
   });
 
+  it("starts a new record once Builder has published the saves it holds", () => {
+    const existing = withBuilderCmsUnpublishedChanges(
+      { published: "published" },
+      {
+        liveValues: { "data.blurb": "Live blurb" },
+        liveLastUpdated: 1000,
+        liveBodyLastUpdated: 1000,
+      },
+    );
+    const write = (lastUpdated: number) =>
+      builderCmsUnpublishedChangesAfterWrite({
+        existing,
+        effect: "autosave",
+        writtenFieldKeys: ["data.title"],
+        wroteBody: false,
+        live: {
+          values: { "data.title": "Live title" },
+          blocksHash: null,
+          hasAutosaves: false,
+          lastUpdated,
+        },
+      });
+
+    expect(write(2000)).toEqual({
+      liveValues: { "data.title": "Live title" },
+      liveLastUpdated: 2000,
+    });
+    expect(write(1000)).toEqual({
+      liveValues: { "data.blurb": "Live blurb", "data.title": "Live title" },
+      liveLastUpdated: 1000,
+      liveBodyLastUpdated: 1000,
+    });
+  });
+
   it("keeps a second save after Builder published the first", () => {
     const afterSecondSave = withBuilderCmsUnpublishedChanges(
       { published: "published", "data.title": "Second save" },

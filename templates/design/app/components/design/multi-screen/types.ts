@@ -172,6 +172,7 @@ export interface ScreenContentRenderOptions {
   onBootStart?: () => void;
   onBootReady?: () => void;
   onRuntimeReload?: () => void;
+  onReviewPanToReveal?: (overflow: { x: number; y: number }) => void;
   cacheKey?: string | number | null;
 }
 

@@ -61,10 +61,10 @@ export function parseEmbedBody(body: string): Partial<IframeEmbedProps> {
 function BlockedEmbed({ reason, src }: { reason: string; src?: string }) {
   const t = useT();
   return (
-    <div className="my-2 rounded-lg border border-border bg-muted/40 px-3 py-2 text-xs text-muted-foreground flex items-start gap-2">
+    <div className="my-2 rounded-lg border border-line bg-fill-neutral/40 px-3 py-2 text-xs text-fg-muted flex items-start gap-2">
       <IconAlertTriangle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
       <div className="min-w-0">
-        <div className="font-medium text-foreground">
+        <div className="font-medium text-fg">
           {t("agentChat.iframeEmbed.blocked")}
         </div>
         <div className="mt-0.5">{reason}</div>
@@ -119,16 +119,16 @@ export function IframeEmbed({ src, aspect, title, height }: IframeEmbedProps) {
     : { paddingBottom };
 
   return (
-    <div className="my-2 w-full overflow-hidden rounded-lg border border-border bg-background/60">
-      <div className="flex min-h-8 items-center gap-2 border-b border-border bg-muted/30 px-3 py-1.5">
+    <div className="my-2 w-full overflow-hidden rounded-lg border border-line bg-surface-canvas/60">
+      <div className="flex min-h-8 items-center gap-2 border-b border-line bg-fill-neutral/30 px-3 py-1.5">
         <span
-          className="min-w-0 flex-1 truncate text-xs font-medium text-foreground"
+          className="min-w-0 flex-1 truncate text-xs font-medium text-fg"
           title={displayTitle}
         >
           {displayTitle}
         </span>
       </div>
-      <div className="relative w-full bg-muted/20" style={style}>
+      <div className="relative w-full bg-fill-neutral/20" style={style}>
         {!loaded && <Skeleton className="absolute inset-0 rounded-none" />}
         <iframe
           ref={iframeRef}

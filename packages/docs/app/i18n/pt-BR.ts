@@ -618,6 +618,7 @@ const ptBR = {
     },
   },
   templatesPage: {
+    previewBadge: "Prévia",
     title: "Aplicativos de código aberto e nativos do agente que você possui",
     eyebrow: "Comece com uma app funcional e deixe o agente evoluí-la.",
     body: "Você pode personalizar tudo.",

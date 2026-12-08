@@ -1,14 +1,16 @@
 import { IconDots, IconPinned, IconSearch } from "@tabler/icons-react";
 import React, { useMemo, useRef, useState } from "react";
 
-import { Skeleton, Tooltip } from "../design-system/components.js";
+import { Tooltip } from "../design-system/agentkit-base-ui.js";
+import { Input, InputSlot } from "../ui/base-ui/input.js";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "../ui/dropdown-menu.js";
+  Menu,
+  MenuPopup,
+  MenuItem,
+  MenuSeparator,
+  MenuTrigger,
+} from "../ui/base-ui/menu.js";
+import { Skeleton } from "../ui/base-ui/skeleton.js";
 import { cn } from "../utils.js";
 
 /** How the viewer got access to a chat; the app supplies the translated copy. */
@@ -216,16 +218,22 @@ export function ChatHistoryList({
     >
       {onSearchChange && (
         <div className="an-chat-history__search">
-          <IconSearch size={13} className="an-chat-history__search-icon" />
-          <input
+          <Input
+            size="sm"
+            variant="ghost"
+            className="w-full"
             ref={searchInputRef}
             type="text"
             value={searchValue ?? ""}
-            onChange={(event) => onSearchChange(event.target.value)}
+            onValueChange={(value) => onSearchChange(value)}
             placeholder={searchPlaceholder}
             aria-label={searchPlaceholder}
-            className="an-chat-history__search-input"
-          />
+            render={<input className="an-chat-history__search-input" />}
+          >
+            <InputSlot side="left">
+              <IconSearch aria-hidden="true" />
+            </InputSlot>
+          </Input>
         </div>
       )}
       <div className={cn("an-chat-history__list", listClassName)}>
@@ -316,7 +324,7 @@ function ChatHistorySkeletonRows({ testId }: { testId?: string }) {
     >
       {SKELETON_TITLE_WIDTHS.map((width) => (
         <div key={width} className="an-chat-history__skeleton-row">
-          <Skeleton shape="line" width={width} height={12} />
+          <Skeleton style={{ width, height: 12 }} />
         </div>
       ))}
     </div>
@@ -328,19 +336,30 @@ function ChatHistorySkeletonRows({ testId }: { testId?: string }) {
  * `renderAdditionalRowActions` so app actions join the keyboard order.
  */
 export const ChatHistoryMenuItem = React.forwardRef<
-  React.ElementRef<typeof DropdownMenuItem>,
-  React.ComponentPropsWithoutRef<typeof DropdownMenuItem> & {
+  React.ElementRef<typeof MenuItem>,
+  Omit<
+    React.ComponentPropsWithoutRef<typeof MenuItem>,
+    "onSelect" | "className"
+  > & {
+    className?: string;
+    onSelect?: (event: Event) => void;
     tone?: "destructive" | "default";
   }
->(function ChatHistoryMenuItem({ className, tone = "default", ...props }, ref) {
+>(function ChatHistoryMenuItem(
+  { className, tone = "default", onSelect, onClick, ...props },
+  ref,
+) {
   return (
-    <DropdownMenuItem
+    <MenuItem
       ref={ref}
-      className={cn(
-        "an-chat-history-row__menu-item",
-        tone === "destructive" && "an-chat-history-row__menu-item--danger",
-        className,
-      )}
+      {...(tone === "destructive" ? { color: "danger" as const } : {})}
+      onClick={(event) => {
+        onClick?.(event);
+        if (event.defaultPrevented) return;
+        onSelect?.(event.nativeEvent);
+        if (event.nativeEvent.defaultPrevented) event.preventBaseUIHandler();
+      }}
+      className={cn("an-chat-history-row__menu-item", className)}
       {...props}
     />
   );
@@ -495,12 +514,14 @@ const ChatHistoryRow = React.memo(function ChatHistoryRow({
     >
       {isRenaming ? (
         <div className="an-chat-history-row__rename">
-          <input
+          <Input
+            size="sm"
+            className="w-full"
             ref={renameInputRef}
-            className="an-chat-history-row__rename-input"
+            render={<input className="an-chat-history-row__rename-input" />}
             value={draftTitle}
             maxLength={renameMaxLength}
-            onChange={(event) => setDraftTitle(event.target.value)}
+            onValueChange={setDraftTitle}
             onKeyDown={handleRenameKeyDown}
             onBlur={commitRename}
             autoFocus
@@ -556,36 +577,34 @@ const ChatHistoryRow = React.memo(function ChatHistoryRow({
       )}
 
       {!isRenaming && hasMenu && (
-        <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
+        <Menu open={menuOpen} onOpenChange={setMenuOpen}>
           <div className="an-chat-history-row__menu">
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                className={cn(
-                  "an-chat-history-row__menu-trigger",
-                  item.pinned && "an-chat-history-row__menu-trigger--pinned",
-                )}
-                aria-label={optionsLabel}
-              >
-                {item.pinned ? (
-                  <IconPinned size={16} strokeWidth={1.8} aria-hidden="true" />
-                ) : (
-                  <IconDots size={16} strokeWidth={1.8} aria-hidden="true" />
-                )}
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
+            <MenuTrigger
+              type="button"
+              className={cn(
+                "an-chat-history-row__menu-trigger",
+                item.pinned && "an-chat-history-row__menu-trigger--pinned",
+              )}
+              aria-label={optionsLabel}
+            >
+              {item.pinned ? (
+                <IconPinned size={16} strokeWidth={1.8} aria-hidden="true" />
+              ) : (
+                <IconDots size={16} strokeWidth={1.8} aria-hidden="true" />
+              )}
+            </MenuTrigger>
+            <MenuPopup
               className="an-chat-history-row__menu-content"
               align="end"
               collisionPadding={8}
               side="bottom"
               sideOffset={4}
-              onCloseAutoFocus={(event) => {
+              finalFocus={() => {
                 // Rename swaps the trigger for an input; returning focus to
                 // the trigger would blur the input and commit an empty edit.
-                if (!renamePendingRef.current) return;
+                if (!renamePendingRef.current) return true;
                 renamePendingRef.current = false;
-                event.preventDefault();
+                return false;
               }}
             >
               {hasOwner && (
@@ -626,7 +645,7 @@ const ChatHistoryRow = React.memo(function ChatHistoryRow({
                   {renderAdditionalRowActions?.(item, () => setMenuOpen(false))}
                   {hideable && (
                     <>
-                      <DropdownMenuSeparator className="an-chat-history-row__menu-separator" />
+                      <MenuSeparator />
                       <ChatHistoryMenuItem onSelect={() => onHide?.(item.id)}>
                         {labels.hide}
                       </ChatHistoryMenuItem>
@@ -634,9 +653,7 @@ const ChatHistoryRow = React.memo(function ChatHistoryRow({
                   )}
                   {editable && onDelete && (
                     <>
-                      {hasPrecedingMenuItems && (
-                        <DropdownMenuSeparator className="an-chat-history-row__menu-separator" />
-                      )}
+                      {hasPrecedingMenuItems && <MenuSeparator />}
                       <ChatHistoryMenuItem
                         tone={
                           deleteAction === "delete" ? "destructive" : "default"
@@ -649,9 +666,9 @@ const ChatHistoryRow = React.memo(function ChatHistoryRow({
                   )}
                 </>
               )}
-            </DropdownMenuContent>
+            </MenuPopup>
           </div>
-        </DropdownMenu>
+        </Menu>
       )}
     </div>
   );

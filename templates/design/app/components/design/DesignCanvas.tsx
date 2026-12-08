@@ -128,6 +128,7 @@ import type {
 import { isTrustedCanvasBridgeMessage } from "./bridge-security";
 import { hydrateInitialSourceTokens } from "./bridge/source-token-hydration";
 import { isCanvasOverlayInteractionTarget } from "./canvas-interactions/review-overlay-interaction";
+import { animateReviewReveal } from "./canvas-interactions/review-reveal";
 import { ANIMATION_PAUSE_BRIDGE_SCRIPT } from "./design-canvas/animation-pause";
 import {
   canvasImageBootstrapMarkup,
@@ -988,6 +989,7 @@ interface DesignCanvasProps {
   reviewTargetId?: string | null;
   reviewBoardGeometry?: ReviewBoardGeometry | null;
   onReviewFocusBoardPoint?: (point: ReviewAnchorWorldPoint) => boolean | void;
+  onReviewPanToReveal?: (overflow: { x: number; y: number }) => void;
   reviewCurrentUserEmail?: string | null;
   reviewFocusRequest?: ReviewFocusRequest | null;
   onReviewActiveThreadChange?: ReviewActiveThreadReporter;
@@ -1453,6 +1455,14 @@ function readIframeScrollOffset(iframe: HTMLIFrameElement | null | undefined): {
 const INSPECTOR_POPUP_SELECTOR =
   '[role="menu"], [role="listbox"], [role="dialog"], [data-slot="popover-content"]';
 
+function enterPicksFromOpenList(input: HTMLInputElement): boolean {
+  if (input.getAttribute("role") !== "combobox") return false;
+  if (input.getAttribute("aria-expanded") !== "true") return false;
+  const activeId = input.getAttribute("aria-activedescendant");
+  const active = activeId ? input.ownerDocument.getElementById(activeId) : null;
+  return active?.getAttribute("data-property-token-option") !== "use";
+}
+
 type VisualEditSharedSnapshot = {
   designId: string;
   fileId: string;
@@ -1653,6 +1663,7 @@ export function DesignCanvas({
   reviewTargetId,
   reviewBoardGeometry,
   onReviewFocusBoardPoint,
+  onReviewPanToReveal,
   reviewCurrentUserEmail,
   reviewFocusRequest,
   onReviewActiveThreadChange,
@@ -1793,6 +1804,31 @@ export function DesignCanvas({
     null,
   );
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const reviewRevealCancelRef = useRef<(() => void) | null>(null);
+  const scrollReviewToReveal = useCallback(
+    (overflow: { x: number; y: number }) => {
+      const scroll = scrollContainerRef.current;
+      if (!scroll) return;
+      reviewRevealCancelRef.current?.();
+      reviewRevealCancelRef.current = animateReviewReveal(
+        scroll,
+        () => ({ x: scroll.scrollLeft, y: scroll.scrollTop }),
+        (next) => {
+          scroll.scrollLeft = next.x;
+          scroll.scrollTop = next.y;
+        },
+        {
+          x: scroll.scrollLeft + overflow.x,
+          y: scroll.scrollTop + overflow.y,
+        },
+        () => {
+          reviewRevealCancelRef.current = null;
+        },
+      );
+    },
+    [],
+  );
+  useEffect(() => () => reviewRevealCancelRef.current?.(), []);
   const focusScrollSurfaceRef = useRef<
     | ((fromIframeLoad?: boolean, iframeReportedFocusSafe?: boolean) => void)
     | null
@@ -2262,8 +2298,9 @@ export function DesignCanvas({
         target.readOnly ||
         !isInspectorTarget(target) ||
         target.closest(
-          '[role="menu"], [role="listbox"], [role="combobox"][aria-expanded="true"], [role="dialog"], [data-slot="popover-content"]',
-        )
+          '[role="menu"], [role="listbox"], [role="dialog"], [data-slot="popover-content"]',
+        ) ||
+        enterPicksFromOpenList(target)
       ) {
         return;
       }
@@ -8596,6 +8633,7 @@ export function DesignCanvas({
         screenId={screenId}
         boardGeometry={reviewBoardGeometry}
         onFocusBoardPoint={onReviewFocusBoardPoint}
+        onPanToReveal={onReviewPanToReveal ?? scrollReviewToReveal}
         canPost={reviewCanPost}
         canResolve={reviewCanResolve}
         recordSourceAnchors={reportRouteInInteract}

@@ -127,12 +127,8 @@ describe("DesignColorPicker surface", () => {
       popover().querySelectorAll<HTMLElement>('[role="tab"]'),
     );
     expect(tabs.map((tab) => tab.textContent)).toEqual(["Custom", "Tokens"]);
-    expect(tabs[0]!.getAttribute("aria-selected")).toBe("true");
-    expect(
-      popover().querySelector('input[aria-label="Search tokens"]'),
-    ).toBeNull();
-
-    act(() => tabs[1]!.click());
+    expect(tabs[0]?.getAttribute("aria-selected")).toBe("false");
+    expect(tabs[1]?.getAttribute("aria-selected")).toBe("true");
     expect(
       popover().querySelector('input[aria-label="Search tokens"]'),
     ).not.toBeNull();

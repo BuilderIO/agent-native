@@ -1,6 +1,6 @@
 {
   "name": "@agent-native/design-system-react",
-  "version": "0.237.2",
+  "version": "0.238.0",
   "description": "Composable Base UI controls, inspectors and editor interactions for React.",
   "license": "MIT",
   "repository": {
@@ -8,9 +8,14 @@
     "url": "https://github.com/BuilderIO/agent-native",
     "directory": "packages/design-system-react"
   },
+  "bin": {
+    "an-design": "./dist/cli.js"
+  },
   "files": [
     "dist",
-    "examples"
+    "examples",
+    "skills",
+    "recipes"
   ],
   "type": "module",
   "sideEffects": false,
@@ -259,6 +264,11 @@
       "types": "./dist/ui/base-ui/loading-screen.d.ts",
       "default": "./dist/ui/base-ui/loading-screen.js"
     },
+    "./discovery": {
+      "types": "./dist/discovery.d.ts",
+      "default": "./dist/discovery.js"
+    },
+    "./skills/agent-native-design-system/SKILL.md": "./skills/agent-native-design-system/SKILL.md",
     "./manifest.json": "./dist/manifest.json",
     "./menu": {
       "types": "./dist/ui/base-ui/menu.d.ts",
@@ -432,16 +442,22 @@
     "./visually-hidden": {
       "types": "./dist/ui/base-ui/visually-hidden.d.ts",
       "default": "./dist/ui/base-ui/visually-hidden.js"
-    }
+    },
+    "./components/*.md": "./dist/components/*.md",
+    "./references.json": "./dist/references.json",
+    "./llms.txt": "./dist/llms.txt",
+    "./llms-full.txt": "./dist/llms-full.txt",
+    "./audit.js": "./dist/audit.js"
   },
   "publishConfig": {
     "access": "public",
     "provenance": true
   },
   "scripts": {
+    "benchmark": "node benchmark/run.ts",
     "build": "node scripts/build.ts",
     "typecheck": "node scripts/build.ts && tsc --noEmit",
-    "test": "node scripts/build.ts && tsc --noEmit && node scripts/check-consumer.ts"
+    "test": "node scripts/build.ts && tsc --noEmit && tsc --noEmit -p tsconfig.examples.json && node scripts/check-consumer.ts && node benchmark/run.ts --check && node --test tools/*.test.ts benchmark/submission.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -450,6 +466,7 @@
   },
   "devDependencies": {
     "@agent-native/design-system": "workspace:^",
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@types/node": "^24.2.1",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
@@ -458,8 +475,18 @@
     "typescript": "6.0.3"
   },
   "peerDependencies": {
-    "@agent-native/design-system": "workspace:^",
+    "@agent-native/design-system": ">=0.237.2-0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "typescript": ">=5.6 <7"
+  },
+  "peerDependenciesMeta": {
+    "typescript": {
+      "optional": true
+    },
+    "@modelcontextprotocol/sdk": {
+      "optional": true
+    }
   }
 }

@@ -25,7 +25,7 @@
 @import "./blocks.css";
 @import "./chat-history-list.css";
 @import "./tokens/agent-kit.css";
-@import "../agentkit/react/styles.css";
+@import "../agentkit/react/chat.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -98,7 +98,8 @@
 }
 
 .agent-sidebar-panel[data-agent-sidebar-layout="desktop"] {
-  border-inline-start: 1px solid hsl(var(--border) / 0.72);
+  border-inline-start: 1px solid
+    color-mix(in srgb, var(--line-default) 72%, transparent);
 }
 
 /* The panel holds its own floor, so a host layout yields space instead of
@@ -112,7 +113,8 @@
 }
 
 .agent-sidebar-panel .agent-sidebar-chat-header {
-  border-bottom: 1px solid hsl(var(--border) / 0.72);
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--line-default) 72%, transparent);
   background: var(--agent-kit-nav-surface);
 }
 
@@ -138,35 +140,8 @@
   display: none;
 }
 
-/* Close buttons sit in space every tab reserves, so showing one never
-   changes a tab's width. Only tabs inside a group can reveal them on hover. */
-.agent-tab-group .agent-tab-close {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.agent-tab-group:hover .agent-tab-close,
-.agent-tab-group[data-active] .agent-tab-close,
-.agent-tab-group .agent-tab-close:focus-visible {
+[data-agent-message-queue-handle="true"]:not(:disabled) {
   opacity: 1;
-  pointer-events: auto;
-}
-
-[data-agentkit-controls="base-ui"] .agent-tab-group .agent-tab-close {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-[data-agentkit-controls="base-ui"]
-  [data-agent-message-queue-handle="true"]:not(:disabled) {
-  opacity: 1;
-}
-
-@media (hover: none) {
-  .agent-tab-group .agent-tab-close {
-    opacity: 1;
-    pointer-events: auto;
-  }
 }
 
 /* Fullscreen centers the message stream and composer in the conversation
@@ -246,15 +221,19 @@
 }
 
 .agent-sidebar-panel .agent-tab:not(.bg-accent):hover {
-  background: hsl(var(--muted) / 0.65) !important;
-  color: hsl(var(--foreground));
+  background: color-mix(
+    in srgb,
+    var(--fill-neutral) 65%,
+    transparent
+  ) !important;
+  color: var(--fg-default);
 }
 
 .agent-sidebar-panel .agent-tab.bg-accent {
-  border-color: hsl(var(--border));
+  border-color: var(--line-default);
   background: var(--agent-kit-raised-surface) !important;
   box-shadow: var(--agent-kit-control-elevation);
-  color: hsl(var(--foreground));
+  color: var(--fg-default);
 }
 
 .agent-sidebar-panel .agent-chat-scroll {
@@ -270,7 +249,7 @@
 .agent-sidebar-panel .agent-empty-state > svg {
   align-self: center;
   margin-bottom: 0.25rem;
-  color: hsl(var(--muted-foreground) / 0.46);
+  color: color-mix(in srgb, var(--fg-muted) 46%, transparent);
 }
 
 .agent-sidebar-panel .agent-composer-area:not(.agent-composer-area--hero) {
@@ -280,14 +259,7 @@
 }
 
 .agent-sidebar-panel .agent-composer-root:not(.agent-composer-root--hero) {
-  border-color: hsl(var(--border) / 0.9);
-  background: var(--agent-kit-raised-surface);
-  box-shadow: var(--agent-kit-composer-elevation);
-}
-
-.agent-sidebar-panel
-  .agent-composer-root:not(.agent-composer-root--hero):focus-within {
-  border-color: var(--agent-kit-composer-focus-border-color);
+  --composer-surface: var(--agent-kit-raised-surface);
 }
 
 .agent-sidebar-panel .agent-composer-stack {
@@ -405,7 +377,7 @@
     > .agent-layout-left-drawer {
     order: 2;
     border-inline-end: 0 !important;
-    border-inline-start: 1px solid hsl(var(--sidebar-border)) !important;
+    border-inline-start: 1px solid var(--line-default) !important;
   }
 
   /* The moved drawer collapses toward the inline end, so its left-drawer icons turn around,
@@ -648,7 +620,7 @@
 
   --color-destructive: hsl(var(--destructive));
   --color-destructive-foreground: hsl(var(--destructive-foreground));
-  --color-agent-kit-positive: hsl(var(--agent-kit-positive));
+  --color-agent-kit-positive: var(--status-success-fg);
 
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
@@ -779,7 +751,7 @@
 }
 
 .agent-kit-tone-positive {
-  color: hsl(var(--agent-kit-positive));
+  color: var(--status-success-fg);
 }
 
 .agent-kit-composer-adjacent-width {
@@ -1168,45 +1140,23 @@
   }
 }
 
-/* Composer geometry and surface defaults share AgentKit's components layer:
-   the AgentKit sheet's more specific composer rules still win, and a host's
-   rootClassName utilities win over both. */
 @layer components {
   .agent-composer-root {
     container-type: inline-size;
     container-name: agent-composer;
-    border-color: var(--color-input);
-    border-radius: var(--radius-lg);
-    background: color-mix(
-      in srgb,
-      var(--agent-kit-subtle-surface) 45%,
-      var(--agent-kit-recessed-surface)
-    );
+    --composer-line: var(--agent-kit-composer-border-color);
+    --composer-focus-line: var(--agent-kit-composer-focus-border-color);
+    --composer-surface: var(--agent-kit-composer-surface);
+    --composer-shadow: var(--agent-kit-composer-elevation);
   }
 
   .agent-composer-root--hero {
     min-height: var(--agent-kit-composer-min-height);
-    border-radius: var(
+    --composer-radius: var(
       --agentkit-composer-radius,
       var(--agent-kit-composer-radius)
     );
   }
-}
-
-/* Unlayered on purpose: hosts such as Dispatch pass bg-card on the root, and
-   the hero surface tokens must still win over it. */
-.agent-composer-root--hero {
-  border-color: var(--agent-kit-composer-border-color);
-  background: var(
-    --agent-kit-composer-surface,
-    var(--agent-kit-raised-surface)
-  );
-  box-shadow: var(--agent-kit-composer-elevation);
-}
-
-.agent-composer-root--hero:focus-within {
-  border-color: var(--agent-kit-composer-focus-border-color);
-  box-shadow: var(--agent-kit-composer-elevation);
 }
 .guided-question-flow {
   container-type: inline-size;
@@ -1307,8 +1257,8 @@
   border-bottom-right-radius: 0;
   background: color-mix(
     in srgb,
-    hsl(var(--card)) 97%,
-    hsl(var(--foreground)) 3%
+    var(--surface-raised) 97%,
+    var(--fg-default) 3%
   );
   box-shadow: none;
 }
@@ -1344,8 +1294,8 @@
   border-bottom-right-radius: 0;
   background: color-mix(
     in srgb,
-    hsl(var(--card)) 97%,
-    hsl(var(--foreground)) 3%
+    var(--surface-raised) 97%,
+    var(--fg-default) 3%
   );
   box-shadow: none;
 }
@@ -1388,7 +1338,7 @@
 
 .agentkit-home-intro h1 {
   margin: 0;
-  color: hsl(var(--foreground));
+  color: var(--fg-default);
   font-size: clamp(1.75rem, 4vw, 2.5rem);
   font-weight: 600;
   letter-spacing: 0;
@@ -1398,7 +1348,7 @@
 .agentkit-home-intro p {
   max-width: 48rem;
   margin: 0 auto;
-  color: hsl(var(--muted-foreground));
+  color: var(--fg-muted);
   font-size: 0.9375rem;
   line-height: 1.5;
 }
@@ -1422,7 +1372,7 @@
 .agent-composer-area--attached-above .agent-composer-root {
   position: relative;
   z-index: 3;
-  background: var(--agent-kit-raised-surface);
+  --composer-surface: var(--agent-kit-raised-surface);
 }
 
 /* Notices render above the composer box, where the setup card's tucked lower
@@ -1549,7 +1499,7 @@
 .agent-composer-model-effort {
   color: var(
     --agentkit-text-muted-strong,
-    color-mix(in srgb, hsl(var(--muted-foreground)) 80%, hsl(var(--foreground)))
+    color-mix(in srgb, var(--fg-muted) 80%, var(--fg-default))
   );
 }
 
@@ -1605,7 +1555,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 1.125rem;
-  color: hsl(var(--muted-foreground));
+  color: var(--fg-muted);
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.125rem;
@@ -1641,11 +1591,11 @@
       color: transparent;
       background: linear-gradient(
         90deg,
-        hsl(var(--muted-foreground) / 0.7) 0%,
-        hsl(var(--muted-foreground) / 0.7) 36%,
-        hsl(var(--foreground) / 0.95) 50%,
-        hsl(var(--muted-foreground) / 0.78) 64%,
-        hsl(var(--muted-foreground) / 0.7) 100%
+        color-mix(in srgb, var(--fg-muted) 70%, transparent) 0%,
+        color-mix(in srgb, var(--fg-muted) 70%, transparent) 36%,
+        color-mix(in srgb, var(--fg-default) 95%, transparent) 50%,
+        color-mix(in srgb, var(--fg-muted) 78%, transparent) 64%,
+        color-mix(in srgb, var(--fg-muted) 70%, transparent) 100%
       );
       background-size: 14rem 100%;
       background-position: 0 0;

@@ -50,6 +50,41 @@
     box-shadow: inset 0 -1px 0 0 var(--line-subtle);
   }
 
+  @supports (animation-timeline: scroll(self x)) {
+    :is(.tabs-list, .tab-nav-list):not([data-orientation="vertical"]) {
+      --_fade: var(--space-5);
+      animation: tabs-scroll-edges auto linear both;
+      animation-timeline: scroll(self x);
+    }
+
+    @keyframes tabs-scroll-edges {
+      0% {
+        mask-image: linear-gradient(
+          to left,
+          transparent,
+          currentColor var(--_fade)
+        );
+      }
+      1%,
+      99% {
+        mask-image: linear-gradient(
+          to right,
+          transparent,
+          currentColor var(--_fade),
+          currentColor calc(100% - var(--_fade)),
+          transparent
+        );
+      }
+      100% {
+        mask-image: linear-gradient(
+          to right,
+          transparent,
+          currentColor var(--_fade)
+        );
+      }
+    }
+  }
+
   :is(.tabs-list, .tab-nav-list)::-webkit-scrollbar {
     display: none;
   }

@@ -1238,7 +1238,7 @@ test.describe("compact project title menu", () => {
       await page.getByRole("menuitem", { name: "File", exact: true }).focus();
       await page.keyboard.press("ArrowRight");
       const trash = page.getByRole("menuitem", {
-        name: "Move to trash",
+        name: "Move to trash…",
         exact: true,
       });
       await expect(trash).toBeVisible();

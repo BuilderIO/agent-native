@@ -815,11 +815,15 @@ vi.mock("./chat/run-recovery.js", async (importOriginal) => {
     await importOriginal<typeof import("./chat/run-recovery.js")>();
   return {
     ...actual,
-    RunErrorRecoveryCard: (props: unknown) => {
+    RunErrorRecoveryCard: (
+      props: React.ComponentProps<typeof actual.RunErrorRecoveryCard>,
+    ) => {
       chatMocks.failureProps = props;
       chatMocks.failurePropsHistory.push(props);
       return React.createElement("div", {
         "data-testid": "run-error-recovery-card",
+        "data-run-id": props.info.runId,
+        "data-compact": props.compact,
       });
     },
     BuilderSetupCard: (props: unknown) => {
@@ -5494,7 +5498,7 @@ describe("AgentKitAssistantChat host behavior", () => {
       "Ask about revenue, signups, or churn for any range.",
     );
     expect(hint?.className).toContain("text-sm");
-    expect(hint?.className).toContain("text-muted-foreground");
+    expect(hint?.className).toContain("text-fg-muted");
   });
 
   it("forwards transcript layout options to the shared chat component", async () => {
@@ -5560,6 +5564,15 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(
       composer.querySelector('[data-testid="composer-context-banner-slot"]'),
     ).not.toBeNull();
+  });
+
+  it("hands the host's header row to the composer only when one is passed", async () => {
+    const header = <div data-testid="host-composer-header">3 changes</div>;
+    await mount(baseProps({ composerHeaderSlot: header }));
+    expect(chatMocks.composerProps.headerSlot).toBe(header);
+
+    await mount(baseProps());
+    expect(chatMocks.composerProps.headerSlot).toBeUndefined();
   });
 
   it("puts the beginning revert before messages inside the scrollable transcript", async () => {
@@ -11640,6 +11653,127 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(container.textContent).not.toContain("No LLM provider is connected");
     expect(container.textContent).not.toContain("Open Settings > Agent");
   });
+
+  it("puts earlier timeouts in one disclosure with the latest recovery visible", async () => {
+    const error = {
+      code: "run_timeout",
+      message:
+        "The run reached its time limit before completion was confirmed.",
+      retryable: true,
+    };
+    chatMocks.failureError = error;
+    chatMocks.failureCopies = 2;
+    chatMocks.failureRunIds = ["run-1", "run-2"];
+    chatMocks.thread.runs = {
+      "run-1": {
+        id: "run-1",
+        status: "failed",
+        startedAt: "2026-10-01T00:00:00.000Z",
+        error,
+      },
+      "run-2": {
+        id: "run-2",
+        status: "failed",
+        startedAt: "2026-10-01T00:01:00.000Z",
+        error,
+      },
+    };
+
+    await mount(baseProps());
+
+    expect(
+      container.querySelectorAll('[data-testid="run-error-recovery-card"]'),
+    ).toHaveLength(1);
+    const history = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "agentChat.recovery.timeoutHistory",
+    );
+    expect(history?.getAttribute("aria-expanded")).toBe("false");
+    expect(container.querySelector('[data-run-id="run-1"]')).toBeNull();
+    await act(async () => history?.click());
+    expect(history?.getAttribute("aria-expanded")).toBe("true");
+    expect(
+      container.querySelectorAll('[data-testid="run-error-recovery-card"]'),
+    ).toHaveLength(2);
+    expect(
+      container
+        .querySelector('[data-run-id="run-1"]')
+        ?.getAttribute("data-compact"),
+    ).toBe("true");
+    expect(
+      container
+        .querySelector('[data-run-id="run-2"]')
+        ?.getAttribute("data-compact"),
+    ).toBe("false");
+  });
+
+  it.each(["completed run", "new prompt"])(
+    "keeps separate timeout notices across a %s",
+    async (boundary) => {
+      const error = {
+        code: "run_timeout",
+        message: "Timeout",
+        retryable: true,
+      };
+      chatMocks.failureError = error;
+      chatMocks.failureCopies = 2;
+      chatMocks.failureRunIds = ["run-1", "run-2"];
+      chatMocks.thread.runs = {
+        "run-1": {
+          id: "run-1",
+          status: "failed",
+          startedAt: "2026-10-01T00:00:00.000Z",
+          error,
+        },
+        "run-2": {
+          id: "run-2",
+          status: "failed",
+          startedAt: "2026-10-01T00:02:00.000Z",
+          error,
+        },
+        ...(boundary === "completed run"
+          ? {
+              "run-middle": {
+                id: "run-middle",
+                status: "completed",
+                startedAt: "2026-10-01T00:01:00.000Z",
+              },
+            }
+          : {}),
+      };
+      if (boundary === "new prompt") {
+        chatMocks.thread.messages = [
+          {
+            id: "prompt-1",
+            role: "user",
+            createdAt: "2026-10-01T00:00:00.000Z",
+            parts: [{ type: "text", text: "First request" }],
+          },
+          {
+            id: "prompt-2",
+            role: "user",
+            createdAt: "2026-10-01T00:01:00.000Z",
+            parts: [{ type: "text", text: "A separate request" }],
+          },
+        ];
+      }
+
+      await mount(baseProps());
+
+      expect(container.textContent).not.toContain(
+        "agentChat.recovery.timeoutHistory",
+      );
+      expect(
+        container
+          .querySelector('[data-run-id="run-1"]')
+          ?.getAttribute("data-compact"),
+      ).toBe("true");
+      expect(
+        container
+          .querySelector('[data-run-id="run-2"]')
+          ?.getAttribute("data-compact"),
+      ).toBe("false");
+    },
+  );
 
   it("shows one credit-limit recovery card for the latest failed run", async () => {
     chatMocks.failureError = {

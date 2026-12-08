@@ -1313,6 +1313,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "शाखा बनाई जा रही है...",
   "recovery.newChatHint":
     "अगर दोबारा प्रयास करने पर वही त्रुटि आए, तो नया चैट सत्र शुरू करें और पहले से हुए बदलावों से आगे बढ़ें।",
+  "recovery.peerEndpointBlocked": "दूसरे एजेंट से कनेक्शन ब्लॉक हुआ",
+  "recovery.peerEndpointBlockedHint":
+    "नेटवर्क नीति ने दूसरे एजेंट के कॉन्फ़िगर किए गए पते को ब्लॉक किया। कार्यस्थान का एडमिन कनेक्शन की समीक्षा कर सकता है।",
+  "recovery.timeoutHistory": "समय सीमा पार होने का इतिहास",
   "recovery.backgroundTimeout":
     "पिछला बैकग्राउंड एजेंट रन पूरा होने से पहले समय सीमा पर पहुँच गया। आंशिक काम सुरक्षित है; यहाँ से जारी रखें या फिर प्रयास करें।",
   "recovery.noProgress":
@@ -3556,6 +3560,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "पिछली {{count}} पंक्तियाँ दिखाएँ",
   "toolCells.showMoreLines": "{{count}} और पंक्तियाँ दिखाएँ",
   "toolCells.partial": "आंशिक",
+  "toolCells.callPeer": "{{agent}} को कॉल करें",
+  "toolCells.notRun": "नहीं चला",
   "toolCells.timedOut": "समय समाप्त",
   "toolCells.exitCode": "एग्ज़िट कोड {{code}}",
   "toolCells.copyOutput": "आउटपुट कॉपी करें",

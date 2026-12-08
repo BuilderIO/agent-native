@@ -6,10 +6,14 @@ Field supplies a persistent label and can associate instructions and validation 
 import { Field, FieldLabel } from "@agent-native/toolkit/ui/base-ui/field";
 import { TextArea } from "@agent-native/toolkit/ui/base-ui/text-area";
 
-<Field name="feedback">
-  <FieldLabel>Feedback</FieldLabel>
-  <TextArea rows={4} placeholder="What could work better?" />
-</Field>;
+export function Example() {
+  return (
+    <Field name="feedback">
+      <FieldLabel>Feedback</FieldLabel>
+      <TextArea rows={4} placeholder="What could work better?" />
+    </Field>
+  );
+}
 ```
 
 [Radix Themes design reference](https://www.radix-ui.com/themes/docs/components/text-area)

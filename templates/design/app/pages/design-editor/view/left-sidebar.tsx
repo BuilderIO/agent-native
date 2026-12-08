@@ -98,6 +98,7 @@ export function renderLeftSidebar({
   minimalUiToggle,
   leftContentWidth,
   leftSidebarVisible,
+  agentComposerHeader,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -121,6 +122,7 @@ export function renderLeftSidebar({
   minimalUiToggle: ReactElement | null;
   leftContentWidth: number;
   leftSidebarVisible: boolean;
+  agentComposerHeader: ReactElement | null;
 }) {
   const {
     hostEmbeddedEditor,
@@ -179,6 +181,7 @@ export function renderLeftSidebar({
     selectPage,
     handleAddPage,
     handleRenamePage,
+    handleReorderPages,
     handleDeletePage,
   } = editorGenerationAndAccess;
   const { handleTokensApplied } = editorFilesAndSaving;
@@ -337,6 +340,9 @@ export function renderLeftSidebar({
                       ? (pageId, name) => void handleRenamePage(pageId, name)
                       : undefined
                   }
+                  onReorderPages={
+                    canEditDesign ? handleReorderPages : undefined
+                  }
                   onDeletePage={
                     canEditDesign
                       ? (pageId) => void handleDeletePage(pageId)
@@ -403,6 +409,7 @@ export function renderLeftSidebar({
                       />
                     ) : null
                   }
+                  composerHeaderSlot={agentComposerHeader}
                   composerSlot={
                     detectedFigmaComposerLink ? (
                       <FigmaLinkComposerBubble

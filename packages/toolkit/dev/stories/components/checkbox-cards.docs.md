@@ -12,10 +12,14 @@ import {
   CheckboxCardsItem,
 } from "@agent-native/toolkit/ui/base-ui/checkbox-cards";
 
-<CheckboxCards aria-label="Integrations" defaultValue={["calendar"]}>
-  <CheckboxCardsItem value="calendar">Calendar</CheckboxCardsItem>
-  <CheckboxCardsItem value="mail">Mail</CheckboxCardsItem>
-</CheckboxCards>;
+export function Example() {
+  return (
+    <CheckboxCards aria-label="Integrations" defaultValue={["calendar"]}>
+      <CheckboxCardsItem value="calendar">Calendar</CheckboxCardsItem>
+      <CheckboxCardsItem value="mail">Mail</CheckboxCardsItem>
+    </CheckboxCards>
+  );
+}
 ```
 
 [Radix Themes design reference](https://www.radix-ui.com/themes/docs/components/checkbox-cards)

@@ -453,6 +453,8 @@ export const ALWAYS_ON_CORE_ACTIONS: ReadonlySet<string> = new Set([
   "decisions-status",
   // The client's same-tick GET batching depends on it, so it cannot be gated.
   "get-actions-batch",
+  "get-mod-data",
+  "set-mod-data",
   // Any app can mount ReportProblemButton, which needs these.
   "save-problem-report",
   "read-problem-report",
@@ -465,6 +467,18 @@ export const ALWAYS_ON_CORE_ACTIONS: ReadonlySet<string> = new Set([
  */
 export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
   return [
+    [
+      "get-mod-data",
+      async () => ({
+        default: (await import("../extensions/mod-data.js")).getModData,
+      }),
+    ],
+    [
+      "set-mod-data",
+      async () => ({
+        default: (await import("../extensions/mod-data.js")).setModData,
+      }),
+    ],
     ["mint-turn-grant", () => import("../mcp/actions/mint-turn-grant.js")],
     ["decide", () => import("../decisions/actions/decide.js")],
     [

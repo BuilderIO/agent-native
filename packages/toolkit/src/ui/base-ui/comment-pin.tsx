@@ -10,6 +10,8 @@ export interface CommentPinProps extends useRender.ComponentProps<"button"> {
   /** The thread's card is open; draws a double ring. */
   selected?: boolean | undefined;
   resolved?: boolean | undefined;
+  /** Its `CommentPeek` is open under it; the pin paints only its focus ring. */
+  peeking?: boolean | undefined;
 }
 
 /**
@@ -23,6 +25,7 @@ function CommentPin({
   unread,
   selected,
   resolved,
+  peeking,
   render,
   className,
   ...rest
@@ -32,6 +35,7 @@ function CommentPin({
     "data-unread": unread ? "" : undefined,
     "data-selected": selected ? "" : undefined,
     "data-resolved": resolved ? "" : undefined,
+    "data-peeking": peeking ? "" : undefined,
   };
   return useRender({
     defaultTagName: "button",

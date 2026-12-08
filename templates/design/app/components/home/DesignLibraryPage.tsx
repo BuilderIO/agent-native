@@ -32,6 +32,7 @@ import { useNavigate } from "react-router";
 
 import { QueryErrorState } from "@/components/QueryErrorState";
 import { useDesignArchive } from "@/hooks/use-design-archive";
+import { openDesignPath } from "@/lib/design-editor-route";
 import {
   readStoredDesignFilter,
   writeStoredDesignFilter,
@@ -44,7 +45,6 @@ import {
 } from "@/lib/design-library-prefs";
 import { warmDesignOpen } from "@/lib/design-open-prefetch";
 
-import { DesignFileMenu } from "./DesignFileMenu";
 import { DesignLibraryControls } from "./DesignLibraryControls";
 import {
   DesignLibraryItems,
@@ -228,19 +228,15 @@ export function DesignLibraryPage({ archived }: { archived: boolean }) {
           items={designs}
           selectedIds={selectedIds}
           onSelectedIdsChange={setSelectedIds}
-          onOpen={(id) => void navigate(`/design/${id}`)}
+          onOpen={(id) => openDesignPath(navigate, `/design/${id}`)}
           onIntent={warmDesignOpen}
           presence={presence.data?.presence}
-          renderMenu={(targets) => (
-            <DesignFileMenu
-              targets={targets}
-              archived={archived}
-              onOpen={(id) => void navigate(`/design/${id}`)}
-              onArchive={archiveSelected}
-              onRestore={restoreSelected}
-              onDelete={setDeleteIds}
-            />
-          )}
+          actions={{
+            archived,
+            onArchive: archiveSelected,
+            onRestore: restoreSelected,
+            onDelete: setDeleteIds,
+          }}
         />
       )}
       {totalPages > 1 ? (
