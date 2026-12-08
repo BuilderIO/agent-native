@@ -1,0 +1,76 @@
+// @vitest-environment happy-dom
+
+import React, { act } from "react";
+import { createRoot, type Root as ReactRoot } from "react-dom/client";
+import { createMemoryRouter, RouterProvider } from "react-router";
+import { toast } from "sonner";
+import { afterEach, describe, expect, it } from "vitest";
+
+import { i18nCatalog } from "./i18n";
+import Root from "./root";
+
+(
+  globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
+).IS_REACT_ACT_ENVIRONMENT = true;
+
+describe("Clips root toaster", () => {
+  let container: HTMLDivElement;
+  let reactRoot: ReactRoot;
+
+  afterEach(() => {
+    act(() => reactRoot?.unmount());
+    container?.remove();
+  });
+
+  it("renders stacked success/action toasts expanded with actions and close controls", async () => {
+    const router = createMemoryRouter(
+      [
+        {
+          id: "root",
+          path: "/",
+          Component: Root,
+          loader: () => ({
+            locale: "en-US",
+            preference: { locale: "system" },
+            dir: "ltr",
+            messages: i18nCatalog.messages,
+          }),
+          children: [{ path: "share/:id", Component: () => null }],
+        },
+      ],
+      { initialEntries: ["/share/test"] },
+    );
+
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    reactRoot = createRoot(container);
+    await act(async () => {
+      reactRoot.render(<RouterProvider router={router} />);
+    });
+
+    await act(async () => {
+      toast.success("First saved", {
+        duration: Infinity,
+        action: { label: "Undo first", onClick: () => {} },
+      });
+      toast.success("Second saved", {
+        duration: Infinity,
+        action: { label: "Undo second", onClick: () => {} },
+      });
+    });
+
+    const list = document.querySelector("[data-sonner-toaster]");
+    expect(list?.getAttribute("data-y-position")).toBe("top");
+    const cards = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-sonner-toast]"),
+    );
+    expect(cards).toHaveLength(2);
+    for (const card of cards) {
+      expect(card.getAttribute("data-expanded")).toBe("true");
+      expect(card.querySelector("[data-button]")).not.toBeNull();
+      expect(card.querySelector("[data-close-button]")).not.toBeNull();
+    }
+    expect(document.body.textContent).toContain("Undo first");
+    expect(document.body.textContent).toContain("Undo second");
+  });
+});
