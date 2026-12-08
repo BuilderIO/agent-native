@@ -3,8 +3,9 @@ import { IconChevronDown, IconShieldCheck } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
 import { ActionButton, IconButton, Menu } from "../../../agentkit.js";
+import { Badge } from "../../../ui/base-ui/badge.js";
+import { ItemMedia } from "../../../ui/base-ui/item.js";
 import { cn } from "../../../utils.js";
-import { ActionCard } from "../../chat/chat/widgets/ActionCard.js";
 
 const SESSION_REPLAY_MASK_PROPS = { "data-an-mask": "" } as const;
 
@@ -165,16 +166,24 @@ export function ApprovalCard({
       aria-label={title}
       aria-busy={busy || undefined}
     >
-      <ActionCard
-        icon={icon ?? <IconShieldCheck aria-hidden="true" className="size-4" />}
-        title={title}
-        {...(detail === undefined ? {} : { detail })}
-        status={status}
-        // Approval copy is the question being asked; it wraps rather than
-        // truncating behind a hover title.
-        embedded
-        className="[&_p]:whitespace-normal"
-      />
+      <div className="grid gap-2 px-3 py-3">
+        <div className="flex min-w-0 items-center justify-between gap-2">
+          <ItemMedia framed>
+            {icon ?? <IconShieldCheck aria-hidden="true" className="size-4" />}
+          </ItemMedia>
+          <Badge color="gray" className="max-w-full">
+            <span className="truncate whitespace-nowrap" title={status}>
+              {status}
+            </span>
+          </Badge>
+        </div>
+        <p className="m-0 whitespace-pre-line text-sm font-medium wrap-anywhere">
+          {title}
+        </p>
+        {detail ? (
+          <p className="m-0 text-xs text-fg-muted wrap-anywhere">{detail}</p>
+        ) : null}
+      </div>
       {children ? (
         <div className="agentkit-approval-body grid gap-3 px-3 pb-3">
           {children}
