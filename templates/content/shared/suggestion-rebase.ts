@@ -170,7 +170,7 @@ export function placeInCanonicalForm(
       resolveCanonicalizedInsertion(before, canonical, anchor.from) ??
       resolveAlignedRange(before, canonical, anchor)
     );
-  if (!target.trim()) return null;
+  if (!target.trim()) return resolveAlignedRange(before, canonical, anchor);
   const range = resolveUnchangedCanonicalRange(
     before,
     canonical,

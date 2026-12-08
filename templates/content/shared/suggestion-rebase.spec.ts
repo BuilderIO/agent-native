@@ -383,6 +383,38 @@ describe("resolveMarkdownSuggestionRange", () => {
     ).toBeNull();
   });
 
+  describe("a removed line break inside a code block", () => {
+    const saved =
+      'Intro.\n\n```js\nconst name = "team";\nconst greeting = "hi";\n```\n\nOutro.';
+    const canonical = canonicalizeNfm(saved);
+    const lineBreak = (text: string) => text.indexOf('"team";\n') + 7;
+
+    it("maps through paragraph canonicalization on both sides of the block", () => {
+      const from = lineBreak(saved);
+      expect(
+        resolveMarkdownSuggestionRange(
+          canonical,
+          change(saved, from, from + 1, ""),
+        ),
+      ).toEqual({ from: lineBreak(canonical), to: lineBreak(canonical) + 1 });
+    });
+
+    it.each([
+      ["before", saved.indexOf("\n\n```") + 1],
+      ["after", saved.indexOf("```\n\n") + 3],
+    ])(
+      "does not guess a line break in the collapsed blank line %s it",
+      (_label, from) => {
+        expect(
+          resolveMarkdownSuggestionRange(
+            canonical,
+            change(saved, from, from + 1, ""),
+          ),
+        ).toBeNull();
+      },
+    );
+  });
+
   it.each([
     ["\nFirst paragraph.", 0, "First paragraph."],
     ["First paragraph.\n", "First paragraph.\n".length, "First paragraph."],
