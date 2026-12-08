@@ -45,6 +45,8 @@ vi.mock("./alerts-store.js", () => ({
 const {
   builderCreditsFromCostCents,
   calculateCost,
+  hasModelPricing,
+  UnpricedModelError,
   usageBillingForEngine,
   deploymentUsageBilling,
   MIXED_USAGE_BILLING,
@@ -180,7 +182,7 @@ describe("calculateCost pricing tiers", () => {
   it("prices opus higher than sonnet which is higher than haiku for the same tokens", () => {
     const opus = calculateCost(1_000_000, 1_000_000, "claude-opus-4-1");
     const sonnet = calculateCost(1_000_000, 1_000_000, "claude-sonnet-4-5");
-    const haiku = calculateCost(1_000_000, 1_000_000, "claude-haiku-4");
+    const haiku = calculateCost(1_000_000, 1_000_000, "claude-haiku-4-5");
     expect(opus).toBe(900_000);
     expect(sonnet).toBe(180_000);
     expect(haiku).toBe(60_000);
@@ -188,9 +190,112 @@ describe("calculateCost pricing tiers", () => {
     expect(sonnet).toBeGreaterThan(haiku);
   });
 
-  it("falls back to sonnet pricing for unknown models", () => {
-    expect(calculateCost(1_000_000, 0, "some-future-model")).toBe(
-      calculateCost(1_000_000, 0, "claude-sonnet-4-5"),
+  it("refuses to price a model it has no rate for", () => {
+    expect(hasModelPricing("some-future-model")).toBe(false);
+    expect(() => calculateCost(1_000_000, 0, "some-future-model")).toThrow(
+      UnpricedModelError,
+    );
+  });
+
+  it("does not price an unlisted Claude version at a neighbouring rate", () => {
+    for (const model of [
+      "claude-opus-6",
+      "claude-opus-4-9",
+      "claude-sonnet-4-7",
+      "claude-sonnet-6",
+      "claude-haiku-5",
+      "claude-haiku-6",
+    ]) {
+      expect(hasModelPricing(model), model).toBe(false);
+    }
+  });
+
+  it("prices each listed Claude model from the Anthropic rate card", () => {
+    const rates = (model: string) => [
+      calculateCost(1_000_000, 0, model),
+      calculateCost(0, 1_000_000, model),
+      calculateCost(0, 0, model, 1_000_000),
+      calculateCost(0, 0, model, 0, 1_000_000),
+      calculateCost(0, 0, model, 0, 1_000_000, 1_000_000),
+    ];
+    expect(rates("claude-sonnet-5-5")).toEqual([
+      20_000, 100_000, 1_000, 25_000, 40_000,
+    ]);
+    expect(rates("claude-sonnet-5")).toEqual([
+      20_000, 100_000, 2_000, 25_000, 40_000,
+    ]);
+    expect(rates("claude-opus-5.5")).toEqual([
+      40_000, 200_000, 2_000, 50_000, 80_000,
+    ]);
+    expect(rates("claude-opus-5")).toEqual([
+      50_000, 250_000, 5_000, 62_500, 100_000,
+    ]);
+    expect(rates("claude-opus-4-5-20251101")).toEqual([
+      50_000, 250_000, 5_000, 62_500, 100_000,
+    ]);
+    expect(rates("claude-opus-4-1-20250805")).toEqual([
+      150_000, 750_000, 15_000, 187_500, 300_000,
+    ]);
+    expect(rates("claude-sonnet-4-20250514")).toEqual([
+      30_000, 150_000, 3_000, 37_500, 60_000,
+    ]);
+    expect(rates("claude-haiku-4-5")).toEqual([
+      10_000, 50_000, 1_000, 12_500, 20_000,
+    ]);
+    expect(rates("claude-mythos-5-1")).toEqual([
+      100_000, 500_000, 2_500, 125_000, 200_000,
+    ]);
+  });
+
+  it("prices 5m and 1h cache writes separately within one call", () => {
+    const cost = calculateCost(
+      1_000_000,
+      0,
+      "claude-sonnet-5-5",
+      0,
+      600_000,
+      200_000,
+    );
+    expect(cost).toBe(
+      Math.round(
+        (400_000 / 1_000_000) * 200 * 100 +
+          (400_000 / 1_000_000) * 250 * 100 +
+          (200_000 / 1_000_000) * 400 * 100,
+      ),
+    );
+  });
+
+  it("rejects more 1h cache writes than total cache writes", () => {
+    expect(() =>
+      calculateCost(1_000, 0, "claude-sonnet-5-5", 0, 100, 101),
+    ).toThrow(RangeError);
+  });
+
+  it("bills the whole Haiku 5.5 request at the long-prompt tier above 100k tokens", () => {
+    expect(calculateCost(100_000, 1_000, "claude-haiku-5-5")).toBe(
+      Math.round(
+        (100_000 / 1_000_000) * 10 * 100 + (1_000 / 1_000_000) * 50 * 100,
+      ),
+    );
+    expect(calculateCost(100_001, 1_000, "claude-haiku-5-5")).toBe(
+      Math.round(
+        (100_001 / 1_000_000) * 50 * 100 + (1_000 / 1_000_000) * 250 * 100,
+      ),
+    );
+    const cachedLongPrompt = calculateCost(
+      150_000,
+      0,
+      "claude-haiku-5-5",
+      100_000,
+      20_000,
+      20_000,
+    );
+    expect(cachedLongPrompt).toBe(
+      Math.round(
+        (30_000 / 1_000_000) * 50 * 100 +
+          (100_000 / 1_000_000) * 5 * 100 +
+          (20_000 / 1_000_000) * 100 * 100,
+      ),
     );
   });
 
@@ -297,6 +402,51 @@ describe("recordUsage", () => {
     expect(summary.totalCalls).toBe(1);
     expect(summary.totalCacheReadTokens).toBe(1_000_000);
     await expect(getUserUsageCents("a@example.com")).resolves.toBeCloseTo(30);
+  });
+
+  it("records an unpriced model as unavailable instead of estimating its cost", async () => {
+    await recordUsage({
+      ownerEmail: "a@example.com",
+      inputTokens: 1_000_000,
+      outputTokens: 1_000_000,
+      model: "some-future-model",
+    });
+    const row = (await pglite
+      .prepare(`SELECT cost_cents_x100, cost_source FROM token_usage`)
+      .get()) as { cost_cents_x100: number; cost_source: string };
+    expect(row).toEqual({ cost_cents_x100: 0, cost_source: "unavailable" });
+    const summary = await getUsageSummary({ ownerEmail: "a@example.com" });
+    expect(summary.totalCost).toEqual({
+      status: "unavailable",
+      knownCents: 0,
+      unavailableCalls: 1,
+    });
+  });
+
+  it("keeps a reported cost for an unpriced model", async () => {
+    await recordUsage({
+      ownerEmail: "a@example.com",
+      inputTokens: 100,
+      outputTokens: 50,
+      model: "some-future-model",
+      costCentsX100: 700,
+    });
+    const row = (await pglite
+      .prepare(`SELECT cost_cents_x100, cost_source FROM token_usage`)
+      .get()) as { cost_cents_x100: number; cost_source: string };
+    expect(row).toEqual({ cost_cents_x100: 700, cost_source: "reported" });
+  });
+
+  it("prices explicit 1h cache writes at the 1h rate", async () => {
+    await recordUsage({
+      ownerEmail: "a@example.com",
+      inputTokens: 1_000_000,
+      outputTokens: 0,
+      cacheWriteTokens: 1_000_000,
+      cacheWrite1hTokens: 1_000_000,
+      model: "claude-opus-5-5",
+    });
+    await expect(getUserUsageCents("a@example.com")).resolves.toBeCloseTo(800);
   });
 
   it("supports the legacy positional 4-arg signature", async () => {

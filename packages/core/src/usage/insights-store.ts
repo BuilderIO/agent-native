@@ -13,8 +13,9 @@ import {
 } from "./metrics-store.js";
 import {
   builderCreditsFromCostCents,
-  calculateCost,
+  calculateCost as priceTokens,
   ensureUsageTable,
+  hasModelPricing,
 } from "./store.js";
 
 /** Run insights are always read for one app, never across all apps. */
@@ -155,6 +156,12 @@ interface SpanRow {
   durationMs: number;
   createdAt: number;
   tokens: UsageTokenTotals;
+}
+
+// Token-priced splits are estimates, so an unpriced model contributes none;
+// its rows are already flagged unavailable in the recorded spend.
+function calculateCost(...args: Parameters<typeof priceTokens>): number {
+  return hasModelPricing(args[2]) ? priceTokens(...args) : 0;
 }
 
 function costBreakdown(

@@ -676,7 +676,7 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
 
     const loopOpts: any = {
       engine: { name: "anthropic" },
-      model: "claude-test",
+      model: "claude-sonnet-4-5",
       systemPrompt: "",
       tools: [],
       messages: [],
@@ -694,7 +694,7 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
           outputTokens: 100_000,
           cacheReadTokens: 1_000,
           cacheWriteTokens: 0,
-          model: "claude-test",
+          model: "claude-sonnet-4-5",
           usageReported: true,
         };
       },
@@ -735,7 +735,7 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
       span_type: "llm_call",
       run_id: "run-ai-1",
       thread_id: "thread-ai-1",
-      model: "claude-test",
+      model: "claude-sonnet-4-5",
       provider: "anthropic",
       input_tokens: 1_000_000,
       output_tokens: 100_000,
@@ -764,7 +764,7 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
       experiment_variants: "no_questions,treatment,gpt-5-6-luna",
       $ai_trace_id: "run-ai-1",
       $ai_session_id: "thread-ai-1",
-      $ai_model: "claude-test",
+      $ai_model: "claude-sonnet-4-5",
       $ai_provider: "anthropic",
       $ai_input_tokens: 1_000_000,
       $ai_output_tokens: 100_000,
@@ -3550,7 +3550,7 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
           outputTokens: 4,
           cacheReadTokens: 2,
           cacheWriteTokens: 0,
-          model: "claude-test",
+          model: "claude-sonnet-4-5",
         } as any);
         send({
           type: "model_stream",
@@ -3563,14 +3563,14 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
           outputTokens: 4,
           cacheReadTokens: 2,
           cacheWriteTokens: 0,
-          model: "claude-test",
+          model: "claude-sonnet-4-5",
           usageReported: true,
           llmCalls: 1,
         };
       },
       loopOpts: {
         engine: { name: "anthropic" },
-        model: "claude-test",
+        model: "claude-sonnet-4-5",
         systemPrompt: "",
         tools: [],
         messages: [],
@@ -3589,7 +3589,7 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
     expect(modelSpanWasLive).toBe(true);
     expect(modelSpan?.parent).toBe(runSpan);
     expect(modelSpan?.attributes).toMatchObject({
-      "gen_ai.request.model": "claude-test",
+      "gen_ai.request.model": "claude-sonnet-4-5",
       "llm.call_index": 0,
       "gen_ai.response.finish_reasons": ["end_turn"],
       "gen_ai.usage.input_tokens": 12,

@@ -2029,17 +2029,19 @@ async function settleApplicableIntegrationBudgets(
   usage: Awaited<ReturnType<typeof runAgentLoop>> | null,
 ): Promise<void> {
   if (!reservations.length) return;
-  let actualCostMicros = 0;
+  let actualCostMicros: number | undefined = 0;
   if (usage) {
-    const { calculateCost } = await import("../usage/store.js");
-    actualCostMicros =
-      calculateCost(
-        usage.inputTokens,
-        usage.outputTokens,
-        usage.model,
-        usage.cacheReadTokens,
-        usage.cacheWriteTokens,
-      ) * 100;
+    const { calculateCost, hasModelPricing } =
+      await import("../usage/store.js");
+    actualCostMicros = hasModelPricing(usage.model)
+      ? calculateCost(
+          usage.inputTokens,
+          usage.outputTokens,
+          usage.model,
+          usage.cacheReadTokens,
+          usage.cacheWriteTokens,
+        ) * 100
+      : undefined;
   }
   await Promise.all(
     reservations.map((reservation) =>
@@ -2047,7 +2049,7 @@ async function settleApplicableIntegrationBudgets(
         {
           budgetId: reservation.budgetId,
           reservationId: reservation.reservationId,
-          actualCostMicros,
+          actualCostMicros: actualCostMicros ?? reservation.estimatedCostMicros,
         },
         reservation.access,
       ).catch((err) => {
