@@ -2575,3 +2575,4 @@ test("React URL-backed drag/drop emits semantic handoff and survives coding-agen
     leftovers.push({ bridge, vite, designId: opened?.designId, rootPath });
   }
 });
+// probe: measure latency on main, do not merge
