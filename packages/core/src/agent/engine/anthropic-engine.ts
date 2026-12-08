@@ -265,16 +265,14 @@ class AnthropicEngine implements AgentEngine {
 
     let cachedTools = tools;
     let lastCacheableToolIndex = tools.length - 1;
-    while (
-      lastCacheableToolIndex >= 0 &&
-      tools[lastCacheableToolIndex].defer_loading
-    ) {
+    while (tools[lastCacheableToolIndex]?.defer_loading) {
       lastCacheableToolIndex -= 1;
     }
-    if (cacheEnabled && lastCacheableToolIndex >= 0) {
+    const lastCacheableTool = tools[lastCacheableToolIndex];
+    if (cacheEnabled && lastCacheableTool) {
       cachedTools = [...tools];
       cachedTools[lastCacheableToolIndex] = {
-        ...cachedTools[lastCacheableToolIndex],
+        ...lastCacheableTool,
         cache_control: stablePrefixCacheControl(),
       } as (typeof tools)[number];
     }

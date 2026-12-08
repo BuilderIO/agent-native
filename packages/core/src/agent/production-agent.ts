@@ -7098,8 +7098,8 @@ function withoutToolReferences(
           ...message,
           content: message.content.map((part) => {
             if (part.type !== "tool-result" || !dangling(part)) return part;
-            const { toolReferences, ...rest } = part;
-            const kept = toolReferences!.filter(keep);
+            const { toolReferences = [], ...rest } = part;
+            const kept = toolReferences.filter(keep);
             return kept.length > 0 ? { ...rest, toolReferences: kept } : rest;
           }),
         }
@@ -8131,9 +8131,7 @@ async function runAgentLoopInternal(opts: {
   // recently needed loaded tools are evicted before any initial one. A tool
   // that still does not fit is returned as overflow and never becomes active,
   // so `activeTools` is exactly what the engine sends and nothing it dropped is
-  // reported as loaded. With a provider tool catalog the request never grows:
-  // a load only marks the deferred tool callable, and only `promote` moves
-  // tools into the eager list.
+  // reported as loaded.
   const deferredLoadedNames = new Set<string>();
   const expandActiveTools = (
     names: string[],
@@ -8246,9 +8244,6 @@ async function runAgentLoopInternal(opts: {
       ),
     );
   }
-  // Anthropic reads the tools array as part of the cached prefix, so a search
-  // result must not change it: the rest of the catalog is sent deferred and a
-  // loaded tool is revealed by a tool reference in its search result.
   const buildProviderToolCatalog = (candidates: readonly EngineTool[]) => {
     const eagerNames = new Set(activeTools.map((tool) => tool.name));
     return [
