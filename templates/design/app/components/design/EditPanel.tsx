@@ -101,6 +101,7 @@ import {
   truncateOpeningTag,
   vscodeDeepLink,
 } from "./edit-panel/code-inspect-helpers";
+import { CodeSection, type CodeSectionProps } from "./edit-panel/code-section";
 import {
   ComponentSection,
   type RuntimeComponentDetails,
@@ -349,6 +350,7 @@ const EMPTY_SCREEN_SIZE_CONSTRAINTS: ScreenSizeConstraints = {
 
 interface EditPanelProps {
   designSystem?: DesignSystemSectionProps | undefined;
+  codeSource?: CodeSectionProps | undefined;
   selectedElement: ElementInfo | null;
   selectedLayerName?: string;
   textEditingState?: TextEditingState;
@@ -1945,6 +1947,7 @@ export function SelectionColorsProperties({
 
 export const EditPanel = memo(function EditPanel({
   designSystem,
+  codeSource,
   selectedElement,
   selectedLayerName,
   textEditingState,
@@ -2726,6 +2729,10 @@ export const EditPanel = memo(function EditPanel({
 
                   {designSystem && selectedCount <= 1 ? (
                     <DesignSystemSection {...designSystem} />
+                  ) : null}
+
+                  {codeSource && inspectorElement && selectedCount <= 1 ? (
+                    <CodeSection {...codeSource} />
                   ) : null}
 
                   {aiActions ? (

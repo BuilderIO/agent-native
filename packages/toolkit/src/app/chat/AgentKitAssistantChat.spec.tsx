@@ -5566,6 +5566,15 @@ describe("AgentKitAssistantChat host behavior", () => {
     ).not.toBeNull();
   });
 
+  it("hands the host's header row to the composer only when one is passed", async () => {
+    const header = <div data-testid="host-composer-header">3 changes</div>;
+    await mount(baseProps({ composerHeaderSlot: header }));
+    expect(chatMocks.composerProps.headerSlot).toBe(header);
+
+    await mount(baseProps());
+    expect(chatMocks.composerProps.headerSlot).toBeUndefined();
+  });
+
   it("puts the beginning revert before messages inside the scrollable transcript", async () => {
     chatMocks.thread.messages = [
       { id: "first-message", role: "user", parts: [] },
