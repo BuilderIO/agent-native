@@ -2377,6 +2377,7 @@ export default {
     screens: "フレーム",
     pages: "ページ",
     components: "コンポーネント",
+    noComponents: "コンポーネントはありません",
     resizeScreens: "ページセクションのサイズを変更",
     thumbnail: "サムネイル",
     addScreen: "ページを追加",

@@ -2399,6 +2399,7 @@ export default {
     screens: "Marcos",
     pages: "Páginas",
     components: "Componentes",
+    noComponents: "No hay componentes",
     resizeScreens: "Cambiar el tamaño de la sección de páginas",
     thumbnail: "Miniatura",
     addScreen: "Añadir página",

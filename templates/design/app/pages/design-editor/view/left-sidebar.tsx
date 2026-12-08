@@ -22,6 +22,7 @@ import { ReadOnlyEditorPanel } from "@/components/design/editor/ReadOnlyEditorPa
 import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
 import { SidebarResizeHandle } from "@/components/design/editor/SidebarResizeHandle";
 import { FirstRunStart } from "@/components/design/FirstRunStart";
+import { ComponentsPanel } from "@/components/design/ComponentsPanel";
 import { LayersPanel } from "@/components/design/LayersPanel";
 import { TokensPanel } from "@/components/design/TokensPanel";
 import { DesignComposerContextProvider } from "@/components/editor/DesignComposerContextProvider";
@@ -182,11 +183,14 @@ export function renderLeftSidebar({
     handleReorderPages,
     handleDeletePage,
   } = editorGenerationAndAccess;
-  const { handleTokensApplied } = editorFilesAndSaving;
+  const { designSourceType, handleTokensApplied } = editorFilesAndSaving;
   const { handleLayerLeave } = editorCanvasAndScreens;
   const { initialGenerationChromeLimited, resolveAssetScreenPoint } =
     editorLiveEditsAndPresence;
-  const { hoveredCodeLayerNode } = editorContentAndComponents;
+  const {
+    hoveredCodeLayerNode,
+    handleSelectComponentFromLibrary,
+  } = editorContentAndComponents;
   const { designExtensionContext } = editorSelectionAndStyles;
   const { layersPanelRef } = editorExportAndHandoff;
   const {
@@ -310,6 +314,13 @@ export function renderLeftSidebar({
                 activeLeftPanel === "file" ? "flex" : "hidden",
               )}
             >
+              {designSourceType === "inline" ? (
+                <ComponentsPanel
+                  designId={id}
+                  selectedIds={layerPanelSelectedIds}
+                  onSelectComponent={handleSelectComponentFromLibrary}
+                />
+              ) : null}
               <div className="min-h-0 flex-1">
                 <LayersPanel
                   ref={layersPanelRef}

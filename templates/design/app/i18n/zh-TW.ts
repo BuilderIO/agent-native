@@ -2444,6 +2444,7 @@ export default {
     screens: "畫框",
     pages: "頁面",
     components: "元件",
+    noComponents: "沒有元件",
     resizeScreens: "調整頁面區塊大小",
     thumbnail: "縮圖",
     addScreen: "新增頁面",

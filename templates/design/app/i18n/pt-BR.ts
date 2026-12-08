@@ -2391,6 +2391,7 @@ export default {
     screens: "Quadros",
     pages: "Páginas",
     components: "Componentes",
+    noComponents: "Nenhum componente",
     resizeScreens: "Redimensionar a seção de páginas",
     thumbnail: "Miniatura",
     addScreen: "Adicionar página",

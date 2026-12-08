@@ -2324,6 +2324,7 @@ export default {
     screens: "फ़्रेम",
     pages: "पेज",
     components: "कॉम्पोनेंट",
+    noComponents: "कोई कॉम्पोनेंट नहीं",
     resizeScreens: "पेज सेक्शन का आकार बदलें",
     thumbnail: "थंबनेल",
     addScreen: "पेज जोड़ें",

@@ -1131,6 +1131,15 @@ export function useEditorContentAndComponents({
     [applyLinkedComponentSelection, sourceLoader, t],
   );
 
+  const handleSelectComponentFromLibrary = useCallback(
+    (target: { fileId: string; layerId: string }) =>
+      selectLinkedComponentNode({
+        fileId: target.fileId,
+        nodeId: target.layerId,
+      }),
+    [selectLinkedComponentNode],
+  );
+
   const handleGoToMainComponentMenuAction = useCallback(() => {
     if (!id || !selectedInstanceActionNodeId) return;
     goToMainComponentMutation.mutate(
@@ -1303,6 +1312,7 @@ export function useEditorContentAndComponents({
     handleComponentPropApplied,
     handleShaderSourceApplied,
     handleShaderSourceEdit,
+    handleSelectComponentFromLibrary,
     handleGoToMainComponentMenuAction,
     handleDetachInstanceMenuAction,
     handleSwapInstanceMenuAction,

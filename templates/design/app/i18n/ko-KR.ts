@@ -2345,6 +2345,7 @@ export default {
     screens: "프레임",
     pages: "페이지",
     components: "컴포넌트",
+    noComponents: "컴포넌트가 없습니다",
     resizeScreens: "페이지 섹션 크기 조정",
     thumbnail: "썸네일",
     addScreen: "페이지 추가",

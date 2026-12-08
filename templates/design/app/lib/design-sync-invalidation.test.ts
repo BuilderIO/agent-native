@@ -156,6 +156,25 @@ describe("design sync invalidation", () => {
     }
   });
 
+  it("refreshes the component catalog after a component is created", () => {
+    const componentCreate = {
+      source: "action",
+      key: "create-component",
+      resourceType: "design",
+      resourceId: "d1",
+    };
+    expect(
+      shouldInvalidateDesignQueryForSync(query("list-design-components"), [
+        componentCreate,
+      ]),
+    ).toBe(true);
+    expect(
+      shouldInvalidateDesignQueryForSync(query("get-design-access-status"), [
+        componentCreate,
+      ]),
+    ).toBe(false);
+  });
+
   it("keeps an open source buffer refetching on agent and same-tab source writes", () => {
     expect(isContentIndependentDesignQuery("read-source-file")).toBe(false);
     expect(

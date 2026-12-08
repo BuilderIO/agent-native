@@ -117,6 +117,27 @@ test("a promoted component is listed by list-design-components", async ({
   expect(listed.totalComponents).toBe(1);
 });
 
+test("a promoted component is discoverable and selectable from the File panel", async ({
+  app,
+}) => {
+  const id = await app.seed(FIXTURE);
+  await app.open(id);
+  await postAction(app.page, "create-component", {
+    designId: id,
+    nodeId: "btn-a",
+    name: "Login",
+  });
+
+  await app.page.getByRole("button", { name: "Components", exact: true }).click();
+  const login = app.page.getByRole("button", { name: "Login", exact: true });
+  await expect(login).toBeVisible();
+  await login.click();
+  await expect(login).toHaveAttribute("aria-current", "true");
+  expect((await app.savedNodes(id)).get("btn-a")?.attrs).toMatchObject({
+    "data-agent-native-component": "Login",
+  });
+});
+
 test("detach removes only the instance's component linkage and keeps its content and style", async ({
   app,
 }) => {
