@@ -135,8 +135,8 @@ describe("LaunchDarkly SSR bundle", () => {
       build: { ssr: entry, write: false, minify: false },
     });
     const outputs = Array.isArray(result)
-      ? result.flatMap((item) => item.output ?? [])
-      : (result.output ?? []);
+      ? result.flatMap((item) => item.output)
+      : result.output;
 
     expect(
       outputs.some(
@@ -162,8 +162,8 @@ describe("LaunchDarkly SSR bundle", () => {
       build: { ssr: entry, write: false, minify: false },
     });
     const outputs = Array.isArray(result)
-      ? result.flatMap((item) => item.output ?? [])
-      : (result.output ?? []);
+      ? result.flatMap((item) => item.output)
+      : result.output;
     const chunks = outputs.filter((output) => output.type === "chunk");
 
     expect(
