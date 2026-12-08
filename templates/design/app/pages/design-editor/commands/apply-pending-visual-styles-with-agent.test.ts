@@ -1,4 +1,7 @@
 import type { Dispatch, SetStateAction } from "react";
+// @vitest-environment happy-dom
+import { act, type ComponentProps, createElement, useState } from "react";
+import { createRoot } from "react-dom/client";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const callActionMock = vi.hoisted(() => vi.fn());
@@ -41,6 +44,10 @@ import {
 } from "../editor-constants";
 import { handleHostChatState } from "../host-chat-state";
 import { formatTweakHandoffPrompt } from "../tweak-handoff";
+import {
+  shouldShowVisualEditApplyHint,
+  VisualEditApplyHint,
+} from "../view/visual-edit-apply-hint";
 import { runApplyPendingVisualStylesWithAgent } from "./apply-pending-visual-styles-with-agent";
 
 function structureEdit(index: number): PendingLiveStructureEdit {
@@ -197,16 +204,7 @@ describe("runApplyPendingVisualStylesWithAgent", () => {
     vi.useRealTimers();
     vi.useFakeTimers();
     vi.setSystemTime(0);
-    const chatEvents = new EventTarget();
-    Object.assign(globalThis, {
-      window: {
-        clearTimeout: globalThis.clearTimeout,
-        setTimeout: globalThis.setTimeout,
-        addEventListener: chatEvents.addEventListener.bind(chatEvents),
-        removeEventListener: chatEvents.removeEventListener.bind(chatEvents),
-        dispatchEvent: chatEvents.dispatchEvent.bind(chatEvents),
-      },
-    });
+    Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
     callActionMock.mockReset();
     sendDesignSourceHandoffAndConfirmMock.mockClear();
     writeClipboardTextMock.mockClear();
@@ -597,6 +595,105 @@ describe("runApplyPendingVisualStylesWithAgent", () => {
         hasPendingTweakChanges: true,
         includedVisualEditIds: [],
       });
+
+    it("keeps Apply and Discard disabled through the routed agent turn", async () => {
+      localAccepted();
+      const setup = tweakArgs();
+      const clear = vi.fn();
+      const copy = vi.fn();
+      const dismissedRef = { current: false };
+      let applyPromise: Promise<void> | undefined;
+
+      function Harness() {
+        const [handoffBusy, setHandoffBusy] = useState(false);
+        const [applying, setApplying] = useState(false);
+        const [dismissed, setDismissed] = useState(false);
+        const apply = () =>
+          runApplyPendingVisualStylesWithAgent({
+            ...setup.args,
+            applyHintDismissedRef: dismissedRef,
+            setApplyHintDismissed: (next) => {
+              dismissedRef.current = next;
+              setDismissed(next);
+            },
+            setApplyingViaHost: setApplying,
+            setPendingAgentHandoffBusy: setHandoffBusy,
+            pendingVisualStylePrompt: tweakPrompt,
+            hasPendingTweakChanges: true,
+            includedVisualEditIds: [],
+          });
+        const props = {
+          editorCore: {
+            isVisualEditSurface: false,
+            hostEmbeddedEditor: false,
+            pendingStructureVerificationStatus: "idle",
+            shellMode: false,
+            pendingVisualEditRecoveryVisible: false,
+            t: (key: string) => key,
+          },
+          editorHistory: {
+            applyingViaHost: applying,
+            applyHintDismissed: dismissed,
+            pendingVisualStyleEdits: [],
+            pendingLiveNonStyleEdits: [],
+          },
+          editorFilesAndSaving: {
+            remoteVisualEditPending: false,
+            remoteVisualEditSuggestion: null,
+            visualEditPendingQuery: { data: undefined },
+            pendingTweakChanges: [{}],
+          },
+          editorModes: { handleClearPendingVisualEdits: clear },
+          editorExportAndHandoff: {
+            pendingAgentHandoffBusy: handoffBusy,
+            showPendingVisualStyleApply: true,
+            handleApplyPendingVisualStylesWithAgent: () => {
+              applyPromise = apply();
+            },
+            handleCopyPendingVisualStylePrompt: copy,
+          },
+          canApplyPendingVisualEditsWithAgent: true,
+        } as unknown as ComponentProps<typeof VisualEditApplyHint>;
+        return shouldShowVisualEditApplyHint(props)
+          ? createElement(VisualEditApplyHint, props)
+          : null;
+      }
+
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const root = createRoot(host);
+      await act(async () => root.render(createElement(Harness)));
+      const findButton = (label: string) =>
+        Array.from(host.querySelectorAll("button")).find(
+          (button) => button.textContent === label,
+        );
+      const applyLabel = "designEditor.pendingVisualStyles.applyDesignUpdates";
+      const discardLabel = "designEditor.pendingVisualStyles.clearEdits";
+      await act(async () => {
+        findButton(applyLabel)?.click();
+        await applyPromise;
+      });
+      expect(sendDesignSourceHandoffAndConfirmMock).toHaveBeenCalledOnce();
+
+      chatRunning(true);
+      await act(async () => {
+        findButton(applyLabel)?.click();
+        findButton(discardLabel)?.click();
+      });
+      expect(sendDesignSourceHandoffAndConfirmMock).toHaveBeenCalledOnce();
+      expect(clear).not.toHaveBeenCalled();
+      expect(findButton(applyLabel)?.disabled).toBe(true);
+      expect(findButton(discardLabel)?.disabled).toBe(true);
+      expect(findButton(applyLabel)?.getAttribute("aria-busy")).toBe("true");
+
+      await act(async () => chatRunning(false));
+      expect(dismissedRef.current).toBe(true);
+      expect(
+        host.querySelector("[data-design-pending-visual-style-toolbar]"),
+      ).toBeNull();
+      await act(async () => root.unmount());
+      host.remove();
+    });
 
     it("does not re-send the prompt while the accepted agent turn is in flight", async () => {
       localAccepted();
