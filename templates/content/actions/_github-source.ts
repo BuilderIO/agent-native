@@ -2448,7 +2448,8 @@ export async function syncGitHubSource(
 
   const { database, source } = loaded;
   let state = loaded.state;
-  const firstImport = !loaded.state.syncedCommitSha;
+  const claimed = await readSource(options.sourceId);
+  const firstImport = !(claimed ?? loaded).state.syncedCommitSha;
   const webhookEvents = { queued: 0 };
   let endState: "synced" | "partial" | "error" = "error";
   const release = (
@@ -3050,7 +3051,7 @@ export async function syncGitHubSource(
       updated: result.updated,
       renamed: result.renamed,
       trashed: result.trashed,
-      remaining: result.remaining,
+      remaining: endState === "error" ? null : result.remaining,
     })
       .then((queued) => {
         webhookEvents.queued += queued;

@@ -1,7 +1,11 @@
 // @vitest-environment happy-dom
 
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import type { ReactNode } from "react";
+import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { i18nCatalog } from "@/i18n";
 import { click, renderUi, typeInto } from "@/test-utils/render-ui";
 
 import {
@@ -9,7 +13,9 @@ import {
   type DatabaseWebhook,
 } from "./DatabaseWebhooksPanel";
 
-vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+vi.mock("sonner", () => ({
+  toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn() }),
+}));
 
 const SECRET = "whsec_c2VjcmV0LXNob3duLW9uY2U=";
 
@@ -45,6 +51,7 @@ const existing: DatabaseWebhook = {
 };
 
 let stored: DatabaseWebhook[] = [];
+let createGate: Promise<void> = Promise.resolve();
 
 const json = (body: unknown) =>
   new Response(JSON.stringify(body), {
@@ -57,6 +64,7 @@ const fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
   const body = init?.body ? JSON.parse(init.body as string) : {};
   if (url.includes("list-content-webhooks")) return json({ webhooks: stored });
   if (url.includes("create-content-webhook")) {
+    await createGate;
     const webhook: DatabaseWebhook = {
       ...existing,
       id: "wh-new",
@@ -93,16 +101,35 @@ function controlFor(labelText: string) {
   return control;
 }
 
+function inEnglish(ui: ReactNode) {
+  return (
+    <AgentNativeI18nProvider
+      initialLocale="en-US"
+      persistPreference={false}
+      catalog={i18nCatalog}
+    >
+      {ui}
+    </AgentNativeI18nProvider>
+  );
+}
+
 async function open(canManage = true) {
-  renderUi(<DatabaseWebhooksPanel databaseId="db-1" canManage={canManage} />);
-  if (!canManage) return;
+  const view = renderUi(
+    inEnglish(
+      <DatabaseWebhooksPanel databaseId="db-1" canManage={canManage} />,
+    ),
+  );
+  if (!canManage) return view;
   await vi.waitFor(() =>
     expect(document.body.textContent).not.toContain("Loading webhooks"),
   );
+  return view;
 }
 
 beforeEach(() => {
   stored = [existing];
+  createGate = Promise.resolve();
+  vi.mocked(toast).mockClear();
   vi.stubGlobal("fetch", fetch);
   fetch.mockClear();
 });
@@ -177,6 +204,33 @@ describe("DatabaseWebhooksPanel", () => {
       expect(document.body.textContent).toContain("No webhooks yet."),
     );
     expect(bodiesOf("delete-content-webhook")).toEqual([{ id: "wh-1" }]);
+  });
+
+  it("keeps the secret reachable when the panel closes before the webhook is added", async () => {
+    let finishCreate: () => void = () => undefined;
+    createGate = new Promise<void>((resolve) => {
+      finishCreate = () => resolve();
+    });
+    const view = await open();
+    await click(byText("Add webhook"));
+    await typeInto(
+      controlFor("URL") as HTMLInputElement,
+      "https://hooks.example.com/slow",
+    );
+    await click(byText("Add webhook"));
+    await vi.waitFor(() =>
+      expect((byText("Cancel") as HTMLButtonElement).disabled).toBe(true),
+    );
+
+    view.rerender(inEnglish(null));
+    finishCreate();
+
+    await vi.waitFor(() =>
+      expect(toast).toHaveBeenCalledWith(
+        "Webhook added. Copy its signing secret now: it won't be shown again.",
+        expect.objectContaining({ description: SECRET }),
+      ),
+    );
   });
 
   it("tells someone who isn't an admin and asks for nothing", async () => {

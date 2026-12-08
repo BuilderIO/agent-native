@@ -712,7 +712,7 @@ export interface SourceSyncForWebhooks {
   updated: number | null;
   renamed: number;
   trashed: number;
-  remaining: number;
+  remaining: number | null;
 }
 
 export async function enqueueSourceSyncedWebhooks(

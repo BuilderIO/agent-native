@@ -3,10 +3,11 @@ import {
   callAction,
   useActionQuery,
 } from "@agent-native/core/client/hooks";
+import { useT } from "@agent-native/core/client/i18n";
 import type { ContentWebhookEventType } from "@shared/content-webhooks";
 import { IconCopy, IconTrash } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -17,17 +18,33 @@ import { Spinner } from "@/components/ui/spinner";
 
 import { sourceRelativeTime } from "./source-status-text";
 
-export const WEBHOOK_EVENT_LABELS: Record<ContentWebhookEventType, string> = {
-  "row.created": "A row is added",
-  "source.synced": "A source syncs changed rows",
-  "property.changed": "A property changes",
-  "comment.created": "A comment is added",
-  "comment.resolved": "A comment is resolved",
-};
+type Translate = ReturnType<typeof useT>;
 
-const PANEL_EVENT_ORDER = Object.keys(
-  WEBHOOK_EVENT_LABELS,
-) as ContentWebhookEventType[];
+const PANEL_EVENT_ORDER: readonly ContentWebhookEventType[] = [
+  "row.created",
+  "source.synced",
+  "property.changed",
+  "comment.created",
+  "comment.resolved",
+];
+
+export function webhookEventLabel(
+  t: Translate,
+  event: ContentWebhookEventType,
+) {
+  switch (event) {
+    case "row.created":
+      return t("databaseWebhooks.eventRowCreated");
+    case "source.synced":
+      return t("databaseWebhooks.eventSourceSynced");
+    case "property.changed":
+      return t("databaseWebhooks.eventPropertyChanged");
+    case "comment.created":
+      return t("databaseWebhooks.eventCommentCreated");
+    case "comment.resolved":
+      return t("databaseWebhooks.eventCommentResolved");
+  }
+}
 
 export interface DatabaseWebhookDelivery {
   id: string;
@@ -52,6 +69,26 @@ export interface DatabaseWebhook {
 
 const LIST_ACTION = "list-content-webhooks";
 
+async function copySecret(secret: string, t: Translate) {
+  try {
+    await navigator.clipboard.writeText(secret);
+    toast.success(t("databaseWebhooks.copied"));
+  } catch {
+    toast.error(t("databaseWebhooks.copyFailed"));
+  }
+}
+
+function showSecretToast(secret: string, t: Translate) {
+  toast(t("databaseWebhooks.copyNow"), {
+    description: secret,
+    duration: Number.POSITIVE_INFINITY,
+    action: {
+      label: t("databaseWebhooks.copySecret"),
+      onClick: () => void copySecret(secret, t),
+    },
+  });
+}
+
 export function DatabaseWebhooksPanel({
   databaseId,
   canManage,
@@ -59,6 +96,7 @@ export function DatabaseWebhooksPanel({
   databaseId: string;
   canManage: boolean;
 }) {
+  const t = useT();
   const queryClient = useQueryClient();
   const list = useActionQuery<{ webhooks: DatabaseWebhook[] }>(
     LIST_ACTION,
@@ -69,11 +107,20 @@ export function DatabaseWebhooksPanel({
   const [secret, setSecret] = useState<string | null>(null);
   const [confirmingDelete, setConfirmingDelete] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<string | null>(null);
+  const mounted = useRef(true);
+  const removeButtons = useRef(new Map<string, HTMLButtonElement>());
+  const confirmId = useId();
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
 
   if (!canManage) {
     return (
       <p className="px-1 text-sm text-muted-foreground">
-        Only the collection's admins can add or remove webhooks.
+        {t("databaseWebhooks.adminsOnly")}
       </p>
     );
   }
@@ -81,15 +128,20 @@ export function DatabaseWebhooksPanel({
   const refresh = () =>
     queryClient.invalidateQueries({ queryKey: ["action", LIST_ACTION] });
 
+  const cancelRemove = (webhookId: string) => {
+    setConfirmingDelete(null);
+    removeButtons.current.get(webhookId)?.focus();
+  };
+
   const remove = async (webhook: DatabaseWebhook) => {
     setDeleting(webhook.id);
     try {
       await callAction("delete-content-webhook", { id: webhook.id });
       setConfirmingDelete(null);
-      toast.success("Webhook removed");
+      toast.success(t("databaseWebhooks.removed"));
       await refresh();
     } catch (error) {
-      toast.error("Couldn't remove the webhook", {
+      toast.error(t("databaseWebhooks.removeFailed"), {
         description: actionErrorMessage(error),
       });
     } finally {
@@ -101,8 +153,7 @@ export function DatabaseWebhooksPanel({
   return (
     <div className="grid gap-3" data-database-webhooks>
       <p className="px-1 text-xs text-muted-foreground">
-        A webhook sends a signed request to a URL of yours when something
-        happens in this collection.
+        {t("databaseWebhooks.intro")}
       </p>
       {secret ? (
         <WebhookSecretNotice secret={secret} onDone={() => setSecret(null)} />
@@ -110,14 +161,16 @@ export function DatabaseWebhooksPanel({
       {list.isPending ? (
         <div className="flex items-center gap-2 px-1 text-sm text-muted-foreground">
           <Spinner className="size-4" />
-          Loading webhooks
+          {t("databaseWebhooks.loading")}
         </div>
       ) : list.isError ? (
         <p className="px-1 text-sm text-destructive">
-          Couldn't load webhooks. {actionErrorMessage(list.error)}
+          {t("databaseWebhooks.loadFailed")} {actionErrorMessage(list.error)}
         </p>
       ) : webhooks.length === 0 && !adding ? (
-        <p className="px-1 text-sm text-muted-foreground">No webhooks yet.</p>
+        <p className="px-1 text-sm text-muted-foreground">
+          {t("databaseWebhooks.empty")}
+        </p>
       ) : (
         <ul className="grid gap-2">
           {webhooks.map((webhook) => (
@@ -134,8 +187,15 @@ export function DatabaseWebhooksPanel({
                   {webhook.url}
                 </span>
                 <button
+                  ref={(element) => {
+                    if (element) removeButtons.current.set(webhook.id, element);
+                    else removeButtons.current.delete(webhook.id);
+                  }}
                   type="button"
-                  aria-label={`Remove webhook ${webhook.url}`}
+                  aria-label={t("databaseWebhooks.removeWebhook", {
+                    url: webhook.url,
+                  })}
+                  aria-expanded={confirmingDelete === webhook.id}
                   className="flex size-6 shrink-0 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   onClick={() => setConfirmingDelete(webhook.id)}
                 >
@@ -144,14 +204,21 @@ export function DatabaseWebhooksPanel({
               </div>
               <p className="text-xs text-muted-foreground">
                 {webhook.events
-                  .map((event) => WEBHOOK_EVENT_LABELS[event] ?? event)
+                  .map((event) => webhookEventLabel(t, event))
                   .join(" · ")}
               </p>
               <WebhookDeliveries deliveries={webhook.recentDeliveries} />
               {confirmingDelete === webhook.id ? (
-                <div className="flex items-center gap-2 rounded bg-muted/60 p-1.5 text-xs">
-                  <span className="min-w-0 flex-1">
-                    Remove this webhook? Events stop at once.
+                <div
+                  role="group"
+                  aria-labelledby={`${confirmId}-${webhook.id}`}
+                  className="flex items-center gap-2 rounded bg-muted/60 p-1.5 text-xs"
+                >
+                  <span
+                    id={`${confirmId}-${webhook.id}`}
+                    className="min-w-0 flex-1"
+                  >
+                    {t("databaseWebhooks.confirmRemove")}
                   </span>
                   <Button
                     size="sm"
@@ -160,15 +227,17 @@ export function DatabaseWebhooksPanel({
                     disabled={deleting === webhook.id}
                     onClick={() => void remove(webhook)}
                   >
-                    Remove
+                    {t("databaseWebhooks.remove")}
                   </Button>
                   <Button
                     size="sm"
                     variant="ghost"
                     className="h-7"
-                    onClick={() => setConfirmingDelete(null)}
+                    autoFocus
+                    disabled={deleting === webhook.id}
+                    onClick={() => cancelRemove(webhook.id)}
                   >
-                    Cancel
+                    {t("databaseWebhooks.cancel")}
                   </Button>
                 </div>
               ) : null}
@@ -181,8 +250,12 @@ export function DatabaseWebhooksPanel({
           databaseId={databaseId}
           onCancel={() => setAdding(false)}
           onCreated={async (newSecret) => {
-            setAdding(false);
-            setSecret(newSecret);
+            if (mounted.current) {
+              setAdding(false);
+              setSecret(newSecret);
+            } else {
+              showSecretToast(newSecret, t);
+            }
             await refresh();
           }}
         />
@@ -193,7 +266,7 @@ export function DatabaseWebhooksPanel({
           className="justify-self-start"
           onClick={() => setAdding(true)}
         >
-          Add webhook
+          {t("databaseWebhooks.add")}
         </Button>
       )}
     </div>
@@ -205,11 +278,19 @@ function WebhookDeliveries({
 }: {
   deliveries: DatabaseWebhookDelivery[];
 }) {
+  const t = useT();
   if (deliveries.length === 0) {
-    return <p className="text-xs text-muted-foreground">No events sent yet.</p>;
+    return (
+      <p className="text-xs text-muted-foreground">
+        {t("databaseWebhooks.noDeliveries")}
+      </p>
+    );
   }
   return (
-    <ul className="grid gap-0.5" aria-label="Recent deliveries">
+    <ul
+      className="grid gap-0.5"
+      aria-label={t("databaseWebhooks.recentDeliveries")}
+    >
       {deliveries.map((delivery) => (
         <li
           key={delivery.id}
@@ -226,7 +307,7 @@ function WebhookDeliveries({
             }
             title={delivery.lastError ?? undefined}
           >
-            {deliveryStatusText(delivery)}
+            {deliveryStatusText(delivery, t)}
           </span>
         </li>
       ))}
@@ -234,14 +315,27 @@ function WebhookDeliveries({
   );
 }
 
-export function deliveryStatusText(delivery: DatabaseWebhookDelivery) {
-  const code = delivery.lastStatusCode ? ` (${delivery.lastStatusCode})` : "";
+export function deliveryStatusText(
+  delivery: DatabaseWebhookDelivery,
+  t: Translate,
+) {
+  const code = delivery.lastStatusCode;
   if (delivery.status === "delivered") {
-    return `Sent ${sourceRelativeTime(delivery.deliveredAt ?? delivery.createdAt)}`;
+    return t("databaseWebhooks.sent", {
+      time: sourceRelativeTime(delivery.deliveredAt ?? delivery.createdAt),
+    });
   }
-  if (delivery.status === "failed") return `Failed${code}`;
-  if (delivery.attempts > 0) return `Retrying${code}`;
-  return "Waiting to send";
+  if (delivery.status === "failed") {
+    return code === null
+      ? t("databaseWebhooks.failed")
+      : t("databaseWebhooks.failedWithCode", { code });
+  }
+  if (delivery.attempts > 0) {
+    return code === null
+      ? t("databaseWebhooks.retrying")
+      : t("databaseWebhooks.retryingWithCode", { code });
+  }
+  return t("databaseWebhooks.waiting");
 }
 
 function AddWebhookForm({
@@ -253,6 +347,7 @@ function AddWebhookForm({
   onCancel: () => void;
   onCreated: (secret: string) => Promise<void>;
 }) {
+  const t = useT();
   const urlId = useId();
   const [url, setUrl] = useState("");
   const [events, setEvents] = useState<ContentWebhookEventType[]>([
@@ -270,7 +365,7 @@ function AddWebhookForm({
   const canSave = url.trim().startsWith("https://") && events.length > 0;
 
   const save = async () => {
-    if (!canSave) return;
+    if (!canSave || saving) return;
     setSaving(true);
     try {
       const created = await callAction<{ secret: string }>(
@@ -279,7 +374,7 @@ function AddWebhookForm({
       );
       await onCreated(created.secret);
     } catch (error) {
-      toast.error("Couldn't add the webhook", {
+      toast.error(t("databaseWebhooks.addFailed"), {
         description: actionErrorMessage(error),
       });
     } finally {
@@ -296,7 +391,7 @@ function AddWebhookForm({
       }}
     >
       <div className="grid gap-1.5">
-        <Label htmlFor={urlId}>URL</Label>
+        <Label htmlFor={urlId}>{t("databaseWebhooks.url")}</Label>
         <Input
           id={urlId}
           type="url"
@@ -304,16 +399,21 @@ function AddWebhookForm({
           placeholder="https://example.com/hooks/content"
           value={url}
           autoFocus
+          disabled={saving}
           onChange={(event) => setUrl(event.target.value)}
         />
-        <p className="text-xs text-muted-foreground">A public HTTPS address.</p>
+        <p className="text-xs text-muted-foreground">
+          {t("databaseWebhooks.urlHint")}
+        </p>
       </div>
-      <fieldset className="grid gap-1.5">
-        <legend className="mb-1 text-sm font-medium">Send an event when</legend>
+      <fieldset className="grid gap-1.5" disabled={saving}>
+        <legend className="mb-1 text-sm font-medium">
+          {t("databaseWebhooks.eventsLegend")}
+        </legend>
         {PANEL_EVENT_ORDER.map((event) => (
           <WebhookEventCheckbox
             key={event}
-            event={event}
+            label={webhookEventLabel(t, event)}
             checked={events.includes(event)}
             onCheckedChange={(checked) => toggle(event, checked)}
           />
@@ -322,10 +422,16 @@ function AddWebhookForm({
       <div className="flex items-center gap-2">
         <Button type="submit" size="sm" disabled={!canSave || saving}>
           {saving ? <Spinner className="size-3.5" /> : null}
-          Add webhook
+          {t("databaseWebhooks.add")}
         </Button>
-        <Button type="button" size="sm" variant="ghost" onClick={onCancel}>
-          Cancel
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
+          disabled={saving}
+          onClick={onCancel}
+        >
+          {t("databaseWebhooks.cancel")}
         </Button>
       </div>
     </form>
@@ -333,11 +439,11 @@ function AddWebhookForm({
 }
 
 function WebhookEventCheckbox({
-  event,
+  label,
   checked,
   onCheckedChange,
 }: {
-  event: ContentWebhookEventType;
+  label: string;
   checked: boolean;
   onCheckedChange: (checked: boolean) => void;
 }) {
@@ -350,7 +456,7 @@ function WebhookEventCheckbox({
         onCheckedChange={(value) => onCheckedChange(value === true)}
       />
       <Label htmlFor={id} className="text-sm font-normal">
-        {WEBHOOK_EVENT_LABELS[event]}
+        {label}
       </Label>
     </div>
   );
@@ -363,14 +469,7 @@ function WebhookSecretNotice({
   secret: string;
   onDone: () => void;
 }) {
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(secret);
-      toast.success("Signing secret copied");
-    } catch {
-      toast.error("Couldn't copy. Select the secret and copy it by hand.");
-    }
-  };
+  const t = useT();
   return (
     <div
       role="status"
@@ -378,8 +477,7 @@ function WebhookSecretNotice({
       data-webhook-secret
     >
       <p className="text-xs">
-        Webhook added. Copy its signing secret now: it won't be shown again.
-        Your receiver uses it to check each request came from Content.
+        {t("databaseWebhooks.copyNow")} {t("databaseWebhooks.secretUse")}
       </p>
       <div className="flex min-w-0 items-center gap-1">
         <code className="min-w-0 flex-1 select-all break-all rounded bg-background px-1.5 py-1 font-mono text-xs">
@@ -387,9 +485,9 @@ function WebhookSecretNotice({
         </code>
         <button
           type="button"
-          aria-label="Copy signing secret"
+          aria-label={t("databaseWebhooks.copySecret")}
           className="flex size-7 shrink-0 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          onClick={() => void copy()}
+          onClick={() => void copySecret(secret, t)}
         >
           <IconCopy className="size-4" />
         </button>
@@ -400,7 +498,7 @@ function WebhookSecretNotice({
         className="justify-self-start"
         onClick={onDone}
       >
-        Done
+        {t("databaseWebhooks.done")}
       </Button>
     </div>
   );

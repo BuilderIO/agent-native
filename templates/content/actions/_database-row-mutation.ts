@@ -1909,7 +1909,16 @@ export async function updateDatabaseRow(
   return result;
 }
 
-export async function upsertDatabaseRow(
+export function upsertDatabaseRow(
+  input: UpsertDatabaseRowMutationInput,
+  ctx?: ActionRunContext,
+): Promise<ContentDatabaseRowMutationResult> {
+  return withContentWebhookDelivery(ctx, () =>
+    upsertDatabaseRowInScope(input, ctx),
+  );
+}
+
+async function upsertDatabaseRowInScope(
   input: UpsertDatabaseRowMutationInput,
   ctx?: ActionRunContext,
 ): Promise<ContentDatabaseRowMutationResult> {

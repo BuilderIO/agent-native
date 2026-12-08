@@ -232,6 +232,8 @@ export default defineAction({
           now,
           runFullRefresh: args.fullRefresh === true,
           finishPagination: args.finishBuilderPagination === true,
+          trigger:
+            args.finishBuilderPagination === true ? "background" : "manual",
           refreshClaimId: claimedSource.claimId,
         }).catch(async (error: unknown) => {
           await releaseBuilderCmsSourceRefreshClaim({

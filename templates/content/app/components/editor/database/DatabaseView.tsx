@@ -8402,6 +8402,7 @@ function DatabaseSettingsPanelSheet({
   onHideEmptyGroupsChange: (hideEmptyGroups: boolean) => void;
   onGroupsCollapsedChange: (groupIds: string[], collapsed: boolean) => void;
 }) {
+  const t = useT();
   const queryClient = useQueryClient();
   const [sourceNavStack, setSourceNavStack] = useState<SourceNavStep[]>([]);
   const sourceNavTop = sourceNavStack[sourceNavStack.length - 1];
@@ -8454,7 +8455,9 @@ function DatabaseSettingsPanelSheet({
           text:
             panel === "main"
               ? "Collection settings"
-              : databaseSettingsPanelTitle(panel),
+              : panel === "webhooks"
+                ? t("databaseWebhooks.title")
+                : databaseSettingsPanelTitle(panel),
         };
 
   const handleBack = () => {
@@ -8605,12 +8608,12 @@ function DatabaseSettingsPanelSheet({
               onHideEmptyGroupsChange={onHideEmptyGroupsChange}
               onGroupsCollapsedChange={onGroupsCollapsedChange}
             />
-          ) : panel === "webhooks" ? (
+          ) : (
             <DatabaseWebhooksPanel
               databaseId={databaseId}
               canManage={canManage}
             />
-          ) : null}
+          )}
         </div>
       </SheetContent>
     </Sheet>
@@ -8622,7 +8625,6 @@ function databaseSettingsPanelTitle(panel: DatabaseSettingsPanel) {
   if (panel === "layout") return "Layout";
   if (panel === "property_visibility") return "Property visibility";
   if (panel === "group") return "Group";
-  if (panel === "webhooks") return "Webhooks";
   return "Collection settings";
 }
 
@@ -8653,6 +8655,7 @@ function DatabaseSettingsMainPanel({
   dependencies: DatabaseSubItemsSetting | null;
   onPanelChange: (panel: DatabaseSettingsPanel) => void;
 }) {
+  const t = useT();
   const groupLabel = activeView.groupByPropertyId ? "On" : "";
   const sourceBadgeCount = databaseSourceChangeSetsAreComplete(source)
     ? builderReviewableChangeSets(source).length
@@ -8700,7 +8703,7 @@ function DatabaseSettingsMainPanel({
         {showWebhooks ? (
           <DatabaseSettingsRow
             icon={<IconWebhook className="size-4" />}
-            label="Webhooks"
+            label={t("databaseWebhooks.title")}
             onClick={() => onPanelChange("webhooks")}
           />
         ) : null}

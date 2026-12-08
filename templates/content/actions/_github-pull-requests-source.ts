@@ -1334,7 +1334,8 @@ export async function syncGitHubPullRequests(
   const claimId = await claimSync(options.sourceId, now);
   if (!claimId) return emptyResult("busy");
   const { state, database } = loaded;
-  const firstImport = !state.syncedAt;
+  const claimed = await readSource(options.sourceId);
+  const firstImport = !(claimed ?? loaded).state.syncedAt;
   let endState: "synced" | "error" = "error";
   const release = (
     change: (state: GitHubPullRequestsState) => GitHubPullRequestsState,

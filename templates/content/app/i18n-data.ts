@@ -8,6 +8,7 @@ import { backlinkMessagesByLocale } from "./backlink-messages";
 import { builderAutosaveMessagesByLocale } from "./builder-autosave-messages";
 import { clipEmbedMessagesByLocale } from "./clip-embed-messages";
 import { contentRulesMessagesByLocale } from "./content-rules-messages";
+import { databaseWebhookMessagesByLocale } from "./database-webhook-messages";
 import { designScreenMessagesByLocale } from "./design-screen-messages";
 import {
   discussionMessages,
@@ -2720,6 +2721,7 @@ const enUS = {
   designScreen: designScreenMessagesByLocale["en-US"],
   builderAutosave: builderAutosaveMessagesByLocale["en-US"],
   agentContext: agentContextMessagesByLocale["en-US"],
+  databaseWebhooks: databaseWebhookMessagesByLocale["en-US"],
 };
 
 type Messages = typeof enUS;
@@ -3330,6 +3332,7 @@ function mergeMessagesForLocale(
     designScreen: designScreenMessagesByLocale[locale],
     builderAutosave: builderAutosaveMessagesByLocale[locale],
     agentContext: agentContextMessagesByLocale[locale],
+    databaseWebhooks: databaseWebhookMessagesByLocale[locale],
   };
 }
 

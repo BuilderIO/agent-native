@@ -289,6 +289,7 @@ type SourceMetadataRecord = {
   lastReadSuspiciousEmpty?: boolean;
   activeReadSourceRowIds?: string[];
   activeReadStartedAt?: string;
+  activeReadIsInitialImport?: true;
   sourceFetchState?: "idle" | "fetching" | "error";
   builderContinuationClaimId?: string;
   builderContinuationClaimOffset?: number;
@@ -6757,6 +6758,7 @@ export function serializeBuilderCmsSourceReadMetadataRecord(args: {
   builderModelFields?: BuilderCmsModelFieldSummary[];
   existingMetadataJson?: string | null;
   completedBuilderContinuationClaimId?: string;
+  initialImport?: boolean;
 }) {
   const existingMetadata = parseObject<SourceMetadataRecord>(
     args.existingMetadataJson,
@@ -6798,6 +6800,16 @@ export function serializeBuilderCmsSourceReadMetadataRecord(args: {
           ? "error"
           : "idle"),
   };
+  if (
+    metadata.sourceFetchState === "fetching" &&
+    ((args.progress?.startOffset ?? 0) > 0
+      ? existingMetadata?.activeReadIsInitialImport === true
+      : args.initialImport === true)
+  ) {
+    metadata.activeReadIsInitialImport = true;
+  } else {
+    delete metadata.activeReadIsInitialImport;
+  }
   if (
     args.completedBuilderContinuationClaimId &&
     existingMetadata?.builderContinuationClaimId ===
@@ -9180,6 +9192,9 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
     sourceMetadata.lastReadNextOffset > 0
       ? sourceMetadata.lastReadNextOffset
       : 0;
+  const continuesInitialImport =
+    savedContinueOffset > 0 &&
+    sourceMetadata.activeReadIsInitialImport === true;
   const existingFields = await db
     .select()
     .from(schema.contentDatabaseSourceFields)
@@ -9375,12 +9390,12 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
       },
       trigger: args.trigger ?? "manual",
       state,
-      firstImport: false,
+      firstImport: continuesInitialImport,
       created: importedRows,
       updated: null,
       renamed: 0,
       trashed: 0,
-      remaining: 0,
+      remaining: state === "partial" ? null : 0,
     }).catch((error: unknown) => {
       console.warn(
         "[builder-cms-source] couldn't queue the refresh's source.synced webhooks:",
@@ -9404,7 +9419,7 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
           .map((item) => item.document.id)
           .filter((documentId) => !matchedBeforeImport.has(documentId)),
       ),
-      rowCreatedWebhooks: true,
+      rowCreatedWebhooks: !continuesInitialImport,
     });
     importedEntriesByDocumentId = importResult.importedEntriesByDocumentId;
     importedRows = importResult.imported;
@@ -9558,6 +9573,7 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
       activeReadSourceRowIds: hasMore ? nextActiveReadSourceRowIds : undefined,
       activeReadStartedAt: readStartedAt,
       refreshClaimId: args.refreshClaimId,
+      initialImport: continuesInitialImport,
     });
     await reportSync(hasMore ? "partial" : "synced");
     return;
@@ -10089,6 +10105,7 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
   builderModelFields?: BuilderCmsModelFieldSummary[] | undefined;
   suspiciousEmpty?: boolean;
   refreshClaimId?: string | undefined;
+  initialImport?: boolean;
 }) {
   const db = getDb();
   for (let attempt = 0; attempt < 5; attempt += 1) {
@@ -10141,6 +10158,7 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
         builderModelFields: args.builderModelFields,
         existingMetadataJson: currentSource.metadataJson,
         completedBuilderContinuationClaimId: args.refreshClaimId,
+        initialImport: args.initialImport === true,
       }),
     });
     const updated = await db
