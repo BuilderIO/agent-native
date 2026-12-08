@@ -2333,13 +2333,28 @@ describe("content collection", () => {
       };
       const now = new Date("2026-10-19T07:00:00Z");
 
-      const { sql } = buildSignupsQuery(tables, now);
+      const { sql, signupsFrom, countsFrom } = buildSignupsQuery(tables, now);
+      expect(signupsFrom).toBe("2026-07-21");
+      expect(countsFrom).toBe("2026-08-20");
       expect(sql).toContain(
         "MAX(IF(JSON_VALUE(data, '$.signupSource') = 'example-app', JSON_VALUE(data, '$.agentNativeApp'), NULL)) AS app",
       );
       expect(sql).toContain(
-        "ARRAY_AGG(NULLIF(TRIM(app), '') IGNORE NULLS ORDER BY signup_at LIMIT 1)[SAFE_OFFSET(0)] AS app",
+        "LAG(day) OVER (PARTITION BY user_id ORDER BY day) AS previous_day",
       );
+      expect(sql).toContain(
+        "WHERE day >= DATE '2026-08-20' AND (previous_day IS NULL OR previous_day < DATE_SUB(day, INTERVAL 30 DAY))",
+      );
+      expect(sql).toContain(
+        "ARRAY_AGG(NULLIF(TRIM(s.app), '') IGNORE NULLS ORDER BY s.signup_at LIMIT 1)[SAFE_OFFSET(0)] AS app",
+      );
+      expect(sql).toContain(
+        "MAX(DATE(signup_at))) FROM signups WHERE signup_at < TIMESTAMP(DATE_ADD(DATE '2026-10-18', INTERVAL 1 DAY))) AS signups_through",
+      );
+      expect(
+        buildSignupsQuery({ ...tables, signupsSince: "2026-10-01" }, now)
+          .countsFrom,
+      ).toBe("2026-10-01");
       expect(sql).toContain("COUNTIF(NOT has_visitor) AS no_visitor");
       expect(sql).toContain(
         "FROM visits WHERE handle IS NOT NULL AND COALESCE(visitor_id, '') != ''",
@@ -2356,6 +2371,9 @@ describe("content collection", () => {
       );
       expect(withReads.sql).toContain(
         "FROM `example-project.staging.all_pageviews`",
+      );
+      expect(withReads.sql).toContain(
+        "LOWER(REGEXP_EXTRACT(url, r'/blog/([^/?#]+)')) AS handle",
       );
       expect(withReads.sql).toContain(
         "created_date >= TIMESTAMP(DATE_SUB(DATE '2026-07-21', INTERVAL 30 DAY))",
@@ -2503,6 +2521,77 @@ describe("content collection", () => {
         ["app:", "2026-10-12", 0],
         ["app:calendar", "2026-10-12", 3],
         ["app:mail", "2026-10-12", 0],
+      ]);
+    });
+
+    it("writes app counts only from 30 days into the window, and keeps older days as written", async () => {
+      await onlySteps({ builderBlog: true, signups: true }, [], {
+        ...WAREHOUSE,
+        signupsSince: "2026-01-01",
+        maxBytesBilled: 1_000,
+      });
+      feed(article("a1", { publishDate: "2026-10-10T00:00:00.000Z" }));
+      mocks.dryRunQuerySchema.mockResolvedValue({
+        error: null,
+        totalBytesProcessed: 900,
+      });
+      const visit = (through: string) => ({
+        data_through: through,
+        signups_through: through,
+        kind: "article",
+        handle: "post-a1",
+        day: through,
+        new_visitors: 1,
+        signups: 0,
+        source_signups: 0,
+      });
+      mocks.runQuery.mockResolvedValueOnce({
+        rows: [
+          visit("2026-10-14"),
+          {
+            data_through: "2026-10-14",
+            signups_through: "2026-10-14",
+            kind: "app",
+            handle: null,
+            day: "2026-08-20",
+            app: "mail",
+            signups: 3,
+            no_visitor: 0,
+          },
+        ],
+        totalRows: 2,
+        schema: [],
+        bytesProcessed: 400,
+      });
+      await collectContentForAllTenants({
+        now: new Date("2026-10-15T07:00:00Z"),
+      });
+
+      mocks.runQuery.mockResolvedValueOnce({
+        rows: [visit("2026-10-19")],
+        totalRows: 1,
+        schema: [],
+        bytesProcessed: 400,
+      });
+      await collectContentForAllTenants({
+        now: new Date("2026-10-20T07:00:00Z"),
+      });
+
+      expect(
+        (await snapshots("source_signups_all"))
+          .filter((row) =>
+            ["2026-08-15", "2026-08-16", "2026-08-20", "2026-08-21"].includes(
+              String(row.metric_date),
+            ),
+          )
+          .map((row) => [row.external_id, row.metric_date, row.value]),
+      ).toEqual([
+        ["app:", "2026-08-16", 0],
+        ["app:", "2026-08-20", 0],
+        ["app:", "2026-08-21", 0],
+        ["app:mail", "2026-08-16", 0],
+        ["app:mail", "2026-08-20", 3],
+        ["app:mail", "2026-08-21", 0],
       ]);
     });
 

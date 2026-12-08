@@ -30,6 +30,7 @@ export const APP_ITEM_PREFIX = "app:";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const INFLUENCE_DAYS = 30;
+const REPEAT_DAYS = 30;
 /** Far more than any day's article and signup pairs; reaching it is a failure. */
 const MAX_ROWS = 200_000;
 
@@ -38,6 +39,7 @@ export type SignupsQuery = {
   startDate: string;
   endDate: string;
   signupsFrom: string;
+  countsFrom: string;
 };
 
 type SignupsTables = {
@@ -99,6 +101,14 @@ export function buildSignupsQuery(
   const endDate = utcDate(end);
   const signupsFrom =
     config.signupsSince > startDate ? config.signupsSince : startDate;
+  const countsFrom =
+    signupsFrom === config.signupsSince
+      ? signupsFrom
+      : utcDate(
+          new Date(
+            Date.parse(`${signupsFrom}T00:00:00Z`) + REPEAT_DAYS * DAY_MS,
+          ),
+        );
   const blog = new URL(BUILDER_BLOG_ORIGIN);
   const escapeRegex = (value: string) =>
     value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -107,15 +117,15 @@ export function buildSignupsQuery(
   const fromSource = `JSON_VALUE(data, '$.signupSource') = '${config.signupSource}'`;
   const reads = config.blogPageviewsTable
     ? `, reads AS (
-  SELECT REGEXP_EXTRACT(url, r'/blog/([^/?#]+)') AS handle, visitor_id, created_date
+  SELECT LOWER(REGEXP_EXTRACT(url, r'/blog/([^/?#]+)')) AS handle, visitor_id, created_date
   FROM \`${config.blogPageviewsTable}\`
   WHERE REGEXP_CONTAINS(url, r'${blogPattern}') AND is_bot = FALSE
     AND created_date >= TIMESTAMP(DATE_SUB(DATE '${signupsFrom}', INTERVAL ${INFLUENCE_DAYS} DAY)) AND created_date < ${endExclusive}
 ), read_before AS (
   SELECT DISTINCT r.handle, p.user_id, p.from_source, FORMAT_DATE('%F', DATE(p.signup_at)) AS day
-  FROM reads r
-  JOIN linked s ON s.visitor_id = r.visitor_id
-  JOIN people p ON p.user_id = s.user_id
+  FROM people p
+  JOIN linked s ON s.user_id = p.user_id AND s.signup_at >= p.signup_at AND s.signup_at < ${endExclusive}
+  JOIN reads r ON r.visitor_id = s.visitor_id
   WHERE r.handle IS NOT NULL AND r.created_date < p.signup_at
     AND r.created_date >= TIMESTAMP_SUB(p.signup_at, INTERVAL ${INFLUENCE_DAYS} DAY)
 )`
@@ -142,13 +152,24 @@ export function buildSignupsQuery(
   GROUP BY 1, 2, 3
 ), linked AS (
   SELECT * FROM signups WHERE COALESCE(visitor_id, '') != ''
-), people AS (
-  SELECT user_id, MIN(signup_at) AS signup_at, LOGICAL_OR(from_source) AS from_source,
-    ARRAY_AGG(NULLIF(TRIM(app), '') IGNORE NULLS ORDER BY signup_at LIMIT 1)[SAFE_OFFSET(0)] AS app,
-    LOGICAL_OR(COALESCE(visitor_id, '') != '') AS has_visitor
+), user_days AS (
+  SELECT user_id, DATE(signup_at) AS day, MIN(signup_at) AS signup_at
   FROM signups
   WHERE user_id IS NOT NULL AND signup_at < ${endExclusive}
-  GROUP BY 1
+  GROUP BY 1, 2
+), firsts AS (
+  SELECT user_id, signup_at FROM (
+    SELECT user_id, day, signup_at, LAG(day) OVER (PARTITION BY user_id ORDER BY day) AS previous_day
+    FROM user_days
+  )
+  WHERE day >= DATE '${countsFrom}' AND (previous_day IS NULL OR previous_day < DATE_SUB(day, INTERVAL ${REPEAT_DAYS} DAY))
+), people AS (
+  SELECT f.user_id, f.signup_at, LOGICAL_OR(s.from_source) AS from_source,
+    ARRAY_AGG(NULLIF(TRIM(s.app), '') IGNORE NULLS ORDER BY s.signup_at LIMIT 1)[SAFE_OFFSET(0)] AS app,
+    LOGICAL_OR(COALESCE(s.visitor_id, '') != '') AS has_visitor
+  FROM firsts f
+  JOIN signups s ON s.user_id = f.user_id AND s.signup_at >= f.signup_at AND s.signup_at < ${endExclusive}
+  GROUP BY 1, 2
 ), visits AS (
   SELECT REGEXP_EXTRACT(url, r'/blog/([^/?#]+)') AS handle, visitor_id, created_date, DATE(created_date) AS day
   FROM \`${config.firstPageviewsTable}\`
@@ -172,7 +193,7 @@ export function buildSignupsQuery(
   GROUP BY 1, 2
 )${reads}, fresh AS (
   SELECT (SELECT FORMAT_DATE('%F', MAX(day)) FROM visits) AS data_through,
-    (SELECT FORMAT_DATE('%F', MAX(DATE(signup_at))) FROM people) AS signups_through${readsThrough}
+    (SELECT FORMAT_DATE('%F', MAX(DATE(signup_at))) FROM signups WHERE signup_at < ${endExclusive}) AS signups_through${readsThrough}
 ), results AS (
   SELECT 'article' AS kind, v.handle, v.day, v.new_visitors, COALESCE(c.signups, 0) AS signups,
     COALESCE(c.source_signups, 0) AS source_signups, CAST(NULL AS STRING) AS app, CAST(NULL AS INT64) AS no_visitor
@@ -182,7 +203,7 @@ export function buildSignupsQuery(
 )
 SELECT f.*, r.kind, r.handle, r.day, r.new_visitors, r.signups, r.source_signups, r.app, r.no_visitor
 FROM fresh f LEFT JOIN results r ON TRUE`;
-  return { sql, startDate, endDate, signupsFrom };
+  return { sql, startDate, endDate, signupsFrom, countsFrom };
 }
 
 function costLimited(message: string): ContentStepStop {
@@ -421,7 +442,7 @@ export const signupsStep: ContentStep = {
             SOURCE_SIGNUPS_ALL_METRIC,
             SOURCE_SIGNUPS_NO_VISITOR_METRIC,
           ],
-          startDate: query.signupsFrom,
+          startDate: query.countsFrom,
           lastReturnedDate: signupsThrough,
         }),
         ...influencedValues.snapshots({
@@ -430,7 +451,7 @@ export const signupsStep: ContentStep = {
             SIGNUPS_INFLUENCED_METRIC,
             SOURCE_SIGNUPS_INFLUENCED_METRIC,
           ],
-          startDate: query.signupsFrom,
+          startDate: query.countsFrom,
           lastReturnedDate: influencedThrough,
         }),
         ...totals.snapshots({
@@ -439,7 +460,7 @@ export const signupsStep: ContentStep = {
             SIGNUPS_INFLUENCED_ANY_METRIC,
             SOURCE_SIGNUPS_INFLUENCED_ANY_METRIC,
           ],
-          startDate: query.signupsFrom,
+          startDate: query.countsFrom,
           lastReturnedDate: influencedThrough,
         }),
       ];
