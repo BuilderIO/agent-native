@@ -1494,12 +1494,15 @@ export const parityMatrix: ParityRow[] = [
     id: "database.change-webhooks",
     surface: "database",
     label:
-      "Register, list, and remove webhooks that send a signed event when a property changes or a comment is created or resolved",
-    uiEntrypoints: [],
+      "Register, list, and remove webhooks that send a signed event when a row is added, a connected source syncs changed rows, a property changes, or a comment is created or resolved",
+    uiEntrypoints: [
+      "app/components/editor/database/DatabaseView.tsx",
+      "app/components/editor/database/DatabaseWebhooksPanel.tsx",
+    ],
     durableEffect:
-      "content_webhooks stores the URL, scope, event filter, and a reference to the signing secret in app secrets; each change writes content_webhook_deliveries rows in the same transaction, which are sent right after commit and retried by the recurring sweep with the same event ID. Only edits to a value send property.changed: deleting a property, a type change that clears values, deleting rows or pages, imports, source syncs, and row migrations send no events.",
+      "content_webhooks stores the URL, scope, event filter, and a reference to the signing secret in app secrets; each change writes content_webhook_deliveries rows in the same transaction, which are sent right after commit and retried by the recurring sweep with the same event ID. Every path that creates a row queues row.created in the transaction that writes it, and a source sync that changes rows queues one source.synced after it commits; a source's first import sends only source.synced. Only edits to a value send property.changed: deleting a property, a type change that clears values, deleting rows or pages, imports, a source sync's edits to existing rows, and row migrations send no property.changed.",
     uiImplementation:
-      "No UI yet: agents and MCP clients manage webhooks through the actions; a settings panel would call the same actions.",
+      "Collection settings' Webhooks page lists a collection's webhooks with their recent deliveries, adds one and shows its signing secret once, and removes one, through the same actions agents and MCP clients call. Only collection admins see it.",
     status: "action-backed",
     actions: [
       "create-content-webhook",
@@ -1513,6 +1516,10 @@ export const parityMatrix: ParityRow[] = [
     followUpPR: null,
     coverageRefs: [
       "actions/content-webhooks.db.test.ts",
+      "actions/content-row-webhooks.db.test.ts",
+      "actions/content-row-created-webhook-paths.test.ts",
+      "actions/github-source.db.test.ts",
+      "app/components/editor/database/DatabaseWebhooksPanel.ui.test.tsx",
       "server/lib/content-webhook-signature.test.ts",
     ],
   },

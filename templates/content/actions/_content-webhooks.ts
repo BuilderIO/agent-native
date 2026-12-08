@@ -40,8 +40,18 @@ import {
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import {
+  contentRecordEventOrigin,
+  type ContentRecordOrigin,
+  type CreatedContentRecord,
+} from "../server/lib/content-record-events.js";
 import { contentWebhookHeaders } from "../server/lib/content-webhook-signature.js";
 import { firstRow } from "../server/lib/first-row.js";
+import {
+  CONTENT_WEBHOOK_COLLECTION_EVENT_TYPES,
+  CONTENT_WEBHOOK_EVENT_TYPES,
+  type ContentWebhookEventType,
+} from "../shared/content-webhooks.js";
 import {
   parsePropertyOptions,
   parsePropertyValue,
@@ -56,13 +66,20 @@ import { getDatabaseById } from "./_property-utils.js";
 
 type Db = ReturnType<typeof getDb>;
 
-export const CONTENT_WEBHOOK_EVENT_TYPES = [
-  "property.changed",
-  "comment.created",
-  "comment.resolved",
+export {
+  CONTENT_WEBHOOK_COLLECTION_EVENT_TYPES,
+  CONTENT_WEBHOOK_EVENT_TYPES,
+  type ContentWebhookEventType,
+};
+
+export const CONTENT_SOURCE_SYNC_TRIGGERS = [
+  "link",
+  "manual",
+  "read",
+  "background",
 ] as const;
-export type ContentWebhookEventType =
-  (typeof CONTENT_WEBHOOK_EVENT_TYPES)[number];
+export type ContentSourceSyncTrigger =
+  (typeof CONTENT_SOURCE_SYNC_TRIGGERS)[number];
 
 export type ContentWebhookScopeType = "database" | "document";
 
@@ -173,6 +190,10 @@ export async function withOwnContentWebhookDelivery<T>(
 
 export function currentContentChangeActor(): ContentChangeActor {
   return deliveryScope.getStore()?.actor ?? contentChangeActor();
+}
+
+export function sendQueuedContentWebhooks(count: number): void {
+  if (count > 0 && !deliveryScope.getStore()) scheduleContentWebhookDelivery();
 }
 
 /** Sends due deliveries after the response, while the database is awake. */
@@ -521,6 +542,233 @@ export async function enqueueCommentWebhooks(
       };
     });
   return insertDeliveries(db, rows, now);
+}
+
+const ROW_EVENT_READ_CHUNK = 500;
+
+export async function enqueueRowCreatedWebhooks(
+  tx: Db,
+  records: readonly CreatedContentRecord[],
+  origin: ContentRecordOrigin,
+  options: {
+    actor?: ContentChangeActor;
+  } = {},
+): Promise<number> {
+  const rows = records.filter((record) => record.database.systemRole === null);
+  if (!rows.length) return 0;
+  const databaseIds = [...new Set(rows.map((row) => row.database.id))];
+  const hooks = schema.contentWebhooks;
+  const webhooks = (
+    await tx
+      .select()
+      .from(hooks)
+      .where(
+        and(
+          eq(hooks.scopeType, "database"),
+          inArray(hooks.scopeId, databaseIds),
+        ),
+      )
+  ).filter((webhook) => webhookEvents(webhook).includes("row.created"));
+  if (!webhooks.length) return 0;
+  const watched = new Set(webhooks.map((webhook) => webhook.scopeId));
+  const watchedRows = rows.filter((row) => watched.has(row.database.id));
+
+  const definitions = await tx
+    .select({
+      id: schema.documentPropertyDefinitions.id,
+      databaseId: schema.documentPropertyDefinitions.databaseId,
+      name: schema.documentPropertyDefinitions.name,
+      type: schema.documentPropertyDefinitions.type,
+      optionsJson: schema.documentPropertyDefinitions.optionsJson,
+      position: schema.documentPropertyDefinitions.position,
+    })
+    .from(schema.documentPropertyDefinitions)
+    .where(inArray(schema.documentPropertyDefinitions.databaseId, [...watched]))
+    .orderBy(asc(schema.documentPropertyDefinitions.position));
+  const definitionById = new Map(
+    definitions.map((definition) => [definition.id, definition]),
+  );
+  const titles = new Map<string, string>();
+  const valuesByDocument = new Map<
+    string,
+    Array<{ propertyId: string; valueJson: string }>
+  >();
+  for (
+    let start = 0;
+    start < watchedRows.length;
+    start += ROW_EVENT_READ_CHUNK
+  ) {
+    const documentIds = watchedRows
+      .slice(start, start + ROW_EVENT_READ_CHUNK)
+      .map((row) => row.documentId);
+    // guard:allow-unscoped — reads the titles of rows this transaction just created in a collection whose webhooks it is queuing; each send checks the webhook's creator can open the row.
+    const pages = await tx
+      .select({ id: schema.documents.id, title: schema.documents.title })
+      .from(schema.documents)
+      .where(inArray(schema.documents.id, documentIds));
+    for (const page of pages) titles.set(page.id, page.title);
+    if (!definitionById.size) continue;
+    const values = await tx
+      .select({
+        documentId: schema.documentPropertyValues.documentId,
+        propertyId: schema.documentPropertyValues.propertyId,
+        valueJson: schema.documentPropertyValues.valueJson,
+      })
+      .from(schema.documentPropertyValues)
+      .where(
+        and(
+          inArray(schema.documentPropertyValues.documentId, documentIds),
+          inArray(schema.documentPropertyValues.propertyId, [
+            ...definitionById.keys(),
+          ]),
+        ),
+      );
+    for (const value of values) {
+      const list = valuesByDocument.get(value.documentId) ?? [];
+      list.push({ propertyId: value.propertyId, valueJson: value.valueJson });
+      valuesByDocument.set(value.documentId, list);
+    }
+  }
+  const position = new Map(
+    definitions.map((definition, index) => [definition.id, index]),
+  );
+
+  const actor = options.actor ?? currentContentChangeActor();
+  const eventOrigin = contentRecordEventOrigin(origin);
+  const now = new Date().toISOString();
+  const deliveries = watchedRows.flatMap((row) => {
+    const title = titles.get(row.documentId) ?? "";
+    const stored = (valuesByDocument.get(row.documentId) ?? [])
+      .map((value) => ({
+        ...value,
+        definition: definitionById.get(value.propertyId),
+      }))
+      .filter(
+        (
+          value,
+        ): value is typeof value & {
+          definition: NonNullable<typeof value.definition>;
+        } =>
+          value.definition !== undefined &&
+          value.definition.databaseId === row.database.id,
+      )
+      .sort(
+        (a, b) =>
+          (position.get(a.propertyId) ?? 0) - (position.get(b.propertyId) ?? 0),
+      );
+    return webhooks
+      .filter((webhook) => webhook.scopeId === row.database.id)
+      .map((webhook) => {
+        const propertyIds = webhookPropertyIds(webhook);
+        let truncated = title.length > MAX_VALUE_CHARS;
+        const properties = stored
+          .filter(
+            (value) => !propertyIds || propertyIds.includes(value.propertyId),
+          )
+          .map(({ definition, valueJson }) => {
+            const fullValue = parsePropertyValue(valueJson);
+            const value = boundedValue(fullValue);
+            if (overLimit(fullValue)) truncated = true;
+            return {
+              propertyId: definition.id,
+              propertyName: definition.name,
+              propertyType: definition.type,
+              value,
+              label: optionLabel(definition, value),
+            };
+          });
+        return {
+          webhookId: webhook.id,
+          eventType: "row.created" as const,
+          documentId: row.documentId,
+          databaseId: row.database.id,
+          payload: {
+            type: "row.created",
+            occurredAt: now,
+            documentId: row.documentId,
+            databaseId: row.database.id,
+            actor,
+            data: {
+              itemId: row.itemId,
+              title: title.slice(0, MAX_VALUE_CHARS),
+              origin: eventOrigin,
+              properties,
+              truncated,
+            },
+          },
+        };
+      });
+  });
+  return insertDeliveries(tx, deliveries, now);
+}
+
+export interface SourceSyncForWebhooks {
+  database: { id: string; documentId: string; systemRole: string | null };
+  source: { id: string; type: string; name: string };
+  trigger: ContentSourceSyncTrigger;
+  state: "synced" | "partial" | "error";
+  firstImport: boolean;
+  created: number;
+  updated: number | null;
+  renamed: number;
+  trashed: number;
+  remaining: number;
+}
+
+export async function enqueueSourceSyncedWebhooks(
+  db: Db,
+  sync: SourceSyncForWebhooks,
+  options: { actor?: ContentChangeActor } = {},
+): Promise<number> {
+  if (sync.database.systemRole !== null) return 0;
+  if (sync.created + (sync.updated ?? 0) + sync.renamed + sync.trashed === 0) {
+    return 0;
+  }
+  const hooks = schema.contentWebhooks;
+  const webhooks = (
+    await db
+      .select()
+      .from(hooks)
+      .where(
+        and(
+          eq(hooks.scopeType, "database"),
+          eq(hooks.scopeId, sync.database.id),
+        ),
+      )
+  ).filter((webhook) => webhookEvents(webhook).includes("source.synced"));
+  if (!webhooks.length) return 0;
+  const actor = options.actor ?? currentContentChangeActor();
+  const now = new Date().toISOString();
+  return insertDeliveries(
+    db,
+    webhooks.map((webhook) => ({
+      webhookId: webhook.id,
+      eventType: "source.synced" as const,
+      documentId: sync.database.documentId,
+      databaseId: sync.database.id,
+      payload: {
+        type: "source.synced",
+        occurredAt: now,
+        documentId: sync.database.documentId,
+        databaseId: sync.database.id,
+        actor,
+        data: {
+          sourceId: sync.source.id,
+          sourceType: sync.source.type,
+          sourceName: sync.source.name,
+          trigger: sync.trigger,
+          state: sync.state,
+          firstImport: sync.firstImport,
+          created: sync.created,
+          updated: sync.updated,
+          renamed: sync.renamed,
+          trashed: sync.trashed,
+          remaining: sync.remaining,
+        },
+      },
+    })),
+    now,
+  );
 }
 
 export interface ContentWebhookRequest {

@@ -157,6 +157,7 @@ export default defineAction({
       const result = await syncGitHubSource({
         sourceId: source.id,
         budgetMs: args.fullRefresh === true ? 25_000 : 6_000,
+        trigger: "manual",
         throwConnectionErrors: true,
         throwUnexpectedErrors: true,
       }).catch((error: unknown) => {
@@ -192,6 +193,7 @@ export default defineAction({
       const result = await syncGitHubPullRequests({
         sourceId: source.id,
         budgetMs: args.fullRefresh === true ? 25_000 : 10_000,
+        trigger: "manual",
         throwConnectionErrors: true,
         throwUnexpectedErrors: true,
       }).catch((error: unknown) => {

@@ -99,6 +99,12 @@ import { bulkChunkSizeForColumnCount, chunks } from "./_batch-utils.js";
 import { columnRuleDefinitions } from "./_column-rules.js";
 import { lockContentDatabaseMutation } from "./_content-database-mutation-lock.js";
 import { ensureDocumentsFilesMembership } from "./_content-files.js";
+import {
+  enqueueRowCreatedWebhooks,
+  enqueueSourceSyncedWebhooks,
+  sendQueuedContentWebhooks,
+  type ContentSourceSyncTrigger,
+} from "./_content-webhooks.js";
 import { mutateContentDatabaseSourceMetadata } from "./_database-source-utils.js";
 import {
   githubSourceCapabilities,
@@ -1161,6 +1167,8 @@ interface SyncRun {
   signal: AbortSignal;
   /** The lease this run holds; each write checks the link still has it. */
   claimId: string;
+  firstImport: boolean;
+  webhookEvents: { queued: number };
 }
 
 function documentIdForNewFile(run: SyncRun, repoPath: string) {
@@ -2221,11 +2229,19 @@ async function insertNewPages(
   for (const record of records) {
     if (!inserted.has(record.rowId)) await upsertSourceRow(tx, run, record);
   }
-  return records.map((record) => ({
+  const created = records.map((record) => ({
     database: run.database,
     itemId: record.itemId,
     documentId: record.documentId,
   }));
+  if (!run.firstImport) {
+    run.webhookEvents.queued += await enqueueRowCreatedWebhooks(
+      tx,
+      created,
+      "sync",
+    );
+  }
+  return created;
 }
 
 /**
@@ -2391,6 +2407,7 @@ export interface SyncGitHubSourceOptions {
   throwUnexpectedErrors?: boolean;
   /** Ends the sync early, as its time budget would, such as when the server stops. */
   signal?: AbortSignal;
+  trigger?: ContentSourceSyncTrigger;
 }
 
 /**
@@ -2431,6 +2448,9 @@ export async function syncGitHubSource(
 
   const { database, source } = loaded;
   let state = loaded.state;
+  const firstImport = !loaded.state.syncedCommitSha;
+  const webhookEvents = { queued: 0 };
+  let endState: "synced" | "partial" | "error" = "error";
   const release = (
     change: (state: GitHubSourceState) => GitHubSourceState,
     columns: Parameters<typeof updateState>[3],
@@ -2616,6 +2636,8 @@ export async function syncGitHubSource(
       actor: state.linkedBy,
       signal: budget.signal,
       claimId,
+      firstImport,
+      webhookEvents,
     };
 
     const planned: PlannedFile[] = [];
@@ -2935,6 +2957,7 @@ export async function syncGitHubSource(
         lastError: null,
       }),
     );
+    endState = result.state;
     return result;
   } catch (error) {
     if (error instanceof GitHubSourceDeadlineError) {
@@ -3013,6 +3036,32 @@ export async function syncGitHubSource(
     clearTimeout(budgetTimer);
     options.signal?.removeEventListener("abort", endBudget);
     await deleteUnboundImages(state, database.orgId, storedMediaIds);
+    await enqueueSourceSyncedWebhooks(getDb(), {
+      database,
+      source: {
+        id: source.id,
+        type: source.sourceType,
+        name: source.sourceName,
+      },
+      trigger: options.trigger ?? "background",
+      state: endState,
+      firstImport,
+      created: result.created,
+      updated: result.updated,
+      renamed: result.renamed,
+      trashed: result.trashed,
+      remaining: result.remaining,
+    })
+      .then((queued) => {
+        webhookEvents.queued += queued;
+      })
+      .catch((error: unknown) => {
+        console.warn(
+          "[github-source] couldn't queue the sync's source.synced webhooks:",
+          error instanceof Error ? error.message : String(error),
+        );
+      });
+    sendQueuedContentWebhooks(webhookEvents.queued);
   }
 }
 

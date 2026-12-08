@@ -47,6 +47,12 @@ import {
 import { bulkChunkSizeForColumnCount, chunks } from "./_batch-utils.js";
 import { lockContentDatabaseMutation } from "./_content-database-mutation-lock.js";
 import { ensureDocumentsFilesMembership } from "./_content-files.js";
+import {
+  enqueueRowCreatedWebhooks,
+  enqueueSourceSyncedWebhooks,
+  sendQueuedContentWebhooks,
+  type ContentSourceSyncTrigger,
+} from "./_content-webhooks.js";
 import { mutateContentDatabaseSourceMetadata } from "./_database-source-utils.js";
 import {
   githubPullRequestsMetadataRecord,
@@ -1044,6 +1050,7 @@ async function writeRows(args: {
   pullRequests: GitHubPullRequestRecord[];
   now: string;
   claimId?: string;
+  rowCreatedWebhooks: boolean;
 }) {
   const { database, databaseDocument, source, state } = args.loaded;
   const planned = new Map<string, PlannedRow>();
@@ -1110,10 +1117,14 @@ async function writeRows(args: {
           .where(inArray(schema.contentDatabaseSourceRows.id, chunk));
       }
       const inserted = await insertRows(tx, write, fresh);
+      const webhookEvents = args.rowCreatedWebhooks
+        ? await enqueueRowCreatedWebhooks(tx, inserted, "sync")
+        : 0;
       const rows = await readSourceRows(tx, source.id);
-      return { created: fresh.length, updated, rows, inserted };
+      return { created: fresh.length, updated, rows, inserted, webhookEvents };
     }),
   );
+  sendQueuedContentWebhooks(written.webhookEvents);
   await announceContentRecordsCreated(written.inserted, "sync");
   return {
     created: written.created,
@@ -1300,6 +1311,7 @@ export interface SyncGitHubPullRequestsOptions {
   throwUnexpectedErrors?: boolean;
   /** Ends the sync early, as its time budget would, such as when the server stops. */
   signal?: AbortSignal;
+  trigger?: ContentSourceSyncTrigger;
 }
 
 /**
@@ -1322,6 +1334,8 @@ export async function syncGitHubPullRequests(
   const claimId = await claimSync(options.sourceId, now);
   if (!claimId) return emptyResult("busy");
   const { state, database } = loaded;
+  const firstImport = !state.syncedAt;
+  let endState: "synced" | "error" = "error";
   const release = (
     change: (state: GitHubPullRequestsState) => GitHubPullRequestsState,
     columns: Parameters<typeof updateState>[3],
@@ -1421,6 +1435,7 @@ export async function syncGitHubPullRequests(
       pullRequests,
       now,
       claimId,
+      rowCreatedWebhooks: !firstImport,
     });
     result.created = written.created;
     result.updated = written.updated;
@@ -1454,6 +1469,7 @@ export async function syncGitHubPullRequests(
         lastError: null,
       }),
     );
+    endState = "synced";
     return result;
   } catch (error) {
     if (error instanceof GitHubSourceDeadlineError) {
@@ -1532,6 +1548,29 @@ export async function syncGitHubPullRequests(
   } finally {
     clearTimeout(budgetTimer);
     options.signal?.removeEventListener("abort", endBudget);
+    await enqueueSourceSyncedWebhooks(getDb(), {
+      database,
+      source: {
+        id: loaded.source.id,
+        type: loaded.source.sourceType,
+        name: loaded.source.sourceName,
+      },
+      trigger: options.trigger ?? "background",
+      state: endState,
+      firstImport,
+      created: result.created,
+      updated: result.updated,
+      renamed: 0,
+      trashed: result.trashed,
+      remaining: 0,
+    })
+      .then(sendQueuedContentWebhooks)
+      .catch((error: unknown) => {
+        console.warn(
+          "[github-pull-requests] couldn't queue the sync's source.synced webhooks:",
+          error instanceof Error ? error.message : String(error),
+        );
+      });
   }
 }
 
@@ -1796,6 +1835,7 @@ export async function addGitHubPullRequests(args: {
     loaded,
     pullRequests: read.filter((pr): pr is GitHubPullRequestRecord => !!pr),
     now,
+    rowCreatedWebhooks: true,
   });
   return wanted.map(([key, ref]) => {
     const row = written.rows.get(key);

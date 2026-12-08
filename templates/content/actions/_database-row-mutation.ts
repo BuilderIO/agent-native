@@ -15,6 +15,7 @@ import { getDb, schema } from "../server/db/index.js";
 import {
   announceContentRecordsCreated,
   contentRecordOrigin,
+  type ContentRecordOrigin,
   type ContentRecordOriginContext,
 } from "../server/lib/content-record-events.js";
 import {
@@ -60,6 +61,8 @@ import {
 import { ensureDocumentFilesMembership } from "./_content-files.js";
 import {
   enqueuePropertyChangeWebhooks,
+  enqueueRowCreatedWebhooks,
+  withContentWebhookDelivery,
   type PropertyChangeForWebhooks,
 } from "./_content-webhooks.js";
 import { lockExistingDatabaseMemberships } from "./_database-membership-lock.js";
@@ -1378,6 +1381,7 @@ async function createInsideTransaction(
     values: Map<string, string>;
     itemId?: string;
     documentId?: string;
+    origin: ContentRecordOrigin;
   },
 ) {
   await assertCollectionAcceptsNewRows(context.database.id, tx);
@@ -1475,6 +1479,11 @@ async function createInsideTransaction(
     databaseId: context.database.id,
     documentIds: [documentId],
   });
+  await enqueueRowCreatedWebhooks(
+    tx,
+    [{ database: context.database, itemId, documentId }],
+    args.origin,
+  );
   const snapshot = await rowSnapshot(
     tx,
     context.database.id,
@@ -1714,7 +1723,16 @@ async function announceCreatedRow(
   );
 }
 
-export async function createDatabaseRow(
+export function createDatabaseRow(
+  input: CreateDatabaseRowMutationInput,
+  ctx?: ContentRecordOriginContext,
+): Promise<ContentDatabaseRowMutationResult> {
+  return withContentWebhookDelivery(ctx, () =>
+    createDatabaseRowInScope(input, ctx),
+  );
+}
+
+async function createDatabaseRowInScope(
   input: CreateDatabaseRowMutationInput,
   ctx?: ContentRecordOriginContext,
 ): Promise<ContentDatabaseRowMutationResult> {
@@ -1769,6 +1787,7 @@ export async function createDatabaseRow(
         {
           title: input.title,
           values,
+          origin: contentRecordOrigin(ctx, "direct"),
         },
       );
       const built = resultForReceipt("create", "created", locked, snapshot, {
@@ -2059,6 +2078,7 @@ export async function upsertDatabaseRow(
             values,
             itemId,
             documentId,
+            origin: contentRecordOrigin(ctx, "direct"),
           },
         );
         await touchContentDatabase(

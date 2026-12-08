@@ -1,0 +1,189 @@
+// @vitest-environment happy-dom
+
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { click, renderUi, typeInto } from "@/test-utils/render-ui";
+
+import {
+  DatabaseWebhooksPanel,
+  type DatabaseWebhook,
+} from "./DatabaseWebhooksPanel";
+
+vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+
+const SECRET = "whsec_c2VjcmV0LXNob3duLW9uY2U=";
+
+const existing: DatabaseWebhook = {
+  id: "wh-1",
+  url: "https://hooks.example.com/rows",
+  events: ["row.created", "source.synced"],
+  description: null,
+  createdBy: "owner@example.com",
+  createdAt: "2026-12-08T12:00:00.000Z",
+  recentDeliveries: [
+    {
+      id: "delivery-2",
+      type: "source.synced",
+      status: "failed",
+      attempts: 9,
+      lastStatusCode: 500,
+      lastError: "Receiver answered 500",
+      createdAt: "2026-12-08T12:05:00.000Z",
+      deliveredAt: null,
+    },
+    {
+      id: "delivery-1",
+      type: "row.created",
+      status: "delivered",
+      attempts: 1,
+      lastStatusCode: 200,
+      lastError: null,
+      createdAt: "2026-12-08T12:01:00.000Z",
+      deliveredAt: "2026-12-08T12:01:01.000Z",
+    },
+  ],
+};
+
+let stored: DatabaseWebhook[] = [];
+
+const json = (body: unknown) =>
+  new Response(JSON.stringify(body), {
+    headers: { "content-type": "application/json" },
+  });
+const urlOf = (input: RequestInfo | URL) =>
+  input instanceof Request ? input.url : input.toString();
+const fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+  const url = urlOf(input);
+  const body = init?.body ? JSON.parse(init.body as string) : {};
+  if (url.includes("list-content-webhooks")) return json({ webhooks: stored });
+  if (url.includes("create-content-webhook")) {
+    const webhook: DatabaseWebhook = {
+      ...existing,
+      id: "wh-new",
+      url: body.url,
+      events: body.events,
+      recentDeliveries: [],
+    };
+    stored = [webhook, ...stored];
+    return json({ webhook, secret: SECRET });
+  }
+  if (url.includes("delete-content-webhook")) {
+    stored = stored.filter((webhook) => webhook.id !== body.id);
+    return json({ ok: true, id: body.id });
+  }
+  return json({});
+});
+const bodiesOf = (action: string) =>
+  fetch.mock.calls
+    .filter(([input]) => urlOf(input).includes(action))
+    .map(([, init]) => JSON.parse((init?.body as string | undefined) ?? "{}"));
+
+function byText(text: string, selector = "button") {
+  const element = Array.from(
+    document.body.querySelectorAll<HTMLElement>(selector),
+  ).find((candidate) => candidate.textContent.trim() === text);
+  if (!element) throw new Error(`No ${selector} with text "${text}"`);
+  return element;
+}
+
+function controlFor(labelText: string) {
+  const label = byText(labelText, "label") as HTMLLabelElement;
+  const control = document.getElementById(label.htmlFor);
+  if (!control) throw new Error(`No control for "${labelText}"`);
+  return control;
+}
+
+async function open(canManage = true) {
+  renderUi(<DatabaseWebhooksPanel databaseId="db-1" canManage={canManage} />);
+  if (!canManage) return;
+  await vi.waitFor(() =>
+    expect(document.body.textContent).not.toContain("Loading webhooks"),
+  );
+}
+
+beforeEach(() => {
+  stored = [existing];
+  vi.stubGlobal("fetch", fetch);
+  fetch.mockClear();
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe("DatabaseWebhooksPanel", () => {
+  it("lists the collection's webhooks with what they send and how their last events went", async () => {
+    await open();
+    const row = document.querySelector("[data-database-webhook='wh-1']");
+    expect(row?.textContent).toContain("https://hooks.example.com/rows");
+    expect(row?.textContent).toContain(
+      "A row is added · A source syncs changed rows",
+    );
+    expect(row?.textContent).toContain("Failed (500)");
+    expect(row?.textContent).toContain("Sent");
+    expect(
+      fetch.mock.calls.some(([input]) =>
+        urlOf(input).includes("databaseId=db-1"),
+      ),
+    ).toBe(true);
+  });
+
+  it("adds a webhook for new rows and the chosen events, and shows its secret once", async () => {
+    await open();
+    await click(byText("Add webhook"));
+    const save = byText("Add webhook") as HTMLButtonElement;
+    expect(save.disabled).toBe(true);
+    await typeInto(
+      controlFor("URL") as HTMLInputElement,
+      "https://hooks.example.com/new",
+    );
+    await click(controlFor("A comment is added"));
+    await click(save);
+
+    await vi.waitFor(() =>
+      expect(document.querySelector("[data-webhook-secret]")).not.toBeNull(),
+    );
+    expect(bodiesOf("create-content-webhook")).toEqual([
+      {
+        databaseId: "db-1",
+        url: "https://hooks.example.com/new",
+        events: ["row.created", "comment.created"],
+      },
+    ]);
+    expect(
+      document.querySelector("[data-webhook-secret] code")?.textContent,
+    ).toBe(SECRET);
+    await vi.waitFor(() =>
+      expect(
+        document.querySelector("[data-database-webhook='wh-new']"),
+      ).not.toBeNull(),
+    );
+
+    await click(byText("Done"));
+    expect(document.querySelector("[data-webhook-secret]")).toBeNull();
+    expect(document.body.textContent).not.toContain(SECRET);
+  });
+
+  it("removes a webhook only after the second click", async () => {
+    await open();
+    const remove = document.querySelector<HTMLButtonElement>(
+      "[aria-label='Remove webhook https://hooks.example.com/rows']",
+    );
+    if (!remove) throw new Error("No remove button");
+    await click(remove);
+    expect(bodiesOf("delete-content-webhook")).toEqual([]);
+    await click(byText("Remove"));
+    await vi.waitFor(() =>
+      expect(document.body.textContent).toContain("No webhooks yet."),
+    );
+    expect(bodiesOf("delete-content-webhook")).toEqual([{ id: "wh-1" }]);
+  });
+
+  it("tells someone who isn't an admin and asks for nothing", async () => {
+    await open(false);
+    expect(document.body.textContent).toContain(
+      "Only the collection's admins can add or remove webhooks.",
+    );
+    expect(fetch).not.toHaveBeenCalled();
+  });
+});
