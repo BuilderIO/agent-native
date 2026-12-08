@@ -6,7 +6,6 @@ import { ActionButton, IconButton } from "../../../agentkit.js";
 import { COMPOSER_POPOVER_SURFACE_CLASS } from "../../../composer/popover-surface.js";
 import { Menu } from "../../../design-system/index.js";
 import { cn } from "../../../utils.js";
-import { ActionCard } from "../../chat/chat/widgets/ActionCard.js";
 
 const SESSION_REPLAY_MASK_PROPS = { "data-an-mask": "" } as const;
 
@@ -170,16 +169,28 @@ export function ApprovalCard({
       aria-label={title}
       aria-busy={busy || undefined}
     >
-      <ActionCard
-        icon={icon ?? <IconShieldCheck aria-hidden="true" className="size-4" />}
-        title={title}
-        {...(detail === undefined ? {} : { detail })}
-        status={status}
-        {...(children ? {} : { action: actionRow })}
-        // Approval copy is the question being asked; it wraps rather than
-        // truncating behind a hover title.
-        className="rounded-none border-0 bg-transparent shadow-none [&_p]:whitespace-normal"
-      />
+      <div className="grid gap-2 px-3 py-3">
+        <div className="flex min-w-0 items-center justify-between gap-2">
+          <span className="grid size-9 shrink-0 place-items-center rounded-md bg-muted text-muted-foreground">
+            {icon ?? <IconShieldCheck aria-hidden="true" className="size-4" />}
+          </span>
+          <span
+            className="min-w-0 truncate whitespace-nowrap rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground"
+            title={status}
+          >
+            {status}
+          </span>
+        </div>
+        <p className="m-0 whitespace-pre-line text-sm font-medium wrap-anywhere">
+          {title}
+        </p>
+        {detail ? (
+          <p className="m-0 text-xs text-muted-foreground wrap-anywhere">
+            {detail}
+          </p>
+        ) : null}
+        {children ? null : actionRow}
+      </div>
       {children ? (
         <>
           <div className="agentkit-approval-body grid gap-3 px-3 pb-3">
