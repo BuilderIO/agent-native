@@ -53,6 +53,7 @@ const TABLE_SQL = `CREATE TABLE IF NOT EXISTS token_usage (
   output_tokens BIGINT NOT NULL DEFAULT 0,
   cache_read_tokens BIGINT NOT NULL DEFAULT 0,
   cache_write_tokens BIGINT NOT NULL DEFAULT 0,
+  cache_write_1h_tokens BIGINT NOT NULL DEFAULT 0,
   cost_cents_x100 BIGINT NOT NULL DEFAULT 0,
   builder_credits_used NUMERIC,
   engine_name TEXT,

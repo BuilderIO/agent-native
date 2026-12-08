@@ -50,13 +50,14 @@ async function seedUsage(row: {
   output: number;
   read: number;
   write: number;
+  write1h?: number;
 }) {
   await pglite.exec(`INSERT INTO token_usage
     (id, owner_email, input_tokens, output_tokens, cache_read_tokens,
-     cache_write_tokens, cost_cents_x100, builder_credits_used, engine_name,
+     cache_write_tokens, cache_write_1h_tokens, cost_cents_x100, builder_credits_used, engine_name,
      cost_source, model, app, run_id, thread_id, task_id, created_at)
     VALUES (${row.id}, '${row.owner ?? OWNER}', ${row.input}, ${row.output},
-     ${row.read}, ${row.write}, ${row.costX100 ?? 100},
+     ${row.read}, ${row.write}, ${row.write1h ?? 0}, ${row.costX100 ?? 100},
      ${row.builderCredits == null ? "NULL" : row.builderCredits},
      ${row.engineName === null ? "NULL" : `'${row.engineName ?? "external"}'`},
      '${row.costSource ?? "reported"}', '${row.model ?? MODEL}',
@@ -104,6 +105,7 @@ beforeAll(async () => {
     id BIGINT PRIMARY KEY, owner_email TEXT NOT NULL,
     input_tokens BIGINT NOT NULL DEFAULT 0, output_tokens BIGINT NOT NULL DEFAULT 0,
     cache_read_tokens BIGINT NOT NULL DEFAULT 0, cache_write_tokens BIGINT NOT NULL DEFAULT 0,
+    cache_write_1h_tokens BIGINT NOT NULL DEFAULT 0,
     cost_cents_x100 BIGINT NOT NULL DEFAULT 0,
     builder_credits_used DOUBLE PRECISION,
     engine_name TEXT,
@@ -533,6 +535,25 @@ describe("getUsageRun", () => {
       1 + calculateCost(100_000, 1_000, MODEL) / 100,
       2,
     );
+  });
+
+  it("prices a run's 1h cache writes at the 1h rate in its cost breakdown", async () => {
+    await seedUsage({
+      id: 9143,
+      runId: "run-1h-writes",
+      threadId: "thread-6c",
+      input: 3_000,
+      output: 0,
+      read: 0,
+      write: 3_000,
+      write1h: 2_000,
+    });
+
+    const run = await getUsageRun({ runId: "run-1h-writes" }, ACCESS);
+
+    // 1,000 tokens at the 5m write rate and 2,000 at the 1h write rate.
+    expect(run!.cost.cacheWriteCents).toBeCloseTo(1.05, 5);
+    expect(run!.tokens.cacheWrite1hTokens).toBe(2_000);
   });
 
   it("reports an unknown outcome when the run has no trace", async () => {

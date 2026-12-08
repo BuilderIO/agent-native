@@ -3601,6 +3601,52 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
     expect(modelSpan?.ended).toBe(true);
   });
 
+  it("prices a model call's 1h cache writes at the 1h rate on its span", async () => {
+    const { spans, runtime } = createRecordingTracer();
+    __setAgentTraceRuntimeForTests(runtime as any);
+    const callUsage = {
+      inputTokens: 3_000,
+      outputTokens: 0,
+      cacheReadTokens: 0,
+      cacheWriteTokens: 3_000,
+      cacheWrite1hTokens: 2_000,
+      model: "claude-opus-5-5",
+    };
+
+    await instrumentAgentLoop({
+      runAgentLoop: async ({ send, onUsage }) => {
+        send({ type: "model_stream", status: "start" });
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        onUsage?.(callUsage as any);
+        send({
+          type: "model_stream",
+          status: "end",
+          reason: "end_turn",
+        });
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        return { ...callUsage, usageReported: true, llmCalls: 1 };
+      },
+      loopOpts: {
+        engine: { name: "anthropic" },
+        model: "claude-opus-5-5",
+        systemPrompt: "",
+        tools: [],
+        messages: [],
+        actions: {},
+        send: () => {},
+        signal: new AbortController().signal,
+      } as any,
+      runId: "run-otel-1h-writes",
+      threadId: "thread-1",
+      userId: "user@example.com",
+      config: { ...DEFAULT_OBSERVABILITY_CONFIG, enabled: true },
+    });
+
+    const modelSpan = spans.find((span) => span.name.startsWith("chat "));
+    // 1,000 tokens at the 5m write rate plus 2,000 at the 1h write rate.
+    expect(modelSpan?.attributes["llm.cost_cents_x100"]).toBe(50 + 160);
+  });
+
   it("ends an interrupted model attempt before a retry starts", async () => {
     const { spans, runtime } = createRecordingTracer();
     __setAgentTraceRuntimeForTests(runtime as any);

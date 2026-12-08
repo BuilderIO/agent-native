@@ -13,9 +13,9 @@ import {
 } from "./metrics-store.js";
 import {
   builderCreditsFromCostCents,
-  calculateCost as priceTokens,
   ensureUsageTable,
-  hasModelPricing,
+  estimateUsageCost,
+  type UsageCostInput,
 } from "./store.js";
 
 /** Run insights are always read for one app, never across all apps. */
@@ -45,6 +45,7 @@ export interface UsageTokenTotals {
   outputTokens: number;
   cacheReadTokens: number;
   cacheWriteTokens: number;
+  cacheWrite1hTokens: number;
 }
 
 export type UsageScoreSource = "heuristic" | "judge" | "human";
@@ -160,31 +161,44 @@ interface SpanRow {
 
 // Token-priced splits are estimates, so an unpriced model contributes none;
 // its rows are already flagged unavailable in the recorded spend.
-function calculateCost(...args: Parameters<typeof priceTokens>): number {
-  return hasModelPricing(args[2]) ? priceTokens(...args) : 0;
+function priceTokens(call: UsageCostInput): number {
+  const estimate = estimateUsageCost(call);
+  return estimate.status === "priced" ? estimate.centsX100 : 0;
 }
 
 function costBreakdown(
   tokens: UsageTokenTotals,
   model: string,
 ): UsageCostBreakdown {
-  const { inputTokens, outputTokens, cacheReadTokens, cacheWriteTokens } =
-    tokens;
+  const {
+    inputTokens,
+    outputTokens,
+    cacheReadTokens,
+    cacheWriteTokens,
+    cacheWrite1hTokens,
+  } = tokens;
   const uncached = Math.max(
     0,
     inputTokens - cacheReadTokens - cacheWriteTokens,
   );
   const cents = (centicents: number) => centicents / 100;
+  const price = (part: Omit<UsageCostInput, "model" | "promptTokens">) =>
+    cents(priceTokens({ ...part, model, promptTokens: inputTokens }));
   const breakdown = {
-    cacheReadCents: cents(
-      calculateCost(cacheReadTokens, 0, model, cacheReadTokens, 0),
-    ),
-    cacheWriteCents: cents(
-      calculateCost(cacheWriteTokens, 0, model, 0, cacheWriteTokens),
-    ),
-    uncachedInputCents: cents(calculateCost(uncached, 0, model)),
-    outputCents: cents(calculateCost(0, outputTokens, model)),
-    noCacheCents: cents(calculateCost(inputTokens, outputTokens, model)),
+    cacheReadCents: price({
+      inputTokens: cacheReadTokens,
+      outputTokens: 0,
+      cacheReadTokens,
+    }),
+    cacheWriteCents: price({
+      inputTokens: cacheWriteTokens,
+      outputTokens: 0,
+      cacheWriteTokens,
+      cacheWrite1hTokens,
+    }),
+    uncachedInputCents: price({ inputTokens: uncached, outputTokens: 0 }),
+    outputCents: price({ inputTokens: 0, outputTokens }),
+    noCacheCents: price({ inputTokens, outputTokens }),
   };
   const estimatedCents =
     breakdown.cacheReadCents +
@@ -237,6 +251,7 @@ function emptyTokens(): UsageTokenTotals {
     outputTokens: 0,
     cacheReadTokens: 0,
     cacheWriteTokens: 0,
+    cacheWrite1hTokens: 0,
   };
 }
 
@@ -246,6 +261,7 @@ function addTokens(a: UsageTokenTotals, b: UsageTokenTotals): UsageTokenTotals {
     outputTokens: a.outputTokens + b.outputTokens,
     cacheReadTokens: a.cacheReadTokens + b.cacheReadTokens,
     cacheWriteTokens: a.cacheWriteTokens + b.cacheWriteTokens,
+    cacheWrite1hTokens: a.cacheWrite1hTokens + b.cacheWrite1hTokens,
   };
 }
 
@@ -255,6 +271,7 @@ function tokensFromRow(row: Record<string, unknown>): UsageTokenTotals {
     outputTokens: numberField(row, "output_tokens"),
     cacheReadTokens: numberField(row, "cache_read_tokens"),
     cacheWriteTokens: numberField(row, "cache_write_tokens"),
+    cacheWrite1hTokens: numberField(row, "cache_write_1h_tokens"),
   };
 }
 
@@ -275,20 +292,28 @@ function restartCents(
 ): number {
   const reusable = Math.min(previousInput, tokens.inputTokens);
   const writesBilled = tokens.cacheWriteTokens > 0;
-  const ifCached = calculateCost(
-    tokens.inputTokens,
-    0,
+  const ifCachedWrites = writesBilled ? tokens.inputTokens - reusable : 0;
+  const ifCached = priceTokens({
+    inputTokens: tokens.inputTokens,
+    outputTokens: 0,
     model,
-    reusable,
-    writesBilled ? tokens.inputTokens - reusable : 0,
-  );
-  const actual = calculateCost(
-    tokens.inputTokens,
-    0,
+    cacheReadTokens: reusable,
+    cacheWriteTokens: ifCachedWrites,
+    cacheWrite1hTokens: writesBilled
+      ? Math.round(
+          (ifCachedWrites * tokens.cacheWrite1hTokens) /
+            tokens.cacheWriteTokens,
+        )
+      : 0,
+  });
+  const actual = priceTokens({
+    inputTokens: tokens.inputTokens,
+    outputTokens: 0,
     model,
-    tokens.cacheReadTokens,
-    tokens.cacheWriteTokens,
-  );
+    cacheReadTokens: tokens.cacheReadTokens,
+    cacheWriteTokens: tokens.cacheWriteTokens,
+    cacheWrite1hTokens: tokens.cacheWrite1hTokens,
+  });
   return Math.max(0, actual - ifCached) / 100;
 }
 
@@ -443,7 +468,7 @@ async function tracesByRun(runIds: string[]): Promise<Map<string, RunTrace>> {
   const { rows } = await getDbExec().execute({
     sql: `SELECT run_id, span_type, name, status, error_message, duration_ms,
         created_at, input_tokens, output_tokens, cache_read_tokens,
-        cache_write_tokens
+        cache_write_tokens, cache_write_1h_tokens
       FROM agent_trace_spans
       WHERE run_id IN (${runIds.map(() => "?").join(", ")})
       ORDER BY created_at ASC`,
@@ -539,6 +564,7 @@ const RUN_COLUMNS = `MIN(id) AS id, MIN(created_at) AS created_at,
   SUM(input_tokens) AS input_tokens, SUM(output_tokens) AS output_tokens,
   SUM(cache_read_tokens) AS cache_read_tokens,
   SUM(cache_write_tokens) AS cache_write_tokens,
+  SUM(cache_write_1h_tokens) AS cache_write_1h_tokens,
   SUM(cost_cents_x100) AS cost_cents_x100`;
 
 async function billingByRun(
@@ -553,7 +579,8 @@ async function billingByRun(
         SUM(builder_credits_used) AS builder_credits,
         SUM(input_tokens) AS input_tokens, SUM(output_tokens) AS output_tokens,
         SUM(cache_read_tokens) AS cache_read_tokens,
-        SUM(cache_write_tokens) AS cache_write_tokens
+        SUM(cache_write_tokens) AS cache_write_tokens,
+        SUM(cache_write_1h_tokens) AS cache_write_1h_tokens
       FROM token_usage
       WHERE run_id = ? AND ${scope.where}
       GROUP BY engine_name, model, cost_source, missing_builder_credits, unpriced`,
@@ -685,6 +712,7 @@ async function costsByRun(
         SUM(output_tokens) AS output_tokens,
         SUM(cache_read_tokens) AS cache_read_tokens,
         SUM(cache_write_tokens) AS cache_write_tokens,
+        SUM(cache_write_1h_tokens) AS cache_write_1h_tokens,
         SUM(cost_cents_x100) AS cost_cents_x100
       FROM token_usage
       WHERE run_id IN (${runIds.map(() => "?").join(", ")}) AND ${scope.where}
@@ -732,6 +760,7 @@ export async function getUsageInsights(
           SUM(input_tokens) AS input_tokens, SUM(output_tokens) AS output_tokens,
           SUM(cache_read_tokens) AS cache_read_tokens,
           SUM(cache_write_tokens) AS cache_write_tokens,
+          SUM(cache_write_1h_tokens) AS cache_write_1h_tokens,
           SUM(cost_cents_x100) AS cost_cents_x100
         FROM token_usage WHERE ${periodWhere}
         GROUP BY 1, 2, 3`,

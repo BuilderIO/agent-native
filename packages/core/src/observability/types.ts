@@ -31,6 +31,8 @@ export interface TraceSpan {
   outputTokens: number;
   cacheReadTokens: number;
   cacheWriteTokens: number;
+  /** The part of `cacheWriteTokens` written with the 1h TTL; the rest is 5m. */
+  cacheWrite1hTokens?: number;
   costCentsX100: number;
   durationMs: number;
   status: SpanStatus;

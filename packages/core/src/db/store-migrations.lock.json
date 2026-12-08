@@ -813,6 +813,10 @@
     {
       "name": "observability-org-scope-legacy-threads",
       "checksum": "e9e749744df6b0e4"
+    },
+    {
+      "name": "trace-span-cache-write-1h-tokens",
+      "checksum": "3efc9fc098817a2a"
     }
   ],
   "observational_memory": [
@@ -1267,6 +1271,10 @@
     {
       "name": "indexes",
       "checksum": null
+    },
+    {
+      "name": "cache-write-1h-tokens",
+      "checksum": "987ebcae0220c44c"
     }
   ],
   "usage_alerts": [

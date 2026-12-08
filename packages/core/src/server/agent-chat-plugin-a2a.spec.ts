@@ -196,6 +196,7 @@ vi.mock("./social-og-image.js", () => ({
 
 import { extractA2APersistedMutationReceipts } from "../a2a/artifact-response.js";
 import { EngineError } from "../agent/engine/types.js";
+import { mergeAgentLoopUsage } from "../agent/production-agent.js";
 import * as runManagerModule from "../agent/run-manager.js";
 import { replayCompletedTurn } from "../agent/run-manager.js";
 import { markRunAborted } from "../agent/run-store.js";
@@ -295,6 +296,45 @@ describe("A2A receiver usage ledger", () => {
       outputTokens: 5,
       builderCreditsUsed: 0.05,
     });
+  });
+
+  it("keeps 1h cache writes and per-call cost when an A2A run's usage is recorded", async () => {
+    const runUsage = usage();
+    for (const call of [
+      {
+        cacheWriteTokens: 60,
+        cacheWrite1hTokens: 40,
+        estimatedCostCentsX100: 7,
+      },
+      {
+        cacheWriteTokens: 20,
+        cacheWrite1hTokens: 20,
+        estimatedCostCentsX100: 5,
+      },
+    ]) {
+      mergeAgentLoopUsage(runUsage, {
+        ...usage(),
+        inputTokens: 100,
+        unpricedCalls: 0,
+        usageReported: true,
+        ...call,
+      });
+    }
+
+    await runA2AWithUsageLedger(Promise.resolve("done"), {
+      ...identity,
+      usage: runUsage,
+      persistUsage: recordUsageMock,
+    });
+
+    expect(recordUsageMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        cacheWriteTokens: 80,
+        cacheWrite1hTokens: 60,
+        estimatedCostCentsX100: 12,
+        unpricedCalls: 0,
+      }),
+    );
   });
 
   it("persists usage observed before a terminal error and preserves the run error", async () => {

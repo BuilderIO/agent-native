@@ -284,6 +284,14 @@ export interface UsageRecord {
   cacheWriteTokens?: number;
   /** The part of `cacheWriteTokens` written with the 1h TTL; the rest is 5m. */
   cacheWrite1hTokens?: number;
+  /**
+   * Sum of per-call estimates for an aggregated record. Pass it with
+   * `unpricedCalls`: Haiku 5.5 tiers on one request's prompt, so a run total
+   * cannot be priced as if it were a single prompt.
+   */
+  estimatedCostCentsX100?: number;
+  /** Calls in an aggregated record whose model has no rate. */
+  unpricedCalls?: number;
   model: string;
   label?: string;
   app?: string;
@@ -408,6 +416,10 @@ export const usageStore = defineStore({
         );
       },
     },
+    {
+      name: "cache-write-1h-tokens",
+      sql: `ALTER TABLE token_usage ADD COLUMN IF NOT EXISTS cache_write_1h_tokens BIGINT NOT NULL DEFAULT 0`,
+    },
   ],
 });
 
@@ -415,23 +427,41 @@ export function ensureUsageTable(): Promise<void> {
   return usageStore.ready();
 }
 
-export function calculateCost(
-  inputTokens: number,
-  outputTokens: number,
-  model: string,
-  cacheReadTokens = 0,
-  cacheWriteTokens = 0,
-  cacheWrite1hTokens = 0,
-): number {
+export interface UsageCostInput {
+  inputTokens: number;
+  outputTokens: number;
+  model: string;
+  cacheReadTokens?: number;
+  cacheWriteTokens?: number;
+  cacheWrite1hTokens?: number;
+  /** The request's whole prompt, when pricing only part of it. Defaults to `inputTokens`. */
+  promptTokens?: number;
+}
+
+export type UsageCostEstimate =
+  | { status: "priced"; centsX100: number }
+  | { status: "unpriced" };
+
+/** Prices one model request; `inputTokens` is that request's whole prompt. */
+export function estimateUsageCost(call: UsageCostInput): UsageCostEstimate {
+  const {
+    inputTokens,
+    outputTokens,
+    model,
+    cacheReadTokens = 0,
+    cacheWriteTokens = 0,
+    cacheWrite1hTokens = 0,
+    promptTokens = inputTokens,
+  } = call;
   const rule = PRICING.find((entry) => entry.match.test(model));
-  if (!rule) throw new UnpricedModelError(model);
+  if (!rule) return { status: "unpriced" };
   if (cacheWrite1hTokens > cacheWriteTokens) {
     throw new RangeError(
       "1h cache write tokens cannot exceed total cache write tokens.",
     );
   }
   const p =
-    rule.longPrompt && inputTokens > rule.longPrompt.aboveTokens
+    rule.longPrompt && promptTokens > rule.longPrompt.aboveTokens
       ? rule.longPrompt.pricing
       : rule.pricing;
   const uncachedInputTokens = Math.max(
@@ -444,7 +474,30 @@ export function calculateCost(
     (cacheReadTokens / 1_000_000) * p.cacheRead * 100 +
     ((cacheWriteTokens - cacheWrite1hTokens) / 1_000_000) * p.cacheWrite * 100 +
     (cacheWrite1hTokens / 1_000_000) * (p.cacheWrite1h ?? p.cacheWrite) * 100;
-  return rawCenticents > 0 ? Math.max(1, Math.round(rawCenticents)) : 0;
+  return {
+    status: "priced",
+    centsX100: rawCenticents > 0 ? Math.max(1, Math.round(rawCenticents)) : 0,
+  };
+}
+
+export function calculateCost(
+  inputTokens: number,
+  outputTokens: number,
+  model: string,
+  cacheReadTokens = 0,
+  cacheWriteTokens = 0,
+  cacheWrite1hTokens = 0,
+): number {
+  const estimate = estimateUsageCost({
+    inputTokens,
+    outputTokens,
+    model,
+    cacheReadTokens,
+    cacheWriteTokens,
+    cacheWrite1hTokens,
+  });
+  if (estimate.status === "unpriced") throw new UnpricedModelError(model);
+  return estimate.centsX100;
 }
 
 export async function recordUsage(record: UsageRecord): Promise<void>;
@@ -477,6 +530,8 @@ export async function recordUsage(
     cacheReadTokens = 0,
     cacheWriteTokens = 0,
     cacheWrite1hTokens = 0,
+    estimatedCostCentsX100,
+    unpricedCalls,
     model: modelName,
     label,
     app,
@@ -518,12 +573,14 @@ export async function recordUsage(
   const resolvedRef = refId ?? "";
   const resolvedOrgId = orgId ?? getRequestOrgId() ?? null;
 
+  const perCallEstimate =
+    estimatedCostCentsX100 != null || unpricedCalls != null;
   let resolvedCostSource =
     costSource ?? (costCentsX100 == null ? "estimated" : "reported");
   if (
     resolvedCostSource === "estimated" &&
     costCentsX100 == null &&
-    !hasModelPricing(modelName)
+    (perCallEstimate ? (unpricedCalls ?? 0) > 0 : !hasModelPricing(modelName))
   ) {
     resolvedCostSource = "unavailable";
   }
@@ -531,6 +588,7 @@ export async function recordUsage(
     resolvedCostSource === "unavailable"
       ? 0
       : (costCentsX100 ??
+        estimatedCostCentsX100 ??
         calculateCost(
           inTok,
           outTok,
@@ -547,6 +605,7 @@ export async function recordUsage(
     outTok,
     cacheReadTokens,
     cacheWriteTokens,
+    cacheWrite1hTokens,
     costX100,
     builderCreditsUsed ?? null,
     engineName ?? null,
@@ -574,8 +633,8 @@ export async function recordUsage(
     : "";
   await client.execute({
     sql: `${replaceRefSql}INSERT INTO token_usage
-      (id, owner_email, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, cost_cents_x100, builder_credits_used, engine_name, cost_source, model, label, app, ref_id, org_id, run_id, thread_id, task_id, integration_scope_id, source_platform, source_id, created_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      (id, owner_email, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, cache_write_1h_tokens, cost_cents_x100, builder_credits_used, engine_name, cost_source, model, label, app, ref_id, org_id, run_id, thread_id, task_id, integration_scope_id, source_platform, source_id, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     args: resolvedRef
       ? [resolvedLabel, resolvedRef, resolvedOrgId, ...insertArgs]
       : insertArgs,

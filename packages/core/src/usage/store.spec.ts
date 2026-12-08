@@ -79,6 +79,7 @@ beforeEach(async () => {
     output_tokens BIGINT NOT NULL DEFAULT 0,
     cache_read_tokens BIGINT NOT NULL DEFAULT 0,
     cache_write_tokens BIGINT NOT NULL DEFAULT 0,
+    cache_write_1h_tokens BIGINT NOT NULL DEFAULT 0,
     cost_cents_x100 BIGINT NOT NULL DEFAULT 0,
     builder_credits_used NUMERIC,
     engine_name TEXT,
@@ -447,6 +448,54 @@ describe("recordUsage", () => {
       model: "claude-opus-5-5",
     });
     await expect(getUserUsageCents("a@example.com")).resolves.toBeCloseTo(800);
+  });
+
+  it("persists the 1h cache write count on the row", async () => {
+    await recordUsage({
+      ownerEmail: "a@example.com",
+      inputTokens: 1_000,
+      outputTokens: 0,
+      cacheWriteTokens: 600,
+      cacheWrite1hTokens: 200,
+      model: "claude-opus-5-5",
+    });
+    const row = (await pglite
+      .prepare(
+        `SELECT cache_write_tokens, cache_write_1h_tokens FROM token_usage`,
+      )
+      .get()) as Record<string, number>;
+    expect(Number(row.cache_write_tokens)).toBe(600);
+    expect(Number(row.cache_write_1h_tokens)).toBe(200);
+  });
+
+  it("stores the sum of per-call estimates instead of repricing the run total", async () => {
+    await recordUsage({
+      ownerEmail: "a@example.com",
+      inputTokens: 130_000,
+      outputTokens: 2_000,
+      model: "claude-haiku-5-5",
+      estimatedCostCentsX100: 123,
+      unpricedCalls: 0,
+    });
+    const row = (await pglite
+      .prepare(`SELECT cost_cents_x100, cost_source FROM token_usage`)
+      .get()) as { cost_cents_x100: number; cost_source: string };
+    expect(row).toEqual({ cost_cents_x100: 123, cost_source: "estimated" });
+  });
+
+  it("records a run with any unpriced call as unavailable, not as its priced part", async () => {
+    await recordUsage({
+      ownerEmail: "a@example.com",
+      inputTokens: 1_000,
+      outputTokens: 100,
+      model: "claude-haiku-5-5",
+      estimatedCostCentsX100: 50,
+      unpricedCalls: 1,
+    });
+    const row = (await pglite
+      .prepare(`SELECT cost_cents_x100, cost_source FROM token_usage`)
+      .get()) as { cost_cents_x100: number; cost_source: string };
+    expect(row).toEqual({ cost_cents_x100: 0, cost_source: "unavailable" });
   });
 
   it("supports the legacy positional 4-arg signature", async () => {

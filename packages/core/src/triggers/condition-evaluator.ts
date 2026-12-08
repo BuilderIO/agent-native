@@ -336,6 +336,7 @@ Does the event payload satisfy the condition above? Respond with ONLY "yes" or "
     outputTokens: 0,
     cacheReadTokens: 0,
     cacheWriteTokens: 0,
+    cacheWrite1hTokens: 0,
     builderCreditsUsed: undefined as number | undefined,
   };
   try {
@@ -358,6 +359,7 @@ Does the event payload satisfy the condition above? Respond with ONLY "yes" or "
         usage.outputTokens += event.outputTokens;
         usage.cacheReadTokens += event.cacheReadTokens ?? 0;
         usage.cacheWriteTokens += event.cacheWriteTokens ?? 0;
+        usage.cacheWrite1hTokens += event.cacheWrite1hTokens ?? 0;
         if (event.builderCreditsUsed !== undefined) {
           usage.builderCreditsUsed =
             (usage.builderCreditsUsed ?? 0) + event.builderCreditsUsed;
@@ -382,6 +384,9 @@ Does the event payload satisfy the condition above? Respond with ONLY "yes" or "
         outputTokens: usage.outputTokens,
         cacheReadTokens: usage.cacheReadTokens,
         cacheWriteTokens: usage.cacheWriteTokens,
+        ...(usage.cacheWrite1hTokens > 0
+          ? { cacheWrite1hTokens: usage.cacheWrite1hTokens }
+          : {}),
         ...(usage.builderCreditsUsed === undefined
           ? {}
           : { builderCreditsUsed: usage.builderCreditsUsed }),

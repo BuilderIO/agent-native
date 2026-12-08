@@ -1897,6 +1897,9 @@ async function recordIntegrationUsage(options: {
       outputTokens: usage.outputTokens,
       cacheReadTokens: usage.cacheReadTokens,
       cacheWriteTokens: usage.cacheWriteTokens,
+      cacheWrite1hTokens: usage.cacheWrite1hTokens,
+      estimatedCostCentsX100: usage.estimatedCostCentsX100,
+      unpricedCalls: usage.unpricedCalls,
       builderCreditsUsed: usage.builderCreditsUsed,
       engineName: usage.engineName,
       model: usage.model,
@@ -2033,15 +2036,22 @@ async function settleApplicableIntegrationBudgets(
   if (usage) {
     const { calculateCost, hasModelPricing } =
       await import("../usage/store.js");
-    actualCostMicros = hasModelPricing(usage.model)
-      ? calculateCost(
-          usage.inputTokens,
-          usage.outputTokens,
-          usage.model,
-          usage.cacheReadTokens,
-          usage.cacheWriteTokens,
-        ) * 100
-      : undefined;
+    if (usage.estimatedCostCentsX100 != null) {
+      actualCostMicros = usage.unpricedCalls
+        ? undefined
+        : usage.estimatedCostCentsX100 * 100;
+    } else {
+      actualCostMicros = hasModelPricing(usage.model)
+        ? calculateCost(
+            usage.inputTokens,
+            usage.outputTokens,
+            usage.model,
+            usage.cacheReadTokens,
+            usage.cacheWriteTokens,
+            usage.cacheWrite1hTokens,
+          ) * 100
+        : undefined;
+    }
   }
   await Promise.all(
     reservations.map((reservation) =>

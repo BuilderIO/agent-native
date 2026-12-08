@@ -801,6 +801,7 @@ export async function instrumentAgentLoop(opts: {
     model: string,
     cacheReadTokens?: number,
     cacheWriteTokens?: number,
+    cacheWrite1hTokens?: number,
   ) => number;
   let calculateCost: CostCalculator | undefined;
   const calculateUsageCost = (
@@ -814,6 +815,7 @@ export async function instrumentAgentLoop(opts: {
         callUsage.model,
         callUsage.cacheReadTokens,
         callUsage.cacheWriteTokens,
+        callUsage.cacheWrite1hTokens,
       );
     } catch {
       // coercion-ok: cost estimation is enrichment and cannot fail tracing.
@@ -1578,14 +1580,17 @@ export async function instrumentAgentLoop(opts: {
       let costCentsX100 = 0;
       try {
         ({ calculateCost } = await import("../usage/store.js"));
-        if (usage) {
-          costCentsX100 = calculateCost(
-            usage.inputTokens,
-            usage.outputTokens,
-            usage.model,
-            usage.cacheReadTokens,
-            usage.cacheWriteTokens,
-          );
+        if (usage && !usage.unpricedCalls) {
+          costCentsX100 =
+            usage.estimatedCostCentsX100 ??
+            calculateCost(
+              usage.inputTokens,
+              usage.outputTokens,
+              usage.model,
+              usage.cacheReadTokens,
+              usage.cacheWriteTokens,
+              usage.cacheWrite1hTokens,
+            );
         }
         // Cost estimation is enrichment: a pricing-table miss leaves the span
         // without a cost rather than failing the trace.
@@ -1751,6 +1756,7 @@ export async function instrumentAgentLoop(opts: {
                 callUsage.model,
                 callUsage.cacheReadTokens,
                 callUsage.cacheWriteTokens,
+                callUsage.cacheWrite1hTokens,
               );
               // Cost estimation is enrichment: a pricing-table miss leaves the
               // generation without a cost rather than failing the trace.
@@ -1818,6 +1824,7 @@ export async function instrumentAgentLoop(opts: {
             outputTokens: callUsage?.outputTokens ?? 0,
             cacheReadTokens: callUsage?.cacheReadTokens ?? 0,
             cacheWriteTokens: callUsage?.cacheWriteTokens ?? 0,
+            cacheWrite1hTokens: callUsage?.cacheWrite1hTokens ?? 0,
             costCentsX100: callCostCentsX100 ?? 0,
             durationMs: generation.latencyMs,
             status: generationStatus,

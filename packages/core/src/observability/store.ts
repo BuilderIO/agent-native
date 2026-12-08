@@ -516,6 +516,10 @@ export const observabilityStore = defineStore({
       OBSERVABILITY_MIGRATIONS,
       { data: [1, 2, 3] },
     ),
+    {
+      name: "trace-span-cache-write-1h-tokens",
+      sql: `ALTER TABLE agent_trace_spans ADD COLUMN IF NOT EXISTS cache_write_1h_tokens BIGINT NOT NULL DEFAULT 0`,
+    },
   ],
 });
 
@@ -530,8 +534,8 @@ export async function insertTraceSpan(span: TraceSpan): Promise<void> {
     sql: `INSERT INTO agent_trace_spans
       (id, run_id, thread_id, user_id, org_id, parent_span_id, span_type, name,
        input_tokens, output_tokens, cache_read_tokens, cache_write_tokens,
-       cost_cents_x100, duration_ms, status, error_message, metadata, created_at, ended_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       cache_write_1h_tokens, cost_cents_x100, duration_ms, status, error_message, metadata, created_at, ended_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     args: [
       span.id,
       span.runId,
@@ -545,6 +549,7 @@ export async function insertTraceSpan(span: TraceSpan): Promise<void> {
       span.outputTokens,
       span.cacheReadTokens,
       span.cacheWriteTokens,
+      span.cacheWrite1hTokens ?? 0,
       span.costCentsX100,
       span.durationMs,
       span.status,
@@ -2289,6 +2294,9 @@ function rowToTraceSpan(row: Record<string, any>): TraceSpan {
     outputTokens: Number(row.output_tokens ?? 0),
     cacheReadTokens: Number(row.cache_read_tokens ?? 0),
     cacheWriteTokens: Number(row.cache_write_tokens ?? 0),
+    ...(Number(row.cache_write_1h_tokens ?? 0) > 0
+      ? { cacheWrite1hTokens: Number(row.cache_write_1h_tokens) }
+      : {}),
     costCentsX100: Number(row.cost_cents_x100 ?? 0),
     durationMs,
     status: row.status as TraceSpan["status"],
