@@ -8065,9 +8065,13 @@ async function mountBetterAuthRoutes(
       } catch (e: any) {
         if (!isExpectedAuthFailure(e)) {
           captureAuthError(e, { route: "magic-link", email });
+          console.error("[auth] magic-link send failed:", e?.message);
         }
         const authError = publicAuthError(e, AUTH_MAGIC_LINK_FALLBACK);
-        setResponseStatus(event, authError.statusCode ?? 400);
+        setResponseStatus(
+          event,
+          authError.statusCode ?? (isExpectedAuthFailure(e) ? 400 : 500),
+        );
         return {
           error: authError.message,
           ...(authError.code ? { code: authError.code } : {}),

@@ -375,6 +375,55 @@ describe("server/auth", () => {
       expect(authHandler).not.toHaveBeenCalled();
     });
 
+    it("reports unexpected send failures as 500 and expected auth failures as 400", async () => {
+      vi.stubEnv("NODE_ENV", "development");
+      vi.stubEnv("RESEND_API_KEY", "resend-example-key");
+      let failure = new Error("Email provider rejected the send");
+      const signInMagicLink = vi.fn(async () => {
+        throw failure;
+      });
+      vi.doMock("./better-auth-instance.js", () => ({
+        getBetterAuth: vi.fn(async () => ({
+          handler: vi.fn(async () => new Response("{}")),
+          api: {
+            getSession: vi.fn(async () => null),
+            signInEmail: vi.fn(),
+            signInMagicLink,
+            signUpEmail: vi.fn(),
+            signOut: vi.fn(),
+          },
+        })),
+        getBetterAuthSync: vi.fn(() => undefined),
+      }));
+      vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
+        getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
+        isLocalDatabase: () => true,
+        retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
+        describeDbError: (error: unknown) => String(error),
+      }));
+      const { autoMountAuth } = await import("./auth.js");
+      const app = createMockApp();
+      await autoMountAuth(app);
+
+      const handler = app.use.mock.calls.find(
+        (call) => call[0] === "/_agent-native/auth/magic-link",
+      )?.[1];
+
+      const unexpected = createJsonPostEvent("/_agent-native/auth/magic-link", {
+        email: "owner@example.com",
+      });
+      await handler(unexpected);
+      expect(unexpected.res.status).toBe(500);
+
+      failure = new Error("Invalid email address");
+      const expected = createJsonPostEvent("/_agent-native/auth/magic-link", {
+        email: "owner@example.com",
+      });
+      await handler(expected);
+      expect(expected.res.status).toBe(400);
+    });
+
     it("normalizes the email and uses absolute same-origin callbacks", async () => {
       vi.stubEnv("NODE_ENV", "development");
       vi.stubEnv("RESEND_API_KEY", "resend-example-key");
