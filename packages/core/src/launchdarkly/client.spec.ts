@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url";
+
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const getAppConfigMock = vi.fn();
@@ -114,5 +116,26 @@ describe("closeLaunchDarklyClient", () => {
     });
     await getLaunchDarklyClient();
     expect(initMock).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("server bundling", () => {
+  it("pulls the SDK into a server bundle so deployed functions ship it", async () => {
+    const { build } = await import("esbuild");
+    const result = await build({
+      entryPoints: [fileURLToPath(new URL("./client.ts", import.meta.url))],
+      bundle: true,
+      platform: "node",
+      format: "esm",
+      write: false,
+      metafile: true,
+      logLevel: "silent",
+    });
+
+    expect(
+      Object.keys(result.metafile.inputs).some((input) =>
+        input.includes("node_modules/@launchdarkly/node-server-sdk/"),
+      ),
+    ).toBe(true);
   });
 });
