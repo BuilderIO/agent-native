@@ -578,6 +578,15 @@ mod clip_upload_config_tests {
     async fn a_retry_backoff_waits_until_stop_or_discard() {
         let ctrl = ctrl();
         let recording = LiveUploadRetry::default();
+        assert!(
+            tokio::time::timeout(
+                Duration::from_millis(200),
+                recording.wait(&ctrl, LIVE_UPLOAD_RETRY_MAX_MS)
+            )
+            .await
+            .is_err(),
+            "a backoff while recording should wait"
+        );
         let stop = async {
             tokio::time::sleep(Duration::from_millis(100)).await;
             ctrl.finalize.store(true, Ordering::SeqCst);
