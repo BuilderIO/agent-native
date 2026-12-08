@@ -1935,9 +1935,6 @@ export function createAgentChatPlugin(
       const frameworkContextTool = createFrameworkContextEntry();
       const leanPrompt = options?.leanPrompt === true;
       const lazyContext = options?.lazyContext !== false && !leanPrompt;
-      // Delegated surfaces never get database tools or a schema block, so lean
-      // mode must not push them onto eager resources; only an explicit
-      // `lazyContext: false` does.
       const delegatedLazyContext = options?.lazyContext !== false;
       const skipFilesContext =
         leanPrompt || (options?.skipFilesContext ?? lazyContext);

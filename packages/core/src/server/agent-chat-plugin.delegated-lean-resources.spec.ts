@@ -1,20 +1,23 @@
 import { createApp, mockEvent } from "h3";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+type A2AConfig = import("../a2a/types.js").A2AConfig;
+type MCPConfig = import("../mcp/build-server.js").MCPConfig;
+type AgentLoopOptions = Parameters<
+  typeof import("./agent-chat/action-filters-a2a.js").runA2AAgentLoop
+>[0];
+type TestNitroApp = {
+  h3App: ReturnType<typeof createApp>;
+  hooks: {
+    hook(name: string, callback: () => void | Promise<void>): void;
+  };
+};
+
 const booted = vi.hoisted(() => ({
   initPromises: [] as Promise<void>[],
-  a2aConfig: undefined as
-    | {
-        handler: (
-          message: unknown,
-          context: unknown,
-        ) => AsyncGenerator<unknown, void>;
-      }
-    | undefined,
-  mcpConfig: undefined as
-    | { askAgent: (message: string) => Promise<unknown> }
-    | undefined,
-  loopRuns: [] as Array<{ protocol: string; runOptions: any }>,
+  a2aConfig: undefined as A2AConfig | undefined,
+  mcpConfig: undefined as MCPConfig | undefined,
+  loopRuns: [] as Array<{ protocol: string; runOptions: AgentLoopOptions }>,
   promptCompact: [] as boolean[],
   schemaBlockBuilds: [] as unknown[][],
 }));
@@ -47,11 +50,10 @@ vi.mock("./agent-chat/prompt-resources.js", async (importOriginal) => {
   };
 });
 
-// Stop each delegated run once its system prompt is assembled.
 vi.mock("./agent-chat/action-filters-a2a.js", async (importOriginal) => {
   const actual =
     await importOriginal<typeof import("./agent-chat/action-filters-a2a.js")>();
-  const stop = (protocol: string) => async (runOptions: any) => {
+  const stop = (protocol: string) => async (runOptions: AgentLoopOptions) => {
     booted.loopRuns.push({ protocol, runOptions });
     throw new Error("agent loop reached");
   };
@@ -65,23 +67,23 @@ vi.mock("./agent-chat/action-filters-a2a.js", async (importOriginal) => {
 vi.mock("./framework-request-handler.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./framework-request-handler.js")>()),
   awaitBootstrap: () => Promise.resolve(),
-  getH3App: (nitroApp: any) => nitroApp.h3App,
+  getH3App: (nitroApp: TestNitroApp) => nitroApp.h3App,
   markDefaultPluginProvided: vi.fn(),
-  trackPluginInit: (_nitroApp: any, promise: Promise<void>) => {
+  trackPluginInit: (_nitroApp: TestNitroApp, promise: Promise<void>) => {
     booted.initPromises.push(promise);
   },
 }));
 
 vi.mock("../a2a/server.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../a2a/server.js")>()),
-  mountA2A: (_app: unknown, config: any) => {
+  mountA2A: (_app: unknown, config: A2AConfig) => {
     booted.a2aConfig = config;
   },
 }));
 
 vi.mock("../mcp/server.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../mcp/server.js")>()),
-  mountMCP: (_nitroApp: unknown, config: any) => {
+  mountMCP: (_nitroApp: unknown, config: MCPConfig) => {
     booted.mcpConfig = config;
   },
 }));
@@ -133,7 +135,7 @@ async function boot(lazyContext: boolean | undefined): Promise<void> {
       },
     },
   };
-  createAgentChatPlugin({
+  await createAgentChatPlugin({
     actions: () => ({
       "list-decks": {
         tool: {
@@ -155,23 +157,29 @@ async function runDelegated(taskId: string): Promise<void> {
   await runWithRequestContext(
     { userEmail: "alice@example.com", orgId: "acme" },
     async () => {
-      await booted
-        .a2aConfig!.handler(
-          { role: "user", parts: [{ type: "text", text: "list my decks" }] },
-          {
-            taskId,
-            metadata: {},
-            event: mockEvent(
-              new Request("http://localhost/_agent-native/a2a", {
-                method: "POST",
-              }),
-            ),
-            writeArtifact: () => "",
-          },
-        )
-        .next()
-        .catch(() => null);
-      await booted.mcpConfig!.askAgent("list my decks").catch(() => null);
+      const handler = booted.a2aConfig?.handler;
+      const askAgent = booted.mcpConfig?.askAgent;
+      if (!handler || !askAgent) {
+        throw new Error("Delegated handlers were not mounted");
+      }
+      const response = handler(
+        { role: "user", parts: [{ type: "text", text: "list my decks" }] },
+        {
+          taskId,
+          metadata: {},
+          event: mockEvent(
+            new Request("http://localhost/_agent-native/a2a", {
+              method: "POST",
+            }),
+          ),
+          writeArtifact: () => "",
+        },
+      );
+      if (!("next" in response)) {
+        throw new Error("Expected the A2A handler to return a stream");
+      }
+      await response.next().catch(() => null);
+      await askAgent("list my decks").catch(() => null);
     },
   );
 }
