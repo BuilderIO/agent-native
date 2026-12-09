@@ -22,7 +22,11 @@ import {
   toolSearchBenchmarkCoreSpecs,
   weighTests,
 } from "./ci-test-lanes.ts";
-import { loadTimings } from "./ci-test-timings.ts";
+import {
+  collectTimings,
+  loadTimings,
+  WALL_RATIO_PREFIX,
+} from "./ci-test-timings.ts";
 
 const pkgs = (...entries: Array<[string, number]>) =>
   entries.map(([name, files]) => ({ name, files }));
@@ -711,12 +715,12 @@ test("a file named inside another's name rides with it, and zero-second files ke
 
 test("a src-level file also claims same-named files in subfolders", () => {
   const tests = weighTests(
-    "pkg",
+    "packages/core",
     ["src/index.spec.ts", "src/a/index.spec.ts", "src/other.spec.ts"],
     new Map([
-      ["pkg/src/index.spec.ts", 2],
-      ["pkg/src/a/index.spec.ts", 3],
-      ["pkg/src/other.spec.ts", 1],
+      ["packages/core/src/index.spec.ts", 2],
+      ["packages/core/src/a/index.spec.ts", 3],
+      ["packages/core/src/other.spec.ts", 1],
     ]),
   );
   assert.deepEqual(tests.map((x) => x.file).sort(), [
@@ -724,4 +728,49 @@ test("a src-level file also claims same-named files in subfolders", () => {
     "src/other.spec.ts",
   ]);
   assert.equal(tests.find((x) => x.file === "src/index.spec.ts")?.weight, 5);
+});
+
+test("a shardable package with timed files gets explicit per-shard file lists", () => {
+  const tests = ["a", "b", "c", "d", "e", "f"].map((name, i) => ({
+    file: `src/${name}.test.ts`,
+    weight: 60 - i * 10,
+  }));
+  const pkg = {
+    name: "design",
+    dir: "templates/design",
+    files: 210,
+    shardable: true,
+    tests,
+  };
+  const items = splitLargePackages([pkg], 3, 0).filter((i) => i.shard);
+  const listed = items.flatMap((item) => item.tests ?? []).sort();
+  assert.deepEqual(
+    listed,
+    tests.map((t) => `templates/design/${t.file}`).sort(),
+  );
+  assert.equal(
+    items.reduce((sum, item) => sum + item.files, 0),
+    210,
+  );
+});
+
+test("records each package's wall/sum ratio next to its file timings", () => {
+  const root = mkdtempSync(join(tmpdir(), "timings-"));
+  try {
+    mkdirSync(join(root, "pkg"));
+    const at = (name: string) => ({
+      name: join(root, "pkg", name),
+      startTime: 0,
+      endTime: 10_000,
+    });
+    writeFileSync(
+      join(root, "pkg", "vitest-timings.json"),
+      JSON.stringify({ testResults: [at("a.test.ts"), at("b.test.ts")] }),
+    );
+    const timings = collectTimings(root);
+    assert.equal(timings["pkg/a.test.ts"], 10);
+    assert.equal(timings[`${WALL_RATIO_PREFIX}pkg`], 0.5);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });

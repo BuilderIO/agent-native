@@ -472,8 +472,16 @@ jobs:
           for i in $(seq 0 $(($(jq length <<<"$PACKAGE_SHARDS") - 1))); do
             name="$(jq -r ".[$i].name" <<<"$PACKAGE_SHARDS")"
             shard="$(jq -r ".[$i].shard" <<<"$PACKAGE_SHARDS")"
+            mapfile -t shard_files < <(
+              jq -r ".[$i].tests // [] | .[]" <<<"$PACKAGE_SHARDS" | sed "s|^|$GITHUB_WORKSPACE/|"
+            )
+            if ((${#shard_files[@]} == 0)); then
+              echo "::error::Planner emitted $name ($shard) with no test files"
+              status=1
+              continue
+            fi
             echo "::group::$name ($shard)"
-            pnpm --filter "$name" run test --shard="$shard" "${excludes[@]}" || status=1
+            pnpm --filter "$name" run test "${shard_files[@]}" "${excludes[@]}" || status=1
             echo "::endgroup::"
           done
           exit "$status"
@@ -604,8 +612,16 @@ jobs:
           for i in $(seq 0 $(($(jq length <<<"$PACKAGE_SHARDS") - 1))); do
             name="$(jq -r ".[$i].name" <<<"$PACKAGE_SHARDS")"
             shard="$(jq -r ".[$i].shard" <<<"$PACKAGE_SHARDS")"
+            mapfile -t shard_files < <(
+              jq -r ".[$i].tests // [] | .[]" <<<"$PACKAGE_SHARDS" | sed "s|^|$GITHUB_WORKSPACE/|"
+            )
+            if ((${#shard_files[@]} == 0)); then
+              echo "::error::Planner emitted $name ($shard) with no test files"
+              status=1
+              continue
+            fi
             echo "::group::$name ($shard)"
-            pnpm --filter "$name" run test --shard="$shard" "${excludes[@]}" || status=1
+            pnpm --filter "$name" run test "${shard_files[@]}" "${excludes[@]}" || status=1
             echo "::endgroup::"
           done
           exit "$status"

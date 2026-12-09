@@ -18,7 +18,11 @@ import {
   isStandaloneE2eRunner,
   normalizeChangedPath,
 } from "./ci-change-scope.ts";
-import { loadTimings, type TestTimings } from "./ci-test-timings.ts";
+import {
+  loadTimings,
+  WALL_RATIO_PREFIX,
+  type TestTimings,
+} from "./ci-test-timings.ts";
 import { pnpmCommand } from "./lib/pnpm-command.ts";
 
 const ROOT = process.cwd();
@@ -75,15 +79,18 @@ interface TestFile {
 
 interface WeightedPkg {
   name: string;
+  dir?: string;
   files: number;
   shardable?: boolean;
   tests?: readonly TestFile[];
+  startup?: number;
 }
 
 interface LaneItem {
   name: string;
   files: number;
   shard?: string;
+  tests?: string[];
 }
 
 type PnpmWorkspace = {
@@ -272,6 +279,8 @@ export function assertVisualTestPackages(
 }
 
 const MIN_TEST_WEIGHT = 0.1;
+const CORE_DIR = "packages/core";
+const PACKAGE_STARTUP_SECONDS = 10;
 
 function median(values: number[]): number {
   const sorted = [...values].sort((a, b) => a - b);
@@ -283,7 +292,7 @@ export function weighTests(
   files: readonly string[],
   timings: TestTimings | null,
 ): TestFile[] {
-  const fallback = timings ? median([...timings.values()]) : 1;
+  const fallback = timings ? median(fileSeconds(timings)) : 1;
   const weighed = files.map((file) => ({
     file,
     weight: Math.max(
@@ -291,11 +300,21 @@ export function weighTests(
       timings?.get(`${dir}/${file}`) ?? fallback,
     ),
   }));
-  return mergeShadowedTests(weighed);
+  return mergeShadowedTests(weighed, dir === CORE_DIR);
 }
 
-function mergeShadowedTests(tests: readonly TestFile[]): TestFile[] {
-  const filter = (file: string) => file.replace(/^src\//u, "");
+function fileSeconds(timings: TestTimings): number[] {
+  return [...timings]
+    .filter(([name]) => !name.startsWith(WALL_RATIO_PREFIX))
+    .map(([, seconds]) => seconds);
+}
+
+function mergeShadowedTests(
+  tests: readonly TestFile[],
+  stripSrc: boolean,
+): TestFile[] {
+  const filter = (file: string) =>
+    stripSrc ? file.replace(/^src\//u, "") : file;
   const byLength = [...tests].sort((a, b) => a.file.length - b.file.length);
   const merged: TestFile[] = [];
   for (const test of byLength) {
@@ -311,9 +330,19 @@ function weighPackages(
   timings: TestTimings | null,
 ): WeightedPkg[] {
   return pkgs.map((pkg) => {
-    const tests = weighTests(pkg.dir, listTestFiles(pkg.dir), timings);
+    const ratio = timings?.get(`${WALL_RATIO_PREFIX}${pkg.dir}`);
+    if (timings && ratio === undefined) {
+      console.warn(
+        `::warning::No wall/sum ratio for ${pkg.name}; weighting it at 1.`,
+      );
+    }
+    const tests = weighTests(pkg.dir, listTestFiles(pkg.dir), timings).map(
+      (test) => ({ ...test, weight: test.weight * (ratio ?? 1) }),
+    );
     return {
+      startup: timings ? PACKAGE_STARTUP_SECONDS : 0,
       name: pkg.name,
+      dir: pkg.dir,
       files: Math.max(
         1,
         tests.reduce((sum, test) => sum + test.weight, 0),
@@ -573,6 +602,7 @@ export function listTestFiles(dir: string): string[] {
 interface PackageShard {
   name: string;
   shard: string;
+  tests?: string[];
 }
 
 interface Lane {
@@ -657,12 +687,18 @@ export function splitLargePackages(
           ),
         )
       : 1;
-    if (count < 2) return [{ name: pkg.name, files: pkg.files }];
-    return shardsOf(pkg.files, undefined, count).map((shard, index) => ({
-      name: pkg.name,
-      files: shard.weight,
-      shard: `${index + 1}/${count}`,
-    }));
+    const startup = pkg.startup ?? 0;
+    if (count < 2) return [{ name: pkg.name, files: pkg.files + startup }];
+    return shardsOf(pkg.files, pkg.dir ? pkg.tests : undefined, count).map(
+      (shard, index) => ({
+        name: pkg.name,
+        files: shard.weight + startup,
+        shard: `${index + 1}/${count}`,
+        ...(shard.files && {
+          tests: shard.files.map((file) => `${pkg.dir}/${file}`),
+        }),
+      }),
+    );
   });
 }
 
@@ -839,6 +875,7 @@ function toLanes(bins: LaneBin[], coreMode: "changed" | "full"): Lane[] {
                 {
                   name: item.name,
                   shard: item.shard,
+                  ...(item.tests && { tests: item.tests }),
                 },
               ]
             : [],
