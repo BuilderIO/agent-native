@@ -41,6 +41,7 @@ interface TextPrimitiveSummary {
   display: string;
   width: string;
   height: string;
+  minHeight: string;
 }
 
 interface VectorPrimitiveSummary {
@@ -731,6 +732,7 @@ async function textPrimitiveSummaries(
           display: host.style.display,
           width: host.style.width,
           height: host.style.height,
+          minHeight: host.style.minHeight,
         };
       },
     );
@@ -2085,9 +2087,11 @@ test("drag text creates bounded text the size of the drag", async ({
     Math.abs(parseFloat(primitive.width) - expected.width),
     `width ${primitive.width}`,
   ).toBeLessThanOrEqual(2);
+  // oracle-change: the drawn height is now the box's minimum (height is auto), so a larger font size grows the box instead of spilling out of it.
+  expect(primitive.height).toBe("auto");
   expect(
-    Math.abs(parseFloat(primitive.height) - expected.height),
-    `height ${primitive.height}`,
+    Math.abs(parseFloat(primitive.minHeight) - expected.height),
+    `min-height ${primitive.minHeight}`,
   ).toBeLessThanOrEqual(2);
 });
 
