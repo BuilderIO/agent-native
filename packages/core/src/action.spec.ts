@@ -10,6 +10,7 @@ import {
   actionArgumentsHash,
   UnsupportedActionArgumentError,
 } from "./action-arguments-identity.js";
+import { LAZY_ACTION_ENTRY, LazyActionNotLoadedError } from "./action-frame.js";
 import {
   actionCallIntent,
   ActionInputValidationError,
@@ -39,9 +40,12 @@ import {
   isActionExposedToExternalAgents,
   isActionHiddenFromEveryAgentSurface,
   isMcpToolServed,
+  preparedCallApprovalLabel,
   preparedCallArguments,
+  preparedCallIsFor,
   recordInvalidActionCall,
   runPreparedActionCall,
+  semanticInputSchema,
   validateActionArgs,
 } from "./action.js";
 import * as publicAction from "./action.js";
@@ -72,6 +76,8 @@ import {
 import { loadActionsFromStaticRegistry } from "./server/action-discovery.js";
 import { createUrlTools } from "./server/agent-chat/context-tools.js";
 import { filesystemActionEntry } from "./server/filesystem-action-entry.js";
+import { deployedAction } from "./server/lazy-actions.harness.js";
+import { ensureActionEntryLoaded } from "./server/lazy-actions.js";
 
 /** Runs `entry` as a dispatcher does: what it observed, and what it threw. */
 async function dispatch(
@@ -3256,6 +3262,41 @@ describe("defineAction — outputSchema (return-value validation)", () => {
     }
   });
 
+  it.each([
+    { actionName: "rename-draft", label: "rename-draft" },
+    { actionName: undefined, label: "An action" },
+  ])(
+    "logs a refused invalid call before $label has loaded",
+    async ({ actionName, label }) => {
+      const action = defineAction({
+        description: "Rename the draft.",
+        run: async () => ({ ok: true }),
+      });
+      const load = vi.fn(async () => ({ default: action }));
+      const entry = deployedAction("rename-draft", { default: action }, load);
+      const log = vi.spyOn(console, "error").mockImplementation(() => {});
+      try {
+        await expect(
+          recordInvalidActionCall(
+            entry,
+            {},
+            { caller: "tool", actionName },
+            new Error("invalid"),
+          ),
+        ).resolves.toBe(false);
+        expect(log).toHaveBeenCalledExactlyOnceWith(
+          expect.stringContaining(
+            `[action] ${label} refused invalid arguments before its run, but its action has not loaded`,
+          ),
+        );
+        expect(load).not.toHaveBeenCalled();
+      } finally {
+        log.mockRestore();
+        await ensureActionEntryLoaded(entry);
+      }
+    },
+  );
+
   it('returns the configured fallback on mismatch under the "fallback" strategy', async () => {
     const fallback = { id: "fallback", count: 0 };
     const action = defineAction({
@@ -3478,7 +3519,10 @@ describe("defineAction — authorize", () => {
       const effects: string[] = [];
       const run = async (_args: unknown, ctx?: ActionRunContext) => {
         effects.push("sent");
-        return question.run({ question: "Which range?", options: "[]" }, ctx);
+        return question.run(
+          { question: "Which range?", options: "[]", allowFreeText: "false" },
+          ctx,
+        );
       };
       const parent =
         kind === "defined"
@@ -3487,7 +3531,9 @@ describe("defineAction — authorize", () => {
       const outcome = { refused: false };
       await expect(
         runActionWithExecutionOutcome(parent, {}, { caller: "tool" }, outcome),
-      ).rejects.toThrow("non-empty JSON array");
+      ).rejects.toThrow(
+        "An empty options array asks for a written answer. Enable free text and disable multiple selection.",
+      );
       expect(effects).toEqual(["sent"]);
       expect(outcome.refused).toBe(false);
     },
@@ -4772,5 +4818,96 @@ describe("defineAction — action_kind", () => {
     });
     expect(events[0]).toMatchObject({ output_id: "clip-1" });
     expect(events[1]).not.toHaveProperty("output_id");
+  });
+});
+
+describe("preparedCallIsFor", () => {
+  const define = (description: string) =>
+    defineAction({
+      description,
+      schema: z.object({ id: z.string() }),
+      run: async () => "ok",
+    });
+
+  it("accepts a prepared call for an entry without an execution key", async () => {
+    const save = define("Save");
+    const prepared = await actionCallIntent(save, { id: "a" });
+    if (!prepared.valid) throw prepared.error;
+
+    expect(preparedCallIsFor(prepared, { run: save.run })).toBe(true);
+  });
+
+  it("matches a lazy entry by the action it loaded", async () => {
+    const save = define("Save");
+    const remove = define("Remove");
+    const prepared = await actionCallIntent(save, { id: "a" });
+    if (!prepared.valid) throw new Error("expected a valid call");
+
+    expect(
+      preparedCallIsFor(prepared, { [LAZY_ACTION_ENTRY]: { entry: save } }),
+    ).toBe(true);
+    expect(
+      preparedCallIsFor(prepared, { [LAZY_ACTION_ENTRY]: { entry: remove } }),
+    ).toBe(false);
+  });
+});
+
+describe("schema and label readers on an action a deploy build has not loaded", () => {
+  const module = {
+    default: defineAction({
+      description: "Save a note",
+      schema: z.object({ title: z.string() }),
+      approvalLabel: (args: { title: string }) => `Save ${args.title}?`,
+      run: async () => ({ ok: true }),
+    }),
+  };
+
+  it("validates a prepared call with the schema from the loaded action", async () => {
+    const load = vi.fn(async () => module);
+    const entry = deployedAction("save-note", module, load);
+
+    const intent = await actionCallIntent(entry, { title: 42 });
+
+    expect(load).toHaveBeenCalledTimes(1);
+    expect(intent.valid).toBe(false);
+    if (intent.valid) throw new Error("expected an invalid call");
+    expect(intent.error).toBeInstanceOf(ActionInputValidationError);
+    expect(intent.error).toHaveProperty("paths", ["title"]);
+  });
+
+  it.each([null, "metadata", {}])(
+    "snapshots the input as-is when the entry schema is %j",
+    async (schema) => {
+      const input = { title: "Plan" };
+      const result = actionCallIntent({ schema }, input);
+      input.title = "Updated plan";
+      const prepared = await result;
+      if (!prepared.valid) throw prepared.error;
+
+      expect(preparedCallArguments(prepared)).toEqual({ title: "Plan" });
+    },
+  );
+
+  it("throw instead of falling back", async () => {
+    const loaded = deployedAction("save-note", module);
+    await ensureActionEntryLoaded(loaded);
+    const prepared = await actionCallIntent(loaded, { title: "Plan" });
+    if (!prepared.valid) throw prepared.error;
+    const unloaded = deployedAction("save-note", module);
+
+    expect(() => semanticInputSchema(unloaded.schema)).toThrow(
+      LazyActionNotLoadedError,
+    );
+    expect(() =>
+      preparedCallApprovalLabel(unloaded, prepared, { caller: "tool" }),
+    ).toThrow(LazyActionNotLoadedError);
+
+    await ensureActionEntryLoaded(unloaded);
+    expect(semanticInputSchema(unloaded.schema)).toMatchObject({
+      type: "object",
+    });
+    expect(
+      preparedCallApprovalLabel(unloaded, prepared, { caller: "tool" }),
+    ).toBe("Save Plan?");
   });
 });

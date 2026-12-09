@@ -43,6 +43,7 @@ function DialogSection({
           <DialogPopup
             {...props}
             container={box}
+            className="w-[calc(100%-2rem)]"
             motion={motion}
             initialFocus={false}
             aria-describedby={undefined}
@@ -53,7 +54,10 @@ function DialogSection({
                 Everyone with access sees the new name.
               </DialogDescription>
             </DialogHeader>
-            <p className="text-sm">Names can be changed again at any time.</p>
+            <label className="grid gap-1 text-xs">
+              Project name
+              <Input defaultValue="Paper studies" />
+            </label>
             <DialogFooter>
               <Button variant="surface" color="gray">
                 Cancel
@@ -118,12 +122,27 @@ export const Playground: Story = {
 
 /** The default motion, then the instant one, where only the blur eases in. */
 export const Motion: Story = {
-  render: (args) => (
-    <div className="flex flex-col gap-4 p-4">
-      <DialogSection {...args} motion="default" />
-      <DialogSection {...args} motion="instant" />
-    </div>
-  ),
+  render: function MotionComparison(args) {
+    const [replay, setReplay] = React.useState(0);
+    return (
+      <div className="grid justify-items-start gap-3 p-4">
+        <Button variant="surface" onClick={() => setReplay((n) => n + 1)}>
+          Replay motion
+        </Button>
+        <div
+          key={replay}
+          className="grid w-full gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr))]"
+        >
+          {(["default", "instant"] as const).map((motion) => (
+            <div key={motion} className="grid gap-1">
+              <span className="text-xs text-fg-muted">{motion}</span>
+              <DialogSection {...args} motion={motion} />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  },
 };
 
 /** A dialog opened from another stacks above it and takes focus. */
@@ -152,6 +171,13 @@ export const Nested: Story = {
     await waitFor(() => expect(openInner).toHaveFocus());
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(launch).toHaveFocus());
+    await userEvent.click(launch);
+    await userEvent.click(
+      await page.findByRole("button", { name: "Open inner dialog" }),
+    );
+    await waitFor(() =>
+      expect(page.getByRole("dialog", { name: "Inner" })).toBeVisible(),
+    );
   },
 };
 
@@ -228,6 +254,8 @@ export const ShortTutorial: Story = {
     await expect(done).toHaveFocus();
     await userEvent.keyboard("{Enter}");
     await waitFor(() => expect(trigger).toHaveFocus());
+    await userEvent.click(trigger);
+    await waitFor(() => expect(canvas.getByRole("dialog")).toBeVisible());
   },
 };
 

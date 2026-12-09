@@ -173,6 +173,24 @@ describe("useWorkspaceAppLayout", () => {
     expect(surface("home").dataset.pinned).toBe("mail,calendar");
   });
 
+  it("rolls back a pin when saving workspace state fails", async () => {
+    appState.write.mockRejectedValueOnce(new Error("offline"));
+    await act(async () => {
+      root.render(<Surface name="home" appId="mail" />);
+    });
+
+    await act(async () => surface("home").click());
+
+    expect(surface("home").dataset.pinned).toBe("");
+    expect(surface("home").dataset.error).toBe("workspace");
+    const savedLayout = localStorage.getItem(CHAT_FIRST_APP_LAYOUT_STORAGE_KEY);
+    expect(savedLayout).not.toBeNull();
+    expect(JSON.parse(savedLayout ?? "null")).toEqual({
+      pinnedIds: [],
+      orderedIds: [],
+    });
+  });
+
   it("never writes workspace state it could not read, and replays once it can", async () => {
     appState.read
       .mockRejectedValueOnce(new Error("offline"))

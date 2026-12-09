@@ -296,7 +296,7 @@ function absorbIncidentalEqualities(parts: DiffPart[]): DiffPart[] {
   });
 }
 
-function changeBoundaryRank(text: string, position: number): number {
+export function changeBoundaryRank(text: string, position: number): number {
   if (
     position === 0 ||
     position === text.length ||
@@ -578,8 +578,17 @@ function foldShortEqualities(parts: DiffPart[]): DiffPart[] {
     const merged = insertions
       ? left.inserted + equality + right.inserted
       : left.deleted + equality + right.deleted;
+    const leftText = insertions ? left.inserted : left.deleted;
+    const rightText = insertions ? right.inserted : right.deleted;
+    const keepsLineWord =
+      (/\n[^\p{L}\p{M}\n]*$/u.test(leftText) ||
+        /^[^\p{L}\p{M}\n]*\n/u.test(rightText)) &&
+      /^[\p{L}\p{M}\p{N}]+$/u.test(equality) &&
+      !WORD_CHARACTER.test(leftText.slice(-1)) &&
+      !WORD_CHARACTER.test(rightText.charAt(0));
     if (
       !oneSided ||
+      keepsLineWord ||
       (equality.includes("\n") &&
         !merged.startsWith(equality) &&
         !merged.endsWith(equality)) ||

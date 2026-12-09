@@ -5,6 +5,118 @@ export interface CssInputDefinition {
 
 export type CssInputs = Readonly<Record<`--${string}`, CssInputDefinition>>;
 
+export const itemCssInputs = {
+  "--item-min-height": {
+    fallback: "var(--size-5)",
+    description: "Minimum height of an extra-small row.",
+  },
+} as const satisfies CssInputs;
+
+export const conversationCssInputs = {
+  "--conversation-surface": {
+    fallback: "var(--surface-canvas)",
+    description: "Background of the conversation and its transcript.",
+  },
+  "--conversation-text": {
+    fallback: "var(--fg-default)",
+    description: "Foreground of the conversation and its opening prompt.",
+  },
+  "--conversation-font-family": {
+    fallback: "var(--font-family-sans)",
+    description: "Text family for the conversation.",
+  },
+  "--conversation-font-size": {
+    fallback: "0.875rem",
+    description: "Reading size for both participants' messages.",
+  },
+  "--conversation-line-height": {
+    fallback: "var(--line-height-3)",
+    description: "Leading of message text.",
+  },
+  "--conversation-bubble": {
+    fallback: "var(--fill-neutral)",
+    description: "Neutral surface under the user's text.",
+  },
+  "--conversation-bubble-line-height": {
+    fallback: "var(--conversation-line-height, var(--line-height-3))",
+    description: "Leading in the user's message bubble.",
+  },
+  "--conversation-bubble-width": {
+    fallback: "88%",
+    description: "Maximum share of the lane the user's bubble may occupy.",
+  },
+  "--conversation-bubble-max": {
+    fallback: "60ch",
+    description: "Reading width limit of the user's bubble.",
+  },
+  "--conversation-bubble-padding-block": {
+    fallback: "var(--space-2)",
+    description: "Space above and below the user's text within the bubble.",
+  },
+  "--conversation-bubble-padding-inline": {
+    fallback: "var(--space-4)",
+    description: "Space at each inline edge of the user's bubble.",
+  },
+} as const satisfies CssInputs;
+
+export const composerCssInputs = {
+  "--composer-line": {
+    fallback: "var(--line-default)",
+    description: "Border color of the composer frame.",
+  },
+  "--composer-focus-line": {
+    fallback: "var(--line-focus)",
+    description: "Border color while the editor or toolbar has focus.",
+  },
+  "--composer-radius": {
+    fallback: "calc(var(--shape-panel) * var(--corner-scale, 1))",
+    description: "Corner radius of the composer frame.",
+  },
+  "--composer-text": {
+    fallback: "var(--fg-default)",
+    description: "Foreground of the editor.",
+  },
+  "--composer-surface": {
+    fallback: "var(--surface-raised)",
+    description: "Background of the composer frame.",
+  },
+  "--composer-shadow": {
+    fallback: "var(--shadow-1)",
+    description: "Elevation of the composer above the canvas.",
+  },
+} as const satisfies CssInputs;
+
+export const canvasSelectionCssInputs = {
+  "--canvas-selection-object-ink": {
+    fallback: "var(--fill-brand)",
+    description: "Stroke and solid label fill for an ordinary canvas object.",
+  },
+  "--canvas-selection-hover-ink": {
+    fallback: "var(--fill-brand-hover)",
+    description: "Stroke for an unselected canvas object under the pointer.",
+  },
+  "--canvas-selection-object-contrast": {
+    fallback: "var(--fg-on-brand)",
+    description: "Foreground and handle fill paired with the object stroke.",
+  },
+  "--canvas-selection-component-ink": {
+    fallback: "var(--canvas-component-line)",
+    description: "Stroke for a component definition.",
+  },
+  "--canvas-selection-instance-ink": {
+    fallback: "var(--canvas-instance-line)",
+    description: "Stroke for a linked component instance.",
+  },
+  "--canvas-selection-variant-ink": {
+    fallback: "var(--canvas-variant-line)",
+    description: "Stroke for a component variant.",
+  },
+  "--canvas-selection-idle-label": {
+    fallback: "var(--fg-muted)",
+    description: "Ink for an unselected object name displayed over artwork.",
+  },
+} as const satisfies CssInputs;
+
 const designFilePanelInset = {
   fallback: "var(--space-4)",
   description: "Inline spacing shared by the panel and its rows.",
@@ -277,6 +389,21 @@ export const paintEditorCssInputs = {
     description:
       "The ramp the gradient bar draws, with stop offsets inset by --paint-editor-gradient-inset.",
   },
+  "--paint-editor-gradient-scale": {
+    fallback: "1",
+    description:
+      "Inverse canvas zoom used to keep gradient handles at a constant screen size.",
+  },
+  "--paint-editor-gradient-x": {
+    fallback: "0px",
+    description:
+      "Horizontal position of the handle center in canvas coordinates.",
+  },
+  "--paint-editor-gradient-y": {
+    fallback: "0px",
+    description:
+      "Vertical position of the handle center in canvas coordinates.",
+  },
   "--paint-editor-stop-color": {
     fallback: "transparent",
     description: "The color a stop's pin shows.",
@@ -334,7 +461,7 @@ export const radioCardsCssInputs = {
 
 export const segmentedControlCssInputs = {
   "--segmented-control-selected-fill": {
-    fallback: "var(--base-panel)",
+    fallback: "light-dark(var(--base-panel), var(--gray-6))",
     description: "Fill of the selected segment in the surface variant.",
   },
 } as const satisfies CssInputs;
@@ -417,5 +544,28 @@ export const inputCssInputs = {
     fallback: "var(--fill-field)",
     description:
       "Fill of a surface field, for one that sits on a surface the default fill would not stand out from.",
+  },
+} as const satisfies CssInputs;
+
+export const commentPeekCssInputs = {
+  "--comment-peek-pin-width": {
+    fallback: "var(--_pin-h)",
+    description:
+      "The pin's rendered width, so the closed frame is exactly the pin.",
+  },
+  "--comment-peek-pin-height": {
+    fallback: "calc(var(--control-height-3) + var(--space-1))",
+    description:
+      "The pin's rendered height, so the closed frame is exactly the pin.",
+  },
+  "--comment-peek-width": {
+    fallback: "var(--_pin-w)",
+    description:
+      "Width the open frame grows to; the component measures it from its content.",
+  },
+  "--comment-peek-height": {
+    fallback: "var(--_pin-h)",
+    description:
+      "Height the open frame grows to; the component measures it from its content.",
   },
 } as const satisfies CssInputs;

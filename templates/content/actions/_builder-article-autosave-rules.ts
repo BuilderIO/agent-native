@@ -1,5 +1,6 @@
 import type {
   BuilderArticleAutosaveReason,
+  BuilderArticleAutosaveState,
   BuilderCmsWriteEffect,
   DocumentPropertyValue,
 } from "../shared/api.js";
@@ -49,6 +50,15 @@ export const BUILDER_ARTICLE_AUTOSAVE_UNCONFIRMED_STOP: BuilderArticleAutosaveSt
     message:
       "Content can't confirm the last save reached Builder, so it won't send it again. Settle it with Review Builder update.",
   };
+
+export const BUILDER_ARTICLE_AUTOSAVE_SETTLED_STOPS: readonly {
+  state: BuilderArticleAutosaveState;
+  reason: BuilderArticleAutosaveReason;
+}[] = [
+  { state: "review", reason: "edit_conflict" },
+  { state: "review", reason: "needs_review" },
+  { state: "failed", reason: "builder_changed" },
+];
 
 export function builderArticleAutosaveExecutionUnsettled(state: string) {
   return BUILDER_ARTICLE_AUTOSAVE_UNSETTLED_EXECUTION_STATES.includes(state);

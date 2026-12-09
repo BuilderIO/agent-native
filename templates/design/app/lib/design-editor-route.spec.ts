@@ -1,13 +1,21 @@
-import { describe, expect, it } from "vitest";
+import * as apiPath from "@agent-native/core/client/api-path";
+import * as routeChunkRecovery from "@agent-native/core/client/route-chunk-recovery";
+import type { NavigateFunction } from "react-router";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   designEditorRoute,
   hasExplicitOverviewZoomCommand,
   isDesignEditorRoute,
   isPersistedDesignEditorRoute,
+  openDesignPath,
 } from "./design-editor-route";
 
 describe("design editor routes", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it.each([
     ["/design/design_1", { designId: "design_1", surface: "design" }],
     ["/visual-edit/design_1", { designId: "design_1", surface: "visual-edit" }],
@@ -56,5 +64,43 @@ describe("design editor routes", () => {
     expect(designEditorRoute(pathname)).toBeNull();
     expect(isDesignEditorRoute(pathname)).toBe(false);
     expect(isPersistedDesignEditorRoute(pathname)).toBe(false);
+  });
+
+  it("remembers the resolved appPath for chunk recovery before calling navigate", () => {
+    const events: string[] = [];
+    const appPathSpy = vi
+      .spyOn(apiPath, "appPath")
+      .mockImplementation((path) => `/apps/design${path}`);
+    const rememberSpy = vi
+      .spyOn(routeChunkRecovery, "rememberRouteChunkRecoveryNavigation")
+      .mockImplementation((href) => {
+        events.push(`remember:${href}`);
+      });
+    const navigate = vi.fn((to: string) => {
+      events.push(`navigate:${to}`);
+    }) as unknown as NavigateFunction;
+
+    openDesignPath(navigate, "/design/abc123");
+
+    expect(appPathSpy).toHaveBeenCalledWith("/design/abc123");
+    expect(rememberSpy).toHaveBeenCalledWith("/apps/design/design/abc123");
+    expect(navigate).toHaveBeenCalledWith("/design/abc123");
+    expect(events).toEqual([
+      "remember:/apps/design/design/abc123",
+      "navigate:/design/abc123",
+    ]);
+  });
+
+  it("forwards navigate options when provided", () => {
+    vi.spyOn(apiPath, "appPath").mockImplementation((path) => path);
+    const rememberSpy = vi
+      .spyOn(routeChunkRecovery, "rememberRouteChunkRecoveryNavigation")
+      .mockImplementation(() => {});
+    const navigate = vi.fn() as unknown as NavigateFunction;
+
+    openDesignPath(navigate, "/design/abc123", { replace: true });
+
+    expect(rememberSpy).toHaveBeenCalledWith("/design/abc123");
+    expect(navigate).toHaveBeenCalledWith("/design/abc123", { replace: true });
   });
 });

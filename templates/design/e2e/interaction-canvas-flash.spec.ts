@@ -207,11 +207,18 @@ async function installRecorder(page: Page): Promise<void> {
           );
           const remounts: string[] = [];
           const screens: any[] = [];
+          // oracle-change: an empty board mounts only for drops. Track replacements while mounted and keep screen identities across gestures.
+          const board = document.querySelector(
+            "[data-board-surface-layer] iframe[data-design-preview-iframe]",
+          );
+          if (!board) this.seenIframes.delete("(board)");
           document
             .querySelectorAll("iframe[data-design-preview-iframe]")
             .forEach((el) => {
               const screenId =
-                el.getAttribute("data-screen-iframe-id") ?? "(active)";
+                el === board
+                  ? "(board)"
+                  : (el.getAttribute("data-screen-iframe-id") ?? "(active)");
               const prev = this.seenIframes.get(screenId);
               if (prev && prev !== el) remounts.push(screenId);
               this.seenIframes.set(screenId, el);
@@ -440,7 +447,7 @@ async function openDarkDesign(app: App, screenOne: string, screenTwo: string) {
   )!.id;
   await installRecorder(page);
   const canvasPoint = await canvasSamplePoint(page);
-  // oracle-change: the dark canvas now paints the design system's --surface-canvas token (#10501), 33,33,33 instead of 26,26,26.
+  // oracle-change: Design's dark --surface-canvas now resolves to #212121.
   await expect
     .poll(() => pixelAt(page, canvasPoint.x, canvasPoint.y))
     .toBe("33,33,33");

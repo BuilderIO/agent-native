@@ -17,7 +17,7 @@ export const comboboxProps = {
 } as const;
 
 export const comboboxPopupProps = {
-  variant: variantProp(["solid", "soft"], "soft"),
+  variant: variantProp(["solid", "soft"], "solid"),
   color: popupColorProp,
   highContrast: highContrastProp,
 } as const;

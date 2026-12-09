@@ -1738,6 +1738,9 @@ describe("A2AClient", () => {
     expect(payload.exp! - payload.iat!).toBeLessThanOrEqual(5 * 60);
     expect(payload).not.toHaveProperty("email");
     expect(payload).not.toHaveProperty("org_id");
+    expect(payload).not.toHaveProperty(
+      "agent_native_mcp_credential_issued_at_ms",
+    );
   });
 
   it("signs an organization-id-only token with the shared A2A secret", async () => {

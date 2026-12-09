@@ -1,6 +1,11 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from "@agent-native/toolkit/ui/base-ui/collapsible";
+import {
   Dialog,
   DialogDescription,
   DialogHeader,
@@ -8,6 +13,7 @@ import {
   DialogTitle,
 } from "@agent-native/toolkit/ui/base-ui/dialog";
 import {
+  IconChevronDown,
   IconPlugConnected,
   IconPlugConnectedX,
   IconX,
@@ -72,26 +78,33 @@ export function LocalNetworkAccessPrompt({
     },
   );
   const permissionHelp = showPermissionHelp ? (
-    <details className="text-xs text-fg-muted">
-      <summary className="cursor-pointer">{noPromptLabel}</summary>
-      <img
-        src="/local-network-access-prompt.png"
-        alt={permissionSettingsInstructions}
-        className="mt-3 block w-full rounded-md border border-line"
-        width={1300}
-        height={780}
-        loading="lazy"
-      />
-      <p className="mt-2 leading-relaxed">{permissionSettingsInstructions}</p>
-      <img
-        src="/local-network-access-settings.png"
-        alt={permissionSettingsInstructions}
-        className="mt-3 block w-full rounded-md border border-line"
-        width={1660}
-        height={948}
-        loading="lazy"
-      />
-    </details>
+    <Collapsible className="text-xs text-fg-muted">
+      <CollapsibleTrigger
+        render={<Button variant="ghost" color="gray" size="sm" />}
+      >
+        <IconChevronDown className="collapsible-chevron" aria-hidden />
+        {noPromptLabel}
+      </CollapsibleTrigger>
+      <CollapsiblePanel>
+        <img
+          src="/local-network-access-prompt.png"
+          alt={permissionSettingsInstructions}
+          className="mt-3 block w-full rounded-md border border-line"
+          width={1300}
+          height={780}
+          loading="lazy"
+        />
+        <p className="mt-2 leading-relaxed">{permissionSettingsInstructions}</p>
+        <img
+          src="/local-network-access-settings.png"
+          alt={permissionSettingsInstructions}
+          className="mt-3 block w-full rounded-md border border-line"
+          width={1660}
+          height={948}
+          loading="lazy"
+        />
+      </CollapsiblePanel>
+    </Collapsible>
   ) : null;
 
   if (proactive) {

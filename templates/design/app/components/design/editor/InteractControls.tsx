@@ -1,5 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
 import {
   Popover,
@@ -28,9 +29,11 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
+import { RotateCounterClockwiseIcon, SizeIcon } from "@radix-ui/react-icons";
 import {
   isInteractThemeMode,
   type InteractThemeMode,
+  type PreviewColorScheme,
 } from "@shared/preview-color-scheme";
 import {
   IconAspectRatio,
@@ -55,11 +58,9 @@ import {
   type InteractScreen,
 } from "@/pages/design-editor/interact-routes";
 import {
+  canRotateInteractDevice,
   findInteractDevicePreset,
   INTERACT_CUSTOM_DEVICE_NAME,
-  INTERACT_FIXED_HEIGHT_RANGE,
-  INTERACT_FIXED_WIDTH_RANGE,
-  isInteractFormat,
   SELECTABLE_INTERACT_DEVICE_PRESETS,
   type InteractDeviceCategory,
   type InteractFormat,
@@ -102,34 +103,18 @@ const DEVICE_CATEGORIES: ReadonlyArray<{
   },
 ];
 
-const FORMAT_OPTIONS: ReadonlyArray<{
-  format: InteractFormat;
-  labelKey: string;
-}> = [
-  {
-    format: "responsive",
-    labelKey: "designEditor.responsiveInteract.formatResponsive",
-  },
-  { format: "fixed", labelKey: "designEditor.responsiveInteract.formatFixed" },
-];
-
 const THEME_OPTIONS: ReadonlyArray<{
-  mode: InteractThemeMode;
+  mode: PreviewColorScheme;
   labelKey: string;
-  /** Hover text for an option whose name alone does not say what it does. */
-  hintKey?: string;
 }> = [
   { mode: "light", labelKey: "designEditor.responsiveInteract.themeLight" },
   { mode: "dark", labelKey: "designEditor.responsiveInteract.themeDark" },
-  {
-    mode: "system",
-    labelKey: "designEditor.responsiveInteract.themeSystem",
-    hintKey: "designEditor.responsiveInteract.themeSystemHint",
-  },
 ];
 
+const RESPONSIVE_SCREEN = "responsive";
+
 export interface InteractThemeControl {
-  mode: InteractThemeMode;
+  scheme: PreviewColorScheme;
   darkAvailable: boolean;
   onChange: (mode: InteractThemeMode) => void;
 }
@@ -183,13 +168,11 @@ function SizeInput({
   prefix,
   label,
   value,
-  range,
   onCommit,
 }: {
   prefix: string;
   label: string;
   value: number;
-  range: { min: number; max: number };
   onCommit: (value: number) => void;
 }) {
   const t = useT();
@@ -205,11 +188,8 @@ function SizeInput({
   return (
     <Input
       className="min-w-0 flex-1"
-      type="number"
+      type="text"
       inputMode="numeric"
-      min={range.min}
-      max={range.max}
-      step={1}
       aria-label={label}
       value={draft ?? String(value)}
       onChange={(event) => setDraft(event.target.value)}
@@ -228,52 +208,13 @@ function SizeInput({
       <InputSlot side="left" aria-hidden="true">
         {prefix}
       </InputSlot>
-      <InputSlot side="right" aria-hidden="true">
+      <InputSlot side="right" unit aria-hidden="true">
         {t("designEditor.responsiveInteract.pixels")}
       </InputSlot>
     </Input>
   );
 }
 
-function InteractFormatRow({
-  format,
-  onChange,
-}: {
-  format: InteractFormat;
-  onChange: (format: InteractFormat) => void;
-}) {
-  const t = useT();
-  const labelId = useId();
-  return (
-    <PanelRow
-      label={t("designEditor.responsiveInteract.format")}
-      labelId={labelId}
-    >
-      <SegmentedControl
-        data-design-interact-format
-        aria-labelledby={labelId}
-        value={format}
-        onValueChange={(next) => {
-          if (isInteractFormat(next)) onChange(next);
-        }}
-      >
-        {FORMAT_OPTIONS.map((option) => (
-          <SegmentedControlItem key={option.format} value={option.format}>
-            {t(option.labelKey)}
-          </SegmentedControlItem>
-        ))}
-      </SegmentedControl>
-    </PanelRow>
-  );
-}
-
-/**
- * Light / Dark / System for the preview; System shows the design as authored.
- * With no dark styles in the design Dark is marked unavailable and says why on
- * hover; picking it is still reported, so the editor can ask the agent to add
- * them. A screen that cannot take a theme gets no picker at all: the caller
- * leaves it out rather than rendering a disabled one.
- */
 function InteractThemeRow({ theme }: { theme: InteractThemeControl }) {
   const t = useT();
   const labelId = useId();
@@ -285,16 +226,13 @@ function InteractThemeRow({ theme }: { theme: InteractThemeControl }) {
       <SegmentedControl
         data-design-interact-theme
         aria-labelledby={labelId}
-        value={theme.mode}
+        value={theme.scheme}
         onValueChange={(next) => {
           if (isInteractThemeMode(next)) theme.onChange(next);
         }}
       >
         {THEME_OPTIONS.map((option) => {
           const unavailable = option.mode === "dark" && !theme.darkAvailable;
-          const hintKey = unavailable
-            ? "designEditor.responsiveInteract.themeNoDarkStyles"
-            : option.hintKey;
           const item = (
             <SegmentedControlItem
               key={option.mode}
@@ -305,12 +243,12 @@ function InteractThemeRow({ theme }: { theme: InteractThemeControl }) {
               {t(option.labelKey)}
             </SegmentedControlItem>
           );
-          if (!hintKey) return item;
+          if (!unavailable) return item;
           return (
             <Tooltip key={option.mode}>
               <TooltipTrigger render={item} />
               <TooltipPopup side="top" className="max-w-60">
-                {t(hintKey)}
+                {t("designEditor.responsiveInteract.themeNoDarkStyles")}
               </TooltipPopup>
             </Tooltip>
           );
@@ -327,6 +265,7 @@ export function InteractDevicePanel({
   height,
   onDeviceChange,
   onFormatChange,
+  onRotate,
   onFixedSizeChange,
   theme,
 }: {
@@ -336,23 +275,33 @@ export function InteractDevicePanel({
   height: number;
   onDeviceChange: (name: string) => void;
   onFormatChange: (format: InteractFormat) => void;
+  onRotate: () => void;
   onFixedSizeChange: (size: { width?: number; height?: number }) => void;
   theme: InteractThemeControl | null;
 }) {
   const t = useT();
   const compact = useDesignToolbarCompact();
-  const deviceLabelId = useId();
+  const screenLabelId = useId();
+  const presetLabelId = useId();
   const sizeLabelId = useId();
   const preset = findInteractDevicePreset(deviceName);
   const category = preset?.category ?? "custom";
   const isCustom = category === "custom";
   const fixed = format === "fixed";
+  const landscape = width > height;
+  const kindPresets = SELECTABLE_INTERACT_DEVICE_PRESETS.filter(
+    (option) => option.category === category,
+  );
+  const orientationPresets = kindPresets.filter(
+    (option) => option.width > option.height === landscape,
+  );
   const presets = isCustom
     ? SELECTABLE_INTERACT_DEVICE_PRESETS
-    : SELECTABLE_INTERACT_DEVICE_PRESETS.filter(
-        (option) => option.category === category,
-      );
-  const showPresets = fixed && (isCustom || presets.length > 1);
+    : orientationPresets.length > 0
+      ? orientationPresets
+      : kindPresets;
+  const showPresets = fixed;
+  const canRotate = fixed && canRotateInteractDevice(category);
   const customLabel = t("designEditor.responsiveInteract.deviceCustom", {
     width,
     height,
@@ -362,9 +311,14 @@ export function InteractDevicePanel({
     height,
   });
   const summary = t("designEditor.responsiveInteract.deviceSummary", {
-    device: isCustom ? INTERACT_CUSTOM_DEVICE_NAME : deviceName,
+    device: !fixed
+      ? t("designEditor.responsiveInteract.formatResponsive")
+      : isCustom
+        ? INTERACT_CUSTOM_DEVICE_NAME
+        : deviceName,
     size: sizeLabel,
   });
+  const screenValue = !fixed ? RESPONSIVE_SCREEN : isCustom ? "" : category;
   return (
     <Popover>
       <Tooltip>
@@ -381,7 +335,7 @@ export function InteractDevicePanel({
             />
           }
         >
-          <DeviceCategoryIcon category={category} />
+          {fixed ? <DeviceCategoryIcon category={category} /> : <SizeIcon />}
           {compact ? null : (
             <span className="type-caption tabular-nums text-fg-muted">
               {sizeLabel}
@@ -400,24 +354,41 @@ export function InteractDevicePanel({
         align="center"
         sideOffset={12}
         data-design-interact-device-panel
+        width="min(20rem, calc(100vw - 2rem))"
         className="flex flex-col gap-2"
       >
         <PanelRow
-          label={t("designEditor.responsiveInteract.device")}
-          labelId={deviceLabelId}
+          label={t("designEditor.responsiveInteract.deviceScreen")}
+          labelId={screenLabelId}
         >
           <SegmentedControl
             data-design-interact-device-kind
-            aria-labelledby={deviceLabelId}
-            value={isCustom ? "" : category}
+            aria-labelledby={screenLabelId}
+            className="w-full min-w-0 grid-cols-[auto_repeat(3,minmax(0,1fr))]"
+            value={screenValue}
             onValueChange={(next) => {
-              if (next === "" || next === category) return;
+              if (next === screenValue) return;
+              if (next === RESPONSIVE_SCREEN) {
+                onFormatChange("responsive");
+                return;
+              }
+              if (fixed && next === category) return;
+              if (!fixed && next === category) {
+                onDeviceChange(deviceName);
+                return;
+              }
               const first = SELECTABLE_INTERACT_DEVICE_PRESETS.find(
                 (option) => option.category === next,
               );
               if (first) onDeviceChange(first.name);
             }}
           >
+            <SegmentedControlItem
+              value={RESPONSIVE_SCREEN}
+              data-design-interact-responsive
+            >
+              {t("designEditor.responsiveInteract.formatResponsive")}
+            </SegmentedControlItem>
             {DEVICE_CATEGORIES.map((option) => (
               <SegmentedControlItem
                 key={option.category}
@@ -429,49 +400,15 @@ export function InteractDevicePanel({
             ))}
           </SegmentedControl>
         </PanelRow>
-        <InteractFormatRow format={format} onChange={onFormatChange} />
-        <PanelRow
-          label={t("designEditor.responsiveInteract.size")}
-          labelId={sizeLabelId}
-        >
-          {fixed ? (
-            <>
-              <SizeInput
-                prefix={t("designEditor.responsiveInteract.widthShort")}
-                label={t("designEditor.responsiveInteract.width")}
-                value={width}
-                range={INTERACT_FIXED_WIDTH_RANGE}
-                onCommit={(next) => onFixedSizeChange({ width: next })}
-              />
-              <SizeInput
-                prefix={t("designEditor.responsiveInteract.heightShort")}
-                label={t("designEditor.responsiveInteract.height")}
-                value={height}
-                range={INTERACT_FIXED_HEIGHT_RANGE}
-                onCommit={(next) => onFixedSizeChange({ height: next })}
-              />
-            </>
-          ) : (
-            <>
-              <SizeReading
-                prefix={t("designEditor.responsiveInteract.widthShort")}
-                label={t("designEditor.responsiveInteract.width")}
-                value={width}
-              />
-              <SizeReading
-                prefix={t("designEditor.responsiveInteract.heightShort")}
-                label={t("designEditor.responsiveInteract.height")}
-                value={height}
-              />
-            </>
-          )}
-        </PanelRow>
         {showPresets ? (
-          <div className="ps-[calc(3.5rem+0.5rem)]">
+          <PanelRow
+            label={t("designEditor.responsiveInteract.preset")}
+            labelId={presetLabelId}
+          >
             <Select
               value={isCustom ? INTERACT_CUSTOM_DEVICE_NAME : deviceName}
               onValueChange={(next) => next && onDeviceChange(next)}
-              aria-label={t("designEditor.responsiveInteract.devicePreset")}
+              aria-labelledby={presetLabelId}
             >
               <SelectTrigger
                 data-design-interact-device-preset
@@ -508,8 +445,64 @@ export function InteractDevicePanel({
                 ))}
               </SelectPopup>
             </Select>
-          </div>
+          </PanelRow>
         ) : null}
+        <PanelRow
+          label={t("designEditor.responsiveInteract.size")}
+          labelId={sizeLabelId}
+        >
+          {fixed ? (
+            <>
+              <SizeInput
+                prefix={t("designEditor.responsiveInteract.widthShort")}
+                label={t("designEditor.responsiveInteract.width")}
+                value={width}
+                onCommit={(next) => onFixedSizeChange({ width: next })}
+              />
+              <SizeInput
+                prefix={t("designEditor.responsiveInteract.heightShort")}
+                label={t("designEditor.responsiveInteract.height")}
+                value={height}
+                onCommit={(next) => onFixedSizeChange({ height: next })}
+              />
+              {canRotate ? (
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <IconButton
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        color="gray"
+                        data-design-interact-rotate
+                        aria-label={t("designEditor.responsiveInteract.rotate")}
+                        onClick={onRotate}
+                      />
+                    }
+                  >
+                    <RotateCounterClockwiseIcon />
+                  </TooltipTrigger>
+                  <TooltipPopup side="top">
+                    {t("designEditor.responsiveInteract.rotate")}
+                  </TooltipPopup>
+                </Tooltip>
+              ) : null}
+            </>
+          ) : (
+            <>
+              <SizeReading
+                prefix={t("designEditor.responsiveInteract.widthShort")}
+                label={t("designEditor.responsiveInteract.width")}
+                value={width}
+              />
+              <SizeReading
+                prefix={t("designEditor.responsiveInteract.heightShort")}
+                label={t("designEditor.responsiveInteract.height")}
+                value={height}
+              />
+            </>
+          )}
+        </PanelRow>
         {theme ? <InteractThemeRow theme={theme} /> : null}
       </PopoverPopup>
     </Popover>

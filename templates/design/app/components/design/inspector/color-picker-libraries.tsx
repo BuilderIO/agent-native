@@ -9,6 +9,7 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/item";
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import { parseCssColor, rgbaToHex } from "@shared/color-utils";
 import { IconCheck, IconSearch } from "@tabler/icons-react";
 import { useMemo, useState } from "react";
 
@@ -48,7 +49,10 @@ export function ColorLibraries({
 
   if (!tokens || tokens.status === "loading") {
     return (
-      <div className={cn("space-y-1 p-3", LIBRARIES_HEIGHT)} aria-busy="true">
+      <div
+        className={cn("flex flex-col gap-1 p-3", LIBRARIES_HEIGHT)}
+        aria-busy="true"
+      >
         {[0, 1, 2].map((row) => (
           <div key={row} className="flex items-center gap-2 px-1">
             <Skeleton className="size-4" />
@@ -113,7 +117,7 @@ function LibraryList({
 
   return (
     <div className={cn("flex flex-col", LIBRARIES_HEIGHT)}>
-      <div className="shrink-0 border-b border-line-subtle px-2 py-2">
+      <div className="flex h-8 shrink-0 items-center border-b border-line-subtle px-1">
         <Input
           type="text"
           value={query}
@@ -122,6 +126,7 @@ function LibraryList({
           autoComplete="off"
           aria-label={t("editPanel.colorPicker.searchTokens")}
           placeholder={t("editPanel.colorPicker.search")}
+          className="flex-1"
           onChange={(event) => onQueryChange(event.target.value)}
         >
           <InputSlot side="left">
@@ -129,10 +134,7 @@ function LibraryList({
           </InputSlot>
         </Input>
       </div>
-      <Text weight="bold" color="gray" className="px-3 pb-1 pt-2">
-        {t("editPanel.colorPicker.designTokens")}
-      </Text>
-      <div className="min-h-0 flex-1 overflow-y-auto px-1 pb-2">
+      <div className="min-h-0 flex-1 overflow-y-auto p-1">
         {shown.length === 0 ? (
           <Text as="p" color="gray" className="px-2 py-2">
             {t("editPanel.colorPicker.noTokenMatches")}
@@ -170,14 +172,18 @@ function TokenRow({
   const t = useT();
   const resolution = resolveVarColor(tokenVarCss(token.cssVar), tokens);
   const preview = resolution?.kind === "color" ? resolution.css : null;
+  const parsed = preview ? parseCssColor(preview) : null;
+  const hex = parsed ? rgbaToHex(parsed).replace(/^#/, "").toUpperCase() : null;
   return (
     <Item
+      size="xs"
       variant={active ? "soft" : "ghost"}
+      className="[--item-min-height:var(--control-height-3)]"
       render={
         <button
           type="button"
           disabled={disabled}
-          aria-pressed={active}
+          aria-current={active || undefined}
           title={
             preview
               ? token.cssVar
@@ -189,15 +195,20 @@ function TokenRow({
     >
       <ItemMedia>
         {preview ? (
-          <ColorSwatch value={preview} aria-hidden />
+          <ColorSwatch size="sm" value={preview} aria-hidden />
         ) : (
-          <ColorSwatch value="transparent" unresolved aria-hidden />
+          <ColorSwatch size="sm" value="transparent" unresolved aria-hidden />
         )}
       </ItemMedia>
       <ItemContent>
         <ItemTitle className="truncate">{token.name}</ItemTitle>
       </ItemContent>
-      {active ? <IconCheck className="shrink-0" /> : null}
+      {hex ? (
+        <Text color="gray" className="shrink-0 tabular-nums">
+          {hex}
+        </Text>
+      ) : null}
+      {active ? <IconCheck aria-hidden className="shrink-0" /> : null}
     </Item>
   );
 }

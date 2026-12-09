@@ -11,7 +11,7 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/alert-dialog";
 import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
 import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
-import { ContextMenuItem } from "@agent-native/toolkit/ui/base-ui/context-menu";
+import { SelectionLabel } from "@agent-native/toolkit/ui/base-ui/canvas-selection";
 import {
   DesignFileSection,
   DesignFilePageList,
@@ -36,6 +36,7 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from "@agent-native/toolkit/ui/base-ui/menu";
+import { getSplitPaneKeyAction } from "@agent-native/toolkit/ui/base-ui/split-pane";
 import {
   Tooltip,
   TooltipPopup,
@@ -43,6 +44,7 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { Pencil2Icon, TextIcon } from "@radix-ui/react-icons";
+import type { ComponentSelectionTone } from "@shared/component-model";
 import {
   IconAdjustmentsHorizontal,
   IconArrowUpRight,
@@ -87,6 +89,13 @@ import { LeftPanelSearchField } from "@/components/design/editor/LeftPanelSearch
 import { cn } from "@/lib/utils";
 import { isFlowDisplay } from "@/pages/design-editor/live-layer-move-layout";
 
+import {
+  ContextCommands,
+  type ContextCommand,
+  moveCommands,
+  runMenuShortcut,
+} from "./context-commands";
+
 export type LayersPanelNodeType =
   | "file"
   | "screen"
@@ -115,6 +124,7 @@ export interface LayersPanelNode {
   name: string;
   type?: LayersPanelNodeType;
   isComponent?: boolean;
+  selectionTone?: ComponentSelectionTone;
   tagName?: string;
   layout?: {
     display?: string;
@@ -224,6 +234,7 @@ export interface LayersPanelProps {
   onAddPage?: () => void;
   onRenamePage?: (id: string, name: string) => void;
   onDeletePage?: (id: string) => void;
+  onReorderPages?: (ids: string[]) => void;
   onExpandedIdsChange: (ids: string[]) => void;
   onSelectionChange: (
     ids: string[],
@@ -234,6 +245,8 @@ export interface LayersPanelProps {
   onToggleHidden?: (id: string, hidden: boolean) => void;
   onHoverLayer?: (id: string) => void;
   onLeaveLayer?: (id: string) => void;
+  canMoveLayersToPage?: (ids: string[]) => boolean;
+  onMoveLayersToPage?: (ids: string[], pageId: string) => void;
   onMoveLayer?: (intent: LayersPanelMoveIntent) => void;
   canMoveLayer?: (intent: LayersPanelMoveIntent) => boolean;
   boardElements?: LayersPanelNode[];
@@ -882,6 +895,7 @@ function LayersPanelImpl(
     onAddPage,
     onRenamePage,
     onDeletePage,
+    onReorderPages,
     onExpandedIdsChange,
     onSelectionChange,
     onRename,
@@ -889,6 +903,8 @@ function LayersPanelImpl(
     onToggleHidden,
     onHoverLayer,
     onLeaveLayer,
+    canMoveLayersToPage,
+    onMoveLayersToPage,
     onMoveLayer,
     canMoveLayer,
     boardElements,
@@ -1269,13 +1285,60 @@ function LayersPanelImpl(
   const [renamingPageId, setRenamingPageId] = useState<string | null>(null);
   const [deletingPageId, setDeletingPageId] = useState<string | null>(null);
   const deletingPage = pageRows.find((page) => page.id === deletingPageId);
+  const needsDeleteConfirmation = (id: string) =>
+    Boolean(pageRows.find((page) => page.id === id)?.frameCount);
   const requestDeletePage = (id: string) => {
-    if (pageRows.find((page) => page.id === id)?.frameCount) {
+    if (needsDeleteConfirmation(id)) {
       setDeletingPageId(id);
     } else {
       onDeletePage?.(id);
     }
   };
+  function movePage(id: string, destination: number) {
+    const next = pageRows.map((page) => page.id);
+    const index = next.indexOf(id);
+    if (index < 0 || index === destination) return;
+    next.splice(index, 1);
+    next.splice(destination, 0, id);
+    onReorderPages?.(next);
+  }
+  function pageCommands(id: string): ContextCommand[][] {
+    const index = pageRows.findIndex((page) => page.id === id);
+    if (index < 0) return [];
+    const groups: ContextCommand[][] = [];
+    if (onRenamePage)
+      groups.push([
+        {
+          label: t("layersPanel.menuRename"),
+          binding: "$mod+r",
+          run: () => setRenamingPageId(id),
+        },
+      ]);
+    if (onReorderPages && pageRows.length > 1) {
+      groups.push(
+        moveCommands(
+          t,
+          (destination) => movePage(id, destination),
+          index,
+          index,
+          pageRows.length,
+        ),
+      );
+    }
+    if (onDeletePage)
+      groups.push([
+        {
+          label:
+            t("layersPanel.delete") + (needsDeleteConfirmation(id) ? "…" : ""),
+          binding: "delete",
+          disabled: pageRows.length < 2,
+          destructive: true,
+          run: () => requestDeletePage(id),
+        },
+      ]);
+    return groups;
+  }
+
   const shouldShowSearch = searchOpen || Boolean(searchQuery.trim());
   const collapsedIds = useMemo(
     () => expandedIds.filter((id) => selectedAncestorIds.includes(id)),
@@ -1323,7 +1386,7 @@ function LayersPanelImpl(
         ?.scrollIntoView({ block: "nearest" });
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [activePageId, pageRows]);
+  }, [activePageId, pageRows.length]);
 
   // The first press keeps the selection's ancestors open; once only they are
   // open, the next press collapses those too.
@@ -1404,19 +1467,21 @@ function LayersPanelImpl(
     [clearSpringLoad, stopAutoScroll],
   );
 
+  const movableIdsFor = useCallback((nodeId: string | undefined) => {
+    if (!nodeId) return [];
+    const roots = rootsRef.current;
+    return getDraggedLayerIdsForRows({
+      selectedIds: selectedIdsRef.current,
+      nodeId,
+      visibleRows: flattenRows(roots, new Set(), true),
+      ancestorIdMap: buildAncestorIdMap(roots),
+      nodeById: buildLayerNodeMap(roots),
+    });
+  }, []);
+
   const handleItemDragStart = useCallback(
     (event: DragEvent<HTMLDivElement>) => {
-      const nodeId = event.currentTarget.dataset.layerNodeId;
-      const roots = rootsRef.current;
-      const draggedIds = nodeId
-        ? getDraggedLayerIdsForRows({
-            selectedIds: selectedIdsRef.current,
-            nodeId,
-            visibleRows: flattenRows(roots, new Set(), true),
-            ancestorIdMap: buildAncestorIdMap(roots),
-            nodeById: buildLayerNodeMap(roots),
-          })
-        : [];
+      const draggedIds = movableIdsFor(event.currentTarget.dataset.layerNodeId);
       dragPayloadRef.current = draggedIds;
       if (draggedIds.length > 1) {
         const ghost = document.createElement("div");
@@ -1432,26 +1497,31 @@ function LayersPanelImpl(
         });
       }
     },
-    [t],
+    [movableIdsFor, t],
   );
 
-  const panelIntentFor = useCallback((move: LayerMoveIntent) => {
-    const target = itemByKeyRef.current.get(move.targetId);
-    if (!target) return null;
-    const draggedIds = (dragPayloadRef.current ?? []).filter(
-      (id) => id && id !== target.node.id && !id.startsWith("__"),
-    );
-    if (draggedIds.length === 0) return null;
-    return mapPanelMoveIntentToDomIntent(
-      {
-        draggedIds,
-        targetId: target.node.id,
-        placement: move.placement,
-        duplicate: move.duplicate,
-      },
-      target.row,
-    );
-  }, []);
+  const panelIntentFor = useCallback(
+    (move: LayerMoveIntent) => {
+      const target = itemByKeyRef.current.get(move.targetId);
+      const [firstId] = move.ids;
+      if (!target || !firstId) return null;
+      const draggedIds = (
+        dragPayloadRef.current ??
+        movableIdsFor(itemByKeyRef.current.get(firstId)?.node.id)
+      ).filter((id) => id && id !== target.node.id && !id.startsWith("__"));
+      if (draggedIds.length === 0) return null;
+      return mapPanelMoveIntentToDomIntent(
+        {
+          draggedIds,
+          targetId: target.node.id,
+          placement: move.placement,
+          duplicate: move.duplicate,
+        },
+        target.row,
+      );
+    },
+    [movableIdsFor],
+  );
 
   const handleCanMove = useCallback(
     (move: LayerMoveIntent) => {
@@ -1584,14 +1654,8 @@ function LayersPanelImpl(
 
   const handleScreenResizeKeyDown = useCallback(
     (event: KeyboardEvent<HTMLDivElement>) => {
-      if (
-        event.key !== "ArrowUp" &&
-        event.key !== "ArrowDown" &&
-        event.key !== "Home" &&
-        event.key !== "End"
-      ) {
-        return;
-      }
+      const action = getSplitPaneKeyAction(event, "horizontal");
+      if (action === null) return;
       const section = screenSectionRef.current;
       const panel = layersPanelRef.current;
       if (!section || !panel) return;
@@ -1600,11 +1664,11 @@ function LayersPanelImpl(
       const minHeight = Math.min(96, maxHeight);
       const currentHeight = section.getBoundingClientRect().height;
       const nextHeight =
-        event.key === "Home"
+        action === "min"
           ? minHeight
-          : event.key === "End"
+          : action === "max"
             ? maxHeight
-            : currentHeight + (event.key === "ArrowDown" ? 24 : -24);
+            : currentHeight + action * 24;
       event.preventDefault();
       updateScreenSectionHeight(nextHeight);
     },
@@ -1626,6 +1690,7 @@ function LayersPanelImpl(
           <div
             ref={screenSectionRef}
             data-screen-section
+            data-hotkeys-scope="text"
             className="flex min-h-0 shrink-0 flex-col overflow-hidden border-b border-line-subtle"
             style={
               screensExpanded
@@ -1671,26 +1736,27 @@ function LayersPanelImpl(
                   onRenamePage?.(id, name);
                 }}
                 onRenameCancel={() => setRenamingPageId(null)}
+                onPageMove={onReorderPages ? movePage : undefined}
+                canDropOnPage={() => {
+                  const ids = dragPayloadRef.current;
+                  return Boolean(
+                    ids?.length &&
+                    onMoveLayersToPage &&
+                    canMoveLayersToPage?.(ids),
+                  );
+                }}
+                onDropOnPage={(pageId) => {
+                  const ids = dragPayloadRef.current;
+                  endTreeDrag();
+                  if (ids) onMoveLayersToPage?.([...ids].reverse(), pageId);
+                }}
+                onPageKeyDown={(id, event) =>
+                  runMenuShortcut(event, pageCommands(id))
+                }
                 renderMenu={
-                  onRenamePage || onDeletePage
+                  onRenamePage || onReorderPages || onDeletePage
                     ? (page) => (
-                        <>
-                          {onRenamePage ? (
-                            <ContextMenuItem
-                              onClick={() => setRenamingPageId(page.id)}
-                            >
-                              {t("layersPanel.menuRename")}
-                            </ContextMenuItem>
-                          ) : null}
-                          {onDeletePage ? (
-                            <ContextMenuItem
-                              disabled={pageRows.length < 2}
-                              onClick={() => requestDeletePage(page.id)}
-                            >
-                              {t("layersPanel.delete")}
-                            </ContextMenuItem>
-                          ) : null}
-                        </>
+                        <ContextCommands groups={pageCommands(page.id)} />
                       )
                     : undefined
                 }
@@ -1971,13 +2037,26 @@ function IconTooltipButton({
 export function LayerGlyph({
   node,
 }: {
-  node: Pick<LayersPanelNode, "type" | "layout" | "tagName" | "detail">;
+  node: Pick<
+    LayersPanelNode,
+    "type" | "layout" | "tagName" | "detail" | "selectionTone"
+  >;
 }) {
-  const componentColor = "text-[var(--canvas-component)]";
-  const common = cn(
-    "size-[var(--design-icon-size)]",
-    layerNodeIsComponent(node) && componentColor,
+  const tone =
+    node.selectionTone ?? (layerNodeIsComponent(node) ? node.type : "object");
+  const glyph = renderLayerGlyph(node);
+  if (tone === "object") return glyph;
+  return (
+    <SelectionLabel variant="ghost" tone={tone} showTone aria-hidden="true">
+      {glyph}
+    </SelectionLabel>
   );
+}
+
+function renderLayerGlyph(
+  node: Pick<LayersPanelNode, "type" | "layout" | "tagName" | "detail">,
+) {
+  const common = "size-[var(--design-icon-size)]";
   if (layerNodeUsesImageGlyph(node)) {
     return <IconPhoto className={common} />;
   }
@@ -2000,7 +2079,7 @@ export function LayerGlyph({
       );
     case "component":
     case "instance":
-      return <IconComponents className={cn(common, componentColor)} />;
+      return <IconComponents className={common} />;
     case "ellipse":
       return <IconCircle className={common} />;
     case "board-element":
@@ -2041,6 +2120,7 @@ const MemoLayerGlyph = memo(
   LayerGlyph,
   (previous, next) =>
     previous.node.type === next.node.type &&
+    previous.node.selectionTone === next.node.selectionTone &&
     previous.node.layout === next.node.layout &&
     previous.node.tagName === next.node.tagName &&
     previous.node.detail === next.node.detail,
@@ -2073,7 +2153,9 @@ function layerNodeUsesImageGlyph(
 
 // `isComponent` also marks plain form controls, so only the layer type says
 // whether this is a real component.
-function layerNodeIsComponent(node: Pick<LayersPanelNode, "type">): boolean {
+function layerNodeIsComponent(node: Pick<LayersPanelNode, "type">): node is {
+  type: "component" | "instance";
+} {
   return node.type === "component" || node.type === "instance";
 }
 

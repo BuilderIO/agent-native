@@ -37,6 +37,8 @@ import {
 } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 
+import { useAnStudioEnabled } from "../../../lib/an-studio";
+
 export interface DesignMigrationResult {
   branchName?: string;
   url?: string;
@@ -73,6 +75,7 @@ export function MakeRealDialog({
   const t = useT();
   const { session } = useSession();
   const canMigrate = isBuilderEmail(session?.email);
+  const anStudioEnabled = useAnStudioEnabled();
 
   const [waitlistEmail, setWaitlistEmail] = useState("");
   const [joiningWaitlist, setJoiningWaitlist] = useState(false);
@@ -321,7 +324,7 @@ export function MakeRealDialog({
                     </DataListItem>
                   </DataList>
                 ) : null}
-                {result.url ? (
+                {result.url && !anStudioEnabled ? (
                   <Link
                     href={withBuilderUtmTrackingParams(result.url, {
                       campaign: "product",

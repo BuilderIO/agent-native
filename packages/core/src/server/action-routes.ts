@@ -180,6 +180,7 @@ import {
   registerAuthPublicPaths,
 } from "./auth.js";
 import { getH3App } from "./framework-request-handler.js";
+import { ensureActionEntryLoaded } from "./lazy-actions.js";
 import { isDirectLoopbackRequest } from "./loopback.js";
 import {
   getVerifiedMcpCredentialFromEvent,
@@ -1451,6 +1452,7 @@ function mountActionRoutesInternal(
         const verifiedServiceIdentity =
           getVerifiedServiceIdentityFromEvent(event);
 
+        await ensureActionEntryLoaded(entry);
         const requestId = getHttpRequestTelemetryId(event);
         return runWithRequestContext(
           {

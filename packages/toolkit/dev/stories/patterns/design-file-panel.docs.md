@@ -12,17 +12,31 @@ Keep the active tab, current page and layer selection distinct. When switching p
 
 ```tsx
 import { DesignFilePanel } from "@agent-native/toolkit/ui/base-ui/design-file-panel";
+import { useState, type ReactNode } from "react";
 
-<DesignFilePanel
-  title={fileName}
-  tabsLabel="Document panels"
-  tab={tab}
-  onTabChange={setTab}
-  tabs={[
-    { value: "file", label: "File", panel: fileContents },
-    { value: "library", label: "Library", panel: library },
-  ]}
-/>;
+export function DesignFilePanelExample({
+  fileName,
+  fileContents,
+  library,
+}: {
+  fileName: string;
+  fileContents: ReactNode;
+  library: ReactNode;
+}) {
+  const [tab, setTab] = useState("file");
+  return (
+    <DesignFilePanel
+      title={fileName}
+      tabsLabel="Document panels"
+      tab={tab}
+      onTabChange={setTab}
+      tabs={[
+        { value: "file", label: "File", panel: fileContents },
+        { value: "library", label: "Library", panel: library },
+      ]}
+    />
+  );
+}
 ```
 
 See [Layer Tree](?path=/docs/patterns-layer-tree--docs) for editing, navigating and reordering layers.

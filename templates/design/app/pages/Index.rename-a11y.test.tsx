@@ -33,6 +33,7 @@ const mocks = vi.hoisted(() => ({
   promptPopoverProps: undefined as Record<string, unknown> | undefined,
 }));
 
+vi.mock("../lib/an-studio", () => ({ useAnStudioEnabled: () => false }));
 vi.mock("@agent-native/core/client/labs", () => ({
   useLab: () => false,
 }));
@@ -290,7 +291,7 @@ describe("Index rename dialog accessibility", () => {
     });
     const renameItem = Array.from(
       document.body.querySelectorAll<HTMLElement>('[role="menuitem"]'),
-    ).find((el) => el.textContent === "home.rename");
+    ).find((el) => el.textContent === "home.renameCtrl+R");
     expect(renameItem).toBeTruthy();
 
     await act(async () => {
@@ -327,7 +328,7 @@ describe("Index rename dialog accessibility", () => {
       });
       return Array.from(
         document.body.querySelectorAll<HTMLElement>('[role="menuitem"]'),
-      ).find((el) => el.textContent === "home.rename");
+      ).find((el) => el.textContent === "home.renameCtrl+R");
     };
 
     const first = await openRenameItem();

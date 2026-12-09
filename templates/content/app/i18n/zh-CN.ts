@@ -16,6 +16,21 @@ const database = {
   failedToTurnOnSubItems: "无法开启子项",
   searchForAParent: "搜索父项",
   removeParent: "移除父项",
+  dependencies: "依赖关系",
+  dependenciesBlockedByColumnName: "受阻于",
+  dependenciesBlockingColumnName: "阻止",
+  dependencyLoop:
+    "行不能受阻于自身，也不能受阻于它已直接或通过其他行阻止的行。",
+  dependencyRowNotEditable: "你无法编辑其中一行，因此无法更改它的“受阻于”。",
+  dependencyChanged: "保存时这些行已更改。请重试。",
+  failedToTurnOnDependencies: "无法开启依赖关系",
+  turnOffDependenciesQuestion: "要关闭依赖关系吗？",
+  turnOffDependenciesDescription:
+    "这会删除“受阻于”和“阻止”列及其中的所有链接，且无法撤销。",
+  turnOff: "关闭",
+  failedToTurnOffDependencies: "无法关闭依赖关系",
+  searchForABlocker: "搜索阻止这些行的行",
+  clearBlockedBy: "清空“受阻于”",
   githubLinkTitle: "关联 GitHub 文件夹",
   githubNewCollectionTitle: "从 GitHub 文件夹新建集合",
   githubLinkDescription:
@@ -1625,6 +1640,12 @@ const comments = {
   suggestionRemoveText: "删除“{{text}}”",
   suggestionAddParagraph: "添加段落“{{text}}”",
   suggestionRemoveParagraph: "删除段落“{{text}}”",
+  suggestionFormat: "设置“{{text}}”的格式：{{formats}}",
+  suggestionRemoveFormat: "清除“{{text}}”的格式：{{formats}}",
+  suggestionAddLineBreak: "在“{{text}}”后添加换行",
+  suggestionRemoveLineBreak: "删除“{{text}}”后的换行",
+  suggestionAddParagraphBreak: "在“{{text}}”后另起一段",
+  suggestionRemoveParagraphBreak: "将“{{text}}”与下一段合并",
   suggestionDetails: "建议详情",
   proposalEditCount_other: "{{count}} 项编辑",
   acceptRemaining: "接受其余编辑",
@@ -1733,6 +1754,11 @@ const exactEnglish = {
     suggestionRejectFailed: "无法拒绝此建议",
     proposalAcceptFailed: "无法接受这些建议",
     proposalRejectFailed: "无法拒绝这些建议",
+    suggestionUndoAcceptFailed: "无法撤销接受此建议",
+    suggestionUndoAcceptEdited:
+      "接受后其文字已被编辑，因此仍保持已接受。请自行改回文字。",
+    suggestionUndoAcceptDecidedAgain:
+      "此后它已被重新打开或再次接受，因此保持现状。",
     suggestionDecisionReverted: "它已恢复为待处理。之后输入的内容都已保留。",
     proposalDecisionReverted: "它们已恢复为待处理。之后输入的内容都已保留。",
     suggestionAmendmentFailed: "无法保存建议",
@@ -2078,6 +2104,9 @@ const overrides = {
     labSubItems: "子项",
     labSubItemsDescription:
       "在表格和列表视图中将集合的行嵌套在父行之下，并在每一行的页面上列出其子项。",
+    labDependencies: "依赖关系",
+    labDependenciesDescription:
+      "为集合添加“受阻于”和“阻止”列，让每一行都能标明它在等待哪些行。",
     labSlashAdvancedCode: "高级代码块",
     labSlashAdvancedCodeDescription: "在斜杠菜单中添加代码和代码标签页块。",
     labSlashLayouts: "布局块",

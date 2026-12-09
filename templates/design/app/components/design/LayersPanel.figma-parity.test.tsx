@@ -358,6 +358,18 @@ describe("LayersPanel layer icons", () => {
       { id: "group", name: "Group", type: "group" },
       { id: "component", name: "Button", type: "component" },
       {
+        id: "instance",
+        name: "Button copy",
+        type: "component",
+        selectionTone: "instance",
+      },
+      {
+        id: "variant",
+        name: "Primary button",
+        type: "component",
+        selectionTone: "variant",
+      },
+      {
         id: "button",
         name: "Action",
         type: "frame",
@@ -371,13 +383,16 @@ describe("LayersPanel layer icons", () => {
     expect(iconName(host, "group")).toBe("tabler-icon-square-dashed");
     expect(iconName(host, "component")).toBe("tabler-icon-components");
     expect(iconName(host, "button")).toBe("tabler-icon-frame");
-    const componentColor = "text-[var(--canvas-component)]";
     expect(
-      rowIcon(host, "component").querySelector("svg")?.getAttribute("class"),
-    ).toContain(componentColor);
+      rowIcon(host, "component").querySelector('[data-tone="component"]'),
+    ).not.toBeNull();
     expect(
-      rowIcon(host, "button").querySelector("svg")?.getAttribute("class"),
-    ).not.toContain(componentColor);
+      rowIcon(host, "instance").querySelector('[data-tone="instance"]'),
+    ).not.toBeNull();
+    expect(
+      rowIcon(host, "variant").querySelector('[data-tone="variant"]'),
+    ).not.toBeNull();
+    expect(rowIcon(host, "button").querySelector("[data-tone]")).toBeNull();
   });
 });
 

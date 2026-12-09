@@ -11,8 +11,8 @@ import {
 import * as React from "react";
 
 import { isComposingKey } from "../is-composing-key.js";
-import { Badge } from "./badge.js";
 import { Button, IconButton } from "./button.js";
+import { Heading } from "./heading.js";
 import { indexedItem, requireItem } from "./indexed-item.js";
 import { Input } from "./input.js";
 import {
@@ -27,6 +27,7 @@ import {
 } from "./layout-properties.js";
 import { Menu, MenuTrigger, MenuPopup, MenuItem } from "./menu.js";
 import { observeFieldsetDisabled } from "./observe-fieldset-disabled.js";
+import { GradientStop, GradientTrack } from "./paint-editor-gradient.js";
 import {
   paintColor,
   paintBackground,
@@ -51,8 +52,17 @@ import {
   SelectValue,
 } from "./select.js";
 import { Slider, SliderControl, SliderTrack, SliderThumb } from "./slider.js";
+import { TokenChip } from "./token-chip.js";
 
 export { equalPaintStacks, createPaintStackEdit } from "./paint-model.js";
+export {
+  GradientEndpoint,
+  GradientStop,
+  GradientTrack,
+  type GradientEndpointProps,
+  type GradientStopProps,
+  type GradientTrackProps,
+} from "./paint-editor-gradient.js";
 
 export {
   paintColor,
@@ -253,7 +263,7 @@ function usePaintEdit<T>(
       original.current = null;
       if (saved) {
         if (onCancelPreview) onCancelPreview();
-        else onChange(saved.value, "commit");
+        else onChange(saved.value, "preview");
       }
       return;
     }
@@ -270,7 +280,10 @@ function PaintNumber({
   onChange,
   onCancelPreview,
   ...props
-}: Pick<PropertyNumberProps, "label" | "step" | "min" | "max" | "unit"> & {
+}: Pick<
+  PropertyNumberProps,
+  "label" | "step" | "min" | "max" | "unit" | "locale"
+> & {
   value: number;
   onChange: Change<number>;
   onCancelPreview?: (() => void) | undefined;
@@ -292,6 +305,7 @@ function PaintNumber({
 }
 
 interface GradientProps {
+  locale?: PropertyNumberProps["locale"];
   stops: readonly PaintStop[];
   tokens?: readonly PaintToken[];
   onChange: Change<readonly PaintStop[]>;
@@ -440,19 +454,19 @@ export function PaintGradientBar({
           addAt(Math.round(Math.min(1, Math.max(0, placed)) * 1000) / 10);
         }}
       >
-        <SliderTrack
-          className="paint-editor-gradient"
-          data-readonly={readOnly || undefined}
-          style={{ "--paint-editor-gradient": track } as React.CSSProperties}
+        <GradientTrack
+          gradient={track}
+          readOnly={readOnly}
+          render={<SliderTrack />}
         >
           {!readOnly &&
             stops.map((s, i) => (
-              <SliderThumb
-                className="paint-editor-stop"
-                index={i}
+              <GradientStop
                 key={s.id}
+                render={<SliderThumb index={i} />}
                 aria-label={copy.stop(i)}
-                data-selected={s.id === selectedStopId || undefined}
+                color={paintColor(s.color, tokens)}
+                selected={s.id === selectedStopId}
                 onFocus={() => onSelectedStopChange(s.id)}
                 onPointerDown={() => onSelectedStopChange(s.id)}
                 onDoubleClick={() => removeStop(s.id)}
@@ -462,16 +476,9 @@ export function PaintGradientBar({
                     removeStop(s.id);
                   }
                 }}
-                style={
-                  {
-                    "--paint-editor-stop-color": paintColor(s.color, tokens),
-                  } as React.CSSProperties
-                }
-              >
-                <span className="paint-editor-stop-color" aria-hidden />
-              </SliderThumb>
+              />
             ))}
-        </SliderTrack>
+        </GradientTrack>
       </SliderControl>
     </Slider>
   );
@@ -480,6 +487,7 @@ export function PaintGradientBar({
 /** Gradient stops are ordered by offset and keyed by document identity, including coincident stops. */
 export function PaintGradientStops({
   stops,
+  locale,
   onCancelPreview,
   tokens = noTokens,
   onChange,
@@ -538,6 +546,7 @@ export function PaintGradientStops({
       />
       <div className="paint-editor-controls">
         <PaintNumber
+          locale={locale}
           key={stop.id}
           label={copy.position}
           value={stop.offset}
@@ -547,7 +556,7 @@ export function PaintGradientStops({
           onChange={(offset, phase) => replace({ ...stop, offset }, phase)}
           onCancelPreview={onCancelPreview}
         />
-        <div className="flex gap-1">
+        <div className="paint-editor-actions">
           <IconButton
             type="button"
             color="gray"
@@ -594,14 +603,12 @@ export function PaintGradientStops({
   );
 }
 
-export interface PaintEditorProps extends Omit<
+interface PaintEditorBaseProps extends Omit<
   React.ComponentProps<typeof InspectorSection>,
   "children" | "onChange"
 > {
   value: readonly Paint[];
-  onValueChange: Change<readonly Paint[]>;
-  /** Discard the host’s transient edit. Without a handler cancellation commits the original value. */
-  onCancelPreview?: (() => void) | undefined;
+  locale?: PropertyNumberProps["locale"];
   tokens?: readonly PaintToken[];
   labels?: Partial<PaintEditorLabels> | undefined;
   container?: Container;
@@ -617,13 +624,31 @@ export interface PaintEditorProps extends Omit<
   ) => React.ReactNode;
 }
 
+export type PaintEditorProps = PaintEditorBaseProps &
+  (
+    | {
+        /** One event stream for canvas previews, history commits and discarded edits. */
+        onEdit: (edit: PropertyEdit<readonly Paint[]>) => void;
+        onValueChange?: never;
+        onCancelPreview?: never;
+      }
+    | {
+        onEdit?: never;
+        onValueChange: Change<readonly Paint[]>;
+        /** Discard the host’s transient edit. Without a handler, a mounted field previews the original value. */
+        onCancelPreview?: (() => void) | undefined;
+      }
+  );
+
 /** A controlled Fill section. Preview edits update the canvas, commit edits create host undo entries.
  * @import import { PaintEditor } from "@agent-native/toolkit/ui/base-ui/paint-editor";
  */
 export function PaintEditor({
   value,
-  onValueChange,
-  onCancelPreview,
+  locale,
+  onEdit,
+  onValueChange: changeValue,
+  onCancelPreview: cancelPreview,
   tokens = noTokens,
   labels,
   container,
@@ -634,6 +659,12 @@ export function PaintEditor({
   renderFields,
   ...sectionProps
 }: PaintEditorProps) {
+  const onValueChange: Change<readonly Paint[]> = onEdit
+    ? (value, phase) => onEdit({ value, phase })
+    : changeValue;
+  const onCancelPreview = onEdit
+    ? () => onEdit({ phase: "cancel" })
+    : cancelPreview;
   const copy = { ...english, ...labels };
   const addButton = React.useRef<HTMLButtonElement>(null);
   const [overlayRevision, dismissOverlays] = React.useReducer(
@@ -724,7 +755,9 @@ export function PaintEditor({
       {...mergeProps<"section">({ className: "paint-editor" }, sectionProps)}
     >
       <InspectorSectionHeader>
-        <h3 className="type-label">{copy.fill}</h3>
+        <Heading as="h3" textStyle="label">
+          {copy.fill}
+        </Heading>
         <div className="paint-editor-actions">
           {headerActions}
           {addControl}
@@ -765,6 +798,7 @@ export function PaintEditor({
               <>
                 <div className="paint-editor-controls">
                   <PaintNumber
+                    locale={locale}
                     label={copy.opacity}
                     min={0}
                     max={100}
@@ -776,6 +810,7 @@ export function PaintEditor({
                   />
                   {(paint.kind === "linear" || paint.kind === "angular") && (
                     <PaintNumber
+                      locale={locale}
                       label={copy.angle}
                       unit="degree"
                       value={paint.angle}
@@ -817,6 +852,7 @@ export function PaintEditor({
                   />
                 ) : (
                   <PaintGradientStops
+                    locale={locale}
                     stops={paint.stops}
                     onCancelPreview={onCancelPreview}
                     tokens={tokens}
@@ -864,20 +900,11 @@ export function PaintEditor({
                     />
                     {paint.kind === "solid" &&
                     paint.color.token !== undefined ? (
-                      <Badge
-                        className="property-token-badge"
-                        variant="surface"
-                        color="gray"
-                        title={display}
-                      >
-                        <span>{display}</span>
-                      </Badge>
+                      <TokenChip title={display}>{display}</TokenChip>
                     ) : (
-                      <span className="truncate">{display}</span>
+                      display
                     )}
-                    <span className="ms-auto text-fg-muted">
-                      {paint.opacity}%
-                    </span>
+                    <span data-opacity="">{paint.opacity}%</span>
                   </PopoverTrigger>
                   <PopoverPopup container={container} align="end">
                     <PopoverTitle>{copy.edit + " " + name}</PopoverTitle>

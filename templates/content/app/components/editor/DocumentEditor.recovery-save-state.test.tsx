@@ -243,6 +243,7 @@ vi.mock("@agent-native/core/client/review", () => ({
   useCreateResourceSuggestionProposal: () => fixture.mutation,
   useDecideResourceSuggestion: () => fixture.mutation,
   useDecideResourceSuggestionProposal: () => fixture.mutation,
+  useReopenResourceSuggestion: () => fixture.mutation,
   useUpdateResourceSuggestion: () => fixture.mutation,
 }));
 vi.mock("@agent-native/core/client/agent-chat", async (original) => ({

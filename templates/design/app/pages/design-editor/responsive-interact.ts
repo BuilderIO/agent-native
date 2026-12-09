@@ -1,7 +1,9 @@
 import {
   DEFAULT_INTERACT_DEVICE_PRESET,
+  findInteractDevicePreset,
   INTERACT_CUSTOM_DEVICE_NAME,
   INTERACT_DEVICE_PRESETS,
+  SELECTABLE_INTERACT_DEVICE_PRESETS,
   type InteractDeviceCategory,
   type InteractDevicePreset,
 } from "@shared/interact-device-presets";
@@ -51,7 +53,7 @@ export function resolveInteractDeviceForScreen(screen?: {
 
 export type InteractFormat = "responsive" | "fixed";
 
-export const DEFAULT_INTERACT_FORMAT: InteractFormat = "fixed";
+export const DEFAULT_INTERACT_FORMAT: InteractFormat = "responsive";
 
 export function isInteractFormat(value: unknown): value is InteractFormat {
   return value === "responsive" || value === "fixed";
@@ -83,21 +85,41 @@ export function resolveInteractFixedSize(
   });
 }
 
+export function canRotateInteractDevice(
+  category: InteractDeviceCategory | undefined,
+): boolean {
+  return category === "tablet" || category === "phone";
+}
+
+export function rotateInteractDevice(current: {
+  name: string;
+  width: number;
+  height: number;
+}): { name: string; width: number; height: number } {
+  const preset = findInteractDevicePreset(current.name);
+  const width = current.height;
+  const height = current.width;
+  const twin = preset
+    ? SELECTABLE_INTERACT_DEVICE_PRESETS.find(
+        (candidate) =>
+          candidate.category === preset.category &&
+          candidate.width === width &&
+          candidate.height === height,
+      )
+    : undefined;
+  return { name: twin?.name ?? current.name, width, height };
+}
+
 export function resolveInteractPreviewSize(params: {
   format: InteractFormat;
-  category: InteractDeviceCategory | undefined;
   device: { width: number; height: number };
   available: { width: number; height: number } | null;
 }): { width: number; height: number } {
-  const { format, category, device, available } = params;
+  const { format, device, available } = params;
   if (format === "fixed" || !available) {
     return { width: device.width, height: device.height };
   }
-  const fills = category !== "tablet" && category !== "phone";
-  return {
-    width: fills ? available.width : Math.min(device.width, available.width),
-    height: available.height,
-  };
+  return { width: available.width, height: available.height };
 }
 
 export const INTERACT_DOCK_SELECTOR = "[data-design-bottom-toolbar-dock]";

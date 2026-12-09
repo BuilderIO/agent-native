@@ -1255,3 +1255,25 @@ export function builderCmsPayloadForLivePublication(
     }),
   };
 }
+
+export function builderCmsAutosaveRequestWithLiveData(
+  request: BuilderCmsExecutionPayload["request"],
+  liveData: Record<string, unknown> | null | undefined,
+): BuilderCmsExecutionPayload["request"] {
+  if (request.query.autoSaveOnly !== "true") return request;
+  if (!liveData) {
+    // guard:allow-bare-error — invariant: the live check blocks an autosave Builder returned no fields for.
+    throw new Error(
+      "Builder did not return this entry's current fields, so an unpublished save would empty them.",
+    );
+  }
+  const requestData =
+    request.body.data &&
+    typeof request.body.data === "object" &&
+    !Array.isArray(request.body.data)
+      ? (request.body.data as Record<string, unknown>)
+      : {};
+  const data = { ...liveData, ...requestData };
+  if (requestData.blocks !== undefined) delete data.blocksString;
+  return { ...request, body: { ...request.body, data } };
+}

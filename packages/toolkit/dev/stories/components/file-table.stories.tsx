@@ -21,9 +21,18 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const cover = new URL(
+  "../../../../../templates/assets/public/library-presets/prismatic-paper-cut/kirigami.webp",
+  import.meta.url,
+).href;
+const onboarding = new URL(
+  "../../../../../templates/assets/public/library-presets/prismatic-paper-cut/paper-rainbow.webp",
+  import.meta.url,
+).href;
 const files = [
   {
     id: "a",
+    preview: cover,
     title: "Landing page",
     edited: "6 minutes ago",
     created: "Yesterday",
@@ -31,6 +40,7 @@ const files = [
   { id: "b", title: "Pricing", edited: "3 hours ago", created: "6 days ago" },
   {
     id: "c",
+    preview: onboarding,
     title: "Onboarding flow",
     edited: "Yesterday",
     created: "Last month",
@@ -58,7 +68,15 @@ function FileTableDemo() {
           <FileTableRow key={file.id} fileId={file.id}>
             <TableCell>
               <TableFile>
-                <TableMedia />
+                <TableMedia>
+                  {file.preview && (
+                    <img
+                      src={file.preview}
+                      alt=""
+                      className="h-full w-full object-cover"
+                    />
+                  )}
+                </TableMedia>
                 {file.title}
               </TableFile>
             </TableCell>

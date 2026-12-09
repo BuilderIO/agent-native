@@ -21,6 +21,7 @@ export function renderRightSidebarActions({
   editorHistory,
   renderPendingNodeRewriteControl,
   presenceControl,
+  fusionAppControl,
   renderShareControl,
   localPreviewRow,
   commentsPanel,
@@ -31,6 +32,7 @@ export function renderRightSidebarActions({
   editorHistory: EditorHistory;
   renderPendingNodeRewriteControl: (compact: boolean) => ReactElement | null;
   presenceControl: ReactElement | null;
+  fusionAppControl?: ReactElement | null;
   renderShareControl: (dense: boolean) => ReactElement | null;
   localPreviewRow: ReactElement | null;
   commentsPanel: ReactElement | null;
@@ -110,13 +112,14 @@ export function renderRightSidebarActions({
     >
       <div
         data-design-chrome-region="right-toolbar-actions"
-        className="flex h-12 min-w-0 items-center gap-1 ps-2 pe-4"
+        className="flex h-12 min-w-0 items-center gap-1 ps-2 pe-2"
       >
         {hostEmbeddedEditor ? null : presenceControl}
 
         <div className="ms-auto flex min-w-0 shrink-0 items-center gap-2">
           {renderPendingNodeRewriteControl(rightToolbarCompact)}
           {commentsToggle}
+          {fusionAppControl}
           {renderShareControl(true)}
         </div>
       </div>

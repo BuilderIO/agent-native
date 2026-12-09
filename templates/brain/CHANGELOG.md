@@ -15,6 +15,10 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 
 - Agents connected to Brain through MCP can now find and use most of its tools, such as asking and searching company knowledge, importing captures and transcripts, and writing knowledge, and they ask you first before approving or rejecting a proposal, archiving a source or changing what it reads, sharing a new source with your organization or giving it an ingest token, deleting a project, replacing a capture Brain already holds, or publishing or changing knowledge in workspace context.
 
+### Fixed
+
+- Brain's health page now shows only your own organization's last evaluation result instead of one shared across every organization.
+
 ## 2026-11-22
 
 ### Improved

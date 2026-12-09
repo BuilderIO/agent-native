@@ -313,7 +313,7 @@ export function FigmaPasteImagesNotice({
               disabled={busy}
               onClick={() => figInputRef.current?.click()}
             >
-              {t("designEditor.import.figmaHydrationChooseFig")}
+              {t("designEditor.import.figmaHydrationChooseFig")}…
             </MenuItem>
             <MenuItem
               disabled={busy}
@@ -322,7 +322,7 @@ export function FigmaPasteImagesNotice({
                 onConnect();
               }}
             >
-              {t("designEditor.import.figmaHydrationConnectAndLoad")}
+              {t("designEditor.import.figmaHydrationConnectAndLoad")}…
             </MenuItem>
             <MenuItem
               onClick={() => {

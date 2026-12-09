@@ -108,6 +108,34 @@ describe("design navigate action", () => {
     expect(result).toContain("(theme: dark)");
   });
 
+  it("carries the Interact format and orientation into the one-shot navigation command", async () => {
+    const result = await action.run({
+      view: "editor",
+      designId: "design-123",
+      interactDevice: "iPhone 17",
+      interactFormat: "fixed",
+      interactOrientation: "landscape",
+    });
+
+    expect(mockWriteAppStateForCurrentTab).toHaveBeenCalledWith("navigate", {
+      view: "editor",
+      designId: "design-123",
+      interactDevice: "iPhone 17",
+      interactFormat: "fixed",
+      interactOrientation: "landscape",
+    });
+    expect(result).toContain("(landscape)");
+    const schema = action.schema;
+    if (!schema) throw new Error("navigate has no schema");
+    expect(
+      schema.safeParse({
+        view: "editor",
+        designId: "design-123",
+        interactOrientation: "sideways",
+      }).success,
+    ).toBe(false);
+  });
+
   it("only accepts a device the Interact picker offers and a known theme", () => {
     const base = { view: "editor", designId: "design-123" } as const;
     const schema = action.schema!;

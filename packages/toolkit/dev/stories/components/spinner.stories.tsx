@@ -32,9 +32,12 @@ export const Announced: Story = {
 export const WithChildren: Story = {
   render: () => (
     <div className="flex items-center gap-3">
-      <Spinner loading>
-        <Button>Ready</Button>
-      </Spinner>
+      <div className="flex items-center gap-2 text-xs text-fg-muted">
+        Saving
+        <Spinner loading>
+          <Button>Ready</Button>
+        </Spinner>
+      </div>
       <Spinner loading={false}>
         <Button>Ready</Button>
       </Spinner>

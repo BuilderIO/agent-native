@@ -8,10 +8,15 @@ import {
   builderReadableBodyToBuilderBlocks,
   builderMdxBodyToBuilderBlocks,
   builderMdxToBuilderBlocks,
+  stableHash,
   type BuilderContentEntry,
 } from "./builder-mdx";
 import { builderSourceComponentMappingFor } from "./builder-source-component-registry";
-import { parseRegistryBlockData } from "./nfm-registry";
+import { docToNfm, nfmToDoc } from "./nfm";
+import {
+  parseRegistryBlockData,
+  serializeRegistryBlockToMdx,
+} from "./nfm-registry";
 
 const entry: BuilderContentEntry = {
   id: "doc-entry-1",
@@ -3717,5 +3722,359 @@ describe("Builder MDX line breaks", () => {
       ...texts(kept),
       "<p>New line</p>",
     ]);
+  });
+});
+
+describe("Builder Material Tables written by Content", () => {
+  const table = [
+    '<table header-row="true">',
+    "<tr>",
+    "<td>Tool</td>",
+    "<td>Use</td>",
+    "</tr>",
+    "<tr>",
+    "<td>**Content** and *notes*</td>",
+    "<td>Writing<br>and `editing` for \\$5 with [docs](https://example.com/a?b=1&c=2)</td>",
+    "</tr>",
+    "<tr>",
+    '<td><span underline="true">Builder</span></td>',
+    "<td>~~Publishing~~ snake_case</td>",
+    "</tr>",
+    "<tr>",
+    "<td>Empty</td>",
+    "<td></td>",
+    "</tr>",
+    "</table>",
+  ].join("\n");
+
+  async function bundles(blocks: unknown[]) {
+    const article: BuilderContentEntry = {
+      id: "article-material-table-roundtrip",
+      model: "blog-article",
+      name: "Article Material Table Roundtrip",
+      data: { title: "Article Material Table Roundtrip", blocks },
+    };
+    const [readable, lossless] = await Promise.all([
+      builderEntryToReadableMdxBundle(article),
+      builderEntryToMdxBundle(article),
+    ]);
+    const sidecars = Object.fromEntries(
+      Object.entries(lossless.files).filter(
+        ([path]) => path !== lossless.mdx.path,
+      ),
+    );
+    return {
+      readable: readable.mdx.body,
+      lossless: lossless.mdx.body,
+      sidecars,
+    };
+  }
+
+  function cells(block: unknown) {
+    const { bodyRows } = (
+      block as {
+        component: {
+          options: {
+            bodyRows: Array<{
+              columns: Array<{
+                content: Array<{
+                  id: string;
+                  component: { options: { text: string } };
+                }>;
+              }>;
+            }>;
+          };
+        };
+      }
+    ).component.options;
+    return bodyRows.flatMap((row) =>
+      row.columns.flatMap((column) =>
+        column.content.map((cell) => ({
+          id: cell.id,
+          text: cell.component.options.text,
+        })),
+      ),
+    );
+  }
+
+  async function writtenTable() {
+    const blocks = await builderMdxBodyToBuilderBlocks(
+      `Intro.\n\n${table}\n\nOutro.`,
+      {},
+    );
+    expect(blocks[1]).toMatchObject({ component: { name: "Material Table" } });
+    return blocks;
+  }
+
+  it("reads a Material Table Content wrote back as the same Content table", async () => {
+    const { readable } = await bundles(await writtenTable());
+
+    expect(readable).toContain(table);
+    expect(readable).not.toContain("<SourceComponent");
+  });
+
+  it("saves an edited cell into the Material Table, keeping its block and cell IDs", async () => {
+    const blocks = await writtenTable();
+    const { readable, lossless, sidecars } = await bundles(blocks);
+
+    const result = await builderReadableBodyToBuilderBlocks({
+      localContent: readable.replace(
+        "<td>Empty</td>\n<td></td>",
+        "<td>Empty</td>\n<td>Now *filled*</td>",
+      ),
+      losslessContent: lossless,
+      sidecars,
+    });
+
+    expect(result.warnings).toEqual([]);
+    const saved = result.blocks?.[1];
+    expect(saved).toMatchObject({
+      id: (blocks[1] as { id: string }).id,
+      component: {
+        name: "Material Table",
+        options: {
+          headColumns: [{ label: "Tool" }, { label: "Use" }],
+          density: "comfortable",
+        },
+      },
+      responsiveStyles: { large: { marginTop: "20px" } },
+    });
+    const before = cells(blocks[1]);
+    const after = cells(saved);
+    expect(after.map((cell) => cell.id)).toEqual(before.map((cell) => cell.id));
+    expect(after.map((cell) => cell.text)).toEqual(
+      before.map((cell, index) =>
+        index === before.length - 1 ? "<p>Now <em>filled</em></p>" : cell.text,
+      ),
+    );
+  });
+
+  it("leaves an unedited Material Table as Builder has it", async () => {
+    const blocks = await writtenTable();
+    const { readable, lossless, sidecars } = await bundles(blocks);
+
+    const result = await builderReadableBodyToBuilderBlocks({
+      localContent: readable.replace("Outro.", "Outro, edited."),
+      losslessContent: lossless,
+      sidecars,
+    });
+
+    expect(result.warnings).toEqual([]);
+    expect(result.blocks?.[1]).toEqual(blocks[1]);
+  });
+
+  it("leaves a Material Table as Builder has it after Content's editor rewrites the page", async () => {
+    const blocks = await writtenTable();
+    const { readable, lossless, sidecars } = await bundles(blocks);
+
+    const result = await builderReadableBodyToBuilderBlocks({
+      localContent: docToNfm(nfmToDoc(readable)).replace(
+        "Outro.",
+        "Outro, edited.",
+      ),
+      losslessContent: lossless,
+      sidecars,
+    });
+
+    expect(result.warnings).toEqual([]);
+    expect(result.blocks?.[1]).toEqual(blocks[1]);
+  });
+
+  it("escapes a cell's underscores when Content's editor would read them as bold", async () => {
+    const blocks = await builderMdxBodyToBuilderBlocks(
+      [
+        '<table header-row="true">',
+        "<tr>",
+        "<td>Method</td>",
+        "</tr>",
+        "<tr>",
+        "<td>\\_\\_init\\_\\_</td>",
+        "</tr>",
+        "</table>",
+      ].join("\n"),
+      {},
+    );
+    expect(cells(blocks[0])).toMatchObject([{ text: "<p>__init__</p>" }]);
+    const { readable, lossless, sidecars } = await bundles(blocks);
+
+    expect(readable).toContain("<td>\\_\\_init\\_\\_</td>");
+    const result = await builderReadableBodyToBuilderBlocks({
+      localContent: docToNfm(nfmToDoc(readable)),
+      losslessContent: lossless,
+      sidecars,
+    });
+    expect(result.warnings).toEqual([]);
+    expect(result.blocks).toEqual(blocks);
+  });
+
+  it("keeps a Material Table locked inside a container Content reads through", async () => {
+    const blocks = await writtenTable();
+    const section = {
+      "@type": "@builder.io/sdk:Element",
+      "@version": 2,
+      id: "section-1",
+      component: { name: "Core:Section", options: { maxWidth: 1200 } },
+      children: [blocks[1]],
+    };
+
+    const { readable } = await bundles([blocks[0], section, blocks[2]]);
+
+    expect(readable).toContain("Intro.");
+    expect(readable).toContain("<SourceComponent");
+    expect(readable).not.toContain('<table header-row="true">');
+  });
+
+  it("asks to keep the header row before saving a Material Table without one", async () => {
+    const { readable, lossless, sidecars } = await bundles(
+      await writtenTable(),
+    );
+
+    const result = await builderReadableBodyToBuilderBlocks({
+      localContent: readable.replace('<table header-row="true">', "<table>"),
+      losslessContent: lossless,
+      sidecars,
+    });
+
+    expect(result.blocks).toBeNull();
+    expect(result.warnings).toEqual([
+      "Readable Builder table changed into unsupported markup; keep it as a Content table with a header row before pushing.",
+    ]);
+  });
+
+  it("escapes a header's underscores when they would read back as italics", async () => {
+    const blocks = await builderMdxBodyToBuilderBlocks(
+      [
+        '<table header-row="true">',
+        "<tr>",
+        "<td>\\_id\\_</td>",
+        "</tr>",
+        "<tr>",
+        "<td>snake_case</td>",
+        "</tr>",
+        "</table>",
+      ].join("\n"),
+      {},
+    );
+    expect(blocks[0]).toMatchObject({
+      component: { options: { headColumns: [{ label: "_id_" }] } },
+    });
+
+    const { readable } = await bundles(blocks);
+
+    expect(readable).toContain(
+      "<td>\\_id\\_</td>\n</tr>\n<tr>\n<td>snake_case</td>",
+    );
+  });
+
+  it("saves beside tables whose underscores Content's editor writes its own way", async () => {
+    const underscored = [
+      '<table header-row="true">',
+      "<tr>",
+      "<td>\\_id\\_</td>",
+      "</tr>",
+      "<tr>",
+      "<td>snake_case</td>",
+      "</tr>",
+      "</table>",
+    ].join("\n");
+    const blocks = await builderMdxBodyToBuilderBlocks(
+      `${underscored}\n\n${underscored}\n\nOutro.`,
+      {},
+    );
+    expect(blocks).toHaveLength(3);
+    const { readable, lossless, sidecars } = await bundles(blocks);
+
+    const result = await builderReadableBodyToBuilderBlocks({
+      localContent: docToNfm(nfmToDoc(readable)).replace(
+        "Outro.",
+        "Outro, edited.",
+      ),
+      losslessContent: lossless,
+      sidecars,
+    });
+
+    expect(result.warnings).toEqual([]);
+    expect(result.blocks?.slice(0, 2)).toEqual(blocks.slice(0, 2));
+    expect(result.blocks?.[2]).toMatchObject({
+      component: { options: { text: "<p>Outro, edited.</p>" } },
+    });
+  });
+
+  it("keeps a Material Table locked when Content can't write it back the same way", async () => {
+    const written = JSON.stringify(await writtenTable());
+    const variants = [
+      written.replace(
+        "<p><strong>Content</strong> and <em>notes</em></p>",
+        "<p>Content&nbsp;and notes</p>",
+      ),
+      written.replace(
+        '"density":"comfortable"',
+        '"density":"comfortable","striped":true',
+      ),
+      written.replace(
+        /href=\\"[^\\]*\\"/,
+        'href=\\"https://example.com/a(b\\"',
+      ),
+      written.replace(
+        '"@version":2,"id":"builder-mdx-cell-',
+        '"@version":1,"id":"builder-mdx-cell-',
+      ),
+      written.replace(
+        /href=\\"[^\\]*\\">docs<\/a>/,
+        'href=\\"https://example.com/a(b\\">docs</a>)',
+      ),
+      written.replace(/"id":"builder-mdx-table-[^"]*",/, ""),
+      written.replace(/"id":"builder-mdx-table-[^"]*"/, '"id":""'),
+    ];
+
+    for (const variant of variants) {
+      expect(variant).not.toBe(written);
+      const { readable } = await bundles(JSON.parse(variant) as unknown[]);
+      expect(readable).toContain("<SourceComponent");
+      expect(readable).not.toContain('<table header-row="true">');
+    }
+  });
+
+  it("saves around a Material Table the document still shows as a locked preview", async () => {
+    const blocks = await writtenTable();
+    const { readable, lossless, sidecars } = await bundles(blocks);
+    const lockedVariant = JSON.parse(
+      JSON.stringify(blocks).replace(
+        '"density":"comfortable"',
+        '"density":"comfortable","striped":true',
+      ),
+    ) as unknown[];
+    const lockedMarker = (await bundles(lockedVariant)).readable
+      .split("\n\n")
+      .find((unit) => unit.includes("<SourceComponent"));
+    const parsed = await parseRegistryBlockData(lockedMarker ?? "");
+    if (!parsed) throw new Error("Expected a source component marker.");
+    const tableId = (blocks[1] as { id: string }).id;
+    const rawRef = Object.keys(sidecars).find((path) =>
+      path.includes(`/${tableId}-`),
+    );
+    if (!rawRef) throw new Error("Expected the table's raw sidecar.");
+    const staleMarker = serializeRegistryBlockToMdx("source-component", {
+      id: parsed.base.id,
+      data: {
+        ...(parsed.data as Record<string, unknown>),
+        rawRef,
+        rawHash: stableHash(blocks[1]),
+      },
+    });
+
+    const result = await builderReadableBodyToBuilderBlocks({
+      localContent: readable
+        .replace(table, staleMarker)
+        .replace("Outro.", "Outro, edited."),
+      losslessContent: lossless,
+      sidecars,
+    });
+
+    expect(result.warnings).toEqual([]);
+    expect(result.blocks?.[1]).toEqual(blocks[1]);
+    expect(result.blocks?.[2]).toMatchObject({
+      component: { options: { text: "<p>Outro, edited.</p>" } },
+    });
   });
 });

@@ -34,24 +34,29 @@ import React, {
 } from "react";
 
 import { toast } from "../app/agentkit/react/controls.js";
-import { Button } from "../ui/button.js";
+import { Button, IconButton } from "../ui/base-ui/button.js";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuTrailing,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
-} from "../ui/dropdown-menu.js";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip.js";
+  Menu,
+  MenuPopup,
+  MenuGroup,
+  MenuItem,
+  MenuLinkItem,
+  MenuGroupLabel,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuShortcut,
+  MenuSubmenuRoot,
+  MenuSubmenuPopup,
+  MenuSubmenuTrigger,
+  MenuTrigger,
+} from "../ui/base-ui/menu.js";
+import { Skeleton } from "../ui/base-ui/skeleton.js";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "../ui/base-ui/tooltip.js";
 import { formatAttachmentError } from "./attachment-accept.js";
 import { ComposerNotice } from "./composer-notice.js";
 import {
@@ -90,7 +95,6 @@ import {
   readClipboardPaste,
   shouldConvertClipboardToAttachment,
 } from "./pasted-text.js";
-import { COMPOSER_POPOVER_SURFACE_CLASS } from "./popover-surface.js";
 import {
   AGENT_CHAT_INSERT_REFERENCE_EVENT,
   AGENT_CHAT_INSERT_REFERENCE_MESSAGE_TYPE,
@@ -1238,18 +1242,21 @@ function ComposerChip({
   return (
     <span
       data-agent-composer-slot={slot}
-      className="inline-flex h-6 items-center gap-1 rounded-[var(--agent-kit-radius-xs,0.25rem)] border border-border bg-muted/50 px-1.5 text-xs font-medium text-foreground"
+      className="inline-flex h-6 items-center gap-1 rounded-control border border-line bg-fill-neutral px-1.5 text-xs font-medium text-fg"
     >
-      <Icon className="h-3 w-3 text-muted-foreground" />
+      <Icon className="h-3 w-3 text-fg-muted" />
       {label}
-      <button
+      <IconButton
         type="button"
+        variant="ghost"
+        size="sm"
+        color="gray"
         onClick={onRemove}
         aria-label={removeLabel}
-        className="-my-1 -me-1.5 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[var(--agent-kit-radius-xs,0.25rem)] text-muted-foreground hover:text-foreground"
+        className="shrink-0"
       >
         <IconX aria-hidden="true" className="h-3 w-3" />
-      </button>
+      </IconButton>
     </span>
   );
 }
@@ -1936,14 +1943,11 @@ const HARNESS_AGENTS_DOCS_URL =
   "https://www.agent-native.com/docs/harness-agents";
 
 export const MODEL_SELECTOR_POPOVER_STYLE = {
-  maxHeight:
-    "min(500px, var(--radix-dropdown-menu-content-available-height, 500px))",
+  maxHeight: "min(500px, var(--available-height, 500px))",
 } satisfies React.CSSProperties;
 
 type ModelPickerSection = "more" | "effort" | "image" | "agent" | "mode";
 const MODEL_PICKER_STACK_BELOW_PX = 544;
-const MODEL_SELECTOR_MENU_CLASS = COMPOSER_POPOVER_SURFACE_CLASS;
-const MODEL_PICKER_TWO_LINE_ITEM_CLASS = "flex-col items-start gap-0 py-1.5";
 
 /**
  * With nothing connected, every family is a dead "needs API key" row, so the
@@ -2309,8 +2313,6 @@ function ModelSelector({
   );
   const modelTriggerRef = useRef<HTMLButtonElement | null>(null);
   const modelMenuRef = useRef<HTMLDivElement | null>(null);
-  // Measured on every open, whichever path opened it: the keyboard and screen-reader path flips the
-  // controlled `open` prop with a bare click, so Radix's onOpenChange never fires for it.
   const measureModelMenuRoom = useCallback(() => {
     const trigger = modelTriggerRef.current;
     if (!trigger) return;
@@ -2344,9 +2346,6 @@ function ModelSelector({
   const [openSection, setOpenSection] = useState<ModelPickerSection | null>(
     null,
   );
-  const sectionTriggerRefs = useRef<
-    Partial<Record<ModelPickerSection, HTMLDivElement | null>>
-  >({});
 
   const setPickerOpen = useCallback(
     (nextOpen: boolean) => {
@@ -2582,34 +2581,36 @@ function ModelSelector({
                 }
               }}
             >
-              <DropdownMenuItem
+              <MenuItem
                 disabled={builderFlow.connecting}
                 // The Builder choice opens its own popover from this row.
-                onSelect={(event) => event.preventDefault()}
-                className={MODEL_PICKER_TWO_LINE_ITEM_CLASS}
+                closeOnClick={false}
               >
-                <span className="block font-medium text-foreground">
-                  {builderFlow.connecting
-                    ? t("agentPanel.connectingBuilder", {
-                        defaultValue: "Setting up Builder.io…",
-                      })
-                    : t("agentPanel.connectBuilderIo", {
-                        defaultValue: "Use Builder.io",
-                      })}
-                </span>
-                {adapters.builder?.creditsOffered?.() !== false ? (
-                  <span className="block agent-kit-caption-copy text-muted-foreground">
-                    {t("agentPanel.builderModelCredits", {
-                      defaultValue: "Free credits for Claude, OpenAI & Gemini",
-                    })}
+                <span className="flex min-w-0 flex-col py-1">
+                  <span className="block font-medium text-fg">
+                    {builderFlow.connecting
+                      ? t("agentPanel.connectingBuilder", {
+                          defaultValue: "Setting up Builder.io…",
+                        })
+                      : t("agentPanel.connectBuilderIo", {
+                          defaultValue: "Use Builder.io",
+                        })}
                   </span>
-                ) : null}
-              </DropdownMenuItem>
+                  {adapters.builder?.creditsOffered?.() !== false ? (
+                    <span className="block agent-kit-caption-copy text-fg-muted">
+                      {t("agentPanel.builderModelCredits", {
+                        defaultValue:
+                          "Free credits for Claude, OpenAI & Gemini",
+                      })}
+                    </span>
+                  ) : null}
+                </span>
+              </MenuItem>
             </BuilderConnectPopover>
             {!onConnectProvider && builderFlow.error && (
               <p
                 role="alert"
-                className="px-2 pb-2 agent-kit-caption-copy agent-kit-tone-warning"
+                className="px-2 pb-2 agent-kit-caption-copy text-status-warning-fg"
               >
                 {builderFlow.error}
               </p>
@@ -2617,28 +2618,27 @@ function ModelSelector({
           </>
         ) : null}
         {showAddKeysAction && (
-          <DropdownMenuItem
-            onSelect={openLlmSettings}
-            className={MODEL_PICKER_TWO_LINE_ITEM_CLASS}
-          >
-            <span className="block font-medium text-foreground">
-              {t("agentPanel.addOwnKeys", {
-                defaultValue: "Add your own keys",
-              })}
+          <MenuItem onClick={openLlmSettings}>
+            <span className="flex min-w-0 flex-col py-1">
+              <span className="block font-medium text-fg">
+                {t("agentPanel.addOwnKeys", {
+                  defaultValue: "Add your own keys",
+                })}
+              </span>
+              <span className="block agent-kit-caption-copy text-fg-muted">
+                {t("agentPanel.configureProviderKeys", {
+                  defaultValue: "Choose a cloud, gateway, or local provider",
+                })}
+              </span>
             </span>
-            <span className="block agent-kit-caption-copy text-muted-foreground">
-              {t("agentPanel.configureProviderKeys", {
-                defaultValue: "Choose a cloud, gateway, or local provider",
-              })}
-            </span>
-          </DropdownMenuItem>
+          </MenuItem>
         )}
       </>
     ) : null;
 
   const agentItems = hasAgentSection ? (
     <>
-      <DropdownMenuRadioGroup
+      <MenuRadioGroup
         value={selectedAgent ?? "default"}
         onValueChange={(value) => {
           onAgentChange?.(value);
@@ -2651,62 +2651,58 @@ function ModelSelector({
           const statusLabel =
             agent.statusLabel ?? (!isConfigured ? "Unavailable" : undefined);
           const item = isConfigured ? (
-            <DropdownMenuRadioItem
+            <MenuRadioItem
               key={agent.id}
               value={agent.id}
               indicator="check"
               disabled={!onAgentChange}
             >
               <span className="min-w-0 flex-1 truncate">{agent.label}</span>
-            </DropdownMenuRadioItem>
+            </MenuRadioItem>
           ) : (
-            <DropdownMenuItem
+            <MenuItem
               key={agent.id}
-              inset
               disabled={!canConnect}
-              onSelect={() => connectLocalRuntime(agent.id)}
-              className="text-muted-foreground"
+              onClick={() => connectLocalRuntime(agent.id)}
+              className="text-fg-muted"
             >
               <span className="min-w-0 flex-1 truncate">{agent.label}</span>
               {statusLabel ? (
-                <span className="ms-auto max-w-[6rem] shrink-0 truncate agent-kit-micro-copy text-muted-foreground">
+                <span className="ms-auto max-w-[6rem] shrink-0 truncate agent-kit-micro-copy text-fg-muted">
                   {statusLabel}
                 </span>
               ) : null}
-            </DropdownMenuItem>
+            </MenuItem>
           );
           return agent.description ? (
             <Tooltip key={agent.id}>
-              <TooltipTrigger asChild>{item}</TooltipTrigger>
-              <TooltipContent
-                side="left"
-                className="max-w-xs"
-                onEscapeKeyDown={() => setPickerOpen(false)}
-              >
+              <TooltipTrigger render={item} />
+              <TooltipPopup side="left" className="max-w-xs">
                 {agent.description}
-              </TooltipContent>
+              </TooltipPopup>
             </Tooltip>
           ) : (
             item
           );
         })}
-      </DropdownMenuRadioGroup>
-      <DropdownMenuSeparator />
+      </MenuRadioGroup>
+      <MenuSeparator />
       <Tooltip>
-        <TooltipTrigger asChild>
-          <DropdownMenuItem asChild inset>
-            <a href={HARNESS_AGENTS_DOCS_URL} target="_blank" rel="noreferrer">
+        <TooltipTrigger
+          render={
+            <MenuLinkItem
+              href={HARNESS_AGENTS_DOCS_URL}
+              target="_blank"
+              rel="noreferrer"
+              closeOnClick
+            >
               {t("agentChat.composer.learnMoreHarnessAgents", {
                 defaultValue: "Learn more about harness agents",
               })}
-            </a>
-          </DropdownMenuItem>
-        </TooltipTrigger>
-        <TooltipContent
-          side="left"
-          className="max-w-xs"
-          onEscapeKeyDown={() => setPickerOpen(false)}
-        >
+            </MenuLinkItem>
+          }
+        />
+        <TooltipPopup side="left" className="max-w-xs">
           {hostedHarness
             ? t("agentChat.composer.hostedHarnessDescription", {
                 defaultValue:
@@ -2716,7 +2712,7 @@ function ModelSelector({
                 defaultValue:
                   "Harnesses run their own coding loop and local tools.",
               })}
-        </TooltipContent>
+        </TooltipPopup>
       </Tooltip>
     </>
   ) : null;
@@ -2745,20 +2741,18 @@ function ModelSelector({
     const { shortcut } = options;
     const selected = isSelectedRow(row);
     return (
-      <DropdownMenuItem
+      <MenuItem
         key={row.key}
         role="menuitemradio"
         aria-checked={selected}
         // Digits 1-9 pick these rows; announced, not printed beside every name.
         aria-keyshortcuts={shortcut === undefined ? undefined : `${shortcut}`}
         data-agent-composer-model-row={row.model}
-        onSelect={() => selectModel(row.model, row.engine)}
+        onClick={() => selectModel(row.model, row.engine)}
+        trailing={selected ? <IconCheck aria-hidden="true" /> : undefined}
       >
         <span className="min-w-0 flex-1 truncate">{row.label}</span>
-        <DropdownMenuTrailing>
-          {selected ? <IconCheck aria-hidden="true" /> : null}
-        </DropdownMenuTrailing>
-      </DropdownMenuItem>
+      </MenuItem>
     );
   };
 
@@ -2777,9 +2771,9 @@ function ModelSelector({
           aria-busy="true"
           className="agent-composer-model-loading flex flex-col gap-2 px-2 py-2"
         >
-          <div className="h-4 w-40 animate-pulse rounded bg-muted" />
-          <div className="h-4 w-32 animate-pulse rounded bg-muted" />
-          <div className="h-4 w-36 animate-pulse rounded bg-muted" />
+          <Skeleton className="h-4 w-40" />
+          <Skeleton className="h-4 w-32" />
+          <Skeleton className="h-4 w-36" />
         </div>
       ) : null}
       {connectItems}
@@ -2788,20 +2782,16 @@ function ModelSelector({
         !modelListLoading &&
         !onlyConnectPathAvailable &&
         modelProviderGroups.length === 0 && (
-          <DropdownMenuItem
-            inset
-            onSelect={openLlmSettings}
-            className="text-muted-foreground"
-          >
+          <MenuItem onClick={openLlmSettings} className="text-fg-muted">
             <span className="min-w-0 flex-1 truncate">
               {t("agentChat.composer.noOpenAiModels", {
                 defaultValue: "No OpenAI models configured",
               })}
             </span>
-            <span className="shrink-0 agent-kit-caption-copy text-muted-foreground">
+            <span className="shrink-0 agent-kit-caption-copy text-fg-muted">
               Configure
             </span>
-          </DropdownMenuItem>
+          </MenuItem>
         )}
       {shortcutRows.map((row, index) =>
         renderModelRow(row, { shortcut: index + 1 }),
@@ -2818,7 +2808,7 @@ function ModelSelector({
     hasConfiguredCloudProviderReady &&
     imageModel &&
     imageModel.options.length > 0 ? (
-      <DropdownMenuRadioGroup
+      <MenuRadioGroup
         value={imageModel.value}
         onValueChange={(value) => {
           imageModel.onChange(value);
@@ -2826,32 +2816,32 @@ function ModelSelector({
         }}
       >
         {imageModel.options.map((option) => (
-          <DropdownMenuRadioItem
+          <MenuRadioItem
             key={option.value}
             value={option.value}
             indicator="check"
           >
             <span className="min-w-0 flex-1 truncate">{option.label}</span>
-          </DropdownMenuRadioItem>
+          </MenuRadioItem>
         ))}
-      </DropdownMenuRadioGroup>
+      </MenuRadioGroup>
     ) : null;
 
   const modeItems = terminalModeControl ? (
-    <DropdownMenuRadioGroup
+    <MenuRadioGroup
       value={terminalModeControl.enabled ? "cli" : "ui"}
       onValueChange={(value) => {
         terminalModeControl.onChange(value === "cli");
         setPickerOpen(false);
       }}
     >
-      <DropdownMenuRadioItem value="ui" indicator="check">
+      <MenuRadioItem value="ui" indicator="check">
         {t("agentPanel.uiMode", { defaultValue: "UI" })}
-      </DropdownMenuRadioItem>
-      <DropdownMenuRadioItem value="cli" indicator="check">
+      </MenuRadioItem>
+      <MenuRadioItem value="cli" indicator="check">
         {t("agentPanel.cli", { defaultValue: "CLI" })}
-      </DropdownMenuRadioItem>
-    </DropdownMenuRadioGroup>
+      </MenuRadioItem>
+    </MenuRadioGroup>
   ) : null;
 
   const effortItems =
@@ -2859,12 +2849,13 @@ function ModelSelector({
       ? effortOptions.map((level) => {
           const selected = level === effectiveEffort;
           return (
-            <DropdownMenuItem
+            <MenuItem
               key={level}
               role="menuitemradio"
               aria-checked={selected}
               data-agent-composer-effort-level={level}
-              onSelect={() => {
+              trailing={selected ? <IconCheck aria-hidden="true" /> : undefined}
+              onClick={() => {
                 // Picking the provider's default goes back to sending none,
                 // so the level follows the provider if its default changes.
                 onEffortChange?.(
@@ -2876,10 +2867,7 @@ function ModelSelector({
               <span className="min-w-0 flex-1 truncate">
                 {effortLabel(level)}
               </span>
-              <DropdownMenuTrailing>
-                {selected ? <IconCheck aria-hidden="true" /> : null}
-              </DropdownMenuTrailing>
-            </DropdownMenuItem>
+            </MenuItem>
           );
         })
       : null;
@@ -2945,18 +2933,16 @@ function ModelSelector({
     leading: boolean,
   ) =>
     stacked ? (
-      <DropdownMenuGroup
+      <MenuGroup
         key={section.key}
         data-agent-composer-model-group={section.key}
       >
-        {leading || section !== otherSections[0] ? (
-          <DropdownMenuSeparator />
-        ) : null}
-        <DropdownMenuLabel>{section.label}</DropdownMenuLabel>
+        {leading || section !== otherSections[0] ? <MenuSeparator /> : null}
+        <MenuGroupLabel>{section.label}</MenuGroupLabel>
         {section.content}
-      </DropdownMenuGroup>
+      </MenuGroup>
     ) : (
-      <DropdownMenuSub
+      <MenuSubmenuRoot
         key={section.key}
         open={openSection === section.key}
         onOpenChange={(nextOpen) =>
@@ -2965,36 +2951,23 @@ function ModelSelector({
           )
         }
       >
-        <DropdownMenuSubTrigger
-          ref={(node) => {
-            sectionTriggerRefs.current[section.key] = node;
-          }}
-          data-agent-composer-model-section={section.key}
-        >
+        <MenuSubmenuTrigger data-agent-composer-model-section={section.key}>
           <span className="min-w-0 flex-1 truncate">{section.label}</span>
-          {section.value ? (
-            <DropdownMenuShortcut>{section.value}</DropdownMenuShortcut>
-          ) : null}
-        </DropdownMenuSubTrigger>
-        <DropdownMenuSubContent
+          {section.value && (
+            <MenuShortcut className="ms-auto">{section.value}</MenuShortcut>
+          )}
+        </MenuSubmenuTrigger>
+        <MenuSubmenuPopup
           sideOffset={4}
           alignOffset={-4}
           collisionPadding={8}
           data-agent-native-composer-popover="true"
           data-agent-composer-model-panel={section.key}
-          // One Escape closes this submenu and returns to its row; the next
-          // closes the picker.
-          onEscapeKeyDown={(event) => {
-            event.preventDefault();
-            setOpenSection(null);
-            sectionTriggerRefs.current[section.key]?.focus();
-          }}
-          className={MODEL_SELECTOR_MENU_CLASS}
           style={MODEL_SELECTOR_POPOVER_STYLE}
         >
           {section.content}
-        </DropdownMenuSubContent>
-      </DropdownMenuSub>
+        </MenuSubmenuPopup>
+      </MenuSubmenuRoot>
     );
 
   const hasPrimaryItems =
@@ -3007,78 +2980,80 @@ function ModelSelector({
     effectiveEffort !== "auto";
 
   return (
-    <DropdownMenu open={open} onOpenChange={handleModelMenuOpenChange}>
-      <DropdownMenuTrigger asChild>
-        <button
-          type="button"
-          ref={modelTriggerRef}
-          data-agent-composer-slot="model-button"
-          // Screen readers in browse mode activate with a bare click,
-          // which the menu trigger ignores because it opens on pointer
-          // down.
-          onClick={(event) => {
-            if (event.detail === 0) setPickerOpen(!open);
-          }}
-          aria-label={`${
-            selectedAgentOption && selectedAgentOption.id !== "default"
-              ? t("agentChat.composer.modelButtonWithAgent", {
-                  defaultValue: "{{model}}. Agent: {{agent}}",
-                  model: `${t("agentChat.composer.model", {
+    <Menu open={open} onOpenChange={handleModelMenuOpenChange}>
+      <MenuTrigger
+        render={
+          <Button
+            type="button"
+            size="sm"
+            variant="ghost"
+            color="gray"
+            ref={modelTriggerRef}
+            data-agent-composer-slot="model-button"
+            aria-label={`${
+              selectedAgentOption && selectedAgentOption.id !== "default"
+                ? t("agentChat.composer.modelButtonWithAgent", {
+                    defaultValue: "{{model}}. Agent: {{agent}}",
+                    model: `${t("agentChat.composer.model", {
+                      defaultValue: "Model",
+                    })}: ${selectedModelButtonLabel}`,
+                    agent: selectedAgentLabel,
+                  })
+                : `${t("agentChat.composer.model", {
                     defaultValue: "Model",
-                  })}: ${selectedModelButtonLabel}`,
-                  agent: selectedAgentLabel,
-                })
-              : `${t("agentChat.composer.model", {
-                  defaultValue: "Model",
-                })}: ${selectedModelButtonLabel}`
-          }${
-            effortOptions.length > 0 && !selectedModelNeedsConnection
-              ? `. ${t("agentChat.composer.effort", {
-                  defaultValue: "Effort",
-                })}: ${effortValueLabel}`
-              : ""
-          }`}
-          className="agent-composer-model-button flex min-w-[var(--agentkit-composer-model-min-width,min(8rem,100%))] max-w-[var(--agentkit-composer-model-max-width,none)] shrink items-center gap-1 overflow-hidden rounded-[var(--agentkit-composer-control-radius,var(--agent-kit-radius-xs,0.25rem))] px-[var(--agentkit-composer-toolbar-control-padding-inline,0.5rem)] py-1 text-xs font-medium text-muted-foreground hover:bg-accent/50 hover:text-foreground aria-expanded:bg-accent/50 aria-expanded:text-foreground"
-        >
-          <span className="agent-composer-model-name min-w-0 truncate text-foreground">
-            {selectedAgentOption?.icon ? (
-              <span className="me-1 inline-flex shrink-0 align-middle text-muted-foreground">
-                {selectedAgentOption.icon}
-              </span>
-            ) : null}
-            {selectedAgentOption && selectedAgentOption.id !== "default" ? (
-              selectedAgentLabel
-            ) : awaitingModelList ? (
-              // The default model name is a guess until the list says what is connected.
-              <span
-                aria-hidden="true"
-                className="inline-block h-3.5 w-20 animate-pulse rounded bg-muted align-middle"
-              />
-            ) : (
-              selectedModelButtonLabel
-            )}
-          </span>
-          {showEffortInLabel && (
-            <span className="agent-composer-model-effort shrink-0 text-muted-foreground">
-              {effortLabel(effectiveEffort)}
+                  })}: ${selectedModelButtonLabel}`
+            }${
+              effortOptions.length > 0 && !selectedModelNeedsConnection
+                ? `. ${t("agentChat.composer.effort", {
+                    defaultValue: "Effort",
+                  })}: ${effortValueLabel}`
+                : ""
+            }`}
+            style={{
+              minWidth:
+                "var(--agentkit-composer-model-min-width, min(8rem, 100%))",
+              maxWidth: "var(--agentkit-composer-model-max-width, none)",
+            }}
+            className="agent-composer-model-button shrink overflow-hidden"
+          >
+            <span className="agent-composer-model-name min-w-0 truncate text-fg">
+              {selectedAgentOption?.icon ? (
+                <span className="me-1 inline-flex shrink-0 align-middle text-fg-muted">
+                  {selectedAgentOption.icon}
+                </span>
+              ) : null}
+              {selectedAgentOption && selectedAgentOption.id !== "default" ? (
+                selectedAgentLabel
+              ) : awaitingModelList ? (
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-3.5 w-20 animate-pulse rounded bg-fill-neutral align-middle"
+                />
+              ) : (
+                selectedModelButtonLabel
+              )}
             </span>
-          )}
-          {modelSelectorChevron && (
-            <IconChevronDown
-              aria-hidden="true"
-              className="h-4 w-4 shrink-0 opacity-60"
-            />
-          )}
-        </button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
+            {showEffortInLabel && (
+              <span className="agent-composer-model-effort shrink-0 text-fg-muted">
+                {effortLabel(effectiveEffort)}
+              </span>
+            )}
+            {modelSelectorChevron && (
+              <IconChevronDown
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 opacity-60"
+              />
+            )}
+          </Button>
+        }
+      />
+      <MenuPopup
         ref={measureMountedModelMenu}
         side={modelMenuSide}
         align="end"
         sideOffset={modelMenuOffset}
         collisionPadding={8}
         data-agent-native-composer-popover="true"
-        className={MODEL_SELECTOR_MENU_CLASS}
         style={
           modelMenuMaxHeight === null
             ? MODEL_SELECTOR_POPOVER_STYLE
@@ -3110,13 +3085,13 @@ function ModelSelector({
             {primaryItems}
             {moreSection ? renderSection(moreSection, true) : null}
             {otherSections.length > 0 && (hasPrimaryItems || moreSection) ? (
-              <DropdownMenuSeparator />
+              <MenuSeparator />
             ) : null}
             {otherSections.map((section) => renderSection(section, false))}
           </>
         )}
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </MenuPopup>
+    </Menu>
   );
 }
 
@@ -4128,7 +4103,7 @@ function TiptapComposerSurface({
         // Each paragraph takes its direction from its first letter; an empty
         // draft keeps the page's direction for the placeholder.
         class:
-          "agent-composer-prosemirror [&>*]:[unicode-bidi:plaintext] flex-1 resize-none bg-transparent text-[length:var(--agentkit-composer-font-size,0.875rem)] text-foreground outline-none leading-[var(--agentkit-composer-line-height,1.625rem)] min-h-[var(--agentkit-composer-editor-min-height,3.25rem)] max-h-[var(--agentkit-composer-editor-max-height,10rem)] overflow-y-auto [&>p.is-editor-empty:first-child]:before:pointer-events-none [&>p.is-editor-empty:first-child]:before:float-start [&>p.is-editor-empty:first-child]:before:h-0 [&>p.is-editor-empty:first-child]:before:text-muted-foreground [&>p.is-editor-empty:first-child]:before:content-[attr(data-placeholder)]",
+          "agent-composer-prosemirror [&>*]:[unicode-bidi:plaintext] flex-1 resize-none bg-transparent text-[length:var(--agentkit-composer-font-size,0.875rem)] text-fg outline-none leading-[var(--agentkit-composer-line-height,1.625rem)] min-h-[var(--agentkit-composer-editor-min-height,3.25rem)] max-h-[var(--agentkit-composer-editor-max-height,10rem)] overflow-y-auto [&>p.is-editor-empty:first-child]:before:pointer-events-none [&>p.is-editor-empty:first-child]:before:float-start [&>p.is-editor-empty:first-child]:before:h-0 [&>p.is-editor-empty:first-child]:before:text-fg-muted [&>p.is-editor-empty:first-child]:before:content-[attr(data-placeholder)]",
       },
       handleDOMEvents: {
         compositionstart: () => {
@@ -7162,7 +7137,7 @@ function TiptapComposerSurface({
           {slotReferences.map((ref) => (
             <span
               key={ref.slotKey}
-              className="inline-flex h-5 max-w-full items-center gap-1 rounded-[var(--agent-kit-radius-xs,0.25rem)] border border-border bg-background px-2 text-xs leading-4 font-medium text-foreground shadow-sm"
+              className="inline-flex h-5 max-w-full items-center gap-1 rounded-control border border-line bg-surface-canvas px-2 text-xs leading-4 font-medium text-fg shadow-(--shadow-1)"
             >
               <MentionItemMedia
                 media={ref.media}
@@ -7170,13 +7145,14 @@ function TiptapComposerSurface({
                 fallbackIcon="clipboard"
               />
               {ref.slotLabel && (
-                <span className="shrink-0 text-muted-foreground">
-                  {ref.slotLabel}
-                </span>
+                <span className="shrink-0 text-fg-muted">{ref.slotLabel}</span>
               )}
               <span className="min-w-0 truncate">{ref.label}</span>
-              <button
+              <IconButton
                 type="button"
+                variant="ghost"
+                size="sm"
+                color="gray"
                 onClick={() => {
                   updateSlotReferences((current) =>
                     removeSlotReference(current, ref),
@@ -7189,10 +7165,10 @@ function TiptapComposerSurface({
                   defaultValue: "Remove {{name}} reference",
                   name: slotReferenceTitle(ref),
                 })}
-                className="-my-1 -me-1.5 flex size-6 shrink-0 items-center justify-center rounded-[var(--agent-kit-radius-xs,0.25rem)] text-muted-foreground hover:bg-accent hover:text-foreground"
+                className="shrink-0"
               >
                 <IconX aria-hidden="true" className="h-3 w-3" />
-              </button>
+              </IconButton>
             </span>
           ))}
           {contextItems.map((item) => (
@@ -7204,10 +7180,10 @@ function TiptapComposerSurface({
                 data-state={
                   selectedContextItemKey === item.key ? "selected" : undefined
                 }
-                className={`inline-flex h-5 max-w-full items-center gap-1 rounded-[var(--agent-kit-radius-xs,0.25rem)] border px-2 text-xs leading-4 font-medium text-foreground ${
+                className={`inline-flex h-5 max-w-full items-center gap-1 rounded-control border px-2 text-xs leading-4 font-medium text-fg ${
                   selectedContextItemKey === item.key
-                    ? "border-ring bg-accent ring-2 ring-ring/40"
-                    : "border-border bg-muted/50"
+                    ? "border-line-focus bg-fill-selected ring-2 ring-line-focus/40"
+                    : "border-line bg-fill-neutral"
                 }`}
               >
                 {item.status === "pending" ? (
@@ -7215,17 +7191,17 @@ function TiptapComposerSurface({
                     aria-label={t("agentChat.composer.contextPending", {
                       defaultValue: "Context pending",
                     })}
-                    className="size-3 shrink-0 animate-spin motion-reduce:animate-none text-muted-foreground"
+                    className="size-3 shrink-0 animate-spin motion-reduce:animate-none text-fg-muted"
                   />
                 ) : item.status === "error" ? (
                   <IconAlertTriangle
                     aria-label={t("agentChat.composer.contextError", {
                       defaultValue: "Context failed",
                     })}
-                    className="size-3 shrink-0 text-[hsl(var(--agent-kit-warning))]"
+                    className="size-3 shrink-0 text-status-warning-fg"
                   />
                 ) : (
-                  <IconClipboardList className="h-3 w-3 shrink-0 text-muted-foreground" />
+                  <IconClipboardList className="h-3 w-3 shrink-0 text-fg-muted" />
                 )}
                 <span className="min-w-0 truncate">{item.title}</span>
                 {/* A title attribute only reaches a pointer, so the reason is read here. */}
@@ -7233,8 +7209,11 @@ function TiptapComposerSurface({
                   <span className="sr-only">{item.statusMessage}</span>
                 ) : null}
                 {onRemoveContextItem && item.removable !== false ? (
-                  <button
+                  <IconButton
                     type="button"
+                    variant="ghost"
+                    size="sm"
+                    color="gray"
                     onClick={() => {
                       selectedContextItemKeyRef.current = null;
                       setSelectedContextItemKey(null);
@@ -7244,38 +7223,43 @@ function TiptapComposerSurface({
                       defaultValue: "Remove {{name}} context",
                       name: item.title,
                     })}
-                    className="-my-1 -me-1.5 flex size-6 shrink-0 items-center justify-center rounded-[var(--agent-kit-radius-xs,0.25rem)] text-muted-foreground hover:bg-accent hover:text-foreground"
+                    className="shrink-0"
                   >
                     <IconX aria-hidden="true" className="h-3 w-3" />
-                  </button>
+                  </IconButton>
                 ) : null}
               </span>
               {item.status === "error" && onRetryContextItem ? (
                 <Tooltip>
-                  <TooltipTrigger asChild>
-                    <button
-                      type="button"
-                      onClick={() => onRetryContextItem(item.key)}
-                      aria-label={t("agentChat.composer.retryContext", {
-                        defaultValue: "Retry {{name}} context",
-                        name: item.title,
-                      })}
-                      className="flex size-6 shrink-0 items-center justify-center rounded-[var(--agent-kit-radius-xs,0.25rem)] text-muted-foreground hover:bg-accent hover:text-foreground"
-                    >
-                      <IconRefresh aria-hidden="true" className="size-3.5" />
-                    </button>
-                  </TooltipTrigger>
-                  <TooltipContent>
+                  <TooltipTrigger
+                    render={
+                      <IconButton
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        color="gray"
+                        onClick={() => onRetryContextItem(item.key)}
+                        aria-label={t("agentChat.composer.retryContext", {
+                          defaultValue: "Retry {{name}} context",
+                          name: item.title,
+                        })}
+                        className="shrink-0"
+                      >
+                        <IconRefresh aria-hidden="true" className="size-3.5" />
+                      </IconButton>
+                    }
+                  />
+                  <TooltipPopup>
                     {t("agentChat.composer.retryContext", {
                       defaultValue: "Retry {{name}} context",
                       name: item.title,
                     })}
                     {item.statusMessage ? (
-                      <span className="block text-muted-foreground">
+                      <span className="block text-fg-muted">
                         {item.statusMessage}
                       </span>
                     ) : null}
-                  </TooltipContent>
+                  </TooltipPopup>
                 </Tooltip>
               ) : null}
             </React.Fragment>
@@ -7323,7 +7307,7 @@ function TiptapComposerSurface({
               aria-hidden="true"
               data-agent-composer-variant={layoutVariant}
               data-agent-composer-slot="editor-input"
-              className="agent-composer-prosemirror min-h-[var(--agentkit-composer-editor-min-height,3.25rem)] text-[length:var(--agentkit-composer-font-size,0.875rem)] leading-[var(--agentkit-composer-line-height,1.625rem)] text-muted-foreground"
+              className="agent-composer-prosemirror min-h-[var(--agentkit-composer-editor-min-height,3.25rem)] text-[length:var(--agentkit-composer-font-size,0.875rem)] leading-[var(--agentkit-composer-line-height,1.625rem)] text-fg-muted"
             >
               <p className="m-0">{resolvedPlaceholder}</p>
             </div>
@@ -7341,7 +7325,7 @@ function TiptapComposerSurface({
             <Button
               type="button"
               variant="outline"
-              size="xs"
+              size="sm"
               onClick={() => {
                 voiceChat.dismissError();
                 void voiceChat.start();

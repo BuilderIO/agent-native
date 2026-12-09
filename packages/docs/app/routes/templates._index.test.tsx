@@ -47,12 +47,17 @@ vi.mock("../components/CommunityAppSubmissionDialog", () => ({
 }));
 vi.mock("../components/TemplateCard", () => ({
   featuredTemplates: [],
-  TemplateCard: () => null,
+  templates: [
+    { slug: "dispatch", name: "Dispatch" },
+    { slug: "chat", name: "Chat" },
+  ],
+  TemplateCard: ({ template }: { template: { name: string } }) => (
+    <span>{template.name}</span>
+  ),
 }));
 vi.mock("../components/website-redesign/ds/button", () => ({
-  Button: ({ children }: { children: React.ReactNode }) => (
-    <button>{children}</button>
-  ),
+  Button: ({ children, href }: { children: React.ReactNode; href?: string }) =>
+    href ? <a href={href}>{children}</a> : <button>{children}</button>,
 }));
 vi.mock("../components/website-redesign/page-grid", () => ({
   GridInner: ({ children }: { children: React.ReactNode }) => (
@@ -118,6 +123,29 @@ describe("templates index", () => {
 
     expect(screen.getByText("Published app")).toBeTruthy();
     expect(screen.queryByText("Seed app")).toBeNull();
+  });
+
+  it("shows no desktop button or legacy apps with the cutover off", () => {
+    render(<TemplatesPage />);
+
+    expect(screen.queryByText("templatesPage.downloadDesktopApp")).toBeNull();
+    expect(screen.queryByText("templatesPage.viewLegacyApps")).toBeNull();
+  });
+
+  it("links the desktop button and legacy apps by their own names", () => {
+    window.history.replaceState({}, "", "/apps?appsCutover=1");
+    render(<TemplatesPage />);
+
+    expect(
+      screen
+        .getByRole("link", { name: "templatesPage.downloadDesktopApp" })
+        .getAttribute("href"),
+    ).toBe("/download/");
+    expect(screen.getByText("Dispatch").getAttribute("href")).toBe(
+      "https://dispatch.agent-native.com",
+    );
+    expect(screen.queryByText("Chat")).toBeNull();
+    window.history.replaceState({}, "", "/");
   });
 
   it("gives the apps index its own title and description", () => {

@@ -124,6 +124,7 @@ export default mergeConfig(
       ]),
     ],
     test: {
+      pool: "threads",
       setupFiles: ["./test-setup.ts"],
     },
   }),
