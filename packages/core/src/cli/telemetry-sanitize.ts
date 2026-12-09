@@ -84,6 +84,8 @@ export const CLI_EXCEPTION_EXTRA: ReadonlySet<string> = new Set([
   "signal",
   "stage",
   "durationMs",
+  "outputClass",
+  "tsCode",
 ]);
 
 const MAX_HINT_LENGTH = 20;

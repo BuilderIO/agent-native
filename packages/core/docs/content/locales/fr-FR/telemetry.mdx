@@ -155,7 +155,7 @@ Quand une commande échoue, l’événement `$exception` signale ce qui a cassé
 Ces deux champs ne contiennent que ces valeurs :
 
 - `exceptionTags` : `source` (la partie de la CLI qui a échoué), `buildStep` (l’un de nos noms d’étape de build), `template` (uniquement l’un de nos noms de modèle), `command` et `handled` (un libellé de la vérification qui l’a signalé).
-- `exceptionExtra` : `exitCode` et `signal` (comment une étape de build s’est terminée), `stage` et `durationMs`.
+- `exceptionExtra` : `exitCode` et `signal` (comment une étape de build s’est terminée), `outputClass` (quand la sortie d’une étape de build en échec correspond à l’un des messages d’une courte liste fixe de messages connus, comme `typescript-error` ou `out-of-memory`, le libellé correspondant), `tsCode` (un code de diagnostic TypeScript tel que `TS2307`, envoyé uniquement avec `typescript-error`), `stage` et `durationMs`. La CLI ne lit la sortie que pour choisir un libellé ; rien de la sortie elle-même n’est envoyé, et le libellé décrit ce que montre la sortie, pas la raison de l’échec de l’étape.
 
 L’indice est le début du message, donc un message commençant par des mots simples à vous, comme un nom de projet, pourrait les contenir. Un chiffre, un tiret bas, une barre oblique ou un autre symbole met fin à l’indice, tout comme un mot trop long : les chemins, URL, e-mails et la plupart des jetons ne peuvent donc pas passer.
 

@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { buildStepFailureReport } from "./build-failure-report.js";
+import {
+  appendOutputTail,
+  buildStepFailureReport,
+  classifyBuildOutput,
+} from "./build-failure-report.js";
 import { errorHint } from "./telemetry-sanitize.js";
 
 describe("buildStepFailureReport", () => {
@@ -63,6 +67,87 @@ describe("buildStepFailureReport", () => {
 
     // oracle-change: reports no longer carry stderr, stdout, the working directory or the child command
     expect(report.extra).toEqual({ exitCode: 1, signal: "SIGTERM" });
+  });
+
+  it.each([
+    [
+      "src/a.ts(1,1): error TS2307: Cannot find module 'x'",
+      { outputClass: "typescript-error", tsCode: "TS2307" },
+    ],
+    [
+      "\u001b[31merror\u001b[0m TS2322: nope",
+      { outputClass: "typescript-error", tsCode: "TS2322" },
+    ],
+    [
+      "Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'x'",
+      { outputClass: "module-not-found" },
+    ],
+    [
+      "FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory",
+      { outputClass: "out-of-memory" },
+    ],
+    ["Bus error (core dumped)", { outputClass: "native-crash-message" }],
+    ["Error: ENOSPC: no space left on device", { outputClass: "disk-full" }],
+    ["something unrecognised", {}],
+    ["", {}],
+  ])("classifies the output %j", (output, expected) => {
+    expect(classifyBuildOutput(output)).toEqual(expected);
+  });
+
+  it("puts a recognised diagnostic in the report", () => {
+    const report = buildStepFailureReport({
+      label: "react-router-build",
+      exitCode: 2,
+      signal: null,
+      outputTail: "app/routes/a.tsx(3,1): error TS2307: Cannot find module",
+    });
+
+    expect(report.extra).toEqual({
+      exitCode: 2,
+      signal: null,
+      outputClass: "typescript-error",
+      tsCode: "TS2307",
+    });
+    expect(report.error.message).toBe('Build step "react-router-build" failed');
+    expect(report.fingerprint).toEqual([
+      "build-step",
+      "react-router-build",
+      "failed",
+    ]);
+  });
+
+  it("never carries the output's paths or secret values", () => {
+    const report = buildStepFailureReport({
+      label: "deploy-build",
+      exitCode: 1,
+      signal: null,
+      outputTail: [
+        "error: failed reading /home/ada/acme-secret/.env",
+        "https://acme.example.com/hook?token=sk_live_abc123 ada@acme.test",
+        "Error: ENOSPC",
+      ].join("\n"),
+    });
+
+    const sent = JSON.stringify(report);
+    expect(report.extra).toEqual({
+      exitCode: 1,
+      signal: null,
+      outputClass: "disk-full",
+    });
+    for (const leaked of ["/home/ada", "acme", "sk_live", "ada@", ".env"]) {
+      expect(sent).not.toContain(leaked);
+    }
+  });
+
+  it("keeps only the end of the output in memory", () => {
+    let tail = appendOutputTail("", `error TS2307 ${"x".repeat(20000)}`);
+    tail = appendOutputTail(tail, Buffer.from("\nBus error"));
+
+    expect(tail.length).toBeLessThanOrEqual(8192);
+    expect(tail.endsWith("Bus error")).toBe(true);
+    expect(classifyBuildOutput(tail)).toEqual({
+      outputClass: "native-crash-message",
+    });
   });
 
   it("reports the whole message, since we wrote it", () => {

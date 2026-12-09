@@ -25,7 +25,10 @@ import {
   reportAtExit,
   startDevReadyReport,
 } from "./activation-telemetry.js";
-import { buildStepFailureReport } from "./build-failure-report.js";
+import {
+  appendOutputTail,
+  buildStepFailureReport,
+} from "./build-failure-report.js";
 import { resolveDeployPostBuildInvocation } from "./deploy-build.js";
 import {
   cliSpawnOptions,
@@ -465,10 +468,13 @@ function runBuildStep(
       env: opts.env ?? process.env,
     });
 
+    let outputTail = "";
     child.stdout?.on("data", (chunk: Buffer) => {
+      outputTail = appendOutputTail(outputTail, chunk);
       process.stdout.write(chunk);
     });
     child.stderr?.on("data", (chunk: Buffer) => {
+      outputTail = appendOutputTail(outputTail, chunk);
       process.stderr.write(chunk);
     });
 
@@ -498,6 +504,7 @@ function runBuildStep(
         exitCode,
         signal: signal ?? null,
         template: inferFirstPartyTemplate(process.cwd()),
+        outputTail,
       });
       const err = report.error;
       captureCliException(err, {

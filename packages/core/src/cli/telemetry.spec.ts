@@ -526,6 +526,35 @@ describe("CLI telemetry", () => {
       });
     });
 
+    it("sends a classified build diagnostic and drops lookalike extras", async () => {
+      const cli = await newRun();
+      const { buildStepFailureReport } =
+        await import("./build-failure-report.js");
+      const report = buildStepFailureReport({
+        label: "react-router-build",
+        exitCode: 1,
+        signal: "SIGBUS",
+        outputTail: `${projectPath}/app/a.ts(1,1): error TS2307: nope`,
+      });
+
+      cli.captureException(report.error, {
+        handled: false,
+        tags: report.tags,
+        extra: { ...report.extra, outputTail: projectPath },
+      });
+
+      const payload = JSON.stringify(sentBodies(fetchMock));
+      expect(sentExceptions(fetchMock)[0].properties).toMatchObject({
+        exceptionExtra: {
+          exitCode: 1,
+          signal: "SIGBUS",
+          outputClass: "typescript-error",
+          tsCode: "TS2307",
+        },
+      });
+      expect(payload).not.toContain(projectPath);
+    });
+
     it.each([
       [
         "/home/ada/node_modules/.pnpm/@agent-native+core@1.0.0/node_modules/@agent-native/core/dist/cli/index.js",
