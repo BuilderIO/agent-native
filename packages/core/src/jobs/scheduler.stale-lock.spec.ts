@@ -1481,30 +1481,32 @@ describe("stale automation run-lock recovery across trigger types", () => {
     },
   );
 
-  it("does not start a manual run under an unknown-write pause", async () => {
-    const resource = {
-      id: "manual-resource",
-      owner: "owner@example.com",
-      path: "jobs/manual.md",
-      content:
-        '---\nschedule: "*/2 * * * *"\nenabled: false\npausedReason: write_tool_outcome_unknown\nlastErrorCode: write_tool_outcome_unknown\nlastError: Check the earlier write.\n---\nRun manual work.',
-    };
-    resourceListAllOwnersMock.mockResolvedValue([resource]);
-    resourceGetByPathMock.mockImplementation(async () => ({ ...resource }));
-    resourcePutMock.mockImplementation(async (_owner, _path, content) => {
-      resource.content = content;
-    });
-    const content = resource.content;
-    expect(
-      await runJobNow(resource.owner, "manual", recoveryDeps),
-    ).toMatchObject({
-      status: "skipped",
-      error: expect.stringContaining("resume"),
-    });
-    expect(resource.content).toBe(content);
-    expect(resourcePutMock).not.toHaveBeenCalled();
-    expect(runAgentLoopMock).not.toHaveBeenCalled();
-  });
+  it.each(["Run manual work.", ""])(
+    "does not start a manual run under an unknown-write pause with instructions %j",
+    async (instructions) => {
+      const resource = {
+        id: "manual-resource",
+        owner: "owner@example.com",
+        path: "jobs/manual.md",
+        content: `---\nschedule: "*/2 * * * *"\nenabled: false\npausedReason: write_tool_outcome_unknown\nlastErrorCode: write_tool_outcome_unknown\nlastError: Check the earlier write.\n---\n${instructions}`,
+      };
+      resourceListAllOwnersMock.mockResolvedValue([resource]);
+      resourceGetByPathMock.mockImplementation(async () => ({ ...resource }));
+      resourcePutMock.mockImplementation(async (_owner, _path, content) => {
+        resource.content = content;
+      });
+      const content = resource.content;
+      expect(
+        await runJobNow(resource.owner, "manual", recoveryDeps),
+      ).toMatchObject({
+        status: "skipped",
+        error: expect.stringContaining("resume"),
+      });
+      expect(resource.content).toBe(content);
+      expect(resourcePutMock).not.toHaveBeenCalled();
+      expect(runAgentLoopMock).not.toHaveBeenCalled();
+    },
+  );
 
   it("persists manual firing policy before starting its worker", async () => {
     const resource = {

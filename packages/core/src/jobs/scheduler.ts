@@ -1219,28 +1219,6 @@ async function executeJob(
 ): Promise<JobExecutionResult> {
   const jobName = resource.path.replace(/^jobs\//, "").replace(/\.md$/, "");
 
-  if (
-    options.manual &&
-    !options.resume &&
-    isPausedByFramework(meta) &&
-    meta.pausedReason === "write_tool_outcome_unknown"
-  ) {
-    const error =
-      "The automation is paused because a previous write may have applied. Review the earlier write and explicitly resume the automation before running it again.";
-    if (options.historyId) {
-      await finishAutomationRun(
-        options.historyId,
-        "skipped",
-        error,
-        undefined,
-        {
-          requirePersisted: true,
-        },
-      );
-    }
-    return { status: "skipped", error };
-  }
-
   const jobContext: RecurringJobContext = {
     name: jobName,
     meta,
@@ -1608,11 +1586,26 @@ export async function runJobNow(
   const resource = await resourceGetByPath(owner, path);
   if (!resource) throw new Error(`Automation "${name}" not found.`);
   const { meta, body } = parseJobFrontmatter(resource.content);
+  const { historyId } = options;
+  if (
+    isPausedByFramework(meta) &&
+    meta.pausedReason === "write_tool_outcome_unknown"
+  ) {
+    const error =
+      "The automation is paused because a previous write may have applied. Review the earlier write and explicitly resume the automation before running it again.";
+    if (historyId) {
+      await finishAutomationRun(historyId, "skipped", error, undefined, {
+        requirePersisted: true,
+      });
+    }
+    return { status: "skipped", error };
+  }
+
   if (!body.trim())
     throw new Error(`Automation "${name}" has no instructions.`);
   return executeJob(resource, meta, body, deps, new Date(), {
     advanceSchedule: false,
-    historyId: options.historyId,
+    historyId,
     manual: true,
   });
 }

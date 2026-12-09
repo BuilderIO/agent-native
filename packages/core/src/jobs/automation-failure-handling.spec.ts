@@ -827,41 +827,50 @@ describe("scheduled automations that cannot run", () => {
     });
   });
 
-  it("settles a queued run when the automation is safety-paused after enqueue", async () => {
-    const owner = "alice@agent-native.test";
-    const row = putJob(owner, "queued-safety-pause", [
-      'schedule: "*/15 * * * *"',
-      "enabled: true",
-      `createdBy: ${owner}`,
-      'appId: "calendar"',
-    ]);
-    const historyId = await startAutomationRun({
-      owner,
-      automation: "queued-safety-pause",
-      path: row.path,
-      appId: "calendar",
-      dispatchPending: true,
-    });
-    row.content = row.content.replace(
-      "enabled: true",
-      'enabled: false\nlastStatus: paused\npausedReason: write_tool_outcome_unknown\nlastErrorCode: write_tool_outcome_unknown\nlastError: "Check the earlier write."',
-    );
-    const before = { ...row };
+  it.each([false, true])(
+    "settles a queued run when the automation is safety-paused after enqueue (instructions cleared: %s)",
+    async (instructionsCleared) => {
+      const owner = "alice@agent-native.test";
+      const row = putJob(owner, "queued-safety-pause", [
+        'schedule: "*/15 * * * *"',
+        "enabled: true",
+        `createdBy: ${owner}`,
+        'appId: "calendar"',
+      ]);
+      const historyId = await startAutomationRun({
+        owner,
+        automation: "queued-safety-pause",
+        path: row.path,
+        appId: "calendar",
+        dispatchPending: true,
+      });
+      row.content = row.content.replace(
+        "enabled: true",
+        'enabled: false\nlastStatus: paused\npausedReason: write_tool_outcome_unknown\nlastErrorCode: write_tool_outcome_unknown\nlastError: "Check the earlier write."',
+      );
+      if (instructionsCleared) {
+        row.content = row.content.replace(
+          "\n\nSend the booking reminder emails.",
+          "\n",
+        );
+      }
+      const before = { ...row };
 
-    const result = await runQueuedAutomation(historyId, deps);
-    expect(result.error).toContain("resume");
-    expect(runAgentLoopMock).not.toHaveBeenCalled();
-    expect(createThreadMock).not.toHaveBeenCalled();
-    expect(resourceStore.rows.get(`${owner}:${row.path}`)).toEqual(before);
-    expect(await getAutomationRun(historyId)).toMatchObject({
-      status: "skipped",
-      error: expect.stringContaining("resume"),
-      finishedAt: expect.any(Number),
-    });
-    expect(await runQueuedAutomation(historyId, deps)).toEqual({
-      skipped: true,
-    });
-  });
+      const result = await runQueuedAutomation(historyId, deps);
+      expect(result.error).toContain("resume");
+      expect(runAgentLoopMock).not.toHaveBeenCalled();
+      expect(createThreadMock).not.toHaveBeenCalled();
+      expect(resourceStore.rows.get(`${owner}:${row.path}`)).toEqual(before);
+      expect(await getAutomationRun(historyId)).toMatchObject({
+        status: "skipped",
+        error: expect.stringContaining("resume"),
+        finishedAt: expect.any(Number),
+      });
+      expect(await runQueuedAutomation(historyId, deps)).toEqual({
+        skipped: true,
+      });
+    },
+  );
 
   it.each([false, true])(
     "pauses when an unknown write precedes a terminal run error (isError: %s)",
