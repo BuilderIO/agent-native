@@ -411,6 +411,14 @@ describe("Builder connect Studio link", () => {
     );
   });
 
+  it("links a member while personal API keys are restricted", async () => {
+    mocks.isPersonalGrantAllowed.mockResolvedValue(false);
+    const { callback } = await connectAndCallback();
+
+    expect(callback.status).toBe(200);
+    expect(mocks.linkAnStudio).toHaveBeenCalled();
+  });
+
   it("answers a refused link with the Studio error instead of connecting", async () => {
     mocks.linkAnStudio.mockRejectedValue(
       new AnStudioAccountError("wrong_builder_account", "Wrong account"),
