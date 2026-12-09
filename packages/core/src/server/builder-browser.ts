@@ -2763,13 +2763,23 @@ export async function provisionBuilderAccount(input: {
 export async function removeBuilderSpaceMember(input: {
   email: string;
   spaceId: string;
+  agentNativeUserId?: string | undefined;
 }): Promise<void> {
   const email = normalizeProvisioningEmail(input.email);
+  const { spaceId, agentNativeUserId } = input;
   await postSignedAccountRequest(
     "/api/v1/accounts/agent-native/remove-member",
     "agent-native-account-v5",
-    [email, "", "", "", "remove-member", input.spaceId],
-    { email, spaceId: input.spaceId },
+    [
+      email,
+      "",
+      "",
+      "",
+      "remove-member",
+      spaceId,
+      ...(agentNativeUserId ? [agentNativeUserId] : []),
+    ],
+    { email, spaceId, agentNativeUserId },
   );
 }
 
