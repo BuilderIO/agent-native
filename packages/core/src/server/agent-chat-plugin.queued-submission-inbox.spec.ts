@@ -2323,6 +2323,90 @@ describe("queued submission inbox recurring sweep", () => {
     },
   );
 
+  it("keeps the winning setup-resume claim when a same-turn submission loses the slot", async () => {
+    inboxHarness.useProductionHandler = true;
+    const threadId = randomUUID();
+    const turnId = randomUUID();
+    const messageId = randomUUID();
+    const refusedRunId = randomUUID();
+    const ownerEmail = "user@example.com";
+    await createThread(ownerEmail, {
+      id: threadId,
+      source: { appId: QUEUED_TEST_APP_ID },
+    });
+    const claimed = Promise.withResolvers<string>();
+    const prepare = Promise.withResolvers<void>();
+    inboxHarness.afterRunSlotClaim = async (runId) => {
+      claimed.resolve(runId);
+      await prepare.promise;
+    };
+    inboxHarness.productionEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: false,
+      },
+      stream: async function* () {
+        yield { type: "stop" as const, reason: "end_turn" as const };
+      },
+    };
+    const app = await mountAgentChatRoutes({ durableBackgroundRuns: false });
+    const post = () =>
+      runWithRequestContext({ userEmail: ownerEmail, run: {} }, () =>
+        app.fetch(
+          new Request("http://example.test/_agent-native/agent-chat", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              message: "Resume",
+              threadId,
+              turnId,
+              agentKitMessageId: messageId,
+              submissionPayload: { id: messageId, threadId, text: "Resume" },
+              metadata: {
+                custom: {
+                  agentNativeResumeAfterSetup: true,
+                  agentNativeRecoveryOfRunId: refusedRunId,
+                },
+              },
+            }),
+          }),
+        ),
+      );
+    const winner = post();
+    const runId = await Promise.race([
+      claimed.promise,
+      winner.then(async (response) => {
+        throw new Error(
+          `First POST returned ${response.status}: ${await response.text()}`,
+        );
+      }),
+    ]);
+    try {
+      await (await post()).text();
+      const competingClaim = await claimSetupResume({
+        ownerEmail,
+        threadId,
+        refusedRunId,
+        turnId: randomUUID(),
+      });
+      expect.soft(competingClaim).toBeNull();
+      await competingClaim?.release();
+    } finally {
+      prepare.resolve();
+    }
+    const accepted = await winner;
+    expect(accepted.status).toBe(200);
+    expect(accepted.headers.get("X-Run-Id")).toBe(runId);
+    await accepted.text();
+  });
+
   it("reports an unrelated preparation failure as retryable through the active-run route", async () => {
     inboxHarness.useProductionHandler = true;
     const threadId = `thread-${randomUUID()}`;

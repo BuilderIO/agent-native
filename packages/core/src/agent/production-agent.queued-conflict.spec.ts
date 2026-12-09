@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+
 import { createApp } from "h3";
 import { expect, it, vi } from "vitest";
 
@@ -5,6 +7,11 @@ import { QueuedSubmissionAdmissionError } from "../chat-threads/store.js";
 import { runWithRequestContext } from "../server/request-context.js";
 import type { AgentEngine } from "./engine/types.js";
 import { createProductionAgentHandler } from "./production-agent.js";
+import {
+  claimBackgroundRun,
+  listUnclaimedBackgroundRunRows,
+  UNCLAIMED_BACKGROUND_RUN_GRACE_MS,
+} from "./run-store.js";
 
 it("returns a non-retryable 409 when a submission conflicts during run preparation", async () => {
   const messageId = "conflicting-message";
@@ -57,4 +64,78 @@ it("returns a non-retryable 409 when a submission conflicts during run preparati
     retryable: false,
   });
   expect(stream).not.toHaveBeenCalled();
+});
+
+it("keeps an aging run hidden from the background sweep during preparation", async () => {
+  const messageId = randomUUID();
+  const threadId = randomUUID();
+  const stream = vi.fn();
+  const engine: AgentEngine = {
+    name: "test",
+    label: "Test",
+    defaultModel: "test-model",
+    supportedModels: ["test-model"],
+    capabilities: {
+      thinking: false,
+      promptCaching: false,
+      vision: false,
+      computerUse: false,
+      parallelToolCalls: false,
+    },
+    stream,
+  };
+  const originalNow = Date.now;
+  const dispatchClock = vi.spyOn(Date, "now");
+  vi.stubEnv("AGENT_CHAT_DURABLE_BACKGROUND", "true");
+  vi.stubEnv("A2A_SECRET", "fixture-a2a-dispatch");
+  const onRunPrepared = vi.fn(async ({ runId }: { runId: string }) => {
+    dispatchClock.mockReturnValue(
+      originalNow() + UNCLAIMED_BACKGROUND_RUN_GRACE_MS + 1,
+    );
+    try {
+      const sweepRows = await listUnclaimedBackgroundRunRows();
+      expect.soft(sweepRows.map((row) => row.id)).not.toContain(runId);
+      await expect.soft(claimBackgroundRun(runId)).resolves.toBe(false);
+    } finally {
+      dispatchClock.mockRestore();
+    }
+    throw new QueuedSubmissionAdmissionError(
+      "queued_message_id_conflict",
+      messageId,
+    );
+  });
+  try {
+    const app = createApp();
+    app.use(
+      "/_agent-native/agent-chat",
+      createProductionAgentHandler({
+        systemPrompt: "Test",
+        engine,
+        durableBackgroundRuns: true,
+        assertAiSetupReady: async () => {},
+        onRunPrepared,
+      }),
+    );
+    const response = await runWithRequestContext(
+      { userEmail: "owner@example.com", run: {} },
+      () =>
+        app.fetch(
+          new Request("http://app.example.com/_agent-native/agent-chat", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              message: "Run",
+              threadId,
+              queuedMessageId: messageId,
+            }),
+          }),
+        ),
+    );
+    expect(onRunPrepared).toHaveBeenCalledOnce();
+    expect(response.status).toBe(409);
+    expect(stream).not.toHaveBeenCalled();
+  } finally {
+    dispatchClock.mockRestore();
+    vi.unstubAllEnvs();
+  }
 });
