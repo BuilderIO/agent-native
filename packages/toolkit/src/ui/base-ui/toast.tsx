@@ -11,12 +11,12 @@ import {
   type ToastObject,
 } from "@base-ui/react/toast";
 import {
-  IconAlertTriangle,
-  IconCircleCheck,
-  IconCircleX,
-  IconInfoCircle,
-  IconX,
-} from "@tabler/icons-react";
+  CheckCircledIcon,
+  Cross2Icon,
+  CrossCircledIcon,
+  ExclamationTriangleIcon,
+  InfoCircledIcon,
+} from "@radix-ui/react-icons";
 import * as React from "react";
 
 import {
@@ -462,7 +462,7 @@ const ToastClose = React.forwardRef<HTMLButtonElement, ToastCloseProps>(
       className="toast-close"
       render={
         <IconButton size="md" variant="ghost" {...props}>
-          <IconX aria-hidden />
+          <Cross2Icon aria-hidden />
         </IconButton>
       }
     />
@@ -570,11 +570,11 @@ function useVisibleRect(
   return rect;
 }
 
-const STATUS_ICON: Readonly<Partial<Record<Color, typeof IconX>>> = {
-  success: IconCircleCheck,
-  danger: IconCircleX,
-  warning: IconAlertTriangle,
-  info: IconInfoCircle,
+const STATUS_ICON: Readonly<Partial<Record<Color, typeof Cross2Icon>>> = {
+  success: CheckCircledIcon,
+  danger: CrossCircledIcon,
+  warning: ExclamationTriangleIcon,
+  info: InfoCircledIcon,
 };
 
 export interface ToasterProps extends Omit<ToastOwnProps, "color"> {

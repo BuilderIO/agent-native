@@ -1,12 +1,13 @@
 import {
+  AspectRatioIcon,
+  ColumnSpacingIcon,
+  ColumnsIcon,
+  GridIcon,
+  RowsIcon,
+} from "@radix-ui/react-icons";
+import {
   IconArrowsHorizontal,
   IconArrowsVertical,
-  IconGridDots,
-  IconLayoutColumns,
-  IconLayoutRows,
-  IconLink,
-  IconLinkOff,
-  IconSpacingHorizontal,
   IconTextWrap,
 } from "@tabler/icons-react";
 import * as React from "react";
@@ -766,7 +767,7 @@ export function LayoutDimensions({
           aria-pressed={locked}
           onPressedChange={onLockChange}
         >
-          {locked === true ? <IconLink /> : <IconLinkOff />}
+          <AspectRatioIcon />
         </Toggle>
       )}
     </InspectorGrid>
@@ -784,9 +785,9 @@ export interface AutoLayoutValue {
   clip: boolean;
 }
 const modes = [
-  { value: "row", label: "Horizontal", Icon: IconLayoutColumns },
-  { value: "column", label: "Vertical", Icon: IconLayoutRows },
-  { value: "grid", label: "Grid", Icon: IconGridDots },
+  { value: "row", label: "Horizontal", Icon: ColumnsIcon },
+  { value: "column", label: "Vertical", Icon: RowsIcon },
+  { value: "grid", label: "Grid", Icon: GridIcon },
 ] as const;
 type LayoutCopy =
   | "row"
@@ -909,7 +910,7 @@ export function AutoLayoutControls({
             <IconTextWrap />
           </Toggle>
         )}
-        {spacing("gap", "Gap", <IconSpacingHorizontal />)}
+        {spacing("gap", "Gap", <ColumnSpacingIcon />)}
       </InspectorGrid>
       <InspectorGrid>
         {spacing("paddingX", "Horizontal padding", <IconArrowsHorizontal />)}

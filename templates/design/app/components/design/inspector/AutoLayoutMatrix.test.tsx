@@ -8,6 +8,7 @@ import {
   AutoLayoutMatrix,
   mirrorPaddingChange,
   pairedSpacingText,
+  SizingConstraintRows,
   type AutoLayoutMatrixValue,
 } from "./AutoLayoutMatrix";
 
@@ -275,5 +276,33 @@ describe("AutoLayoutMatrix", () => {
     expect(markup).not.toContain("data-inspector-");
     expect(markup).toContain("col-span-2");
     expect(markup).toContain("alignment-picker");
+  });
+});
+
+describe("SizingConstraintRows", () => {
+  it("labels each min and max field with its own axis, in grid order", () => {
+    const markup = renderToStaticMarkup(
+      createElement(SizingConstraintRows, {
+        width: { min: 1, max: 2 },
+        height: { min: 3, max: 4 },
+        openSlots: [],
+        onClose: noop,
+        onChange: noop,
+      }),
+    );
+    const order = [
+      ...markup.matchAll(/aria-label="((?:Min|Max) (?:width|height))"/g),
+    ].map((match) => match[1]);
+
+    expect(order).toEqual([
+      "Min width",
+      "Min height",
+      "Max width",
+      "Max height",
+    ]);
+    for (const short of ["Min W", "Min H", "Max W", "Max H"]) {
+      expect(markup).toContain(short);
+    }
+    expect(markup).not.toContain("tabler-icon");
   });
 });

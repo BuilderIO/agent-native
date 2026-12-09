@@ -21,6 +21,7 @@ import {
   GradientStop,
   GradientTrack,
 } from "@agent-native/toolkit/ui/base-ui/paint-editor";
+import { CopyIcon } from "@radix-ui/react-icons";
 import { restoreCanvasImageUrlsInMessage } from "@shared/canvas-image-url";
 import {
   CANVAS_FIT_PADDING_PX,
@@ -98,7 +99,6 @@ import {
   vectorEndpointMarkerRefX,
   vectorEndpointShape,
 } from "@shared/vector-endpoints";
-import { IconCopy } from "@tabler/icons-react";
 import { useTheme } from "next-themes";
 import {
   Fragment,
@@ -14354,7 +14354,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
                 : duplicatePreview.display}
             </span>
             <span className="flex items-center gap-1 rounded-md border border-line bg-surface-app px-1.5 py-0.5 type-label text-fg-muted shadow-sm">
-              <IconCopy className="h-3 w-3" />
+              <CopyIcon className="h-3 w-3" />
               {duplicatePreview.canDuplicate
                 ? duplicatePreview.moved
                   ? t("multiScreenCanvas.fork")
