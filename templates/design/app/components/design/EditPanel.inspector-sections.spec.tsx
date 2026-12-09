@@ -254,16 +254,19 @@ describe("sections that apply to the layer", () => {
     expect(headerTitle()).toContain("Group");
     expect(sectionTitles()).not.toContain("editPanel.sections.fill");
     expect(sectionTitles()).not.toContain("editPanel.sections.stroke");
+    expect(sectionTitles()).not.toContain("editPanel.sections.border");
+    expect(sectionTitles()).not.toContain("editPanel.sections.outline");
     expect(input("editPanel.labels.cornerRadius")).toBeNull();
     expect(input("editPanel.labels.opacity")).not.toBeNull();
   });
 
-  it("keeps Stroke and Corner radius for several selected boxes", () => {
+  it("keeps Border, Outline and Corner radius for several selected boxes", () => {
     renderLayer(RECT, [
       RECT,
       layer({ primitiveKind: "rectangle", sourceId: "layer-2" }),
     ]);
-    expect(sectionTitles()).toContain("editPanel.sections.stroke");
+    expect(sectionTitles()).toContain("editPanel.sections.border");
+    expect(sectionTitles()).toContain("editPanel.sections.outline");
     expect(input("editPanel.labels.cornerRadius")).not.toBeNull();
   });
 });
