@@ -7,6 +7,7 @@ import { Button } from "../../../ui/base-ui/button.js";
 import { Card } from "../../../ui/base-ui/card.js";
 import {
   ApprovalCard,
+  toolApprovalQuestion,
   type ApprovalCardAction,
 } from "../../agentkit/react/approval-card.js";
 import { AgentChoiceOptionButton } from "./agent-choice-option.js";
@@ -109,8 +110,7 @@ export function AgentApprovalCard({
   ];
   return (
     <ApprovalCard
-      title={question}
-      {...(toolName ? { detail: toolName } : {})}
+      title={question || toolApprovalQuestion(toolName, t)}
       status={statusLabel ?? t("agentChat.approval.pending")}
       className="agent-approval-card mt-2 mb-0 w-full max-w-[30rem]"
       actions={actions}

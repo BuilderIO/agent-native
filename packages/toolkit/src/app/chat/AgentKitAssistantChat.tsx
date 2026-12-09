@@ -161,7 +161,10 @@ import {
   ComposerNoticeScope,
 } from "../../composer/composer-notice.js";
 import { mergeHiddenComposerContextItems } from "../../composer/context-items.js";
-import { approvalRequestKind } from "../agentkit/react/approval-card.js";
+import {
+  approvalQuestion,
+  approvalRequestKind,
+} from "../agentkit/react/approval-card.js";
 import { stripAgentMessageContext } from "../agentkit/react/components.js";
 import { Spinner, toast } from "../agentkit/react/controls.js";
 import {
@@ -6806,9 +6809,22 @@ function AgentKitMessageSupplement(props: AgentKitRenderProps<AgentMessage>) {
   );
 }
 
-function AgentKitTool({ value, active }: AgentKitRenderProps<AgentToolCall>) {
+function AgentKitTool({
+  value,
+  active,
+  threadId,
+}: AgentKitRenderProps<AgentToolCall>) {
   const surface = useAgentKitSurface();
+  const pendingApproval = useAgentThreadSelector(
+    (thread) =>
+      Object.values(thread.approvals).some(
+        (request) => request.metadata?.toolCallId === value.id,
+      ),
+    Object.is,
+    threadId,
+  );
   const metadata = value.metadata ?? {};
+  if (pendingApproval || metadata.approvalPause === true) return null;
   const label = surface.props.resolveToolStepLabel?.(value);
   if (
     label &&
@@ -6942,8 +6958,8 @@ function AgentKitApproval({
   };
   return (
     <AgentApprovalCard
-      toolName={metadata?.actionQuestion === true ? "" : toolName}
-      question={value.title}
+      toolName={toolName}
+      question={approvalQuestion(value, t)}
       approveLabel={t("agentChat.approval.approve")}
       denyLabel={t("agentChat.approval.deny")}
       moreOptionsLabel={t("agentChat.approval.moreOptions")}
