@@ -20,6 +20,13 @@ export const DEFAULT_SKILL_IMPORT_LIMITS: SkillImportLimits = {
   maxSkills: 50,
 };
 
+export const SKILL_IMPORT_LISTING_LIMITS: SkillImportLimits = {
+  maxFiles: 1_000,
+  maxFileBytes: 1_000_000,
+  maxTotalBytes: 30_000_000,
+  maxSkills: 100,
+};
+
 export type SkillImportLimit = keyof SkillImportLimits;
 
 export class SkillImportLimitError extends Error {
@@ -102,6 +109,32 @@ export interface SkillImportBundle {
 export interface SkillImportResult {
   skills: SkillImportBundle[];
   skipped: SkillImportSkippedFile[];
+}
+
+export function skillImportAddLimitError(
+  skills: SkillImportBundle[],
+  limits: SkillImportLimits = DEFAULT_SKILL_IMPORT_LIMITS,
+): SkillImportLimitError | null {
+  if (skills.length > limits.maxSkills) {
+    return new SkillImportLimitError(
+      "maxSkills",
+      limits.maxSkills,
+      skills.length,
+    );
+  }
+  const files = skills.flatMap((skill) => skill.files);
+  if (files.length > limits.maxFiles) {
+    return new SkillImportLimitError("maxFiles", limits.maxFiles, files.length);
+  }
+  const bytes = files.reduce((total, file) => total + file.size, 0);
+  if (bytes > limits.maxTotalBytes) {
+    return new SkillImportLimitError(
+      "maxTotalBytes",
+      limits.maxTotalBytes,
+      bytes,
+    );
+  }
+  return null;
 }
 
 const IGNORED_SEGMENTS = new Set([

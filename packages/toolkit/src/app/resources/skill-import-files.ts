@@ -2,6 +2,24 @@ import type { SkillImportSource } from "@agent-native/core/client/resources/use-
 
 export const SKILL_IMPORT_MAX_FILES = 300;
 export const SKILL_IMPORT_MAX_BYTES = 10_000_000;
+export const SKILL_IMPORT_MAX_SKILLS = 50;
+
+export function startingSkillPick(
+  skills: ReadonlyArray<{
+    slug: string;
+    files: ReadonlyArray<{ size: number }>;
+  }>,
+): Set<string> {
+  const files = skills.flatMap((skill) => skill.files);
+  const bytes = files.reduce((total, file) => total + file.size, 0);
+  const fits =
+    skills.length <= SKILL_IMPORT_MAX_SKILLS &&
+    files.length <= SKILL_IMPORT_MAX_FILES &&
+    bytes <= SKILL_IMPORT_MAX_BYTES;
+  return new Set(
+    fits || skills.length === 1 ? skills.map((skill) => skill.slug) : [],
+  );
+}
 
 export type SkillTextKind = "empty" | "github" | "skill" | "description";
 

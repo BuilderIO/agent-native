@@ -25,6 +25,8 @@ import {
 } from "./skill-import-sources.js";
 import {
   bundleSkillImport,
+  SKILL_IMPORT_LISTING_LIMITS,
+  skillImportAddLimitError,
   SkillImportLimitError,
   type SkillImportAdded,
   type SkillImportBundle,
@@ -145,18 +147,20 @@ export async function readSkillImportSource(
           "That isn't a GitHub repository, folder or SKILL.md link.",
         );
       }
-      const fetched = await fetchGitHubSkillFiles(
-        link,
-        options.github ?? { runtime: githubRuntime() },
-      );
+      const fetched = await fetchGitHubSkillFiles(link, {
+        limits: SKILL_IMPORT_LISTING_LIMITS,
+        ...(options.github ?? { runtime: githubRuntime() }),
+      });
       return {
         result: bundleSkillImport(fetched.files, {
           fallbackName: fetched.fallbackName,
+          limits: SKILL_IMPORT_LISTING_LIMITS,
         }),
         via: fetched.via,
         github: fetched.link,
       };
     }
+    case undefined:
     default:
       badRequest("Unknown source. Send files, a ZIP, a GitHub link or text.");
   }
@@ -433,6 +437,14 @@ export async function handleSkillImport(event: H3Event) {
       };
     }
     picked.push(skill);
+  }
+  const over = skillImportAddLimitError(picked);
+  if (over) {
+    setResponseStatus(event, 413);
+    return {
+      error: `${over.message} Pick fewer skills to add at once.`,
+      limit: over.limit,
+    };
   }
 
   if (body.shared) {

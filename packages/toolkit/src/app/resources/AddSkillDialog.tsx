@@ -44,6 +44,7 @@ import {
   SkillFilesError,
   skillFlagText,
   skillImportSourceForFiles,
+  startingSkillPick,
   type PickedSkillFile,
   type SkillTextKind,
 } from "./skill-import-files.js";
@@ -164,7 +165,7 @@ export function AddSkillDialog({
       if (generation.current !== run) return false;
       setSource({ source: next, label });
       setFound(result);
-      setPicked(new Set(result.skills.map((skill) => skill.slug)));
+      setPicked(startingSkillPick(result.skills));
       return true;
     } catch (failure) {
       if (generation.current !== run) return false;

@@ -467,6 +467,46 @@ describe("handleSkillImport", () => {
 });
 
 describe("adding from GitHub", () => {
+  function bigSkill(name: string, count: number) {
+    return [
+      {
+        path: `${name}/SKILL.md`,
+        bytes: new TextEncoder().encode(`---\nname: ${name}\n---\nUse it.\n`),
+      },
+      ...Array.from({ length: count }, (_, index) => ({
+        path: `${name}/reference/part-${index}.md`,
+        bytes: new TextEncoder().encode("x"),
+      })),
+    ];
+  }
+
+  it("lists a repository bigger than one add, and adds the skills picked from it", async () => {
+    github.fetch = async (link) => ({
+      files: [...bigSkill("alpha", 199), ...bigSkill("beta", 199)],
+      via: "public",
+      fallbackName: "skills",
+      link,
+    });
+    const source = { kind: "github", link: "https://github.com/acme/skills" };
+    const preview = await send({ mode: "preview", source });
+    expect(preview.status).toBe(200);
+    expect(preview.body.skills.map((skill) => skill.slug)).toEqual([
+      "alpha",
+      "beta",
+    ]);
+
+    const tooMany = await add(source);
+    expect(tooMany.status).toBe(413);
+    expect(tooMany.body.error).toBe(
+      "Too many files: 400, and a skill import takes at most 300. Pick fewer skills to add at once.",
+    );
+    expect(await paths(session.email)).toEqual([]);
+
+    const one = await add(source, {}, ["beta"]);
+    expect(one.status).toBe(201);
+    expect(await paths(session.email)).toHaveLength(200);
+  });
+
   it("records where the skill came from on its SKILL.md", async () => {
     github.fetch = async (link) => ({
       files: [

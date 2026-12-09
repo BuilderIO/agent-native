@@ -207,7 +207,9 @@ export interface GitHubSkillFiles {
 }
 
 const GITHUB_MAX_RESPONSE_BYTES = 4 * 1024 * 1024;
+const GITHUB_MAX_ARCHIVE_BYTES = 50_000_000;
 const GITHUB_TIMEOUT_MS = 60_000;
+const GITHUB_READS_AT_ONCE = 8;
 
 function linkedFileMissing(link: GitHubSkillLink): SkillImportSourceError {
   return new SkillImportSourceError(
@@ -276,8 +278,6 @@ async function viaConnection(
       );
     }
   }
-  let total = 0;
-  const files: SkillImportFile[] = [];
   for (const entry of paths) {
     if (entry.size !== null && entry.size > limits.maxFileBytes) {
       throw new SkillImportLimitError(
@@ -287,10 +287,12 @@ async function viaConnection(
         entry.path,
       );
     }
+  }
+  const readOne = async (path: string): Promise<Uint8Array> => {
     const read = await runtime.readGitHubRepositoryFile({
       owner: link.owner,
       repo: link.repo,
-      path: entry.path,
+      path,
       ...(ref ? { ref } : {}),
       maxBytes: GITHUB_MAX_RESPONSE_BYTES,
       timeoutMs: GITHUB_TIMEOUT_MS,
@@ -303,23 +305,34 @@ async function viaConnection(
         "maxFileBytes",
         limits.maxFileBytes,
         bytes.byteLength,
-        entry.path,
+        path,
       );
     }
-    total += bytes.byteLength;
-    if (total > limits.maxTotalBytes) {
-      throw new SkillImportLimitError(
-        "maxTotalBytes",
-        limits.maxTotalBytes,
-        total,
-      );
-    }
-    const relative = relativeImportPath(
-      wantsFile ? link.path : folder,
-      entry.path,
-      wantsFile,
+    return bytes;
+  };
+  let total = 0;
+  const files: SkillImportFile[] = [];
+  for (let start = 0; start < paths.length; start += GITHUB_READS_AT_ONCE) {
+    const batch = paths.slice(start, start + GITHUB_READS_AT_ONCE);
+    const read = await Promise.all(
+      batch.map(async ({ path }) => ({ path, bytes: await readOne(path) })),
     );
-    if (relative) files.push({ path: relative, bytes });
+    for (const { path, bytes } of read) {
+      total += bytes.byteLength;
+      if (total > limits.maxTotalBytes) {
+        throw new SkillImportLimitError(
+          "maxTotalBytes",
+          limits.maxTotalBytes,
+          total,
+        );
+      }
+      const relative = relativeImportPath(
+        wantsFile ? link.path : folder,
+        path,
+        wantsFile,
+      );
+      if (relative) files.push({ path: relative, bytes });
+    }
   }
   return checkLinkedFiles(link, files);
 }
@@ -374,7 +387,10 @@ async function viaPublicArchive(
   if (!response.ok) {
     throw new Error(`GitHub answered ${response.status} for that link.`);
   }
-  const archive = await readCapped(response, limits.maxTotalBytes * 5);
+  const archive = await readCapped(
+    response,
+    Math.min(limits.maxTotalBytes * 5, GITHUB_MAX_ARCHIVE_BYTES),
+  );
   const folder = githubSkillFolder(link);
   const wantsFile = link.isFile && folder === link.path;
   const relativeInRepo = (archivePath: string): string | null => {

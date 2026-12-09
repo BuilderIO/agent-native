@@ -10,6 +10,7 @@ import {
   SKILL_IMPORT_MAX_BYTES,
   SkillFilesError,
   skillImportSourceForFiles,
+  startingSkillPick,
   storedSkillFlags,
 } from "./skill-import-files.js";
 
@@ -128,6 +129,28 @@ describe("skillImportSourceForFiles", () => {
     await expect(skillImportSourceForFiles([])).rejects.toMatchObject({
       problem: { kind: "empty" },
     });
+  });
+});
+
+describe("startingSkillPick", () => {
+  const skill = (slug: string, files: number) => ({
+    slug,
+    files: Array.from({ length: files }, () => ({ size: 10 })),
+  });
+
+  it("ticks every skill when they fit in one add", () => {
+    expect([...startingSkillPick([skill("a", 2), skill("b", 3)])]).toEqual([
+      "a",
+      "b",
+    ]);
+  });
+
+  it("ticks none when a repository is bigger than one add", () => {
+    expect(startingSkillPick([skill("a", 200), skill("b", 200)]).size).toBe(0);
+  });
+
+  it("always ticks a skill that's the only one found", () => {
+    expect([...startingSkillPick([skill("a", 400)])]).toEqual(["a"]);
   });
 });
 
