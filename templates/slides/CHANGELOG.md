@@ -3,6 +3,12 @@
 All notable user-facing changes to Agent-Native Slides are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-09
+
+### Fixed
+
+- The Google sign-in button now shows a loading spinner while sign-in is starting.
+
 ## 2026-11-29
 
 ### Fixed
@@ -1469,18 +1475,5 @@ time from the command menu (Cmd+K → "What's new").
 ### Fixed
 
 - Fixed the slide rail going permanently stale during a long agent run if the live-update connection dropped, so new slides now show up without needing a page reload
-
-## 2026-07-08
-
-### Improved
-
-- Settings are cleaner and searchable, with a consistent navigation that jumps straight to any setting.
-
-### Fixed
-
-- Deck generation now follows hydrated Builder design-system guidance before adding slides.
-- Dropping an image onto a slide and sending it to the agent works even when Builder.io storage isn't connected yet
-- Generated slide images now return hosted file-storage URLs instead of inline data URLs.
-- Undo works after the agent edits a slide, so you can reverse chat-driven changes from the toolbar
 
 For the full list of updates, see the [changelog folder](./changelog/).

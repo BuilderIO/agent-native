@@ -3,10 +3,17 @@
 All notable user-facing changes to Agent-Native Content are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-09
+
+### Fixed
+
+- The Google sign-in button now shows a loading spinner while sign-in is starting.
+
 ## 2026-12-07
 
 ### Improved
 
+- Pages open ready to type sooner, especially ones nobody has opened in the editor yet, like rows an agent wrote. Opening a page from the sidebar or a collection now asks for its live copy at the same time as the page, and the server builds a missing live copy from the saved text instead of waiting for your browser to build it and send it back.
 - Analytics charts in a page now update on their own when someone who can edit the page opens it. A chart whose copy is over an hour old asks Analytics again, one chart at a time. The page saves the new copy only if the numbers changed, or once a day to keep the chart's date current, so its history doesn't fill up with refreshes. People who can only read the page see the last saved copy, and their opening never reaches Analytics.
 
 ### Fixed
@@ -1301,25 +1308,5 @@ time from the command menu (Cmd+K → "What's new").
 ### Improved
 
 - Content sidebar page lists now load with quiet skeletons and less visual chrome.
-
-## 2026-07-26
-
-### Added
-
-- Sidebar references can now be personally reordered, with Custom, Name, Last edited, and Created options for workspace Files.
-
-### Improved
-
-- Builder reviews stay responsive on large collections and preserve refresh progress when source settings change
-
-### Fixed
-
-- Builder publishing now shows safe validation details instead of a generic server error.
-- Collaborative documents no longer flash duplicated recent blocks when reopened
-- Corrected Builder updates are now reviewed separately from failed earlier attempts, slow hosted writes get a full provider response window, and uncertain outcomes still require reconciliation before retry.
-- Documents now remain read-only until their live collaborative content finishes initial sync.
-- Slash command menus now stay reachable when editing near the bottom of the screen.
-- The slash menu now shows one clear Callout choice instead of duplicate actions
-- View-only collaborators can pin or unpin shared pages while the unavailable add-child control stays aligned and visibly disabled.
 
 For the full list of updates, see the [changelog folder](./changelog/).

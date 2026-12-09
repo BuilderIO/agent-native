@@ -3,11 +3,21 @@
 All notable user-facing changes to Clips are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-09
+
+### Fixed
+
+- The Google sign-in button now shows a loading spinner while sign-in is starting.
+
 ## 2026-12-08
 
 ### Improved
 
 - Clips links to the Agent-Native desktop app for macOS.
+
+### Changed
+
+- Asking for access to a private clip now works the way it does in Content. A link you can't open says whether you don't have access, the clip doesn't exist, or it's in the trash. Signed in, you can request access with an optional note; signed out, you sign in first and come back to the link. The owner gets one notification and one email, and approves from the email, the notification or the Share dialog; your open page then turns into the clip. Approval links from emails sent before this change open the clip instead.
 
 ## 2026-11-30
 
@@ -177,6 +187,10 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 ### Added
 
 - Agents connected to Clips over MCP can see a recording's frames as images
+
+### Fixed
+
+- When saving part of a clip is slow after a pause or during a recording longer than five minutes, Clips now waits up to two minutes for it to finish instead of giving up after ten seconds.
 
 ## 2026-11-03
 
@@ -1292,12 +1306,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - Agent views now show the agent's name from the link it was given, and unidentified agents are labeled Unknown agent with their user-agent on hover.
 - Clip cards and the watch/share page header now show agent views next to human views without opening view details.
 - The Agent-Native logo stays visible when the sidebar is collapsed and toggles the sidebar when clicked.
-
-## 2026-07-30
-
-### Fixed
-
-- Meeting microphone transcription works reliably from the first start.
-- Workflow generation now stops retrying after repeated failures instead of remaining active indefinitely.
 
 For the full list of updates, see the [changelog folder](./changelog/).
