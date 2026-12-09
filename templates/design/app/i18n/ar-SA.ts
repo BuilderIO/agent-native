@@ -175,6 +175,9 @@ export default {
   },
   chat: {
     emptyState: "صف تصميمًا لإنشائه",
+    returningGreetingPickUp: "من أين نكمل؟",
+    returningGreetingChange: "ما الذي تود تغييره؟",
+    returningGreetingIdea: "هل لديك فكرة لهذا التصميم؟",
     suggestionLandingPage: "صمم صفحة هبوط لشركتي الناشئة",
     suggestionBrandMatch: "اجعل هذا مطابقًا لعلامتنا",
     suggestionMobile: "أضف نسخة للجوال",

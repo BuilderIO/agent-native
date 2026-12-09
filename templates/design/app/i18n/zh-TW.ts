@@ -349,6 +349,9 @@ export default {
   },
   chat: {
     emptyState: "描述要建立的設計",
+    returningGreetingPickUp: "我們從哪裡繼續？",
+    returningGreetingChange: "你想修改什麼？",
+    returningGreetingIdea: "對這個設計有什麼想法？",
     suggestionLandingPage: "為我的初創公司設計落地頁面",
     suggestionBrandMatch: "讓它匹配我們的品牌",
     suggestionMobile: "新增行動端版本",

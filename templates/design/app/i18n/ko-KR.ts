@@ -177,6 +177,9 @@ export default {
   },
   chat: {
     emptyState: "만들 디자인을 설명하세요",
+    returningGreetingPickUp: "어디서부터 이어갈까요?",
+    returningGreetingChange: "무엇을 바꾸고 싶으세요?",
+    returningGreetingIdea: "이 디자인에 대한 아이디어가 있나요?",
     suggestionLandingPage: "내 스타트업 랜딩 페이지 디자인",
     suggestionBrandMatch: "우리 브랜드에 맞게 만들기",
     suggestionMobile: "모바일 버전 추가",
