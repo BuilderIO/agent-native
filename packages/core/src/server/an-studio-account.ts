@@ -214,7 +214,7 @@ async function requestStudioKey(
     if (code === "invalid_builder_token" || code === "email_mismatch") {
       throw new AnStudioAccountError(
         "wrong_builder_account",
-        "Sign in with the Builder account for this email.",
+        `Sign in to Builder as ${email}.`,
         { cause: error },
       );
     }
