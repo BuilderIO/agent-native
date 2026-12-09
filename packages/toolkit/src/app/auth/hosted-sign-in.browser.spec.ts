@@ -18,6 +18,15 @@ beforeAll(async () => {
 <html>
   <head>
     <style>
+      .hosted-sign-in {
+        --surface-canvas: white;
+        --fg-muted: dimgray;
+        --fg-default: black;
+        background: var(--surface-canvas);
+      }
+    </style>
+    <link rel="stylesheet" href="/src/app/auth/hosted-sign-in.css">
+    <style>
       .verification-copy {
         color: lightgray;
         font-size: 0.875rem;
@@ -28,14 +37,7 @@ beforeAll(async () => {
         font-weight: 600;
         word-break: break-word;
       }
-      .hosted-sign-in {
-        --surface-canvas: white;
-        --fg-muted: dimgray;
-        --fg-default: black;
-        background: var(--surface-canvas);
-      }
     </style>
-    <link rel="stylesheet" href="/src/app/auth/hosted-sign-in.css">
   </head>
   <body>
     <main class="hosted-sign-in">
