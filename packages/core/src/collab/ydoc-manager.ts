@@ -1056,10 +1056,24 @@ function isEmptyXmlSeedTarget(fragment: Y.XmlFragment): boolean {
   return true;
 }
 
+function holdsAnyWrite(doc: Y.Doc): boolean {
+  return (
+    doc.store.clients.size > 0 ||
+    doc.store.pendingStructs !== null ||
+    doc.store.pendingDs !== null
+  );
+}
+
+/**
+ * Writes `seedUpdate` into a document whose default fragment is empty, once.
+ * With `onlyIfUnwritten`, it also refuses a document holding any write, even
+ * one cleared since or one still waiting on an earlier write.
+ */
 export async function seedXmlFragmentIfEmpty(
   docId: string,
   seedUpdate: Uint8Array,
   requestSource?: string,
+  options: { onlyIfUnwritten?: boolean } = {},
 ): Promise<{ seeded: boolean; state: Uint8Array }> {
   // Once a live copy exists, decode only after the lock's refusal check, so
   // a covered document never integrates a seed on this thread.
@@ -1078,6 +1092,7 @@ export async function seedXmlFragmentIfEmpty(
           const fragment = committed.getXmlFragment("default");
           if (
             adoptedRevisionOf(committed) !== null ||
+            (options.onlyIfUnwritten === true && holdsAnyWrite(committed)) ||
             !isEmptyXmlSeedTarget(fragment)
           ) {
             return { seeded: false, state: Y.encodeStateAsUpdate(committed) };
@@ -1425,17 +1440,36 @@ export async function getIncUpdate(
   docId: string,
   clientStateVector: Uint8Array,
 ): Promise<Uint8Array> {
+  return (await getIncUpdateWithStateVector(docId, clientStateVector)).update;
+}
+
+/**
+ * What a client at `clientStateVector` lacks, with the server's own vector, so
+ * the client can check the server holds everything it already has: a saved
+ * local copy the server's doc does not cover would bring back text the
+ * server no longer has.
+ */
+export async function getIncUpdateWithStateVector(
+  docId: string,
+  clientStateVector: Uint8Array,
+): Promise<{ update: Uint8Array; stateVector: Uint8Array }> {
   const target = await readTarget(docId);
   if (target.kind === "doc") {
-    return Y.encodeStateAsUpdate(target.doc, clientStateVector);
+    return {
+      update: Y.encodeStateAsUpdate(target.doc, clientStateVector),
+      stateVector: Y.encodeStateVector(target.doc),
+    };
   }
   const { state, catchUp } = await liveCopyStateForRead(target.binding, docId);
   // Diffing against the client's vector would decode the copy on this
   // thread. A client at the same vector lacks at most deletions; any other
   // gets the whole state, which Yjs applies idempotently.
-  return sameBytes(clientStateVector, catchUp.stateVector)
-    ? catchUp.deletions.slice()
-    : state.slice();
+  return {
+    update: sameBytes(clientStateVector, catchUp.stateVector)
+      ? catchUp.deletions.slice()
+      : state.slice(),
+    stateVector: catchUp.stateVector.slice(),
+  };
 }
 
 function sameBytes(a: Uint8Array, b: Uint8Array): boolean {

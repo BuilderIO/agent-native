@@ -38,6 +38,7 @@ export default defineAction({
       .optional()
       .describe("Full set of included monitors, in display order."),
   }),
+  mcpTool: false,
   run: async (input) => {
     const email = getRequestUserEmail();
     if (!email) throw new Error("no authenticated user");

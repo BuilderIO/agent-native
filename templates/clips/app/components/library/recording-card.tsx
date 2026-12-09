@@ -45,6 +45,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Spinner } from "@/components/ui/spinner";
 import type { RecordingSummary } from "@/hooks/use-library";
 import { attemptOpenDesktopApp } from "@/lib/capture-install-options";
 import {
@@ -80,9 +81,13 @@ const CONTEXT_FOLDER_PARTS: FolderMenuParts = {
 
 function formatDuration(ms: number): string {
   const totalSeconds = Math.max(0, Math.floor(ms / 1000));
-  const m = Math.floor(totalSeconds / 60);
+  const h = Math.floor(totalSeconds / 3600);
+  const m = Math.floor(totalSeconds / 60) % 60;
   const s = totalSeconds % 60;
-  return `${m}:${s.toString().padStart(2, "0")}`;
+  const seconds = s.toString().padStart(2, "0");
+  return h > 0
+    ? `${h}:${m.toString().padStart(2, "0")}:${seconds}`
+    : `${m}:${seconds}`;
 }
 
 function PrivacyIcon({
@@ -111,6 +116,7 @@ interface RecordingCardProps {
   onCreateFolder?: () => void;
   onArchive?: (rec: RecordingSummary) => void;
   onTrash?: (rec: RecordingSummary) => void;
+  trashing?: boolean;
   onRetry?: (rec: RecordingSummary) => Promise<void>;
   readOnly?: boolean;
 }
@@ -127,6 +133,7 @@ export function RecordingCard({
   onCreateFolder,
   onArchive,
   onTrash,
+  trashing = false,
   onRetry,
   readOnly = false,
 }: RecordingCardProps) {
@@ -156,6 +163,7 @@ export function RecordingCard({
   const [recoveryCheckFailed, setRecoveryCheckFailed] = useState(false);
   const [isRetrying, setIsRetrying] = useState(false);
   const pendingTrashRef = useRef(false);
+  const pendingShareRef = useRef(false);
 
   const duration = useMemo(
     () => formatDuration(recording.effectiveDurationMs),
@@ -349,8 +357,10 @@ export function RecordingCard({
       <ContextMenuTrigger asChild>
         <div
           role="article"
+          aria-busy={trashing || undefined}
           className={cn(
             "group relative flex flex-col rounded-lg border bg-card overflow-hidden cursor-pointer",
+            trashing && "pointer-events-none opacity-60",
             "border-border/80 hover:border-primary/40",
             "shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:shadow-md",
             selected && "border-primary ring-2 ring-primary/30",
@@ -381,6 +391,12 @@ export function RecordingCard({
                 ) : showPlaybackChrome ? (
                   <IconPlayerPlay className="h-10 w-10 text-primary/40" />
                 ) : null}
+              </div>
+            )}
+
+            {trashing && (
+              <div className="absolute inset-0 z-30 flex items-center justify-center bg-background/50">
+                <Spinner className="size-6" />
               </div>
             )}
 
@@ -572,6 +588,12 @@ export function RecordingCard({
                     align="end"
                     onClick={(e) => e.stopPropagation()}
                     onCloseAutoFocus={(event) => {
+                      if (pendingShareRef.current) {
+                        event.preventDefault();
+                        pendingShareRef.current = false;
+                        setTimeout(() => onShare?.(recording), 0);
+                        return;
+                      }
                       if (!pendingTrashRef.current) return;
                       event.preventDefault();
                       pendingTrashRef.current = false;
@@ -579,7 +601,13 @@ export function RecordingCard({
                     }}
                   >
                     {onShare && (
-                      <DropdownMenuItem onSelect={() => onShare(recording)}>
+                      <DropdownMenuItem
+                        onSelect={(event) => {
+                          event.preventDefault();
+                          pendingShareRef.current = true;
+                          setMenuOpen(false);
+                        }}
+                      >
                         {t("recordingPage.share")}
                       </DropdownMenuItem>
                     )}
@@ -723,7 +751,14 @@ export function RecordingCard({
           </div>
         </div>
       </ContextMenuTrigger>
-      <ContextMenuContent>
+      <ContextMenuContent
+        onCloseAutoFocus={(event) => {
+          if (!pendingShareRef.current) return;
+          event.preventDefault();
+          pendingShareRef.current = false;
+          setTimeout(() => onShare?.(recording), 0);
+        }}
+      >
         <ContextMenuItem asChild>
           <Link to={recordingPath}>{t("clipsFinalRaw.view")}</Link>
         </ContextMenuItem>
@@ -739,7 +774,11 @@ export function RecordingCard({
           </ContextMenuItem>
         ) : null}
         {onShare && (
-          <ContextMenuItem onSelect={() => onShare(recording)}>
+          <ContextMenuItem
+            onSelect={() => {
+              pendingShareRef.current = true;
+            }}
+          >
             {t("recordingPage.share")}
           </ContextMenuItem>
         )}

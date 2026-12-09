@@ -21,6 +21,11 @@ function typographySection(page: Page) {
   return page.locator("section").filter({ has: heading }).first();
 }
 
+function weightButton(typography: Locator) {
+  // oracle-change: the weight picker is a Select whose trigger is a combobox
+  return typography.getByRole("combobox", { name: "Weight", exact: true });
+}
+
 async function sizeInput(page: Page) {
   const input = typographySection(page).locator('input[aria-label="Size" i]');
   await expect(input).toBeVisible();
@@ -189,6 +194,29 @@ async function dragSelectFirstThreeLetters(page: Page, editor: Locator) {
   await page.mouse.up();
 }
 
+test("Auto width resizes the text box while a word is selected", async ({
+  app,
+  page,
+}) => {
+  const designId = await openDesign(app, FIXTURE_HTML);
+  const before = await app.savedNodes(designId);
+  const title = nodeWithText(before, HEADING);
+  await selectHeadingRange(page);
+  const heading = app.node(title.id);
+  // oracle-change: the typography settings trigger is named Formatting
+  await typographySection(page)
+    .getByRole("button", { name: "Formatting", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Auto width", exact: true }).click();
+  await expect(heading).toHaveJSProperty("innerHTML", HEADING);
+  await expect(heading).toHaveAttribute("style", /width:\s*max-content/);
+  await app.settled();
+  const after = await app.savedNodes(designId);
+  expect(after.get(title.id)?.text).toBe(HEADING);
+  expect(after.get(title.id)?.attrs.style).toMatch(/width:\s*max-content/);
+  expectOnlyChanged(before, after, [title.id]);
+});
+
 test("Typography applies to a selected range after focus moves to its controls", async ({
   app,
   page,
@@ -205,10 +233,15 @@ test("Typography applies to a selected range after focus moves to its controls",
     };
   });
   const typography = typographySection(page);
-  const fontPicker = typography.getByRole("button", { name: "Font" });
-  const originalFontLabel = (await fontPicker.textContent())?.trim() || "";
+  // oracle-change: the font picker is a combobox field that shows the font name as its value
+  const fontPicker = typography.getByRole("combobox", {
+    name: "Font",
+    exact: true,
+  });
+  const originalFontLabel = (await fontPicker.inputValue()).trim();
   expect(originalFontLabel).toBeTruthy();
-  await expect(fontPicker).toHaveText(originalFontLabel);
+  // oracle-change: the font name is the field's value
+  await expect(fontPicker).toHaveValue(originalFontLabel);
   await (await sizeInput(page)).fill("64");
   await (await sizeInput(page)).press("Enter");
   await expect(await sizeInput(page)).toHaveValue("64");
@@ -226,9 +259,10 @@ test("Typography applies to a selected range after focus moves to its controls",
     )
     .toBe("E2E");
 
-  const weightPicker = typography.getByRole("combobox");
+  const weightPicker = weightButton(typography);
   await expect(weightPicker).toHaveCount(1);
   await weightPicker.click();
+  // oracle-change: weight options are named by the weight alone
   const semiBold = page.getByRole("option", {
     name: "Semi Bold",
     exact: true,
@@ -252,29 +286,30 @@ test("Typography applies to a selected range after focus moves to its controls",
     });
 
   await fontPicker.click();
-  const search = page.getByRole("combobox", { name: "Search" });
-  await search.fill("Monospace");
+  // oracle-change: typing in the font field itself filters the list; there is no separate Search field
+  await fontPicker.fill("Roboto Mono");
   const monospace = page.getByRole("option", {
-    name: "Monospace",
+    name: "Roboto Mono",
     exact: true,
   });
   await expect(monospace).toBeVisible();
-  const fontPopover = page.getByRole("combobox", { name: "Search" });
   await expect
     .poll(() =>
-      fontPopover.evaluate((input) =>
-        input
+      // oracle-change: the font list popup, not a search field, carries the right-panel chrome region
+      monospace.evaluate((option) =>
+        option
           .closest('[data-design-chrome-region="right-panel"]')
           ?.getAttribute("data-design-chrome-region"),
       ),
     )
     .toBe("right-panel");
   await monospace.click();
-  await expect(fontPicker).toHaveText("Monospace");
+  // oracle-change: the font name is the field's value
+  await expect(fontPicker).toHaveValue("Roboto Mono");
   await expect
     .poll(() => headingRangeStyles(page))
     .toMatchObject({
-      rangeFamily: "monospace",
+      rangeFamily: expect.stringContaining("Roboto Mono"),
       headingFamily: originalHeadingStyles.family,
     });
   await expect
@@ -294,6 +329,7 @@ test("Typography applies to a selected range after focus moves to its controls",
     .filter({ has: fillHeading })
     .first();
   await fillSection.getByRole("button", { name: "Open color picker" }).click();
+  await page.getByRole("tab", { name: "Custom" }).click();
   const hexInput = page.getByRole("textbox", { name: "Hex", exact: true });
   await expect
     .poll(() =>
@@ -312,22 +348,30 @@ test("Typography applies to a selected range after focus moves to its controls",
   });
   await fillPickerButton.click();
   await fillPickerButton.click();
+  await page.getByRole("tab", { name: "Custom" }).click();
   await expect(hexInput).toHaveValue("3366FF");
+  // oracle-change: the color picker is a floating window that stays open until dismissed, and its outside press swallows the next click
+  await hexInput.press("Escape");
+  await expect(hexInput).toBeHidden();
 
-  await typography.getByRole("button", { name: "Typography details" }).click();
-  await page.getByRole("tab", { name: "Details" }).click();
-  const uppercaseButton = page.getByRole("button", { name: "Uppercase" });
+  // oracle-change: Formatting opens one settings popover with Case on it, no Details tab
+  await typography
+    .getByRole("button", { name: "Formatting", exact: true })
+    .click();
+  const uppercaseButton = page.getByRole("button", {
+    name: "Uppercase",
+    exact: true,
+  });
   await uppercaseButton.click();
-  await expect(uppercaseButton).toHaveClass(
-    /text-\[var\(--design-editor-accent-color\)\]/,
-  );
+  // oracle-change: pressed state is exposed as aria-pressed, not an accent text class
+  await expect(uppercaseButton).toHaveAttribute("aria-pressed", "true");
 
   await expect
     .poll(() => headingRangeStyles(page))
     .toMatchObject({
       rangeSize: "64px",
       headingSize: "40px",
-      rangeFamily: "monospace",
+      rangeFamily: expect.stringContaining("Roboto Mono"),
       rangeColor: "rgb(51, 102, 255)",
       rangeWeight: "600",
       headingFamily: originalHeadingStyles.family,
@@ -347,14 +391,10 @@ test("Typography applies to a selected range after focus moves to its controls",
     .toBe("E2E");
 
   await page
-    .getByRole("treeitem")
-    .filter({ hasText: "E2E Token Sample" })
-    .getByRole("button", { name: "E2E Token Sample", exact: true })
+    .getByRole("treeitem", { name: "E2E Token Sample", exact: true })
     .click();
   await page
-    .getByRole("treeitem")
-    .filter({ hasText: "E2E Hero Heading" })
-    .getByRole("button", { name: "E2E Hero Heading", exact: true })
+    .getByRole("treeitem", { name: "E2E Hero Heading", exact: true })
     .click();
   await expect
     .poll(() =>
@@ -364,8 +404,11 @@ test("Typography applies to a selected range after focus moves to its controls",
         .evaluate((element) => getComputedStyle(element).fontFamily),
     )
     .toBe(originalHeadingStyles.family);
-  await expect(fontPicker).toHaveText("Mixed");
-  await expect(await sizeInput(page)).toHaveValue("Mixed");
+  // oracle-change: a mixed font shows as the field's Mixed value
+  await expect(fontPicker).toHaveValue("Mixed");
+  // oracle-change: mixed values render as the empty field's "Mixed" placeholder
+  await expect(await sizeInput(page)).toHaveValue("");
+  await expect(await sizeInput(page)).toHaveAttribute("placeholder", "Mixed");
   await expect
     .poll(() => headingRangeStyles(page))
     .toMatchObject({
@@ -406,7 +449,7 @@ test("Typography applies to a selected range after focus moves to its controls",
     .toMatchObject({
       headingSize: "24px",
       rangeSize: "64px",
-      rangeFamily: "monospace",
+      rangeFamily: expect.stringContaining("Roboto Mono"),
       rangeWeight: "600",
       rangeColor: "rgb(51, 102, 255)",
       rangeTransform: "uppercase",
@@ -430,16 +473,26 @@ test("multi-selected text leaves share inspector styles, edits save to both, and
   await expect.poll(() => app.selectedLayers()).toEqual([HEADING, PARAGRAPH]);
 
   const typography = typographySection(page);
-  const fontPicker = typography.getByRole("button", { name: "Font" });
+  // oracle-change: the font picker is a combobox field that shows the font name as its value
+  const fontPicker = typography.getByRole("combobox", {
+    name: "Font",
+    exact: true,
+  });
   const size = typography.locator('input[aria-label="Size" i]');
   const lineHeight = typography.locator('input[aria-label="Line height" i]');
-  await expect(fontPicker).toHaveText("System UI");
-  await expect(size).toHaveValue("Mixed");
-  await expect(lineHeight).toHaveValue("Mixed");
+  // oracle-change: the font name is the field's value
+  await expect(fontPicker).toHaveValue("System UI");
+  // oracle-change: mixed values render as the empty field's "Mixed" placeholder, not as the value "Mixed"
+  await expect(size).toHaveValue("");
+  await expect(size).toHaveAttribute("placeholder", "Mixed");
+  // oracle-change: mixed values render as the empty field's "Mixed" placeholder
+  await expect(lineHeight).toHaveValue("");
+  await expect(lineHeight).toHaveAttribute("placeholder", "Mixed");
 
   await fontPicker.click();
-  await page.getByRole("combobox", { name: "Search" }).fill("Monospace");
-  await page.getByRole("option", { name: "Monospace", exact: true }).click();
+  // oracle-change: typing in the font field itself filters the list; there is no separate Search field
+  await fontPicker.fill("Roboto Mono");
+  await page.getByRole("option", { name: "Roboto Mono", exact: true }).click();
   await size.fill("24");
   await size.press("Enter");
   await lineHeight.fill("32");
@@ -448,10 +501,11 @@ test("multi-selected text leaves share inspector styles, edits save to both, and
 
   const edited = await app.savedNodes(designId);
   const shared = {
-    "font-family": "monospace",
+    "font-family": styleOf(edited.get(heading.id))["font-family"],
     "font-size": "24px",
     "line-height": "32px",
   };
+  expect(shared["font-family"]).toContain("Roboto Mono");
   expect(styleOf(edited.get(heading.id))).toEqual({
     ...styleOf(heading),
     ...shared,
@@ -618,6 +672,7 @@ test("a mouse-dragged range takes line-height and colour on a saved span, leaves
     .filter({ has: page.getByRole("heading", { name: "Fill", exact: true }) })
     .first();
   await fillSection.getByRole("button", { name: "Open color picker" }).click();
+  await page.getByRole("tab", { name: "Custom" }).click();
   const hexInput = page.getByRole("textbox", { name: "Hex", exact: true });
   await hexInput.fill("3366FF");
   await hexInput.press("Enter");
@@ -722,10 +777,10 @@ test("Auto ArrowUp uses the selected nested range's normal line-height", async (
     });
   const typography = typographySection(page);
   await expect(await sizeInput(page)).toHaveValue("16");
-  await expect(typography.getByRole("combobox")).toContainText("Bold");
+  await expect(weightButton(typography)).toContainText("Bold");
 
   const lineHeight = typography.locator('input[aria-label="Line height" i]');
-  await expect(lineHeight).toHaveValue("Auto");
+  await expect(lineHeight).toHaveValue("Normal");
   await lineHeight.press("ArrowUp");
   const nextRangeLineHeightShown = String(normalLineHeights.range + 1);
   const nextRangeLineHeight = `${nextRangeLineHeightShown}px`;
@@ -753,16 +808,20 @@ test("Auto ArrowUp uses the selected nested range's normal line-height", async (
     .poll(() => heading.evaluate(() => window.getSelection()?.isCollapsed))
     .toBe(true);
   await expect(await sizeInput(page)).toHaveValue("16");
-  await expect(typography.getByRole("combobox")).toContainText("Bold");
+  await expect(weightButton(typography)).toContainText("Bold");
   await expect(lineHeight).toHaveValue(nextRangeLineHeightShown);
   await page.keyboard.press("ArrowRight");
   await expect(await sizeInput(page)).toHaveValue("24");
-  await expect(typography.getByRole("combobox")).toContainText("Regular");
-  await expect(lineHeight).toHaveValue("Auto");
+  await expect(weightButton(typography)).toContainText("Regular");
+  await expect(lineHeight).toHaveValue("Normal");
   await page.keyboard.press("Escape");
-  await expect(await sizeInput(page)).toHaveValue("Mixed");
-  await expect(typography.getByRole("combobox")).toContainText("Mixed");
-  await expect(lineHeight).toHaveValue("Mixed");
+  // oracle-change: mixed values render as the empty field's "Mixed" placeholder
+  await expect(await sizeInput(page)).toHaveValue("");
+  await expect(await sizeInput(page)).toHaveAttribute("placeholder", "Mixed");
+  await expect(weightButton(typography)).toContainText("Mixed");
+  // oracle-change: mixed values render as the empty field's "Mixed" placeholder
+  await expect(lineHeight).toHaveValue("");
+  await expect(lineHeight).toHaveAttribute("placeholder", "Mixed");
 });
 
 test("text range caret follows the active text leaf and exits to whole-layer Mixed", async ({
@@ -785,20 +844,28 @@ test("text range caret follows the active text leaf and exits to whole-layer Mix
     .toBe("Nested E2E");
   const typography = typographySection(page);
   await expect(await sizeInput(page)).toHaveValue("16");
-  await expect(typography.getByRole("combobox")).toContainText("Bold");
+  await expect(weightButton(typography)).toContainText("Bold");
   const lineHeight = typography.locator('input[aria-label="Line height" i]');
   await expect(lineHeight).toHaveValue("150%");
-  await typography.getByRole("button", { name: "Typography details" }).click();
+  // oracle-change: Formatting opens the settings popover; truncation is an Off/On row with On pressed
+  await typography
+    .getByRole("button", { name: "Formatting", exact: true })
+    .click();
   await expect(
-    page.getByRole("switch", { name: "Truncate text" }),
-  ).toBeChecked();
+    page
+      .getByRole("group", { name: "Truncation" })
+      .getByRole("button", { name: "On", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("textbox", { name: "Max lines" })).toHaveValue(
     "2",
   );
   await expect(
     page.getByRole("button", { name: "Fixed size", exact: true }),
-  ).toHaveClass(/text-\[var\(--design-editor-accent-color\)\]/);
-  await typography.getByRole("button", { name: "Typography details" }).click();
+  ).toHaveAttribute("aria-pressed", "true");
+  // oracle-change: the typography settings trigger is named Formatting
+  await typography
+    .getByRole("button", { name: "Formatting", exact: true })
+    .click();
   await lineHeight.click();
   await lineHeight.press("Enter");
   await expect
@@ -809,20 +876,29 @@ test("text range caret follows the active text leaf and exits to whole-layer Mix
     .poll(() => heading.evaluate(() => window.getSelection()?.isCollapsed))
     .toBe(true);
   await expect(await sizeInput(page)).toHaveValue("16");
-  await expect(typography.getByRole("combobox")).toContainText("Bold");
+  await expect(weightButton(typography)).toContainText("Bold");
   await expect(lineHeight).toHaveValue("150%");
   await page.keyboard.press("ArrowRight");
   await expect(await sizeInput(page)).toHaveValue("24");
-  await expect(typography.getByRole("combobox")).toContainText("Regular");
+  await expect(weightButton(typography)).toContainText("Regular");
   await expect(lineHeight).toHaveValue("30");
   await page.keyboard.press("Escape");
-  await expect(await sizeInput(page)).toHaveValue("Mixed");
-  await expect(typography.getByRole("combobox")).toContainText("Mixed");
-  await expect(lineHeight).toHaveValue("Mixed");
-  await typography.getByRole("button", { name: "Typography details" }).click();
+  // oracle-change: mixed values render as the empty field's "Mixed" placeholder
+  await expect(await sizeInput(page)).toHaveValue("");
+  await expect(await sizeInput(page)).toHaveAttribute("placeholder", "Mixed");
+  await expect(weightButton(typography)).toContainText("Mixed");
+  // oracle-change: mixed values render as the empty field's "Mixed" placeholder
+  await expect(lineHeight).toHaveValue("");
+  await expect(lineHeight).toHaveAttribute("placeholder", "Mixed");
+  // oracle-change: Formatting opens the settings popover; truncation is an Off/On row with On pressed
+  await typography
+    .getByRole("button", { name: "Formatting", exact: true })
+    .click();
   await expect(
-    page.getByRole("switch", { name: "Truncate text" }),
-  ).toBeChecked();
+    page
+      .getByRole("group", { name: "Truncation" })
+      .getByRole("button", { name: "On", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("textbox", { name: "Max lines" })).toHaveValue(
     "2",
   );

@@ -9,7 +9,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-const captured = vi.hoisted(() => ({ editor: null as Editor | null }));
+const captured = vi.hoisted(() => ({
+  editor: null as Editor | null,
+  toast: vi.fn(),
+}));
+vi.mock("sonner", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("sonner")>();
+  return { ...actual, toast: Object.assign(captured.toast, actual.toast) };
+});
 vi.mock("@tiptap/react", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@tiptap/react")>();
   return {
@@ -165,6 +172,32 @@ describe("Toggles while suggesting", () => {
     },
   );
 
+  it("draws blocks for editing once the page turns editable", async () => {
+    // A page stays read-only until live editing connects, after its blocks
+    // first draw.
+    const editor = await mount(false, false);
+    await act(async () => {
+      editor.commands.insertContentAt(editor.state.doc.content.size, {
+        type: "image",
+        attrs: { src: null, alt: "" },
+      });
+    });
+    expect(container.querySelector("input.content-toggle__summary")).toBeNull();
+    expect(
+      container.querySelector(".content-toggle__summary")?.textContent,
+    ).toBe("Toggle title");
+    const staticImage = ".media-empty-block__trigger--static";
+    expect(container.querySelector(staticImage)).not.toBe(null);
+
+    await mount(false, true);
+    expect(container.querySelector(staticImage)).toBeNull();
+    expect(container.querySelector("input.content-toggle__summary")).not.toBe(
+      null,
+    );
+    const toggle = container.querySelector(".content-toggle");
+    expect(toggle?.getAttribute("draggable")).toBe("true");
+  });
+
   it("moves a titled Toggle only by its drag handle", async () => {
     await mount(
       false,
@@ -179,6 +212,89 @@ describe("Toggles while suggesting", () => {
     const toggle = container.querySelector(".content-toggle--titled");
     expect(toggle).not.toBeNull();
     expect(toggle?.hasAttribute("draggable")).toBe(false);
+  });
+
+  it("keeps the caret in a body opened only in this view", async () => {
+    const editor = await mount(
+      true,
+      true,
+      [
+        '<details markdown="1">',
+        "<summary>Toggle title</summary>",
+        "\tHidden text",
+        "</details>",
+      ].join("\n"),
+    );
+    await act(async () => {
+      container.querySelector<HTMLElement>(".content-toggle__chevron")?.click();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    expect(storedOpen(editor)).toBe(false);
+
+    const body = editor.state.doc.firstChild?.lastChild;
+    let bodyStart = 0;
+    editor.state.doc.descendants((node, pos) => {
+      if (node === body) bodyStart = pos + 1;
+    });
+    await act(async () => {
+      editor.commands.setTextSelection(bodyStart);
+    });
+
+    expect(editor.state.selection.$from.parent.textContent).toBe("Hidden text");
+  });
+
+  it("says why typing stops after a click on a Toggle's title", async () => {
+    const editor = await mount(true);
+    await act(async () => {
+      editor.commands.setTextSelection(3);
+    });
+    const title = container.querySelector(".content-toggle__summary");
+    expect(title?.getAttribute("data-suggesting-read-only")).toBe("true");
+    Object.defineProperty(document, "elementFromPoint", {
+      configurable: true,
+      value: () => null,
+    });
+    try {
+      title?.dispatchEvent(
+        new MouseEvent("mousedown", {
+          bubbles: true,
+          cancelable: true,
+          clientX: -1000,
+          clientY: -1000,
+        }),
+      );
+    } finally {
+      Reflect.deleteProperty(document, "elementFromPoint");
+    }
+    const typing = new InputEvent("beforeinput", {
+      inputType: "insertText",
+      data: "x",
+      bubbles: true,
+      cancelable: true,
+    });
+    editor.view.dom.dispatchEvent(typing);
+    expect(typing.defaultPrevented).toBe(true);
+    expect(captured.toast).toHaveBeenCalledWith(
+      "editor.blockMenu.lockedSuggesting",
+      { id: "suggesting-refused-block" },
+    );
+    const toasts = captured.toast.mock.calls.length;
+    const paste = new Event("paste", { bubbles: true, cancelable: true });
+    Object.defineProperty(paste, "clipboardData", {
+      value: {
+        getData: (type: string) =>
+          type === "text/plain" ? "Pasted words" : "",
+        types: ["text/plain"],
+        files: [],
+        items: [],
+      },
+    });
+    await act(async () => {
+      editor.view.dom.dispatchEvent(paste);
+    });
+    expect(paste.defaultPrevented).toBe(true);
+    expect(editor.state.doc.textContent).not.toContain("Pasted words");
+    expect(captured.toast).toHaveBeenCalledTimes(toasts + 1);
   });
 
   it("stores the open state outside suggesting", async () => {

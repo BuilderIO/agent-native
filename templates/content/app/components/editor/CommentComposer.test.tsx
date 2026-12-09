@@ -4,10 +4,14 @@ import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { CommentComposer } from "./CommentComposer";
+import { TestCommentComposer } from "./CommentComposer.fixture";
 
 vi.mock("@/hooks/use-mention-members", () => ({
   useMentionMembers: () => ({ data: [], isError: false, refetch: vi.fn() }),
+}));
+vi.mock("./comment-images", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./comment-images")>()),
+  useCommentImageStorage: () => true,
 }));
 
 describe("CommentComposer", () => {
@@ -27,7 +31,7 @@ describe("CommentComposer", () => {
     root = createRoot(container);
     act(() => {
       root!.render(
-        createElement(CommentComposer, {
+        createElement(TestCommentComposer, {
           value: "A durable draft",
           onChange: vi.fn(),
           onSubmit: vi.fn(),
@@ -65,7 +69,7 @@ describe("CommentComposer", () => {
       root = composerRoot;
       act(() => {
         composerRoot.render(
-          createElement(CommentComposer, {
+          createElement(TestCommentComposer, {
             value: "",
             onChange: vi.fn(),
             onSubmit: vi.fn(),
@@ -133,7 +137,7 @@ describe("CommentComposer", () => {
     root = createRoot(container);
     act(() => {
       root!.render(
-        createElement(CommentComposer, {
+        createElement(TestCommentComposer, {
           value: "Make this more specific",
           onChange: vi.fn(),
           onSubmit: vi.fn(),

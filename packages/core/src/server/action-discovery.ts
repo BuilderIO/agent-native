@@ -1,7 +1,14 @@
 import nodePath from "node:path";
 
+import {
+  isActionReadOnly,
+  isDefinedAction,
+  type DefinedAction,
+} from "@agent-native/actions/contract";
+
 import "../authorization/check-action.js";
 import {
+  defineAction,
   isActionDefinitionError,
   namedActionDefinitionError,
 } from "../action.js";
@@ -22,6 +29,8 @@ async function getFs(): Promise<typeof import("fs")> {
 }
 import { fileURLToPath } from "node:url";
 
+import { scanActionDir } from "./action-files.js";
+import { createLazyActionEntry, isLazyActionModule } from "./lazy-actions.js";
 import { importRuntimeSourceModule } from "./runtime-source-module.js";
 
 const SKIP_FILES = new Set([
@@ -33,13 +42,6 @@ const SKIP_FILES = new Set([
   "migrate-production",
 ]);
 
-function isRuntimeSourceFile(filename: string): boolean {
-  if (!/\.(ts|js)$/.test(filename)) return false;
-  if (/\.d\.ts$/.test(filename)) return false;
-  if (/\.(test|spec)\.(ts|js)$/.test(filename)) return false;
-  return true;
-}
-
 // Dev agent chat imports each of these files to read its tool definition, which
 // executes the module. `scripts/` holds CLI scripts with top-level side effects
 // (one closed the shared database at boot), so only `actions/` is listed.
@@ -47,16 +49,9 @@ export async function listDevActionFiles(cwd: string): Promise<string[]> {
   const fs = await getFs();
   const actionsDir = nodePath.join(cwd, "actions");
   if (!fs.existsSync(actionsDir)) return [];
-  return fs
-    .readdirSync(actionsDir)
-    .filter(
-      (f: string) =>
-        f.endsWith(".ts") &&
-        !f.startsWith("_") &&
-        !/\.(test|spec)\.ts$/.test(f) &&
-        !SKIP_FILES.has(f.replace(/\.ts$/, "")),
-    )
-    .map((f: string) => nodePath.join(actionsDir, f));
+  return scanActionDir(actionsDir, SKIP_FILES).map((f) =>
+    nodePath.join(actionsDir, f.relPath),
+  );
 }
 
 const PACKAGE_ACTION_REGISTRY_KEY = Symbol.for(
@@ -94,6 +89,81 @@ export function mergePackageActions(
     if (registry[name]) continue;
     registry[name] = entry;
   }
+}
+
+function adaptPortableAction(def: DefinedAction, name: string): ActionEntry {
+  const httpConfig =
+    def.http === false
+      ? false
+      : def.http
+        ? {
+            ...(def.http.method && def.http.method !== "PATCH"
+              ? { method: def.http.method }
+              : {}),
+            ...(def.http.path !== undefined ? { path: def.http.path } : {}),
+          }
+        : undefined;
+  const authorizeFn = def.authorize;
+  const needsApproval = def.needsApproval;
+  const mcpAnnotations =
+    def.destructive !== undefined
+      ? {
+          readOnlyHint: isActionReadOnly(def),
+          destructiveHint: Boolean(def.destructive),
+          openWorldHint: false,
+          ...(def.retrySafe !== undefined
+            ? { idempotentHint: def.retrySafe }
+            : {}),
+        }
+      : undefined;
+
+  // guard:allow-no-output-schema — adapts user-authored portable actions and forwards def.outputSchema when declared
+  const coreDef = defineAction({
+    description: def.description,
+    ...(def.title !== undefined ? { title: def.title } : {}),
+    ...(def.schema !== undefined ? { schema: def.schema } : {}),
+    ...(def.outputSchema !== undefined
+      ? { outputSchema: def.outputSchema }
+      : {}),
+    ...(httpConfig !== undefined ? { http: httpConfig } : {}),
+    ...(def.readOnly !== undefined ? { readOnly: def.readOnly } : {}),
+    ...(def.retrySafe !== undefined ? { retrySafe: def.retrySafe } : {}),
+    ...(def.mcpTool !== undefined ? { mcpTool: def.mcpTool } : {}),
+    ...(def.agentTool !== undefined ? { agentTool: def.agentTool } : {}),
+    ...(def.mcpOutputSchema !== undefined
+      ? { mcpOutputSchema: def.mcpOutputSchema }
+      : {}),
+    ...(mcpAnnotations !== undefined ? { mcpAnnotations } : {}),
+    ...(authorizeFn
+      ? {
+          authorize: (args: unknown, ctx?: unknown) =>
+            authorizeFn(args as never, ctx as never),
+        }
+      : {}),
+    ...(needsApproval !== undefined
+      ? {
+          needsApproval:
+            typeof needsApproval === "function"
+              ? (args: unknown, ctx?: unknown) =>
+                  needsApproval(args as never, ctx as never)
+              : needsApproval,
+        }
+      : {}),
+    run: (args: unknown, ctx?: unknown) => def.run(args as never, ctx as never),
+  } as Parameters<typeof defineAction>[0]);
+
+  if (def.toolSchema && !def.schema && def.toolSchema["type"] === "object") {
+    coreDef.tool.parameters = def.toolSchema as unknown as NonNullable<
+      ActionTool["parameters"]
+    >;
+  }
+
+  return {
+    tool: coreDef.tool,
+    run: coreDef.run,
+    ...(coreDef.http !== undefined ? { http: coreDef.http } : {}),
+    ...preserveActionFlags(coreDef as unknown as Record<string, unknown>, name),
+  };
 }
 
 function wrapDefaultExport(
@@ -164,25 +234,12 @@ async function loadActionsIntoRegistry(
   registry: Record<string, ActionEntry>,
   skipExisting: boolean,
 ): Promise<void> {
-  let files: string[];
-  try {
-    const fs = await getFs();
-    if (!fs.existsSync(actionsDir)) return;
-    files = fs.readdirSync(actionsDir);
-  } catch {
-    return;
-  }
+  let actionFiles: { relPath: string; name: string }[];
+  const fs = await getFs();
+  if (!fs.existsSync(actionsDir)) return;
+  actionFiles = scanActionDir(actionsDir, SKIP_FILES);
 
-  const actionFiles = files.filter((f) => {
-    if (!isRuntimeSourceFile(f)) return false;
-    const name = f.replace(/\.(ts|js)$/, "");
-    if (name.startsWith("_")) return false;
-    if (SKIP_FILES.has(name)) return false;
-    return true;
-  });
-
-  for (const file of actionFiles) {
-    const name = file.replace(/\.(ts|js)$/, "");
+  for (const { relPath: file, name } of actionFiles) {
     if (skipExisting && registry[name]) continue;
 
     const filePath = nodePath.join(actionsDir, file);
@@ -208,6 +265,10 @@ async function loadActionsIntoRegistry(
           ...(mod.default.http !== undefined ? { http: mod.default.http } : {}),
           ...preserveActionFlags(mod.default, name),
         };
+      } else if (isDefinedAction(mod.default)) {
+        registry[name] = adaptPortableAction(mod.default, name);
+      } else if (isDefinedAction(mod)) {
+        registry[name] = adaptPortableAction(mod, name);
       } else if (typeof mod.default === "function") {
         registry[name] = wrapDefaultExport(name, mod.default);
       }
@@ -232,6 +293,10 @@ export function loadActionsFromStaticRegistry(
 ): Record<string, ActionEntry> {
   const registry: Record<string, ActionEntry> = {};
   for (const [name, raw] of Object.entries(modules)) {
+    if (isLazyActionModule(raw)) {
+      registry[name] = createLazyActionEntry(raw, normalizeActionModule);
+      continue;
+    }
     const mod = raw as Record<string, any> | null | undefined;
     if (!mod) continue;
 
@@ -261,11 +326,28 @@ export function loadActionsFromStaticRegistry(
       continue;
     }
 
+    if (isDefinedAction(def)) {
+      registry[name] = adaptPortableAction(def, name);
+      continue;
+    }
+
+    if (isDefinedAction(mod)) {
+      registry[name] = adaptPortableAction(mod, name);
+      continue;
+    }
+
     if (typeof def === "function") {
       registry[name] = wrapDefaultExport(name, def);
     }
   }
   return registry;
+}
+
+function normalizeActionModule(
+  name: string,
+  mod: Record<string, unknown>,
+): ActionEntry | undefined {
+  return loadActionsFromStaticRegistry({ [name]: mod })[name];
 }
 
 export async function autoDiscoverActions(
@@ -351,13 +433,18 @@ export async function autoDiscoverActions(
 export { CORE_ACTION_GROUPS };
 
 export const ALWAYS_ON_CORE_ACTIONS: ReadonlySet<string> = new Set([
+  // An app page mints the grant its `userTurn` actions accept over MCP.
+  "mint-turn-grant",
   "upload-image",
   "list-mcp-tools",
   "call-mcp-tool",
   // Connection setup UI needs the workspace prerequisite even in minimal apps.
   "get-managed-mcp-oauth-readiness",
+  "list-mcp-client-connections",
   // Any app calling a provider API needs to see which scopes its connection holds.
   "list-workspace-connection-scopes",
+  "list-google-accounts",
+  "sync-google-connections",
   "get-agentkit-capabilities",
   "get-hosted-harness-config",
   "set-hosted-harness-enabled",
@@ -366,6 +453,8 @@ export const ALWAYS_ON_CORE_ACTIONS: ReadonlySet<string> = new Set([
   "decisions-status",
   // The client's same-tick GET batching depends on it, so it cannot be gated.
   "get-actions-batch",
+  "get-mod-data",
+  "set-mod-data",
   // Any app can mount ReportProblemButton, which needs these.
   "save-problem-report",
   "read-problem-report",
@@ -378,6 +467,19 @@ export const ALWAYS_ON_CORE_ACTIONS: ReadonlySet<string> = new Set([
  */
 export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
   return [
+    [
+      "get-mod-data",
+      async () => ({
+        default: (await import("../extensions/mod-data.js")).getModData,
+      }),
+    ],
+    [
+      "set-mod-data",
+      async () => ({
+        default: (await import("../extensions/mod-data.js")).setModData,
+      }),
+    ],
+    ["mint-turn-grant", () => import("../mcp/actions/mint-turn-grant.js")],
     ["decide", () => import("../decisions/actions/decide.js")],
     [
       "decisions-status",
@@ -467,6 +569,14 @@ export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
       () => import("../org/actions/invite-organization-member.js"),
     ],
     [
+      "change-organization-member-role",
+      () => import("../org/actions/change-organization-member-role.js"),
+    ],
+    [
+      "cancel-organization-invitation",
+      () => import("../org/actions/cancel-organization-invitation.js"),
+    ],
+    [
       "get-agentkit-capabilities",
       () => import("../agent/actions/get-agentkit-capabilities.js"),
     ],
@@ -474,6 +584,10 @@ export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
     [
       "save-problem-report",
       () => import("../problem-report/actions/save-problem-report.js"),
+    ],
+    [
+      "archive-notification",
+      () => import("../notifications/actions/archive-notification.js"),
     ],
     [
       "read-problem-report",
@@ -512,6 +626,15 @@ export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
       "list-workspace-connection-scopes",
       () =>
         import("../workspace-connections/actions/list-workspace-connection-scopes.js"),
+    ],
+    [
+      "list-google-accounts",
+      () => import("../workspace-connections/actions/list-google-accounts.js"),
+    ],
+    [
+      "sync-google-connections",
+      () =>
+        import("../workspace-connections/actions/sync-google-connections.js"),
     ],
     [
       "upsert-workspace-user-group",
@@ -584,6 +707,8 @@ export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
     ["get-labs", () => import("../labs/actions/get-labs.js")],
     ["get-lab-states", () => import("../labs/actions/get-lab-states.js")],
     ["set-lab", () => import("../labs/actions/set-lab.js")],
+    ["get-labs-show-all", () => import("../labs/actions/get-labs-show-all.js")],
+    ["set-labs-show-all", () => import("../labs/actions/set-labs-show-all.js")],
     [
       "get-chatgpt-subscription-status",
       () => import("../agent/actions/get-chatgpt-subscription-status.js"),
@@ -599,6 +724,22 @@ export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
     [
       "select-chatgpt-subscription-account",
       () => import("../agent/actions/select-chatgpt-subscription-account.js"),
+    ],
+    [
+      "get-t3-code-status",
+      () => import("../agent/actions/get-t3-code-status.js"),
+    ],
+    [
+      "disconnect-t3-code",
+      () => import("../agent/actions/disconnect-t3-code.js"),
+    ],
+    [
+      "check-t3-code-address",
+      () => import("../agent/actions/check-t3-code-address.js"),
+    ],
+    [
+      "search-t3-code-threads",
+      () => import("../agent/actions/search-t3-code-threads.js"),
     ],
     [
       "preview-secret-removal",
@@ -722,6 +863,14 @@ export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
       () => import("../agent/context-xray/actions/context-restore.js"),
     ],
     [
+      "context-leave-out-list",
+      () => import("../agent/context-xray/actions/context-leave-out-list.js"),
+    ],
+    [
+      "context-leave-out-set",
+      () => import("../agent/context-xray/actions/context-leave-out-set.js"),
+    ],
+    [
       "context-report",
       () => import("../agent/context-xray/actions/context-report.js"),
     ],
@@ -795,6 +944,19 @@ export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
       "export-resource-pack",
       () => import("../resources/actions/export-resource-pack.js"),
     ],
+    [
+      "get-skill-choices",
+      () => import("../resources/actions/get-skill-choices.js"),
+    ],
+    [
+      "get-skill-choice-counts",
+      () => import("../resources/actions/get-skill-choice-counts.js"),
+    ],
+    [
+      "set-skill-switch",
+      () => import("../resources/actions/set-skill-switch.js"),
+    ],
+    ["set-skill-mark", () => import("../resources/actions/set-skill-mark.js")],
     [
       "import-resource-pack",
       () => import("../resources/actions/import-resource-pack.js"),
@@ -923,8 +1085,17 @@ export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
         import("../review/suggestions/actions/decide-resource-suggestion.js"),
     ],
     [
+      "reopen-resource-suggestion",
+      () =>
+        import("../review/suggestions/actions/reopen-resource-suggestion.js"),
+    ],
+    [
       "create-org-service-token",
       () => import("../mcp/actions/create-org-service-token.js"),
+    ],
+    [
+      "list-mcp-client-connections",
+      () => import("../mcp/actions/list-mcp-client-connections.js"),
     ],
     [
       "list-org-service-tokens",

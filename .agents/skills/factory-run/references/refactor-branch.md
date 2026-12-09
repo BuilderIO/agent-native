@@ -36,9 +36,11 @@ merge.
    before publishing, as `review-latest-feedback` describes.
 6. Commit everything; the tree must be clean.
 7. **Live mode:** first rerun the check from step 2; if the issue was closed
-   or unlabeled meanwhile, stop with `OUTCOME: blocked`. Then send one ready pull request (never a draft) for this branch
-   with Builder's pull request tool, titled "<area>: <what the refactor
-   does>". Then set its body with `gh pr edit <url> --body-file <file>`: what
+   or unlabeled meanwhile, stop with `OUTCOME: blocked`. Then send one ready pull request (never a draft) for this branch,
+   titled "<area>: <what the refactor does>", the way
+   [fix-branch.md](fix-branch.md) step 5 says: `SendPullRequest` when your
+   tools include it, otherwise `git push -u origin HEAD` and `gh pr create`
+   (no `--draft`). Then set its body with `gh pr edit <url> --body-file <file>`: what
    changed and which special cases it removed, how it was verified (the proof
    line), a `### Root cause` section (the plan's root problem in a sentence or
    two), then a `## Reports` section with the issue link and a
@@ -49,6 +51,10 @@ merge.
    `gh pr`.
 
 8. End with exactly these lines:
+
+   Write these lines as plain text in your own final reply: not inside a
+   plan (ExitPlanMode), a sub-agent's prompt, or a file. The factory reads
+   only your reply text.
 
    ```text
    BRANCH: <output of git branch --show-current>

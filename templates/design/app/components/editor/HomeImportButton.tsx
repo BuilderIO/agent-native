@@ -2,22 +2,21 @@ import {
   actionErrorMessage,
   useActionMutation,
 } from "@agent-native/core/client/hooks";
-import { useFormatters, useT } from "@agent-native/core/client/i18n";
+import { useT } from "@agent-native/core/client/i18n";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { IconUpload } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
-import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { openDesignPath } from "@/lib/design-editor-route";
 import {
   MAX_BROWSER_FIG_BYTES,
-  MAX_BROWSER_FIG_GB,
-  MAX_BROWSER_FIG_MB,
   validateFigUploadFile,
 } from "@/lib/design-file-upload";
 import {
@@ -25,6 +24,7 @@ import {
   importFormatsAccept,
   requestImportFile,
 } from "@/lib/design-import-file-picker";
+import type { PreparedFigImport } from "@/lib/fig-client-import";
 import {
   claimFigImportToast,
   discardPendingDesignImports,
@@ -33,12 +33,16 @@ import {
   setPendingDesignImport,
   updateFigImportToast,
 } from "@/lib/pending-import";
+import {
+  FigFileRefusedError,
+  figFileRefusalMessage,
+  prepareWholeFigImport,
+} from "@/pages/design-editor/commands/import-design-file";
 
 const HOME_IMPORT_FORMATS = [FIGMA_IMPORT_FORMAT];
 
 export function HomeImportButton() {
   const t = useT();
-  const formatters = useFormatters();
   const navigate = useNavigate();
   const create = useActionMutation("create-design");
   const [busy, setBusy] = useState(false);
@@ -55,7 +59,9 @@ export function HomeImportButton() {
       openFallbackInput: () => fileInput.current?.click(),
       onFile: (file) => void importFile(file),
       onError: (error) =>
-        toast.error(t("designEditor.import.errors.uploadFailed"), {
+        toast.add({
+          type: "error",
+          title: t("designEditor.import.errors.uploadFailed"),
           description:
             error instanceof Error ? error.message : t("common.genericError"),
         }),
@@ -67,13 +73,13 @@ export function HomeImportButton() {
       maxBytes: MAX_BROWSER_FIG_BYTES,
     });
     if (validationError) {
-      toast.error(
-        validationError === "too-large"
-          ? t("designEditor.import.errors.figFileTooLarge", {
-              max: formatters.formatNumber(MAX_BROWSER_FIG_MB),
-            })
-          : t("designEditor.import.errors.invalidFigFile"),
-      );
+      toast.add({
+        type: "error",
+        title:
+          validationError === "too-large"
+            ? t("designEditor.import.errors.figFileTooLarge")
+            : t("designEditor.import.errors.invalidFigFile"),
+      });
       return;
     }
     pending.current = true;
@@ -84,27 +90,78 @@ export function HomeImportButton() {
       t("designEditor.import.figImportAnalyzing"),
       file.name,
     );
+    let prepared: PreparedFigImport | undefined;
     try {
+      // Refuse before creating a design the import could never fill.
+      try {
+        prepared = await prepareWholeFigImport(file);
+      } catch (decodeError) {
+        // Even a crashed worker stops here: without a decode, nothing shows
+        // the upload route would accept the file, and a design created for
+        // it would stay empty. File → Import keeps that fallback.
+        releaseFigImportToast(toastOwner);
+        if (decodeError instanceof FigFileRefusedError) {
+          toast.add({
+            type: "error",
+            title: figFileRefusalMessage(decodeError.refusal, t),
+            id: FIG_IMPORT_TOAST_ID,
+            description: file.name,
+          });
+        } else {
+          toast.add({
+            type: "error",
+            title: t("designEditor.import.errors.importFailed"),
+            id: FIG_IMPORT_TOAST_ID,
+            description:
+              decodeError instanceof Error
+                ? decodeError.message
+                : t("common.genericError"),
+            actionProps: {
+              children: t("homeContext.retry"),
+              onClick: () => {
+                toast.close(FIG_IMPORT_TOAST_ID);
+                void importFile(file);
+              },
+            },
+          });
+        }
+        return;
+      }
       const result = await create.mutateAsync({
         title: file.name.replace(/\.fig$/i, "") || t("home.untitledDesign"),
         projectType: "prototype",
-        designSystemId: null,
         creationMethod: "import_figma",
       });
       if (!result.id) throw new Error(t("home.failedToCreateDesign"));
-      setPendingDesignImport(result.id, { kind: "file", file });
-      void navigate(`/design/${result.id}?panel=import`);
+      setPendingDesignImport(result.id, { kind: "file", file, prepared });
+      prepared = undefined;
+      openDesignPath(navigate, `/design/${result.id}`);
     } catch (cause) {
       releaseFigImportToast(toastOwner);
-      toast.error(actionErrorMessage(cause) ?? t("home.failedToCreateDesign"), {
+      const actionMessage = actionErrorMessage(cause);
+      // A network or auth failure is not an action error; name it rather
+      // than leaving only the generic title.
+      const detail =
+        !actionMessage &&
+        cause instanceof Error &&
+        cause.message !== t("home.failedToCreateDesign")
+          ? cause.message
+          : undefined;
+      toast.add({
+        type: "error",
+        title: actionMessage ?? t("home.failedToCreateDesign"),
         id: FIG_IMPORT_TOAST_ID,
-        description: undefined,
-        action: {
-          label: t("homeContext.retry"),
-          onClick: () => void importFile(file),
+        description: detail,
+        actionProps: {
+          children: t("homeContext.retry"),
+          onClick: () => {
+            toast.close(FIG_IMPORT_TOAST_ID);
+            void importFile(file);
+          },
         },
       });
     } finally {
+      prepared?.dispose();
       pending.current = false;
       setBusy(false);
     }
@@ -124,26 +181,23 @@ export function HomeImportButton() {
         }}
       />
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button
-            type="button"
-            size="sm"
-            disabled={busy}
-            aria-label={t("home.import")}
-            onClick={pickFile}
-          >
-            <IconUpload />
-            <span className="design-home-import-label">{t("home.import")}</span>
-          </Button>
+        <TooltipTrigger
+          render={
+            <Button
+              type="button"
+              variant="surface"
+              color="gray"
+              size="md"
+              disabled={busy}
+              aria-label={t("home.import")}
+              onClick={pickFile}
+            />
+          }
+        >
+          <IconUpload />
+          <span className="design-home-import-label">{t("home.import")}</span>
         </TooltipTrigger>
-        <TooltipContent className="grid gap-0.5">
-          <span>{t("home.figmaFile")}</span>
-          <span className="text-muted-foreground">
-            {t("home.figmaFileMaxSize", {
-              max: formatters.formatNumber(MAX_BROWSER_FIG_GB),
-            })}
-          </span>
-        </TooltipContent>
+        <TooltipPopup>{t("home.figmaFile")}</TooltipPopup>
       </Tooltip>
     </>
   );

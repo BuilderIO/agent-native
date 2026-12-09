@@ -1,4 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import { ExtensionSlot } from "@agent-native/toolkit/app/extensions";
 import type { CalendarEvent } from "@shared/api";
 import {
@@ -33,12 +34,10 @@ import {
   TooltipTrigger,
   TooltipProvider,
 } from "@/components/ui/tooltip";
-import { useUpdateEvent } from "@/hooks/use-events";
+import { useEventAtEditStart } from "@/hooks/use-event-at-edit-start";
+import { useEventSave } from "@/hooks/use-event-save";
 import { useViewPreferences } from "@/hooks/use-view-preferences";
-import {
-  getCalendarEventRenderKey,
-  withCalendarEventSourceIdentity,
-} from "@/lib/calendar-event-identity";
+import { getCalendarEventRenderKey } from "@/lib/calendar-event-identity";
 import { getDisplayDateInTimezone } from "@/lib/calendar-timezone";
 import { getEditableEventTitle } from "@/lib/event-form-utils";
 import { isOutOfOfficeEvent } from "@/lib/out-of-office";
@@ -151,6 +150,11 @@ export function EventDetailPanel({
   const [editDescription, setEditDescription] = useState(
     event?.description || "",
   );
+  const titleBase = useEventAtEditStart(event, isEditingTitle ? "title" : null);
+  const descriptionBase = useEventAtEditStart(
+    event,
+    isEditingDescription ? "description" : null,
+  );
   const titleInputRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -158,7 +162,7 @@ export function EventDetailPanel({
   const onCloseRef = useRef(onClose);
   isEditingTitleRef.current = isEditingTitle;
   onCloseRef.current = onClose;
-  const updateEvent = useUpdateEvent();
+  const updateEvent = useEventSave();
   const [selectedAccountEmail, setSelectedAccountEmail] = useState(
     event?.accountEmail,
   );
@@ -295,25 +299,28 @@ export function EventDetailPanel({
           return;
         }
         updateEvent.mutate(
-          withCalendarEventSourceIdentity(
-            {
-              id: event.id,
-              accountEmail: event.accountEmail,
-              ...updates,
-              ...guestNotification,
-            },
-            event,
-          ),
+          descriptionBase ?? event,
           {
-            onError: () => {
+            ...updates,
+            ...guestNotification,
+          },
+          {
+            onError: (error) => {
               lastSavedDescriptionRef.current = prev;
+              reportWriteFailure(error);
             },
           },
         );
       })();
     }
     setIsEditingDescription(false);
-  }, [editDescription, event, promptGuestNotification, updateEvent]);
+  }, [
+    editDescription,
+    event,
+    descriptionBase,
+    promptGuestNotification,
+    updateEvent,
+  ]);
 
   const handleUnpin = () => {
     setEventDetailSidebar(false);
@@ -342,20 +349,16 @@ export function EventDetailPanel({
           return;
         }
         updateEvent.mutate(
-          withCalendarEventSourceIdentity(
-            {
-              id: event.id,
-              accountEmail: event.accountEmail,
-              targetAccountEmail,
-              ...guestNotification,
-            },
-            event,
-          ),
+          event,
+          {
+            targetAccountEmail,
+            ...guestNotification,
+          },
           {
             onSuccess: () => toast.success(t("eventForm.eventUpdated")),
-            onError: () => {
+            onError: (error) => {
               setSelectedAccountEmail(event.accountEmail);
-              toast.error(t("eventForm.updateFailed"));
+              reportWriteFailure(error, { label: t("eventForm.updateFailed") });
             },
           },
         );
@@ -375,18 +378,17 @@ export function EventDetailPanel({
       });
       if (!guestNotification) return;
       updateEvent.mutate(
-        withCalendarEventSourceIdentity(
-          {
-            id: event.id,
-            accountEmail: event.accountEmail,
-            ...updates,
-            ...guestNotification,
-          },
-          event,
-        ),
+        event,
+        {
+          ...updates,
+          ...guestNotification,
+        },
         {
           onSuccess: () => toast(t("eventForm.googleMeetAdded")),
-          onError: () => toast.error(t("eventForm.googleMeetAddFailed")),
+          onError: (error) =>
+            reportWriteFailure(error, {
+              label: t("eventForm.googleMeetAddFailed"),
+            }),
         },
       );
     })();
@@ -406,17 +408,14 @@ export function EventDetailPanel({
       });
       if (!guestNotification) return;
       updateEvent.mutate(
-        withCalendarEventSourceIdentity(
-          {
-            id: event.id,
-            accountEmail: event.accountEmail,
-            ...updates,
-            ...guestNotification,
-          },
-          event,
-        ),
+        event,
         {
-          onError: () => toast.error(t("eventForm.updateFailed")),
+          ...updates,
+          ...guestNotification,
+        },
+        {
+          onError: (error) =>
+            reportWriteFailure(error, { label: t("eventForm.updateFailed") }),
         },
       );
     })();
@@ -430,14 +429,11 @@ export function EventDetailPanel({
       if (!existing.some((attendee) => attendee.email.toLowerCase() === key)) {
         return;
       }
-      const attendees = existing.map((attendee) =>
-        attendee.email.toLowerCase() === key
-          ? {
-              ...attendee,
-              optional: optional ? true : undefined,
-            }
-          : attendee,
-      );
+      const attendees = existing.map((attendee) => {
+        if (attendee.email.toLowerCase() !== key) return attendee;
+        const { optional: _optional, ...rest } = attendee;
+        return optional ? { ...rest, optional: true } : rest;
+      });
       void (async () => {
         const updates = { attendees };
         const guestNotification = await promptGuestNotification({
@@ -447,15 +443,12 @@ export function EventDetailPanel({
         });
         if (!guestNotification) return;
         updateEvent.mutate(
-          withCalendarEventSourceIdentity(
-            {
-              id: event.id,
-              accountEmail: event.accountEmail,
-              ...updates,
-              ...guestNotification,
-            },
-            event,
-          ),
+          event,
+          {
+            ...updates,
+            ...guestNotification,
+          },
+          { onError: (error) => reportWriteFailure(error) },
         );
       })();
     },
@@ -465,15 +458,12 @@ export function EventDetailPanel({
   const handleSaveWorkingLocation = useCallback(
     (selection: WorkingLocationSelection) => {
       if (!event) return;
-      updateEvent.mutate(
-        withCalendarEventSourceIdentity(
-          buildWorkingLocationUpdate(event, selection),
-          event,
-        ),
-        {
-          onError: () => toast.error(t("calendarView.failedUpdateEvent")),
-        },
-      );
+      updateEvent.mutate(event, buildWorkingLocationUpdate(event, selection), {
+        onError: (error) =>
+          reportWriteFailure(error, {
+            label: t("calendarView.failedUpdateEvent"),
+          }),
+      });
     },
     [event, t, updateEvent],
   );
@@ -561,7 +551,7 @@ export function EventDetailPanel({
                           trimmed &&
                           trimmed !== getEditableEventTitle(event)
                         ) {
-                          onTitleSave?.(event, trimmed);
+                          onTitleSave?.(titleBase ?? event, trimmed);
                         }
                         setIsEditingTitle(false);
                       } else if (e.key === "Escape") {
@@ -573,7 +563,7 @@ export function EventDetailPanel({
                     onBlur={() => {
                       const trimmed = editingTitle.trim();
                       if (trimmed && trimmed !== getEditableEventTitle(event)) {
-                        onTitleSave?.(event, trimmed);
+                        onTitleSave?.(titleBase ?? event, trimmed);
                       }
                       setIsEditingTitle(false);
                     }}

@@ -23,15 +23,18 @@ import {
   clampZoom,
   shouldDeferOverviewZoomCommand,
 } from "@/pages/design-editor/overview-camera";
+import {
+  canRotateInteractDevice,
+  isInteractFormat,
+  rotateInteractDevice,
+  type InteractFormat,
+} from "@/pages/design-editor/responsive-interact";
 import { findDesignFileByScreenTarget } from "@/pages/design-editor/screen-command-utils";
 import {
-  commandRequestsAnnotate,
   getDesignToolActivationState,
   isSingleScreenAnnotationTool,
   normalizeDesignLeftPanel,
   normalizeDesignTool,
-  resolveAvailableTool,
-  type AnnotateLabStatus,
 } from "@/pages/design-editor/tool-state";
 import type {
   DesignFile,
@@ -41,7 +44,6 @@ import type {
 } from "@/pages/design-editor/types";
 
 export interface ApplyDesignEditorCommandArgs {
-  annotateLab: AnnotateLabStatus;
   canEditDesign: boolean;
   canvasFrameGeometryById: CanvasFrameGeometryById;
   files: DesignFile[];
@@ -50,12 +52,12 @@ export interface ApplyDesignEditorCommandArgs {
   setActiveFileId: Dispatch<SetStateAction<string | null>>;
   setActiveLeftPanel: Dispatch<SetStateAction<DesignLeftPanel | null>>;
   setActiveTool: Dispatch<SetStateAction<DesignTool>>;
-  setDrawMode: Dispatch<SetStateAction<boolean>>;
   setInteractDeviceName: Dispatch<SetStateAction<string>>;
   setInteractDeviceSize: Dispatch<
     SetStateAction<{ width: number; height: number }>
   >;
   setInteractTheme: Dispatch<SetStateAction<InteractThemeMode>>;
+  setInteractFormat?: Dispatch<SetStateAction<InteractFormat>>;
   setMode: Dispatch<SetStateAction<EditorMode>>;
   setPinMode: Dispatch<SetStateAction<boolean>>;
   setOverviewSelectedScreenIds: Dispatch<SetStateAction<string[]>>;
@@ -83,7 +85,6 @@ export interface ApplyDesignEditorCommandArgs {
 
 export function runApplyDesignEditorCommand(
   {
-    annotateLab,
     canEditDesign,
     canvasFrameGeometryById,
     files,
@@ -92,10 +93,10 @@ export function runApplyDesignEditorCommand(
     setActiveFileId,
     setActiveLeftPanel,
     setActiveTool,
-    setDrawMode,
     setInteractDeviceName,
     setInteractDeviceSize,
     setInteractTheme,
+    setInteractFormat,
     setMode,
     setOverviewSelectedScreenIds,
     setPinMode,
@@ -140,17 +141,11 @@ export function runApplyDesignEditorCommand(
         : typeof commandRecord.layerId === "string"
           ? commandRecord.layerId
           : null;
-  const targetFile = findDesignFileByScreenTarget(files, target);
+  const targetFile = findDesignFileByScreenTarget(overviewScreens, target);
   if (target && !targetFile) return false;
-  // A restored URL or agent request for Annotate/Draw waits for the Labs answer
-  // rather than being downgraded while the lab is still unknown.
-  if (annotateLab === "loading" && commandRequestsAnnotate(command)) {
-    return false;
-  }
-
   const editorView =
     requestedEditorView === "single"
-      ? targetFile && !commandRequestsAnnotate(command)
+      ? targetFile
         ? "single"
         : "overview"
       : targetFile
@@ -182,15 +177,11 @@ export function runApplyDesignEditorCommand(
       : commandTool;
   const applyCommandTool = (fallback: DesignTool) => {
     if (!canEditDesign) return;
-    const nextTool = resolveAvailableTool(
-      effectiveCommandTool ?? fallback,
-      annotateLab,
-    );
+    const nextTool = effectiveCommandTool ?? fallback;
     const activation = getDesignToolActivationState(nextTool);
     setActiveTool(nextTool);
     if (nextTool === "comment") setActiveLeftPanel("threads");
     setMode(activation.mode);
-    setDrawMode(activation.drawMode);
     setPinMode(activation.pinMode);
   };
 
@@ -216,9 +207,8 @@ export function runApplyDesignEditorCommand(
       hasZoomCommand: commandZoom !== null,
       targetView,
       filesLoaded:
-        files.length > 0 &&
-        (targetView !== "overview" ||
-          (overviewDataReady && overviewScreens.length > 0)),
+        overviewScreens.length > 0 &&
+        (targetView !== "overview" || overviewDataReady),
     })
   ) {
     return false;
@@ -242,7 +232,6 @@ export function runApplyDesignEditorCommand(
       });
     }
     setMode("edit");
-    setDrawMode(false);
     setPinMode(false);
     applyCommandTool("move");
     setViewMode("overview");
@@ -304,7 +293,6 @@ export function runApplyDesignEditorCommand(
   } else if (editorView === "single") {
     viewModeRef.current = "single";
     setMode("edit");
-    setDrawMode(false);
     setPinMode(false);
     setSelectedElement(null);
     applyCommandTool("move");
@@ -329,12 +317,21 @@ export function runApplyDesignEditorCommand(
 
   // An explicit device wins over the one derived from the screen above.
   if (requestedInteractDevice) {
-    setInteractDeviceName(requestedInteractDevice.name);
-    setInteractDeviceSize({
-      width: requestedInteractDevice.width,
-      height: requestedInteractDevice.height,
-    });
+    const landscape =
+      commandRecord.interactOrientation === "landscape" &&
+      canRotateInteractDevice(requestedInteractDevice.category);
+    const device = landscape
+      ? rotateInteractDevice(requestedInteractDevice)
+      : requestedInteractDevice;
+    setInteractDeviceName(device.name);
+    setInteractDeviceSize({ width: device.width, height: device.height });
   }
+  const requestedInteractFormat = isInteractFormat(commandRecord.interactFormat)
+    ? commandRecord.interactFormat
+    : requestedInteractDevice
+      ? "fixed"
+      : null;
+  if (requestedInteractFormat) setInteractFormat?.(requestedInteractFormat);
 
   return true;
 }

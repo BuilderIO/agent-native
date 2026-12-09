@@ -2,6 +2,7 @@ import {
   buildDynamicAgentSuggestions,
   type AgentDynamicSuggestionContext,
 } from "@agent-native/core/client/agent-chat";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   buildCodeLayerProjection,
   cachedCodeLayerNodeById,
@@ -11,7 +12,6 @@ import {
   type CodeLayerTreeNode,
 } from "@shared/code-layer";
 import { useState, useCallback, useRef, useMemo } from "react";
-import { toast } from "sonner";
 
 import {
   type LayersPanelFile,
@@ -41,6 +41,7 @@ import {
   nextRecentLayerModelFileIds,
   screenBodyHasElements,
 } from "../derive/layer-model-coverage";
+import { reuseUnchangedOverviewScreens } from "../derive/overview-screens";
 import { NO_SELECTORS } from "../design-editor-shared";
 import { withMeasuredGeometry } from "../editor-helpers";
 import { layerStateIdsForScreen } from "../layer-state-scope";
@@ -107,6 +108,7 @@ export function useEditorLayerModels({
   } = editorHistory;
   const {
     files,
+    overviewFiles,
     codeLayerSourceForScreen,
     runtimeLayerSnapshotsById,
     designSourceType,
@@ -178,8 +180,10 @@ export function useEditorLayerModels({
             hiddenLayerIds,
             routeSelectionFileId:
               initialRouteSelectionId && initialRouteScreenTarget
-                ? findDesignFileByScreenTarget(files, initialRouteScreenTarget)
-                    ?.id
+                ? findDesignFileByScreenTarget(
+                    overviewFiles,
+                    initialRouteScreenTarget,
+                  )?.id
                 : undefined,
             selectedLayerIds: [
               ...selectedLayerIdsState,
@@ -347,13 +351,17 @@ export function useEditorLayerModels({
           );
           return activeStoredNodeIds.has(layerId);
         };
+        // A screen id names no layer, loaded or not: selecting a screen whose
+        // source has not loaded would otherwise build every loaded model.
+        const isScreenId = (id: string) =>
+          liveFileIds.has(id) || overviewScreenById.has(id);
         return [
           ...(demand?.selectedLayerIds ?? []),
           pendingOverviewLayerSelectionRef.current,
         ].some(
           (layerId) =>
             layerId &&
-            !liveFileIds.has(layerId) &&
+            !isScreenId(layerId) &&
             !built.some((model) => model.nodeById.has(layerId)) &&
             !ownedByActiveFile(layerId),
         );
@@ -428,7 +436,7 @@ export function useEditorLayerModels({
   const resolvedInitialRouteSelectionId = useMemo(() => {
     if (!initialRouteSelectionId) return null;
     const targetFile = initialRouteScreenTarget
-      ? findDesignFileByScreenTarget(files, initialRouteScreenTarget)
+      ? findDesignFileByScreenTarget(overviewFiles, initialRouteScreenTarget)
       : null;
     if (initialRouteScreenTarget && !targetFile) return null;
     const directOwner = codeLayerOwnerByNodeId.get(initialRouteSelectionId);
@@ -480,11 +488,13 @@ export function useEditorLayerModels({
     capturedTargets,
     interactionState,
   ) => {
-    const scope = capturedTargets[0];
     const failClosed = () => {
-      toast.error(t("designEditor.patchProof.selectorMissing"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.patchProof.selectorMissing"),
+      });
     };
-    if (!scope || capturedTargets.length === 0) {
+    if (capturedTargets.length === 0) {
       failClosed();
       return;
     }
@@ -497,9 +507,7 @@ export function useEditorLayerModels({
         !captured.fileId ||
         !captured.layerId ||
         identity?.screenId !== captured.fileId ||
-        identity.nodeId !== captured.layerId ||
-        captured.upperBoundPx !== scope.upperBoundPx ||
-        captured.lowerBoundPx !== scope.lowerBoundPx
+        identity.nodeId !== captured.layerId
       ) {
         failClosed();
         return;
@@ -544,10 +552,6 @@ export function useEditorLayerModels({
       {
         capturedTargetIds: resolvedTargets.map((target) => target.layerId),
         interactionState,
-        scope: {
-          upperBoundPx: scope.upperBoundPx,
-          lowerBoundPx: scope.lowerBoundPx,
-        },
       },
     );
     if (!applied) failClosed();
@@ -650,14 +654,14 @@ export function useEditorLayerModels({
   );
   const canonicalVisualFiles = useMemo(() => {
     const visualFileById = new Map(
-      files
+      overviewFiles
         .filter((file) => visualScreenFileIds.has(file.id))
         .map((file) => [file.id, file] as const),
     );
     return canonicalOverviewScreenIds
       .map((screenId) => visualFileById.get(screenId))
       .filter((file): file is (typeof files)[number] => Boolean(file));
-  }, [canonicalOverviewScreenIds, files, visualScreenFileIds]);
+  }, [canonicalOverviewScreenIds, overviewFiles, visualScreenFileIds]);
   const layerPanelFiles = useMemo<LayersPanelFile[]>(
     () =>
       canonicalVisualFiles.map((file) => ({
@@ -674,8 +678,10 @@ export function useEditorLayerModels({
       })),
     [canonicalVisualFiles, hiddenLayerIds, lockedLayerIds],
   );
-  const overviewLayerPanelFiles = useMemo<LayersPanelFile[]>(
-    () =>
+  const overviewLayerPanelFilesRef = useRef<LayersPanelFile[]>([]);
+  const overviewLayerPanelFiles = useMemo<LayersPanelFile[]>(() => {
+    const next = reuseUnchangedOverviewScreens(
+      overviewLayerPanelFilesRef.current,
       canonicalVisualFiles.map((file) => {
         const model = codeLayerModelByFileId.get(file.id);
         return {
@@ -689,21 +695,26 @@ export function useEditorLayerModels({
           lockable: true,
           hideable: true,
           renamable: true,
-          childrenPending: !model && screenBodyHasElements(file.content ?? ""),
+          childrenPending:
+            (file.sourceState !== undefined && file.sourceState !== "ready") ||
+            (!model && screenBodyHasElements(file.content)),
           layers: cachedCodeLayerTreeToPanelNodes(
             model?.tree ?? [],
             layerStateIdsForScreen(lockedLayerIds, file.id),
             layerStateIdsForScreen(hiddenLayerIds, file.id),
+            file.id,
           ),
         };
       }),
-    [
-      canonicalVisualFiles,
-      codeLayerModelByFileId,
-      hiddenLayerIds,
-      lockedLayerIds,
-    ],
-  );
+    );
+    overviewLayerPanelFilesRef.current = next;
+    return next;
+  }, [
+    canonicalVisualFiles,
+    codeLayerModelByFileId,
+    hiddenLayerIds,
+    lockedLayerIds,
+  ]);
 
   const boardElements = useMemo<LayersPanelNode[] | undefined>(() => {
     if (!boardFileId) return undefined;
@@ -713,6 +724,7 @@ export function useEditorLayerModels({
       model.tree,
       layerStateIdsForScreen(lockedLayerIds, boardFileId),
       layerStateIdsForScreen(hiddenLayerIds, boardFileId),
+      boardFileId,
     );
     return nodes.length > 0 ? nodes : undefined;
   }, [boardFileId, codeLayerModelByFileId, lockedLayerIds, hiddenLayerIds]);
@@ -753,6 +765,7 @@ export function useEditorLayerModels({
       activeFile?.id
         ? layerStateIdsForScreen(hiddenLayerIds, activeFile.id)
         : new Set(),
+      activeFile?.id,
     );
   }, [
     activeCodeLayerTree,
@@ -783,7 +796,7 @@ export function useEditorLayerModels({
           ? activeNodeById.has(layerId)
           : activeCodeLayerProjection.nodes.some((node) => node.id === layerId);
     const extraValidIds = new Set<string>();
-    const fileIds = new Set(files.map((file) => file.id));
+    const fileIds = new Set(overviewFiles.map((file) => file.id));
     const pendingOverviewScreenId = pendingOverviewScreenSelectionRef.current;
     const pendingOverviewLayerId = pendingOverviewLayerSelectionRef.current;
     if (pendingOverviewScreenId) {
@@ -828,7 +841,7 @@ export function useEditorLayerModels({
     codeLayerModelByFileId,
     codeLayerModelsByFile,
     createdOverviewLayerSelection,
-    files,
+    overviewFiles,
     overviewSelectedScreenIds,
     selectedElementLayerId,
     selectedLayerIdsState,

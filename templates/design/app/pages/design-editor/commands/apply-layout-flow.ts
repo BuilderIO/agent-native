@@ -1,5 +1,5 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { applyVisualEdit, type CodeLayerSource } from "@shared/code-layer";
-import { toast } from "sonner";
 
 import { trace } from "@/components/design/design-trace";
 import type {
@@ -45,10 +45,14 @@ export function runApplyLayoutFlow(
   let failed = 0;
   const fail = (message: string | undefined) => {
     failed += 1;
-    toast.error(
-      codeLayerPatchMessage(message, t("designEditor.toasts.layerMoveFailed")),
-      { duration: 4000 },
-    );
+    toast.add({
+      type: "error",
+      title: codeLayerPatchMessage(
+        message,
+        t("designEditor.toasts.layerMoveFailed"),
+      ),
+      timeout: 4000,
+    });
   };
   for (const nodeId of appliesFlow ? nodeIds : []) {
     const patch = applyVisualEdit(

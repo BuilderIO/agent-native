@@ -39,6 +39,7 @@ export function ReviewCommentMenu({
   className,
 }: ReviewCommentMenuProps) {
   const editChosenRef = useRef(false);
+  const deleteChosenRef = useRef(false);
   if (!onEdit && !onDelete) return null;
   return (
     <DropdownMenu>
@@ -61,11 +62,15 @@ export function ReviewCommentMenu({
       <DropdownMenuContent
         data-review-popover=""
         align="end"
-        className="w-max min-w-[160px] p-1"
+        className="w-max min-w-[160px]"
         onCloseAutoFocus={(event) => {
           // Edit puts focus in its composer; leave it there.
           if (editChosenRef.current) event.preventDefault();
           editChosenRef.current = false;
+          if (!deleteChosenRef.current) return;
+          deleteChosenRef.current = false;
+          event.preventDefault();
+          onDelete?.();
         }}
       >
         {onEdit ? (
@@ -79,16 +84,16 @@ export function ReviewCommentMenu({
             {editLabel}
           </DropdownMenuItem>
         ) : null}
-        {onEdit && onDelete ? (
-          <DropdownMenuSeparator className="-mx-1 my-1" />
-        ) : null}
+        {onEdit && onDelete ? <DropdownMenuSeparator /> : null}
         {onDelete ? (
           <DropdownMenuItem
             className={cn(
               ITEM_CLASS,
               "text-destructive focus:text-destructive",
             )}
-            onSelect={onDelete}
+            onSelect={() => {
+              deleteChosenRef.current = true;
+            }}
           >
             {deleteLabel}
           </DropdownMenuItem>

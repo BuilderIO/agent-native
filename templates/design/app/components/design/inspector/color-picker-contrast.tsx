@@ -1,4 +1,14 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Menu,
+  MenuItem,
+  MenuPopup,
+  MenuSeparator,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import type { TextBackground } from "@shared/text-background";
 import {
   formatContrastRatio,
@@ -11,16 +21,6 @@ import {
   IconContrast,
 } from "@tabler/icons-react";
 import { useEffect, useId, useRef, useState } from "react";
-
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
 
 import type {
   ContrastMap,
@@ -126,61 +126,59 @@ export function ContrastBar({
   const ready = reading.kind === "ready" ? reading : null;
   const backgroundHex = ready ? rgbToHex(ready.background) : null;
   return (
-    <div className="flex h-6 items-center justify-between gap-2 px-3 mt-3">
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <button
-            type="button"
-            disabled={disabled}
-            title={
-              ready && backgroundHex
-                ? t("editPanel.colorPicker.contrastPair", {
-                    foreground,
-                    background: backgroundHex,
-                  })
-                : reading.kind === "unavailable"
-                  ? t(UNAVAILABLE_COPY[reading.reason])
-                  : undefined
-            }
-            aria-label={
-              ready
-                ? t("editPanel.colorPicker.contrastChipLabel", {
-                    ratio: formatContrastRatio(ready.ratio),
-                  })
-                : t("editPanel.colorPicker.contrast")
-            }
-            className={cn(
-              "flex h-6 min-w-0 cursor-pointer items-center gap-1 rounded-md px-1.5 !text-[11px] tabular-nums transition-colors",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              ready
-                ? "bg-primary/10 text-primary hover:bg-primary/15"
-                : "bg-[var(--design-editor-control-bg)] text-muted-foreground hover:text-foreground",
-              disabled && "pointer-events-none opacity-40",
-            )}
-          >
-            <IconContrast className="size-3.5 shrink-0" aria-hidden />
-            {reading.kind === "loading" ? (
-              <Skeleton className="h-3 w-12" />
-            ) : ready ? (
-              <span>{`${formatContrastRatio(ready.ratio)} : 1`}</span>
-            ) : (
-              <span className="truncate">
-                {t("editPanel.colorPicker.contrastUnavailable")}
-              </span>
-            )}
-          </button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="w-[232px]">
+    <div className="mt-3 flex items-center justify-between gap-2 px-3">
+      <Menu>
+        <MenuTrigger
+          render={
+            <Button
+              type="button"
+              size="sm"
+              variant={ready ? "soft" : "ghost"}
+              color={ready ? "accent" : "gray"}
+              disabled={disabled}
+              title={
+                ready && backgroundHex
+                  ? t("editPanel.colorPicker.contrastPair", {
+                      foreground,
+                      background: backgroundHex,
+                    })
+                  : reading.kind === "unavailable"
+                    ? t(UNAVAILABLE_COPY[reading.reason])
+                    : undefined
+              }
+              aria-label={
+                ready
+                  ? t("editPanel.colorPicker.contrastChipLabel", {
+                      ratio: formatContrastRatio(ready.ratio),
+                    })
+                  : t("editPanel.colorPicker.contrast")
+              }
+            />
+          }
+        >
+          <IconContrast aria-hidden />
+          {reading.kind === "loading" ? (
+            <Skeleton className="h-3 w-12" />
+          ) : ready ? (
+            <span>{`${formatContrastRatio(ready.ratio)} : 1`}</span>
+          ) : (
+            <span className="truncate">
+              {t("editPanel.colorPicker.contrastUnavailable")}
+            </span>
+          )}
+        </MenuTrigger>
+        <MenuPopup align="start">
           <ContrastMenuItems
             reading={reading}
             previewFix={previewFix}
             onFix={onFix}
             onAskAgent={onAskAgent}
           />
-        </DropdownMenuContent>
-      </DropdownMenu>
+        </MenuPopup>
+      </Menu>
       {ready ? (
-        <span
+        <Badge
+          color={ready.level ? "success" : "warning"}
           title={
             ready.level
               ? t("editPanel.colorPicker.contrastMeets", {
@@ -190,21 +188,15 @@ export function ContrastBar({
                   ratio: String(ready.targets.aa),
                 })
           }
-          className={cn(
-            "flex items-center gap-1 !text-[11px] font-medium",
-            ready.level
-              ? "text-emerald-600 dark:text-emerald-400"
-              : "text-amber-600 dark:text-amber-400",
-          )}
         >
           {ready.level ? (
-            <IconCheck className="size-3.5" aria-hidden />
+            <IconCheck aria-hidden />
           ) : (
-            <IconAlertTriangle className="size-3.5" aria-hidden />
+            <IconAlertTriangle aria-hidden />
           )}
           {/* WCAG's own names for the conformance levels. */}
           {ready.level ?? "AA"}
-        </span>
+        </Badge>
       ) : null}
     </div>
   );
@@ -252,20 +244,19 @@ function ContrastMenuItems({
   return (
     <>
       {levels.map((level) => (
-        <DropdownMenuItem
+        <MenuItem
           key={level.label}
           disabled={!level.enabled}
-          className="h-7 justify-between !text-[11px]"
-          onSelect={() => onFix(level.target)}
+          trailing={level.status}
+          onClick={() => onFix(level.target)}
         >
           {level.label}
-          <span className="text-muted-foreground">{level.status}</span>
-        </DropdownMenuItem>
+        </MenuItem>
       ))}
-      {levels.length > 0 ? <DropdownMenuSeparator /> : null}
-      <DropdownMenuItem className="h-7 !text-[11px]" onSelect={onAskAgent}>
+      {levels.length > 0 ? <MenuSeparator /> : null}
+      <MenuItem onClick={onAskAgent}>
         {t("editPanel.colorPicker.askAgentContrast")}
-      </DropdownMenuItem>
+      </MenuItem>
     </>
   );
 }
@@ -300,7 +291,7 @@ export function ContrastOverlay({ map }: { map: ContrastMap }) {
       aria-hidden
       viewBox={`0 0 ${SQUARE} ${SQUARE}`}
       preserveAspectRatio="none"
-      className="pointer-events-none absolute inset-0 size-full overflow-hidden rounded"
+      className="pointer-events-none absolute inset-0 size-full overflow-hidden rounded-control"
     >
       <defs>
         <pattern

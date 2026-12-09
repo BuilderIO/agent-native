@@ -93,12 +93,12 @@ Auth 是通过 auth 服务器插件中的 `autoMountAuth(app)` 自动配置的�
 一些标志对此进行了调整；完整详细信息位于 [Environment Variables](#environment-variables) 表中：
 
 - `AGENT_NATIVE_DISABLE_AUTO_DEV_ACCOUNT=1` — 使用本地开发中的普通注册页面而不是自动开发帐户。
-- `AUTH_DISABLED=true` — 完全跳过登录/注册，并以一个共享用户身份运行每个请求（仅限本地开发/预览/演示，切勿与真实用户一起进行生产）。
+- `AUTH_DISABLED=true` — 完全跳过登录/注册，并以一个共享用户身份运行每个请求。仅限在环回（`localhost`）服务器上进行本地开发；切勿在托管预览、演示或生产环境中设置。
 - `AUTH_MODE=local` — 仅影响 CLI/代理身份（开发用户 `pnpm action` 运行时的身份）；它**不是**浏览器登录绕过。
 
 <Callout id="doc-block-18jli2j" tone="warning">
 
-`AUTH_DISABLED=true` runs **every request as one shared user**. Use it only for local dev, previews, or demos — never in production with real users, where it would expose all data to anyone.
+`AUTH_DISABLED=true` 会让**每个请求都以同一个共享用户身份登录**，因此任何能访问该服务器的人都拥有完全访问权限。仅在环回（`localhost`）服务器上进行本地开发时使用。托管预览、演示和生产环境需要真正的登录；对于 QA 预览，`AUTH_SKIP_EMAIL_VERIFICATION=1` 可以免去等待邮件，而无需关闭身份验证。
 
 </Callout>
 
@@ -462,7 +462,7 @@ const state = encodeOAuthState({
 | `BETTER_AUTH_SECRET`                    | 更好的身份验证签名密钥（如果未设置，则自动生成）                                                             |
 | `AUTH_SKIP_EMAIL_VERIFICATION`          | 在 QA/预览环境中设置为 `1`，让电子邮件/密码注册无需验证即可继续进行；默认情况下跳过本地开发/测试             |
 | `AUTH_REQUIRE_EMAIL_VERIFICATION`       | 设置为 `0` 或 `1` 可为任何环境（包括生产环境）声明密码注册的验证策略；优先于 `AUTH_SKIP_EMAIL_VERIFICATION`  |
-| `AUTH_DISABLED`                         | 设置为`true`或`1`跳过登录/注册；所有请求都作为一个共享用户运行（仅限本地开发/预览 - 不适用于真实用户的生产） |
+| `AUTH_DISABLED`                         | 设置为`true`或`1`跳过登录/注册；所有请求都作为一个共享用户运行（仅限 localhost 本地开发 - 不适用于托管环境） |
 | `AGENT_NATIVE_DISABLE_AUTO_DEV_ACCOUNT` | 设置为 `1` 以在新的开发数据库上禁用本地主机自动登录                                                          |
 | `AUTH_MODE`                             | `local` 仅解析 CLI/代理身份（开发用户 `pnpm action` 作为其运行）；绝不绕过浏览器登录                         |
 | `COOKIE_DOMAIN`                         | 选择跨同一数据库子域共享会话 Cookie（请参阅 [Cookie Realms](#cookie-realms)）                                |
@@ -484,6 +484,20 @@ User-Agent 中的 Canary 标记仅是可用性提示，不是远程证明；身�
 每个 Desktop 版本都可以在设备偏好 `desktopSsoEnabled` 为 true（默认值）时初始化代理；显式持久化的 `false` 仍表示用户选择退出。Dispatch 的 `desktop.workspace-sso` 标志也必须启用。Canary 用户代理标记不再控制代理初始化，只用于标识更新渠道。
 Canary 不会拦截匿名用户进入应用登录页的导航。用户必须在 Desktop 设置中为当前活动的已注册应用明确选择工作区登录；普通应用登录仍是默认路径。
 普通浏览器继续使用逐应用登录。自托管应用仅在使用剩余的显式 Desktop 或服务端联邦路径时需要 `AGENT_NATIVE_IDENTITY_HUB_URL`。
+
+## 自定义登录页面
+
+Chat 模板在 `server/plugins/auth.ts` 中设置 `marketing: false`。提供 marketing 对象可启用面板，移动端显示在表单下方。`AuthMarketingProps` 描述渲染后的页面属性，插件接受下方的 `marketing` 字段。`authHeadHtml` 将应用编写的可信 HTML 添加到内置样式之后。不要传入用户输入。
+
+```ts filename="server/plugins/auth.ts"
+import { createToolkitAuthPlugin } from "@agent-native/toolkit/app/auth/server";
+
+export default createToolkitAuthPlugin({
+  rootAuth: true,
+  marketing: { appName: "My app", tagline: "Make work easier" },
+  authHeadHtml: "<style>.auth-root { font-family: sans-serif; }</style>",
+});
+```
 
 ## 管理式部署与邀请
 

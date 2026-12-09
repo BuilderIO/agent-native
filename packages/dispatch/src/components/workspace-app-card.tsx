@@ -6,6 +6,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import { useOrgRole } from "@agent-native/core/client/org";
 import { parseAgentProfileMetadata } from "@agent-native/core/shared";
 import { APP_ACTION_MENU_CONTENT_CLASS } from "@agent-native/toolkit/app/chat/chat-first/app-open-actions";
+import { AppStageBadge } from "@agent-native/toolkit/app/shared";
 import { ShareButton } from "@agent-native/toolkit/app/sharing";
 import {
   IconChevronDown,
@@ -178,38 +179,28 @@ export function WorkspaceAppCard({
   }, [app.description, app.name, app.whenToUse, editOpen]);
 
   const archive = useActionMutation("archive-workspace-app", {
-    onError: (err) =>
-      toast.error(`Could not hide ${app.name}: ${stringifyError(err)}`),
+    onSuccess: () => toast.success(`Hid ${app.name} from the Apps list`),
+    errorLabel: `Could not hide ${app.name}`,
   });
   const unarchive = useActionMutation("unarchive-workspace-app", {
-    onError: (err) =>
-      toast.error(`Could not restore ${app.name}: ${stringifyError(err)}`),
+    onSuccess: () => toast.success(`Restored ${app.name} to the Apps list`),
+    errorLabel: `Could not restore ${app.name}`,
   });
   const removePending = useActionMutation("remove-pending-workspace-app", {
-    onError: (err) =>
-      toast.error(`Could not remove ${app.name}: ${stringifyError(err)}`),
+    onSuccess: () => toast.success(`Removed pending ${app.name}`),
+    errorLabel: `Could not remove ${app.name}`,
   });
   const updateMetadata = useActionMutation("update-workspace-app-metadata", {
     onSuccess: () => {
       toast.success(`Updated ${draftName.trim() || app.name}`);
       setEditOpen(false);
     },
-    onError: (err) =>
-      toast.error(`Could not update ${app.name}: ${stringifyError(err)}`),
+    errorLabel: `Could not update ${app.name}`,
   });
 
-  const handleArchive = () => {
-    archive.mutate({ appId: app.id });
-    toast.success(`Hid ${app.name} from the Apps list`);
-  };
-  const handleUnarchive = () => {
-    unarchive.mutate({ appId: app.id });
-    toast.success(`Restored ${app.name} to the Apps list`);
-  };
-  const handleRemovePending = () => {
-    removePending.mutate({ appId: app.id });
-    toast.success(`Removed pending ${app.name}`);
-  };
+  const handleArchive = () => archive.mutate({ appId: app.id });
+  const handleUnarchive = () => unarchive.mutate({ appId: app.id });
+  const handleRemovePending = () => removePending.mutate({ appId: app.id });
   const handleMetadataSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const name = draftName.trim();
@@ -258,11 +249,14 @@ export function WorkspaceAppCard({
           className,
         )}
       >
-        <AppIcon id={app.id} name={app.name} size="sm" />
+        <AppIcon id={app.id} name={app.name} icon={app.icon} size="sm" />
         <div className="min-w-0 flex-1">
-          <h3 className="truncate text-sm font-semibold text-foreground">
-            {app.name}
-          </h3>
+          <div className="flex min-w-0 items-center gap-1.5">
+            <h3 className="truncate text-sm font-semibold text-foreground">
+              {app.name}
+            </h3>
+            <AppStageBadge appId={app.id} />
+          </div>
           {app.description || isPending ? (
             <p className="mt-0.5 truncate text-xs text-muted-foreground">
               {app.description || pendingLabel}
@@ -870,9 +864,4 @@ function AppResourcesDialog({
       </DialogContent>
     </Dialog>
   );
-}
-
-function stringifyError(err: unknown): string {
-  if (err instanceof Error) return err.message;
-  return String(err);
 }

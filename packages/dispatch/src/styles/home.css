@@ -1,0 +1,568 @@
+/* Dispatch MVP home screen, composer chrome and app pane. Imported by dispatch.css. */
+
+/* ---- Composer (home hero and the chat dock) ---- */
+
+.dispatch-chat-panel {
+  --agentkit-composer-radius: 14px;
+  --agentkit-composer-inset: 14px;
+  --agentkit-composer-font-size: 14px;
+  --agentkit-composer-line-height: 24px;
+  --agentkit-composer-editor-min-height: 44px;
+  --agentkit-composer-editor-max-height: 200px;
+  --agentkit-composer-editor-padding-top: 12px;
+  --agentkit-composer-toolbar-padding-top: 4px;
+  --agentkit-composer-toolbar-padding-bottom: 10px;
+  --agentkit-composer-toolbar-control-size: 28px;
+  --agentkit-composer-toolbar-control-gap: 2px;
+  --agentkit-composer-primary-control-size: 28px;
+  --agentkit-composer-primary-icon-size: 14px;
+  --agentkit-composer-control-radius: 7px;
+  --dispatch-composer-ring: hsl(var(--input));
+  --dispatch-composer-focus-ring: color-mix(
+    in srgb,
+    hsl(var(--foreground)) 16%,
+    hsl(var(--card))
+  );
+}
+
+.dispatch-chat-panel .agent-composer-root {
+  min-height: 0;
+  border: 0;
+  border-radius: 14px;
+  background: hsl(var(--card));
+  box-shadow:
+    inset 0 0 0 1px var(--dispatch-composer-ring),
+    0 1px 2px color-mix(in srgb, black 30%, transparent);
+  transition: box-shadow 0.12s ease;
+}
+
+.dispatch-chat-panel .agent-composer-root:focus-within {
+  box-shadow:
+    inset 0 0 0 1px var(--dispatch-composer-focus-ring),
+    0 1px 2px color-mix(in srgb, black 30%, transparent);
+}
+
+.dispatch-chat-panel
+  .agent-composer-prosemirror
+  > p.is-editor-empty:first-child::before {
+  color: hsl(var(--dispatch-faint));
+}
+
+.dispatch-chat-panel .agent-composer-toolbar {
+  padding-inline: 10px;
+}
+
+.dispatch-chat-panel .agent-composer-toolbar svg.tabler-icon {
+  stroke-width: 1.25;
+}
+
+.dispatch-chat-panel [data-agent-composer-slot="plus-button"],
+.dispatch-chat-panel [data-agent-composer-slot="voice-button"],
+.dispatch-chat-panel [data-agent-composer-slot="attach-button"] {
+  color: hsl(var(--dispatch-icon));
+}
+
+.dispatch-chat-panel [data-agent-composer-slot="model-button"] {
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Send: grey while empty, accent once there is something to send, and the
+   foreground square while a run can be stopped. */
+.dispatch-chat-panel .agent-composer-send-button {
+  border-radius: 9999px;
+  margin-inline-start: 4px;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  opacity: 1;
+}
+
+.dispatch-chat-panel .agent-composer-send-button:disabled {
+  background: hsl(var(--muted-foreground));
+  color: hsl(var(--background));
+  opacity: 0.64;
+}
+
+.dispatch-chat-panel [data-agent-composer-slot="stop-button"] {
+  border-radius: 9999px;
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+
+/* ---- Home hero ---- */
+
+.dispatch-chat-intro {
+  display: grid;
+  width: 100%;
+  max-width: 800px;
+  gap: 0.5rem;
+  margin: 0 auto 22px;
+  text-align: center;
+}
+
+.dispatch-chat-intro h1 {
+  margin: 0;
+  color: hsl(var(--foreground));
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.dispatch-chat-intro p {
+  margin: 0;
+  color: hsl(var(--muted-foreground));
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.dispatch-chat-panel
+  .agentkit-chat[data-empty="true"][data-empty-composer-placement="center"] {
+  justify-content: flex-start;
+  padding: 12vh 32px 40px;
+  overflow-y: auto;
+}
+
+.dispatch-chat-panel
+  .agentkit-chat[data-empty="true"][data-empty-composer-placement="center"]
+  .agentkit-transcript {
+  display: none;
+}
+
+.dispatch-chat-panel
+  .agentkit-chat[data-empty="true"][data-empty-composer-placement="center"]
+  .agent-composer-area {
+  width: 100%;
+  max-width: 800px;
+  padding: 0;
+}
+
+/* The chat dock under a conversation. */
+.dispatch-chat-panel
+  .agentkit-chat:not([data-empty-composer-placement="center"])
+  .agent-composer-area {
+  max-width: 728px;
+}
+
+/* The Connect AI card tucks behind the composer like a tab, so it must stay
+   narrower than the composer column it sits on. */
+.dispatch-chat-panel {
+  --dispatch-composer-column: 728px;
+}
+
+.dispatch-chat-panel
+  .agentkit-chat[data-empty="true"][data-empty-composer-placement="center"] {
+  --dispatch-composer-column: 800px;
+}
+
+.dispatch-chat-panel .agentkit-composer-stack {
+  inline-size: min(100%, var(--dispatch-composer-column));
+  max-inline-size: var(--dispatch-composer-column);
+}
+
+.dispatch-chat-panel .agent-builder-setup-card--attached {
+  inline-size: calc(
+    min(100%, var(--dispatch-composer-column)) - 2 *
+      var(--agentkit-composer-inset)
+  );
+  max-inline-size: calc(
+    var(--dispatch-composer-column) - 2 * var(--agentkit-composer-inset)
+  );
+}
+
+.dispatch-chat-panel
+  .agent-builder-setup-card--attached
+  .agent-builder-setup-card__panel {
+  border: 0;
+  border-radius: 14px 14px 0 0;
+  background: hsl(var(--card));
+  box-shadow: inset 0 0 0 1px var(--dispatch-composer-ring);
+}
+
+/* ---- Home app grid ---- */
+
+.dispatch-home-apps {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+  text-align: start;
+}
+
+.dispatch-home-apps__heading {
+  margin: 40px 0 2px 8px;
+  color: hsl(var(--foreground));
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+.dispatch-home-apps__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 20px;
+  margin: 16px 0 4px 8px;
+  color: hsl(var(--dispatch-faint));
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.dispatch-home-apps__empty {
+  margin: 0;
+  padding: 14px 18px;
+  color: hsl(var(--dispatch-faint));
+  font-size: 12px;
+}
+
+.dispatch-home-apps__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 900px) {
+  .dispatch-home-apps__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dispatch-home-app {
+  position: relative;
+  border-radius: 10px;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.dispatch-home-app:hover {
+  background: var(--dispatch-hover);
+}
+
+.dispatch-home-app__open {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 56px;
+  padding: 0 40px 0 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.dispatch-home-app__mark-placeholder {
+  display: block;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 7px;
+}
+
+.dispatch-home-app__text {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.dispatch-home-app__name,
+.dispatch-home-app__description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dispatch-home-app__name {
+  color: hsl(var(--foreground));
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.dispatch-home-app__description {
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+}
+
+.dispatch-home-app__pin {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: hsl(var(--dispatch-faint));
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.12s ease;
+}
+
+.dispatch-home-app:hover .dispatch-home-app__pin,
+.dispatch-home-app:focus-within .dispatch-home-app__pin,
+.dispatch-home-app[data-pinned] .dispatch-home-app__pin {
+  opacity: 1;
+}
+
+.dispatch-home-app[data-pinned] .dispatch-home-app__pin {
+  color: hsl(var(--foreground));
+}
+
+.dispatch-home-app__pin:hover {
+  background: var(--dispatch-hover);
+  color: hsl(var(--foreground));
+}
+
+@media (pointer: coarse) {
+  .dispatch-home-app__pin {
+    opacity: 1;
+  }
+}
+
+.dispatch-home-app__open:focus-visible,
+.dispatch-home-app__pin:focus-visible,
+.dispatch-chat-header__reopen:focus-visible,
+.dispatch-pane-chat-chip:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 1px;
+}
+
+/* ---- Chat header ---- */
+
+.dispatch-chat-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 10px 0 20px;
+  font-weight: 550;
+}
+
+.dispatch-chat-header__title {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  color: hsl(var(--foreground));
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dispatch-chat-header__reopen,
+.dispatch-pane-chat-chip {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: hsl(var(--foreground));
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.dispatch-chat-header__reopen {
+  padding: 0 10px 0 4px;
+}
+
+.dispatch-chat-header__reopen:hover,
+.dispatch-pane-chat-chip:hover {
+  background: var(--dispatch-hover);
+}
+
+/* ---- App pane ---- */
+
+.dispatch-chat-column {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dispatch-chat-column[data-pane-open] {
+  flex: 0 0 auto;
+  width: var(--dispatch-chat-column-width, 400px);
+  min-width: 320px;
+  max-width: calc(100% - 360px);
+  border-inline-end: 1px solid hsl(var(--border));
+}
+
+.dispatch-chat-column:not([data-pane-open]) {
+  flex: 1;
+}
+
+.dispatch-chat-column[data-hidden] {
+  display: none;
+}
+
+.dispatch-pane-resize-handle {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 0px;
+  width: 0;
+  cursor: col-resize;
+}
+
+.dispatch-pane-resize-handle::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -4px;
+  width: 8px;
+  content: "";
+}
+
+.dispatch-pane-resize-handle:hover::before,
+.dispatch-pane-resize-handle:focus-visible::before {
+  background: hsl(var(--ring) / 0.35);
+}
+
+.dispatch-pane-resize-handle:focus-visible {
+  outline: none;
+}
+
+.dispatch-app-pane {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  background: hsl(var(--background));
+}
+
+@media (max-width: 900px) {
+  .dispatch-app-pane {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+  }
+
+  .dispatch-chat-column[data-pane-open] {
+    width: 100%;
+    max-width: none;
+    flex: 1;
+    border-inline-end: 0;
+  }
+
+  .dispatch-pane-resize-handle {
+    display: none;
+  }
+}
+
+.dispatch-pane-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 10px 0 14px;
+  border-bottom: 1px solid hsl(var(--border));
+  font-weight: 550;
+}
+
+.dispatch-pane-header__title {
+  min-width: 0;
+  overflow: hidden;
+  color: hsl(var(--foreground));
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dispatch-pane-chat-chip {
+  position: relative;
+  margin-inline: -6px 9px;
+  padding: 0 10px 0 7px;
+}
+
+.dispatch-pane-chat-chip svg {
+  color: hsl(var(--dispatch-icon));
+}
+
+.dispatch-pane-chat-chip::after {
+  position: absolute;
+  inset-block: 7px;
+  inset-inline-end: -9px;
+  width: 1px;
+  background: hsl(var(--border));
+  content: "";
+}
+
+/* ---- "New chat with {App}" ---- */
+
+.dispatch-app-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.dispatch-app-empty-state .dispatch-app-mark {
+  margin-bottom: 10px;
+}
+
+.dispatch-app-empty-state h1 {
+  margin: 0;
+  color: hsl(var(--foreground));
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dispatch-app-empty-state p {
+  margin: 0;
+  color: hsl(var(--muted-foreground));
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* The empty state centers in the space above the docked composer. */
+.dispatch-chat-panel
+  .agentkit-chat:has(.dispatch-app-empty-state)
+  .agentkit-transcript {
+  display: none;
+}
+
+.dispatch-chat-panel .agentkit-chat:has(.dispatch-app-empty-state) {
+  display: flex;
+  flex-direction: column;
+}
+
+.dispatch-chat-panel
+  .agentkit-chat:has(.dispatch-app-empty-state)
+  .agentkit-chat-footer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.dispatch-chat-panel .agentkit-host-composer:has(.dispatch-app-empty-state) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.dispatch-chat-panel .agentkit-home-intro:has(.dispatch-app-empty-state) {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}

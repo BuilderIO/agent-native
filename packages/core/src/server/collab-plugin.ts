@@ -17,6 +17,7 @@ import {
   postCollabUpdate,
   postCollabText,
   postCollabSearchReplace,
+  type CollabUnwrittenSeeder,
 } from "../collab/routes.js";
 import { hasCollabState } from "../collab/storage.js";
 import {
@@ -92,6 +93,16 @@ export interface CollabPluginOptions {
    * the first request rather than from whenever an action first loads it.
    */
   liveCopy?: LiveCopyBinding;
+  /**
+   * Builds the first state of a doc nothing has written yet, when an editor
+   * reads it holding nothing of it either, so the editor opens on that state
+   * instead of building a seed and sending it back before it can type. For
+   * apps whose seed `autoSeed`'s plain text can't express. Resolve true once
+   * the doc holds a seed, yours or one that got there first; resolve false to
+   * leave the doc for the editor to seed. A rejection is logged and read as
+   * false. Viewers' reads never call it.
+   */
+  seedUnwritten?: CollabUnwrittenSeeder;
   contentType?: "text" | "json";
   jsonColumn?: string;
   access?: CollabAccess;
@@ -219,6 +230,27 @@ export function createCollabSourceSeeder(options: {
     } finally {
       if (inFlight.get(docId) === pending) inFlight.delete(docId);
     }
+  };
+}
+
+function sharedUnwrittenSeeds(
+  seed: CollabUnwrittenSeeder,
+): CollabUnwrittenSeeder {
+  const inFlight = new Map<string, Promise<boolean>>();
+  return (docId) => {
+    const existing = inFlight.get(docId);
+    if (existing) return existing;
+    const pending = Promise.resolve()
+      .then(() => seed(docId))
+      .catch((error: unknown) => {
+        console.error(`[collab] seeding unwritten doc ${docId} failed`, error);
+        return false;
+      })
+      .finally(() => {
+        if (inFlight.get(docId) === pending) inFlight.delete(docId);
+      });
+    inFlight.set(docId, pending);
+    return pending;
   };
 }
 
@@ -417,6 +449,9 @@ export function createCollabPlugin(
         },
       })
     : async () => {};
+  const seedUnwritten = options.seedUnwritten
+    ? sharedUnwrittenSeeds(options.seedUnwritten)
+    : undefined;
 
   return async (nitroApp: any) => {
     await awaitBootstrap(nitroApp);
@@ -440,13 +475,12 @@ export function createCollabPlugin(
     const collabEmitter = getCollabEmitter();
     collabEmitter.on("collab", async (event) => {
       if (!resourceType) {
-        recordChange(event);
+        recordChange({ ...event, visibility: "public" });
         return;
       }
 
       const docId = event.docId as string | undefined;
       if (!docId) {
-        recordChange(event);
         return;
       }
 
@@ -507,13 +541,13 @@ export function createCollabPlugin(
         }
         const method = getMethod(event);
 
-        const session = await getSession(event).catch(() => null);
+        const session = await getSession(event);
         if (!session?.email) {
           setResponseStatus(event, 401);
           return { error: "Authentication required" };
         }
 
-        const orgCtx = await getOrgContext(event).catch(() => null);
+        const orgCtx = await getOrgContext(event);
         const userEmail = session.email;
         const orgId = orgCtx?.orgId ?? undefined;
 
@@ -607,6 +641,14 @@ export function createCollabPlugin(
           }
 
           if (event.context) event.context._collabAwarenessCanEdit = canEdit;
+          if (
+            seedUnwritten &&
+            canEdit &&
+            action === "state" &&
+            method === "GET"
+          ) {
+            event.context._collabSeedUnwritten = seedUnwritten;
+          }
 
           if (isWriteAction) {
             const contentLength = Number(

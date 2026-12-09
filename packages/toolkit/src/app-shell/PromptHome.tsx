@@ -1,6 +1,7 @@
 import { Tabs } from "@agent-native/toolkit/design-system";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 
+import { ConnectToYourAgentPill } from "../app/chat/ConnectToYourAgent.js";
 import { useFirstRunOnboardingGateOwnsSurface } from "../app/onboarding/first-run-startup-gate.js";
 
 export interface PromptHomeProps {
@@ -109,6 +110,10 @@ export function PromptHome({
             {quickActions}
           </div>
         ) : null}
+        <ConnectToYourAgentPill
+          variant="hero"
+          className="agent-prompt-home-composer"
+        />
       </section>
       {children}
     </div>

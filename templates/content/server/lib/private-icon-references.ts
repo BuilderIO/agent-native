@@ -4,12 +4,15 @@ import { and, asc, eq, isNull } from "drizzle-orm";
 
 import { docToNfm, nfmToDoc } from "../../shared/nfm.js";
 import { getDb, schema } from "../db/index.js";
+import { syncAnalyticsChartCitations } from "./analytics-chart-citations.js";
 import { firstRow } from "./first-row.js";
+import { syncPageLinks } from "./page-links.js";
 import {
   assertPrivateIconOwner,
   assertPrivateIconId,
   ownsPrivateIcon,
 } from "./private-icon-authority.js";
+import { syncPrivateMediaReferences } from "./private-media-references.js";
 
 type Database = ReturnType<typeof getDb>;
 type ElementType = "document" | "property" | "view" | "callout";
@@ -294,6 +297,32 @@ export async function syncPrivateCalloutReferences(
         ),
       );
   }
+}
+
+/**
+ * Every private asset a body write can add to a page: callout icons and
+ * images. Call this, not the callout check alone, wherever a body is saved.
+ */
+export async function syncPrivateBodyReferences(
+  db: Database,
+  input: Parameters<typeof syncPrivateCalloutReferences>[1],
+): Promise<void> {
+  await syncPrivateMediaReferences(db, {
+    documentId: input.documentId,
+    after: input.after,
+    userEmail: input.userEmail,
+  });
+  await syncPrivateCalloutReferences(db, input);
+  await syncAnalyticsChartCitations(db, {
+    documentId: input.documentId,
+    before: input.before,
+    after: input.after,
+  });
+  await syncPageLinks(db, {
+    documentId: input.documentId,
+    before: input.before,
+    after: input.after,
+  });
 }
 
 export async function registerPrivateCalloutIcon(input: {

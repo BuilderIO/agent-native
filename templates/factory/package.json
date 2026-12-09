@@ -37,7 +37,7 @@
     "react-dom": "catalog:",
     "react-router": "^8.1.0",
     "vite": "catalog:",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@assistant-ui/store": ">=0.2.9 <0.2.14",

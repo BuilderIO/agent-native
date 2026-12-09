@@ -1,0 +1,40 @@
+===================================================================
+--- a/app/i18n/ja-JP.ts
++++ b/app/i18n/ja-JP.ts
+@@ -1,5 +1,36 @@
+ const messages = {
++  agentPanel: {
++    connectBuilderIo: "AIを接続",
++    connectingBuilder: "接続中…",
++    builderOrOwnKeys:
++      "付属のクレジットを使うか、独自のプロバイダーキーを追加してください。",
++  },
++  agentChat: {
++    composer: {
++      connectBuilder: "AIを接続",
++      connectingBuilder: "接続中…",
++      billingBuilderCredits: "クレジットを使用",
++    },
++    setup: {
++      connectBuilder: "AIを接続",
++      reconnectBuilder: "AIを再接続",
++      builderCredits: "無料クレジット付き。独自のAPIキーも使えます。",
++      builderOrOwnKeys:
++        "付属のクレジットを使うか、独自のプロバイダーキーを追加してください。",
++    },
++    recovery: {
++      connectingBuilder: "接続中…",
++      reconnectBuilder: "AIを再接続",
++    },
++    message: {
++      usageBuilderCredits: "使用クレジット {{amount}}",
++      usageEstimatedBuilderCredits: "推定クレジット {{amount}}",
++      usageMixedBuilderCredits: "報告値と推定値のクレジット {{amount}}",
++    },
++    usage: { builderCredits: "クレジット" },
++    errorMessages: { addCreditsInBuilder: "クレジットを追加" },
++  },
+   composerSources: {
+     reference: "会話を参照…",
+     group: "会話",
+     authentication: "参照を追加するにはログインしてください。",

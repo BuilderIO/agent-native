@@ -9,17 +9,65 @@ export const OVERVIEW_CULLING_OVERSCAN_FACTOR = 2;
 
 export const OVERVIEW_LIVE_SCREEN_BUDGET = 32;
 
+export const OVERVIEW_LIVE_BOARD_TOTAL_CONTENT_BYTES = 1_000_000;
+
+export const OVERVIEW_LIVE_SCREEN_HEAVY_CONTENT_BYTES = 200_000;
+
+export function estimateScreenContentBytes(screen: {
+  content: string;
+  contentBytes?: number | null;
+}): number {
+  const metadataBytes =
+    typeof screen.contentBytes === "number" &&
+    Number.isFinite(screen.contentBytes) &&
+    screen.contentBytes > 0
+      ? screen.contentBytes
+      : 0;
+  return Math.max(screen.content.length, metadataBytes);
+}
+
+export function requiresOverviewLevelOfDetail(
+  screens: readonly { content: string; contentBytes?: number | null }[],
+  options?: {
+    liveScreenBudget?: number;
+    totalContentBytesBudget?: number;
+    heavyScreenContentBytes?: number;
+  },
+): boolean {
+  const liveScreenBudget =
+    options?.liveScreenBudget ?? OVERVIEW_LIVE_SCREEN_BUDGET;
+  if (screens.length > liveScreenBudget) return true;
+  if (screens.length <= 1) return false;
+  const totalBudget =
+    options?.totalContentBytesBudget ?? OVERVIEW_LIVE_BOARD_TOTAL_CONTENT_BYTES;
+  const heavyScreenBytes =
+    options?.heavyScreenContentBytes ??
+    OVERVIEW_LIVE_SCREEN_HEAVY_CONTENT_BYTES;
+  let totalBytes = 0;
+  for (const screen of screens) {
+    const bytes = estimateScreenContentBytes(screen);
+    if (bytes >= heavyScreenBytes) return true;
+    totalBytes += bytes;
+    if (totalBytes >= totalBudget) return true;
+  }
+  return false;
+}
+
 export const OVERVIEW_LIVE_IFRAME_CEILING = 96;
 
 export const OVERVIEW_LIVE_BOOT_BUDGET = 4;
 
 export const OVERVIEW_LIVE_EDITOR_MIN_SCREEN_PX = 240;
 
+/** Narrower than this on screen, nothing in a screen can be read or edited. */
+export const OVERVIEW_LEGIBLE_SCREEN_PX = 64;
+
 const LIVE_EDITOR_DEMOTE_RATIO = 0.75;
 
 export const OVERVIEW_STATIC_PREVIEW_BUDGET = 64;
 
 export const OVERVIEW_STATIC_PREVIEW_OVERSCAN_FACTOR = 0.5;
+export const OVERVIEW_PAINT_OVERSCAN_FACTOR = 0.25;
 
 // Booting an editor costs a full parse of the screen, so a zoom that makes a
 // whole board large enough must only start editors for screens actually on
@@ -64,7 +112,7 @@ export function resolveLiveEditorScreenIds({
       screenPx >= minScreenPx ||
       (wasLive &&
         (screenPx >= minScreenPx * LIVE_EDITOR_DEMOTE_RATIO ||
-          warmIds.has(id)));
+          (warmIds.has(id) && screenPx >= OVERVIEW_LEGIBLE_SCREEN_PX)));
     if (!largeEnough) continue;
     if (
       !geometry ||
@@ -85,11 +133,15 @@ export function resolveLiveEditorScreenIds({
 export function selectStaticPreviewScreenIds({
   candidates,
   viewport,
+  visibleViewport = null,
   retainedIds,
   budget = OVERVIEW_STATIC_PREVIEW_BUDGET,
 }: {
   candidates: readonly { id: string; geometry: FrameGeometry }[];
   viewport: OverscannedViewportBounds | null;
+  /** On-screen previews come first: center distance alone ranks a tall
+   *  on-screen screen behind short off-screen ones. */
+  visibleViewport?: OverscannedViewportBounds | null;
   retainedIds: ReadonlySet<string>;
   budget?: number;
 }): Set<string> {
@@ -97,12 +149,23 @@ export function selectStaticPreviewScreenIds({
   const nearby = candidates.filter(({ geometry }) =>
     isFrameWithinOverscannedViewport(geometry, viewport),
   );
+  const onScreen = visibleViewport
+    ? nearby.filter(({ geometry }) =>
+        isFrameWithinOverscannedViewport(geometry, visibleViewport),
+      )
+    : [];
+  const nearbyIds = new Set(nearby.map(({ id }) => id));
+  const onScreenIds = new Set(onScreen.map(({ id }) => id));
   const retained = candidates.filter(
-    (candidate) => retainedIds.has(candidate.id) && !nearby.includes(candidate),
+    ({ id }) => retainedIds.has(id) && !nearbyIds.has(id),
   );
   return new Set(
     [
-      ...orderByViewportDistance(nearby, viewport),
+      ...orderByViewportDistance(onScreen, viewport),
+      ...orderByViewportDistance(
+        nearby.filter(({ id }) => !onScreenIds.has(id)),
+        viewport,
+      ),
       ...orderByViewportDistance(retained, viewport),
     ].slice(0, Math.max(0, Math.floor(budget))),
   );
@@ -489,4 +552,20 @@ export function computeScreenCullTier({
   const isWithinViewport = isFrameWithinOverscannedViewport(geometry, viewport);
   if (isWithinViewport) return "visible";
   return hasBeenVisible ? "culled" : "placeholder";
+}
+
+const OVERVIEW_ANIMATION_PAUSE_MAX_ZOOM = 25;
+
+export function resolveAnimationPausedScreenIds(
+  candidates: readonly { id: string; tier: ScreenCullTier }[],
+  zoom: number,
+  exemptScreenId: string | null = null,
+): Set<string> {
+  const overview = zoom < OVERVIEW_ANIMATION_PAUSE_MAX_ZOOM;
+  const paused = new Set<string>();
+  for (const candidate of candidates) {
+    if (candidate.id === exemptScreenId) continue;
+    if (overview || candidate.tier !== "visible") paused.add(candidate.id);
+  }
+  return paused;
 }

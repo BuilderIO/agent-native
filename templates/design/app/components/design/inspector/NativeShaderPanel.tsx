@@ -1,6 +1,37 @@
 import { callAction, useActionQuery } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from "@agent-native/toolkit/ui/base-ui/collapsible";
+import { Field, FieldLabel } from "@agent-native/toolkit/ui/base-ui/field";
+import {
+  InspectorGrid,
+  InspectorSelectPopup,
+} from "@agent-native/toolkit/ui/base-ui/inspector";
+import {
+  Popover,
+  PopoverTrigger,
+} from "@agent-native/toolkit/ui/base-ui/popover";
+import {
+  Select,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@agent-native/toolkit/ui/base-ui/select";
+import {
+  ShaderCatalog,
+  ShaderCatalogItem,
+  ShaderCatalogSection,
+} from "@agent-native/toolkit/ui/base-ui/shader-catalog";
+import { Slider } from "@agent-native/toolkit/ui/base-ui/slider";
+import { Switch } from "@agent-native/toolkit/ui/base-ui/switch";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { resolveCodeLayerTarget } from "@shared/code-layer";
+import { memoizeByContent } from "@shared/memoize-by-content";
 import { nativeEffectAnimationCapability } from "@shared/native-effect-animation-capability";
 import {
   editNativeEffectHtml,
@@ -37,41 +68,15 @@ import {
   IconEyeOff,
   IconMinus,
   IconPlus,
-  IconSearch,
   IconSparkles,
   IconWaveSine,
 } from "@tabler/icons-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
-import { Input } from "@/components/ui/input";
-import {
-  Popover,
-  PopoverAnchor,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Slider } from "@/components/ui/slider";
-import { Switch } from "@/components/ui/switch";
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
+import { cn } from "@/lib/utils";
 
 import { SectionIconButton } from "../edit-panel/inspector-controls";
-import {
-  InspectorGridCell,
-  InspectorPaintRow,
-} from "../edit-panel/inspector-grid";
 import {
   broadcastShaderMessage,
   withShaderWriteLock,
@@ -275,20 +280,23 @@ function RecordArrayPropertyControl({
     );
 
   return (
-    <div className="grid min-w-0 gap-1 text-xs">
+    <div className="grid min-w-0 gap-1">
       <div className="flex min-w-0 items-center justify-between gap-2">
-        <span className="truncate text-muted-foreground">{label}</span>
+        <Text color="gray" truncate>
+          {label}
+        </Text>
         <Button
           type="button"
           variant="ghost"
           size="sm"
-          className="h-7 shrink-0"
+          className="shrink-0"
           disabled={disabled || rows.length >= property.maxCount}
           onClick={() =>
             void commitRows([...draftRef.current, makeDefaultRow()])
           }
+          color="gray"
         >
-          <IconPlus aria-hidden="true" className="mr-1 size-3" />
+          <IconPlus aria-hidden="true" />
           {addLabel}
         </Button>
       </div>
@@ -298,29 +306,31 @@ function RecordArrayPropertyControl({
         return (
           <div
             key={`${rowIndex}:${Object.keys(row).join(",")}:${rows.length}`}
-            className="rounded-md border border-border/60 px-2"
+            className="rounded-control border border-line-subtle px-2"
           >
             <Collapsible defaultOpen={rowIndex === 0}>
               <div className="flex items-center gap-1">
-                <CollapsibleTrigger asChild>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    className="group min-w-0 flex-1 justify-between"
-                  >
-                    <span className="truncate">{rowName}</span>
-                    <IconChevronDown
-                      aria-hidden="true"
-                      className="size-4 shrink-0 transition-transform group-data-[state=open]:rotate-180"
+                <CollapsibleTrigger
+                  render={
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      className="group min-w-0 flex-1 justify-between"
+                      color="gray"
                     />
-                  </Button>
+                  }
+                >
+                  <span className="truncate">{rowName}</span>
+                  <IconChevronDown
+                    aria-hidden="true"
+                    className="size-4 shrink-0 transition-transform group-data-[panel-open]:rotate-180"
+                  />
                 </CollapsibleTrigger>
-                <Button
+                <IconButton
                   type="button"
                   variant="ghost"
-                  size="icon"
-                  className="size-7 shrink-0"
+                  className="shrink-0"
                   aria-label={removeLabel(rowIndex + 1)}
                   disabled={disabled || rows.length <= (property.minCount ?? 0)}
                   onClick={() =>
@@ -328,11 +338,12 @@ function RecordArrayPropertyControl({
                       draftRef.current.filter((_, index) => index !== rowIndex),
                     )
                   }
+                  color="gray"
                 >
-                  <IconMinus aria-hidden="true" className="size-3" />
-                </Button>
+                  <IconMinus aria-hidden="true" />
+                </IconButton>
               </div>
-              <CollapsibleContent>
+              <CollapsiblePanel>
                 <div className="grid gap-2 pb-2">
                   {Object.entries(property.fields).map(([fieldName, field]) =>
                     renderField(
@@ -370,7 +381,7 @@ function RecordArrayPropertyControl({
                     ),
                   )}
                 </div>
-              </CollapsibleContent>
+              </CollapsiblePanel>
             </Collapsible>
           </div>
         );
@@ -458,6 +469,9 @@ export async function persistNativeShaderEdit(
   });
 }
 
+const parsedNativeEffects = memoizeByContent(4, parseEffectsFromHtml);
+const NATIVE_EFFECT_MANIFEST_MARKER = /agent-native-effects/i;
+
 export function selectedNativeInstances(
   content: string | undefined,
   nodeId: string | undefined,
@@ -468,21 +482,30 @@ export function selectedNativeInstances(
   definitions: EffectDefinition[];
   errors: string[];
 } {
-  if (!content || (!nodeId && !selector))
+  if (
+    !content ||
+    (!nodeId && !selector) ||
+    !NATIVE_EFFECT_MANIFEST_MARKER.test(content)
+  )
     return { instances: [], definitions: [], errors: [] };
-  const parsed = parseEffectsFromHtml(content);
-  const resolved = selector
-    ? resolveCodeLayerTarget(content, { selector }).resolution
-    : null;
+  const parsed = parsedNativeEffects(content);
+  const placed = (parsed.document?.instances ?? []).filter(
+    (instance) => instance.placement === placement,
+  );
+  // Resolving a selector scans every layer of the screen, and the inspector
+  // asks on every render: only pay for it when an instance could still match.
+  const resolved =
+    selector && placed.some((instance) => instance.nodeId !== nodeId)
+      ? resolveCodeLayerTarget(content, { selector }).resolution
+      : null;
   const authoredId =
     resolved?.status === "resolved" && resolved.node
       ? resolved.node.dataAttributes["data-agent-native-node-id"]
       : undefined;
   return {
-    instances: (parsed.document?.instances ?? []).filter(
+    instances: placed.filter(
       (instance) =>
-        (instance.nodeId === nodeId || instance.nodeId === authoredId) &&
-        instance.placement === placement,
+        instance.nodeId === nodeId || instance.nodeId === authoredId,
     ),
     definitions: parsed.document?.definitions ?? [],
     errors: parsed.errors,
@@ -628,14 +651,14 @@ export function NumericField({
     <div className="flex w-44 min-w-0 items-center gap-2">
       {displayMin !== undefined && displayMax !== undefined ? (
         <Slider
-          aria-label={label}
-          value={[shown]}
+          thumbLabel={label}
+          value={shown}
           min={displayMin}
           max={displayMax}
           step={displayStep}
           disabled={disabled}
-          onValueChange={([next]) => previewValue(next)}
-          onValueCommit={([next]) => commit(next)}
+          onValueChange={(next) => previewValue(next)}
+          onValueCommitted={(next) => commit(next)}
           onPointerCancel={cancelPreview}
           onKeyDown={(event) => {
             if (event.key === "Escape") cancelPreview();
@@ -662,7 +685,6 @@ export function NumericField({
           else cancelPreview();
         }}
         className="w-24 shrink-0"
-        inputClassName="h-7 rounded-md bg-[var(--design-editor-control-bg)] px-1.5"
       />
     </div>
   );
@@ -829,15 +851,21 @@ function PropertyControls({
       control = (
         <Select
           value={value}
+          items={property.options.map((option) => {
+            const labelKey = nativeCatalogOptionKey(definition, option);
+            return { value: option, label: labelKey ? t(labelKey) : option };
+          })}
           disabled={disabled}
+          aria-label={label}
           onValueChange={(next) =>
+            next !== null &&
             (override?.onCommit ?? ((value) => onChange(name, value)))(next)
           }
         >
-          <SelectTrigger aria-label={label} className="h-7 min-w-0 text-xs">
+          <SelectTrigger className="min-w-0">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent>
+          <InspectorSelectPopup>
             {property.options.map((option) => (
               <SelectItem key={option} value={option}>
                 {nativeCatalogOptionKey(definition, option)
@@ -845,7 +873,7 @@ function PropertyControls({
                   : option}
               </SelectItem>
             ))}
-          </SelectContent>
+          </InspectorSelectPopup>
         </Select>
       );
     } else if (
@@ -1027,16 +1055,10 @@ function PropertyControls({
     } else {
       return null;
     }
-    const row = (
-      <>
-        <span className="truncate text-muted-foreground">{label}</span>
-        {control}
-      </>
-    );
     const className =
       property.type === "color-array" || property.type === "color-ramp"
-        ? "grid min-w-0 gap-1 text-xs"
-        : "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 text-xs";
+        ? "grid min-w-0 gap-1"
+        : "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2";
     if (property.type === "record-array")
       return <div key={override?.key ?? name}>{control}</div>;
     return property.type === "paint" ||
@@ -1047,12 +1069,16 @@ function PropertyControls({
       property.type === "int" ||
       property.type === "vec2" ? (
       <div key={name} className={className}>
-        {row}
+        <Text color="gray" truncate>
+          {label}
+        </Text>
+        {control}
       </div>
     ) : (
-      <label key={name} className={className}>
-        {row}
-      </label>
+      <Field key={name} className={className}>
+        <FieldLabel className="truncate text-fg-muted">{label}</FieldLabel>
+        {control}
+      </Field>
     );
   };
   const pulsingGroups =
@@ -1087,20 +1113,29 @@ function PropertyControls({
           <Collapsible
             key={group}
             defaultOpen={group === "Shape"}
-            className="border-t border-border/60 pt-1"
+            className="border-t border-line-subtle pt-1"
           >
-            <CollapsibleTrigger className="group flex w-full items-center justify-between gap-2 py-2 text-left text-xs font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
+            <CollapsibleTrigger
+              render={
+                <Button
+                  type="button"
+                  variant="ghost"
+                  color="gray"
+                  className="w-full justify-between"
+                />
+              }
+            >
               {groupKey ? t(groupKey) : group}
               <IconChevronDown
                 aria-hidden="true"
-                className="size-4 shrink-0 transition-transform group-data-[state=open]:rotate-180"
+                className="collapsible-chevron"
               />
             </CollapsibleTrigger>
-            <CollapsibleContent className="grid gap-2 pb-2">
+            <CollapsiblePanel className="grid gap-2 pb-2">
               {genericEntries
                 .filter(([, property]) => property.group === group)
                 .map((entry) => renderProperty(entry))}
-            </CollapsibleContent>
+            </CollapsiblePanel>
           </Collapsible>
         );
       })}
@@ -1111,13 +1146,25 @@ function PropertyControls({
         if (!groupedEntries.length) return null;
         return (
           <Collapsible key={group.id} className="min-w-0">
-            <CollapsibleTrigger className="group flex w-full items-center justify-between gap-2 rounded-sm py-1 text-start text-xs font-medium text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <CollapsibleTrigger
+              render={
+                <Button
+                  type="button"
+                  variant="ghost"
+                  color="gray"
+                  className="w-full justify-between"
+                />
+              }
+            >
               {t(group.labelKey)}
-              <IconChevronDown className="size-3.5 shrink-0 transition-transform group-data-[state=open]:rotate-180" />
+              <IconChevronDown
+                aria-hidden="true"
+                className="collapsible-chevron"
+              />
             </CollapsibleTrigger>
-            <CollapsibleContent className="grid gap-2 ps-2 pt-2">
+            <CollapsiblePanel className="grid gap-2 ps-2 pt-2">
               {groupedEntries.map((entry) => renderProperty(entry))}
-            </CollapsibleContent>
+            </CollapsiblePanel>
           </Collapsible>
         );
       })}
@@ -1139,6 +1186,7 @@ export function NativeShaderEffectSection({
   const t = useT();
   const [controlsOpenId, setControlsOpenId] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const pickerAnchorRef = useRef<HTMLSpanElement>(null);
   const current = useMemo(
     () =>
       selectedNativeInstances(
@@ -1168,15 +1216,17 @@ export function NativeShaderEffectSection({
       await persistNativeShaderEdit(context, operation);
       if (operation.kind === "remove") setControlsOpenId(null);
     } catch (error) {
-      toast.error(
-        error instanceof Error &&
+      toast.add({
+        type: "error",
+        title:
+          error instanceof Error &&
           error.message === "native-screen-file-required"
-          ? t("editPanel.shaders.selectCanvasElementFirst")
-          : error instanceof Error &&
-              error.message !== "native-screen-source-unavailable"
-            ? error.message
-            : t("editPanel.shaders.saveFailed"),
-      );
+            ? t("editPanel.shaders.selectCanvasElementFirst")
+            : error instanceof Error &&
+                error.message !== "native-screen-source-unavailable"
+              ? error.message
+              : t("editPanel.shaders.saveFailed"),
+      });
     } finally {
       setBusyId(null);
     }
@@ -1205,21 +1255,23 @@ export function NativeShaderEffectSection({
               setControlsOpenId(open ? instance.id : null)
             }
           >
-            <InspectorPaintRow>
-              <InspectorGridCell span={20}>
-                <PopoverTrigger asChild>
-                  <button
-                    type="button"
-                    className="flex h-6 w-full min-w-0 items-center gap-1.5 rounded-md border border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 text-left !text-[11px] hover:bg-[var(--design-editor-panel-raised-bg)]"
-                  >
-                    <IconWaveSine className="size-4 shrink-0 text-muted-foreground" />
-                    <span className="min-w-0 flex-1 truncate font-medium text-foreground">
-                      {title}
-                    </span>
-                  </button>
+            <InspectorGrid className="items-center">
+              <div className="min-w-0">
+                <PopoverTrigger
+                  render={
+                    <Button
+                      type="button"
+                      variant="surface"
+                      color="gray"
+                      className="w-full min-w-0 justify-start"
+                    />
+                  }
+                >
+                  <IconWaveSine className="shrink-0" />
+                  <span className="min-w-0 flex-1 truncate">{title}</span>
                 </PopoverTrigger>
-              </InspectorGridCell>
-              <InspectorGridCell span={4} className="flex justify-center">
+              </div>
+              <div className="col-span-2 flex items-center justify-end gap-1">
                 <SectionIconButton
                   label={
                     instance.enabled
@@ -1241,8 +1293,6 @@ export function NativeShaderEffectSection({
                     <IconEyeOff className="size-3.5" />
                   )}
                 </SectionIconButton>
-              </InspectorGridCell>
-              <InspectorGridCell span={4} className="flex justify-center">
                 <SectionIconButton
                   label={t("editPanel.labels.removeLayer")}
                   disabled={busy}
@@ -1255,8 +1305,8 @@ export function NativeShaderEffectSection({
                 >
                   <IconMinus className="size-3.5" />
                 </SectionIconButton>
-              </InspectorGridCell>
-            </InspectorPaintRow>
+              </div>
+            </InspectorGrid>
             <InspectorControlPopoverContent
               title={title}
               icon={<IconWaveSine className="size-4" />}
@@ -1277,24 +1327,25 @@ export function NativeShaderEffectSection({
         );
       })}
       {pickerOpen ? (
-        <Popover open onOpenChange={onPickerOpenChange}>
-          <PopoverAnchor asChild>
-            <span className="block h-0 w-full" />
-          </PopoverAnchor>
-          <InspectorControlPopoverContent
-            title={t("editPanel.shaders.effectsTitle")}
-            onClose={() => onPickerOpenChange(false)}
-            bodyClassName="max-h-[70vh] overflow-y-auto p-0"
-          >
-            <NativeShaderPanel
-              context={context}
-              placement="layer"
-              effectCatalog
-              catalogOnly
-              renderColorPicker={renderColorPicker}
-            />
-          </InspectorControlPopoverContent>
-        </Popover>
+        <>
+          <span ref={pickerAnchorRef} className="block h-0 w-full" />
+          <Popover open onOpenChange={onPickerOpenChange}>
+            <InspectorControlPopoverContent
+              anchor={pickerAnchorRef}
+              title={t("editPanel.shaders.effectsTitle")}
+              onClose={() => onPickerOpenChange(false)}
+              bodyClassName="max-h-[70vh] overflow-y-auto p-0"
+            >
+              <NativeShaderPanel
+                context={context}
+                placement="layer"
+                effectCatalog
+                catalogOnly
+                renderColorPicker={renderColorPicker}
+              />
+            </InspectorControlPopoverContent>
+          </Popover>
+        </>
       ) : null}
     </>
   );
@@ -1319,7 +1370,7 @@ export function NativeShaderPanel({
   effectCatalog?: boolean;
   instanceId?: string;
   showRemoveButton?: boolean;
-  renderColorPicker?: RenderNestedColorPicker;
+  renderColorPicker?: RenderNestedColorPicker | undefined;
 }) {
   const t = useT();
   const [busy, setBusy] = useState(false);
@@ -1485,15 +1536,17 @@ export function NativeShaderPanel({
       onChanged?.();
       return true;
     } catch (error) {
-      toast.error(
-        error instanceof Error &&
+      toast.add({
+        type: "error",
+        title:
+          error instanceof Error &&
           error.message === "native-screen-file-required"
-          ? t("editPanel.shaders.selectCanvasElementFirst")
-          : error instanceof Error &&
-              error.message !== "native-screen-source-unavailable"
-            ? error.message
-            : t("editPanel.shaders.saveFailed"),
-      );
+            ? t("editPanel.shaders.selectCanvasElementFirst")
+            : error instanceof Error &&
+                error.message !== "native-screen-source-unavailable"
+              ? error.message
+              : t("editPanel.shaders.saveFailed"),
+      });
       return false;
     } finally {
       setBusy(false);
@@ -1518,17 +1571,22 @@ export function NativeShaderPanel({
       definitionVersion: definition.version,
     });
   };
+  const showsOnlyCatalog =
+    showCatalog && instances.length === 0 && errors.length === 0;
   return (
-    <div className="grid gap-3 p-3" data-native-shader-panel={placement}>
+    <div
+      className={cn("grid gap-3", !showsOnlyCatalog && "p-3")}
+      data-native-shader-panel={placement}
+    >
       {approvalQuery.error || approvalHashError ? (
-        <p role="alert" className="text-xs text-destructive">
+        <Text as="p" role="alert" color="danger">
           {t("editPanel.shaders.saveFailed")}
-        </p>
+        </Text>
       ) : null}
       {errors.length ? (
-        <p role="alert" className="text-xs text-destructive">
+        <Text as="p" role="alert" color="danger">
           {errors[0]}
-        </p>
+        </Text>
       ) : null}
       {instances.map((instance) => {
         const definition = definitions.find(
@@ -1545,37 +1603,36 @@ export function NativeShaderPanel({
         return (
           <section
             key={instance.id}
-            className="grid gap-2 border-b border-border pb-3 last:border-0 last:pb-0"
+            className="grid gap-2 border-b border-line-subtle pb-3 last:border-0 last:pb-0"
           >
             <div className="flex items-center gap-2">
-              <span className="min-w-0 flex-1 truncate text-xs font-medium">
+              <Text weight="medium" truncate className="min-w-0 flex-1">
                 {definition
                   ? nativeCatalogDefinitionKey(definition)
                     ? t(nativeCatalogDefinitionKey(definition)!)
                     : definition.name
                   : instance.definitionId}
-              </span>
+              </Text>
               {showRemoveButton ? (
-                <Button
+                <IconButton
                   type="button"
                   variant="ghost"
-                  size="icon"
-                  className="size-7"
                   aria-label={t("editPanel.shaders.removeShaderEffect")}
                   disabled={busy}
                   onClick={() =>
                     void apply({ kind: "remove", instanceId: instance.id })
                   }
+                  color="gray"
                 >
-                  <IconMinus className="size-4" />
-                </Button>
+                  <IconMinus />
+                </IconButton>
               ) : null}
             </div>
             <div className="grid gap-2">
-              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 text-xs">
-                <span className="truncate text-muted-foreground">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+                <Text color="gray" truncate>
                   {t("editPanel.labels.opacity")}
-                </span>
+                </Text>
                 <NumericField
                   label={t("editPanel.labels.opacity")}
                   value={instance.opacity}
@@ -1594,10 +1651,10 @@ export function NativeShaderPanel({
                 />
               </div>
               {animated ? (
-                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 text-xs">
-                  <span className="truncate text-muted-foreground">
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+                  <Text color="gray" truncate>
                     {t("editPanel.shaders.speed")}
-                  </span>
+                  </Text>
                   <NumericField
                     label={t("editPanel.shaders.speed")}
                     value={instance.timing.speed}
@@ -1616,13 +1673,24 @@ export function NativeShaderPanel({
                 </div>
               ) : null}
               {placement !== "fill" && effectPlacements?.length === 2 ? (
-                <label className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 text-xs">
-                  <span className="truncate text-muted-foreground">
+                <Field className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+                  <FieldLabel className="truncate text-fg-muted">
                     {t("editPanel.shaders.placement")}
-                  </span>
+                  </FieldLabel>
                   <Select
                     value={instance.placement}
+                    items={[
+                      {
+                        value: "layer",
+                        label: t("editPanel.shaders.layerPlacement"),
+                      },
+                      {
+                        value: "backdrop",
+                        label: t("editPanel.shaders.backdropPlacement"),
+                      },
+                    ]}
                     disabled={busy}
+                    aria-label={t("editPanel.shaders.placement")}
                     onValueChange={(next) =>
                       void apply({
                         kind: "set-instance",
@@ -1631,13 +1699,10 @@ export function NativeShaderPanel({
                       })
                     }
                   >
-                    <SelectTrigger
-                      aria-label={t("editPanel.shaders.placement")}
-                      className="h-7 w-28 text-xs"
-                    >
+                    <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent>
+                    <InspectorSelectPopup>
                       <SelectItem
                         value="layer"
                         disabled={enabledLayerInstances.some(
@@ -1649,9 +1714,9 @@ export function NativeShaderPanel({
                       <SelectItem value="backdrop">
                         {t("editPanel.shaders.backdropPlacement")}
                       </SelectItem>
-                    </SelectContent>
+                    </InspectorSelectPopup>
                   </Select>
-                </label>
+                </Field>
               ) : null}
             </div>
             {definition ? (
@@ -1673,59 +1738,50 @@ export function NativeShaderPanel({
         );
       })}
       {showCatalog && instances.length === 0 ? (
-        <>
-          <div className="relative">
-            <IconSearch className="pointer-events-none absolute left-2 top-2 size-3.5 text-muted-foreground" />
-            <Input
-              aria-label={t("editPanel.shaders.searchShaders")}
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder={t("editPanel.shaders.searchShaders")}
-              className="h-7 pl-7 text-xs"
-            />
-          </div>
+        <ShaderCatalog
+          query={search}
+          onQueryChange={setSearch}
+          labels={{ search: t("editPanel.shaders.searchShaders") }}
+        >
           {!search && (
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="justify-start gap-2 text-xs"
-              disabled={
-                busy ||
-                !context.designId ||
-                !context.fileId ||
-                (!context.nodeId && !context.selector)
-              }
-              onClick={() =>
-                sendToDesignAgentChat({
-                  message: t(
-                    placement === "fill"
-                      ? "editPanel.shaders.createNativeFillPrompt"
-                      : "editPanel.shaders.createNativeEffectPrompt",
-                  ),
-                  context: JSON.stringify({
-                    workflow: "native-effects",
-                    language: "WGSL",
-                    backend: "WebGPU",
-                    designId: context.designId,
-                    fileId: context.fileId,
-                    nodeId: context.nodeId,
-                    targetSelector: context.selector,
-                    placement,
-                    allowedPlacements: effectCatalog
-                      ? ["layer", "backdrop"]
-                      : [placement],
-                  }),
-                  submit: false,
-                  openSidebar: true,
-                })
-              }
-            >
-              <IconSparkles className="size-3.5" />
-              {t("editPanel.shaders.createWithAi")}
-            </Button>
+            <ShaderCatalogSection heading={t("editPanel.shaders.createdByYou")}>
+              <ShaderCatalogItem
+                name={t("editPanel.shaders.createWithAi")}
+                preview={<IconSparkles />}
+                disabled={
+                  busy ||
+                  !context.designId ||
+                  !context.fileId ||
+                  (!context.nodeId && !context.selector)
+                }
+                onClick={() =>
+                  sendToDesignAgentChat({
+                    message: t(
+                      placement === "fill"
+                        ? "editPanel.shaders.createNativeFillPrompt"
+                        : "editPanel.shaders.createNativeEffectPrompt",
+                    ),
+                    context: JSON.stringify({
+                      workflow: "native-effects",
+                      language: "WGSL",
+                      backend: "WebGPU",
+                      designId: context.designId,
+                      fileId: context.fileId,
+                      nodeId: context.nodeId,
+                      targetSelector: context.selector,
+                      placement,
+                      allowedPlacements: effectCatalog
+                        ? ["layer", "backdrop"]
+                        : [placement],
+                    }),
+                    submit: false,
+                    openSidebar: true,
+                  })
+                }
+              />
+            </ShaderCatalogSection>
           )}
-          <div className="grid max-h-[360px] grid-cols-2 gap-2 overflow-y-auto">
+          <ShaderCatalogSection heading={t("editPanel.shaders.presets")}>
             {catalogGroups.map((group) => (
               <NativeShaderCatalogPreviewProvider
                 key={group.placement}
@@ -1743,11 +1799,13 @@ export function NativeShaderPanel({
                     ? t(definitionKey)
                     : definition.name;
                   return (
-                    <button
+                    <ShaderCatalogItem
                       key={`${definition.id}@${definition.version}`}
-                      type="button"
-                      className="group flex min-w-0 flex-col gap-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      name={label}
                       aria-label={label}
+                      preview={
+                        <NativeShaderCatalogPreview definition={definition} />
+                      }
                       disabled={
                         busy ||
                         !context.nodeId ||
@@ -1757,21 +1815,13 @@ export function NativeShaderPanel({
                       onClick={() =>
                         applyDefinition(definition, group.placement)
                       }
-                    >
-                      <NativeShaderCatalogPreview
-                        definition={definition}
-                        className="aspect-[4/3] w-full overflow-hidden rounded-md border border-border/60 group-hover:border-foreground/40"
-                      />
-                      <span className="w-full truncate text-[10px] text-muted-foreground group-hover:text-foreground">
-                        {label}
-                      </span>
-                    </button>
+                    />
                   );
                 })}
               </NativeShaderCatalogPreviewProvider>
             ))}
-          </div>
-        </>
+          </ShaderCatalogSection>
+        </ShaderCatalog>
       ) : null}
     </div>
   );

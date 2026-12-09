@@ -370,6 +370,13 @@ describe("standalone scaffold — chat template", { timeout: 180_000 }, () => {
     expect(pkg.devDependencies?.["@react-router/fs-routes"]).toBeUndefined();
     expect(pkg.devDependencies?.["react-router"]).toBeUndefined();
     expect(pkg.devDependencies?.vite).toBeUndefined();
+    const workspaceYaml = fs.readFileSync(
+      path.join(tmpDir, "test-app", "pnpm-workspace.yaml"),
+      "utf-8",
+    );
+    expect(
+      parseYaml(workspaceYaml).overrides["@react-router/fs-routes>minimatch"],
+    ).toBe("10.2.6");
   });
 
   it("catalog: refs resolve to semver-like strings", async () => {
@@ -423,15 +430,14 @@ describe("standalone scaffold — chat template", { timeout: 180_000 }, () => {
     expect(workspaceYaml).not.toContain("onlyBuiltDependencies:");
   });
 
-  it("pins the Tiptap family for fresh standalone installs", async () => {
+  // oracle-change: generated apps no longer pin TipTap independently of the framework.
+  it("does not override the framework Tiptap versions in standalone installs", async () => {
     await createApp("test-app", { template: "chat" });
     const workspaceYaml = fs.readFileSync(
       path.join(tmpDir, "test-app", "pnpm-workspace.yaml"),
       "utf-8",
     );
-
-    expect(workspaceYaml).toContain('"@tiptap/core": "3.28.0"');
-    expect(workspaceYaml).toContain('"@tiptap/extension-list": "3.28.0"');
+    expect(workspaceYaml).not.toContain('"@tiptap/');
   });
 });
 
@@ -1293,16 +1299,13 @@ describe("workspace scaffold — required packages", { timeout: 60000 }, () => {
     expect(wsYaml).toContain("tesseract.js: true");
   });
 
-  it("pins Tiptap transitive extensions to the tested workspace family", async () => {
+  it("does not override the framework Tiptap versions in workspaces", async () => {
     const wsDir = await scaffoldWorkspace("my-ws", ["chat", "calendar"]);
     const wsYaml = fs.readFileSync(
       path.join(wsDir, "pnpm-workspace.yaml"),
       "utf-8",
     );
-
-    expect(wsYaml).toContain('"@tiptap/core": "3.28.0"');
-    expect(wsYaml).toContain('"@tiptap/extension-list": "3.28.0"');
-    expect(wsYaml).toContain('"@tiptap/extension-code-block": "3.28.0"');
+    expect(wsYaml.split("\ncatalog:")[0]).not.toContain('"@tiptap/');
   });
 
   it("pins the upgraded Better Auth version in workspace roots", async () => {
@@ -2036,6 +2039,7 @@ describe("build artifacts", () => {
 
   it("core package.json only uses workspace:* for publishable package deps", () => {
     const publishableWorkspaceDeps = new Set([
+      "@agent-native/actions",
       "@agent-native/agentkit",
       "@agent-native/recap-cli",
       "@agent-native/toolkit",

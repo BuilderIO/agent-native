@@ -8,8 +8,8 @@ order: 4
 roadmap_status: "partially_implemented"
 summary: "Personal arrangements and private Views reshape shared work without changing it for everyone else."
 example_workflow: "A sales leader privately filters and groups the shared customer Collection around this quarter's accounts, saves that arrangement as an Only-me View, and never changes what the rest of the company sees."
-works_today: "Saved Collection Views already support filtering, sorting, grouping, density, and several renderers, while the data model supports Pages belonging to multiple Collections."
-remains: "Automatic personal overrides, named Only-me Views, reusable typed Queries, and predictable pinning and sharing behavior need complete product surfaces."
+works_today: "Saved Collection Views support filtering, sorting, grouping, density, and several renderers. A person's changes to a shared View stay theirs, marked Not saved, until they save them for everyone or reset, the Files sidebar follows its own View, and the data model lets a Page belong to several Collections."
+remains: "Named Only-me Views, reusable typed Queries, and predictable pinning and sharing of View arrangements still need complete product surfaces."
 required_capabilities:
   [
     "content.view.query",
@@ -23,7 +23,7 @@ enhancing_capabilities:
 increments: []
 feature_proof: null
 publicness: "public"
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Feature 4: Make the workspace yours

@@ -3,6 +3,7 @@ import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { Link } from "react-router";
 
 import { sendAhrefsEvent } from "../lib/ahrefs-analytics";
+import { appsDomainUrl } from "./apps-domain-cutover";
 import { sitePathForLocale } from "./docs-locale";
 import {
   getScreenshotTileScaleX,
@@ -147,7 +148,13 @@ export const featuredTemplates = [
   "plan",
 ].map((slug) => templates.find((template) => template.slug === slug)!);
 
-export function TemplateCard({ template }: { template: Template }) {
+export function TemplateCard({
+  template,
+  appsCutover,
+}: {
+  template: Template;
+  appsCutover: boolean;
+}) {
   const { locale } = useLocale();
   const t = useT();
   const templatePath = sitePathForLocale(`/apps/${template.slug}`, locale);
@@ -164,7 +171,7 @@ export function TemplateCard({ template }: { template: Template }) {
     <article className="group flex min-w-0 flex-col overflow-hidden border border-solid border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] transition-[background-color] duration-150 ease-[ease] hover:bg-[var(--b-bg-raised)]">
       <Link
         data-an-prefetch="viewport"
-        to={templatePath}
+        to={appsCutover ? appsDomainUrl(template.slug) : templatePath}
         className="flex flex-auto flex-col no-underline"
         onClick={() => {
           trackEvent("click template", {

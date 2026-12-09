@@ -6,6 +6,7 @@ import { A2AIdentityVerificationUnavailableError } from "../a2a/server.js";
 import type { ActionRunContext } from "../action.js";
 import { defineAction } from "../action.js";
 import type { ActionEntry } from "../agent/production-agent.js";
+import { McpOAuthRefreshUnavailableError } from "../mcp-client/oauth-client.js";
 import type { AuthSession } from "./auth.js";
 import {
   getRequestContext,
@@ -61,6 +62,14 @@ const mockRegisterAuthPublicPaths = vi.hoisted(() => vi.fn());
 const mockHasUiActionCapability = vi.hoisted(() => vi.fn(() => false));
 const mockCountActionFailure = vi.hoisted(() => vi.fn());
 const mockCountCredentialState = vi.hoisted(() => vi.fn());
+const mockEmbedDbExecute = vi.hoisted(() => vi.fn(async () => ({ rows: [] })));
+
+vi.mock("../db/client.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../db/client.js")>()),
+  getDbExec: () => ({
+    execute: (...args: unknown[]) => mockEmbedDbExecute(...args),
+  }),
+}));
 
 vi.mock("../tracking/failure-counters.js", () => ({
   countActionFailure: mockCountActionFailure,
@@ -149,9 +158,23 @@ vi.mock("./auth.js", () => ({
     mockRegisterAuthPublicPaths(...args),
   isLoopbackRequest: () => false,
 }));
-vi.mock("./embed-session.js", () => ({
+vi.mock("./embed-session.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./embed-session.js")>()),
+  FULL_APP_EMBED_SCOPE: "full-app",
   hasEmbedSessionRequestMarker: (event: any) =>
     mockHasEmbedSessionRequestMarker(event),
+  hasFullAppEmbedSession: (event: any) =>
+    event._hasFullAppEmbedSession ?? false,
+  presentsFullAppEmbedToken: (
+    ...args: Parameters<
+      typeof import("./embed-session.js").presentsFullAppEmbedToken
+    >
+  ) =>
+    args[0]._useRealEmbedSession
+      ? importOriginal<typeof import("./embed-session.js")>().then((actual) =>
+          actual.presentsFullAppEmbedToken(...args),
+        )
+      : (args[0]._presentsFullAppEmbedToken ?? false),
   hasLiveEmbedCapabilityCookie: (event: any) =>
     event._hasLiveEmbedCapabilityCookie ?? false,
   hasPresentedEmbedSessionCredential: (event: any) =>
@@ -166,8 +189,16 @@ vi.mock("./embed-session.js", () => ({
         (event._headers?.["x-agent-native-embed-target"] ||
           event._query?.__an_embed_target)),
     ),
-  resolveEmbedSessionFromRequest: (...args: unknown[]) =>
-    mockResolveEmbedSessionFromRequest(...args),
+  resolveEmbedSessionFromRequest: (
+    ...args: Parameters<
+      typeof import("./embed-session.js").resolveEmbedSessionFromRequest
+    >
+  ) =>
+    args[0]._useRealEmbedSession
+      ? importOriginal<typeof import("./embed-session.js")>().then((actual) =>
+          actual.resolveEmbedSessionFromRequest(...args),
+        )
+      : mockResolveEmbedSessionFromRequest(...args),
   resolvedEmbedCapabilityScope: (session: { scope?: string } | null) =>
     session?.scope?.startsWith("capability:") ? session.scope : undefined,
 }));
@@ -269,7 +300,7 @@ describe("mountActionRoutes", () => {
       _responseHeaders: {
         "cache-control": "no-store",
         "access-control-expose-headers":
-          "X-Agent-Native-Client-Mismatch,X-Agent-Native-Build-Id,X-Agent-Native-Client-Compatibility,Retry-After,X-Agent-Native-Browser-Persist,X-Agent-Native-Change-Marker,x-agent-native-widget-session-expired",
+          "X-Agent-Native-Client-Mismatch,X-Agent-Native-Build-Id,X-Agent-Native-Client-Compatibility,X-Agent-Native-Request-Id,X-Agent-Native-Action-Message,Retry-After,X-Agent-Native-Browser-Persist,X-Agent-Native-Change-Marker,x-agent-native-widget-session-expired",
         "x-agent-native-client-mismatch": "1",
       },
     });
@@ -499,6 +530,144 @@ describe("mountActionRoutes", () => {
     expect(run).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ["the UI capability cookie on its own origin", true, false, "runs"],
+    ["neither its header token nor the capability", false, false, "refused"],
+    ["its token in the header from the host's origin", false, true, "runs"],
+  ] as const)(
+    "treats a full-app panel's own request as the app UI with %s",
+    async (_name, capability, panelBearer, outcome) => {
+      const { mountActionRoutes } = await import("./action-routes.js");
+      const mounted: Array<{ path: string; handler: any }> = [];
+      const run = vi.fn(async () => ({ ok: true }));
+      const nitroApp = {
+        use: vi.fn((path: string, handler: any) =>
+          mounted.push({ path, handler }),
+        ),
+      };
+      mockHasUiActionCapability.mockReturnValue(capability);
+      mockResolveOrgScopeForEmail.mockResolvedValue({ status: "unknown" });
+      mockResolveEmbedSessionFromRequest.mockResolvedValue({
+        email: "owner@example.com",
+        token: "panel-token",
+        targetPath: "/inbox",
+        scope: "full-app",
+      });
+      mockHasEmbedSessionRequestMarker.mockReturnValue(true);
+      try {
+        mountActionRoutes(
+          nitroApp,
+          {
+            "get-thread": {
+              run,
+              uiOnly: true,
+              agentTool: false,
+              mcpTool: false,
+              toolCallable: false,
+            } as any,
+          },
+          { getOwnerFromEvent: async () => "owner@example.com" },
+        );
+        const event = {
+          _method: "POST",
+          _headers: {
+            "sec-fetch-site": panelBearer ? "cross-site" : "same-origin",
+            authorization: "Bearer panel-token",
+            "x-agent-native-frontend": "1",
+          },
+          _presentsFullAppEmbedToken: panelBearer,
+          req: { json: async () => ({}) },
+        };
+        const result = await mounted[0]!.handler(event);
+        if (outcome === "runs") {
+          expect(result).toEqual({ ok: true });
+          expect(run).toHaveBeenCalledOnce();
+        } else {
+          expect(result).toMatchObject({ errorCode: "ui_only_action" });
+          expect(event._status).toBe(403);
+          expect(run).not.toHaveBeenCalled();
+        }
+      } finally {
+        mockResolveEmbedSessionFromRequest.mockReset();
+        mockHasEmbedSessionRequestMarker.mockReset();
+        mockHasUiActionCapability.mockReset();
+      }
+    },
+  );
+
+  it.each([
+    ["a full-app panel", "refused"],
+    ["an expired full-app panel", "refused"],
+    ["the signed-in browser", "runs"],
+  ] as const)(
+    "runs a signed-in-browser action from %s: %s",
+    async (caller, outcome) => {
+      const { mountActionRoutes } = await import("./action-routes.js");
+      const mounted: Array<{ path: string; handler: any }> = [];
+      const run = vi.fn(async () => ({ ok: true }));
+      const nitroApp = {
+        use: vi.fn((path: string, handler: any) =>
+          mounted.push({ path, handler }),
+        ),
+      };
+      mockHasUiActionCapability.mockReturnValue(true);
+      mockResolveOrgScopeForEmail.mockResolvedValue({ status: "unknown" });
+      mockResolveEmbedSessionFromRequest.mockResolvedValue(
+        caller === "a full-app panel"
+          ? {
+              email: "owner@example.com",
+              token: "panel-token",
+              targetPath: "/inbox",
+              scope: "full-app",
+            }
+          : null,
+      );
+      mockHasEmbedSessionRequestMarker.mockReturnValue(
+        caller === "a full-app panel",
+      );
+      try {
+        mountActionRoutes(
+          nitroApp,
+          {
+            "create-org-service-token": {
+              run,
+              requiresSignedInBrowser: true,
+            } as any,
+          },
+          { getOwnerFromEvent: async () => "owner@example.com" },
+        );
+        const event = {
+          _method: "POST",
+          _headers: {
+            "sec-fetch-site": "same-origin",
+            "x-agent-native-frontend": "1",
+            ...(caller === "a full-app panel"
+              ? { authorization: "Bearer panel-token" }
+              : {}),
+          },
+          req: { json: async () => ({}) },
+          // A lapsed panel token no longer resolves, but it is still signed.
+          _hasFullAppEmbedSession: caller !== "the signed-in browser",
+        };
+        const result = await mounted[0]!.handler(event);
+        if (outcome === "runs") {
+          expect(result).toEqual({ ok: true });
+          expect(run).toHaveBeenCalledOnce();
+        } else {
+          expect(result).toMatchObject({
+            errorCode: "signed_in_browser_required",
+          });
+          expect(event._status).toBe(403);
+          expect(run).not.toHaveBeenCalled();
+        }
+      } finally {
+        mockResolveEmbedSessionFromRequest.mockReset();
+        mockHasEmbedSessionRequestMarker.mockReset();
+        mockHasUiActionCapability.mockReset();
+      }
+    },
+  );
+
   describe("approval on the HTTP action route", () => {
     type Caller =
       | "proven UI"
@@ -668,6 +837,179 @@ describe("mountActionRoutes", () => {
 
       expect(result.error).toContain("a service identity can never give it");
     });
+
+    it.each([
+      ["proven UI", true],
+      ["browser cookie without capability", true],
+      ["bearer with frontend header", false],
+      ["plain HTTP", false],
+      ["cross-site frontend header", false],
+    ] as const)(
+      "marks a %s call as the app page's: %s",
+      async (caller, appPage) => {
+        const { mountActionRoutes } = await import("./action-routes.js");
+        const mounted: Array<(event: unknown) => Promise<unknown>> = [];
+        const contexts: Array<ReturnType<typeof getRequestContext>> = [];
+        const run = vi.fn(async () => {
+          contexts.push(getRequestContext());
+          return { ok: true };
+        });
+        const owner = "owner@example.com";
+        if (caller === "proven UI") {
+          mockHasUiActionCapability.mockReturnValue(true);
+        }
+        mockGetBrowserCookieSession.mockResolvedValue({
+          email: owner,
+        } as AuthSession);
+        const entry: ActionEntry = {
+          tool: { description: "Save a position" },
+          run,
+        };
+        mountActionRoutes(
+          {
+            use: (
+              _path: string,
+              handler: (event: unknown) => Promise<unknown>,
+            ) => mounted.push(handler),
+          },
+          { "save-position": entry },
+          { getOwnerFromEvent: async () => owner },
+        );
+        const event = {
+          _method: "POST",
+          _headers: {
+            host: "app.example.com",
+            "sec-fetch-site":
+              caller === "cross-site frontend header"
+                ? "cross-site"
+                : "same-origin",
+            cookie: "an_session=test-browser-session",
+            ...(caller === "bearer with frontend header"
+              ? { authorization: "Bearer test-token" }
+              : {}),
+            ...(caller === "plain HTTP"
+              ? {}
+              : { "x-agent-native-frontend": "1" }),
+          },
+          context: {},
+          req: { json: async () => ({ positionMs: 1 }) },
+        };
+
+        await mounted.at(0)?.(event);
+
+        expect(run).toHaveBeenCalledTimes(1);
+        expect(contexts.map((context) => context?.appPageRequest)).toEqual([
+          appPage,
+        ]);
+        expect(contexts.map((context) => context?.provenUiRequest)).toEqual([
+          caller === "proven UI",
+        ]);
+      },
+    );
+
+    it("lets a full-app panel owner's frontend perform an approval-gated action", async () => {
+      vi.stubEnv("OAUTH_STATE_SECRET", "full-app-panel-test-secret");
+      mockEmbedDbExecute.mockReset().mockResolvedValue({ rows: [] });
+      const { signEmbedSessionToken } = await import("./embed-session.js");
+      const token = signEmbedSessionToken({
+        ownerEmail: "owner@example.com",
+        orgId: "org-1",
+        targetPath: "/tasks-2",
+        audienceHost: "https://app.example.com",
+        scope: "full-app",
+      });
+      const { mountActionRoutes } = await import("./action-routes.js");
+      const mounted: Array<{ path: string; handler: any }> = [];
+      const run = vi.fn(async () => ({ ok: true }));
+      mountActionRoutes(
+        {
+          use: vi.fn((path: string, handler: any) =>
+            mounted.push({ path, handler }),
+          ),
+        },
+        {
+          "manage-issue-trash": {
+            run,
+            needsApproval: ({ operation }: { operation: string }) =>
+              operation !== "restore",
+            changeResource: "issue",
+            mcpAnnotations: { destructiveHint: true },
+          } as any,
+        },
+        {
+          getOwnerFromEvent: async () => "owner@example.com",
+          resolveOrgId: async () => "org-1",
+        },
+      );
+      const event: any = {
+        _method: "POST",
+        _useRealEmbedSession: true,
+        _headers: {
+          authorization: `Bearer ${token}`,
+          "x-agent-native-embed-target": "/tasks-2",
+          "x-agent-native-frontend": "1",
+          origin: "https://claude.ai",
+          host: "app.example.com",
+          "sec-fetch-site": "cross-site",
+        },
+        url: new URL(
+          "https://app.example.com/_agent-native/actions/manage-issue-trash",
+        ),
+        req: {
+          method: "POST",
+          url: "https://app.example.com/_agent-native/actions/manage-issue-trash",
+          json: async () => ({ operation: "trash", issueId: "issue-1" }),
+        },
+      };
+
+      const result = await mounted[0]!.handler(event);
+
+      expect(event._status).toBeUndefined();
+      expect(result).toEqual({ ok: true });
+      expect(run).toHaveBeenCalledOnce();
+    });
+
+    it.each([
+      [
+        { oauthClientId: "client-1" },
+        "codex-mcp-client/0.167.0",
+        { userAgent: "codex-mcp-client/0.167.0", oauthClientId: "client-1" },
+      ],
+      [{}, "claude-code/2.1.308", { userAgent: "claude-code/2.1.308" }],
+      [{ oauthClientId: "client-1" }, undefined, { oauthClientId: "client-1" }],
+    ])(
+      "hands an MCP bearer %o with User-Agent %s its client facts",
+      async (credential, userAgent, mcpClient) => {
+        const { mountActionRoutes } = await import("./action-routes.js");
+        const mounted: Array<{ path: string; handler: any }> = [];
+        const run = vi.fn(async (_args: unknown, ctx: any) => ({
+          mcpClient: ctx?.mcpClient,
+        }));
+        const owner = "owner@example.com";
+        mountActionRoutes(
+          {
+            use: vi.fn((path: string, handler: any) =>
+              mounted.push({ path, handler }),
+            ),
+          },
+          { "read-thing": { run } as any },
+          { getOwnerFromEvent: async () => owner },
+        );
+        const event: any = {
+          _method: "POST",
+          _headers: {
+            host: "app.example.com",
+            ...(userAgent ? { "user-agent": userAgent } : {}),
+          },
+          context: {
+            __anVerifiedMcpCredential: { userEmail: owner, ...credential },
+          },
+          req: { json: async () => ({}) },
+        };
+
+        expect(await mounted.at(0)?.handler(event)).toEqual({ mcpClient });
+      },
+    );
   });
 
   it.each([
@@ -982,6 +1324,54 @@ describe("mountActionRoutes", () => {
     },
   );
 
+  it.each([
+    ["declared read-only", { readOnly: true }, true],
+    [
+      "read-only with a read plan-mode effect",
+      { readOnly: true, planMode: { effect: "read" } },
+      true,
+    ],
+    ["undeclared", {}, false],
+    ["declared writing", { readOnly: false }, false],
+    [
+      "read-only only for some arguments",
+      { readOnly: true, planMode: { effect: () => "read" } },
+      false,
+    ],
+  ] as const)(
+    "vouches in a GET 405 only for a POST action %s for every call",
+    async (_label, declaration, vouched) => {
+      const { mountActionRoutes } = await import("./action-routes.js");
+      const mounted: Array<{ path: string; handler: any }> = [];
+      const run = vi.fn(async () => ({ ok: true }));
+      const nitroApp = {
+        use: vi.fn((path: string, handler: any) =>
+          mounted.push({ path, handler }),
+        ),
+      };
+
+      mountActionRoutes(nitroApp, {
+        "list-items": {
+          http: { method: "POST" },
+          ...declaration,
+          run,
+        } as any,
+      });
+      const event = {
+        _method: "GET",
+        _headers: { "x-agent-native-frontend": "1" },
+        req: { url: "http://app.test/_agent-native/actions/list-items" },
+      };
+
+      await expect(mounted[0]!.handler(event)).resolves.toEqual({
+        error: "Method not allowed. Use POST.",
+        ...(vouched ? { readOnly: true } : {}),
+      });
+      expect(event).toMatchObject({ _status: 405 });
+      expect(run).not.toHaveBeenCalled();
+    },
+  );
+
   it("mounts package actions registered through another core module instance", async () => {
     const packageCore = await import("./action-discovery.js");
     const packageRun = vi.fn(async () => ({ source: "package" }));
@@ -1063,33 +1453,50 @@ describe("mountActionRoutes", () => {
     );
   });
 
-  it("uses action error statusCode for HTTP responses", async () => {
-    const { mountActionRoutes } = await import("./action-routes.js");
-    const mounted: Array<{ path: string; handler: any }> = [];
-    const nitroApp = {
-      use: vi.fn((path: string, handler: any) =>
-        mounted.push({ path, handler }),
-      ),
-    };
-    const err = Object.assign(new Error("Forbidden"), { statusCode: 403 });
-    const actions: Record<string, ActionEntry> = {
-      "share-resource": {
-        run: vi.fn(async () => {
-          throw err;
-        }),
-      } as any,
-    };
+  it.each([
+    [
+      Object.assign(new Error("Forbidden"), { statusCode: 403 }),
+      403,
+      { error: "Forbidden", errorCode: "action_http_403" },
+    ],
+    [
+      new McpOAuthRefreshUnavailableError(),
+      503,
+      { error: "Internal server error", errorCode: "action_execution_failed" },
+    ],
+  ])(
+    "uses action error statusCode for HTTP responses",
+    async (err, status, expected) => {
+      mockResolveOrgScopeForEmail.mockResolvedValue({ status: "personal" });
+      const { mountActionRoutes } = await import("./action-routes.js");
+      const mounted: Array<{ path: string; handler: any }> = [];
+      const nitroApp = {
+        use: vi.fn((path: string, handler: any) =>
+          mounted.push({ path, handler }),
+        ),
+      };
+      const actions: Record<string, ActionEntry> = {
+        "share-resource": {
+          run: vi.fn(async () => {
+            throw err;
+          }),
+        } as any,
+      };
 
-    mountActionRoutes(nitroApp, actions, {
-      getOwnerFromEvent: async () => "owner@example.com",
-    });
+      mountActionRoutes(nitroApp, actions, {
+        getOwnerFromEvent: async () => "owner@example.com",
+      });
 
-    const event = { _method: "POST", req: { json: async () => ({}) } };
-    const result = await mounted[0].handler(event);
+      const event: any = { _method: "POST", req: { json: async () => ({}) } };
+      const result = await mounted[0].handler(event);
 
-    expect(result).toEqual({ error: "Forbidden" });
-    expect(event._status).toBe(403);
-  });
+      expect(result).toEqual(expected);
+      expect(event._status).toBe(status);
+      expect(event._responseHeaders).not.toHaveProperty(
+        "x-agent-native-action-message",
+      );
+    },
+  );
 
   it("adds a Better Auth id resolved directly from the trusted owner context", async () => {
     const { mountActionRoutes } = await import("./action-routes.js");
@@ -1249,7 +1656,8 @@ describe("mountActionRoutes", () => {
     expect(observedAuthUserId).toBeUndefined();
   });
 
-  it("preserves typed action contract conflicts without exposing arbitrary errors", async () => {
+  it("preserves a framework contract conflict without marking it as authored", async () => {
+    mockResolveOrgScopeForEmail.mockResolvedValue({ status: "personal" });
     const { ActionContractError } = await import("../action.js");
     const { mountActionRoutes } = await import("./action-routes.js");
     const mounted: Array<{ path: string; handler: any }> = [];
@@ -1279,6 +1687,211 @@ describe("mountActionRoutes", () => {
       error: "Stale schema",
       errorCode: "SCHEMA_REVISION_CONFLICT",
       details: { expected: "before", actual: "after" },
+    });
+    expect((event as any)._responseHeaders).not.toHaveProperty(
+      "x-agent-native-action-message",
+    );
+  });
+
+  it("types a transaction conflict as a 409 without marking its text as user-authored", async () => {
+    const { mountActionRoutes } = await import("./action-routes.js");
+    const mounted: Array<{ path: string; handler: any }> = [];
+    const nitroApp = {
+      use: vi.fn((path: string, handler: any) =>
+        mounted.push({ path, handler }),
+      ),
+    };
+    mountActionRoutes(nitroApp, {
+      updateItem: defineAction({
+        description: "Update an item",
+        schema: z.object({}),
+        http: { method: "POST" },
+        run: async () => {
+          throw Object.assign(new Error("deadlock detected"), {
+            code: "40P01",
+          });
+        },
+      }) as any,
+    });
+    const event: any = { _method: "POST", req: { json: async () => ({}) } };
+    const result = await mounted[0].handler(event);
+
+    expect(event._status).toBe(409);
+    expect(result).toEqual({
+      error:
+        "The database rolled back this action's transaction because it conflicted with another transaction running at the same time. Anything the action saved outside that transaction stays saved, so read the current state and redo only what is missing.",
+      errorCode: "transaction_conflict",
+      details: { sqlState: "40P01" },
+    });
+    expect(event._responseHeaders ?? {}).not.toHaveProperty(
+      "x-agent-native-action-message",
+    );
+  });
+
+  describe("action-message marker", () => {
+    async function failWith(run: () => unknown) {
+      mockResolveOrgScopeForEmail.mockResolvedValue({ status: "personal" });
+      const { mountActionRoutes } = await import("./action-routes.js");
+      const mounted: Array<{ path: string; handler: any }> = [];
+      mountActionRoutes(
+        {
+          use: vi.fn((path: string, handler: any) =>
+            mounted.push({ path, handler }),
+          ),
+        },
+        {
+          updateItem: {
+            run: vi.fn(async () => run()),
+            http: { method: "POST" as const },
+          },
+        } as any,
+        { getOwnerFromEvent: async () => "owner@example.com" },
+      );
+      const event: any = { _method: "POST", req: { json: async () => ({}) } };
+      const result = await mounted[0].handler(event);
+      return {
+        result,
+        status: event._status,
+        headers: event._responseHeaders as Record<string, string>,
+      };
+    }
+
+    async function expectHiddenDenial(run: () => unknown, message: string) {
+      const { actionErrorMessage, callAction } =
+        await import("../client/use-action.js");
+      const { result, status, headers } = await failWith(run);
+      expect(status).toBe(403);
+      expect(result).toEqual({ error: message, errorCode: "action_http_403" });
+      expect(headers).not.toHaveProperty("x-agent-native-action-message");
+
+      vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+        Response.json(result, { status, headers }),
+      );
+      const error = await callAction("updateItem").catch((err) => err);
+      expect(actionErrorMessage(error, "Could not update the item.")).toBe(
+        "Could not update the item.",
+      );
+    }
+
+    it("leaves a resource access denial from inside the run unmarked", async () => {
+      const { pgTable, text } = await import("drizzle-orm/pg-core");
+      const { assertAccess } = await import("../sharing/access.js");
+      const { registerShareableResource } =
+        await import("../sharing/registry.js");
+      const type = "action-message-test-resource";
+      registerShareableResource({
+        type,
+        resourceTable: pgTable("action_message_test_resources", { id: text() }),
+        sharesTable: pgTable("action_message_test_shares", { id: text() }),
+        displayName: "Test resource",
+        getDb: () => ({
+          select: () => ({ from: () => ({ where: async () => [] }) }),
+        }),
+      });
+
+      await expectHiddenDenial(
+        () => assertAccess(type, "missing-resource"),
+        `No access to ${type} missing-resource`,
+      );
+    });
+
+    it("leaves an action access policy denial from inside the run unmarked", async () => {
+      const { assertActionAccess } =
+        await import("../authorization/check-action.js");
+      await expectHiddenDenial(
+        () =>
+          assertActionAccess(
+            {
+              scope: "resource",
+              resource: { type: "design", idFrom: "designId" },
+            },
+            {},
+          ),
+        "The action did not provide designId for design.",
+      );
+    });
+
+    it("does not mark framework contract errors with new codes", async () => {
+      const { ActionContractError } = await import("../action.js");
+      const { status, headers } = await failWith(() => {
+        throw new ActionContractError("Configure BUILDER_PUBLIC_KEY.", {
+          errorCode: "builder_legacy_public_key_required",
+          statusCode: 400,
+        });
+      });
+      expect(status).toBe(400);
+      expect(headers).not.toHaveProperty("x-agent-native-action-message");
+    });
+
+    it("marks declared no-write refusals but not an unmarked NoWriteError", async () => {
+      const { defineActionErrors, NoWriteError } = await import("../action.js");
+      const errors = defineActionErrors("name_taken");
+      const authored = await failWith(() =>
+        errors.noWrite("That name is taken.", "name_taken"),
+      );
+      expect(authored.headers).toHaveProperty(
+        "x-agent-native-action-message",
+        "1",
+      );
+
+      const unmarked = await failWith(() => {
+        throw new NoWriteError("Framework refusal", {
+          errorCode: "name_taken",
+        });
+      });
+      expect(unmarked.headers).not.toHaveProperty(
+        "x-agent-native-action-message",
+      );
+    });
+
+    it.each([false, true])(
+      "marks a nameTaken() refusal and shows the suggested name (noWrite: %s)",
+      async (noWrite) => {
+        const { nameTaken } = await import("../free-name/server.js");
+        const { actionErrorMessage, callAction } =
+          await import("../client/use-action.js");
+        const { result, status, headers } = await failWith(() => {
+          throw nameTaken("file", "x.html", "x-2.html", { noWrite });
+        });
+        expect(status).toBe(409);
+        expect(result).toMatchObject({
+          errorCode: "name_taken",
+          details: { name: "x.html", suggestion: "x-2.html" },
+        });
+        expect(headers).toHaveProperty("x-agent-native-action-message", "1");
+
+        vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+          Response.json(result, { status, headers }),
+        );
+        const error = await callAction("updateItem").catch((err) => err);
+        expect(actionErrorMessage(error, "Could not update the item.")).toBe(
+          'A file named "x.html" already exists. Pick another name, such as "x-2.html", which is free.',
+        );
+      },
+    );
+
+    it("does not mark a fail() 5xx with a validation-like message", async () => {
+      const { fail } = await import("../action.js");
+      const { status, headers } = await failWith(() =>
+        fail("Invalid action parameters for upstream service", {
+          statusCode: 503,
+        }),
+      );
+      expect(status).toBe(503);
+      expect(headers).not.toHaveProperty("x-agent-native-action-message");
+    });
+
+    it("does not let fail() opt in with the reserved unexpected failure code", async () => {
+      const { fail } = await import("../action.js");
+      const { result, status, headers } = await failWith(() =>
+        fail("Not caller-facing.", { errorCode: "action_execution_failed" }),
+      );
+      expect(status).toBe(500);
+      expect(result).toEqual({
+        error: "Internal server error",
+        errorCode: "action_execution_failed",
+      });
+      expect(headers).not.toHaveProperty("x-agent-native-action-message");
     });
   });
 
@@ -1345,6 +1958,49 @@ describe("mountActionRoutes", () => {
     expect(run).not.toHaveBeenCalled();
   });
 
+  it("preserves an empty GET scope and a typed credit conflict over HTTP", async () => {
+    mockResolveOrgScopeForEmail.mockResolvedValue({ status: "unknown" });
+    const { fail } = await import("../action.js");
+    const { mountActionRoutes } = await import("./action-routes.js");
+    const mounted: Array<{ path: string; handler: any }> = [];
+    const nitroApp = {
+      use: vi.fn((path: string, handler: any) =>
+        mounted.push({ path, handler }),
+      ),
+    };
+    const run = vi.fn(async ({ orgId }: { orgId?: string }) => {
+      if (orgId === "") {
+        fail("The active organization changed. Please retry.", {
+          errorCode: "builder_credit_org_mismatch",
+          statusCode: 409,
+        });
+      }
+      return { orgId: orgId ?? "omitted" };
+    });
+    mountActionRoutes(
+      nitroApp,
+      {
+        "get-builder-credit-status": { run, http: { method: "GET" } },
+      } as any,
+      { getOwnerFromEvent: async () => "owner@example.com" },
+    );
+    const event = {
+      _method: "GET",
+      _status: undefined as number | undefined,
+      req: {
+        url: "http://localhost/_agent-native/actions/get-builder-credit-status?orgId=",
+      },
+    };
+
+    const result = await mounted[0]!.handler(event);
+    expect(run).toHaveBeenCalledWith({ orgId: "" }, expect.anything());
+    expect(event._status).toBe(409);
+    expect(result).toEqual({
+      error: "The active organization changed. Please retry.",
+      errorCode: "builder_credit_org_mismatch",
+    });
+  });
+
   it("echoes a fail() message instead of a generic 500", async () => {
     const { fail } = await import("../scripts/utils.js");
     const { mountActionRoutes } = await import("./action-routes.js");
@@ -1365,10 +2021,16 @@ describe("mountActionRoutes", () => {
     mountActionRoutes(nitroApp, actions as any, {
       getOwnerFromEvent: async () => "owner@example.com",
     });
-    const event = { _method: "POST", req: { json: async () => ({}) } };
+    const event: any = { _method: "POST", req: { json: async () => ({}) } };
     const result = await mounted[0].handler(event);
 
     expect(event._status).toBe(404);
+    expect(event._responseHeaders).toMatchObject({
+      "x-agent-native-action-message": "1",
+      "access-control-expose-headers": expect.stringContaining(
+        "X-Agent-Native-Action-Message",
+      ),
+    });
     expect(result).toEqual({
       error: "No such meeting",
       errorCode: "not_found",
@@ -1505,7 +2167,10 @@ describe("mountActionRoutes", () => {
     const result = await mounted[0].handler(event);
 
     expect(event._status).toBe(500);
-    expect(result).toEqual({ error: "Internal server error" });
+    expect(result).toEqual({
+      error: "Internal server error",
+      errorCode: "action_execution_failed",
+    });
     expect(JSON.stringify(consoleError.mock.calls)).not.toContain(privateValue);
     expect(JSON.stringify(consoleError.mock.calls)).toContain(
       "params: <redacted>",
@@ -1608,6 +2273,9 @@ describe("mountActionRoutes", () => {
     const result = await mounted[0].handler(event);
 
     expect(event._status).toBe(500);
+    expect(event._responseHeaders).not.toHaveProperty(
+      "x-agent-native-action-message",
+    );
     expect(result).toEqual({
       error: "Verification timed out",
       errorCode: "workspace_feature_flag_verification_timeout",
@@ -1652,7 +2320,10 @@ describe("mountActionRoutes", () => {
       };
       const result = await mounted[0].handler(event);
 
-      expect(result).toEqual({ error: "Internal server error" });
+      expect(result).toEqual({
+        error: "Internal server error",
+        errorCode: "action_execution_failed",
+      });
       expect(event._status).toBe(500);
       expect(provider).toHaveBeenCalledWith(error, {
         route: "/_agent-native/actions/resolve-notion-sync-conflict",
@@ -2008,8 +2679,11 @@ describe("mountActionRoutes", () => {
     "binds a public Design read to $requestedId with browser identity $browserUser",
     async ({ requestedId, browserUser }) => {
       const { mountActionRoutes } = await import("./action-routes.js");
-      const { getRequestAuthCapability, getRequestUserEmail } =
-        await import("./request-context.js");
+      const {
+        getRequestAuthCapability,
+        getRequestCapabilitySessionId,
+        getRequestUserEmail,
+      } = await import("./request-context.js");
       const mounted: Array<{ path: string; handler: any }> = [];
       const nitroApp = {
         use: vi.fn((path: string, handler: any) =>
@@ -2021,6 +2695,7 @@ describe("mountActionRoutes", () => {
         token: "signed-capability",
         targetPath: "/visual-edit/design_1",
         scope: "capability:visual-edit:design:design_1",
+        sessionId: "a".repeat(64),
       });
       const unauthenticated = Object.assign(new Error("Unauthenticated"), {
         statusCode: 401,
@@ -2029,6 +2704,7 @@ describe("mountActionRoutes", () => {
         ctxUserEmail: ctx?.userEmail,
         requestUserEmail: getRequestUserEmail(),
         authCapability: getRequestAuthCapability(),
+        capabilitySessionId: getRequestCapabilitySessionId(),
       }));
 
       mountActionRoutes(
@@ -2065,6 +2741,7 @@ describe("mountActionRoutes", () => {
         ctxUserEmail: browserUser,
         requestUserEmail: browserUser,
         authCapability: "capability:visual-edit:design:design_1",
+        capabilitySessionId: "a".repeat(64),
       });
     },
   );
@@ -3145,6 +3822,8 @@ describe("mountActionRoutes", () => {
     expect(anonymousRequest._status).toBe(401);
     expect(run).not.toHaveBeenCalled();
 
+    mockResolveOrgScopeForEmail.mockResolvedValue({ status: "personal" });
+
     await expect(
       mounted[0]!.handler({
         _method: "GET",
@@ -3158,7 +3837,7 @@ describe("mountActionRoutes", () => {
     expect(run).toHaveBeenCalledOnce();
   });
 
-  it("uses the canonical fallback app ID and marks ticketed safe reads", async () => {
+  it("publishes change markers for ticketed widget actions classified as writes", async () => {
     const { createMcpDirectoryWidgetReadCapability } =
       await import("../shared/embed-auth.js");
     const { mountActionRoutes } = await import("./action-routes.js");
@@ -3227,7 +3906,10 @@ describe("mountActionRoutes", () => {
       mcpDirectoryWidgetResourceIds: { deckId: "deck-1" },
     });
     expect(run).toHaveBeenCalledOnce();
-    expect(mockNotifyActionChange).not.toHaveBeenCalled();
+    expect(mockNotifyActionChange).toHaveBeenCalledWith({
+      actionName: "get-deck",
+      owner: "ticket-owner@example.com",
+    });
   });
 
   it("carries only the ticketed widget write actions into scoped read context", async () => {
@@ -5132,6 +5814,42 @@ describe("mountActionRoutes", () => {
     expect(actions.mutate.run).not.toHaveBeenCalled();
   });
 
+  it("answers preflight and wrong-method requests without importing a deployed action", async () => {
+    const { mountActionRoutes } = await import("./action-routes.js");
+    const { deployedAction } = await import("./lazy-actions.harness.js");
+    type Handler = (event: object) => Promise<unknown>;
+    const handlers: Handler[] = [];
+    const nitroApp = {
+      use: vi.fn((_path: string, handler: Handler) => handlers.push(handler)),
+    };
+    const module = {
+      default: defineAction({
+        description: "Save a note",
+        schema: z.object({ title: z.string() }),
+        run: async () => ({ ok: true }),
+      }),
+    };
+    const load = vi.fn(async () => module);
+    const entry = deployedAction("save-note", module, load);
+    mountActionRoutes(nitroApp, { "save-note": entry });
+    const handler = handlers.at(0);
+    if (!handler) throw new Error("save-note route was not mounted");
+
+    const preflight = { _method: "OPTIONS" };
+    await handler(preflight);
+    const wrongMethod = {
+      _method: "GET",
+      req: { url: "http://app.test/_agent-native/actions/save-note" },
+    };
+    await expect(handler(wrongMethod)).resolves.toEqual({
+      error: "Method not allowed. Use POST.",
+    });
+
+    expect(preflight).toMatchObject({ _status: 204 });
+    expect(wrongMethod).toMatchObject({ _status: 405 });
+    expect(load).not.toHaveBeenCalled();
+  });
+
   it("rejects OPTIONS from disallowed cross-origin callers", async () => {
     const { mountActionRoutes } = await import("./action-routes.js");
     const mounted: Array<{ path: string; handler: any }> = [];
@@ -5640,17 +6358,22 @@ describe("mountActionRoutes", () => {
           }),
         } as unknown as Record<string, ActionEntry>,
       );
-      const result = await mounted[0].handler({
+      const event: any = {
         _method: "POST",
         _headers: {},
         req: {
           url: "http://app.test/_agent-native/actions/rename-title",
           json: async () => ({ title: 5 }),
         },
-      });
+      };
+      const result = await mounted[0].handler(event);
       expect(result).toMatchObject({
         error: expect.stringMatching(/^Invalid action parameters/),
+        errorCode: "action_invalid_parameters",
       });
+      expect(event._responseHeaders).not.toHaveProperty(
+        "x-agent-native-action-message",
+      );
       expect(recordActionAudit).toHaveBeenCalledTimes(1);
       expect(recordActionAudit.mock.calls[0]![0]).toMatchObject({
         status: "error",
@@ -6472,6 +7195,7 @@ describe("mountActionRoutes", () => {
     const recordActionAudit = vi.fn();
     const track = vi.fn();
     vi.doMock("../db/client.js", () => ({
+      getEnclosingTransactionDbExec: () => undefined,
       getDbExec: () => ({ execute }),
       isTransientDatabaseError: () => false,
     }));
@@ -7046,42 +7770,55 @@ describe("mountActionRoutes", () => {
     expect(received.orgId).toBeNull();
   });
 
-  it.each(['relation "org_members" does not exist'])(
-    "suppresses the verified first-boot missing org table error: %s",
-    async (message) => {
+  it.each([
+    ["first boot", 'relation "org_members" does not exist', "42P01", true],
+    ["denied", "permission denied for table org_members", "42501", false],
+    ["unknown", "membership lookup failed", undefined, false],
+    ["other table", 'relation "settings" does not exist', "42P01", false],
+  ] as const)(
+    "dispatches only the real first-boot resolver exception: %s",
+    async (_label, message, code, allowed) => {
+      const org =
+        await vi.importActual<typeof import("../org/context.js")>(
+          "../org/context.js",
+        );
+      mockResolveOrgIdForEmail.mockImplementation(org.resolveOrgIdForEmail);
+      mockResolveOrgScopeForEmail.mockImplementation(
+        org.resolveOrgScopeForEmail,
+      );
+      const db = await import("../db/client.js");
+      const failure = Object.assign(new Error(message), { code });
+      const execute = vi.fn().mockRejectedValue(failure);
+      vi.spyOn(db, "getDbExec").mockReturnValue({ execute } as any);
       const { mountActionRoutes } = await import("./action-routes.js");
-      mockResolveOrgIdForEmail.mockRejectedValue(new Error(message));
-      const mounted: Array<{ path: string; handler: any }> = [];
-      const nitroApp = {
-        use: vi.fn((path: string, handler: any) =>
-          mounted.push({ path, handler }),
-        ),
-      };
-      let received: any;
+      const mounted: Array<{ handler: any }> = [];
+      const run = vi.fn(async () => getRequestContext());
       mountActionRoutes(
-        nitroApp,
+        { use: (_path: string, handler: any) => mounted.push({ handler }) },
+        { "do-thing": { run } as any },
         {
-          "do-thing": {
-            run: vi.fn(async (_params, ctx) => {
-              received = ctx;
-              return { ok: true };
-            }),
-          } as any,
-        },
-        {
-          getOwnerFromEvent: async () => "steve@example.com",
+          getOwnerFromEvent: async () => "first-boot@example.test",
           resolveOrgId: async () => null,
         },
       );
+      const response = mounted[0]!.handler({
+        _method: "POST",
+        _headers: { "x-agent-native-frontend": "1" },
+        context: {},
+        req: { json: async () => ({}) },
+      });
 
-      await expect(
-        mounted[0].handler({
-          _method: "POST",
-          _headers: { "x-agent-native-frontend": "1" },
-          req: { json: async () => ({}) },
-        }),
-      ).resolves.toEqual({ ok: true });
-      expect(received.orgId).toBeNull();
+      if (allowed) {
+        await expect(response).resolves.toMatchObject({
+          userEmail: "first-boot@example.test",
+        });
+        expect(await response).not.toHaveProperty("orgScope", "personal");
+        expect(run).toHaveBeenCalledOnce();
+      } else {
+        await expect(response).rejects.toBe(failure);
+        expect(run).not.toHaveBeenCalled();
+      }
+      expect(execute).toHaveBeenCalled();
     },
   );
 
@@ -7434,7 +8171,10 @@ describe("action boundary error classification", () => {
     try {
       const { status, result, captured } = await invoke(error, true);
       expect(status).toBe(500);
-      expect(result).toEqual({ error: "Internal server error" });
+      expect(result).toEqual({
+        error: "Internal server error",
+        errorCode: "action_execution_failed",
+      });
       expect(captured).toHaveBeenCalledOnce();
       const [reported, context] = captured.mock.calls[0] as unknown as [
         Error,
@@ -7466,6 +8206,65 @@ describe("action boundary error classification", () => {
     expect(captured).not.toHaveBeenCalled();
   });
 
+  it("answers a refused padded call with a 400 the caller can act on", async () => {
+    const { mountActionRoutes } = await import("./action-routes.js");
+    const { registerErrorCaptureProvider } = await import("./capture-error.js");
+    const mounted: Array<{ path: string; handler: any }> = [];
+    const provider = vi.fn(() => "evt_padded");
+    const unregister = registerErrorCaptureProvider(
+      "padded-call-test",
+      provider,
+    );
+    const run = vi.fn(async () => ({ ok: true }));
+    mockCountActionFailure.mockClear();
+    try {
+      mountActionRoutes(
+        {
+          use: vi.fn((path: string, handler: any) =>
+            mounted.push({ path, handler }),
+          ),
+        },
+        {
+          "update-item": defineAction({
+            description: "Update an item.",
+            schema: z.object({
+              id: z.string(),
+              title: z.string().optional(),
+              label: z.string().optional(),
+            }),
+            http: { method: "POST" },
+            run,
+          }) as any,
+        },
+      );
+      // `title: null` is padding, but `label: ""` could be a real clear.
+      const event = {
+        _method: "POST",
+        req: { json: async () => ({ id: "a", title: null, label: "" }) },
+      };
+      const result = await mounted[0].handler(event);
+
+      expect((event as any)._status).toBe(400);
+      expect(result).toEqual({
+        error: expect.stringContaining(
+          "Retry the native tool with sparse JSON",
+        ),
+        errorCode: "ambiguous_tool_placeholders",
+      });
+      expect(run).not.toHaveBeenCalled();
+      expect(provider).not.toHaveBeenCalled();
+      expect(mockCountActionFailure).toHaveBeenCalledWith(
+        expect.objectContaining({
+          action: "update-item",
+          status: 400,
+          errorCode: "ambiguous_tool_placeholders",
+        }),
+      );
+    } finally {
+      unregister();
+    }
+  });
+
   it("keeps a credential store outage a captured 500", async () => {
     const { EngineError } = await import("../agent/engine/types.js");
     const error = new EngineError("LLM credential store is unavailable", {
@@ -7474,7 +8273,10 @@ describe("action boundary error classification", () => {
     const { status, result, captured } = await invoke(error);
 
     expect(status).toBe(500);
-    expect(result).toEqual({ error: "Internal server error" });
+    expect(result).toEqual({
+      error: "Internal server error",
+      errorCode: "action_execution_failed",
+    });
     expect(captured).toHaveBeenCalledWith(error, expect.anything());
   });
 
@@ -7485,7 +8287,10 @@ describe("action boundary error classification", () => {
     const { status, result, captured } = await invoke(error);
 
     expect(status).toBe(500);
-    expect(result).toEqual({ error: "Internal server error" });
+    expect(result).toEqual({
+      error: "Internal server error",
+      errorCode: "action_execution_failed",
+    });
     expect(captured).toHaveBeenCalledTimes(1);
   });
 
@@ -7557,7 +8362,10 @@ describe("action boundary error classification", () => {
     const { status, result, captured } = await invoke(error);
 
     expect(status).toBe(500);
-    expect(result).toEqual({ error: "Internal server error" });
+    expect(result).toEqual({
+      error: "Internal server error",
+      errorCode: "action_execution_failed",
+    });
     expect(captured).toHaveBeenCalledTimes(1);
   });
 
@@ -7567,7 +8375,10 @@ describe("action boundary error classification", () => {
     try {
       const { status, result, captured } = await invoke(error);
       expect(status).toBe(500);
-      expect(result).toEqual({ error: "Internal server error" });
+      expect(result).toEqual({
+        error: "Internal server error",
+        errorCode: "action_execution_failed",
+      });
       expect(captured).toHaveBeenCalledWith(error, expect.anything());
       expect(JSON.stringify(logged.mock.calls)).toContain(error.message);
     } finally {
@@ -7585,7 +8396,10 @@ describe("action boundary error classification", () => {
       const { status, result, captured } = await invoke(error);
 
       expect(status, message).toBe(500);
-      expect(result).toEqual({ error: "Internal server error" });
+      expect(result).toEqual({
+        error: "Internal server error",
+        errorCode: "action_execution_failed",
+      });
       expect(captured).toHaveBeenCalledWith(error, expect.anything());
     }
   });
@@ -7683,6 +8497,7 @@ describe("action boundary error classification", () => {
 
       await expect(mounted[0](event)).resolves.toEqual({
         error: "Internal server error",
+        errorCode: "action_execution_failed",
       });
       expect(event._status).toBe(500);
       expect(mockNotifyActionChange).toHaveBeenCalledTimes(readOnly ? 0 : 1);
@@ -8395,6 +9210,84 @@ describe("mountWebMcpActionRoutes", () => {
         ).rejects.toMatchObject({ statusCode: 401 });
     },
   );
+
+  it("registers a signed-out board's write tools for its own design only", async () => {
+    const { mountWebMcpActionRoutes } = await import("./action-routes.js");
+    const mounted: Array<{ path: string; handler: any }> = [];
+    const nitroApp = {
+      use: vi.fn((path: string, handler: any) =>
+        mounted.push({ path, handler }),
+      ),
+    };
+    mockResolveEmbedSessionFromRequest.mockResolvedValue({
+      email: "workspace+abc@local.visual-edit.agent-native.invalid",
+      token: "signed-capability",
+      targetPath: "/visual-edit/design_1",
+      scope: "capability:visual-edit:design:design_1",
+    });
+    const createFile = vi.fn(async () => ({ id: "file_1" }));
+    const shareResource = vi.fn();
+    const unauthenticated = Object.assign(new Error("Unauthorized"), {
+      statusCode: 401,
+    });
+    mountWebMcpActionRoutes(
+      nitroApp,
+      {
+        "create-file": {
+          tool: { description: "Create file", parameters: {} },
+          run: createFile,
+          capabilityScopes: ["visual-edit"],
+        } as any,
+        "share-resource": {
+          tool: { description: "Share", parameters: {} },
+          run: shareResource,
+          capabilityScopes: ["visual-edit"],
+        } as any,
+      },
+      {
+        getOwnerFromEvent: async () => {
+          throw unauthenticated;
+        },
+      },
+    );
+
+    const manifestRoute = mounted.find(
+      ({ path }) => path === "/_agent-native/webmcp/manifest",
+    );
+    const manifest = await manifestRoute?.handler({
+      _method: "GET",
+      _headers: {},
+    });
+    expect(manifest.map((tool: { name: string }) => tool.name)).toEqual([
+      "create-file",
+    ]);
+
+    const call = (name: string, body: Record<string, unknown>) =>
+      mounted
+        .find(({ path }) => path === `/_agent-native/webmcp/actions/${name}`)
+        ?.handler({
+          _method: "POST",
+          _headers: {},
+          req: { json: async () => body },
+        });
+    // The route refuses either by throwing a 401 or with an error body.
+    const refusal = (outcome: Promise<unknown> | undefined) =>
+      Promise.resolve(outcome).then(
+        (body) => (body as { error?: string } | undefined)?.error,
+        (error: { statusCode?: number }) =>
+          error.statusCode === 401 ? "Unauthorized" : error,
+      );
+    await expect(
+      refusal(
+        call("create-file", { designId: "design_2", filename: "a.html" }),
+      ),
+    ).resolves.toBe("Unauthorized");
+    await expect(
+      refusal(call("share-resource", { designId: "design_1" })),
+    ).resolves.toBe("Unauthorized");
+    expect(createFile).not.toHaveBeenCalled();
+    expect(shareResource).not.toHaveBeenCalled();
+  });
 
   it.each(["read", "write"] as const)(
     "keeps a %s card manifest limited to its explicit read grants",

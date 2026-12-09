@@ -34,6 +34,7 @@ For framework questions, use local docs: `pnpm action docs-search --query "<topi
 | `list-deck-templates` / `get-deck-template` / `create-deck-from-template` | Browse/copy templates |
 | `add-slide-comment` / `list-slide-comments` / `update-slide-comment` / `delete-slide-comment` / `toggle-slide-comment-reaction` | Manage comments |
 | `read-composer-source` / `apply-design-system` | Read references / link design system |
+| `read-google-slides-context` | Read Google Slides text and speaker notes as chat context; creates no deck |
 | `generate-image-api` | Generate images locally; Assets is opt-in |
 | `export-pptx` / `export-html` / `export-google-slides` | Export deck |
 
@@ -72,3 +73,4 @@ Before building common workspace or agent UI, read `agent-native-toolkit`; read 
 | Action | Purpose |
 | --- | --- |
 | `clone-context-slide` | Copy a pinned native library slide into an editable deck, preserving provenance |
+| `read-link-summary` | A deck link's title for another app's link card, only if the caller can open it |

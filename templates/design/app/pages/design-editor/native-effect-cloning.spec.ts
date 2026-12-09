@@ -24,7 +24,12 @@ import { runDuplicateSelection } from "./commands/duplicate-selection";
 import { prepareCanonicalSourceContent } from "./source-publication";
 import type { DesignFile } from "./types";
 
-vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 const subtree =
   '<section data-agent-native-node-id="frame"><div data-agent-native-node-id="child"></div></section>';
@@ -344,7 +349,6 @@ describe("native effects at authored duplication boundaries", () => {
       );
       const node = selectedNodes[0]!;
       const sourceDoc = new DOMParser().parseFromString(before, "text/html");
-      const clonedNodeIdMap = new Map<string, string>();
       const doc = new Y.Doc();
       const content = doc.getText("content");
       content.insert(0, before);
@@ -399,8 +403,6 @@ describe("native effects at authored duplication boundaries", () => {
         handleDuplicateScreen: vi.fn(),
         lastDuplicateTransformRef: { current: null },
         overviewSelectedScreenIds: [],
-        remapMotionTracksForClone: (map) =>
-          map.forEach((value, key) => clonedNodeIdMap.set(key, value)),
         selectedCanvasSelector: node.selector,
         selectedElement: null,
         selectedLayerIdsState: selectedNodes.map(
@@ -415,6 +417,31 @@ describe("native effects at authored duplication boundaries", () => {
       });
       const duplicated = persisted;
       expect(effects(duplicated).instances).toHaveLength(instanceCount);
+      const nodeIdsInOrder = (html: string, roots?: string[]) => {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const all = [...doc.querySelectorAll("[data-agent-native-node-id]")];
+        const inScope = roots
+          ? all.filter((el) =>
+              roots.some((root) => {
+                const rootEl = doc.querySelector(
+                  `[data-agent-native-node-id="${root}"]`,
+                );
+                return rootEl === el || !!rootEl?.contains(el);
+              }),
+            )
+          : all;
+        return inScope.map(
+          (el) => el.getAttribute("data-agent-native-node-id")!,
+        );
+      };
+      const sourceIds = nodeIdsInOrder(before, nodeIds);
+      const beforeIds = new Set(nodeIdsInOrder(before));
+      const clonedIds = nodeIdsInOrder(duplicated).filter(
+        (id) => id.startsWith("copy-") && !beforeIds.has(id),
+      );
+      const clonedNodeIdMap = new Map(
+        sourceIds.map((id, index) => [id, clonedIds[index]!] as const),
+      );
       expectClonedStack(before, duplicated, clonedNodeIdMap);
       expect(undoManager.undoStack).toHaveLength(1);
       undoManager.undo();

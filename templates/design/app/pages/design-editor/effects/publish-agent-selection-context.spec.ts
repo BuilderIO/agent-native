@@ -1,13 +1,18 @@
 // @vitest-environment happy-dom
+// oracle-change: Motion timeline removed from Design; its specs and assertions are deleted with the feature
 
 import * as hubspotEmail from "@shared/hubspot-email";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ElementInfo } from "@/components/design/types";
+import type { DesignFile } from "@/pages/design-editor/types";
 
 import {
   DesignSelectionPublishError,
+  flushPendingAgentSelectionContext,
   runPublishAgentSelectionContext,
+  summarizeAgentSelectionScreens,
+  type ScreenFrameTypeCache,
 } from "./publish-agent-selection-context";
 
 vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
@@ -20,47 +25,57 @@ import { setClientAppState } from "@agent-native/core/client/hooks";
 import { assertNoInlineImageBytes } from "@agent-native/core/testing";
 
 type Args = Parameters<typeof runPublishAgentSelectionContext>[0];
+// A debounce or retry timer left pending writes into a later test's mock.
+const selectionFixtures = new Set<Args>();
 
-function argsFor(overrides: Partial<Args> = {}): Args {
-  return {
+function disposeSelectionFixture(args: Args) {
+  args.persistedSelectionStateRef.current = null;
+  args.persistedSelectionContextRef.current = null;
+  args.pendingPersistedSelectionWriteRef.current = null;
+  if (args.persistedSelectionWriteTimerRef.current !== null) {
+    window.clearTimeout(args.persistedSelectionWriteTimerRef.current);
+    args.persistedSelectionWriteTimerRef.current = null;
+  }
+}
+
+afterEach(() => {
+  for (const args of selectionFixtures) disposeSelectionFixture(args);
+  selectionFixtures.clear();
+});
+
+function argsFor({
+  files = [],
+  ...overrides
+}: Partial<Args> & { files?: DesignFile[] } = {}): Args {
+  const args: Args = {
     activeBreakpointWidthState: undefined,
-    activeCodeFile: null,
     activeFile: {
       id: "screen-1",
       filename: "index.html",
       content: "<!doctype html><html><body>Welcome</body></html>",
     } as Args["activeFile"],
     activeLeftPanel: null,
+    commentsPanelShown: false,
     activeTool: "move" as Args["activeTool"],
     design: null,
     designDataJson: {},
     layoutGrids: {},
     designSelectionOwnerIdRef: { current: "owner-1" },
-    files: [],
     hoveredElement: null,
     id: "design-1",
     interactDevice: { name: 'MacBook Air 13"', width: 1440, height: 900 },
+    interactFormat: "fixed",
     interactTheme: "light",
     isSignedIn: true,
+    selectionPublishFailedLabel:
+      "The agent may not see your latest selection. Select it again.",
     mode: "edit" as Args["mode"],
-    motionAutoKeyframeEnabled: false,
-    motionDockOpen: false,
-    motionDockLiveState: {
-      previewing: false,
-      selectedTrackId: null,
-      selectedKeyframeIds: [],
-      selectedEasingSegment: null,
-    },
-    motionDurationMs: 2000,
-    motionPlayhead: 0,
-    motionPlaybackMode: "once",
-    motionTimelineId: null,
     pendingPersistedSelectionWriteRef: { current: null },
     persistedSelectionContextRef: { current: null },
     persistedSelectionStateRef: { current: null },
     persistedSelectionWriteTimerRef: { current: null },
-    responsiveEditScope: "base" as Args["responsiveEditScope"],
     reviewThreadId: null,
+    screens: summarizeAgentSelectionScreens(files, {}, new Map()),
     selectedElement: null,
     selectedScreenIds: [],
     selectedStateId: null,
@@ -68,6 +83,8 @@ function argsFor(overrides: Partial<Args> = {}): Args {
     zoom: 100,
     ...overrides,
   };
+  selectionFixtures.add(args);
+  return args;
 }
 
 function publishedSelection(): Record<string, unknown> {
@@ -81,16 +98,19 @@ describe("runPublishAgentSelectionContext Interact state", () => {
       .__designSelection;
   });
 
-  it("publishes the device and theme the user chose while previewing", () => {
+  // oracle-change: Interact gained a Responsive | Fixed format, published beside the device so the agent knows whether the preview is the device's exact size
+  it("publishes the device, format and theme the user chose while previewing", () => {
     runPublishAgentSelectionContext(
       argsFor({
         mode: "interact" as Args["mode"],
         interactDevice: { name: "iPhone 17", width: 402, height: 874 },
+        interactFormat: "responsive",
         interactTheme: "dark",
       }),
     );
     expect(publishedSelection().interact).toEqual({
       device: { name: "iPhone 17", width: 402, height: 874 },
+      format: "responsive",
       theme: "dark",
     });
   });
@@ -108,6 +128,13 @@ describe("runPublishAgentSelectionContext Interact state", () => {
   it("publishes null outside Interact so a stale default is not read as a choice", () => {
     runPublishAgentSelectionContext(argsFor({ mode: "edit" as Args["mode"] }));
     expect(publishedSelection().interact).toBeNull();
+  });
+
+  it("publishes the comments panel only while it is shown", () => {
+    runPublishAgentSelectionContext(argsFor({ commentsPanelShown: true }));
+    expect(publishedSelection().rightPanel).toBe("comments");
+    runPublishAgentSelectionContext(argsFor({ commentsPanelShown: false }));
+    expect(publishedSelection().rightPanel).toBe("inspector");
   });
 
   it("publishes a Custom device with the screen's own size", () => {
@@ -157,51 +184,13 @@ describe("runPublishAgentSelectionContext layout grid", () => {
     expect(publishedSelection().activeFileId).toBeNull();
   });
 
-  it("publishes the live Motion timeline and keyframe selection", () => {
-    runPublishAgentSelectionContext(
-      argsFor({
-        motionAutoKeyframeEnabled: true,
-        motionDockOpen: true,
-        motionDockLiveState: {
-          previewing: true,
-          selectedTrackId: "node-1\u001ftranslate",
-          selectedEasingSegment: null,
-          selectedKeyframeIds: [
-            '["node-1\\u001ftranslate",0.5]',
-            '["node-1\\u001ftranslate",1]',
-          ],
-        },
-        motionDurationMs: 3600,
-        motionPlayhead: 0.5,
-        motionPlaybackMode: "ping-pong",
-        motionTimelineId: "timeline-1",
-      }),
-    );
-
-    expect(publishedSelection().motion).toEqual({
-      previewing: true,
-      playheadMs: 1800,
-      durationMs: 3600,
-      timelineId: "timeline-1",
-      playbackMode: "ping-pong",
-      autoKeyframe: true,
-      selectedTrackId: "node-1\u001ftranslate",
-      selectedKeyframeId: null,
-      selectedEasingSegment: null,
-      selectedKeyframeIds: [
-        '["node-1\\u001ftranslate",0.5]',
-        '["node-1\\u001ftranslate",1]',
-      ],
-    });
-  });
-
   it("tells the agent which tool is active and which mode it is in", () => {
     runPublishAgentSelectionContext(
-      argsFor({ activeTool: "comment", mode: "annotate" }),
+      argsFor({ activeTool: "comment", mode: "comment" }),
     );
     expect(publishedSelection()).toMatchObject({
       activeTool: "comment",
-      mode: "annotate",
+      mode: "comment",
     });
   });
 });
@@ -218,20 +207,26 @@ describe("runPublishAgentSelectionContext frame classification", () => {
 
   it("reuses unchanged screen classifications while reflecting edits and replacement files", () => {
     const classify = vi.spyOn(hubspotEmail, "isHubSpotEmailHtml");
+    const cache: ScreenFrameTypeCache = new Map();
     const first = argsFor().activeFile!;
     const second = { ...first, id: "screen-2", filename: "second.html" };
-    const args = argsFor({ activeFile: first, files: [first, second] });
 
-    runPublishAgentSelectionContext(args);
-    expect(publishedSelection().activeFrameType).toBeNull();
+    const screens = summarizeAgentSelectionScreens([first, second], {}, cache);
     expect(classify).toHaveBeenCalledTimes(2);
 
-    runPublishAgentSelectionContext({ ...args, zoom: 60 });
-    runPublishAgentSelectionContext({ ...args, activeFile: second });
+    const rebuilt = summarizeAgentSelectionScreens(
+      [{ ...first }, { ...second }],
+      {},
+      cache,
+    );
+    expect(rebuilt).toEqual(screens);
     expect(classify).toHaveBeenCalledTimes(2);
 
-    second.content = hubspotEmail.createHubSpotEmailHtml();
-    runPublishAgentSelectionContext({ ...args, activeFile: second });
+    const email = { ...second, content: hubspotEmail.createHubSpotEmailHtml() };
+    const edited = summarizeAgentSelectionScreens([first, email], {}, cache);
+    runPublishAgentSelectionContext(
+      argsFor({ activeFile: email, screens: edited }),
+    );
     expect(publishedSelection().activeFrameType).toBe("hubspot-email");
     expect(publishedSelection().screens).toEqual([
       expect.objectContaining({ id: "screen-1", frameType: null }),
@@ -239,14 +234,70 @@ describe("runPublishAgentSelectionContext frame classification", () => {
     ]);
     expect(classify).toHaveBeenCalledTimes(3);
 
-    const replacement = { ...second, content: first.content };
-    runPublishAgentSelectionContext({
-      ...args,
-      activeFile: replacement,
-      files: [first, replacement],
-    });
-    expect(publishedSelection().activeFrameType).toBeNull();
+    const replacement = { ...email, content: first.content };
+    const replaced = summarizeAgentSelectionScreens(
+      [first, replacement],
+      {},
+      cache,
+    );
+    expect(replaced[1]?.frameType).toBeNull();
     expect(classify).toHaveBeenCalledTimes(4);
+
+    summarizeAgentSelectionScreens([first], {}, cache);
+    expect([...cache.keys()]).toEqual(["screen-1"]);
+  });
+
+  it("takes stored frame types from screen metadata without reading source", () => {
+    const classify = vi.spyOn(hubspotEmail, "isHubSpotEmailHtml");
+    const content = vi.fn(() => hubspotEmail.createHubSpotEmailHtml());
+    const screen = (id: string) =>
+      Object.defineProperty(
+        { id, filename: `${id}.html`, fileType: "html" },
+        "content",
+        { get: content },
+      ) as DesignFile;
+    const designData = {
+      screenMetadata: {
+        email: { width: 600, frameType: "hubspot-email" },
+        web: { frameType: "web" },
+      },
+    };
+
+    const screens = summarizeAgentSelectionScreens(
+      [screen("email"), screen("web")],
+      designData,
+      new Map(),
+    );
+
+    expect(screens).toEqual([
+      expect.objectContaining({ id: "email", frameType: "hubspot-email" }),
+      expect.objectContaining({ id: "web", frameType: null }),
+    ]);
+    expect(classify).not.toHaveBeenCalled();
+    expect(content).not.toHaveBeenCalled();
+  });
+
+  it("publishes a zoom change without reading any screen source", () => {
+    const classify = vi.spyOn(hubspotEmail, "isHubSpotEmailHtml");
+    const file = argsFor().activeFile!;
+    const screens = summarizeAgentSelectionScreens([file], {}, new Map());
+    classify.mockClear();
+    const content = vi.fn(() => file.content);
+    const guarded = Object.defineProperty({ ...file }, "content", {
+      get: content,
+    });
+    const args = argsFor({ activeFile: guarded, screens });
+
+    runPublishAgentSelectionContext(args);
+    runPublishAgentSelectionContext({ ...args, zoom: 60 });
+
+    expect(publishedSelection()).toMatchObject({
+      zoom: 60,
+      activeFrameType: null,
+      screens: [expect.objectContaining({ id: "screen-1", frameType: null })],
+    });
+    expect(classify).not.toHaveBeenCalled();
+    expect(content).not.toHaveBeenCalled();
   });
 });
 
@@ -304,7 +355,7 @@ describe("runPublishAgentSelectionContext application state write", () => {
       filename: `nested-${index}.html`,
       fileType: "html",
       content: "<!doctype html><html><body>Nested screen</body></html>",
-    })) as Args["files"];
+    })) as DesignFile[];
     runPublishAgentSelectionContext(
       argsFor({ files, selectedElement: deepScreenElement() }),
     );
@@ -326,6 +377,35 @@ describe("runPublishAgentSelectionContext application state write", () => {
     expect(JSON.stringify(selected).length).toBeLessThan(4_000);
     expect(JSON.stringify(value)).not.toContain("data:image");
     expect(JSON.stringify(value).length).toBeLessThan(16_000);
+  });
+
+  it("tells the agent which effect layers sit behind the selected wrapper", () => {
+    const canvas = {
+      sourceId: "hero-canvas",
+      selector: '[data-agent-native-node-id="hero-canvas"]',
+      tagName: "canvas",
+      kind: "webgl" as const,
+      relation: "behind" as const,
+      coverage: 1,
+      animated: true,
+      webgl: true,
+    };
+    runPublishAgentSelectionContext(
+      argsFor({
+        selectedElement: {
+          ...deepScreenElement(),
+          tagName: "div",
+          sourceId: "hero",
+          effectCandidates: [canvas],
+        },
+      }),
+    );
+
+    const selected = writtenSelection().selectedElement as Record<
+      string,
+      unknown
+    >;
+    expect(selected.effectCandidates).toEqual([canvas]);
   });
 
   it("marks both persisted selection keys as this browser tab while retaining immediate context", () => {
@@ -381,7 +461,7 @@ describe("runPublishAgentSelectionContext application state write", () => {
       filename: `${"long-screen-name-".repeat(4)}${index}.html`,
       fileType: "html",
       content: "<!doctype html><html><body>Screen</body></html>",
-    })) as Args["files"];
+    })) as DesignFile[];
     runPublishAgentSelectionContext(argsFor({ files }));
 
     const calls = vi.mocked(setClientAppState).mock.calls;
@@ -401,9 +481,10 @@ describe("runPublishAgentSelectionContext application state write", () => {
 
     runPublishAgentSelectionContext(args);
     const firstWriteCount = vi.mocked(setClientAppState).mock.calls.length;
-    await vi.waitFor(() =>
-      expect(consoleError).toHaveBeenCalledTimes(firstWriteCount),
-    );
+    await vi.waitFor(() => {
+      expect(consoleError).toHaveBeenCalledTimes(firstWriteCount);
+      expect(args.persistedSelectionWriteTimerRef.current).not.toBeNull();
+    });
 
     const reported = consoleError.mock.calls.map((call) => call[0]);
     for (const error of reported) {
@@ -425,6 +506,28 @@ describe("runPublishAgentSelectionContext application state write", () => {
     expect(vi.mocked(setClientAppState).mock.calls.length).toBe(
       firstWriteCount * 2,
     );
+    expect(args.persistedSelectionWriteTimerRef.current).toBeNull();
+  });
+
+  it("does not schedule a retry when a write rejects after fixture disposal", async () => {
+    vi.useFakeTimers();
+    try {
+      vi.spyOn(console, "error").mockImplementation(() => {});
+      const deferred: { reject?: (error: Error) => void } = {};
+      const pending = new Promise<never>((_, reject) => {
+        deferred.reject = reject;
+      });
+      vi.mocked(setClientAppState).mockReturnValue(pending);
+      const args = argsFor({ selectedElement: deepScreenElement() });
+      runPublishAgentSelectionContext(args);
+      disposeSelectionFixture(args);
+      if (!deferred.reject) throw new Error("Promise was not initialized");
+      deferred.reject(new Error("offline"));
+      await vi.advanceTimersByTimeAsync(0);
+      expect(args.persistedSelectionWriteTimerRef.current).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("retries a failed write after 1, 2 and 4 seconds, then stops", async () => {
@@ -544,5 +647,180 @@ describe("runPublishAgentSelectionContext published image data", () => {
     });
     expect(JSON.stringify(tabValue)).not.toMatch(/data:image|base64,/i);
     expect(() => assertNoInlineImageBytes(tabValue)).not.toThrow();
+  });
+});
+
+describe("runPublishAgentSelectionContext geometry coalescing", () => {
+  beforeEach(() => {
+    vi.mocked(setClientAppState).mockClear();
+  });
+
+  function elementWithGeometry(
+    sourceId: string,
+    rect: { x: number; y: number; width: number; height: number },
+  ): ElementInfo {
+    return {
+      tagName: "div",
+      id: sourceId,
+      classes: ["box"],
+      sourceId,
+      selector: `#${sourceId}`,
+      path: [0],
+      boundingRect: rect,
+      computedStyles: {
+        width: `${rect.width}px`,
+        height: `${rect.height}px`,
+      },
+    } as unknown as ElementInfo;
+  }
+
+  it("coalesces rapid boundingRect and computedStyles edits on the same element", async () => {
+    vi.useFakeTimers();
+    try {
+      const shared = argsFor({
+        selectedElement: elementWithGeometry("box-1", {
+          x: 10,
+          y: 20,
+          width: 100,
+          height: 50,
+        }),
+      });
+      runPublishAgentSelectionContext(shared);
+      expect(setClientAppState).toHaveBeenCalledTimes(2);
+      vi.mocked(setClientAppState).mockClear();
+
+      for (const rect of [
+        { x: 10, y: 20, width: 240, height: 50 },
+        { x: 10, y: 20, width: 240, height: 120 },
+        { x: 80, y: 20, width: 240, height: 120 },
+        { x: 80, y: 95, width: 240, height: 120 },
+      ]) {
+        runPublishAgentSelectionContext({
+          ...shared,
+          selectedElement: elementWithGeometry("box-1", rect),
+        });
+      }
+      expect(setClientAppState).not.toHaveBeenCalled();
+
+      await vi.advanceTimersByTimeAsync(200);
+      expect(setClientAppState).toHaveBeenCalledTimes(2);
+      const published = vi.mocked(setClientAppState).mock.calls[0]?.[1] as
+        | {
+            selectedElement: {
+              boundingRect: unknown;
+              computedStyles: unknown;
+            };
+          }
+        | undefined;
+      expect(published?.selectedElement.boundingRect).toEqual({
+        x: 80,
+        y: 95,
+        width: 240,
+        height: 120,
+      });
+      expect(published?.selectedElement.computedStyles).toEqual({
+        width: "240px",
+        height: "120px",
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("flushes a pending debounced geometry write immediately before an agent turn and publishes element switches immediately", async () => {
+    vi.useFakeTimers();
+    try {
+      const shared = argsFor({
+        selectedElement: elementWithGeometry("box-1", {
+          x: 0,
+          y: 0,
+          width: 100,
+          height: 100,
+        }),
+      });
+      runPublishAgentSelectionContext(shared);
+      vi.mocked(setClientAppState).mockClear();
+
+      runPublishAgentSelectionContext({
+        ...shared,
+        selectedElement: elementWithGeometry("box-1", {
+          x: 42,
+          y: 64,
+          width: 300,
+          height: 180,
+        }),
+      });
+      expect(setClientAppState).not.toHaveBeenCalled();
+
+      await flushPendingAgentSelectionContext({
+        pendingPersistedSelectionWriteRef:
+          shared.pendingPersistedSelectionWriteRef,
+        persistedSelectionStateRef: shared.persistedSelectionStateRef,
+        persistedSelectionContextRef: shared.persistedSelectionContextRef,
+        persistedSelectionWriteTimerRef: shared.persistedSelectionWriteTimerRef,
+        selectionPublishFailedLabel: shared.selectionPublishFailedLabel,
+      });
+      expect(setClientAppState).toHaveBeenCalledTimes(2);
+      const flushed = vi.mocked(setClientAppState).mock.calls[0]?.[1] as
+        | { selectedElement: { boundingRect: unknown } }
+        | undefined;
+      expect(flushed?.selectedElement.boundingRect).toEqual({
+        x: 42,
+        y: 64,
+        width: 300,
+        height: 180,
+      });
+
+      vi.mocked(setClientAppState).mockClear();
+      runPublishAgentSelectionContext({
+        ...shared,
+        selectedElement: elementWithGeometry("box-2", {
+          x: 0,
+          y: 0,
+          width: 50,
+          height: 50,
+        }),
+      });
+      expect(setClientAppState).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe("runPublishAgentSelectionContext inspector drag write budget", () => {
+  const dragElement = (width: number): ElementInfo =>
+    ({
+      tagName: "div",
+      sourceId: "node-1",
+      selector: '[data-agent-native-node-id="node-1"]',
+      classes: [`w-[${width}px]`],
+      computedStyles: { width: `${width}px` },
+      boundingRect: { x: 0, y: 0, width, height: 10 },
+      isFlexChild: false,
+      isFlexContainer: false,
+    }) as ElementInfo;
+
+  afterEach(() => vi.useRealTimers());
+
+  it("collapses a 60-tick class-writing drag into one trailing write", () => {
+    vi.useFakeTimers();
+    vi.mocked(setClientAppState).mockClear();
+    const base = argsFor({ selectedElement: dragElement(0) });
+    runPublishAgentSelectionContext(base);
+    vi.advanceTimersByTime(1_000);
+    const baseline = vi.mocked(setClientAppState).mock.calls.length;
+    for (let width = 1; width <= 60; width++) {
+      runPublishAgentSelectionContext({
+        ...base,
+        selectedElement: dragElement(width),
+      });
+      vi.advanceTimersByTime(16);
+    }
+    vi.advanceTimersByTime(1_000);
+    const writes = vi.mocked(setClientAppState).mock.calls.length - baseline;
+    expect(writes).toBeLessThanOrEqual(2);
+    const last = writtenSelection().selectedElement as { classes: string[] };
+    expect(last.classes).toEqual(["w-[60px]"]);
   });
 });

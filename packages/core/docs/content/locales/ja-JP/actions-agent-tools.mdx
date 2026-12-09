@@ -69,6 +69,14 @@ export default createAgentChatPlugin({
 
 本番の `run-code` evaluator は Node の子プロセスではなく強化 QuickJS を使用します。OS コンテナではありません。ホスト関数は信頼された機能として認証と認可を適用し、evaluator はゲストコードのリソースとブリッジ呼び出しを制限します。
 
+### 読み取り専用ツールのオーケストレーション {#tool-orchestration}
+
+`sandboxed` と `trusted` では、`run-code` に加えて `tool-orchestration` と `get-code-execution` が登録されます。開発時も Code モードを有効にすると、同じツールを使えます。
+
+`tool-orchestration` を使うと、途中の結果をすべてチャットに返さずに複数の読み取り結果をまとめられます。`run-code` と異なり、対象は条件を満たす読み取り専用ツールだけです。アプリのアクションには `readOnly: true`、読み取り専用と推定される HTTP `GET` ルート、または `planMode` の `"read"` 効果を指定します。承認が必要なアクションや、`agentTool: false`、`uiOnly: true`、`toolCallable: false`、`allowInPlanMode: false` を設定したアクションは対象外です。書き込みにはネイティブツールを使います。組み込みのデータベースツールも無効にするには `frameworkTools: { database: "off" }` を設定します。
+
+オーケストレーションのサンドボックスには次の関数があります： `toolSearch`, `toolCall`, `appAction`, `providerFetch`, `providerFetchAll`, `providerSearchAll`, `webFetch`, `webRead`, `workspaceRead`, `workspaceReadMeta`, `workspaceList`. 既定の上限は子ツールの呼び出し32回、60秒、出力50,000文字です。設定できる最大値は128回、120秒、100,000文字です。`providerFetchAll` は1回の呼び出しにつき20ページまでです。
+
 ## 次は何ですか
 
 - [**アクション: アクセスと認可**](/docs/actions-access-control) — このページのツールレベルのゲーティングを補完する、アクションごとのアクセス制御の軸

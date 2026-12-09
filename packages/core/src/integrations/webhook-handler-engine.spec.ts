@@ -4,6 +4,10 @@ import { appendA2AArtifactLinks } from "../a2a/artifact-response.js";
 import type { AgentEngine, EngineEvent } from "../agent/engine/types.js";
 import type { PendingTask } from "./pending-tasks-store.js";
 import type { PlatformAdapter } from "./types.js";
+import {
+  processIntegrationTask,
+  recordIntegrationResponseDelivery,
+} from "./webhook-handler.js";
 
 const getThreadMappingMock = vi.hoisted(() => vi.fn());
 const saveThreadMappingMock = vi.hoisted(() => vi.fn());
@@ -451,7 +455,6 @@ describe("integration webhook handler engine resolution", () => {
     "releases reserved budgets when thread setup fails",
     { timeout: 15_000 },
     async () => {
-      const { processIntegrationTask } = await import("./webhook-handler.js");
       listIntegrationUsageBudgetsMock.mockResolvedValue([
         {
           id: "budget-org",
@@ -487,7 +490,6 @@ describe("integration webhook handler engine resolution", () => {
     "settles the full actual cost above the reservation estimate",
     { timeout: 15_000 },
     async () => {
-      const { processIntegrationTask } = await import("./webhook-handler.js");
       vi.stubEnv("INTEGRATION_RUN_RESERVATION_MICROS", "100");
       listIntegrationUsageBudgetsMock.mockResolvedValue([
         {
@@ -537,13 +539,49 @@ describe("integration webhook handler engine resolution", () => {
     },
   );
 
+  for (const { principalType, sharedAccount } of [
+    { principalType: "service" as const, sharedAccount: true },
+    { principalType: "user" as const, sharedAccount: false },
+  ]) {
+    it(`tells a ${principalType} run what it can reach`, async () => {
+      runAgentLoopMock.mockImplementationOnce(async ({ send }) => {
+        send({ type: "text", text: "done" });
+        return {
+          inputTokens: 1,
+          outputTokens: 1,
+          cacheReadTokens: 0,
+          cacheWriteTokens: 0,
+          model: "test-model",
+        };
+      });
+
+      await processIntegrationTask(pendingTask(), {
+        adapter: createAdapter(),
+        systemPrompt: "system",
+        actions: {},
+        apiKey: "test-key",
+        ownerEmail: "dispatch+qa@integration.local",
+        orgId: "org-qa",
+        principalType,
+      });
+
+      const systemPrompt = String(
+        runAgentLoopMock.mock.calls[0]?.[0]?.systemPrompt,
+      );
+      expect(systemPrompt).toContain("## What you can reach");
+      expect(systemPrompt).toContain("name the repositories you searched");
+      expect(systemPrompt.includes("shared integration account")).toBe(
+        sharedAccount,
+      );
+    });
+  }
+
   it(
     "records and settles usage carried by an incomplete agent run error",
     { timeout: 15_000 },
     async () => {
       const { IncompleteAgentRunError } =
         await import("../agent/run-errors.js");
-      const { processIntegrationTask } = await import("./webhook-handler.js");
       listIntegrationUsageBudgetsMock.mockResolvedValue([
         {
           id: "budget-org",
@@ -600,7 +638,6 @@ describe("integration webhook handler engine resolution", () => {
     "flushes events before writes and shares run control with the recoverable driver",
     { timeout: 15_000 },
     async () => {
-      const { processIntegrationTask } = await import("./webhook-handler.js");
       const order: string[] = [];
       flushRunEventsMock.mockImplementationOnce(async () => {
         order.push("flush");
@@ -646,7 +683,6 @@ describe("integration webhook handler engine resolution", () => {
     "takes the background-function soft-timeout ceiling when durable dispatch routed the task there",
     { timeout: 15_000 },
     async () => {
-      const { processIntegrationTask } = await import("./webhook-handler.js");
       isInBackgroundFunctionRuntimeMock.mockReturnValue(true);
 
       await processIntegrationTask(pendingTask(), {
@@ -676,7 +712,6 @@ describe("integration webhook handler engine resolution", () => {
     "reports a run cut off at a continuation boundary as out of time, not as an empty answer",
     { timeout: 15_000 },
     async () => {
-      const { processIntegrationTask } = await import("./webhook-handler.js");
       const sendResponse = vi.fn(async () => ({
         status: "delivered" as const,
       }));
@@ -705,7 +740,6 @@ describe("integration webhook handler engine resolution", () => {
     "does not report a run that resumed past a boundary and finished as out of time",
     { timeout: 15_000 },
     async () => {
-      const { processIntegrationTask } = await import("./webhook-handler.js");
       const sendResponse = vi.fn(async () => ({
         status: "delivered" as const,
       }));
@@ -733,8 +767,6 @@ describe("integration webhook handler engine resolution", () => {
     "grants the verified sender access to a thread owned by the integration service principal",
     { timeout: 15_000 },
     async () => {
-      const { processIntegrationTask } = await import("./webhook-handler.js");
-
       await processIntegrationTask(
         pendingTask({
           payload: JSON.stringify({
@@ -774,8 +806,6 @@ describe("integration webhook handler engine resolution", () => {
     "does not grant a redundant share when the sender already owns the thread",
     { timeout: 15_000 },
     async () => {
-      const { processIntegrationTask } = await import("./webhook-handler.js");
-
       await processIntegrationTask(
         pendingTask({
           payload: JSON.stringify({
@@ -809,7 +839,6 @@ describe("integration webhook handler engine resolution", () => {
     "uses the shared engine resolver instead of forcing Anthropic",
     { timeout: 15000 },
     async () => {
-      const { processIntegrationTask } = await import("./webhook-handler.js");
       const sendResponse = vi.fn(async () => ({
         status: "delivered" as const,
       }));
@@ -924,7 +953,6 @@ describe("integration webhook handler engine resolution", () => {
     "re-resolves a rejected service-principal credential before any agent output",
     { timeout: 15_000 },
     async () => {
-      const { processIntegrationTask } = await import("./webhook-handler.js");
       const sendResponse = vi.fn(async () => ({
         status: "delivered" as const,
       }));
@@ -995,7 +1023,6 @@ describe("integration webhook handler engine resolution", () => {
     "does not replace a user-principal provider after credential rejection",
     { timeout: 15_000 },
     async () => {
-      const { processIntegrationTask } = await import("./webhook-handler.js");
       const sendResponse = vi.fn(async () => ({
         status: "delivered" as const,
       }));
@@ -1039,7 +1066,6 @@ describe("integration webhook handler engine resolution", () => {
     "updates the native progress target after an ambiguous terminal failure",
     { timeout: 15_000 },
     async () => {
-      const { processIntegrationTask } = await import("./webhook-handler.js");
       const sendResponse = vi.fn(async () => ({
         status: "delivered" as const,
         messageRefs: ["stream-qa"],
@@ -1103,7 +1129,6 @@ describe("integration webhook handler engine resolution", () => {
     "delivers one terminal response when no distinct credential fallback exists",
     { timeout: 15_000 },
     async () => {
-      const { processIntegrationTask } = await import("./webhook-handler.js");
       const sendResponse = vi.fn(async () => ({
         status: "delivered" as const,
       }));
@@ -1153,7 +1178,6 @@ describe("integration webhook handler engine resolution", () => {
     "replays what participants saw with stable artifact identity on a follow-up",
     { timeout: 15_000 },
     async () => {
-      const { processIntegrationTask } = await import("./webhook-handler.js");
       vi.stubEnv("APP_URL", "https://content.agent.test");
       const sendResponse = vi.fn(async () => ({
         status: "delivered" as const,
@@ -1281,7 +1305,6 @@ describe("integration webhook handler engine resolution", () => {
   );
 
   it("retains organization-signed artifact identity in delivery and thread checkpoints", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const orgSecret = "org-only-a2a-secret-for-webhook-artifacts";
     vi.stubEnv("A2A_SECRET", "");
     getOrgA2ASecretMock.mockResolvedValue(orgSecret);
@@ -1345,7 +1368,6 @@ describe("integration webhook handler engine resolution", () => {
     "preserves a successful mutation and returns a delivery-only checkpoint when receipt proof is missing",
     { timeout: 15_000 },
     async () => {
-      const { processIntegrationTask } = await import("./webhook-handler.js");
       runAgentLoopMock.mockImplementationOnce(async ({ send }) => {
         send({
           type: "tool_done",
@@ -1406,7 +1428,6 @@ describe("integration webhook handler engine resolution", () => {
     "retries history only when receipt checkpointing fails after provider delivery",
     { timeout: 15_000 },
     async () => {
-      const { processIntegrationTask } = await import("./webhook-handler.js");
       runAgentLoopMock.mockImplementationOnce(async ({ send }) => {
         send({ type: "text", text: "Updated /page/request_123" });
       });
@@ -1450,7 +1471,6 @@ describe("integration webhook handler engine resolution", () => {
     "retains stable history identity when a confirmed delivery history write fails",
     { timeout: 15_000 },
     async () => {
-      const { processIntegrationTask } = await import("./webhook-handler.js");
       runAgentLoopMock.mockImplementationOnce(async ({ send }) => {
         send({ type: "text", text: "Updated /page/request_123" });
       });
@@ -1491,7 +1511,6 @@ describe("integration webhook handler engine resolution", () => {
   );
 
   it("retains a confirmed budget-limit receipt when checkpointing fails", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     listIntegrationUsageBudgetsMock.mockResolvedValue([
       { id: "budget-org", subjectType: "org", subjectId: "org-qa" },
     ]);
@@ -1532,8 +1551,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("records a confirmed delivery retry as participant-visible context", async () => {
-    const { recordIntegrationResponseDelivery } =
-      await import("./webhook-handler.js");
     getThreadMock.mockResolvedValueOnce({
       title: "Slack thread",
       preview: "",
@@ -1581,8 +1598,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("reconstructs delivered conversation context after a pre-send crash", async () => {
-    const { recordIntegrationResponseDelivery } =
-      await import("./webhook-handler.js");
     getThreadMock.mockResolvedValueOnce({
       title: "Slack thread",
       preview: "",
@@ -1630,8 +1645,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("reuses deterministic reconstructed history IDs across delivery retries", async () => {
-    const { recordIntegrationResponseDelivery } =
-      await import("./webhook-handler.js");
     const payload = {
       kind: "response-delivery" as const,
       incoming: {
@@ -1679,8 +1692,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("reconstructs the exact staged history IDs when the original write did not commit", async () => {
-    const { recordIntegrationResponseDelivery } =
-      await import("./webhook-handler.js");
     getThreadMock.mockResolvedValueOnce({
       title: "Slack thread",
       preview: "",
@@ -1722,7 +1733,6 @@ describe("integration webhook handler engine resolution", () => {
     "uses the explicit engine provider when resolving owner API keys",
     { timeout: 15000 },
     async () => {
-      const { processIntegrationTask } = await import("./webhook-handler.js");
       const sendResponse = vi.fn(async () => ({
         status: "delivered" as const,
       }));
@@ -1783,7 +1793,6 @@ describe("integration webhook handler engine resolution", () => {
     "preserves confirmed personal scope through the integration engine resolver",
     { timeout: 15_000 },
     async () => {
-      const { processIntegrationTask } = await import("./webhook-handler.js");
       const sendResponse = vi.fn(async () => ({
         status: "delivered" as const,
       }));
@@ -1841,7 +1850,6 @@ describe("integration webhook handler engine resolution", () => {
     "prefers the org's configured engine over the integration plugin default",
     { timeout: 15000 },
     async () => {
-      const { processIntegrationTask } = await import("./webhook-handler.js");
       const { getRequestOrgId, getRequestUserEmail } =
         await import("../server/request-context.js");
       const sendResponse = vi.fn(async () => ({
@@ -1905,7 +1913,6 @@ describe("integration webhook handler engine resolution", () => {
   );
 
   it("sanitizes missing LLM credential text before sending platform replies", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
     runAgentLoopMock.mockImplementationOnce(async ({ send }) => {
       send({ type: "text", text: "ANTHROPIC_API_KEY is not set" });
@@ -1950,7 +1957,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("prefers stored model settings over the integration plugin default", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
     getStoredModelForEngineMock.mockResolvedValue("stored-builder-model");
     const task: PendingTask = {
@@ -1995,7 +2001,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("exposes integration task context while running tools", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const { getIntegrationRequestContext } =
       await import("../server/request-context.js");
     const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
@@ -2055,7 +2060,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("aliases legacy external thread mappings to the canonical id", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const task = pendingTask({
       id: "task-legacy-thread",
       platform: "telegram",
@@ -2111,7 +2115,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("reruns the agent loop when a previously queued continuation task is retried", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const { A2A_CONTINUATION_QUEUED_MARKER } =
       await import("./a2a-continuation-marker.js");
     const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
@@ -2163,7 +2166,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("suppresses stale A2A continuation deferral replies", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const { A2A_CONTINUATION_QUEUED_MARKER } =
       await import("./a2a-continuation-marker.js");
     const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
@@ -2208,7 +2210,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("checkpoints a durable no-progress boundary without posting a cutoff reply", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     claimIntegrationCampaignMock.mockResolvedValueOnce({
       kind: "claimed",
       campaign: {
@@ -2293,7 +2294,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("keeps campaign ownership when the successor checkpoint fails", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     scheduleNextIntegrationCampaignMock.mockRejectedValueOnce(
       new Error("checkpoint unavailable"),
     );
@@ -2321,7 +2321,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("keeps campaign ownership when the downstream A2A wait transition fails", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const { A2A_CONTINUATION_QUEUED_MARKER } =
       await import("./a2a-continuation-marker.js");
     waitForA2AIntegrationCampaignMock.mockRejectedValueOnce(
@@ -2355,7 +2354,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("resumes the same campaign turn and closes one native progress surface", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     claimIntegrationCampaignMock.mockResolvedValueOnce({
       kind: "claimed",
       campaign: {
@@ -2423,7 +2421,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("uses the short no-progress budget only for durable campaigns", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
 
     await processIntegrationTask(pendingTask({ id: "task-standard" }), {
@@ -2461,7 +2458,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("does not finish a waiting campaign merely because no active A2A continuation remains", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     createIntegrationCampaignMock.mockResolvedValueOnce({
       id: "campaign-qa",
       status: "waiting",
@@ -2503,7 +2499,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("terminalizes an exhausted stale campaign without rerunning its tools", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     createIntegrationCampaignMock.mockResolvedValueOnce({
       id: "campaign-exhausted",
       status: "processing",
@@ -2565,7 +2560,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("preserves an exhausted campaign failure across a worker crash", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     createIntegrationCampaignMock.mockResolvedValueOnce({
       id: "campaign-exhausted",
       status: "failed",
@@ -2589,7 +2583,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("keeps a resumable native progress stream open for a queued A2A continuation", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const { A2A_CONTINUATION_QUEUED_MARKER } =
       await import("./a2a-continuation-marker.js");
     const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
@@ -2636,7 +2629,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("suppresses an unverified artifact rejection while a queued continuation owns the final reply", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const { A2A_CONTINUATION_QUEUED_MARKER } =
       await import("./a2a-continuation-marker.js");
     const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
@@ -2687,7 +2679,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("preserves a verified parent mutation while a queued continuation owns an unverified artifact", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const { A2A_CONTINUATION_QUEUED_MARKER } =
       await import("./a2a-continuation-marker.js");
     const previousAppUrl = process.env.APP_URL;
@@ -2752,7 +2743,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("does not falsely fail a queued resumable stream when parent bookkeeping throws", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const { A2A_CONTINUATION_QUEUED_MARKER } =
       await import("./a2a-continuation-marker.js");
     const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
@@ -2794,7 +2784,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("projects a successful Slack ask-question call into a reply window", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
     const slackIncoming = {
       platform: "slack",
@@ -2873,8 +2862,76 @@ describe("integration webhook handler engine resolution", () => {
     expect(clearIntegrationAwaitingInputMock).not.toHaveBeenCalled();
   });
 
+  it("lists every question of a multi-question Slack ask", async () => {
+    const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
+    const slackIncoming = {
+      platform: "slack",
+      externalThreadId: "A123:T123:C123:111.333",
+      text: "Plan the launch",
+      senderId: "U123",
+      tenantId: "T123",
+      platformContext: {
+        apiAppId: "A123",
+        teamId: "T123",
+        channelId: "C123",
+        threadTs: "111.333",
+      },
+      timestamp: 1,
+    };
+    runAgentLoopMock.mockImplementationOnce(async ({ send }) => {
+      send({
+        type: "tool_start",
+        tool: "ask-question",
+        input: {
+          questions: JSON.stringify([
+            {
+              header: "Audience",
+              question: "Who is the launch page for?",
+              options: [
+                { label: "Existing customers" },
+                { label: "Prospects" },
+              ],
+            },
+            {
+              question: "When does it ship?",
+              options: JSON.stringify([{ label: "This week" }]),
+              allowFreeText: false,
+            },
+          ]),
+        },
+      });
+      send({
+        type: "tool_done",
+        tool: "ask-question",
+        result:
+          "Asked the user a clarifying question and rendered it in the chat. This turn is over — their answer arrives as a new message.",
+      });
+    });
+    const task = pendingTask({
+      platform: "slack",
+      externalThreadId: slackIncoming.externalThreadId,
+      payload: JSON.stringify({ incoming: slackIncoming }),
+    });
+
+    await processIntegrationTask(task, {
+      adapter: createAdapter(sendResponse),
+      systemPrompt: "system",
+      actions: {},
+      model: "test-model",
+      apiKey: "",
+      ownerEmail: task.ownerEmail,
+    });
+
+    const text = String(sendResponse.mock.calls[0]?.[0].text);
+    expect(text).toContain("*Audience*\nWho is the launch page for?");
+    expect(text).toContain("1. Existing customers");
+    expect(text).toContain("When does it ship?\n\n1. This week");
+    expect(text).toContain(
+      "Reply in this thread with your choices or a short answer.",
+    );
+  });
+
   it("clears a Slack reply window after a terminal response", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const slackIncoming = {
       platform: "slack",
       externalThreadId: "A123:T123:C123:111.222",
@@ -2911,7 +2968,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("suppresses alternate A2A continuation deferral wording", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const { A2A_CONTINUATION_QUEUED_MARKER } =
       await import("./a2a-continuation-marker.js");
     const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
@@ -2962,7 +3018,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("sends real parent text without closing a queued continuation's native progress stream", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const { A2A_CONTINUATION_QUEUED_MARKER } =
       await import("./a2a-continuation-marker.js");
     const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
@@ -3018,7 +3073,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("preserves a queued parent reply receipt when checkpointing fails", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const { A2A_CONTINUATION_QUEUED_MARKER } =
       await import("./a2a-continuation-marker.js");
     const sendResponse = vi.fn(async () => ({
@@ -3081,7 +3135,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("sends substantive partial answers without closing a queued continuation stream", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const { A2A_CONTINUATION_QUEUED_MARKER } =
       await import("./a2a-continuation-marker.js");
     const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
@@ -3133,7 +3186,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("sends verified recoverable A2A artifact tool results when no final text is emitted", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
     runAgentLoopMock.mockImplementationOnce(async ({ send }) => {
       send({
@@ -3172,7 +3224,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("guards recoverable A2A artifact fallbacks before sending Slack-style replies", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const previousAppUrl = process.env.APP_URL;
     process.env.APP_URL = "https://dispatch.agent-native.com";
     const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
@@ -3223,7 +3274,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("surfaces a useful fallback when no final text is emitted", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
     runAgentLoopMock.mockImplementationOnce(async ({ send }) => {
       send({
@@ -3260,7 +3310,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("does not append an artifact link from a failed or incomplete write", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const previousAppUrl = process.env.APP_URL;
     process.env.APP_URL = "https://content.agent.test";
     const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
@@ -3299,7 +3348,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("surfaces a verified mutation receipt when a sparse correction finishes without final text", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const previousAppUrl = process.env.APP_URL;
     process.env.APP_URL = "https://content.agent.test";
     const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
@@ -3351,7 +3399,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("links Slack-style replies directly to the Dispatch chat thread", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const previousAppUrl = process.env.APP_URL;
     const previousAppBasePath = process.env.APP_BASE_PATH;
     process.env.APP_URL = "https://agent-workspace.builder.io";
@@ -3401,7 +3448,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("uses the canonical URL when APP_URL is absent for Slack thread links", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     vi.stubEnv("APP_URL", "");
     vi.stubEnv("BETTER_AUTH_URL", "https://agent-workspace.builder.io");
     vi.stubEnv("URL", "https://builder-agent-native-workspace.netlify.app");
@@ -3433,7 +3479,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("omits Slack thread links when only the local URL fallback is available", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     for (const key of [
       "APP_URL",
       "WORKSPACE_OAUTH_ORIGIN",
@@ -3471,7 +3516,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("does not send hallucinated local design URLs to Slack-style integrations", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const previousAppUrl = process.env.APP_URL;
     process.env.APP_URL = "https://design.agent.test";
     const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
@@ -3512,7 +3556,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("does not relay unverified production Design URLs from Dispatch Slack replies", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const previousAppUrl = process.env.APP_URL;
     process.env.APP_URL = "https://dispatch.agent-native.com";
     const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
@@ -3560,7 +3603,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("adds real design URLs to Slack-style integration replies after generate-design succeeds", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const previousAppUrl = process.env.APP_URL;
     process.env.APP_URL = "https://design.agent.test";
     const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
@@ -3611,7 +3653,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("discovers and invokes a deferred app action during a messaging turn", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     const actual = await vi.importActual<
       typeof import("../agent/production-agent.js")
     >("../agent/production-agent.js");
@@ -3704,7 +3745,6 @@ describe("integration webhook handler engine resolution", () => {
   });
 
   it("defers framework-added tools behind tool-search on the first engine request while keeping template actions and initial defaults", async () => {
-    const { processIntegrationTask } = await import("./webhook-handler.js");
     actionsToEngineToolsMock.mockImplementation(
       (actionsMap: Record<string, { tool: { description: string } }>) =>
         Object.keys(actionsMap).map((name) => ({

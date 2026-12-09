@@ -12,19 +12,22 @@ import React, {
   useState,
   useEffect,
   useRef,
+  useId,
   useImperativeHandle,
   forwardRef,
 } from "react";
 
-import { Popover, PopoverAnchor, PopoverContent } from "../ui/popover.js";
+import { Button } from "../ui/base-ui/button.js";
+import { Link } from "../ui/base-ui/link.js";
+import { Popover, PopoverPopup } from "../ui/base-ui/popover.js";
+import { Skeleton } from "../ui/base-ui/skeleton.js";
 import {
   Tooltip,
-  TooltipContent,
+  TooltipPopup,
   TooltipProvider,
   TooltipTrigger,
-} from "../ui/tooltip.js";
+} from "../ui/base-ui/tooltip.js";
 import { MentionItemMedia } from "./MentionItemMedia.js";
-import { COMPOSER_POPOVER_SURFACE_CLASS } from "./popover-surface.js";
 import { useComposerRuntimeAdapters } from "./runtime-adapters.js";
 import type { MentionItem, SkillResult, SlashCommand } from "./types.js";
 
@@ -38,9 +41,22 @@ export interface MentionPopoverRef {
   activateRetry: () => boolean;
 }
 
+/** The composer box the popover opens against, in viewport px. */
+export interface ComposerPopoverPosition {
+  top: number;
+  left: number;
+  width?: number;
+  /** The composer's bottom edge; the popover opens below it when above has no room. */
+  bottom?: number;
+  /** Where the trigger character starts. */
+  caretLeft?: number;
+}
+
 interface MentionPopoverProps {
   type: "@" | "/";
-  position: { top: number; left: number; width?: number } | null;
+  position: ComposerPopoverPosition | null;
+  /** Starts the popover at the trigger character instead of the composer's left edge. */
+  alignToCaret?: boolean;
   mentionItems: MentionItem[];
   skills: SkillResult[];
   commands?: SlashCommand[];
@@ -66,28 +82,69 @@ interface MentionPopoverProps {
    * otherwise jump to the top.
    */
   keepSectionOrder?: boolean;
+  /** Sections drawn before every other section, in this order. */
+  leadingSections?: readonly string[];
+  /** Shows at most this many rows in each section; typing narrows the rest. */
+  maxRowsPerSection?: number;
+  /** Shows the move / pick / close keys under the @ list and on the highlighted row. */
+  showKeyHints?: boolean;
+  /** The editor keeps focus and points here with aria-controls and aria-activedescendant. */
+  listboxId?: string;
+  onActiveOptionChange?: (optionId: string | undefined) => void;
 }
 
-const iconProps = { size: 16, className: "shrink-0 text-muted-foreground" };
+const iconProps = { size: 16, className: "shrink-0 text-fg-muted" };
 const COMPOSER_POPOVER_GAP = 8;
 const COMPOSER_POPOVER_EDGE = 16;
+const CARET_POPOVER_EDGE = 8;
+const CARET_POPOVER_INSET = 8;
+const COMPOSER_POPOVER_MAX_HEIGHT_REM = 27.5;
+
+function clamp(value: number, min: number, max: number) {
+  return Math.max(min, Math.min(value, Math.max(min, max)));
+}
+
+/**
+ * The side the popover opens on, chosen from its max height rather than its
+ * current content: above when that fits, below when only that fits, else the
+ * roomier side.
+ */
+export function composerPopoverSide(input: {
+  top: number;
+  bottom: number;
+  viewportHeight: number;
+  maxHeight: number;
+}): "top" | "bottom" {
+  const reach = COMPOSER_POPOVER_GAP + COMPOSER_POPOVER_EDGE;
+  const above = input.top - reach;
+  const below = input.viewportHeight - input.bottom - reach;
+  if (above >= input.maxHeight) return "top";
+  if (below >= input.maxHeight) return "bottom";
+  return above >= below ? "top" : "bottom";
+}
+
+function composerPopoverMaxHeight() {
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  return COMPOSER_POPOVER_MAX_HEIGHT_REM * (Number.isFinite(rem) ? rem : 16);
+}
 
 function composerAnchorRect(
-  position: { top: number; left: number; width?: number } | null,
+  left: number,
+  top: number,
+  bottom: number,
+  width: number,
 ): DOMRect {
-  const left = position?.left ?? 0;
-  const top = position?.top ?? 0;
-  const width = position?.width ?? 0;
+  const height = bottom - top;
   return {
     x: left,
     y: top,
     left,
     top,
     width,
-    height: 0,
+    height,
     right: left + width,
-    bottom: top,
-    toJSON: () => ({ left, top, width, height: 0 }),
+    bottom,
+    toJSON: () => ({ left, top, width, height }),
   } as DOMRect;
 }
 
@@ -119,14 +176,15 @@ function HintWithLink({ hint }: { hint: string }) {
   return (
     <>
       {before}
-      <a
+      <Link
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className="underline hover:text-foreground"
+        color="gray"
+        underline="always"
       >
         {t("agentChat.mentions.learnMore", { defaultValue: "Learn more" })}
-      </a>
+      </Link>
     </>
   );
 }
@@ -136,11 +194,8 @@ function LoadingSkeleton() {
     <div className="space-y-1 p-1">
       {[1, 2, 3].map((i) => (
         <div key={i} className="flex items-center gap-2 rounded px-2 py-1.5">
-          <div className="h-3.5 w-3.5 rounded bg-muted animate-pulse" />
-          <div
-            className="h-3 rounded bg-muted animate-pulse"
-            style={{ width: `${60 + i * 20}px` }}
-          />
+          <Skeleton className="h-3.5 w-3.5" />
+          <Skeleton className="h-3" style={{ width: `${60 + i * 20}px` }} />
         </div>
       ))}
     </div>
@@ -149,9 +204,12 @@ function LoadingSkeleton() {
 
 function LoadingSkeletonRow() {
   return (
-    <div className="flex items-center gap-2 rounded px-2 py-1.5">
-      <div className="h-3.5 w-3.5 rounded bg-muted animate-pulse" />
-      <div className="h-3 w-24 rounded bg-muted animate-pulse" />
+    <div
+      aria-hidden="true"
+      className="flex items-center gap-2 rounded px-2 py-1.5"
+    >
+      <Skeleton className="h-3.5 w-3.5" />
+      <Skeleton className="h-3 w-24" />
     </div>
   );
 }
@@ -167,14 +225,14 @@ function FullDescriptionTooltip({
 
   return (
     <Tooltip>
-      <TooltipTrigger asChild>{children}</TooltipTrigger>
-      <TooltipContent
+      <TooltipTrigger render={children} />
+      <TooltipPopup
         side="right"
         align="start"
         className="z-[10001] max-w-[280px] whitespace-normal break-words"
       >
         {description}
-      </TooltipContent>
+      </TooltipPopup>
     </Tooltip>
   );
 }
@@ -186,6 +244,7 @@ export const MentionPopover = forwardRef<
   const {
     type,
     position,
+    alignToCaret = false,
     mentionItems,
     skills,
     commands = [],
@@ -200,7 +259,16 @@ export const MentionPopover = forwardRef<
     onClose,
     density = "default",
     keepSectionOrder = false,
+    leadingSections,
+    maxRowsPerSection,
+    showKeyHints = false,
+    listboxId: listboxIdProp,
+    onActiveOptionChange,
   } = props;
+  const generatedListboxId = useId();
+  const listboxId = listboxIdProp ?? generatedListboxId;
+  const optionId = (index: number) =>
+    index === -1 ? `${listboxId}-retry` : `${listboxId}-option-${index}`;
   const stacked = density === "stacked";
 
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -226,12 +294,12 @@ export const MentionPopover = forwardRef<
           defaultValue: "Other",
         });
       default:
-        return section;
+        if (leadingSections?.includes(section)) return section;
+        // A provider label is usually an app catalog key; a plain one comes back as itself.
+        return t(section, { defaultValue: section });
     }
   };
 
-  const itemCount =
-    type === "@" ? mentionItems.length : commands.length + skills.length;
   // Focus stays in the editor, so Retry is a row above the items, at -1,
   // for the arrow keys to reach.
   const retryable = type === "@" && !!error && !!onRetry;
@@ -249,12 +317,23 @@ export const MentionPopover = forwardRef<
     const groups = new Map<string, MentionItem[]>();
     for (const item of mentionItems) {
       const section = item.section || "Other";
-      if (!groups.has(section)) groups.set(section, []);
-      groups.get(section)!.push(item);
+      const items = groups.get(section) ?? [];
+      groups.set(section, items);
+      if (maxRowsPerSection === undefined || items.length < maxRowsPerSection)
+        items.push(item);
+    }
+    const sorted: { section: string; items: MentionItem[] }[] = [];
+    for (const section of leadingSections ?? []) {
+      const items = groups.get(section);
+      if (!items) continue;
+      sorted.push({ section, items });
+      groups.delete(section);
     }
     if (keepSectionOrder)
-      return [...groups].map(([section, items]) => ({ section, items }));
-    const sorted: { section: string; items: MentionItem[] }[] = [];
+      return [
+        ...sorted,
+        ...[...groups].map(([section, items]) => ({ section, items })),
+      ];
     const knownSections = new Set([
       "Agents",
       "Connected Agents",
@@ -284,11 +363,19 @@ export const MentionPopover = forwardRef<
       sorted.push({ section: "Other", items: groups.get("Other")! });
     }
     return sorted;
-  }, [type, mentionItems, keepSectionOrder]);
+  }, [
+    type,
+    mentionItems,
+    keepSectionOrder,
+    leadingSections,
+    maxRowsPerSection,
+  ]);
 
   const flatMentionItems = React.useMemo(() => {
     return groupedMentions.flatMap((g) => g.items);
   }, [groupedMentions]);
+  const itemCount =
+    type === "@" ? flatMentionItems.length : commands.length + skills.length;
 
   useEffect(() => {
     setSelectedIndex((current) => (current === 0 ? current : 0));
@@ -304,6 +391,18 @@ export const MentionPopover = forwardRef<
       selected.scrollIntoView({ block: "nearest" });
     }
   }, [selectedIndex]);
+
+  const activeOptionId =
+    position && (selectedIndex === -1 ? retryable : selectedIndex < itemCount)
+      ? optionId(selectedIndex)
+      : undefined;
+  useEffect(() => {
+    onActiveOptionChange?.(activeOptionId);
+  }, [activeOptionId, onActiveOptionChange]);
+  useEffect(
+    () => () => onActiveOptionChange?.(undefined),
+    [onActiveOptionChange],
+  );
 
   useImperativeHandle(ref, () => ({
     moveUp: () => {
@@ -329,11 +428,43 @@ export const MentionPopover = forwardRef<
     },
   }));
 
+  const width = position
+    ? Math.min(
+        position.width ?? 640,
+        window.innerWidth - COMPOSER_POPOVER_EDGE * 2,
+      )
+    : 0;
+  const left = !position
+    ? 0
+    : alignToCaret
+      ? clamp(
+          (position.caretLeft ?? position.left) - CARET_POPOVER_INSET,
+          CARET_POPOVER_EDGE,
+          window.innerWidth - CARET_POPOVER_EDGE - width,
+        )
+      : clamp(
+          position.left,
+          COMPOSER_POPOVER_EDGE,
+          window.innerWidth - COMPOSER_POPOVER_EDGE - width,
+        );
+  const top = position?.top ?? 0;
+  const bottom = position?.bottom ?? top;
+
+  const sideRef = useRef<"top" | "bottom" | null>(null);
+  if (!position) sideRef.current = null;
+  else
+    sideRef.current ??= composerPopoverSide({
+      top,
+      bottom,
+      viewportHeight: window.innerHeight,
+      maxHeight: composerPopoverMaxHeight(),
+    });
+
   const anchorRef = useRef<{ getBoundingClientRect: () => DOMRect }>({
-    getBoundingClientRect: () => composerAnchorRect(null),
+    getBoundingClientRect: () => composerAnchorRect(0, 0, 0, 0),
   });
   anchorRef.current = {
-    getBoundingClientRect: () => composerAnchorRect(position),
+    getBoundingClientRect: () => composerAnchorRect(left, top, bottom, width),
   };
 
   if (!position) return null;
@@ -341,60 +472,69 @@ export const MentionPopover = forwardRef<
   return (
     <Popover
       open
-      onOpenChange={(open) => {
-        if (!open) onClose();
+      onOpenChange={(open, details) => {
+        if (open) return;
+        if (details.reason === "focus-out") {
+          details.cancel();
+          return;
+        }
+        if (details.reason === "escape-key") {
+          const event = details.event as KeyboardEvent;
+          if (event.isComposing || event.keyCode === 229) {
+            details.cancel();
+            return;
+          }
+          event.stopPropagation();
+        }
+        onClose();
       }}
     >
-      <PopoverAnchor virtualRef={anchorRef} />
-      <PopoverContent
+      <PopoverPopup
         ref={containerRef}
-        side="top"
+        anchor={anchorRef.current}
+        width={width}
+        padding="1"
+        side={sideRef.current ?? "top"}
         align="start"
         sideOffset={COMPOSER_POPOVER_GAP}
         collisionPadding={COMPOSER_POPOVER_EDGE}
+        collisionAvoidance={{
+          side: "none",
+          align: "none",
+          fallbackAxisSide: "none",
+        }}
         data-agent-native-composer-popover="true"
         data-agent-native-mention-popover="true"
         // Focus stays in the editor, which owns the arrow keys and Enter.
-        onOpenAutoFocus={(event) => event.preventDefault()}
-        onCloseAutoFocus={(event) => event.preventDefault()}
-        onFocusOutside={(event) => event.preventDefault()}
-        onEscapeKeyDown={(event) => {
-          event.preventDefault();
-          // An IME uses Escape to cancel its composition; leave that to it.
-          if (event.isComposing || event.keyCode === 229) return;
-          // This Escape is spent closing the panel; the editor and host must
-          // not also act on it.
-          event.stopPropagation();
-          onClose();
-        }}
-        className={`overflow-y-auto rounded-lg border-border/80 p-1 shadow-2xl ${COMPOSER_POPOVER_SURFACE_CLASS}`}
+        initialFocus={false}
+        finalFocus={false}
+        className="overflow-y-auto"
         style={{
-          width: Math.min(
-            position.width ?? 640,
-            window.innerWidth - COMPOSER_POPOVER_EDGE * 2,
-          ),
-          maxHeight: `min(27.5rem, var(--radix-popover-content-available-height, 27.5rem))`,
+          maxHeight: "min(27.5rem, var(--available-height, 27.5rem))",
         }}
       >
         {type === "@" && error && (
           <div
             role="alert"
-            className="flex items-center justify-between gap-2 px-3 py-2 text-xs text-destructive"
+            className="flex items-center justify-between gap-2 px-3 py-2 text-xs text-status-warning-fg"
           >
             <span>{error}</span>
             {onRetry && (
-              <button
+              <Button
                 type="button"
+                id={optionId(-1)}
+                tabIndex={-1}
                 data-mention-index={-1}
-                className={`shrink-0 rounded px-1.5 py-0.5 font-medium text-foreground ${
-                  selectedIndex === -1 ? "bg-muted" : "hover:bg-accent"
-                }`}
+                size="sm"
+                color="warning"
+                variant={selectedIndex === -1 ? "soft" : "ghost"}
+                className="shrink-0"
                 onMouseEnter={() => setSelectedIndex(-1)}
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={onRetry}
               >
                 {t("agentChat.common.retry", { defaultValue: "Retry" })}
-              </button>
+              </Button>
             )}
           </div>
         )}
@@ -402,7 +542,7 @@ export const MentionPopover = forwardRef<
           <LoadingSkeleton />
         ) : itemCount === 0 && type === "@" && error ? null : itemCount ===
           0 ? (
-          <div className="px-3 py-4 text-center text-xs text-muted-foreground">
+          <div className="px-3 py-4 text-center text-xs text-fg-muted">
             {type === "@" ? (
               query ? (
                 t("agentChat.mentions.noResults", {
@@ -424,18 +564,35 @@ export const MentionPopover = forwardRef<
             )}
           </div>
         ) : (
-          <div>
+          <div
+            role="listbox"
+            id={listboxId}
+            aria-label={
+              type === "@"
+                ? t("agentChat.composer.addContext", {
+                    defaultValue: "Add context",
+                  })
+                : t("agentChat.mentions.commands", {
+                    defaultValue: "Commands",
+                  })
+            }
+          >
             {isLoading && <LoadingSkeletonRow />}
             {type === "@"
               ? (() => {
                   let flatIndex = 0;
-                  return groupedMentions.map((group) => (
-                    <div key={group.section}>
+                  return groupedMentions.map((group, groupIndex) => (
+                    <div
+                      key={group.section}
+                      role="group"
+                      aria-labelledby={`${listboxId}-group-${groupIndex}`}
+                    >
                       <div
+                        id={`${listboxId}-group-${groupIndex}`}
                         className={
                           stacked
-                            ? "px-2.5 pb-1 pt-2 agent-kit-caption-copy font-medium uppercase tracking-wide text-muted-foreground/70"
-                            : "px-3 pb-2 pt-2 text-xs font-medium uppercase tracking-wide text-muted-foreground/70"
+                            ? "px-2.5 pb-1 pt-2 agent-kit-caption-copy font-medium uppercase tracking-wide text-fg-muted"
+                            : "px-3 pb-2 pt-2 text-xs font-medium uppercase tracking-wide text-fg-muted"
                         }
                       >
                         {sectionLabel(group.section)}
@@ -443,15 +600,19 @@ export const MentionPopover = forwardRef<
                       {group.items.map((item) => {
                         const idx = flatIndex++;
                         return (
-                          <button
+                          <Button
                             key={item.id}
+                            type="button"
+                            role="option"
+                            id={optionId(idx)}
+                            aria-selected={idx === selectedIndex}
+                            tabIndex={-1}
                             data-mention-index={idx}
                             data-mention-density={density}
-                            className={`flex min-h-8 w-full min-w-0 cursor-pointer items-center gap-2 rounded-md px-2 py-1 text-start ${
-                              idx === selectedIndex
-                                ? "bg-muted text-foreground"
-                                : "hover:bg-accent/50"
-                            }`}
+                            variant={idx === selectedIndex ? "soft" : "ghost"}
+                            color="gray"
+                            size="lg"
+                            className="w-full min-w-0 justify-start overflow-hidden text-start"
                             onMouseEnter={() => setSelectedIndex(idx)}
                             onMouseDown={(event) => event.preventDefault()}
                             onClick={() => onSelectMention(item)}
@@ -467,7 +628,7 @@ export const MentionPopover = forwardRef<
                                   {item.label}
                                 </span>
                                 {item.description && (
-                                  <span className="truncate text-sm leading-4 text-muted-foreground">
+                                  <span className="truncate text-sm leading-4 text-fg-muted">
                                     {item.description}
                                   </span>
                                 )}
@@ -480,14 +641,23 @@ export const MentionPopover = forwardRef<
                                 {item.description && (
                                   <span
                                     data-mention-description
-                                    className="ms-auto max-w-[60%] shrink-0 truncate text-[0.8125rem] leading-4 text-muted-foreground"
+                                    className="ms-auto max-w-[60%] shrink-0 truncate text-[0.8125rem] leading-4 text-fg-muted"
                                   >
                                     {item.description}
                                   </span>
                                 )}
                               </>
                             )}
-                          </button>
+                            {showKeyHints && idx === selectedIndex ? (
+                              <span
+                                aria-hidden="true"
+                                data-mention-key-hint
+                                className="ms-auto shrink-0 text-[0.6875rem] leading-4 text-fg-muted"
+                              >
+                                ↵
+                              </span>
+                            ) : null}
+                          </Button>
                         );
                       })}
                     </div>
@@ -498,8 +668,14 @@ export const MentionPopover = forwardRef<
                   return (
                     <>
                       {commands.length > 0 && (
-                        <div>
-                          <div className="px-2 pb-1 pt-1 agent-kit-micro-copy font-medium uppercase tracking-wide text-muted-foreground/70">
+                        <div
+                          role="group"
+                          aria-labelledby={`${listboxId}-group-commands`}
+                        >
+                          <div
+                            id={`${listboxId}-group-commands`}
+                            className="px-2 pb-1 pt-1 agent-kit-micro-copy font-medium uppercase tracking-wide text-fg-muted"
+                          >
                             {t("agentChat.mentions.commands", {
                               defaultValue: "Commands",
                             })}
@@ -507,14 +683,18 @@ export const MentionPopover = forwardRef<
                           {commands.map((cmd) => {
                             const i = idx++;
                             return (
-                              <button
+                              <Button
                                 key={cmd.name}
+                                type="button"
+                                role="option"
+                                id={optionId(i)}
+                                aria-selected={i === selectedIndex}
+                                tabIndex={-1}
                                 data-mention-index={i}
-                                className={`flex min-h-8 w-full min-w-0 cursor-pointer items-center gap-2 rounded-md px-2 py-1 text-start ${
-                                  i === selectedIndex
-                                    ? "bg-muted text-foreground"
-                                    : "hover:bg-accent/50"
-                                }`}
+                                variant={i === selectedIndex ? "soft" : "ghost"}
+                                color="gray"
+                                size="lg"
+                                className="w-full min-w-0 justify-start overflow-hidden text-start"
                                 onMouseEnter={() => setSelectedIndex(i)}
                                 onClick={() => onSelectCommand?.(cmd)}
                               >
@@ -525,26 +705,36 @@ export const MentionPopover = forwardRef<
                                 {cmd.description && (
                                   <span
                                     data-mention-description
-                                    className="ms-auto max-w-[60%] shrink-0 truncate text-[0.8125rem] leading-4 text-muted-foreground"
+                                    className="ms-auto max-w-[60%] shrink-0 truncate text-[0.8125rem] leading-4 text-fg-muted"
                                   >
                                     {cmd.description}
                                   </span>
                                 )}
-                              </button>
+                              </Button>
                             );
                           })}
                         </div>
                       )}
                       {skills.length > 0 && (
-                        <div>
+                        <div
+                          role={commands.length > 0 ? "group" : undefined}
+                          aria-labelledby={
+                            commands.length > 0
+                              ? `${listboxId}-group-skills`
+                              : undefined
+                          }
+                        >
                           {commands.length > 0 && (
-                            <div className="px-2 pb-1 pt-1.5 agent-kit-micro-copy font-medium uppercase tracking-wide text-muted-foreground/70">
+                            <div
+                              id={`${listboxId}-group-skills`}
+                              className="px-2 pb-1 pt-1.5 agent-kit-micro-copy font-medium uppercase tracking-wide text-fg-muted"
+                            >
                               {t("agentChat.mentions.skills", {
                                 defaultValue: "Skills",
                               })}
                             </div>
                           )}
-                          <TooltipProvider delayDuration={200}>
+                          <TooltipProvider delay={200}>
                             {(skills as SkillResult[]).map((skill) => {
                               const i = idx++;
                               return (
@@ -552,13 +742,19 @@ export const MentionPopover = forwardRef<
                                   key={skill.path}
                                   description={skill.description}
                                 >
-                                  <button
+                                  <Button
+                                    type="button"
+                                    role="option"
+                                    id={optionId(i)}
+                                    aria-selected={i === selectedIndex}
+                                    tabIndex={-1}
                                     data-mention-index={i}
-                                    className={`flex min-h-8 w-full min-w-0 cursor-pointer items-center gap-2 rounded-md px-2 py-1 text-start ${
-                                      i === selectedIndex
-                                        ? "bg-muted text-foreground"
-                                        : "hover:bg-accent/50"
-                                    }`}
+                                    variant={
+                                      i === selectedIndex ? "soft" : "ghost"
+                                    }
+                                    color="gray"
+                                    size="lg"
+                                    className="w-full min-w-0 justify-start overflow-hidden text-start"
                                     onMouseEnter={() => setSelectedIndex(i)}
                                     onClick={() => onSelectSkill(skill)}
                                   >
@@ -569,12 +765,12 @@ export const MentionPopover = forwardRef<
                                     {skill.description && (
                                       <span
                                         data-mention-description
-                                        className="ms-auto max-w-[60%] shrink-0 truncate text-[0.8125rem] leading-4 text-muted-foreground"
+                                        className="ms-auto max-w-[60%] shrink-0 truncate text-[0.8125rem] leading-4 text-fg-muted"
                                       >
                                         {skill.description}
                                       </span>
                                     )}
-                                  </button>
+                                  </Button>
                                 </FullDescriptionTooltip>
                               );
                             })}
@@ -586,7 +782,28 @@ export const MentionPopover = forwardRef<
                 })()}
           </div>
         )}
-      </PopoverContent>
+        {type === "@" && showKeyHints ? (
+          <div
+            aria-hidden="true"
+            data-mention-key-hints
+            className="mt-1 flex items-center gap-3 border-t border-line px-2 pt-1.5 pb-0.5 text-[0.6875rem] leading-4 text-fg-muted"
+          >
+            <span>
+              {t("agentChat.mentions.keyHintMove", {
+                defaultValue: "↑↓ move",
+              })}
+            </span>
+            <span>
+              {t("agentChat.mentions.keyHintPick", { defaultValue: "↵ tag" })}
+            </span>
+            <span>
+              {t("agentChat.mentions.keyHintClose", {
+                defaultValue: "esc close",
+              })}
+            </span>
+          </div>
+        ) : null}
+      </PopoverPopup>
     </Popover>
   );
 });

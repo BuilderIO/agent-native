@@ -81,6 +81,7 @@ const {
   denyAgentToolApproval,
   hashAgentToolApprovalKey,
   isAgentToolAlwaysAllowed,
+  listAgentToolApprovalPolicies,
   resolveAgentToolApprovalTurnId,
   setAgentToolApprovalPolicy,
 } = await import("./tool-approval-store.js");
@@ -262,6 +263,53 @@ describe("tool approvals bound to the arguments that run", () => {
     ).resolves.toBe("already_resolved");
   });
 
+  it("allows only one competing consumer to use a pending approval", async () => {
+    const approvalId = await createAgentToolApproval(call);
+    const attempts = await Promise.all([
+      consumeAgentToolApproval({ ...call, approvalId }),
+      consumeAgentToolApproval({ ...call, approvalId }),
+    ]);
+
+    expect(attempts.filter(Boolean)).toHaveLength(1);
+    expect(
+      (
+        await pglite.query<{ status: string; consumed_at: number | null }>(
+          "SELECT status, consumed_at FROM agent_tool_approvals WHERE id = ?",
+          [approvalId],
+        )
+      ).rows[0],
+    ).toMatchObject({ status: "consumed", consumed_at: expect.any(Number) });
+  });
+
+  it("settles a competing denial and consumption without changing the winner", async () => {
+    const approvalId = await createAgentToolApproval(call);
+    const denial = () =>
+      denyAgentToolApproval({
+        approvalId,
+        ownerEmail: scope.ownerEmail,
+        orgId: scope.orgId,
+        threadId: scope.threadId,
+      });
+    const [consumed, denied] = await Promise.all([
+      consumeAgentToolApproval({ ...call, approvalId }),
+      denial(),
+    ]);
+
+    expect(denied).toBe(consumed ? "already_resolved" : "denied");
+    await expect(
+      consumeAgentToolApproval({ ...call, approvalId }),
+    ).resolves.toBe(false);
+    await expect(denial()).resolves.toBe(denied);
+    expect(
+      (
+        await pglite.query<{ status: string }>(
+          "SELECT status FROM agent_tool_approvals WHERE id = ?",
+          [approvalId],
+        )
+      ).rows[0]?.status,
+    ).toBe(consumed ? "consumed" : "denied");
+  });
+
   it("fences approval creation and consumption to the live worker generation", async () => {
     const threadId = "approval-fence-thread";
     const turnId = "approval-fence-turn";
@@ -279,7 +327,7 @@ describe("tool approvals bound to the arguments that run", () => {
 
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       [threadId, turnId],
     );
@@ -695,5 +743,64 @@ describe("tool approvals bound to a revision", () => {
 
     await expect(allowed("r1")).resolves.toBe(false);
     await expect(allowed()).resolves.toBe(false);
+  });
+});
+
+describe("saved choices the Approvals list reads", () => {
+  const choose = (
+    binding: { ownerEmail?: string; orgId?: string | null; toolName: string },
+    enabled: boolean,
+    approvalId?: string,
+  ) =>
+    setAgentToolApprovalPolicy({
+      binding: { ...scope, ...binding },
+      enabled,
+      ...(approvalId ? { approvalId } : {}),
+    });
+  const byTool = <T extends { toolName: string }>(rows: T[]) =>
+    [...rows].sort((a, b) => a.toolName.localeCompare(b.toolName));
+
+  it("lists one person's choices in one organization, on or off, with their revisions", async () => {
+    await choose({ toolName: "send-email" }, true);
+    await choose({ toolName: "delete-draft" }, false);
+    await choose(
+      { toolName: call.toolName },
+      true,
+      await createAgentToolApproval({ ...call, toolRevision: "r1" }),
+    );
+    await choose(
+      { ownerEmail: "other@example.com", toolName: "archive-thread" },
+      true,
+    );
+    await choose({ orgId: "org-2", toolName: "archive-thread" }, true);
+    await choose({ orgId: null, toolName: "publish-page" }, true);
+
+    expect(
+      byTool(
+        await listAgentToolApprovalPolicies({
+          ownerEmail: " Owner@Example.com ",
+          orgId: scope.orgId,
+        }),
+      ),
+    ).toEqual([
+      { toolName: "delete-draft", toolRevision: null, enabled: false },
+      { toolName: call.toolName, toolRevision: "r1", enabled: true },
+      { toolName: "legacy-tool", toolRevision: null, enabled: true },
+      { toolName: "send-email", toolRevision: null, enabled: true },
+    ]);
+    expect(
+      await listAgentToolApprovalPolicies({
+        ownerEmail: scope.ownerEmail,
+        orgId: null,
+      }),
+    ).toEqual([
+      { toolName: "publish-page", toolRevision: null, enabled: true },
+    ]);
+  });
+
+  it("refuses a read without an owner", async () => {
+    await expect(
+      listAgentToolApprovalPolicies({ ownerEmail: "  " }),
+    ).rejects.toThrow("Approval policy owner is required.");
   });
 });

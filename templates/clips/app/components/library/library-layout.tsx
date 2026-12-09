@@ -2,6 +2,7 @@ import { appPath } from "@agent-native/core/client/api-path";
 import { getBrowserTabId } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { useLab } from "@agent-native/core/client/labs";
+import { useIsMcpAppWidgetEmbed } from "@agent-native/core/client/mcp-app-host";
 import { useOrgRole } from "@agent-native/core/client/org";
 import {
   AgentSidebar,
@@ -21,7 +22,6 @@ import {
   IconInbox,
   IconPhoto,
   IconArchive,
-  IconFileText,
   IconCalendar,
   IconMicrophone2,
   IconTrash,
@@ -38,6 +38,7 @@ import {
 import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { NavLink, useLocation, useNavigate, useParams } from "react-router";
 
+import { ClipsComposerContextProvider } from "@/components/ClipsComposerContext";
 import {
   Collapsible,
   CollapsibleContent,
@@ -74,6 +75,7 @@ import {
   clipsChromeExtensionUrl,
   useClipsChromeExtensionEnabled,
 } from "@/lib/capture-install-options";
+import { desktopDownloadPath } from "@/lib/desktop-download";
 import { useRecordingSection } from "@/lib/recording-section";
 import { cn } from "@/lib/utils";
 
@@ -198,6 +200,7 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
   const navigate = useNavigate();
   const t = useT();
   const isRecordingRoute = location.pathname.startsWith("/r/");
+  const mcpAppWidgetEmbed = useIsMcpAppWidgetEmbed();
   const meetingsLabEnabled = useLab(CLIPS_MEETINGS);
   const screenshotsLabEnabled = useLab(CLIPS_SCREENSHOTS);
   const voiceDictationLabEnabled = useLab(CLIPS_VOICE_DICTATION);
@@ -249,9 +252,6 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
     kind: "image",
   });
   const { data: sharedCount } = useRecordingsCount({ view: "shared" });
-  const { data: fromContentCount } = useRecordingsCount({
-    view: "from-content",
-  });
   const { data: archiveCount } = useRecordingsCount({ view: "archive" });
   const { data: trashCount } = useRecordingsCount({ view: "trash" });
   const suggestionCountArgs = useMemo(() => {
@@ -273,9 +273,6 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
       };
     }
     if (location.pathname === "/shared") return { view: "shared" as const };
-    if (location.pathname === "/from-content") {
-      return { view: "from-content" as const };
-    }
     if (location.pathname === "/archive") return { view: "archive" as const };
     if (location.pathname === "/trash") return { view: "trash" as const };
     if (spaceId && location.pathname.startsWith(`/spaces/${spaceId}`)) {
@@ -360,7 +357,7 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
           {
             id: "desktop-app",
             label: t("navigation.desktopCta"),
-            href: appPath("/download"),
+            href: appPath(desktopDownloadPath),
             icon: <IconDownload />,
           },
         ]
@@ -518,18 +515,6 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
         p.startsWith("/spaces/") ||
         (p.startsWith("/r/") && recordingSection === "spaces"),
     },
-    // Only for someone who has uploaded from a Content page.
-    ...(fromContentCount || location.pathname === "/from-content"
-      ? [
-          {
-            to: "/from-content",
-            label: t("navigation.fromContent"),
-            icon: IconFileText,
-            match: (p: string) => p === "/from-content",
-            count: fromContentCount,
-          },
-        ]
-      : []),
     ...(meetingsLabEnabled
       ? [
           {
@@ -709,7 +694,7 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
           sidebarOpen
             ? "translate-x-0"
             : "-translate-x-full rtl:translate-x-full md:translate-x-0",
-          settingsOwnsChrome && "hidden",
+          (settingsOwnsChrome || mcpAppWidgetEmbed) && "hidden",
         )}
       >
         <AppSidebarHeader
@@ -915,9 +900,10 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
       </aside>
 
       <AgentSidebar
+        composerContextProvider={ClipsComposerContextProvider}
         position="right"
         defaultOpen={false}
-        enabled={!isRecordingRoute}
+        enabled={!isRecordingRoute && !mcpAppWidgetEmbed}
         animateDesktop={false}
         showCollapseButton={isMobile}
         emptyStateText={
@@ -955,22 +941,24 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
         <div className="agent-layout-main-surface flex min-h-0 min-w-0 flex-1 flex-col">
           {!pageOwnsToolbar && !settingsOwnsChrome && (
             <header className="flex shrink-0 items-center gap-3 border-b border-border px-5 py-3">
-              <button
-                ref={mobileMenuTriggerRef}
-                type="button"
-                aria-label={t("navigation.expandSidebar")}
-                aria-expanded={sidebarOpen}
-                aria-controls="clips-primary-navigation"
-                onClick={() => setSidebarOpen(true)}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground hover:text-foreground md:hidden"
-              >
-                <IconMenu2 className="h-4 w-4" />
-              </button>
+              {!mcpAppWidgetEmbed ? (
+                <button
+                  ref={mobileMenuTriggerRef}
+                  type="button"
+                  aria-label={t("navigation.expandSidebar")}
+                  aria-expanded={sidebarOpen}
+                  aria-controls="clips-primary-navigation"
+                  onClick={() => setSidebarOpen(true)}
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground hover:text-foreground md:hidden"
+                >
+                  <IconMenu2 className="h-4 w-4" />
+                </button>
+              ) : null}
               <div
                 ref={setHeaderSlot}
                 className="flex min-w-0 flex-1 items-center gap-3 overflow-hidden"
               />
-              {!isRecordingRoute ? (
+              {!isRecordingRoute && !mcpAppWidgetEmbed ? (
                 <div className="ms-1 flex items-center border-s border-border ps-2">
                   <ClipsAgentToggleButton />
                 </div>

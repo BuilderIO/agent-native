@@ -1,3 +1,5 @@
+// oracle-change: Motion timeline removed from Design; its specs and assertions are deleted with the feature
+// oracle-change: the run-design-audit action was removed with the design review tools
 import { type Page } from "@playwright/test";
 
 import { FIXTURE_HTML } from "./global-setup";
@@ -11,7 +13,7 @@ import {
 import { childrenOf, expect, expectOnlyChanged, test, type App } from "./rails";
 
 const DEEP_FIXTURE_HTML = FIXTURE_HTML.replace(
-  '      <div style="display:flex;align-items:center;gap:12px">',
+  '      <div style="padding:8px;border:1px solid #27272a;border-radius:12px">',
   [
     "      <button",
     '        data-agent-native-node-id="e2e-widget-button"',
@@ -21,7 +23,7 @@ const DEEP_FIXTURE_HTML = FIXTURE_HTML.replace(
     '        data-agent-native-prop-label="Initial label"',
     '        style="align-self:flex-start;padding:12px 24px;border-radius:10px;border:1px solid #94a3b8;background:#f8fafc;color:#0f172a;font-size:15px"',
     "      >Widget Surface</button>",
-    '      <div style="display:flex;align-items:center;gap:12px">',
+    '      <div style="padding:8px;border:1px solid #27272a;border-radius:12px">',
   ].join("\n"),
 );
 
@@ -200,7 +202,10 @@ test("component boolean and text prop controls persist through reload", async ({
     "data-agent-native-prop-disabled",
     "true",
   );
-  const labelInput = componentSection.locator("input").first();
+  const labelInput = componentSection.getByRole("textbox", {
+    name: "label",
+    exact: true,
+  });
   await expect(labelInput).toHaveValue("Initial label");
   await labelInput.fill("Updated label");
   await waitForAction(page, "apply-component-prop-edit", async () => {
@@ -227,7 +232,9 @@ test("component boolean and text prop controls persist through reload", async ({
     "Updated label",
   );
   await expect(
-    page.getByTestId("component-section").locator("input").first(),
+    page
+      .getByTestId("component-section")
+      .getByRole("textbox", { name: "label", exact: true }),
   ).toHaveValue("Updated label");
 });
 
@@ -272,101 +279,6 @@ test("component duplicate preserves instance identity through undo and redo", as
   const redone = await app.savedNodes(designId);
   expect(instancesOf(redone)).toStrictEqual(["e2e-widget-button", copy]);
   expectOnlyChanged(duplicated, redone, []);
-});
-
-test("run-design-audit scopes findings to the requested file", async ({
-  app,
-}) => {
-  const { designId, fileId } = await seedDeep(app);
-  const messages = (result: { findings: { message: string }[] }) =>
-    result.findings.map((finding) => finding.message);
-
-  const noisy = await postAction(app.page, "run-design-audit", {
-    designId,
-    fileId,
-  });
-  expect(messages(noisy)).toContain("<img> is missing an alt attribute.");
-
-  const clean = await postAction(app.page, "run-design-audit", {
-    designId,
-    filename: "secondary.html",
-  });
-  expect(clean.filename).toBe("secondary.html");
-  expect(
-    messages(clean).filter((message) =>
-      /missing an alt attribute|missing an accessible label/.test(message),
-    ),
-  ).toStrictEqual([]);
-});
-
-test("repeated motion writes replace the managed CSS block instead of duplicating", async ({
-  app,
-}) => {
-  const page = app.page;
-  const { designId, fileId } = await seedDeep(app);
-  const pendingSentinel = "<!-- motion-current-content-sentinel -->";
-  const source = await fileRecord(app, designId, fileId);
-  const first = await postAction(page, "apply-motion-edit", {
-    designId,
-    fileId,
-    currentContent: source.content.replace(
-      "</body>",
-      `${pendingSentinel}\n  </body>`,
-    ),
-    revision: source.updatedAt,
-    tracks: [
-      {
-        targetNodeId: "e2e-alpha-button",
-        property: "opacity",
-        keyframes: [
-          { t: 0, value: "0.2" },
-          { t: 1, value: "1" },
-        ],
-      },
-    ],
-    durationMs: 300,
-    defaultEase: "ease",
-  });
-  expect(first.persisted).toBe(true);
-
-  const afterFirst = await fileRecord(app, designId, fileId);
-  const second = await postAction(page, "apply-motion-edit", {
-    designId,
-    fileId,
-    timelineId: first.timelineId,
-    currentContent: afterFirst.content,
-    revision: afterFirst.updatedAt,
-    tracks: [
-      {
-        targetNodeId: "e2e-alpha-button",
-        property: "transform",
-        keyframes: [
-          { t: 0, value: "translateY(12px)" },
-          { t: 1, value: "translateY(0)" },
-        ],
-      },
-    ],
-    durationMs: 640,
-    defaultEase: "ease-out",
-    includeContent: true,
-  });
-  expect(second.persisted).toBe(true);
-  const saved = (await fileRecord(app, designId, fileId)).content;
-  expect(saved).toBe(second.patchedContent);
-  expect(saved.match(/<style\s+data-agent-native-motion\b/g)).toHaveLength(1);
-  expect(saved).toContain("animation-duration: 0.64s");
-  expect(saved).toContain("an-motion-e2e-alpha-button--transform");
-  expect(saved).not.toContain("an-motion-e2e-alpha-button--opacity");
-  expect(saved).toContain(pendingSentinel);
-
-  await app.open(designId);
-  const motionStyles = designFrame(page, fileId).locator(
-    "style[data-agent-native-motion]",
-  );
-  await expect(motionStyles).toHaveCount(1);
-  await expect
-    .poll(() => motionStyles.textContent())
-    .toContain("animation-duration: 0.64s");
 });
 
 test("export actions include multi-file content across HTML, SVG, ZIP, and PDF payloads", async ({
@@ -442,4 +354,53 @@ test("export actions include multi-file content across HTML, SVG, ZIP, and PDF p
   expect(pdf.files.map((file: { filename: string }) => file.filename)).toEqual(
     expect.arrayContaining(["index.html", "secondary.html", "theme.css"]),
   );
+});
+
+test("standalone HTML mounts a React screen with responsive CSS and a working event handler", async ({
+  app,
+  browser,
+}) => {
+  const created = await postAction(app.page, "create-design", {
+    title: "Standalone React counter",
+  });
+  app.adopt(created.id);
+  await postAction(app.page, "create-file", {
+    designId: created.id,
+    filename: "Counter.jsx",
+    fileType: "jsx",
+    content: `import { useState } from "react";
+      const css = ".counter{display:flex;flex-direction:row;gap:14px}@media(max-width:600px){.counter{flex-direction:column;gap:8px}}";
+      export default function Counter() {
+        const [count, setCount] = useState(0);
+        return <><style>{css}</style><main className="counter" data-agent-native-node-id="card">
+          <button data-agent-native-node-id="button" onClick={() => setCount(count + 1)}>Increment</button>
+          <output data-agent-native-node-id="count">{count}</output>
+        </main></>;
+      }`,
+  });
+  const exported = await postAction(app.page, "export-html", {
+    id: created.id,
+  });
+  const preview = await browser.newPage();
+  try {
+    await preview.route(/^https?:/, (route) => route.abort());
+    for (const [width, direction, gap] of [
+      [1440, "row", "14px"],
+      [390, "column", "8px"],
+    ] as const) {
+      await preview.setViewportSize({ width, height: 800 });
+      await preview.setContent(exported.html);
+      const card = preview.locator('[data-agent-native-node-id="card"]');
+      await expect(card).toHaveCSS("flex-direction", direction);
+      await expect(card).toHaveCSS("gap", gap);
+      const count = card.locator('[data-agent-native-node-id="count"]');
+      await expect(count).toHaveText("0");
+      const button = card.locator('[data-agent-native-node-id="button"]');
+      await expect(button).toHaveText("Increment");
+      await button.click();
+      await expect(count).toHaveText("1");
+    }
+  } finally {
+    await preview.close();
+  }
 });
