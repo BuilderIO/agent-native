@@ -66,9 +66,12 @@ asks for a full/real app.
    the not-configured CTA. One branch per design — calling it again on an
    already-linked design returns the existing linkage instead of creating a
    second branch.
-3. **Don't poll.** The open canvas checks the container every few seconds,
-   sends the first build prompt once the dev server serves, and adds the
-   screens. Tell the user the app is building and end the turn. Call
+3. **Don't poll.** The open canvas checks the container every few seconds
+   and adds the screens once the dev server serves. Tell the user the app is
+   building and end the turn. When the app is up, the canvas posts a chat
+   message asking for the build; answer it with `send-builder-message`
+   `{designId, firstPrompt: true}`, which sends the saved prompt and streams
+   Builder's work into the chat. Call
    `sync-builder-app` `{designId, paths?}` at most once per turn (e.g. when
    the user asks about it); once `ready`, it updates `previewUrl` and upserts
    URL-backed screens (default path `"/"` when `paths` is omitted).
@@ -99,7 +102,8 @@ Instead:
   in-container coding agent. This is fire-and-forget: it marks the edits
   "sent" and returns immediately, it does not wait for the app agent to
   finish.
-- **`send-builder-message`** `{designId, prompt}` — for larger freeform
+- **`send-builder-message`** `{designId, prompt}` (or `{designId,
+  firstPrompt: true}` for the saved build prompt) — for larger freeform
   requests that don't fit the "queue small edits, batch them" model (new
   features, structural changes, "wire up the backend for X"), relay a
   message straight to the app's coding agent instead of queuing edits.

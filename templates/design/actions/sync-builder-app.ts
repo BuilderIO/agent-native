@@ -9,7 +9,6 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { trackAppRunning } from "../server/lib/app-events.js";
-import { sendPendingFirstPrompt } from "../server/lib/create-design-app-project.js";
 import "../server/db/index.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
@@ -57,12 +56,13 @@ export default defineAction({
   description:
     "Check the fusion app's container status and refresh its URL-backed " +
     "screens once ready. While it reports 'building', the open canvas keeps " +
-    "checking and sends the first build prompt when it is up, so don't call " +
-    "it again in the same turn: tell the user and end the turn. When ready, " +
-    "upserts screens for the given paths (or the design's existing fusion " +
-    "screens, defaulting to '/') so the canvas iframes point at the live " +
-    "container. Returns pendingEditCount so the caller knows whether queued " +
-    "edits are waiting to be applied.",
+    "checking, so don't call it again in the same turn: tell the user and " +
+    "end the turn. When ready, upserts screens for the given paths (or the " +
+    "design's existing fusion screens, defaulting to '/') so the canvas " +
+    "iframes point at the live container. Returns pendingEditCount so the " +
+    "caller knows whether queued edits are waiting to be applied, and " +
+    "firstPromptPending when the build prompt has not been sent yet: send " +
+    "it with send-builder-message {designId, firstPrompt: true}.",
   schema: z.object({
     designId: z.string().describe("Design project ID backed by a fusion app."),
     paths: z
@@ -263,14 +263,6 @@ export default defineAction({
         },
       });
 
-    if (fusionApp.pendingPrompt) {
-      const sendError = await sendPendingFirstPrompt(designId, {
-        ...fusionApp,
-        pendingPrompt: fusionApp.pendingPrompt,
-      });
-      if (sendError) return { status: "error" as const, message: sendError };
-    }
-
     const pendingEditCount = await countPendingEdits(design);
 
     return {
@@ -283,6 +275,7 @@ export default defineAction({
         title: screen.title,
       })),
       pendingEditCount,
+      ...(fusionApp.pendingPrompt ? { firstPromptPending: true as const } : {}),
     };
   },
 });

@@ -1,3 +1,4 @@
+import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
 import { useActionMutation } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
@@ -39,12 +40,34 @@ export function FusionAppBanner({
   const syncMutateRef = useRef(syncMutation.mutate);
   syncMutateRef.current = syncMutation.mutate;
   const syncInFlightRef = useRef(false);
+  const firstPromptHandedOffRef = useRef(false);
+  const tRef = useRef(t);
+  tRef.current = t;
   const runSync = useCallback((): void => {
     if (syncInFlightRef.current) return;
     syncInFlightRef.current = true;
     syncMutateRef.current(
       { designId },
       {
+        onSuccess: (result) => {
+          if (
+            result.status !== "ready" ||
+            !("firstPromptPending" in result) ||
+            !result.firstPromptPending ||
+            firstPromptHandedOffRef.current
+          )
+            return;
+          firstPromptHandedOffRef.current = true;
+          sendToAgentChat({
+            message: tRef.current("fusionApp.banner.firstPromptChat"),
+            context: JSON.stringify({
+              designId,
+              next: "send-builder-message with firstPrompt: true",
+            }),
+            submit: true,
+            openSidebar: true,
+          });
+        },
         onSettled: () => {
           syncInFlightRef.current = false;
         },
@@ -111,7 +134,10 @@ export function FusionAppBanner({
                 size="sm"
                 variant="outline"
                 loading={syncMutation.isPending}
-                onClick={runSync}
+                onClick={() => {
+                  firstPromptHandedOffRef.current = false;
+                  runSync();
+                }}
                 color="gray"
               >
                 <IconRefresh />

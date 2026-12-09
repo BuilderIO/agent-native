@@ -3440,6 +3440,7 @@ export default {
       starting: "Deine App wird gestartet…",
       building: "Deine App wird erstellt…",
       buildFailed: "Deine App konnte nicht erstellt werden",
+      firstPromptChat: "Die App läuft. Lass Builder sie bauen.",
       retry: "Erneut versuchen",
     },
     menu: {

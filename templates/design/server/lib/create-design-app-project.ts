@@ -130,15 +130,19 @@ export async function createDesignAppProject({
     branchName: draft.branchName,
     message:
       `Started building "${title}" as a full app on branch ` +
-      `"${draft.branchName}". The canvas shows the app once it boots; ` +
-      `tell the user and end the turn instead of polling.`,
+      `"${draft.branchName}". Once it boots, the canvas asks this chat to ` +
+      `send the build prompt; tell the user and end the turn instead of polling.`,
   };
 }
 
 export async function sendPendingFirstPrompt(
   designId: string,
   app: DesignFusionApp & { pendingPrompt: string },
-): Promise<string | null> {
+  send: Omit<
+    Parameters<typeof runFusionAgent>[1],
+    "projectId" | "branchName" | "prompt"
+  >,
+): Promise<Awaited<ReturnType<typeof runFusionAgent>> | null> {
   const prompt = app.pendingPrompt;
   const claim = { won: false };
   await mutateDesignData({
@@ -174,14 +178,13 @@ export async function sendPendingFirstPrompt(
   try {
     sent = await runFusionAgent(
       { designId, kind: "prompt" },
-      { projectId: app.projectId, branchName: app.branchName, prompt },
+      { ...send, projectId: app.projectId, branchName: app.branchName, prompt },
     );
   } catch (error) {
     await keepForRetry(failureMessage(error));
     throw error;
   }
-  if (!sent.error || sent.timedOut || sent.unconfirmed) return null;
-  const error = failureMessage(sent.error ?? "The first prompt was not sent");
-  await keepForRetry(error);
-  return error;
+  if (sent.error && !sent.timedOut && !sent.unconfirmed)
+    await keepForRetry(failureMessage(sent.error));
+  return sent;
 }
