@@ -155,7 +155,7 @@ AGENT_NATIVE_TELEMETRY_DEBUG=1 npx @agent-native/core --version
 この 2 つのフィールドには次の値のみが含まれます。
 
 - `exceptionTags`: `source` (失敗した CLI の部分)、`buildStep` (当社のビルドステップ名のいずれか)、`template` (当社のテンプレート名のみ)、`command`、`handled` (報告したチェックのラベル)。
-- `exceptionExtra`: `exitCode` と `signal` (ビルドステップの終了状況)、`outputClass` (失敗したビルドステップの出力が、既知のメッセージを集めた短い固定リストのいずれかに一致する場合の、`typescript-error` や `out-of-memory` などの該当ラベル)、`tsCode` (`TS2307` などの TypeScript 診断コード。キャプチャされた出力に含まれる場合)、`outputDrainTimedOut` (失敗したステップの出力がすべて届くのを CLI が 1 秒待って待機をやめた場合にのみ `true`。それ以外では存在しません)、`stage`、`durationMs`。CLI は出力をラベルの選択のためにだけ読み取り、出力そのものは一切送信しません。ラベルは出力が示す内容を表すものであり、ステップが失敗した理由を示すものではありません。
+- `exceptionExtra`: `exitCode` と `signal` (ビルドステップの終了状況)、`outputClass` (失敗したビルドステップの出力が、既知のメッセージを集めた短い固定リストのいずれかに一致する場合の、`typescript-error` や `out-of-memory` などの該当ラベル)、`tsCode` (`TS2307` などの TypeScript 診断コード。キャプチャされた出力に含まれる場合)、`outputDrainTimedOut` (失敗したステップの終了後 1 秒以内に出力ストリームが閉じられる (`close`) のが確認できず、CLI が待機をやめた場合にのみ `true`。出力がまだ届いていたことを示すものではありません。それ以外では存在しません)、`stage`、`durationMs`。CLI は stdout と stderr それぞれの末尾 8192 文字だけを、固定リストからラベルを選ぶためにのみ読み、出力そのものは一切送信しません。ラベルは出力が示す内容を表すもので、ステップが失敗した理由ではありません。
 
 ヒントはメッセージの冒頭部分なので、プロジェクト名のような単純な単語で始まるメッセージでは、その単語が含まれる可能性があります。数字、アンダースコア、スラッシュなどの記号があるとヒントはそこで終わり、長すぎる単語でも終わるため、パス、URL、メールアドレス、ほとんどのトークンは含まれません。
 

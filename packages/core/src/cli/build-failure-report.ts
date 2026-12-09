@@ -6,11 +6,11 @@ export interface BuildStepFailureInput {
   label: string;
   exitCode: number;
   signal: string | null;
-  /** True when the step's output was still arriving at the drain deadline. */
+  /** True when no `close` was observed within the drain window after exit. */
   outputDrainTimedOut?: boolean;
   template?: string;
-  /** The last few kilobytes from each stream; read here, never sent. */
-  output?: { stdout: string; stderr: string };
+  /** The last 8,192 characters of each stream; read here, never sent. */
+  output: { stdout: string; stderr: string };
 }
 
 const MAX_OUTPUT_TAIL = 8192;
@@ -36,7 +36,7 @@ const OUTPUT_CLASSES: ReadonlyArray<readonly [label: string, test: RegExp]> = [
 ];
 const TS_CODE_RE = /\berror (TS\d{4,5})\b/;
 
-/** Appends a chunk of step output, keeping only the last few kilobytes. */
+/** Appends a chunk of step output, keeping only the last 8,192 characters. */
 export function appendOutputTail(tail: string, chunk: Buffer | string): string {
   return (tail + chunk.toString()).slice(-MAX_OUTPUT_TAIL);
 }
@@ -100,10 +100,10 @@ export function settleBuildStep(
  * code when one is there. Empty when nothing is recognised. This describes the
  * output; it does not say what made the step fail.
  */
-export function classifyBuildOutput(
-  output: { stdout: string; stderr: string } | undefined,
-): { outputClass?: string; tsCode?: string } {
-  if (!output) return {};
+export function classifyBuildOutput(output: {
+  stdout: string;
+  stderr: string;
+}): { outputClass?: string; tsCode?: string } {
   const text = `${output.stderr}\n${output.stdout}`.replace(ANSI_RE, "");
   const match = OUTPUT_CLASSES.find(([, test]) => test.test(text));
   const tsCode = text.match(TS_CODE_RE);

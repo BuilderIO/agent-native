@@ -509,6 +509,7 @@ describe("CLI telemetry", () => {
         label: "deploy-build",
         exitCode: 1,
         signal: null,
+        output: { stdout: "", stderr: "" },
       });
 
       cli.captureException(report.error, {
@@ -530,13 +531,19 @@ describe("CLI telemetry", () => {
       const cli = await newRun();
       const { buildStepFailureReport } =
         await import("./build-failure-report.js");
+      // Unmistakably synthetic markers; none may reach the sent payload.
+      const leaks = [
+        "/home/zq9k-fake-user/zq9k-fake-project/.zq9k-fake-env",
+        "https://zq9k-fake-host.invalid/hook?token=zq9k_fake_token_1",
+        "zq9k-fake-person@zq9k-fake-mail.invalid",
+      ];
       const report = buildStepFailureReport({
         label: "react-router-build",
         exitCode: 1,
         signal: null,
         output: {
-          stdout: "",
-          stderr: `${projectPath}/app/a.ts(1,1): error TS2307: nope`,
+          stdout: `building ${leaks[1]} as ${leaks[2]}`,
+          stderr: `${projectPath}/app/a.ts(1,1): error TS2307: nope\n${leaks[0]}`,
         },
       });
 
@@ -555,6 +562,9 @@ describe("CLI telemetry", () => {
         },
       });
       expect(payload).not.toContain(projectPath);
+      for (const leaked of [...leaks, "zq9k"]) {
+        expect(payload).not.toContain(leaked);
+      }
     });
 
     it("forwards the drain timeout flag only when the report carries it", async () => {
@@ -567,6 +577,7 @@ describe("CLI telemetry", () => {
           exitCode: 1,
           signal: null,
           outputDrainTimedOut,
+          output: { stdout: "", stderr: "" },
         });
         cli.captureException(report.error, {
           handled: false,

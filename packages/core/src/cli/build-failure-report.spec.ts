@@ -16,11 +16,13 @@ describe("buildStepFailureReport", () => {
       label: "react-router-build",
       exitCode: 1,
       signal: null,
+      output: { stdout: "", stderr: "" },
     });
     const b = buildStepFailureReport({
       label: "react-router-build",
       exitCode: 2,
       signal: null,
+      output: { stdout: "", stderr: "" },
       template: "content",
     });
 
@@ -38,11 +40,13 @@ describe("buildStepFailureReport", () => {
       label: "deploy-build",
       exitCode: 1,
       signal: "SIGKILL",
+      output: { stdout: "", stderr: "" },
     });
     const failed = buildStepFailureReport({
       label: "deploy-build",
       exitCode: 1,
       signal: null,
+      output: { stdout: "", stderr: "" },
     });
 
     expect(killed.error.message).toBe(
@@ -66,6 +70,7 @@ describe("buildStepFailureReport", () => {
       label: "deploy-build",
       exitCode: 1,
       signal: "SIGTERM",
+      output: { stdout: "", stderr: "" },
     });
 
     // oracle-change: reports no longer carry stderr, stdout, the working directory or the child command
@@ -171,17 +176,20 @@ describe("buildStepFailureReport", () => {
       label: "deploy-build",
       exitCode: 1,
       signal: null,
+      output: { stdout: "", stderr: "" },
       outputDrainTimedOut: false,
     });
     const unset = buildStepFailureReport({
       label: "deploy-build",
       exitCode: 1,
       signal: null,
+      output: { stdout: "", stderr: "" },
     });
     const timedOut = buildStepFailureReport({
       label: "deploy-build",
       exitCode: 1,
       signal: null,
+      output: { stdout: "", stderr: "" },
       outputDrainTimedOut: true,
     });
 
@@ -215,6 +223,7 @@ describe("buildStepFailureReport", () => {
       label: "deploy-build",
       exitCode: 1,
       signal: null,
+      output: { stdout: "", stderr: "" },
     });
 
     expect(errorHint(report.error)).toBe('Build step "deploy-build" failed');
