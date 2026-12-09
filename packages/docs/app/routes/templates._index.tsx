@@ -1,9 +1,10 @@
 import { trackEvent } from "@agent-native/core/client/analytics";
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import { useLocale, useT } from "@agent-native/core/client/i18n";
-import { useLoaderData, useSearchParams } from "react-router";
+import { useLoaderData, useMatch, useSearchParams } from "react-router";
 
 import {
+  isAppsDomainCutoverEnabled,
   LAUNCH_APP_SLUGS,
   useAppsDomainCutover,
 } from "../components/apps-domain-cutover";
@@ -66,16 +67,16 @@ export default function TemplatesPage() {
   );
   const communityApps: CommunityApp[] = communityCatalog?.apps ?? seedApps;
   const [searchParams] = useSearchParams();
-  const legacyView = searchParams.get("legacy") === "1";
+  const legacyPath = sitePathForLocale("/apps/legacy", locale);
+  const legacyView = Boolean(useMatch(legacyPath));
   const showLaunchApps = appsCutover && !legacyView;
-  const toggleParams = new URLSearchParams(searchParams);
-  if (legacyView) {
-    toggleParams.delete("legacy");
-  } else {
-    toggleParams.set("legacy", "1");
-  }
-  const toggleSearch = toggleParams.toString();
   const appsPath = sitePathForLocale("/apps", locale);
+  const previewQuery =
+    appsCutover &&
+    !isAppsDomainCutoverEnabled({ hostname: "", search: "" }) &&
+    searchParams.get("appsCutover") === "1"
+      ? "?appsCutover=1"
+      : "";
   const submissionReceived =
     searchParams.get("community-submission") === "received";
 
@@ -138,15 +139,15 @@ export default function TemplatesPage() {
                 className={`m-0 ${SECTION_HEADING_CLASS}`}
               >
                 {t(
-                  appsCutover && legacyView
+                  legacyView
                     ? "templatesPage.legacyApps"
                     : "templatesPage.firstPartyTitle",
                 )}
               </h2>
-              {appsCutover ? (
+              {appsCutover || legacyView ? (
                 <Button
                   variant="secondary"
-                  href={toggleSearch ? `${appsPath}?${toggleSearch}` : appsPath}
+                  href={(legacyView ? appsPath : legacyPath) + previewQuery}
                 >
                   {t(
                     legacyView

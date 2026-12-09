@@ -32,6 +32,7 @@ vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
 vi.mock("react-router", () => ({
   Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
   useLoaderData,
+  useMatch: (path: string) => path === window.location.pathname,
   useSearchParams: () => [new URLSearchParams(window.location.search)],
 }));
 vi.mock("../components/BuilderWaitlistPopover", () => ({
@@ -152,11 +153,11 @@ describe("templates index", () => {
       screen
         .getByRole("link", { name: "templatesPage.legacyApps" })
         .getAttribute("href"),
-    ).toBe("/apps/?appsCutover=1&legacy=1");
+    ).toBe("/apps/legacy/?appsCutover=1");
   });
 
   it("shows the previous app collection in the legacy view", () => {
-    window.history.replaceState({}, "", "/apps?appsCutover=1&legacy=1");
+    window.history.replaceState({}, "", "/apps/legacy/?appsCutover=1");
     render(<TemplatesPage />);
 
     expect(screen.getByRole("heading", { name: "Slides" })).toBeTruthy();

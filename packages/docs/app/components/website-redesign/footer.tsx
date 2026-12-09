@@ -3,7 +3,7 @@ import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { FeedbackButton } from "@agent-native/toolkit/app/feedback";
 import { IconBrandDiscord, IconBrandGithub } from "@tabler/icons-react";
 import type { ReactNode } from "react";
-import { Link, useLocation, useMatch } from "react-router";
+import { Link, useMatch } from "react-router";
 
 import { ARTICLES_BASE, USE_CASES_BASE } from "../../../lib/site-content";
 import {
@@ -188,11 +188,7 @@ export function Footer() {
   const localizedPath = (path: string) => sitePathForLocale(path, locale);
   const appsCutover = useAppsDomainCutover();
   const appsIndex = useMatch(localizedPath("/apps"));
-  const { search } = useLocation();
-  const showLaunchApps =
-    Boolean(appsIndex) &&
-    appsCutover &&
-    new URLSearchParams(search).get("legacy") !== "1";
+  const showLaunchApps = Boolean(appsIndex) && appsCutover;
   const columns = footerColumns(t, localizedPath, showLaunchApps);
   const legalTitle = t("homepage.footer.legal");
   const cookieSettingsLabel = t("consentBanner.cookieSettings"); // i18n-key-ignore: a core catalog key, translated with the banner
