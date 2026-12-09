@@ -22,7 +22,12 @@ import {
   toolSearchBenchmarkCoreSpecs,
   weighTests,
 } from "./ci-test-lanes.ts";
-import { loadTimings } from "./ci-test-timings.ts";
+import {
+  collectTimings,
+  mergeTimingFiles,
+  loadTimings,
+  WALL_RATIO_PREFIX,
+} from "./ci-test-timings.ts";
 
 const pkgs = (...entries: Array<[string, number]>) =>
   entries.map(([name, files]) => ({ name, files }));
@@ -692,12 +697,12 @@ test("falls back to file count, and to the median for untimed files", (t) => {
 
 test("a file named inside another's name rides with it, and zero-second files keep a weight", () => {
   const timings = new Map([
-    ["pkg/x.spec.ts", 5],
-    ["pkg/x.spec.tsx", 3],
-    ["pkg/zero.spec.ts", 0],
+    ["packages/core/x.spec.ts", 5],
+    ["packages/core/x.spec.tsx", 3],
+    ["packages/core/zero.spec.ts", 0],
   ]);
   const tests = weighTests(
-    "pkg",
+    "packages/core",
     ["x.spec.ts", "x.spec.tsx", "zero.spec.ts"],
     timings,
   );
@@ -711,12 +716,12 @@ test("a file named inside another's name rides with it, and zero-second files ke
 
 test("a src-level file also claims same-named files in subfolders", () => {
   const tests = weighTests(
-    "pkg",
+    "packages/core",
     ["src/index.spec.ts", "src/a/index.spec.ts", "src/other.spec.ts"],
     new Map([
-      ["pkg/src/index.spec.ts", 2],
-      ["pkg/src/a/index.spec.ts", 3],
-      ["pkg/src/other.spec.ts", 1],
+      ["packages/core/src/index.spec.ts", 2],
+      ["packages/core/src/a/index.spec.ts", 3],
+      ["packages/core/src/other.spec.ts", 1],
     ]),
   );
   assert.deepEqual(tests.map((x) => x.file).sort(), [
@@ -724,4 +729,67 @@ test("a src-level file also claims same-named files in subfolders", () => {
     "src/other.spec.ts",
   ]);
   assert.equal(tests.find((x) => x.file === "src/index.spec.ts")?.weight, 5);
+});
+
+test("a shardable package with timed files gets explicit per-shard file lists", () => {
+  const tests = ["a", "b", "c", "d", "e", "f"].map((name, i) => ({
+    file: `src/${name}.test.ts`,
+    weight: 60 - i * 10,
+  }));
+  const pkg = {
+    name: "design",
+    dir: "templates/design",
+    files: 210,
+    shardable: true,
+    tests,
+  };
+  const items = splitLargePackages([pkg], 3, 0).filter((i) => i.shard);
+  const listed = items.flatMap((item) => item.tests ?? []).sort();
+  assert.deepEqual(
+    listed,
+    tests.map((t) => `templates/design/${t.file}`).sort(),
+  );
+  assert.equal(
+    items.reduce((sum, item) => sum + item.files, 0),
+    210,
+  );
+});
+
+test("records each package's wall/sum ratio next to its file timings", () => {
+  const root = mkdtempSync(join(tmpdir(), "timings-"));
+  try {
+    mkdirSync(join(root, "pkg"));
+    const at = (name: string) => ({
+      name: join(root, "pkg", name),
+      startTime: 0,
+      endTime: 10_000,
+    });
+    writeFileSync(
+      join(root, "pkg", "vitest-timings.json"),
+      JSON.stringify({ testResults: [at("a.test.ts"), at("b.test.ts")] }),
+    );
+    const first = join(root, "lane-1.json");
+    const second = join(root, "lane-2.json");
+    const collected = collectTimings(root);
+    assert.equal(collected["pkg/a.test.ts"], 10);
+    writeFileSync(first, JSON.stringify({ "wall:pkg": 10, "sum:pkg": 20 }));
+    writeFileSync(second, JSON.stringify({ "wall:pkg": 30, "sum:pkg": 20 }));
+    assert.equal(
+      mergeTimingFiles([first, second]).get(`${WALL_RATIO_PREFIX}pkg`),
+      1,
+    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a zero or missing wall ratio falls back to the median of the others", () => {
+  const timings = new Map([
+    ["pkg/a.test.ts", 10],
+    [`${WALL_RATIO_PREFIX}pkg`, 0],
+    [`${WALL_RATIO_PREFIX}one`, 0.4],
+    [`${WALL_RATIO_PREFIX}two`, 0.6],
+    [`${WALL_RATIO_PREFIX}three`, 0.8],
+  ]);
+  assert.equal(weighTests("pkg", ["a.test.ts"], timings)[0]?.weight, 6);
 });
