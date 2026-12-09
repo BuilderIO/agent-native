@@ -239,16 +239,19 @@ function walkingRuntime(files: Record<string, string>) {
           } as never;
         }
         const prefix = folder ? `${folder}/` : "";
-        const children = new Map<string, "file" | "dir">();
-        for (const path of Object.keys(files)) {
+        const children = new Map<string, number | null>();
+        for (const [path, content] of Object.entries(files)) {
           if (!path.startsWith(prefix)) continue;
           const [head, ...rest] = path.slice(prefix.length).split("/");
-          children.set(`${prefix}${head}`, rest.length > 0 ? "dir" : "file");
+          children.set(
+            `${prefix}${head}`,
+            rest.length > 0 ? null : content.length,
+          );
         }
-        const entries = [...children].map(([path, type]) => ({
+        const entries = [...children].map(([path, size]) => ({
           path,
-          type,
-          size: type === "file" ? (files[path]?.length ?? 0) : null,
+          type: size === null ? "dir" : "file",
+          size,
         }));
         return {
           path: folder,
