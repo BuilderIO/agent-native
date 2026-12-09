@@ -12,6 +12,30 @@ void test("matches anchored route patterns and preserves literal expectations", 
     true,
   );
   assert.equal(
+    qaUrlMatchesPattern(
+      new URL("https://labs.agent-native.com/mail-2/settings"),
+      appBase,
+      String.raw`^/settings(/|\?|$)`,
+    ),
+    true,
+  );
+  assert.equal(
+    qaUrlMatchesPattern(
+      new URL("https://labs.agent-native.com/mail-2/settings?tab=general"),
+      appBase,
+      String.raw`^/settings(/|\?|$)`,
+    ),
+    true,
+  );
+  assert.equal(
+    qaUrlMatchesPattern(
+      new URL("https://labs.agent-native.com/mail-2/settingsish"),
+      appBase,
+      String.raw`^/settings(/|\?|$)`,
+    ),
+    false,
+  );
+  assert.equal(
     qaUrlMatchesPattern(url, appBase, String.raw`^/home\?split=inbox$`),
     false,
   );
