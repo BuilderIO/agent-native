@@ -11429,7 +11429,7 @@ describe("server/auth", () => {
       delete process.env.ACCESS_TOKENS;
       delete process.env.AUTH_DISABLED;
 
-      const database = await createTestPglite();
+      const database = await createTestPglite({ reuseEmptyBootstrap: true });
       try {
         await database.exec(`
           CREATE TABLE sessions (token TEXT PRIMARY KEY, email TEXT, created_at BIGINT NOT NULL);
