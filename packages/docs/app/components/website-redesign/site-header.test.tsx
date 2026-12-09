@@ -74,9 +74,7 @@ describe("SiteHeader search", () => {
       "/download/?appsCutover=1",
       "/download/?appsCutover=1",
     ]);
-    const mobileDownload = downloadLinks[1];
-    if (!mobileDownload) throw new Error("mobile Download link missing");
-    fireEvent.click(mobileDownload);
+    fireEvent.click(downloadLinks[1]);
     expect(screen.getByTestId("location").textContent).toBe("/download/");
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
     expect(screen.getByRole("link", { name: "Download" })).toBeTruthy();
