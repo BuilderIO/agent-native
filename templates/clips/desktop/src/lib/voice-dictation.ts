@@ -4,6 +4,7 @@ import { emit, listen } from "@tauri-apps/api/event";
 import { writeText } from "@tauri-apps/plugin-clipboard-manager";
 
 import { applyBacktrack } from "./backtrack";
+import { isMediaConstraintFailure } from "./media-capture-constraints";
 import {
   configureVocabularyClient,
   currentVocabulary,
@@ -1281,20 +1282,22 @@ export function installDesktopVoiceDictation(
       : { audio: true, video: false };
   };
 
-  // The saved microphone can be unplugged (a headset left at home). Meeting
-  // transcription already retries on the macOS default input; dictation did
-  // not, so every press ended in an error until the user picked another mic.
   const hasSelectedMic = (): boolean =>
     Boolean(concreteMediaDeviceId(micDeviceId));
 
   const withSelectedMicFallback = async <T>(
     label: string,
+    isLive: () => boolean,
     start: (useSelectedMic: boolean) => Promise<T>,
   ): Promise<T> => {
     try {
       return await start(true);
     } catch (err) {
-      if (!hasSelectedMic() || !isUnavailableSelectedMicrophoneError(err)) {
+      if (
+        !hasSelectedMic() ||
+        !isUnavailableSelectedMicrophoneError(err) ||
+        !isLive()
+      ) {
         throw err;
       }
       console.warn(
@@ -1305,17 +1308,16 @@ export function installDesktopVoiceDictation(
     }
   };
 
-  const getUserMediaWithFallback = async (): Promise<MediaStream> => {
+  const getUserMediaWithFallback = async (
+    runId: number,
+  ): Promise<MediaStream> => {
+    const isLive = () => !disposed && lifecycle.isActive(runId);
     try {
       return await navigator.mediaDevices.getUserMedia(
         await preferredMicConstraints(),
       );
     } catch (err) {
-      const name = err instanceof DOMException ? err.name : "";
-      if (
-        !hasSelectedMic() ||
-        (name !== "OverconstrainedError" && name !== "NotFoundError")
-      ) {
+      if (!hasSelectedMic() || !isMediaConstraintFailure(err) || !isLive()) {
         throw err;
       }
       console.warn(
@@ -1323,6 +1325,7 @@ export function installDesktopVoiceDictation(
         err,
       );
       const builtInId = await pickBuiltInMicId();
+      if (!isLive()) throw err;
       return navigator.mediaDevices.getUserMedia(
         builtInId
           ? { audio: { deviceId: { exact: builtInId } }, video: false }
@@ -1331,10 +1334,12 @@ export function installDesktopVoiceDictation(
     }
   };
 
-  const nativeSpeechArgs = (runId: number) => ({
+  const nativeSpeechArgs = (runId: number, useSelectedMic = true) => ({
     locale: navigator.language || "en-US",
-    micDeviceId: concreteMediaDeviceId(micDeviceId) || null,
-    micDeviceLabel: micDeviceLabel || null,
+    micDeviceId: useSelectedMic
+      ? concreteMediaDeviceId(micDeviceId) || null
+      : null,
+    micDeviceLabel: useSelectedMic ? micDeviceLabel || null : null,
     owner: "dictation",
     runId,
   });
@@ -1401,7 +1406,7 @@ export function installDesktopVoiceDictation(
         abortPendingStart(runId);
         return;
       }
-      stream = await getUserMediaWithFallback();
+      stream = await getUserMediaWithFallback(runId);
       if (disposed || stopRequestedBeforeReady || !lifecycle.isActive(runId)) {
         stream.getTracks().forEach((track) => track.stop());
         abortPendingStart(runId);
@@ -1578,7 +1583,21 @@ export function installDesktopVoiceDictation(
           cleanup(next);
           return;
         }
-        await invoke("native_speech_start", nativeSpeechArgs(runId));
+        await withSelectedMicFallback(
+          "native speech",
+          () => isRunActive(next),
+          async (useSelectedMic) => {
+            if (!useSelectedMic) {
+              await invoke("native_speech_set_vocabulary", {
+                strings: contextualStrings,
+              }).catch(() => {});
+            }
+            await invoke(
+              "native_speech_start",
+              nativeSpeechArgs(runId, useSelectedMic),
+            );
+          },
+        );
         if (!isRunActive(next)) {
           await invoke("native_speech_cancel", {
             owner: "dictation",
@@ -1651,6 +1670,7 @@ export function installDesktopVoiceDictation(
       try {
         await withSelectedMicFallback(
           `${engine} capture`,
+          () => !disposed && lifecycle.isActive(runId),
           (useSelectedMic) =>
             invoke("audio_transcription_start", {
               meetingId: null,

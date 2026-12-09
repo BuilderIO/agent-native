@@ -52,7 +52,10 @@ vi.mock("./personal-vocabulary", () => ({
   loadVocabulary: vi.fn(async () => ({ status: "unloaded" })),
   recordPasteForLearn: vi.fn(),
 }));
-vi.mock("./transcription-engine", () => ({
+vi.mock("./transcription-engine", async (importOriginal) => ({
+  isUnavailableSelectedMicrophoneError: (
+    await importOriginal<typeof import("./transcription-engine")>()
+  ).isUnavailableSelectedMicrophoneError,
   onAudioLevel: (callback: (event: Record<string, unknown>) => void) => {
     tauri.transcripts.level.add(callback);
     return Promise.resolve(() => tauri.transcripts.level.delete(callback));
@@ -213,7 +216,12 @@ async function startDictation(
   {
     held = true,
     mode = "push-to-talk",
-  }: { held?: boolean; mode?: "push-to-talk" | "toggle" } = {},
+    micDeviceId,
+  }: {
+    held?: boolean;
+    mode?: "push-to-talk" | "toggle";
+    micDeviceId?: string;
+  } = {},
 ) {
   if (route === "native" || route === "parakeet") setPlatform("MacIntel");
   const { installDesktopVoiceDictation } = await import("./voice-dictation");
@@ -224,6 +232,8 @@ async function startDictation(
     mode,
     engine: route === "whisper" || route === "parakeet" ? route : "native",
     polish,
+    micDeviceId,
+    micDeviceLabel: micDeviceId ? "USB Mic" : undefined,
   });
   await settle();
   const eventsBefore = tauri.events.length;
@@ -827,6 +837,221 @@ describe("desktop voice dictation runs", () => {
       .map((state) => state.runId as number);
     expect(recordingRuns).toHaveLength(1);
     expect(recordingRuns[0]).toBeGreaterThan(started.runId!);
+  });
+
+  describe("when the saved microphone is unplugged", () => {
+    const savedMic = "usb-mic";
+    const unplugged = () =>
+      new Error(
+        "Selected microphone 'USB Mic' is not available to native speech. Available inputs: MacBook Pro Microphone",
+      );
+    const engineStart = {
+      native: "native_speech_start",
+      whisper: "audio_transcription_start",
+      parakeet: "audio_transcription_start",
+    } as const;
+    type EngineKind = keyof typeof engineStart;
+    const engineKinds = Object.keys(engineStart) as EngineKind[];
+
+    const startCalls = (kind: EngineKind) =>
+      tauri.invoke.mock.calls
+        .filter(([command]) => command === engineStart[kind])
+        .map(([, args]) => args as Record<string, unknown>);
+
+    const failSavedMicStart = (kind: EngineKind, error: () => unknown) => {
+      tauri.invoke.mockImplementation((command, args) => {
+        if (
+          command === engineStart[kind] &&
+          (args as { micDeviceId?: unknown }).micDeviceId === savedMic
+        ) {
+          return Promise.reject(error());
+        }
+        return Promise.resolve(
+          command === "complete_voice_dictation" ? "inserted" : undefined,
+        );
+      });
+    };
+
+    const getUserMediaMock = () =>
+      vi.mocked(navigator.mediaDevices.getUserMedia);
+
+    const asksForSavedMic = (constraints?: MediaStreamConstraints) =>
+      typeof constraints?.audio === "object" &&
+      (constraints.audio as { deviceId?: { exact?: string } }).deviceId
+        ?.exact === savedMic;
+
+    const deviceNotFound = () =>
+      new DOMException("Requested device not found", "NotFoundError");
+
+    it.each(engineKinds)("retries %s on the default input", async (kind) => {
+      failSavedMicStart(kind, unplugged);
+      const started = await startDictation(kind, "off", {
+        micDeviceId: savedMic,
+      });
+      dispose = started.dispose;
+
+      expect(startCalls(kind)).toEqual([
+        expect.objectContaining({
+          micDeviceId: savedMic,
+          micDeviceLabel: "USB Mic",
+        }),
+        expect.objectContaining({ micDeviceId: null, micDeviceLabel: null }),
+      ]);
+      expect(stateChanges().at(-1)).toMatchObject({
+        state: "recording",
+        runId: started.runId,
+      });
+    });
+
+    it("gives native speech its vocabulary again before the retry", async () => {
+      failSavedMicStart("native", unplugged);
+      const started = await startDictation("native", "off", {
+        micDeviceId: savedMic,
+      });
+      dispose = started.dispose;
+
+      expect(
+        tauri.invoke.mock.calls
+          .map(([command]) => command)
+          .filter((command) => command.startsWith("native_speech_s")),
+      ).toEqual([
+        "native_speech_set_vocabulary",
+        "native_speech_start",
+        "native_speech_set_vocabulary",
+        "native_speech_start",
+      ]);
+    });
+
+    it("retries server capture on the built-in mic", async () => {
+      const { stream } = installMediaRecorder();
+      vi.mocked(navigator.mediaDevices.enumerateDevices).mockResolvedValue([
+        {
+          kind: "audioinput",
+          deviceId: "built-in-mic",
+          label: "MacBook Pro Microphone",
+        } as MediaDeviceInfo,
+      ]);
+      getUserMediaMock().mockImplementation(async (constraints) => {
+        if (asksForSavedMic(constraints)) throw deviceNotFound();
+        return stream;
+      });
+      const started = await startDictation("server", "off", {
+        micDeviceId: savedMic,
+      });
+      dispose = started.dispose;
+
+      expect(getUserMediaMock().mock.calls).toEqual([
+        [{ audio: { deviceId: { exact: savedMic } }, video: false }],
+        [{ audio: { deviceId: { exact: "built-in-mic" } }, video: false }],
+      ]);
+      expect(FakeRecorder.instances).toHaveLength(1);
+      expect(stateChanges().at(-1)).toMatchObject({
+        state: "recording",
+        runId: started.runId,
+      });
+    });
+
+    it.each(engineKinds)(
+      "starts no %s retry once the dictation is cancelled",
+      async (kind) => {
+        let failFirstStart!: (error: unknown) => void;
+        tauri.invoke.mockImplementation((command) => {
+          if (command === engineStart[kind]) {
+            return new Promise<void>((_resolve, reject) => {
+              failFirstStart = reject;
+            });
+          }
+          return Promise.resolve(undefined);
+        });
+        const started = await startDictation(kind, "off", {
+          micDeviceId: savedMic,
+        });
+        dispose = started.dispose;
+        await dispatch("voice:cancel");
+        failFirstStart(unplugged());
+        await settle();
+
+        expect(startCalls(kind)).toHaveLength(1);
+        expect(
+          stateChanges().filter((state) => state.state === "error"),
+        ).toEqual([]);
+      },
+    );
+
+    it("starts no server retry once the dictation is cancelled", async () => {
+      let failFirstRequest!: (error: unknown) => void;
+      getUserMediaMock().mockImplementation(
+        () =>
+          new Promise<MediaStream>((_resolve, reject) => {
+            failFirstRequest = reject;
+          }),
+      );
+      const started = await startDictation("server", "off", {
+        micDeviceId: savedMic,
+      });
+      dispose = started.dispose;
+      await dispatch("voice:cancel");
+      failFirstRequest(deviceNotFound());
+      await settle();
+
+      expect(getUserMediaMock()).toHaveBeenCalledTimes(1);
+      expect(FakeRecorder.instances).toHaveLength(0);
+    });
+
+    it("starts no server retry when cancelled while finding the built-in mic", async () => {
+      let listDevices!: (devices: MediaDeviceInfo[]) => void;
+      vi.mocked(navigator.mediaDevices.enumerateDevices).mockImplementation(
+        () =>
+          new Promise<MediaDeviceInfo[]>((resolve) => {
+            listDevices = resolve;
+          }),
+      );
+      getUserMediaMock().mockRejectedValue(deviceNotFound());
+      const started = await startDictation("server", "off", {
+        micDeviceId: savedMic,
+      });
+      dispose = started.dispose;
+      expect(listDevices).toEqual(expect.any(Function));
+      await dispatch("voice:cancel");
+      listDevices([]);
+      await settle();
+
+      expect(getUserMediaMock()).toHaveBeenCalledTimes(1);
+      expect(FakeRecorder.instances).toHaveLength(0);
+    });
+
+    it.each(engineKinds)(
+      "does not retry %s after any other start error",
+      async (kind) => {
+        failSavedMicStart(kind, () => new Error("mic capture failed"));
+        const started = await startDictation(kind, "off", {
+          micDeviceId: savedMic,
+        });
+        dispose = started.dispose;
+
+        expect(startCalls(kind)).toHaveLength(1);
+        expect(stateChanges().at(-1)).toMatchObject({
+          state: "error",
+          runId: started.runId,
+        });
+      },
+    );
+
+    it("does not retry server capture after a permission denial", async () => {
+      getUserMediaMock().mockRejectedValue(
+        new DOMException("Permission denied", "NotAllowedError"),
+      );
+      const started = await startDictation("server", "off", {
+        micDeviceId: savedMic,
+      });
+      dispose = started.dispose;
+
+      expect(getUserMediaMock()).toHaveBeenCalledTimes(1);
+      expect(stateChanges().at(-1)).toMatchObject({
+        state: "error",
+        runId: started.runId,
+      });
+    });
   });
 
   describe("Parakeet", () => {
