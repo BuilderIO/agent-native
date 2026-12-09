@@ -1008,6 +1008,19 @@ function GapField({
   );
 }
 
+export function pairedSpacingText(
+  first: number,
+  second: number,
+  firstAuthored: string | undefined,
+  secondAuthored: string | undefined,
+): string | undefined {
+  const show = (value: number, authored: string | undefined) =>
+    authored ?? String(Math.round(value * 10) / 10);
+  const a = show(first, firstAuthored);
+  const b = show(second, secondAuthored);
+  return a === b ? firstAuthored : `${a}, ${b}`;
+}
+
 interface FourSideSpacingPropertiesProps {
   label: string;
   value: AutoLayoutPadding;
@@ -1057,6 +1070,18 @@ function FourSideSpacingProperties({
   const verticalValue = value.top;
   const horizontalMixed = Boolean(mixed?.left || mixed?.right);
   const verticalMixed = Boolean(mixed?.top || mixed?.bottom);
+  const horizontalText = pairedSpacingText(
+    value.left,
+    value.right,
+    textValues?.left,
+    textValues?.right,
+  );
+  const verticalText = pairedSpacingText(
+    value.top,
+    value.bottom,
+    textValues?.top,
+    textValues?.bottom,
+  );
 
   const update = (
     side: keyof AutoLayoutPadding,
@@ -1104,7 +1129,7 @@ function FourSideSpacingProperties({
                 icon={IconPaddingHorizontal}
                 ariaLabel={sideLabels.left + " / " + sideLabels.right}
                 value={horizontalValue}
-                textValue={textValues?.left}
+                textValue={horizontalText}
                 mixed={horizontalMixed}
                 min={min}
                 onChange={(next, meta) =>
@@ -1119,7 +1144,7 @@ function FourSideSpacingProperties({
                 icon={IconPaddingVertical}
                 ariaLabel={sideLabels.top + " / " + sideLabels.bottom}
                 value={verticalValue}
-                textValue={textValues?.top}
+                textValue={verticalText}
                 mixed={verticalMixed}
                 min={min}
                 onChange={(next, meta) =>
@@ -1306,7 +1331,7 @@ function SpacingLinkButton({
           <IconButton
             type="button"
             variant="ghost"
-            color={linked ? "accent" : "gray"}
+            color="gray"
             disabled={disabled}
             aria-label={linked ? unlinkLabel : linkLabel}
             onClick={onToggle}

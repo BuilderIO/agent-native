@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import {
   AutoLayoutMatrix,
   mirrorPaddingChange,
+  pairedSpacingText,
   type AutoLayoutMatrixValue,
 } from "./AutoLayoutMatrix";
 
@@ -141,6 +142,53 @@ describe("AutoLayoutMatrix", () => {
     );
 
     expect(markup).toContain("Mixed");
+  });
+
+  it("shows both values in a collapsed padding pair that holds two different values", () => {
+    const markup = renderToStaticMarkup(
+      createElement(AutoLayoutMatrix, {
+        value: {
+          ...value,
+          padding: { top: 0, right: 122, bottom: 122, left: 0 },
+        },
+        onDirectionChange: noop,
+        onWrapChange: noop,
+        onAlignmentChange: noop,
+        onGapChange: noop,
+        onPaddingChange: noop,
+        onPaddingLinkedChange: noop,
+      }),
+    );
+
+    expect(markup.match(/value="0, 122"/g)).toHaveLength(2);
+  });
+
+  it("pairs only differing values and keeps an authored keyword for equal ones", () => {
+    expect(pairedSpacingText(0, 122, undefined, undefined)).toBe("0, 122");
+    expect(pairedSpacingText(4, 4, undefined, undefined)).toBeUndefined();
+    expect(pairedSpacingText(0, 0, "auto", "auto")).toBe("auto");
+    expect(pairedSpacingText(-4, 8.25, undefined, undefined)).toBe("-4, 8.3");
+    expect(pairedSpacingText(0, 10, "auto", undefined)).toBe("auto, 10");
+    expect(pairedSpacingText(0, 0, "auto", undefined)).toBe("auto, 0");
+  });
+
+  it("does not tint the padding link button with the accent colour", () => {
+    for (const paddingLinked of [true, false]) {
+      const markup = renderToStaticMarkup(
+        createElement(AutoLayoutMatrix, {
+          value: { ...value, paddingLinked },
+          onDirectionChange: noop,
+          onWrapChange: noop,
+          onAlignmentChange: noop,
+          onGapChange: noop,
+          onPaddingChange: noop,
+          onPaddingLinkedChange: noop,
+        }),
+      );
+      const button = markup.match(/<button[^>]*(?:Unlink|Link) padding[^>]*>/);
+      expect(button?.[0]).toBeDefined();
+      expect(button?.[0]).not.toContain('data-color="accent"');
+    }
   });
 
   it("shows Mixed for a single unlinked padding side without affecting the other sides", () => {

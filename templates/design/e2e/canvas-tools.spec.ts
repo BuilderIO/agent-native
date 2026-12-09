@@ -2077,18 +2077,13 @@ test("drag text creates bounded text the size of the drag", async ({
   expect(primitive.display).toBe("flex");
   // oracle-change: the expected size is the drag the mouse actually made. Mouse events truncate to whole pixels, and one pixel is over 3 canvas px at this zoom, so 36% x 10% of the card was only within 2px when the card happened to sit on a whole pixel (it moved when the top bar went away).
   const [from, to] = textDragPoints(cardBox);
-  const expected = {
-    width: (to.x - from.x) / scale,
-    height: (to.y - from.y) / scale,
-  };
+  const expectedWidth = (to.x - from.x) / scale;
   expect(
-    Math.abs(parseFloat(primitive.width) - expected.width),
+    Math.abs(parseFloat(primitive.width) - expectedWidth),
     `width ${primitive.width}`,
   ).toBeLessThanOrEqual(2);
-  expect(
-    Math.abs(parseFloat(primitive.height) - expected.height),
-    `height ${primitive.height}`,
-  ).toBeLessThanOrEqual(2);
+  // oracle-change: only the drawn width is kept; height is auto so a larger font size grows the box instead of spilling out of it.
+  expect(primitive.height).toBe("auto");
 });
 
 test("text insertion targets the clicked screen in all-screens canvas", async ({
