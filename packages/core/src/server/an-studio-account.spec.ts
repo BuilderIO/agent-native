@@ -163,22 +163,26 @@ describe("Studio link", () => {
       code: "account_exists",
     });
     expect(mocks.putSetting).toHaveBeenCalledWith(
-      anStudioLinkPendingKey("Owner@example.com"),
+      "an-studio-link:owner@example.com",
       expect.anything(),
     );
   });
 
-  it("reports a Builder sign-in for another email as the wrong account", async () => {
+  it.each([
+    ["email_mismatch", "wrong_builder_account"],
+    ["account_linked", "account_linked"],
+  ])("reports a %s link refusal as %s", async (builderCode, code) => {
     mocks.provision.mockRejectedValue(
       new (BuilderAccountProvisioningError as unknown as new (
         code: string,
-      ) => Error)("email_mismatch"),
+      ) => Error)(builderCode),
     );
     const error = await linkAnStudioKey(owner, "fake-token").catch((e) => e);
     expect(error).toBeInstanceOf(AnStudioAccountError);
-    expect(error.code).toBe("wrong_builder_account");
+    expect(error.code).toBe(code);
     expect(mocks.provision).toHaveBeenCalledWith(
       expect.objectContaining({
+        email: "owner@example.com",
         studio: expect.objectContaining({ builderAccessToken: "fake-token" }),
       }),
     );
