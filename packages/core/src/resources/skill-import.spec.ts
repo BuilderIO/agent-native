@@ -152,6 +152,33 @@ describe("bundleSkillImport", () => {
     expect(must(result.skills[0]).slug).toBe("from-upload");
   });
 
+  it("describes a skill with no frontmatter by its first paragraph", () => {
+    const pasted =
+      "# Desk check\n\nWhen I ask for a desk check,\nlist what is open.\n\nMore.\n";
+    const skill = must(
+      bundleSkillImport([file("SKILL.md", pasted)], {
+        fallbackName: "Desk check",
+      }).skills[0],
+    );
+    expect(skill.description).toBe(
+      "When I ask for a desk check, list what is open.",
+    );
+    const main = must(skill.files[0]);
+    expect(main.content).toBe(
+      `---\nname: desk-check\ndescription: When I ask for a desk check, list what is open.\n---\n\n${pasted}`,
+    );
+    expect(main.size).toBe(new TextEncoder().encode(main.content).byteLength);
+  });
+
+  it("leaves a skill's own frontmatter as written", () => {
+    const content = "---\nname: s\n---\n\nDo the thing.\n";
+    const skill = must(
+      bundleSkillImport([file("s/SKILL.md", content)]).skills[0],
+    );
+    expect(must(skill.files[0]).content).toBe(content);
+    expect(skill.description).toBe("");
+  });
+
   it("gives two skills with the same name different slugs", () => {
     const result = bundleSkillImport([
       file("one/SKILL.md", skillMd("dup")),

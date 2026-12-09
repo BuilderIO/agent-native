@@ -1,5 +1,6 @@
 import { parseSkillFrontmatter } from "../server/agent-chat/skill-frontmatter.js";
 import { assertNoInlineImageBytes } from "../shared/inline-bytes.js";
+import { parseFrontmatter, serializeFrontmatter } from "./metadata.js";
 
 export interface SkillImportFile {
   path: string;
@@ -156,6 +157,28 @@ export function normalizeSkillImportPath(raw: string): string | null {
 }
 
 const MARKDOWN = /\.(md|markdown)$/i;
+const DESCRIPTION_LIMIT = 1024;
+
+function firstParagraph(markdown: string): string | undefined {
+  const block: string[] = [];
+  let fenced = false;
+  for (const raw of markdown.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (line.startsWith("```") || line.startsWith("~~~")) {
+      if (block.length > 0) break;
+      fenced = !fenced;
+      continue;
+    }
+    if (fenced) continue;
+    if (!line || line.startsWith("#") || line.startsWith("<!--")) {
+      if (block.length > 0) break;
+      continue;
+    }
+    block.push(line);
+  }
+  const text = block.join(" ").replace(/\s+/g, " ").trim();
+  return text ? text.slice(0, DESCRIPTION_LIMIT) : undefined;
+}
 
 export function isIgnoredSkillImportPath(path: string): boolean {
   return path
@@ -406,14 +429,6 @@ export function bundleSkillImport(
       others.push(file);
     }
     others.sort((a, b) => a.path.localeCompare(b.path));
-    const bundleFiles: SkillImportBundleFile[] = [
-      { path: "SKILL.md", content: main.content, size: main.size },
-      ...others.map((file) => ({
-        path: file.path,
-        content: file.content,
-        size: file.size,
-      })),
-    ];
     const meta = parseSkillFrontmatter(main.content);
     const folderName = root ? basename(root) : "";
     const fallback =
@@ -426,10 +441,33 @@ export function bundleSkillImport(
     let slug = baseSlug;
     for (let n = 2; slugs.has(slug); n += 1) slug = `${baseSlug}-${n}`;
     slugs.add(slug);
+    const summary = parseFrontmatter(main.content)
+      ? undefined
+      : firstParagraph(main.content);
+    const mainContent = summary
+      ? `${serializeFrontmatter([
+          { key: "name", value: slug },
+          { key: "description", value: summary },
+        ])}\n${main.content}`
+      : main.content;
+    const bundleFiles: SkillImportBundleFile[] = [
+      {
+        path: "SKILL.md",
+        content: mainContent,
+        size: summary
+          ? new TextEncoder().encode(mainContent).byteLength
+          : main.size,
+      },
+      ...others.map((file) => ({
+        path: file.path,
+        content: file.content,
+        size: file.size,
+      })),
+    ];
     skills.push({
       slug,
       name: meta.name?.trim() || slug,
-      description: meta.description?.trim() ?? "",
+      description: meta.description?.trim() || summary || "",
       folder: root,
       files: bundleFiles,
       flags: bundleFiles.flatMap((file) =>
