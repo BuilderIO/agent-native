@@ -411,4 +411,16 @@ describe("offerLocalRecording", () => {
       "A recording in this browser isn&#x27;t linked to an account",
     );
   });
+
+  it("positions the persistent recovery prompt below the library controls", () => {
+    offerLocalRecording({
+      meta: { recordingId: "rec-1", ownerEmail: "me@example.com" },
+      t: t as never,
+      navigate: vi.fn(),
+    });
+
+    expect(mocks.toastWarning.mock.lastCall?.[1]).toMatchObject({
+      position: "bottom-center",
+    });
+  });
 });
