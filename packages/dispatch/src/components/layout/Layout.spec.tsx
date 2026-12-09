@@ -564,6 +564,7 @@ describe("Dispatch NavContent", () => {
     }
     const toggles = vi.fn();
     window.addEventListener("agent-panel:toggle", toggles);
+    workspaceAppNavigation.navigateToWorkspaceApp.mockReturnValue(false);
     try {
       await act(async () => {
         root.render(
@@ -612,6 +613,7 @@ describe("Dispatch NavContent", () => {
       expect(toggles).toHaveBeenCalledTimes(1);
     } finally {
       window.removeEventListener("agent-panel:toggle", toggles);
+      workspaceAppNavigation.navigateToWorkspaceApp.mockReturnValue(true);
     }
   });
 

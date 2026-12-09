@@ -49,6 +49,7 @@ vi.mock("@agent-native/toolkit/app/chat/chat-first-copy", () => ({
 
 vi.mock("@agent-native/core/client/feature-flags", () => ({
   useFeatureFlag: () => false,
+  useFeatureFlagState: () => ({ status: "ready", enabled: false }),
 }));
 
 vi.mock("@agent-native/core/client/hooks", () => ({
