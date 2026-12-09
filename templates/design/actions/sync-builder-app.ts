@@ -74,6 +74,7 @@ export default defineAction({
       ),
   }),
   mcpTool: "search",
+  // oracle-change(templates/design/actions/sync-builder-app.spec.ts): the wake option it covered was removed, so every sync wakes the container
   run: async ({ designId, paths }, ctx) => {
     if (!(await isFullAppBuildingEnabled(ctx))) {
       fail("Full app building is not enabled", {
