@@ -333,4 +333,64 @@ describe("document history hooks", () => {
     }
     client.clear();
   });
+
+  // The restored body's live-document update can reach an open editor after
+  // the body does. Without the marker the editor applies the body itself and
+  // the update then inserts the restored text a second time.
+  it("tells the open page that a restore or undo is already in its live document", () => {
+    const restore = useRestoreDocumentVersion("page-1") as unknown as {
+      onSuccess: (restored: Record<string, unknown>) => void;
+    };
+    const undo = useUndoDocumentChange("page-1") as unknown as {
+      onSuccess: (result: Record<string, unknown>) => void;
+    };
+    const page = {
+      id: "page-1",
+      title: "Draft A",
+      content: "Restored body A",
+      updatedAt: "2026-09-08T14:00:00.000Z",
+      revision: "8:restored-hash",
+      bodyRevision: 8,
+      contentHash: "restored-hash",
+    };
+    const sharedPatch = {
+      title: "Draft A",
+      content: "Restored body A",
+      updatedAt: "2026-09-08T14:00:00.000Z",
+      revision: "8:restored-hash",
+      bodyRevision: 8,
+      contentHash: "restored-hash",
+    };
+
+    restore.onSuccess({ ...page, collabContentRevision: "8:restored-hash" });
+    undo.onSuccess({
+      ...page,
+      collabContentRevision: "8:restored-hash",
+      outcome: "undone",
+      undoGroupId: "undo:1",
+    });
+    // A legacy page's body is not in a live document.
+    restore.onSuccess({ ...page, collabContentRevision: null });
+
+    expect(patchDocumentCaches.mock.calls).toEqual([
+      [
+        expect.anything(),
+        "page-1",
+        sharedPatch,
+        { ...sharedPatch, collabContentRevision: "8:restored-hash" },
+      ],
+      [
+        expect.anything(),
+        "page-1",
+        sharedPatch,
+        { ...sharedPatch, collabContentRevision: "8:restored-hash" },
+      ],
+      [
+        expect.anything(),
+        "page-1",
+        sharedPatch,
+        { ...sharedPatch, collabContentRevision: null },
+      ],
+    ]);
+  });
 });

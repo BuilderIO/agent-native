@@ -324,6 +324,12 @@ export const documentStateResultSchema = z.object({
   updatedAt: z.string(),
   revision: z.string(),
   bodyRevision: z.number(),
+  collabContentRevision: z
+    .string()
+    .nullable()
+    .describe(
+      "The revision when the page's live document already holds this body, as get-document reports it",
+    ),
   contentHash: z.string(),
   softDeletedDatabaseIds: z
     .array(z.string())
@@ -334,6 +340,7 @@ export function documentStateResult(
   updated: DocumentRow,
   softDeletedDatabaseIds: string[] = [],
 ) {
+  const revision = documentRevisionToken(updated.bodyRevision, updated.content);
   return {
     id: updated.id,
     parentId: updated.parentId,
@@ -346,8 +353,12 @@ export function documentStateResult(
     visibility: updated.visibility,
     createdAt: updated.createdAt,
     updatedAt: updated.updatedAt,
-    revision: documentRevisionToken(updated.bodyRevision, updated.content),
+    revision,
     bodyRevision: updated.bodyRevision,
+    // A restore on a live-copy page writes through the live document. An open
+    // editor that read only the new body would apply it a second time.
+    collabContentRevision:
+      updated.collabBodyRevision === updated.bodyRevision ? revision : null,
     contentHash: documentContentHash(updated.content),
     softDeletedDatabaseIds,
   };

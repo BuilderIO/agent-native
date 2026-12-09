@@ -188,7 +188,7 @@ function patchHistoryWrite(
   documentId: string,
   page: Document,
 ) {
-  patchDocumentCaches(queryClient, documentId, {
+  const patch = {
     title: page.title,
     content: page.content,
     updatedAt: page.updatedAt,
@@ -199,7 +199,19 @@ function patchHistoryWrite(
     ...(page.contentHash !== undefined
       ? { contentHash: page.contentHash }
       : {}),
-  });
+  };
+  // On a live-copy page the restored body is already in the live document,
+  // and its update can reach the editor after this body does. Without the
+  // marker the editor applies the body itself, and the server's update then
+  // inserts the restored text a second time.
+  if (page.collabContentRevision !== undefined) {
+    patchDocumentCaches(queryClient, documentId, patch, {
+      ...patch,
+      collabContentRevision: page.collabContentRevision,
+    });
+  } else {
+    patchDocumentCaches(queryClient, documentId, patch);
+  }
   const renamedContentSpace = patchContentSpaceNameCaches(
     queryClient,
     documentId,

@@ -257,6 +257,15 @@ for (const path of ["legacy", "live_copy"] as const) {
         title: "Plan",
         content: "One\nTwo\nThree\nFour\nFive by person",
       });
+      // A live-copy undo is already in the live document, so an open editor
+      // must not apply the returned body a second time.
+      const written = result as {
+        revision: string;
+        collabContentRevision: string | null;
+      };
+      expect(written.collabContentRevision).toBe(
+        path === "live_copy" ? written.revision : null,
+      );
       expect((await page(id)).content).toBe(
         "One\nTwo\nThree\nFour\nFive by person",
       );

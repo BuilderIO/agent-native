@@ -174,6 +174,7 @@ export type PageOwnedDocumentCachePatch = Pick<
   | "updatedAt"
   | "revision"
   | "bodyRevision"
+  | "collabContentRevision"
   | "contentHash"
 >;
 
