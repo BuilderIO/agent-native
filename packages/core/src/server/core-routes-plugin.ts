@@ -5865,7 +5865,6 @@ export function createCoreRoutesPlugin(
               );
             }
             dropConnectStateCookie(state);
-            await deleteSetting(anStudioLinkPendingKey(ownerEmail));
             try {
               await linkAnStudioKey(
                 { email: ownerEmail, orgId: pendingOrgId },
@@ -5883,6 +5882,7 @@ export function createCoreRoutesPlugin(
                 tracking,
               );
             }
+            await deleteSetting(anStudioLinkPendingKey(ownerEmail));
             await Promise.all(
               getBuilderConnectErrorCleanupKeys(
                 ownerEmail,
