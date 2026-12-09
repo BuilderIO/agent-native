@@ -56,8 +56,6 @@ describe("launchdarkly client server bundle", () => {
       ],
     });
 
-    // Plain node, not vite-node, so only what the bundler packaged can resolve:
-    // the tmp dir has no node_modules above it, like a deployed server function.
     const runner = path.join(dir, "run.mjs");
     fs.writeFileSync(
       runner,
