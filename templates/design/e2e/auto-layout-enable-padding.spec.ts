@@ -7,6 +7,9 @@ const FIXTURE = `<!doctype html><html><body style="margin:0;width:900px;height:6
   <section data-agent-native-node-id="inset" data-agent-native-layer-name="Inset Frame" data-an-primitive="frame" style="position:absolute;left:480px;top:40px;width:360px;height:240px;background:#cbd5e1">
     <div data-agent-native-node-id="inset-text" data-agent-native-layer-name="Inset text" style="position:absolute;left:20px;top:30px;font-size:20px">Inset</div>
   </section>
+  <section data-agent-native-node-id="padded" data-agent-native-layer-name="Padded Frame" data-an-primitive="frame" style="position:absolute;left:480px;top:300px;width:360px;height:240px;display:flex;flex-direction:column;padding:30px 0px 0px 20px;box-sizing:border-box;background:#bfdbfe">
+    <div data-agent-native-node-id="padded-text" data-agent-native-layer-name="Padded text" style="font-size:20px">Padded</div>
+  </section>
 </body></html>`;
 
 async function selectFrame(
@@ -60,19 +63,20 @@ test("adding auto layout to a fixed frame writes no trailing padding, so centre 
   ).toBeLessThanOrEqual(1);
 });
 
-test("a child inset inside a fixed frame keeps its offset as leading padding only", async ({
+test("a child offset inside a fixed frame is free space, not padding", async ({
   app,
 }) => {
   const id = await app.seed(FIXTURE);
   const layout = await selectFrame(app, id, "Inset Frame", 830, 270);
-  const before = await app.designRect("inset-text");
   await layout.getByRole("button", { name: "Flex", exact: true }).click();
   await app.settled();
 
   const style = await frameStyle(app, id, "inset");
-  expect(style).toMatch(/padding: 30px 0px 0px 20px/);
-  expect(await app.designRect("inset-text")).toEqual(before);
-  expect(await app.designRect("inset")).toMatchObject({
+  expect(style).not.toMatch(/padding/);
+  const frame = await app.designRect("inset");
+  const text = await app.designRect("inset-text");
+  expect([text.x, text.y]).toEqual([frame.x, frame.y]);
+  expect(frame).toMatchObject({
     width: 360,
     height: 240,
   });
@@ -82,10 +86,9 @@ test("a collapsed padding pair with two values shows both and survives focus wit
   app,
 }) => {
   const id = await app.seed(FIXTURE);
-  const layout = await selectFrame(app, id, "Inset Frame", 830, 270);
-  await layout.getByRole("button", { name: "Flex", exact: true }).click();
-  await app.settled();
-  const saved = await frameStyle(app, id, "inset");
+  const layout = await selectFrame(app, id, "Padded Frame", 830, 530);
+  await layout.getByRole("button", { name: "Link padding" }).click();
+  const saved = await frameStyle(app, id, "padded");
 
   const horizontal = layout.getByLabel("Left / Right", { exact: true });
   const vertical = layout.getByLabel("Top / Bottom", { exact: true });
@@ -95,28 +98,27 @@ test("a collapsed padding pair with two values shows both and survives focus wit
   await horizontal.focus();
   await horizontal.press("Tab");
   await app.settled();
-  expect(await frameStyle(app, id, "inset")).toBe(saved);
+  expect(await frameStyle(app, id, "padded")).toBe(saved);
   await expect(horizontal).toHaveValue("20, 0");
 
   await horizontal.focus();
   await horizontal.press("Escape");
-  expect(await frameStyle(app, id, "inset")).toBe(saved);
+  expect(await frameStyle(app, id, "padded")).toBe(saved);
 });
 
 test("typing one number into a differing collapsed pair sets both sides", async ({
   app,
 }) => {
   const id = await app.seed(FIXTURE);
-  const layout = await selectFrame(app, id, "Inset Frame", 830, 270);
-  await layout.getByRole("button", { name: "Flex", exact: true }).click();
-  await app.settled();
+  const layout = await selectFrame(app, id, "Padded Frame", 830, 530);
+  await layout.getByRole("button", { name: "Link padding" }).click();
   const horizontal = layout.getByLabel("Left / Right", { exact: true });
   await horizontal.fill("12");
   await horizontal.press("Enter");
   await app.settled();
-  const style = await frameStyle(app, id, "inset");
+  const style = await frameStyle(app, id, "padded");
   // The editor writes the changed sides as longhands after the shorthand.
-  expect(style).toMatch(/padding: 30px 0px 0px 20px/);
+  expect(style).toMatch(/padding:\s*30px 0px 0px 20px/);
   expect(style).toMatch(/padding-left: 12px/);
   expect(style).toMatch(/padding-right: 12px/);
   expect(style).not.toMatch(/padding-(top|bottom)/);

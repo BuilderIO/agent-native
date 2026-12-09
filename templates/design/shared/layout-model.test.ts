@@ -1057,11 +1057,11 @@ describe("enable-auto-layout padding", () => {
     expect(frame.padding).toBeUndefined();
   });
 
-  it("keeps the leading offset of a child that sits inside a fixed frame", () => {
-    const frame = enable(block(578, 384), [
-      child("text", { x: 20, y: 30, width: 69, height: 24 }),
+  it("does not turn the offset of a child dropped inside a fixed frame into padding", () => {
+    const frame = enable(block(1056, 672), [
+      child("text", { x: 389, y: 278, width: 140, height: 40 }),
     ]);
-    expect(frame.padding).toBe("30px 0px 0px 20px");
+    expect(frame.padding).toBeUndefined();
   });
 
   it("keeps balanced padding on both sides of a centred child", () => {
@@ -1075,22 +1075,21 @@ describe("enable-auto-layout padding", () => {
     const frame = enable(block(578, 384), [
       child("text", { x: 550, y: 370, width: 100, height: 40 }),
     ]);
-    expect(frame.padding).toBe("370px 0px 0px 550px");
-    expect(String(frame.padding)).not.toMatch(/NaN|-\d/);
+    expect(frame.padding).toBeUndefined();
   });
 
-  it("leaves a content-box fixed frame's rendered size unchanged when only leading padding is written", () => {
+  it("leaves a content-box fixed frame's rendered size unchanged when padding is written", () => {
     const frame = enable(
       {
         styles: { display: "block", boxSizing: "content-box" },
         declaredSize: { width: "578px", height: "384px" },
         resolvedSize: { horizontal: 578, vertical: 384 },
       },
-      [child("text", { x: 20, y: 30, width: 69, height: 24 })],
+      [child("text", { x: 20, y: 30, width: 538, height: 324 })],
     );
-    expect(frame.padding).toBe("30px 0px 0px 20px");
-    expect(frame.width).toBe("558px");
-    expect(frame.height).toBe("354px");
+    expect(frame.padding).toBe("30px 20px 30px 20px");
+    expect(frame.width).toBe("538px");
+    expect(frame.height).toBe("324px");
   });
 
   it("writes no padding for children that start at the frame's origin in a row", () => {

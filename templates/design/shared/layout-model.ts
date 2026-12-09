@@ -915,13 +915,16 @@ function writeEnable(
     arrangement.direction === "horizontal" ? "row" : "column";
   frame.gap = `${arrangement.gap}px`;
   if (width !== null && height !== null) {
-    // Room left over past the last child is free space unless it balances the
-    // leading side (a frame that wraps its content): writing it as padding
+    // An axis whose room is lopsided (a layer dropped somewhere in a bigger
+    // frame) has free space, not padding: writing the offset as padding
     // would shrink the content box to the children and leave nothing for
-    // alignment to move within.
-    const { top, left } = arrangement.padding;
-    const right = arrangement.hugs.horizontal ? arrangement.padding.right : 0;
-    const bottom = arrangement.hugs.vertical ? arrangement.padding.bottom : 0;
+    // alignment to move within. Only even insets (a frame that wraps its
+    // content) are padding.
+    const { hugs, padding } = arrangement;
+    const left = hugs.horizontal ? padding.left : 0;
+    const right = hugs.horizontal ? padding.right : 0;
+    const top = hugs.vertical ? padding.top : 0;
+    const bottom = hugs.vertical ? padding.bottom : 0;
     if (top > 0 || right > 0 || bottom > 0 || left > 0) {
       frame.padding = `${top}px ${right}px ${bottom}px ${left}px`;
       // A content-box size excludes padding: a Fixed axis gives the padding
