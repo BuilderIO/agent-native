@@ -88,7 +88,7 @@ export default defineAction({
       };
     }
 
-    if (!status.builderEnabled && !(await isAnStudioEnabled())) {
+    if (!status.builderEnabled && !(await isAnStudioEnabled(designId))) {
       return {
         connected: true,
         builderEnabled: false,

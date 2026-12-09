@@ -7,18 +7,10 @@ import {
   getRequestOrgId,
   getRequestUserEmail,
 } from "@agent-native/core/server/request-context";
-import { getUserSetting, putUserSetting } from "@agent-native/core/settings";
 import { eq } from "drizzle-orm";
 
 import { readFusionApp } from "../../shared/full-app.js";
 import { getDb, schema } from "../db/index.js";
-
-const NEW_USER_KEY = "an-studio-new-user";
-
-async function isOwnerRecordedNew(email: string): Promise<boolean> {
-  const stored = await getUserSetting(email, NEW_USER_KEY);
-  return stored?.isNew === true;
-}
 
 export async function isAnStudioEnabled(designId?: string): Promise<boolean> {
   if (!designId) {
@@ -54,13 +46,7 @@ export async function getAnStudioOwner(
     return null;
   }
   const app = readFusionApp(row.data);
-  const studio =
-    !app || app.studio === true || (await isOwnerRecordedNew(owner.email));
-  return studio ? owner : null;
-}
-
-export async function markAnStudioOwnerNew(email: string): Promise<void> {
-  await putUserSetting(email, NEW_USER_KEY, { isNew: true });
+  return !app || app.studio === true ? owner : null;
 }
 
 export async function requireAnStudio(designId?: string): Promise<void> {
