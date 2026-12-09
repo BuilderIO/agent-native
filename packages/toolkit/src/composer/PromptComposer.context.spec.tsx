@@ -2126,6 +2126,7 @@ describe("controlled composer context", () => {
                 }),
                 fetchAgentEngineConfiguredState: fetchReadiness,
                 BuilderSetupCard: () => <div data-testid="provider-setup" />,
+                ProviderSettingsLink: () => <a href="/settings/model">Model</a>,
               },
             }}
           >
@@ -2202,6 +2203,10 @@ describe("controlled composer context", () => {
         expect(statuses[0]?.textContent).toContain(
           "agentChat.setup.providerStatusUnavailable",
         );
+        const modelSettingsLink = statuses[0]?.querySelector<HTMLAnchorElement>(
+          'a[href="/settings/model"]',
+        );
+        expect(modelSettingsLink?.textContent).toBe("Model");
         const retryButtons = [...container.querySelectorAll("button")].filter(
           (button) => button.textContent?.trim() === "agentChat.common.retry",
         );
