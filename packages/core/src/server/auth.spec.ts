@@ -1,6 +1,14 @@
 import crypto from "node:crypto";
 
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import {
+  describe,
+  it,
+  expect,
+  vi,
+  beforeAll,
+  beforeEach,
+  afterEach,
+} from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
 import {
@@ -88,6 +96,11 @@ function readAuthPageData(html: string): Record<string, unknown> {
 
 describe("server/auth", () => {
   let originalEnv: NodeJS.ProcessEnv;
+
+  beforeAll(async () => {
+    await import("./auth.js");
+    vi.resetModules();
+  }, 120_000);
 
   beforeEach(() => {
     originalEnv = { ...process.env };

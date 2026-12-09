@@ -3405,6 +3405,7 @@ export default {
       starting: "جارٍ تشغيل تطبيقك…",
       building: "جارٍ إنشاء تطبيقك…",
       buildFailed: "تعذّر إنشاء تطبيقك",
+      firstPromptChat: "التطبيق يعمل الآن. اطلب من Builder بناءه.",
       retry: "إعادة المحاولة",
     },
     menu: {

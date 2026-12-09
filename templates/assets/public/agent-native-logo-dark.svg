@@ -52,19 +52,6 @@
   />
   <path
     d="M163.2 0H208L139.2 120.002H94.4004L163.2 0Z"
-    fill="url(#paint0_linear_3229_44)"
+    fill="white"
   />
-  <defs>
-    <linearGradient
-      id="paint0_linear_3229_44"
-      x1="185.562"
-      y1="123.12"
-      x2="207.403"
-      y2="-68.2888"
-      gradientUnits="userSpaceOnUse"
-    >
-      <stop stop-color="#00B5FF" />
-      <stop offset="1" stop-color="#48FFE4" />
-    </linearGradient>
-  </defs>
 </svg>

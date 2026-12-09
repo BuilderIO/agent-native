@@ -4444,6 +4444,7 @@ export function createCoreRoutesPlugin(
             connectUrl: string;
             configured?: boolean;
             agentNativeProvisioningEnabled?: boolean;
+            anStudioLinkPending?: boolean;
           },
         >(
           status: T,
@@ -4454,6 +4455,7 @@ export function createCoreRoutesPlugin(
           } => {
           const withConnections = {
             ...status,
+            ...(status.anStudioLinkPending ? { configured: false } : {}),
             ...connections,
             effective,
             ...(signupConnectError && status.configured !== true
@@ -5871,7 +5873,6 @@ export function createCoreRoutesPlugin(
               );
             }
             dropConnectStateCookie(state);
-            await deleteSetting(anStudioLinkPendingKey(ownerEmail));
             try {
               await linkAnStudioKey(
                 { email: ownerEmail, orgId: pendingOrgId },
@@ -5889,6 +5890,7 @@ export function createCoreRoutesPlugin(
                 tracking,
               );
             }
+            await deleteSetting(anStudioLinkPendingKey(ownerEmail));
             await Promise.all(
               getBuilderConnectErrorCleanupKeys(
                 ownerEmail,

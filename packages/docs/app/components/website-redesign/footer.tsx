@@ -3,9 +3,14 @@ import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { FeedbackButton } from "@agent-native/toolkit/app/feedback";
 import { IconBrandDiscord, IconBrandGithub } from "@tabler/icons-react";
 import type { ReactNode } from "react";
-import { Link } from "react-router";
+import { Link, useMatch } from "react-router";
 
 import { ARTICLES_BASE, USE_CASES_BASE } from "../../../lib/site-content";
+import {
+  appsDomainUrl,
+  LAUNCH_APP_SLUGS,
+  useAppsDomainCutover,
+} from "../apps-domain-cutover";
 import { firstPartyAppUrl } from "../deployment-links";
 import { sitePathForLocale } from "../docs-locale";
 import { controlSurfaceClassName, ThemeIconButton } from "./ds/icon-button";
@@ -45,6 +50,7 @@ export const FOOTER_APPS: ReadonlyArray<{ slug: string; name: string }> = [
 function footerColumns(
   t: (key: string) => string,
   localizedPath: (path: string) => string,
+  showLaunchApps: boolean,
 ): FooterColumn[] {
   return [
     {
@@ -76,10 +82,15 @@ function footerColumns(
           label: t("siteContent.useCases"),
           href: localizedPath(USE_CASES_BASE),
         },
-        ...FOOTER_APPS.map((app) => ({
-          label: app.name,
-          href: localizedPath(`/apps/${app.slug}`),
-        })),
+        ...(showLaunchApps
+          ? LAUNCH_APP_SLUGS.map((slug) => ({
+              label: t(`templatesPage.launchApps.${slug}.name`),
+              href: appsDomainUrl(slug),
+            }))
+          : FOOTER_APPS.map(({ slug, name }) => ({
+              label: name,
+              href: localizedPath(`/apps/${slug}`),
+            }))),
       ],
     },
     {
@@ -170,7 +181,10 @@ export function Footer() {
   const t = useT();
   const { locale } = useLocale();
   const localizedPath = (path: string) => sitePathForLocale(path, locale);
-  const columns = footerColumns(t, localizedPath);
+  const appsCutover = useAppsDomainCutover();
+  const appsIndex = useMatch(localizedPath("/apps"));
+  const showLaunchApps = Boolean(appsIndex) && appsCutover;
+  const columns = footerColumns(t, localizedPath, showLaunchApps);
   const legalTitle = t("homepage.footer.legal");
   const cookieSettingsLabel = t("consentBanner.cookieSettings"); // i18n-key-ignore: a core catalog key, translated with the banner
 

@@ -1,5 +1,16 @@
 # @agent-native/toolkit
 
+## 0.240.2
+
+### Patch Changes
+
+- 8381a40: A freshly created chat app passes typecheck again, the chat panel retries a failed model list before showing "Couldn't load models", and fresh installs no longer print a Vite warning about `style-to-js` on first start. The chat page now shows "Couldn't load models" with a retry instead of "Connect agent" when the model list can't be read, and a Builder.io connection made through the pop-up counts as connected. `/_agent-native/builder/status` reads each secret scope once instead of once per key, which cuts its database round trips from 36 to 16. The runtime config notice shows only in dev or to signed-in users, and the public `/ping` probe no longer reports weak secrets. With a custom `getSession`, the built-in login route returns 501 instead of a success that signs no one in. `create` run from npm now says to run `corepack enable` before `pnpm install`.
+- Release all public npm packages with a patch version bump.
+- b306e46: Use the monochrome Agent-Native mark in shared branding and application sidebars.
+- Updated dependencies
+  - @agent-native/agentkit@0.240.2
+  - @agent-native/design-system@0.240.2
+
 ## 0.240.1
 
 ### Patch Changes
@@ -2085,11 +2096,5 @@
 - Release all public npm packages with a patch version bump.
 - dcc9f89: Remove the separate AI editing pill so the agent presence circle carries the status tooltip.
 - 5b7a8ea: Replace flashing skeleton pulses with a smooth whole-surface loading shine.
-
-## 0.17.6
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).
