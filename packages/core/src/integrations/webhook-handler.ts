@@ -556,6 +556,7 @@ export async function processIntegrationTask(
 
   return processIncomingMessage(parsed.incoming, options, {
     taskId: task.id,
+    taskPlatform: task.platform,
     attempts: task.attempts,
     placeholderRef: parsed.placeholderRef,
     orgId: task.orgId,
@@ -609,6 +610,7 @@ async function processIncomingMessage(
   options: WebhookHandlerOptions,
   opts: {
     taskId?: string;
+    taskPlatform?: string;
     attempts?: number;
     placeholderRef?: string;
     orgId?: string | null;
@@ -634,7 +636,12 @@ async function processIncomingMessage(
     principalType: opts.principalType,
   });
   const orgId = requestScope.orgId;
-  const requestContext = integrationRequestContext(requestScope);
+  const requestContext = {
+    ...integrationRequestContext(requestScope),
+    ...(opts.taskPlatform
+      ? { integrationTaskPlatform: opts.taskPlatform }
+      : {}),
+  };
   let effectiveSystemPrompt = systemPrompt + buildRuntimeContextPrompt();
   const deliveryOptions = {
     placeholderRef: opts.placeholderRef,

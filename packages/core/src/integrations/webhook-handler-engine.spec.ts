@@ -1809,6 +1809,34 @@ describe("integration webhook handler engine resolution", () => {
     },
   );
 
+  it("marks the agent run with the queued task's platform", async () => {
+    const { processIntegrationTask } = await import("./webhook-handler.js");
+    const { getRequestContext } = await import("../server/request-context.js");
+    let seen: Record<string, unknown> | undefined;
+    getConfiguredEngineNameForRequestMock.mockImplementationOnce(async () => {
+      const context = getRequestContext();
+      seen = {
+        isIntegrationCaller: context?.isIntegrationCaller,
+        integrationTaskPlatform: context?.integrationTaskPlatform,
+      };
+      return "anthropic";
+    });
+    const task = pendingTask();
+
+    await processIntegrationTask(task, {
+      adapter: createAdapter(),
+      systemPrompt: "system",
+      actions: {},
+      apiKey: "",
+      ownerEmail: task.ownerEmail,
+    });
+
+    expect(seen).toEqual({
+      isIntegrationCaller: true,
+      integrationTaskPlatform: "fake",
+    });
+  });
+
   it(
     "prefers the org's configured engine over the integration plugin default",
     { timeout: 15000 },
