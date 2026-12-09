@@ -1317,14 +1317,17 @@ function PromptComposerInner({
           <ComposerNotice
             noticeId="provider-status-unavailable"
             actions={
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={retryEngineStatus}
-              >
-                {t("agentChat.common.retry")}
-              </Button>
+              <>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={retryEngineStatus}
+                >
+                  {t("agentChat.common.retry")}
+                </Button>
+                {ProviderSettingsLink ? <ProviderSettingsLink /> : null}
+              </>
             }
             onDismiss={() => setEngineNoticeDismissed(true)}
             dismissLabel={t("agentChat.common.dismiss")}

@@ -158,18 +158,19 @@ export function ComposerNotice({
         ) : null}
       </div>
       {onDismiss ? (
-        <IconButton
-          type="button"
-          variant="ghost"
-          color={tone}
-          size="sm"
-          aria-label={dismissLabel}
-          title={dismissLabel}
-          onClick={onDismiss}
-          className="shrink-0"
-        >
-          <IconX aria-hidden="true" className="size-4" />
-        </IconButton>
+        <CalloutActions className="shrink-0">
+          <IconButton
+            type="button"
+            variant="ghost"
+            color={tone}
+            size="sm"
+            aria-label={dismissLabel}
+            title={dismissLabel}
+            onClick={onDismiss}
+          >
+            <IconX aria-hidden="true" className="size-4" />
+          </IconButton>
+        </CalloutActions>
       ) : null}
     </Callout>
   );

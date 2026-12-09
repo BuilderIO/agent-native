@@ -88,7 +88,7 @@ function ProviderSettingsLink() {
       to={buildSettingsRoute("model")}
       className="font-medium underline underline-offset-2"
     >
-      {t("agentChat.common.settings")}
+      {t("agentChat.settingsShell.page.model")}
     </Link>
   );
 }
