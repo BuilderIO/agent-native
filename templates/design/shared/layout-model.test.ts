@@ -1033,3 +1033,37 @@ describe("inferFlowArrangement", () => {
     ).toBeNull();
   });
 });
+
+describe("enable-auto-layout padding", () => {
+  it("does not turn a fixed frame's leftover room into trailing padding", () => {
+    const write = ok(
+      writeLayoutChange(
+        model(
+          {
+            styles: { display: "block" },
+            resolvedSize: { horizontal: 578, vertical: 384 },
+          },
+          read([child("text", { x: 0, y: 0, width: 69, height: 24 })]),
+        ),
+        { kind: "enable-auto-layout" },
+      ),
+    );
+    expect(write.frame.padding).toBeUndefined();
+  });
+
+  it("keeps the leading offset of a child that sits inside a fixed frame", () => {
+    const write = ok(
+      writeLayoutChange(
+        model(
+          {
+            styles: { display: "block" },
+            resolvedSize: { horizontal: 578, vertical: 384 },
+          },
+          read([child("text", { x: 20, y: 30, width: 69, height: 24 })]),
+        ),
+        { kind: "enable-auto-layout" },
+      ),
+    );
+    expect(write.frame.padding).toBe("30px 0px 0px 20px");
+  });
+});

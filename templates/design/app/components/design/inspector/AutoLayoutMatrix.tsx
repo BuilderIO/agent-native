@@ -1008,6 +1008,16 @@ function GapField({
   );
 }
 
+/** A collapsed pair that holds two different values shows both: `0, 122`. */
+export function pairedSpacingText(
+  first: number,
+  second: number,
+  authored: string | undefined,
+): string | undefined {
+  if (first === second) return authored;
+  return `${first}, ${second}`;
+}
+
 interface FourSideSpacingPropertiesProps {
   label: string;
   value: AutoLayoutPadding;
@@ -1057,6 +1067,16 @@ function FourSideSpacingProperties({
   const verticalValue = value.top;
   const horizontalMixed = Boolean(mixed?.left || mixed?.right);
   const verticalMixed = Boolean(mixed?.top || mixed?.bottom);
+  const horizontalText = pairedSpacingText(
+    value.left,
+    value.right,
+    textValues?.left,
+  );
+  const verticalText = pairedSpacingText(
+    value.top,
+    value.bottom,
+    textValues?.top,
+  );
 
   const update = (
     side: keyof AutoLayoutPadding,
@@ -1104,7 +1124,7 @@ function FourSideSpacingProperties({
                 icon={IconPaddingHorizontal}
                 ariaLabel={sideLabels.left + " / " + sideLabels.right}
                 value={horizontalValue}
-                textValue={textValues?.left}
+                textValue={horizontalText}
                 mixed={horizontalMixed}
                 min={min}
                 onChange={(next, meta) =>
@@ -1119,7 +1139,7 @@ function FourSideSpacingProperties({
                 icon={IconPaddingVertical}
                 ariaLabel={sideLabels.top + " / " + sideLabels.bottom}
                 value={verticalValue}
-                textValue={textValues?.top}
+                textValue={verticalText}
                 mixed={verticalMixed}
                 min={min}
                 onChange={(next, meta) =>
@@ -1306,7 +1326,7 @@ function SpacingLinkButton({
           <IconButton
             type="button"
             variant="ghost"
-            color={linked ? "accent" : "gray"}
+            color="gray"
             disabled={disabled}
             aria-label={linked ? unlinkLabel : linkLabel}
             onClick={onToggle}

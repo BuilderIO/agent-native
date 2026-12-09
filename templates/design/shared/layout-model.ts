@@ -915,7 +915,12 @@ function writeEnable(
     arrangement.direction === "horizontal" ? "row" : "column";
   frame.gap = `${arrangement.gap}px`;
   if (width !== null && height !== null) {
-    const { top, right, bottom, left } = arrangement.padding;
+    // Room left over past the last child on an axis the frame does not hug
+    // is free space, not padding: writing it would shrink the content box to
+    // the children and leave nothing for alignment to move within.
+    const { top, left } = arrangement.padding;
+    const right = arrangement.hugs.horizontal ? arrangement.padding.right : 0;
+    const bottom = arrangement.hugs.vertical ? arrangement.padding.bottom : 0;
     if (top > 0 || right > 0 || bottom > 0 || left > 0) {
       frame.padding = `${top}px ${right}px ${bottom}px ${left}px`;
       // A content-box size excludes padding: a Fixed axis gives the padding
