@@ -3937,6 +3937,37 @@ export function isKeepWarmBackgroundDeployEnabled(): boolean {
   );
 }
 
+const DEFAULT_KEEP_WARM_CONCURRENCY = 1;
+const MAX_KEEP_WARM_CONCURRENCY = 50;
+
+/**
+ * How many server instances keep-warm holds warm per app.
+ *
+ * A Netlify function instance serves one request at a time, and opening an app
+ * sends a burst of parallel framework reads (session, application state, org,
+ * agent status, and so on). Every request in that burst that finds no idle
+ * instance starts a cold one, so one warm instance barely helps. Warming several
+ * instances at once keeps a pool that the first burst can land on.
+ */
+export function resolveKeepWarmConcurrency(
+  env: NodeJS.ProcessEnv = process.env,
+): number {
+  const raw = env.AGENT_NATIVE_KEEP_WARM_CONCURRENCY?.trim();
+  if (!raw) return DEFAULT_KEEP_WARM_CONCURRENCY;
+  const parsed = Number(raw);
+  if (
+    !Number.isInteger(parsed) ||
+    parsed < 1 ||
+    parsed > MAX_KEEP_WARM_CONCURRENCY
+  ) {
+    throw new Error(
+      `AGENT_NATIVE_KEEP_WARM_CONCURRENCY must be a whole number from 1 to ` +
+        `${MAX_KEEP_WARM_CONCURRENCY}; got "${raw}".`,
+    );
+  }
+  return parsed;
+}
+
 const DEFAULT_KEEP_WARM_SCHEDULE = "* * * * *";
 
 export function resolveKeepWarmSchedule(): string {
@@ -4095,6 +4126,7 @@ export function emitSingleTemplateNetlifyKeepWarmFunction(
     return;
   }
   const keepWarmSchedule = resolveKeepWarmSchedule();
+  const keepWarmConcurrency = resolveKeepWarmConcurrency();
   const internalDir = path.join(projectCwd, ".netlify", "functions-internal");
   const serverBundle = path.join(internalDir, "server", "main.mjs");
   if (!fs.existsSync(serverBundle)) {
@@ -4122,6 +4154,7 @@ export function emitSingleTemplateNetlifyKeepWarmFunction(
       : "null";
   const entry = `const HEALTH_PATH = "/_agent-native/health";
 const BACKGROUND_WARM_PATH = ${backgroundWarmPath};
+const CONCURRENCY = ${JSON.stringify(keepWarmConcurrency)};
 const REQUEST_TIMEOUT_MS = 25_000;
 
 function siteOrigin(request) {
@@ -4149,23 +4182,13 @@ async function warmBackgroundFunction(origin) {
   }
 }
 
-export default async function handler(request) {
-  const origin = siteOrigin(request);
-  const backgroundWarm = warmBackgroundFunction(origin);
-  const url = new URL(HEALTH_PATH, origin);
-  let response;
-  try {
-    response = await fetch(url, {
-      headers: { "user-agent": "agent-native-netlify-keep-warm" },
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    });
-  } catch (error) {
-    console.error("[agent-native-keep-warm] Health request failed:", url.toString(), error);
-    throw error;
-  }
-
+async function warmServerInstance(url) {
+  const response = await fetch(url, {
+    headers: { "user-agent": "agent-native-netlify-keep-warm" },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  });
+  const body = await response.text();
   if (!response.ok) {
-    const body = await response.text();
     throw new Error(
       "[agent-native-keep-warm] Health request failed with " +
         response.status +
@@ -4173,9 +4196,30 @@ export default async function handler(request) {
         body.slice(0, 500),
     );
   }
+}
 
+export default async function handler(request) {
+  const origin = siteOrigin(request);
+  const backgroundWarm = warmBackgroundFunction(origin);
+  const url = new URL(HEALTH_PATH, origin);
+  // Overlapping requests land on separate instances, so this many stay warm.
+  const results = await Promise.allSettled(
+    Array.from({ length: CONCURRENCY }, () => warmServerInstance(url)),
+  );
+  const failed = results.filter((result) => result.status === "rejected");
   await backgroundWarm;
-  console.log("[agent-native-keep-warm] Warmed", url.toString());
+  if (failed.length === CONCURRENCY) {
+    console.error("[agent-native-keep-warm] Health request failed:", url.toString(), failed[0].reason);
+    throw failed[0].reason;
+  }
+  if (failed.length > 0) {
+    console.warn(
+      "[agent-native-keep-warm] Pool below target:",
+      CONCURRENCY - failed.length + "/" + CONCURRENCY,
+      String(failed[0].reason),
+    );
+  }
+  console.log("[agent-native-keep-warm] Warmed", url.toString(), CONCURRENCY - failed.length + "/" + CONCURRENCY);
   return new Response(null, { status: 204 });
 }
 
@@ -4194,6 +4238,7 @@ export const config = {
   console.log(
     `[build] Emitted Netlify scheduled keep-warm function ` +
       `"${NETLIFY_KEEP_WARM_FUNCTION_NAME}" (schedule "${keepWarmSchedule}", ` +
+      `${keepWarmConcurrency} instance(s), ` +
       `background warm ${backgroundWarmPath === "null" ? "off" : "on"}).`,
   );
 }
