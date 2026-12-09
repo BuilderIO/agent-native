@@ -289,8 +289,6 @@ export function createBuilderBrowserTool(deps: {
         const ownerEmail = deps.getOwner?.() ?? getRequestUserEmail();
         // The same scope the Builder status route checks. A grant that needs
         // re-authorizing renders unconfigured, so the card offers to connect.
-        // A pending Studio link also renders unconfigured: connecting is the
-        // only way to finish it.
         const configured =
           (await builderConnectionForRequest(creds, BUILDER_OAUTH_SCOPE))
             .status === "connected" &&
