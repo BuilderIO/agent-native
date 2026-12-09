@@ -122,6 +122,7 @@ function BuilderCreditMeter({ showAtLimitOnly }: { showAtLimitOnly: boolean }) {
       enabled: Boolean(org?.email),
       staleTime: 30_000,
       refetchInterval: 60_000,
+      priority: "low",
       retry: false,
     },
   );

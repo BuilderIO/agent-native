@@ -122,41 +122,44 @@ export function useBuilderStatus({
   const lastGoodStatusRef = useRef<BuilderStatus | null>(null);
   const requestGenerationRef = useRef(0);
 
-  const fetchStatus = useCallback(async (fresh = false) => {
-    if (!enabled) return;
-    const requestGeneration = ++requestGenerationRef.current;
-    const isCurrentRequest = () =>
-      requestGeneration === requestGenerationRef.current;
-    const keepLastGoodStatus = (message: string) => {
-      if (!isCurrentRequest()) return;
-      const lastGoodStatus = lastGoodStatusRef.current;
-      setStatus(lastGoodStatus);
-      setStale(!!lastGoodStatus);
-      setError(message);
-    };
+  const fetchStatus = useCallback(
+    async (fresh = false) => {
+      if (!enabled) return;
+      const requestGeneration = ++requestGenerationRef.current;
+      const isCurrentRequest = () =>
+        requestGeneration === requestGenerationRef.current;
+      const keepLastGoodStatus = (message: string) => {
+        if (!isCurrentRequest()) return;
+        const lastGoodStatus = lastGoodStatusRef.current;
+        setStatus(lastGoodStatus);
+        setStale(!!lastGoodStatus);
+        setError(message);
+      };
 
-    try {
-      const read = await readBuilderStatus(fresh);
-      if (!read.ok) {
-        keepLastGoodStatus(`Builder status unavailable (${read.status})`);
-        return;
+      try {
+        const read = await readBuilderStatus(fresh);
+        if (!read.ok) {
+          keepLastGoodStatus(`Builder status unavailable (${read.status})`);
+          return;
+        }
+        const nextStatus = read.status;
+        if (!isCurrentRequest()) return;
+        lastGoodStatusRef.current = nextStatus;
+        setStatus(nextStatus);
+        setStale(false);
+        setError(null);
+      } catch (err) {
+        const message =
+          err instanceof Error
+            ? `Builder status unavailable: ${err.message}`
+            : "Builder status unavailable";
+        keepLastGoodStatus(message);
+      } finally {
+        if (isCurrentRequest()) setLoading(false);
       }
-      const nextStatus = read.status;
-      if (!isCurrentRequest()) return;
-      lastGoodStatusRef.current = nextStatus;
-      setStatus(nextStatus);
-      setStale(false);
-      setError(null);
-    } catch (err) {
-      const message =
-        err instanceof Error
-          ? `Builder status unavailable: ${err.message}`
-          : "Builder status unavailable";
-      keepLastGoodStatus(message);
-    } finally {
-      if (isCurrentRequest()) setLoading(false);
-    }
-  }, [enabled]);
+    },
+    [enabled],
+  );
 
   useEffect(() => {
     if (!enabled) {
@@ -233,9 +236,13 @@ function readBuilderStatus(fresh: boolean): Promise<BuilderStatusRead> {
   if (shared?.generation === builderStatusGeneration) return shared.promise;
   const read = {
     generation: builderStatusGeneration,
-    promise: fetch(agentNativePath("/_agent-native/connection-status/builder"), {
-      headers: { "x-agent-native-preview-origin": window.location.origin },
-    })
+    promise: fetch(
+      agentNativePath("/_agent-native/connection-status/builder"),
+      {
+        headers: { "x-agent-native-preview-origin": window.location.origin },
+        priority: "low",
+      },
+    )
       .then(async (res): Promise<BuilderStatusRead> => {
         if (!res.ok) return { ok: false, status: res.status };
         return { ok: true, status: (await res.json()) as BuilderStatus };

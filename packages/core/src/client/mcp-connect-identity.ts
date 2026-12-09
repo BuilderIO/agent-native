@@ -34,6 +34,7 @@ function isMcpConnectIdentity(value: unknown): value is McpConnectIdentity {
 export async function fetchMcpConnectIdentity(): Promise<McpConnectIdentity> {
   const response = await fetch(appServerPath("/mcp/connect/identity"), {
     headers: { accept: "application/json" },
+    priority: "low",
   });
   if (!response.ok) {
     throw new Error(`MCP connect identity request failed (${response.status})`);
@@ -51,9 +52,10 @@ function sharedMcpConnectIdentity(): Promise<McpConnectIdentity> {
   if (!sharedIdentity) {
     const request = fetchMcpConnectIdentity();
     sharedIdentity = request;
-    request.catch(() => {
+    const clear = () => {
       if (sharedIdentity === request) sharedIdentity = undefined;
-    });
+    };
+    request.then(clear, clear);
   }
   return sharedIdentity;
 }

@@ -56,6 +56,7 @@ export function RuntimeConfigNotice() {
       .fetch(configurationUrl(config), {
         headers: { accept: "application/json" },
         signal: controller.signal,
+        priority: "low",
       })
       .then(async (response) => {
         if (!response.ok) {

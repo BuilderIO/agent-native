@@ -120,6 +120,7 @@ async function readEngineCatalog(): Promise<EngineCatalogResult> {
     const result = (await callAction(
       "manage-agent-engine" as any,
       { action: "list" } as any,
+      { priority: "low" },
     )) as unknown;
     if (
       !result ||
