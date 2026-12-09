@@ -3232,12 +3232,15 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.import.pastedText": "el texto pegado",
   "settingsResources.skills.import.found_one":
     "Se encontró {{count}} habilidad en {{source}}.",
+  "settingsResources.skills.import.found_many":
+    "Se encontraron {{count}} habilidades en {{source}}.",
   "settingsResources.skills.import.found_other":
     "Se encontraron {{count}} habilidades en {{source}}.",
   "settingsResources.skills.import.noneFound":
     "No se encontró ninguna habilidad en {{source}}. Una habilidad es una carpeta con un archivo SKILL.md.",
   "settingsResources.skills.import.listLabel": "Habilidades encontradas",
   "settingsResources.skills.import.files_one": "{{count}} archivo",
+  "settingsResources.skills.import.files_many": "{{count}} archivos",
   "settingsResources.skills.import.files_other": "{{count}} archivos",
   "settingsResources.skills.import.flagsIntro":
     "Lee las líneas marcadas antes de añadirla. Pueden ser inofensivas, pero una habilidad puede llevar instrucciones que no escribiste.",
@@ -3249,16 +3252,22 @@ const messages: ToolkitAgentChatTranslation = {
     "Un script que accede a internet: {{path}}, línea {{line}}",
   "settingsResources.skills.import.skippedBinary_one":
     "Se omitió {{count}} archivo que no es texto.",
+  "settingsResources.skills.import.skippedBinary_many":
+    "Se omitieron {{count}} archivos que no son texto.",
   "settingsResources.skills.import.skippedBinary_other":
     "Se omitieron {{count}} archivos que no son texto.",
   "settingsResources.skills.import.skippedOutside_one":
     "Se omitió {{count}} archivo fuera de cualquier habilidad.",
+  "settingsResources.skills.import.skippedOutside_many":
+    "Se omitieron {{count}} archivos fuera de cualquier habilidad.",
   "settingsResources.skills.import.skippedOutside_other":
     "Se omitieron {{count}} archivos fuera de cualquier habilidad.",
   "settingsResources.skills.import.back": "Atrás",
   "settingsResources.skills.import.added": "Se añadió {{name}}",
   "settingsResources.skills.import.addedMany_one":
     "Se añadió {{count}} habilidad",
+  "settingsResources.skills.import.addedMany_many":
+    "Se añadieron {{count}} habilidades",
   "settingsResources.skills.import.addedMany_other":
     "Se añadieron {{count}} habilidades",
   "settingsResources.skills.import.empty": "No se encontraron archivos ahí.",
@@ -3271,6 +3280,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Estos archivos suman {{size}}, más del límite de 10 MB.",
   "settingsResources.skills.import.connectGithub": "Conectar GitHub",
   "settingsResources.skills.flagged_one": "{{count}} aviso",
+  "settingsResources.skills.flagged_many": "{{count}} avisos",
   "settingsResources.skills.flagged_other": "{{count}} avisos",
   "settingsResources.skills.flaggedHint":
     "Marcada al añadirla. Revisa estas líneas antes de confiar en ella.",

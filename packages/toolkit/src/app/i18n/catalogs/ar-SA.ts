@@ -3179,12 +3179,24 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.import.pastedText": "النص الملصق",
   "settingsResources.skills.import.found_one":
     "عُثر على {{count}} مهارة في {{source}}.",
+  "settingsResources.skills.import.found_zero":
+    "عُثر على {{count}} مهارة في {{source}}.",
+  "settingsResources.skills.import.found_two":
+    "عُثر على {{count}} مهارتين في {{source}}.",
+  "settingsResources.skills.import.found_few":
+    "عُثر على {{count}} مهارات في {{source}}.",
+  "settingsResources.skills.import.found_many":
+    "عُثر على {{count}} مهارةً في {{source}}.",
   "settingsResources.skills.import.found_other":
     "عُثر على {{count}} مهارات في {{source}}.",
   "settingsResources.skills.import.noneFound":
     "لم يُعثر على أي مهارة في {{source}}. المهارة مجلد يحتوي على ملف SKILL.md.",
   "settingsResources.skills.import.listLabel": "المهارات التي عُثر عليها",
   "settingsResources.skills.import.files_one": "{{count}} ملف",
+  "settingsResources.skills.import.files_zero": "{{count}} ملف",
+  "settingsResources.skills.import.files_two": "{{count}} ملفان",
+  "settingsResources.skills.import.files_few": "{{count}} ملفات",
+  "settingsResources.skills.import.files_many": "{{count}} ملفًا",
   "settingsResources.skills.import.files_other": "{{count}} ملفات",
   "settingsResources.skills.import.flagsIntro":
     "اقرأ الأسطر المعلَّمة قبل الإضافة. قد تكون غير ضارة، لكن المهارة قد تحمل تعليمات لم تكتبها أنت.",
@@ -3196,15 +3208,36 @@ const messages: ToolkitAgentChatTranslation = {
     "نص برمجي يتصل بالإنترنت: {{path}}، السطر {{line}}",
   "settingsResources.skills.import.skippedBinary_one":
     "تم تخطي {{count}} ملف ليس نصًا.",
+  "settingsResources.skills.import.skippedBinary_zero":
+    "تم تخطي {{count}} ملف ليس نصًا.",
+  "settingsResources.skills.import.skippedBinary_two":
+    "تم تخطي {{count}} ملفين ليسا نصًا.",
+  "settingsResources.skills.import.skippedBinary_few":
+    "تم تخطي {{count}} ملفات ليست نصًا.",
+  "settingsResources.skills.import.skippedBinary_many":
+    "تم تخطي {{count}} ملفًا ليس نصًا.",
   "settingsResources.skills.import.skippedBinary_other":
     "تم تخطي {{count}} ملفات ليست نصًا.",
   "settingsResources.skills.import.skippedOutside_one":
     "تم تخطي {{count}} ملف خارج أي مهارة.",
+  "settingsResources.skills.import.skippedOutside_zero":
+    "تم تخطي {{count}} ملف خارج أي مهارة.",
+  "settingsResources.skills.import.skippedOutside_two":
+    "تم تخطي {{count}} ملفين خارج أي مهارة.",
+  "settingsResources.skills.import.skippedOutside_few":
+    "تم تخطي {{count}} ملفات خارج أي مهارة.",
+  "settingsResources.skills.import.skippedOutside_many":
+    "تم تخطي {{count}} ملفًا خارج أي مهارة.",
   "settingsResources.skills.import.skippedOutside_other":
     "تم تخطي {{count}} ملفات خارج أي مهارة.",
   "settingsResources.skills.import.back": "رجوع",
   "settingsResources.skills.import.added": "تمت إضافة {{name}}",
   "settingsResources.skills.import.addedMany_one": "تمت إضافة {{count}} مهارة",
+  "settingsResources.skills.import.addedMany_zero": "تمت إضافة {{count}} مهارة",
+  "settingsResources.skills.import.addedMany_two":
+    "تمت إضافة {{count}} مهارتين",
+  "settingsResources.skills.import.addedMany_few": "تمت إضافة {{count}} مهارات",
+  "settingsResources.skills.import.addedMany_many": "تمت إضافة {{count}} مهارةً",
   "settingsResources.skills.import.addedMany_other":
     "تمت إضافة {{count}} مهارات",
   "settingsResources.skills.import.empty": "لم يُعثر على ملفات هناك.",
@@ -3217,6 +3250,10 @@ const messages: ToolkitAgentChatTranslation = {
     "يبلغ حجم هذه الملفات {{size}}، وهذا يتجاوز حد 10 ميغابايت.",
   "settingsResources.skills.import.connectGithub": "ربط GitHub",
   "settingsResources.skills.flagged_one": "{{count}} تنبيه",
+  "settingsResources.skills.flagged_zero": "{{count}} تنبيه",
+  "settingsResources.skills.flagged_two": "{{count}} تنبيهان",
+  "settingsResources.skills.flagged_few": "{{count}} تنبيهات",
+  "settingsResources.skills.flagged_many": "{{count}} تنبيهًا",
   "settingsResources.skills.flagged_other": "{{count}} تنبيهات",
   "settingsResources.skills.flaggedHint":
     "عُلِّمت عند إضافتها. راجع هذه الأسطر قبل الاعتماد عليها.",

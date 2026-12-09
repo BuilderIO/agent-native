@@ -3265,12 +3265,15 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.import.pastedText": "le texte collé",
   "settingsResources.skills.import.found_one":
     "{{count}} compétence trouvée dans {{source}}.",
+  "settingsResources.skills.import.found_many":
+    "{{count}} compétences trouvées dans {{source}}.",
   "settingsResources.skills.import.found_other":
     "{{count}} compétences trouvées dans {{source}}.",
   "settingsResources.skills.import.noneFound":
     "Aucune compétence trouvée dans {{source}}. Une compétence est un dossier qui contient un fichier SKILL.md.",
   "settingsResources.skills.import.listLabel": "Compétences trouvées",
   "settingsResources.skills.import.files_one": "{{count}} fichier",
+  "settingsResources.skills.import.files_many": "{{count}} fichiers",
   "settingsResources.skills.import.files_other": "{{count}} fichiers",
   "settingsResources.skills.import.flagsIntro":
     "Lisez les lignes signalées avant d'ajouter. Elles peuvent être sans danger, mais une compétence peut contenir des instructions que vous n'avez pas écrites.",
@@ -3282,16 +3285,22 @@ const messages: ToolkitAgentChatTranslation = {
     "Un script qui accède à Internet : {{path}}, ligne {{line}}",
   "settingsResources.skills.import.skippedBinary_one":
     "{{count}} fichier ignoré, car ce n'est pas du texte.",
+  "settingsResources.skills.import.skippedBinary_many":
+    "{{count}} fichiers ignorés, car ce n'est pas du texte.",
   "settingsResources.skills.import.skippedBinary_other":
     "{{count}} fichiers ignorés, car ce n'est pas du texte.",
   "settingsResources.skills.import.skippedOutside_one":
     "{{count}} fichier ignoré, hors de toute compétence.",
+  "settingsResources.skills.import.skippedOutside_many":
+    "{{count}} fichiers ignorés, hors de toute compétence.",
   "settingsResources.skills.import.skippedOutside_other":
     "{{count}} fichiers ignorés, hors de toute compétence.",
   "settingsResources.skills.import.back": "Retour",
   "settingsResources.skills.import.added": "{{name}} ajoutée",
   "settingsResources.skills.import.addedMany_one":
     "{{count}} compétence ajoutée",
+  "settingsResources.skills.import.addedMany_many":
+    "{{count}} compétences ajoutées",
   "settingsResources.skills.import.addedMany_other":
     "{{count}} compétences ajoutées",
   "settingsResources.skills.import.empty":
@@ -3305,6 +3314,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Ces fichiers totalisent {{size}}, au-delà de la limite de 10 Mo.",
   "settingsResources.skills.import.connectGithub": "Connecter GitHub",
   "settingsResources.skills.flagged_one": "{{count}} signalement",
+  "settingsResources.skills.flagged_many": "{{count}} signalements",
   "settingsResources.skills.flagged_other": "{{count}} signalements",
   "settingsResources.skills.flaggedHint":
     "Signalé lors de l'ajout. Vérifiez ces lignes avant de vous y fier.",
