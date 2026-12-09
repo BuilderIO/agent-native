@@ -1,4 +1,5 @@
 import type { AgentApprovalRequest } from "@agent-native/agentkit/protocol";
+import { humanizeToolName } from "@agent-native/core/client/tool-display";
 import { IconChevronDown, IconShieldCheck } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
@@ -46,6 +47,36 @@ export function approvalRequestKind(
   }
   // An input request with nothing to fill in has only approve or deny left.
   return request.input ? "input" : "approval";
+}
+
+type ApprovalTranslate = (
+  key: string,
+  options?: Record<string, unknown>,
+) => string;
+
+export function toolApprovalQuestion(toolName: unknown, t: ApprovalTranslate) {
+  const tool =
+    typeof toolName === "string" &&
+    /^[A-Za-z0-9_][A-Za-z0-9._:-]*$/.test(toolName)
+      ? humanizeToolName(toolName)
+      : t("agentChat.approval.action");
+  return t("agentChat.approval.question", { tool });
+}
+
+export function approvalQuestion(
+  request: AgentApprovalRequest,
+  t: ApprovalTranslate,
+) {
+  const title = request.title.trim();
+  if (
+    title &&
+    title !== "Approve this tool call?" &&
+    (request.metadata?.actionQuestion === true ||
+      request.metadata?.input === undefined)
+  ) {
+    return title;
+  }
+  return toolApprovalQuestion(request.metadata?.toolName, t);
 }
 
 export interface ApprovalCardAction {

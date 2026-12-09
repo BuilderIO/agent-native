@@ -90,6 +90,7 @@ export type ContentPart =
        */
       approval?: {
         approvalKey: string;
+        label?: string;
         dismissed?: boolean;
         askId?: string;
         allowPersistentApproval?: false;
@@ -2063,6 +2064,7 @@ export function processEvent(
         if (part.type === "tool-call") {
           part.approval = {
             approvalKey,
+            ...(ev.label ? { label: ev.label } : {}),
             ...(ev.askId ? { askId: ev.askId } : {}),
             ...(ev.allowPersistentApproval === false
               ? { allowPersistentApproval: false }

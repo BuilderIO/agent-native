@@ -229,7 +229,11 @@
         "tailwind-merge"
       ],
       "verification": ["pnpm typecheck"],
-      "protectedImports": ["@agent-native/core/client/use-action"]
+      "protectedImports": [
+        "@agent-native/core/client/i18n",
+        "@agent-native/core/client/tool-display",
+        "@agent-native/core/client/use-action"
+      ]
     },
     {
       "id": "toolkit/app-chat",

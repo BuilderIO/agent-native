@@ -1,3 +1,4 @@
+import { useT } from "@agent-native/core/client/i18n";
 import {
   IconId,
   IconThumbUpFilled,
@@ -143,6 +144,7 @@ import { Skeleton } from "../../../ui/base-ui/skeleton.js";
 import {
   ApprovalCard,
   approvalOptionDecision,
+  approvalQuestion,
   approvalRequestKind,
   type ApprovalCardAction,
   type ApprovalDecision,
@@ -5139,6 +5141,7 @@ export function AgentApprovalPrompt({
   runId: string;
 }) {
   const { labels, requestComposerFocus, threadId } = useAgentKit();
+  const t = useT();
   const control = useAgentKitControl();
   const [selected, setSelected] = useState<string[]>([]);
   const [input, setInput] = useState("");
@@ -5367,8 +5370,8 @@ export function AgentApprovalPrompt({
     ) : undefined;
   return (
     <ApprovalCard
-      title={request.title}
-      detail={request.description}
+      title={kind === "approval" ? approvalQuestion(request, t) : request.title}
+      detail={kind === "approval" ? undefined : request.description}
       status={
         kind === "approval"
           ? labels.approvalPending
