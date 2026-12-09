@@ -8026,6 +8026,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 ? { startMessageId }
                 : {}),
               startedAt: run.startedAt,
+              ...(run.model == null ? {} : { model: run.model }),
               status: run.status,
               heartbeatAt: run.heartbeatAt,
               completedAt: run.completedAt,

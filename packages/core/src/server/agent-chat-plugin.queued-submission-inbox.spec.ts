@@ -413,6 +413,7 @@ import {
   isTurnAborted,
   markTurnAborted,
   retryRunThreadProjection,
+  setRunModel,
   tryClaimRunSlot,
   updateRunStatus,
   updateRunStatusIfRunning,
@@ -3917,6 +3918,26 @@ describe("queued submission inbox recurring sweep", () => {
       },
       20_000,
     );
+
+    it("reports the stored model and omits it for runs without one", async () => {
+      const app = await mountAgentChatRoutes();
+      const route = `latest?threadId=${threadId}&runId=`;
+      const legacy = await get(app, route + runId);
+      expect(legacy.status).toBe(200);
+      expect(await legacy.json()).not.toHaveProperty("model");
+
+      const modeledRunId = "run-with-model";
+      await insertRun(modeledRunId, threadId);
+      await setRunModel(modeledRunId, "test-provider/test-model");
+      await updateRunStatus(modeledRunId, "completed");
+      const completed = await get(app, route + modeledRunId);
+      expect(completed.status).toBe(200);
+      await expect(completed.json()).resolves.toMatchObject({
+        runId: modeledRunId,
+        status: "completed",
+        model: "test-provider/test-model",
+      });
+    });
 
     it("does not answer for a run outside the thread", async () => {
       sweepHarness.stripMountPrefix = true;
