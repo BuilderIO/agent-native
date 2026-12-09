@@ -1,3 +1,0 @@
-Start with the closest interaction. [Mixed opacity](?path=/story/patterns-editor-recipes--mixed-opacity) shows how to preview a change across a selection and undo it once. [Paint stack](?path=/story/patterns-editor-recipes--paint-stack) keeps fill order and visibility together. [Edit layers](?path=/story/patterns-editor-recipes--edit-layers) connects keyboard and pointer actions to the same document.
-
-Copy the React 19 example beneath the preview. Install `@agent-native/design-system-react` and `@agent-native/design-system`, then import `@agent-native/design-system/editor.css` once. Each example keeps state in memory. Connect the edit callbacks to your document model for persistence or collaboration.

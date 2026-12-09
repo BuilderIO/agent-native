@@ -1,1 +1,0 @@
-Compare highlighted items, shortcuts and nested commands across compact popups. These static examples demonstrate spacing and alignment. Use [Menu](?path=/docs/components-menu--docs), [Select](?path=/docs/components-select--docs) or [Combobox](?path=/docs/components-combobox--docs) for keyboard navigation and focus management.
