@@ -1,5 +1,11 @@
 # @agent-native/creative-context
 
+## 0.8.86
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.8.85
 
 ### Patch Changes
@@ -631,13 +637,6 @@
 
 ### Patch Changes
 
-- Release all public npm packages with a patch version bump.
-
-## 0.7.12
-
-### Patch Changes
-
-- db91905: Standardize Agent-Native product naming while preserving compatibility aliases for existing releases and profiles.
 - Release all public npm packages with a patch version bump.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

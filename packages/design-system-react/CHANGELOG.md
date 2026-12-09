@@ -1,5 +1,17 @@
 # @agent-native/design-system-react
 
+## 0.239.0
+
+### Minor Changes
+
+- 4c80c18: Find editor controls by task or symbol with the optional discovery module. The installed manifest includes usage guidance and links to related modules, and the package ships a portable coding agent skill. Browse versioned Markdown guides and executable editor recipes. Use the optional an-design CLI and MCP server for setup, design references, validation and visual input checks.
+
+  Copy independently typechecked examples from every component guide. Updated editor demos show interaction states, and right-to-left controls keep their indicators aligned.
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.238.0
 
 ### Minor Changes

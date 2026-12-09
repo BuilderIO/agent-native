@@ -127,7 +127,7 @@ export default {
     docs: {
       description: {
         component:
-          "A numeric field that binds to a named value. ArrowDown or the button opens a list of groups and presets with nothing highlighted; typing filters it, and a typed number lists the tokens that equal it, a row that uses it and a row that opens a create form.",
+          "A numeric field that binds to a named value. Clicking the field or ArrowDown opens a list of groups and presets with nothing highlighted; typing filters it, and a typed number lists the tokens that equal it, a row that uses it and a row that opens a create form.",
       },
     },
   },
@@ -138,7 +138,6 @@ export const Unbound: StoryObj = {
   play: async ({ canvas, canvasElement, userEvent }) => {
     const input = canvas.getByRole("combobox", { name: "Gap" });
     await userEvent.click(input);
-    await userEvent.keyboard("{ArrowDown}");
     const list = within(canvasElement.ownerDocument.body);
     await expect(await list.findAllByRole("option")).toHaveLength(5);
     await userEvent.keyboard("{ArrowDown}{Enter}");
@@ -174,7 +173,7 @@ export const Loading: StoryObj = {
     docs: { story: { inline: false, autoplay: true, height: "200px" } },
   },
   play: async ({ canvas, canvasElement, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Tokens" }));
+    await userEvent.click(canvas.getByRole("combobox", { name: "Gap" }));
     const list = await within(canvasElement.ownerDocument.body).findByRole(
       "listbox",
       { name: "Tokens" },
@@ -189,7 +188,7 @@ export const LoadFailed: StoryObj = {
     docs: { story: { inline: false, autoplay: true, height: "200px" } },
   },
   play: async ({ canvas, canvasElement, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Tokens" }));
+    await userEvent.click(canvas.getByRole("combobox", { name: "Gap" }));
     const list = await within(canvasElement.ownerDocument.body).findByRole(
       "listbox",
       { name: "Tokens" },

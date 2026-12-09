@@ -208,11 +208,9 @@ function inspectorSection(page: Page, title: RegExp) {
 }
 
 async function chooseWidthMenuItem(page: Page, item: RegExp) {
-  await page
-    .locator('button[aria-label*="sizing mode" i], button[aria-label^="W "]')
-    .first()
-    .click();
-  await page.getByRole("menuitem", { name: item }).click();
+  // oracle-change: sizing modes are rows of the W token field list, not a separate menu
+  await page.getByRole("combobox", { name: "W size in pixels" }).click();
+  await page.getByRole("option", { name: item }).click();
 }
 
 test.describe("interaction: responsive card with auto layout and constraints", () => {

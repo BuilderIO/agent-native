@@ -46,6 +46,7 @@ import { SegmentedControl, SegmentedControlItem } from "./segmented-control.js";
 import { activeElementInRoot } from "./surface-target.js";
 import { Text } from "./text.js";
 import { Toggle } from "./toggle.js";
+import { TokenChip } from "./token-chip.js";
 
 /** Evaluate a mixed edit against one original value. Reject the edit if any result is null. */
 export function evaluateRelativeEdit(
@@ -136,6 +137,8 @@ export interface PropertyNumberProps extends Pick<
   onRelativeEdit?: (edit: PropertyRelativeEdit) => void;
   /** Text shown in place of the number, such as "Auto"; typing is then read by `onTextCommit`. */
   textValue?: string | undefined;
+  /** The bound token's resolved value, shown as a chip until the field is focused or edited. */
+  tokenChip?: string | undefined;
   /** Reads the typed text before it is parsed as a number; with `expressions` only. */
   onTextCommit?: (text: string) => PropertyTextCommit;
   /** Reports rejected math on blur or Enter. Supply a localized `error` to explain it. */
@@ -174,6 +177,7 @@ export function PropertyNumber({
   expressions,
   onRelativeEdit,
   textValue,
+  tokenChip,
   onTextCommit,
   onInvalidExpression,
   onDraftChange,
@@ -245,6 +249,8 @@ export function PropertyNumber({
   function show(next: number | null) {
     return next === null || !math ? "" : formatScrubValue(next, math);
   }
+  const chip =
+    tokenChip !== undefined && draftText === null && scrubbed === null;
   const currentText = math
     ? scrubbed !== null
       ? show(scrubbed)
@@ -419,6 +425,7 @@ export function PropertyNumber({
       }
       value={scrubbed ?? value}
       placeholder={placeholder}
+      data-token-chip={chip ? "" : undefined}
       onFocus={(event) => {
         const field = event.currentTarget;
         if (math) field.select();
@@ -542,6 +549,11 @@ export function PropertyNumber({
             {prefix}
           </NumberFieldScrubArea>
         ))}
+      {chip && (
+        <InputSlot side="left" className="property-token-chip" aria-hidden>
+          <TokenChip>{tokenChip}</TokenChip>
+        </InputSlot>
+      )}
       {suffix != null && <InputSlot side="right">{suffix}</InputSlot>}
       {steppers && <NumberFieldDecrement aria-label={steppers.decrement} />}
       {steppers && <NumberFieldIncrement aria-label={steppers.increment} />}

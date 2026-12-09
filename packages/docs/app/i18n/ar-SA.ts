@@ -619,7 +619,6 @@ const arSA = {
     },
   },
   templatesPage: {
-    previewBadge: "معاينة",
     title: "تطبيقات الوكيل الأصلية مفتوحة المصدر التي تمتلكها",
     eyebrow: "ابدأ من app جاهز ودع الوكيل يطوره.",
     body: "يمكنك تخصيص كل شيء.",
@@ -2233,28 +2232,12 @@ const arSA = {
     runFromSource: "أنشئ تطبيقك الخاص",
     runFromSourceBody:
       "أنشئ تطبيق Agent-Native من سطر الأوامر وشغّله محليًا على macOS أو Windows أو Linux.",
+    comingSoon: "قريبًا",
     platforms: {
       mac: {
         primary: "تنزيل لإصدار Apple Silicon",
-        alternative: "Mac بمعالج Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "تنزيل لإصدار Windows",
-        alternative: "ARM64",
-        gridPrimary: "مثبّت x64",
-        gridAlternative: "مثبّت Arm64",
-        note: "Windows 10 أو أحدث.",
-      },
-      linux: {
-        primary: "تنزيل أرشيف Linux",
-        appImage: "تنزيل AppImage",
-        deb: "تنزيل .deb",
-        gridPrimary: "x86_64",
-        gridAppImage: "عام",
-        gridDeb: "Debian / Ubuntu",
-        note: "يعمل الأرشيف بدون FUSE. قد يتطلب AppImage إصدار FUSE 2 في بعض التوزيعات.",
       },
     },
   },

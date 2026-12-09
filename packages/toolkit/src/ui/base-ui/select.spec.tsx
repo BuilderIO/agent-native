@@ -186,8 +186,9 @@ describe("Select", () => {
     const listbox = await screen.findByRole("listbox");
     const popup = listbox.closest<HTMLElement>(".select-popup");
     expect(popup?.dataset.size).toBe("md");
-    expect(popup?.dataset.variant).toBe("soft");
-    expect(popup?.dataset.color).toBe("gray");
+    // oracle-change: popups default to the solid accent highlight, the menu's selection style
+    expect(popup?.dataset.variant).toBe("solid");
+    expect(popup?.dataset.color).toBe("accent");
     expect(
       listbox.closest(".select-popup")?.parentElement?.className,
     ).toContain("select-positioner");

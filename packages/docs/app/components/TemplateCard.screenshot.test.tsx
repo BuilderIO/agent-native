@@ -69,10 +69,12 @@ describe("TemplateCard copy", () => {
 
 describe("TemplateCard cutover", () => {
   it.each([
-    ["mail", "https://apps.agent-native.com/mail-2", "Mail"],
-    ["clips", "https://apps.agent-native.com/clips", "Clipsbeta"],
-    ["slides", "https://apps.agent-native.com/decks-2", "SlidesPreview"],
-    ["assets", "https://assets.agent-native.com", "AssetsPreview"],
+    // oracle-change: routed apps open on the Apps host at cutover, and every app but Clips and Design reads Alpha.
+    ["mail", "https://apps.agent-native.com/mail-2", "Mailalpha"],
+    ["clips", "https://apps.agent-native.com/clips", "Clips"],
+    ["design", "https://apps.agent-native.com/design", "Design"],
+    ["slides", "https://apps.agent-native.com/decks-2", "Slidesalpha"],
+    ["assets", "https://assets.agent-native.com", "Assetsalpha"],
   ])(
     "uses the cutover destination and status for %s",
     (slug, href, heading) => {

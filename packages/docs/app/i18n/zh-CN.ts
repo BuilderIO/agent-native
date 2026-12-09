@@ -599,7 +599,6 @@ const zhCN = {
     },
   },
   templatesPage: {
-    previewBadge: "预览",
     title: "您拥有的开源、代理本机应用程序",
     eyebrow: "从一个可运行的 app 开始，让 agent 继续改进它。",
     body: "你可以自定义一切。",
@@ -2185,28 +2184,12 @@ const zhCN = {
     runFromSource: "自己构建",
     runFromSourceBody:
       "通过命令行创建一个 Agent-Native 应用，并在 macOS、Windows 或 Linux 上本地运行。",
+    comingSoon: "即将推出",
     platforms: {
       mac: {
         primary: "下载 Apple Silicon 版本",
-        alternative: "Intel Mac 版本",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "下载 Windows 版本",
-        alternative: "ARM64",
-        gridPrimary: "x64 安装程序",
-        gridAlternative: "Arm64 安装程序",
-        note: "Windows 10 或更高版本。",
-      },
-      linux: {
-        primary: "下载 Linux 归档包",
-        appImage: "下载 AppImage",
-        deb: "下载 .deb",
-        gridPrimary: "x86_64",
-        gridAppImage: "通用",
-        gridDeb: "Debian / Ubuntu",
-        note: "归档包无需 FUSE 即可使用。某些发行版上的 AppImage 可能需要 FUSE 2。",
       },
     },
   },
