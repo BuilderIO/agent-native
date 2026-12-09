@@ -30,6 +30,8 @@ import {
 import enUS from "../i18n/en-US";
 import { withDefaultSocialImage } from "../seo";
 
+const DESKTOP_PLATFORM_NAME = "macOS";
+
 const SECTION_HEADING_CLASS =
   "font-[family-name:var(--b-font-sans)] text-[32px] font-medium leading-[1.1] tracking-[-0.02em] text-[var(--b-text-primary)]";
 
@@ -50,12 +52,6 @@ export default function TemplatesPage() {
   const t = useT();
   const { locale } = useLocale();
   const appsCutover = useAppsDomainCutover();
-  const apps = appsCutover
-    ? [
-        ...featuredTemplates,
-        ...templates.filter((template) => template.slug === "chat"),
-      ]
-    : featuredTemplates;
   const { apps: seedApps } = useLoaderData<typeof loader>();
   const { data: communityCatalog } = useActionQuery(
     "list-community-apps",
@@ -78,7 +74,7 @@ export default function TemplatesPage() {
           the footer. GridInner keeps the content on the same max-w-site measure
           the rules are drawn on. */}
       <PageSection as="main" className="templates-index-page">
-        <GridInner className="min-w-0 px-4 pb-24 pt-20 sm:px-6 lg:pt-[200px]">
+        <GridInner className="min-w-0 px-4 pb-24 pt-20 sm:px-6 lg:pt-[var(--spacing-40)]">
           <header className="max-w-[805px]">
             <h1 className="m-0 font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-heading-2)] font-medium leading-[1.05] tracking-[-0.03em] text-[var(--b-text-primary)]">
               {t("templatesPage.title")}
@@ -89,6 +85,26 @@ export default function TemplatesPage() {
                 {t("templatesPage.body")}
               </span>
             </p>
+            {appsCutover ? (
+              <div className="mt-6 flex flex-wrap items-center gap-x-[var(--spacing-3)] gap-y-2">
+                <Button
+                  variant="cta"
+                  icon={null}
+                  aria-describedby="desktop-download-platform"
+                  href={sitePathForLocale("/download", locale)}
+                  className="max-sm:whitespace-normal max-sm:text-center max-sm:text-balance max-sm:leading-snug"
+                >
+                  {t("templatesPage.downloadDesktopApp")}
+                </Button>
+                <span
+                  id="desktop-download-platform"
+                  className="font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] text-[var(--b-text-secondary)]"
+                >
+                  {DESKTOP_PLATFORM_NAME} ·{" "}
+                  {t("downloadPage.platforms.mac.gridPrimary")}
+                </span>
+              </div>
+            ) : null}
           </header>
 
           {/* The section breaks out of the page's horizontal padding so its top
@@ -114,7 +130,7 @@ export default function TemplatesPage() {
             {/* Breaks back out of the section's padding so cards fill the
                 content measure while keeping their gutters. */}
             <div className="-mx-4 grid min-w-0 gap-1 bg-[var(--b-bg-page)] p-0 sm:-mx-6 sm:grid-cols-2 lg:grid-cols-3">
-              {apps.map((template) => (
+              {featuredTemplates.map((template) => (
                 <TemplateCard
                   key={template.name}
                   template={template}
@@ -123,24 +139,19 @@ export default function TemplatesPage() {
               ))}
             </div>
             {appsCutover ? (
-              <details className="mt-4 text-sm text-[var(--b-text-muted)]">
-                <summary className="w-fit cursor-pointer underline underline-offset-2">
+              <details className="mt-4 text-sm text-[var(--b-text-secondary)]">
+                <summary className="w-fit cursor-pointer py-2 underline underline-offset-2 max-sm:py-3">
                   {t("templatesPage.viewLegacyApps")}
                 </summary>
                 <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 p-0 [&>li]:list-none">
                   {LEGACY_APP_SLUGS.map((slug) => (
                     <li key={slug}>
                       <a
-                        className="text-[var(--b-text-link)] underline underline-offset-2"
+                        className="inline-block text-[var(--b-text-link)] underline underline-offset-2 max-sm:py-3"
                         href={legacyAppUrl(slug)}
                       >
-                        {slug === "dispatch"
-                          ? "Slack"
-                          : slug === "clips"
-                            ? "Meeting notes"
-                            : slug === "slides"
-                              ? "Decks"
-                              : slug.charAt(0).toUpperCase() + slug.slice(1)}
+                        {templates.find((template) => template.slug === slug)
+                          ?.name ?? slug}
                       </a>
                     </li>
                   ))}

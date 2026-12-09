@@ -54,28 +54,25 @@ describe("apps domain cutover", () => {
     ).toBe(true);
   });
 
-  // oracle-change: The quiet cutover moves only the four launch apps and Dispatch; every other app keeps its own host.
+  // oracle-change: Apps with a live workspace route open on the Apps host at cutover.
   it.each([
-    ["mail", "mail-2"],
+    ["analytics", "analytics-2"],
     ["calendar", "calendar-2"],
+    ["clips", "clips"],
     ["content", "content-2"],
-    ["chat", "slack-2"],
+    ["design", "design"],
     ["dispatch", "dispatch"],
+    ["forms", "forms-2"],
+    ["mail", "mail-2"],
+    ["slides", "decks-2"],
   ])("opens %s at the workspace path %s", (slug, path) => {
     expect(appsDomainUrl(slug)).toBe(`https://apps.agent-native.com/${path}`);
   });
 
-  it.each([
-    "plan",
-    "assets",
-    "design",
-    "clips",
-    "slides",
-    "analytics",
-    "forms",
-    "tasks",
-    "brain",
-  ])("keeps the legacy %s host", (slug) => {
-    expect(appsDomainUrl(slug)).toBe(`https://${slug}.agent-native.com`);
-  });
+  it.each(["plan", "assets", "tasks", "brain", "chat"])(
+    "keeps the legacy %s host",
+    (slug) => {
+      expect(appsDomainUrl(slug)).toBe(`https://${slug}.agent-native.com`);
+    },
+  );
 });

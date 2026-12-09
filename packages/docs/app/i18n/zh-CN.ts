@@ -603,6 +603,7 @@ const zhCN = {
     eyebrow: "从一个可运行的 app 开始，让 agent 继续改进它。",
     body: "你可以自定义一切。",
     firstPartyTitle: "Agent-Native 官方应用",
+    downloadDesktopApp: "下载桌面应用",
     viewLegacyApps: "查看旧版应用",
     community: "想要空白应用？从框架指南开始从零构建。",
     createYourOwn: "从零开始",
