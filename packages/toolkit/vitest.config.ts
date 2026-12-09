@@ -126,6 +126,9 @@ export default mergeConfig(
     test: {
       pool: "threads",
       setupFiles: ["./test-setup.ts"],
+      // hosted-sign-in-head.spec.ts asserts on the spinner part's real rules;
+      // Vitest otherwise replaces `?raw` CSS with an empty string.
+      css: { include: [/design-system\/css\/parts\/spinner\.css/] },
     },
   }),
 );
