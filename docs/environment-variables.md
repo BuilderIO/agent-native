@@ -51,6 +51,19 @@ resolved config is public browser configuration, so set the corresponding
 values in the deployment environment or secret store, never in the config file
 or a committed `.env` file.
 
+## App scope for consumers
+
+Set `AGENT_NATIVE_TEST_APPS` in the environment of the shared inventory test
+command to a comma-separated list of directory names under the workspace's
+`templates/`, for example `AGENT_NATIVE_TEST_APPS=chat,forms`. Leave it unset
+to use the full inventory. Empty entries and unknown template names fail the run.
+
+The scope applies before the tests load template code. Each suite checks the
+selected apps that provide the surface it tests, such as actions or an MCP
+catalog. Named tests report a skip reason when their app is outside the scope.
+Any narrower catalog or audit selection still applies within the consumer scope.
+Run the full inventory to detect stale baseline entries shared across apps.
+
 ## How variables are loaded
 
 Template development loads the template `.env`, then its `.env.local` override,
