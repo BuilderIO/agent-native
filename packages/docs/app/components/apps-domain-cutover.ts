@@ -8,6 +8,7 @@ const ENV_OVERRIDE =
 const APP_ROUTES = new Map([
   ["analytics", "analytics-2"],
   ["calendar", "calendar-2"],
+  ["chat", "chat"],
   ["clips", "clips"],
   ["content", "content-2"],
   ["design", "design"],
@@ -17,17 +18,11 @@ const APP_ROUTES = new Map([
   ["slides", "decks-2"],
 ]);
 
-export const LEGACY_APP_SLUGS = [
-  "design",
-  "slides",
-  "clips",
-  "plan",
-  "content",
-  "analytics",
+export const LAUNCH_APP_SLUGS = [
   "mail",
-  "forms",
-  "assets",
   "calendar",
+  "content",
+  "chat",
   "dispatch",
 ] as const;
 

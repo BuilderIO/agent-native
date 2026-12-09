@@ -617,7 +617,7 @@ const jaJP = {
     body: "すべてをカスタマイズできます。",
     firstPartyTitle: "Agent-Native が作成",
     downloadDesktopApp: "デスクトップアプリをダウンロード",
-    viewLegacyApps: "旧アプリを表示",
+    legacyApps: "旧アプリ",
     community:
       "空のアプリから始めたい場合は、フレームワークガイドでゼロから始められます。",
     createYourOwn: "ゼロから始める",

@@ -624,7 +624,7 @@ const arSA = {
     body: "يمكنك تخصيص كل شيء.",
     firstPartyTitle: "من إنشاء Agent-Native",
     downloadDesktopApp: "تنزيل تطبيق سطح المكتب",
-    viewLegacyApps: "عرض التطبيقات القديمة",
+    legacyApps: "التطبيقات القديمة",
     community: "تريد تطبيقا فارغا؟ ابدأ من الصفر مع دليل إطار العمل.",
     createYourOwn: "ابدأ من الصفر",
     communityTitle: "تطبيقات المجتمع",

@@ -623,7 +623,7 @@ const ptBR = {
     body: "Você pode personalizar tudo.",
     firstPartyTitle: "Criados pelo Agent-Native",
     downloadDesktopApp: "Baixar o aplicativo para desktop",
-    viewLegacyApps: "Ver apps antigas",
+    legacyApps: "Apps antigas",
     community:
       "Quer uma app em branco? Comece do zero com o guia do framework.",
     createYourOwn: "Começar do zero",

@@ -618,7 +618,7 @@ const enUS = {
     body: "You can customize everything.",
     firstPartyTitle: "Built by Agent-Native",
     downloadDesktopApp: "Download the desktop app",
-    viewLegacyApps: "View legacy apps",
+    legacyApps: "Legacy apps",
     community:
       "Want a blank app instead? Start from scratch with the framework guide.",
     createYourOwn: "Start from scratch",

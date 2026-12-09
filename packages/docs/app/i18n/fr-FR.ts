@@ -626,7 +626,7 @@ const frFR = {
     body: "Vous pouvez tout personnaliser.",
     firstPartyTitle: "Créées par Agent-Native",
     downloadDesktopApp: "Télécharger l’application de bureau",
-    viewLegacyApps: "Voir les anciennes apps",
+    legacyApps: "Anciennes apps",
     community:
       "Vous préférez une app vide ? Commencez de zéro avec le guide du framework.",
     createYourOwn: "Commencer de zéro",

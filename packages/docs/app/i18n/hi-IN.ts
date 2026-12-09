@@ -616,7 +616,7 @@ const hiIN = {
     body: "आप हर चीज़ customize कर सकते हैं।",
     firstPartyTitle: "Agent-Native द्वारा बनाए गए",
     downloadDesktopApp: "डेस्कटॉप ऐप डाउनलोड करें",
-    viewLegacyApps: "पुराने ऐप देखें",
+    legacyApps: "पुराने ऐप",
     community: "Blank app चाहिए? Framework guide से scratch से शुरू करें।",
     createYourOwn: "Scratch से शुरू करें",
     communityTitle: "कम्युनिटी ऐप्स",

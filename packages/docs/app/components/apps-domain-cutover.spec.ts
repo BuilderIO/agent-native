@@ -58,6 +58,7 @@ describe("apps domain cutover", () => {
   it.each([
     ["analytics", "analytics-2"],
     ["calendar", "calendar-2"],
+    ["chat", "chat"],
     ["clips", "clips"],
     ["content", "content-2"],
     ["design", "design"],
@@ -69,7 +70,7 @@ describe("apps domain cutover", () => {
     expect(appsDomainUrl(slug)).toBe(`https://apps.agent-native.com/${path}`);
   });
 
-  it.each(["plan", "assets", "tasks", "brain", "chat"])(
+  it.each(["plan", "assets", "tasks", "brain"])(
     "keeps the legacy %s host",
     (slug) => {
       expect(appsDomainUrl(slug)).toBe(`https://${slug}.agent-native.com`);

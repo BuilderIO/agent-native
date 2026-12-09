@@ -3,9 +3,14 @@ import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { FeedbackButton } from "@agent-native/toolkit/app/feedback";
 import { IconBrandDiscord, IconBrandGithub } from "@tabler/icons-react";
 import type { ReactNode } from "react";
-import { Link } from "react-router";
+import { Link, useLocation, useMatch } from "react-router";
 
 import { ARTICLES_BASE, USE_CASES_BASE } from "../../../lib/site-content";
+import {
+  appsDomainUrl,
+  LAUNCH_APP_SLUGS,
+  useAppsDomainCutover,
+} from "../apps-domain-cutover";
 import { firstPartyAppUrl } from "../deployment-links";
 import { sitePathForLocale } from "../docs-locale";
 import { controlSurfaceClassName, ThemeIconButton } from "./ds/icon-button";
@@ -42,9 +47,18 @@ export const FOOTER_APPS: ReadonlyArray<{ slug: string; name: string }> = [
   { slug: "chat", name: "Chat" },
 ];
 
+const launchApps = LAUNCH_APP_SLUGS.map((slug) => ({
+  slug,
+  name:
+    slug === "content"
+      ? "Docs"
+      : FOOTER_APPS.find((app) => app.slug === slug)!.name,
+}));
+
 function footerColumns(
   t: (key: string) => string,
   localizedPath: (path: string) => string,
+  showLaunchApps: boolean,
 ): FooterColumn[] {
   return [
     {
@@ -76,9 +90,11 @@ function footerColumns(
           label: t("siteContent.useCases"),
           href: localizedPath(USE_CASES_BASE),
         },
-        ...FOOTER_APPS.map((app) => ({
+        ...(showLaunchApps ? launchApps : FOOTER_APPS).map((app) => ({
           label: app.name,
-          href: localizedPath(`/apps/${app.slug}`),
+          href: showLaunchApps
+            ? appsDomainUrl(app.slug)
+            : localizedPath(`/apps/${app.slug}`),
         })),
       ],
     },
@@ -170,7 +186,14 @@ export function Footer() {
   const t = useT();
   const { locale } = useLocale();
   const localizedPath = (path: string) => sitePathForLocale(path, locale);
-  const columns = footerColumns(t, localizedPath);
+  const appsCutover = useAppsDomainCutover();
+  const appsIndex = useMatch(localizedPath("/apps"));
+  const { search } = useLocation();
+  const showLaunchApps =
+    Boolean(appsIndex) &&
+    appsCutover &&
+    new URLSearchParams(search).get("legacy") !== "1";
+  const columns = footerColumns(t, localizedPath, showLaunchApps);
   const legalTitle = t("homepage.footer.legal");
   const cookieSettingsLabel = t("consentBanner.cookieSettings"); // i18n-key-ignore: a core catalog key, translated with the banner
 

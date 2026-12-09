@@ -157,6 +157,8 @@ export function TemplateCard({
 }) {
   const { locale } = useLocale();
   const t = useT();
+  const name =
+    appsCutover && template.slug === "content" ? "Docs" : template.name;
   const templatePath = sitePathForLocale(`/apps/${template.slug}`, locale);
   const heroCopy =
     template.slug === "clips"
@@ -183,7 +185,7 @@ export function TemplateCard({
       >
         <div className="relative aspect-[8/5] overflow-hidden bg-[var(--b-bg-page)]">
           <TemplateScreenshot
-            alt={t("templateCard.screenshotAlt", { name: template.name })}
+            alt={t("templateCard.screenshotAlt", { name })}
             frame={template.slug === "clips"}
             scaleX={getScreenshotTileScaleX(template.slug)}
             sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
@@ -196,7 +198,7 @@ export function TemplateCard({
         </div>
         <div className="flex flex-auto flex-col items-start gap-[var(--spacing-3)] p-[var(--spacing-5)]">
           <h3 className="m-0 flex items-center gap-[var(--spacing-2)] font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-heading-5)] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--b-text-primary)]">
-            {template.name}
+            {name}
             <AppStatusBadge appId={template.slug} />
           </h3>
           <p className="m-0 font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-paragraph-2)] leading-[1.4] text-[var(--b-text-secondary)]">

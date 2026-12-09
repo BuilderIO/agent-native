@@ -626,7 +626,7 @@ const esES = {
     body: "Puedes personalizarlo todo.",
     firstPartyTitle: "Creado por Agent-Native",
     downloadDesktopApp: "Descargar la aplicación de escritorio",
-    viewLegacyApps: "Ver apps anteriores",
+    legacyApps: "Apps anteriores",
     community:
       "¿Prefieres una app en blanco? Empieza desde cero con la guía del framework.",
     createYourOwn: "Empezar desde cero",

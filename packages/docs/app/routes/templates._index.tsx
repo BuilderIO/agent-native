@@ -4,8 +4,7 @@ import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { useLoaderData, useSearchParams } from "react-router";
 
 import {
-  LEGACY_APP_SLUGS,
-  legacyAppUrl,
+  LAUNCH_APP_SLUGS,
   useAppsDomainCutover,
 } from "../components/apps-domain-cutover";
 import { BuildOnlinePopover } from "../components/BuilderWaitlistPopover";
@@ -29,6 +28,10 @@ import {
 } from "../components/website-redesign/page-grid";
 import enUS from "../i18n/en-US";
 import { withDefaultSocialImage } from "../seo";
+
+const launchTemplates = LAUNCH_APP_SLUGS.map(
+  (slug) => templates.find((template) => template.slug === slug)!,
+);
 
 const DESKTOP_PLATFORM_NAME = "macOS";
 
@@ -63,6 +66,16 @@ export default function TemplatesPage() {
   );
   const communityApps: CommunityApp[] = communityCatalog?.apps ?? seedApps;
   const [searchParams] = useSearchParams();
+  const legacyView = searchParams.get("legacy") === "1";
+  const showLaunchApps = appsCutover && !legacyView;
+  const toggleParams = new URLSearchParams(searchParams);
+  if (legacyView) {
+    toggleParams.delete("legacy");
+  } else {
+    toggleParams.set("legacy", "1");
+  }
+  const toggleSearch = toggleParams.toString();
+  const appsPath = sitePathForLocale("/apps", locale);
   const submissionReceived =
     searchParams.get("community-submission") === "received";
 
@@ -85,7 +98,7 @@ export default function TemplatesPage() {
                 {t("templatesPage.body")}
               </span>
             </p>
-            {appsCutover ? (
+            {showLaunchApps ? (
               <div className="mt-6 flex flex-wrap items-center gap-x-[var(--spacing-3)] gap-y-2">
                 <Button
                   variant="cta"
@@ -119,45 +132,43 @@ export default function TemplatesPage() {
                 stub of rule between the top rule and the card band. The
                 negative margin and the padding cancel out, so the heading text
                 stays on the same measure as the page header. */}
-            <div className="-mx-[15px] bg-[var(--b-bg-page)] px-[15px] pt-16 pb-6 sm:-mx-[23px] sm:px-[23px]">
+            <div className="-mx-[15px] flex flex-wrap items-center justify-between gap-4 bg-[var(--b-bg-page)] px-[15px] pt-16 pb-6 sm:-mx-[23px] sm:px-[23px]">
               <h2
                 id="first-party-apps-heading"
                 className={`m-0 ${SECTION_HEADING_CLASS}`}
               >
-                {t("templatesPage.firstPartyTitle")}
+                {t(
+                  appsCutover && legacyView
+                    ? "templatesPage.legacyApps"
+                    : "templatesPage.firstPartyTitle",
+                )}
               </h2>
+              {appsCutover ? (
+                <Button
+                  variant="secondary"
+                  href={toggleSearch ? `${appsPath}?${toggleSearch}` : appsPath}
+                >
+                  {t(
+                    legacyView
+                      ? "homepage.footer.apps"
+                      : "templatesPage.legacyApps",
+                  )}
+                </Button>
+              ) : null}
             </div>
             {/* Breaks back out of the section's padding so cards fill the
                 content measure while keeping their gutters. */}
             <div className="-mx-4 grid min-w-0 gap-1 bg-[var(--b-bg-page)] p-0 sm:-mx-6 sm:grid-cols-2 lg:grid-cols-3">
-              {featuredTemplates.map((template) => (
-                <TemplateCard
-                  key={template.name}
-                  template={template}
-                  appsCutover={appsCutover}
-                />
-              ))}
+              {(showLaunchApps ? launchTemplates : featuredTemplates).map(
+                (template) => (
+                  <TemplateCard
+                    key={template.name}
+                    template={template}
+                    appsCutover={showLaunchApps}
+                  />
+                ),
+              )}
             </div>
-            {appsCutover ? (
-              <details className="mt-4 text-sm text-[var(--b-text-secondary)]">
-                <summary className="w-fit cursor-pointer py-2 underline underline-offset-2 max-sm:py-3">
-                  {t("templatesPage.viewLegacyApps")}
-                </summary>
-                <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 p-0 [&>li]:list-none">
-                  {LEGACY_APP_SLUGS.map((slug) => (
-                    <li key={slug}>
-                      <a
-                        className="inline-block text-[var(--b-text-link)] underline underline-offset-2 max-sm:py-3"
-                        href={legacyAppUrl(slug)}
-                      >
-                        {templates.find((template) => template.slug === slug)
-                          ?.name ?? slug}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            ) : null}
           </section>
 
           {/* Its own band under the card grid rather than a cell inside it,

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import { render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const useActionQuery = vi.hoisted(() => vi.fn());
 const useLoaderData = vi.hoisted(() => vi.fn());
@@ -32,7 +32,7 @@ vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
 vi.mock("react-router", () => ({
   Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
   useLoaderData,
-  useSearchParams: () => [new URLSearchParams()],
+  useSearchParams: () => [new URLSearchParams(window.location.search)],
 }));
 vi.mock("../components/BuilderWaitlistPopover", () => ({
   BuildOnlinePopover: ({ trigger }: { trigger: React.ReactNode }) => trigger,
@@ -45,14 +45,10 @@ vi.mock("../components/CommunityAppCard", () => ({
 vi.mock("../components/CommunityAppSubmissionDialog", () => ({
   CommunityAppSubmissionDialog: () => null,
 }));
-vi.mock("../components/TemplateCard", () => ({
-  featuredTemplates: [],
-  templates: [
-    { slug: "dispatch", name: "Dispatch" },
-    { slug: "chat", name: "Chat" },
-  ],
+vi.mock("../components/TemplateCard", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../components/TemplateCard")>()),
   TemplateCard: ({ template }: { template: { name: string } }) => (
-    <span>{template.name}</span>
+    <h3>{template.name}</h3>
   ),
 }));
 vi.mock("../components/website-redesign/ds/button", () => ({
@@ -64,13 +60,18 @@ vi.mock("../components/website-redesign/page-grid", () => ({
     <div>{children}</div>
   ),
   PageSection: ({ children }: { children: React.ReactNode }) => (
-    <div>{children}</div>
+    <main>{children}</main>
   ),
 }));
 
 import TemplatesPage, { loader, meta } from "./templates._index";
 
 describe("templates index", () => {
+  afterEach(() => {
+    cleanup();
+    window.history.replaceState({}, "", "/");
+  });
+
   beforeEach(() => {
     communityAppsVisible.value = false;
     useLoaderData.mockReturnValue({ apps: seedApps });
@@ -129,10 +130,11 @@ describe("templates index", () => {
     render(<TemplatesPage />);
 
     expect(screen.queryByText("templatesPage.downloadDesktopApp")).toBeNull();
-    expect(screen.queryByText("templatesPage.viewLegacyApps")).toBeNull();
+    expect(screen.queryByText("templatesPage.legacyApps")).toBeNull();
+    expect(screen.getByRole("heading", { name: "Slides" })).toBeTruthy();
   });
 
-  it("links the desktop button and legacy apps by their own names", () => {
+  it("shows only the launch apps and links to the legacy view", () => {
     window.history.replaceState({}, "", "/apps?appsCutover=1");
     render(<TemplatesPage />);
 
@@ -141,11 +143,29 @@ describe("templates index", () => {
         .getByRole("link", { name: "templatesPage.downloadDesktopApp" })
         .getAttribute("href"),
     ).toBe("/download/");
-    expect(screen.getByText("Dispatch").getAttribute("href")).toBe(
-      "https://dispatch.agent-native.com",
-    );
-    expect(screen.queryByText("Chat")).toBeNull();
-    window.history.replaceState({}, "", "/");
+    expect(
+      within(screen.getByRole("main"))
+        .getAllByRole("heading", { level: 3 })
+        .map((heading) => heading.textContent),
+    ).toEqual(["Mail", "Calendar", "Content", "Chat", "Dispatch"]);
+    expect(
+      screen
+        .getByRole("link", { name: "templatesPage.legacyApps" })
+        .getAttribute("href"),
+    ).toBe("/apps/?appsCutover=1&legacy=1");
+  });
+
+  it("shows the previous app collection in the legacy view", () => {
+    window.history.replaceState({}, "", "/apps?appsCutover=1&legacy=1");
+    render(<TemplatesPage />);
+
+    expect(screen.getByRole("heading", { name: "Slides" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "Chat" })).toBeNull();
+    expect(
+      screen
+        .getByRole("link", { name: "homepage.footer.apps" })
+        .getAttribute("href"),
+    ).toBe("/apps/?appsCutover=1");
   });
 
   it("gives the apps index its own title and description", () => {

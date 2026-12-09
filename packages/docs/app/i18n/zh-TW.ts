@@ -603,7 +603,7 @@ const messages = {
     body: "你可以自訂一切。",
     firstPartyTitle: "Agent-Native 官方應用程式",
     downloadDesktopApp: "下載桌面應用程式",
-    viewLegacyApps: "查看舊版應用程式",
+    legacyApps: "舊版應用程式",
     community: "想要空白應用？從框架指南開始從零建置。",
     createYourOwn: "從零開始",
     communityTitle: "社群應用程式",

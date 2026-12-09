@@ -626,7 +626,7 @@ const deDE = {
     body: "Du kannst alles anpassen.",
     firstPartyTitle: "Von Agent-Native erstellt",
     downloadDesktopApp: "Desktop-App herunterladen",
-    viewLegacyApps: "Alte Apps ansehen",
+    legacyApps: "Alte Apps",
     community:
       "Du möchtest lieber eine leere App? Starte von Grund auf mit dem Framework-Guide.",
     createYourOwn: "Von Grund auf starten",
