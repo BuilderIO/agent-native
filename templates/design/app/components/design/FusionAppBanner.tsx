@@ -1,10 +1,18 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
+import { useT } from "@agent-native/core/client/i18n";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Callout,
+  CalloutActions,
+  CalloutIcon,
+  CalloutText,
+} from "@agent-native/toolkit/ui/base-ui/callout";
+import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
 import { APP_STARTING_MESSAGE } from "@shared/full-app";
 import { IconAlertTriangle, IconRefresh } from "@tabler/icons-react";
 import { useCallback, useEffect, useRef } from "react";
 
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
+import { useAnStudioEnabled } from "../../lib/an-studio";
 
 const SYNC_POLL_INTERVAL_MS = 8000;
 
@@ -26,38 +34,44 @@ export function FusionAppBanner({
   built = false,
   canSync = true,
 }: FusionAppBannerProps) {
+  const t = useT();
   const syncMutation = useActionMutation("sync-builder-app", {
     errorNotification: "caller",
   });
   const syncMutateRef = useRef(syncMutation.mutate);
   syncMutateRef.current = syncMutation.mutate;
   const syncInFlightRef = useRef(false);
-  const runSync = useCallback((): void => {
-    if (syncInFlightRef.current) return;
-    syncInFlightRef.current = true;
-    syncMutateRef.current(
-      { designId },
-      {
-        onSettled: () => {
-          syncInFlightRef.current = false;
+  const anStudioEnabled = useAnStudioEnabled();
+  const pollWake = !anStudioEnabled;
+  const runSync = useCallback(
+    (wake: boolean): void => {
+      if (syncInFlightRef.current) return;
+      syncInFlightRef.current = true;
+      syncMutateRef.current(
+        { designId, wake },
+        {
+          onSettled: () => {
+            syncInFlightRef.current = false;
+          },
         },
-      },
-    );
-  }, [designId]);
+      );
+    },
+    [designId],
+  );
   // A container saved as ready may have gone to sleep since: check it once
   // on open. One that is starting is then polled until it is up.
   useEffect(() => {
-    if (canSync) runSync();
+    if (canSync) runSync(true);
   }, [canSync, runSync]);
   useEffect(() => {
     if (!canSync || status !== "building") return;
-    runSync();
+    runSync(pollWake);
     const interval = window.setInterval(() => {
       if (document.hidden) return;
-      runSync();
+      runSync(pollWake);
     }, SYNC_POLL_INTERVAL_MS);
     return () => window.clearInterval(interval);
-  }, [canSync, runSync, status]);
+  }, [canSync, pollWake, runSync, status]);
 
   // A check that failed for this editor (e.g. no Builder access) isn't saved
   // to the app, so it shows only in this editor's banner.
@@ -66,23 +80,23 @@ export function FusionAppBanner({
 
   if (status === "building") {
     return (
-      <div className="pointer-events-auto absolute left-1/2 top-2 z-30 flex max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-2 rounded-lg border border-border/60 bg-background/95 px-3 py-1.5 text-xs text-muted-foreground shadow-sm backdrop-blur-sm">
-        <Spinner className="size-3.5 shrink-0" />
-        <span className="truncate">
-          {
-            built
-              ? "Starting your app…" /* i18n-ignore fusion app banner, flag-gated feature */
-              : "Building your app…" /* i18n-ignore fusion app banner, flag-gated feature */
-          }
-          {statusMessage && statusMessage !== APP_STARTING_MESSAGE
-            ? ` ${statusMessage}`
-            : ""}
-        </span>
-        {checkError ? (
-          <span className="min-w-0 truncate text-destructive">
-            {checkError}
-          </span>
-        ) : null}
+      <div className="pointer-events-auto absolute left-1/2 top-2 z-30 max-w-[calc(100%-2rem)] -translate-x-1/2">
+        <Callout variant="surface" color="gray">
+          <CalloutIcon>
+            <Spinner />
+          </CalloutIcon>
+          <CalloutText className="truncate">
+            {built
+              ? t("fusionApp.banner.starting")
+              : t("fusionApp.banner.building")}
+            {statusMessage && statusMessage !== APP_STARTING_MESSAGE
+              ? ` ${statusMessage}`
+              : ""}
+          </CalloutText>
+          {checkError ? (
+            <CalloutText className="min-w-0 truncate">{checkError}</CalloutText>
+          ) : null}
+        </Callout>
       </div>
     );
   }
@@ -90,31 +104,29 @@ export function FusionAppBanner({
   // A failed app, or a working one this editor's check couldn't reach.
   if (status === "error" || checkError) {
     return (
-      <div className="pointer-events-auto absolute left-1/2 top-2 z-30 flex max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-2 rounded-lg border border-border/60 bg-background/95 px-3 py-1.5 text-xs shadow-sm backdrop-blur-sm">
-        <IconAlertTriangle className="size-3.5 shrink-0 text-destructive" />
-        <span className="min-w-0 flex-1 truncate text-destructive">
-          {
-            checkError ||
-              statusMessage ||
-              "Couldn't build your app" /* i18n-ignore fusion app banner, flag-gated feature */
-          }
-        </span>
-        {canSync ? (
-          <Button
-            size="sm"
-            variant="outline"
-            className="h-6 shrink-0 cursor-pointer gap-1 px-2 !text-[11px]"
-            disabled={syncMutation.isPending}
-            onClick={runSync}
-          >
-            {syncMutation.isPending ? (
-              <Spinner className="size-3" />
-            ) : (
-              <IconRefresh className="size-3" />
-            )}
-            {"Retry" /* i18n-ignore fusion app banner, flag-gated feature */}
-          </Button>
-        ) : null}
+      <div className="pointer-events-auto absolute left-1/2 top-2 z-30 max-w-[calc(100%-2rem)] -translate-x-1/2">
+        <Callout variant="surface" color="danger">
+          <CalloutIcon>
+            <IconAlertTriangle />
+          </CalloutIcon>
+          <CalloutText className="truncate">
+            {checkError || statusMessage || t("fusionApp.banner.buildFailed")}
+          </CalloutText>
+          {canSync ? (
+            <CalloutActions>
+              <Button
+                size="sm"
+                variant="outline"
+                loading={syncMutation.isPending}
+                onClick={() => runSync(true)}
+                color="gray"
+              >
+                <IconRefresh />
+                {t("fusionApp.banner.retry")}
+              </Button>
+            </CalloutActions>
+          ) : null}
+        </Callout>
       </div>
     );
   }

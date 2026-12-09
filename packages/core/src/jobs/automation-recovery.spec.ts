@@ -40,6 +40,7 @@ vi.mock("../agent/run-store.js", async (importOriginal) => ({
   countRunsForTurn: mocks.count,
   getCurrentTurnEventsForThread: mocks.events,
   getCurrentTurnRunEventsForThread: mocks.runEvents,
+  hasUnsettledNonReplayableExecutionStep: async () => false,
   STALE_RUN_RECOVERY_MAX_SUCCESSORS_PER_TURN: 3,
 }));
 vi.mock("../agent/run-manager.js", () => ({

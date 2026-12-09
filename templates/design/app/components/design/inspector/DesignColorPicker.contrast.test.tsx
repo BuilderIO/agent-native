@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { parseCssColor } from "@shared/color-utils";
 import type { TextBackground } from "@shared/text-background";
 import { contrastRatio, formatContrastRatio } from "@shared/wcag-contrast";
@@ -14,8 +15,6 @@ import {
   vi,
   type Mock,
 } from "vitest";
-
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 import enUS from "../../../i18n/en-US";
 import type {
@@ -224,17 +223,21 @@ describe("the ratio chip", () => {
     expect(chip()!.getAttribute("aria-label")).toBe(
       `Contrast ratio ${expected} to 1`,
     );
-    const level = popover().querySelector<HTMLElement>("span.text-amber-600")!;
-    expect(level.textContent).toBe("AA");
-    expect(level.title).toBe("Needs 4.5:1");
+    const level = popover().querySelector<HTMLElement>(
+      ".badge[data-color='warning']",
+    );
+    expect(level?.textContent).toBe("AA");
+    expect(level?.title).toBe("Needs 4.5:1");
   });
 
   it("fails #777777 on white, which is 4.47:1 cut, not 4.48 rounded", async () => {
     await mount({ value: "#777777" });
     await turnOn();
     expect(chip()!.textContent).toBe("4.47 : 1");
-    expect(popover().querySelector("span.text-amber-600")).not.toBeNull();
-    expect(popover().querySelector("span.text-emerald-600")).toBeNull();
+    expect(
+      popover().querySelector(".badge[data-color='warning']"),
+    ).not.toBeNull();
+    expect(popover().querySelector(".badge[data-color='success']")).toBeNull();
   });
 
   it("passes #767676 on white", async () => {
@@ -242,7 +245,7 @@ describe("the ratio chip", () => {
     await turnOn();
     expect(chip()!.textContent).toBe("4.54 : 1");
     const level = popover().querySelector<HTMLElement>(
-      "span.text-emerald-600",
+      ".badge[data-color='success']",
     )!;
     expect(level.textContent).toBe("AA");
     expect(level.title).toBe("Meets AA");
@@ -253,17 +256,17 @@ describe("the ratio chip", () => {
     await turnOn();
     expect(chip()!.textContent).toBe("21.00 : 1");
     expect(
-      popover().querySelector<HTMLElement>("span.text-emerald-600")!
-        .textContent,
+      popover().querySelector<HTMLElement>(".badge[data-color='success']")
+        ?.textContent,
     ).toBe("AAA");
   });
 
   it("uses the large-text bar for large text", async () => {
     await mount({ value: "#777777", large: true });
     await turnOn();
-    expect(popover().querySelector("span.text-emerald-600")!.textContent).toBe(
-      "AA",
-    );
+    expect(
+      popover().querySelector(".badge[data-color='success']")?.textContent,
+    ).toBe("AA");
   });
 
   it("draws the line where the target is met over the square", async () => {
@@ -340,7 +343,9 @@ describe("the chip menu", () => {
 
     // The chip follows the new color.
     expect(chip()!.textContent).toBe(`${formatContrastRatio(ratio)} : 1`);
-    expect(popover().querySelector("span.text-emerald-600")).not.toBeNull();
+    expect(
+      popover().querySelector(".badge[data-color='success']"),
+    ).not.toBeNull();
   });
 
   it("fixes for AAA", async () => {
@@ -405,8 +410,8 @@ describe("when there is no background to measure against", () => {
     expect(chip()!.title).toBe(title);
     expect(popover().textContent).not.toMatch(/\d : 1/);
     expect(overlayLine()).toBeNull();
-    expect(popover().querySelector("span.text-amber-600")).toBeNull();
-    expect(popover().querySelector("span.text-emerald-600")).toBeNull();
+    expect(popover().querySelector(".badge[data-color='warning']")).toBeNull();
+    expect(popover().querySelector(".badge[data-color='success']")).toBeNull();
   }
 
   it.each([

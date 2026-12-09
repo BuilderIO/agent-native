@@ -88,24 +88,36 @@ test("single-line ellipsis reveals the entire text while editing", async ({
   expectOnlyChanged(before, after, ["ellipsis"]);
 });
 
+function truncation(page: Page, state: "On" | "Off") {
+  return page
+    .getByRole("group", { name: "Truncation" })
+    .getByRole("button", { name: state, exact: true });
+}
+
 async function openTruncationBasics(page: Page) {
-  await page.getByRole("button", { name: "Typography details" }).click();
-  await page.getByRole("tab", { name: "Basics" }).click();
-  await expect(
-    page.getByRole("switch", { name: "Truncate text" }),
-  ).toBeVisible();
+  // oracle-change: Formatting opens one settings popover with a Truncation Off/On row, no Basics tab
+  await page.getByRole("button", { name: "Formatting", exact: true }).click();
+  // oracle-change: truncation is an Off/On segmented row instead of a Truncate text switch
+  await expect(truncation(page, "On")).toBeVisible();
 }
 
 async function closeTypographyDetails(page: Page) {
-  const details = page.getByRole("button", { name: "Typography details" });
-  if ((await details.getAttribute("aria-pressed")) === "true") {
+  // oracle-change: the typography settings trigger is named Formatting
+  const details = page.getByRole("button", { name: "Formatting", exact: true });
+  if ((await details.getAttribute("aria-expanded")) === "true") {
     await details.click();
   }
 }
 
 async function selectLayer(page: Page, layerName: string) {
-  await page.getByRole("button", { name: layerName, exact: true }).click();
-  const row = page.getByRole("treeitem").filter({ hasText: layerName }).last();
+  // oracle-change: a layer's row button is named after the layer's role, so it is found by its title span in the Layers tree
+  const button = page
+    .getByRole("tree", { name: "Layers" })
+    .locator("[data-layer-row-button][data-layer-node-id]")
+    .filter({ has: page.locator(`span[title="${layerName}"]`) })
+    .first();
+  await button.click({ force: true });
+  const row = button.locator('xpath=ancestor-or-self::*[@role="treeitem"][1]');
   await expect(row).toHaveAttribute("aria-selected", "true");
 }
 
@@ -264,9 +276,12 @@ test(
     await expect
       .poll(() => readStyle(page, "class-title", "overflow"))
       .toBe("clip");
-    const classToggle = page.getByRole("switch", { name: "Truncate text" });
-    await classToggle.click();
-    await expect(classToggle).toBeChecked();
+    // oracle-change: truncation is an Off/On segmented row; On pressed replaces the checked switch
+    await truncation(page, "On").click();
+    await expect(truncation(page, "On")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await expectClamp(page, "class-title", "1");
     await setMaxLines(page, 2);
     await expectClamp(page, "class-title", "2");
@@ -276,6 +291,7 @@ test(
     await assertTitleVisibleInCanvas(page, "class-title");
     await openTruncationBasics(page);
 
+    await app.settled();
     const enabledSource = await readSource(app, designId);
     expect(
       inlineValue(enabledSource, "class-title", "-webkit-line-clamp"),
@@ -306,9 +322,11 @@ test(
     await selectLayer(page, CLASS_TITLE);
     await assertTitleVisibleInCanvas(page, "class-title");
     await openTruncationBasics(page);
-    await expect(
-      page.getByRole("switch", { name: "Truncate text" }),
-    ).toBeChecked();
+    // oracle-change: truncation is an Off/On segmented row; On pressed replaces the checked switch
+    await expect(truncation(page, "On")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await expect(page.getByRole("textbox", { name: "Max lines" })).toHaveValue(
       "2",
     );
@@ -360,11 +378,12 @@ test(
     });
 
     await openTruncationBasics(page);
-    const classToggleAfterEdit = page.getByRole("switch", {
-      name: "Truncate text",
-    });
-    await classToggleAfterEdit.click();
-    await expect(classToggleAfterEdit).not.toBeChecked();
+    // oracle-change: truncation is an Off/On segmented row; Off pressed replaces the unchecked switch
+    await truncation(page, "Off").click();
+    await expect(truncation(page, "Off")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await expect
       .poll(() => readStyle(page, "class-title", "display"))
       .toBe("inline-block");
@@ -393,16 +412,21 @@ test(
     await page.getByRole("button", { name: "Move", exact: true }).click();
     await page.keyboard.press(`${MOD}+z`);
     await expectClamp(page, "class-title", "2");
+    await app.settled();
     await page.reload();
     await selectLayer(page, `${CLASS_TITLE}!`);
     await expectClamp(page, "class-title", "2");
 
     await selectLayer(page, INLINE_TITLE);
     await openTruncationBasics(page);
-    const inlineToggle = page.getByRole("switch", { name: "Truncate text" });
-    await inlineToggle.click();
-    await expect(inlineToggle).toBeChecked();
+    // oracle-change: truncation is an Off/On segmented row; On pressed replaces the checked switch
+    await truncation(page, "On").click();
+    await expect(truncation(page, "On")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await expectClamp(page, "inline-title", "1");
+    await app.settled();
     const inlineSource = await readSource(app, designId);
     expect(
       inlineValue(
@@ -423,9 +447,11 @@ test(
     await page.reload();
     await selectLayer(page, INLINE_TITLE);
     await openTruncationBasics(page);
-    await expect(
-      page.getByRole("switch", { name: "Truncate text" }),
-    ).toBeChecked();
+    // oracle-change: truncation is an Off/On segmented row; On pressed replaces the checked switch
+    await expect(truncation(page, "On")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await expectClamp(page, "inline-title", "1");
     const reloadedInlineBackup = await readInlineStyle(
       page,
@@ -433,11 +459,12 @@ test(
       "--agent-native-truncate-original-display",
     );
     expect(reloadedInlineBackup).toContain("inline-block");
-    const reloadedInlineToggle = page.getByRole("switch", {
-      name: "Truncate text",
-    });
-    await reloadedInlineToggle.click();
-    await expect(reloadedInlineToggle).not.toBeChecked();
+    // oracle-change: truncation is an Off/On segmented row; Off pressed replaces the unchecked switch
+    await truncation(page, "Off").click();
+    await expect(truncation(page, "Off")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await expect
       .poll(() => readStyle(page, "inline-title", "display"))
       .toBe("inline-block");
@@ -447,16 +474,19 @@ test(
 
     await selectLayer(page, FIXED_TITLE);
     await openTruncationBasics(page);
-    await expect(
-      page.getByRole("switch", { name: "Truncate text" }),
-    ).toBeChecked();
+    // oracle-change: truncation is an Off/On segmented row; On pressed replaces the checked switch
+    await expect(truncation(page, "On")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     const fixedMaxLines = page.getByRole("textbox", { name: "Max lines" });
     await expect(fixedMaxLines).toBeDisabled();
-    const fixedToggle = page.getByRole("switch", {
-      name: "Truncate text",
-    });
-    await fixedToggle.click();
-    await expect(fixedToggle).not.toBeChecked();
+    // oracle-change: truncation is an Off/On segmented row; Off pressed replaces the unchecked switch
+    await truncation(page, "Off").click();
+    await expect(truncation(page, "Off")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await expect
       .poll(() => readStyle(page, "fixed-title", "display"))
       .toBe("inline-block");
@@ -530,15 +560,20 @@ test(
       "data-agent-native-node-id",
     );
     expect(nodeId).toBeTruthy();
-    await page.getByRole("button", { name: "Typography details" }).click();
-    const details = page.getByRole("dialog");
-    await details.getByRole("tab", { name: "Basics" }).click();
-    const truncate = details.getByRole("switch", {
-      name: "Truncate text",
-    });
+    // oracle-change: Formatting opens one settings popover with no Basics tab
+    await page.getByRole("button", { name: "Formatting", exact: true }).click();
+    const details = page.getByRole("dialog", { name: "Formatting" });
+    // oracle-change: truncation is an Off/On segmented row instead of a Truncate text switch
+    const truncate = details
+      .getByRole("group", { name: "Truncation" })
+      .getByRole("button", { name: "On", exact: true });
     await expect(truncate).toBeVisible();
     await expect(truncate).toBeEnabled();
-    await expect(truncate).not.toBeChecked();
+    // oracle-change: Off pressed replaces the unchecked switch
+    await expect(truncation(page, "Off")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await writeFile(
       testInfo.outputPath("fresh-title-before-toggle.json"),
       JSON.stringify(
@@ -547,7 +582,7 @@ test(
           screenId,
           nodeId,
           selection,
-          checked: await truncate.getAttribute("aria-checked"),
+          checked: await truncate.getAttribute("aria-pressed"),
         },
         null,
         2,
@@ -555,7 +590,8 @@ test(
     );
 
     await truncate.click();
-    await expect(truncate).toBeChecked();
+    // oracle-change: On pressed replaces the checked switch
+    await expect(truncate).toHaveAttribute("aria-pressed", "true");
     const maxLines = details.getByRole("textbox", { name: "Max lines" });
     await expect(maxLines).toBeVisible();
     await expect(maxLines).toHaveValue("1");

@@ -9,6 +9,8 @@ const mocks = vi.hoisted(() => ({
   get: vi.fn(),
   ref: vi.fn(),
   runEvents: vi.fn(),
+  countRuns: vi.fn().mockResolvedValue(1),
+  unsettledWrite: vi.fn().mockResolvedValue(false),
 }));
 
 vi.mock("./run-history.js", () => ({
@@ -22,7 +24,69 @@ vi.mock("../agent/run-store.js", async (importOriginal) => ({
   getRunById: mocks.get,
   getRunTurnRef: mocks.ref,
   getCurrentTurnRunEventsForThread: mocks.runEvents,
+  countRunsForTurn: mocks.countRuns,
+  hasUnsettledNonReplayableExecutionStep: mocks.unsettledWrite,
 }));
+
+it.each([false, true])(
+  "uses the execution ledger when recovery has no tool completion (unsettled: %s)",
+  async (unsettled) => {
+    const now = new Date("2026-10-05T17:30:00Z");
+    const startedAt = now.getTime() - 120_000;
+    const resource = {
+      owner: "owner@example.com",
+      path: "jobs/digest.md",
+    } as Resource;
+    mocks.history.mockResolvedValue({
+      id: "history-1",
+      owner: resource.owner,
+      path: resource.path,
+      runId: "job-1",
+      threadId: "thread-1",
+      startedAt,
+      status: "running",
+      finishedAt: null,
+    });
+    mocks.reap.mockResolvedValue(true);
+    mocks.get.mockResolvedValue({
+      id: "job-1",
+      status: "errored",
+      errorCode: "stale_run",
+    });
+    mocks.ref.mockResolvedValue({ threadId: "thread-1", turnId: "job-1" });
+    mocks.runEvents.mockResolvedValue([
+      {
+        runId: "job-1",
+        seq: 0,
+        event: { type: "tool_start", tool: "send-report" },
+      },
+    ]);
+    mocks.unsettledWrite.mockResolvedValueOnce(unsettled);
+    const recovery = await inspectAutomationRecovery(
+      resource,
+      {
+        enabled: true,
+        lastStatus: "running",
+        lastHistoryId: "history-1",
+        lastRun: new Date(startedAt).toISOString(),
+      },
+      now,
+    );
+    expect(mocks.unsettledWrite).toHaveBeenCalledWith("thread-1", "job-1");
+    if (unsettled) {
+      expect(recovery).toMatchObject({
+        state: "settle",
+        status: "error",
+        errorCode: "write_tool_outcome_unknown",
+      });
+    } else {
+      expect(recovery).toMatchObject({
+        state: "resume",
+        resume: { previousRunId: "job-1" },
+      });
+    }
+  },
+);
 
 it("preserves an unknown action on recovery without configured delivery", async () => {
   const now = new Date("2026-10-05T17:30:00Z");

@@ -359,6 +359,8 @@ export function withMeasuredGeometry(
             textAlign: computed.textAlign,
             textDecorationLine: computed.textDecorationLine,
             textTransform: computed.textTransform,
+            textWrap: computed.getPropertyValue("text-wrap"),
+            wordBreak: computed.wordBreak,
             ...info.computedStyles,
             width: computed.width,
             height: computed.height,

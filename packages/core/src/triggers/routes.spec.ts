@@ -27,7 +27,8 @@ vi.mock("../resources/store.js", async (importOriginal) => {
     SHARED_OWNER: "__shared__",
     resourceListAllOwners: resourceListAllOwnersMock,
     resourceGetByPath: resourceGetByPathMock,
-    resourcePut: resourcePutMock,
+    resourcePut: async () => undefined,
+    resourcePutIfCurrent: resourcePutMock,
   };
 });
 
@@ -59,7 +60,10 @@ describe("automations route helpers", () => {
     vi.clearAllMocks();
     resourceListAllOwnersMock.mockResolvedValue([]);
     resourceGetByPathMock.mockResolvedValue(null);
-    resourcePutMock.mockResolvedValue(undefined);
+    resourcePutMock.mockImplementation(async (write) => ({
+      ...write,
+      id: write.expectedId,
+    }));
     refreshEventSubscriptionsMock.mockResolvedValue(undefined);
     getOrgContextMock.mockResolvedValue({ orgId: "org-1" });
     dbExecuteMock.mockResolvedValue({ rows: [] });
@@ -361,9 +365,11 @@ Organization body.`,
       "jobs/organization.md",
     );
     expect(resourcePutMock).toHaveBeenCalledWith(
-      organizationOwner,
-      "jobs/organization.md",
-      expect.stringContaining("enabled: false"),
+      expect.objectContaining({
+        owner: organizationOwner,
+        path: "jobs/organization.md",
+        content: expect.stringContaining("enabled: false"),
+      }),
     );
   });
 
@@ -432,9 +438,11 @@ Check the event.`,
 
     expect(resourceGetByPathMock).toHaveBeenCalledWith(owner, "jobs/owned.md");
     expect(resourcePutMock).toHaveBeenCalledWith(
-      owner,
-      "jobs/owned.md",
-      expect.stringContaining("enabled: false"),
+      expect.objectContaining({
+        owner,
+        path: "jobs/owned.md",
+        content: expect.stringContaining("enabled: false"),
+      }),
     );
     expect(refreshEventSubscriptionsMock).toHaveBeenCalled();
     expect(result.enabled).toBe(false);
@@ -460,7 +468,7 @@ Run the legacy job.`,
       enabled: false,
     });
 
-    const updatedContent = resourcePutMock.mock.calls[0][2] as string;
+    const updatedContent = resourcePutMock.mock.calls[0][0].content as string;
     expect(updatedContent).toContain("enabled: false");
     expect(updatedContent).toContain('model: "claude-sonnet-4-5"');
     expect(updatedContent).not.toContain("triggerType:");
@@ -468,6 +476,56 @@ Run the legacy job.`,
       updatedContent.indexOf('model: "claude-sonnet-4-5"'),
     ).toBeGreaterThan(updatedContent.indexOf("enabled: false"));
   });
+
+  it.each([false, true])(
+    "preserves the in-flight marker or rejects a stale resume (settled: %s)",
+    async (settled) => {
+      const running = {
+        id: "running",
+        owner,
+        path: "jobs/running.md",
+        updatedAt: "running-version",
+        content: [
+          "---",
+          "enabled: false",
+          "pausedReason: missing_tools",
+          "lastStatus: running",
+          "lastHistoryId: current-firing",
+          "---",
+          "Run the automation.",
+        ].join("\n"),
+      };
+      const paused = {
+        ...running,
+        updatedAt: "paused-version",
+        content: running.content
+          .replace("missing_tools", "write_tool_outcome_unknown")
+          .replace("lastStatus: running", "lastStatus: paused"),
+      };
+      let stored = running;
+      resourceGetByPathMock.mockResolvedValue(running);
+      resourcePutMock.mockImplementationOnce(async (write) => {
+        if (settled) stored = paused;
+        if (write.expectedContent !== stored.content) return null;
+        stored = { ...stored, content: write.content };
+        return stored;
+      });
+      const resume = setAutomationEnabledForOwner(event, owner, {
+        owner,
+        path: running.path,
+        enabled: true,
+      });
+      if (settled) {
+        await expect(resume).rejects.toMatchObject({ statusCode: 409 });
+        expect(stored).toEqual(paused);
+        expect(refreshEventSubscriptionsMock).not.toHaveBeenCalled();
+      } else {
+        await expect(resume).resolves.toMatchObject({ enabled: true });
+        expect(stored.content).toContain("lastStatus: running");
+        expect(stored.content).toContain("lastHistoryId: current-firing");
+      }
+    },
+  );
 
   it("rejects shared automation updates from non-creators who are not org admins", async () => {
     resourceGetByPathMock.mockResolvedValue({

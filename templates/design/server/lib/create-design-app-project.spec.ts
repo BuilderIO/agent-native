@@ -1,0 +1,59 @@
+import { describe, expect, it, vi } from "vitest";
+
+const mocks = vi.hoisted(() => ({
+  data: {} as Record<string, unknown>,
+  run: vi.fn(),
+}));
+
+vi.mock("@agent-native/core/action", () => ({ fail: vi.fn() }));
+vi.mock("@agent-native/core/org", () => ({}));
+vi.mock("@agent-native/core/server", () => ({}));
+vi.mock("@agent-native/core/server/request-context", () => ({}));
+vi.mock("../../shared/builder-app.js", () => ({}));
+vi.mock("./an-studio.js", () => ({ isAnStudioEnabled: async () => false }));
+vi.mock("./an-studio-limits.js", () => ({}));
+vi.mock("./owner-access.js", () => ({}));
+vi.mock("./app-runs.js", () => ({ runFusionAgent: mocks.run }));
+vi.mock("./design-data-mutation.js", () => ({
+  mutateDesignData: async (options: {
+    mutate: (current: Record<string, unknown>) => Record<string, unknown>;
+  }) => {
+    mocks.data = JSON.parse(JSON.stringify(options.mutate(mocks.data)));
+    return { data: mocks.data };
+  },
+}));
+
+import { readFusionApp, writeFusionApp } from "../../shared/full-app.js";
+import { sendPendingFirstPrompt } from "./create-design-app-project.js";
+
+const app = {
+  projectId: "p1",
+  branchName: "b1",
+  status: "ready" as const,
+  pendingPrompt: "Build a todo app",
+  createdAt: "2026-01-01T00:00:00.000Z",
+  updatedAt: "2026-01-01T00:00:00.000Z",
+};
+
+describe("sendPendingFirstPrompt", () => {
+  it("sends once across concurrent syncs and keeps a failed prompt to retry", async () => {
+    mocks.data = writeFusionApp({}, app);
+    mocks.run.mockResolvedValueOnce({ sent: true, error: "fetch failed" });
+
+    const results = await Promise.all([
+      sendPendingFirstPrompt("d1", app),
+      sendPendingFirstPrompt("d1", app),
+    ]);
+    expect(mocks.run).toHaveBeenCalledTimes(1);
+    expect(results).toContain("fetch failed");
+    expect(readFusionApp(mocks.data)).toMatchObject({
+      pendingPrompt: app.pendingPrompt,
+      status: "error",
+    });
+
+    mocks.run.mockResolvedValueOnce({ sent: true });
+    expect(await sendPendingFirstPrompt("d1", app)).toBeNull();
+    expect(mocks.run).toHaveBeenCalledTimes(2);
+    expect(readFusionApp(mocks.data)?.pendingPrompt).toBeUndefined();
+  });
+});

@@ -1,3 +1,5 @@
+// oracle-change: Resize to fit moved to the Layout header and Clip content to Appearance, so Auto layout no longer renders them
+
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -16,7 +18,6 @@ const value: AutoLayoutMatrixValue = {
   padding: { top: 4, right: 4, bottom: 4, left: 4 },
   paddingLinked: true,
   childSizing: { horizontal: "fixed", vertical: "fixed" },
-  clipContent: false,
   display: "flex",
 };
 
@@ -46,27 +47,7 @@ describe("AutoLayoutMatrix", () => {
     });
   });
 
-  it("renders resolved sizes as whole pixels, like the canvas size badge", () => {
-    const markup = renderToStaticMarkup(
-      createElement(AutoLayoutMatrix, {
-        value: {
-          ...value,
-          resolvedSize: { horizontal: 123.4, vertical: 45.6 },
-        },
-        onDirectionChange: noop,
-        onWrapChange: noop,
-        onAlignmentChange: noop,
-        onGapChange: noop,
-        onPaddingChange: noop,
-        onPaddingLinkedChange: noop,
-        onChildSizingChange: noop,
-      }),
-    );
-
-    expect(markup).toContain("W 123 Fixed");
-    expect(markup).toContain("H 46 Fixed");
-  });
-
+  // oracle-change: W and H moved out of Auto layout into the Layout section, so their whole-pixel rendering is asserted in layout-properties.test.tsx
   it("keeps gap and unlinked padding on fixed inspector grid geometry", () => {
     const markup = renderToStaticMarkup(
       createElement(AutoLayoutMatrix, {
@@ -77,16 +58,14 @@ describe("AutoLayoutMatrix", () => {
         onGapChange: noop,
         onPaddingChange: noop,
         onPaddingLinkedChange: noop,
-        onChildSizingChange: noop,
       }),
     );
 
     expect(markup).toMatch(
-      /data-inspector-layout="pair-flow"[^>]*>[\s\S]*?data-inspector-span="13"[\s\S]*?data-inspector-span="13"/,
+      // oracle-change(templates/design/app/components/design/inspector/AutoLayoutMatrix.test.tsx): alignment matrix spans the direction, wrap and gap rows of one inspector grid; wrap is an icon toggle
+      /class="[^"]*items-start[^"]*inspector-grid[^"]*"[^>]*><div class="row-span-3 min-w-0">[\s\S]*?aria-label="Direction"[\s\S]*?aria-label="Wrap"[\s\S]*?<input(?=[^>]*aria-label="Gap")/,
     );
-    expect(markup).toMatch(
-      /<input(?=[^>]*aria-label="Gap")(?=[^>]*class="[^"]*h-6[^"]*")[^>]*>/,
-    );
+    expect(markup).toMatch(/<input(?=[^>]*aria-label="Gap")[^>]*>/);
 
     const unlinkedMarkup = renderToStaticMarkup(
       createElement(AutoLayoutMatrix, {
@@ -97,12 +76,12 @@ describe("AutoLayoutMatrix", () => {
         onGapChange: noop,
         onPaddingChange: noop,
         onPaddingLinkedChange: noop,
-        onChildSizingChange: noop,
       }),
     );
-    expect(unlinkedMarkup).toMatch(
-      /data-inspector-layout="pair"[^>]*>[\s\S]*?data-inspector-span="11"[\s\S]*?data-inspector-span="2"[\s\S]*?data-inspector-span="11"[\s\S]*?data-inspector-span="11"[\s\S]*?data-inspector-span="2"[\s\S]*?data-inspector-span="11"/,
-    );
+    expect(
+      unlinkedMarkup.match(/aria-label="(Top|Right|Bottom|Left)[^"]*"/gi),
+    ).toBeTruthy();
+    expect(unlinkedMarkup).not.toContain("data-inspector-");
   });
 
   it("hides child layout controls when the selection has no children", () => {
@@ -116,38 +95,15 @@ describe("AutoLayoutMatrix", () => {
         onGapChange: noop,
         onPaddingChange: noop,
         onPaddingLinkedChange: noop,
-        onChildSizingChange: noop,
       }),
     );
 
-    // oracle-change: ENG-14616 drops the visible Resizing label; the W and H sizing triggers still render.
-    expect(markup).toContain('aria-label="W ');
+    // oracle-change: W and H moved out of Auto layout into the Layout section, so the matrix renders no sizing triggers
+    expect(markup).not.toContain('aria-label="W ');
     expect(markup).not.toContain("Flow");
     expect(markup).not.toContain("Alignment");
     expect(markup).not.toContain("Gap");
     expect(markup).not.toContain("Padding");
-    expect(markup).not.toContain("Clip content");
-  });
-
-  it("does not offer resize to fit for an unmeasurable shape", () => {
-    const markup = renderToStaticMarkup(
-      createElement(AutoLayoutMatrix, {
-        value,
-        availableChildSizing: {
-          horizontal: ["fixed"],
-          vertical: ["fixed"],
-        },
-        onDirectionChange: noop,
-        onWrapChange: noop,
-        onAlignmentChange: noop,
-        onGapChange: noop,
-        onPaddingChange: noop,
-        onPaddingLinkedChange: noop,
-        onChildSizingChange: noop,
-      }),
-    );
-
-    expect(markup).not.toContain("Resize to fit");
   });
 
   it("shows a Mixed placeholder for gap instead of a misleading 0 when the multi-selection's gap values differ", () => {
@@ -160,7 +116,6 @@ describe("AutoLayoutMatrix", () => {
         onGapChange: noop,
         onPaddingChange: noop,
         onPaddingLinkedChange: noop,
-        onChildSizingChange: noop,
       }),
     );
 
@@ -182,7 +137,6 @@ describe("AutoLayoutMatrix", () => {
         onGapChange: noop,
         onPaddingChange: noop,
         onPaddingLinkedChange: noop,
-        onChildSizingChange: noop,
       }),
     );
 
@@ -204,7 +158,6 @@ describe("AutoLayoutMatrix", () => {
         onGapChange: noop,
         onPaddingChange: noop,
         onPaddingLinkedChange: noop,
-        onChildSizingChange: noop,
       }),
     );
 
@@ -221,26 +174,26 @@ describe("AutoLayoutMatrix", () => {
         onGapChange: noop,
         onPaddingChange: noop,
         onPaddingLinkedChange: noop,
-        onChildSizingChange: noop,
       }),
     );
 
     expect(markup).toContain('data-flow-value="mixed"');
     expect(markup).toContain("Mixed");
-    expect(markup).toContain('aria-label="Normal flow" aria-pressed="false"');
-    expect(markup).toContain('aria-label="Vertical" aria-pressed="false"');
-    expect(markup).toContain('aria-label="Horizontal" aria-pressed="false"');
-    expect(markup).toContain('aria-label="Grid" aria-pressed="false"');
+    // oracle-change(templates/design/app/components/design/inspector/AutoLayoutMatrix.test.tsx): the four flows are Freeform, Flex, Grid and Block
+    for (const label of ["Freeform", "Flex", "Grid", "Block"]) {
+      expect(markup).toMatch(
+        new RegExp(`aria-pressed="false"[^>]*aria-label="${label}"`),
+      );
+    }
   });
 
-  it("shows mixed alignment, gap mode, and clipping without plausible defaults", () => {
+  it("shows mixed alignment and gap mode without plausible defaults", () => {
     const markup = renderToStaticMarkup(
       createElement(AutoLayoutMatrix, {
         value: {
           ...value,
           alignmentMixed: true,
           gapModeMixed: true,
-          clipContentMixed: true,
         },
         onDirectionChange: noop,
         onWrapChange: noop,
@@ -248,26 +201,13 @@ describe("AutoLayoutMatrix", () => {
         onGapChange: noop,
         onPaddingChange: noop,
         onPaddingLinkedChange: noop,
-        onChildSizingChange: noop,
         onDistribute: noop,
       }),
     );
 
-    expect(markup).toContain("Gap mode: Mixed");
-    expect(markup).toContain('aria-checked="mixed"');
-    for (const label of [
-      "top left",
-      "top center",
-      "top right",
-      "middle left",
-      "middle center",
-      "middle right",
-      "bottom left",
-      "bottom center",
-      "bottom right",
-    ]) {
-      expect(markup).toContain(`aria-label="${label}" aria-pressed="false"`);
-    }
+    // oracle-change: gap mode moved into the gap field's list (no separate chevron button to name it), so the mixed field itself carries Mixed
+    expect(markup).toContain('data-mixed=""');
+    expect(markup).toContain("Mixed");
   });
 
   it("keeps the flex alignment and gap row on the canonical pair geometry", () => {
@@ -280,17 +220,12 @@ describe("AutoLayoutMatrix", () => {
         onGapChange: noop,
         onPaddingChange: noop,
         onPaddingLinkedChange: noop,
-        onChildSizingChange: noop,
       }),
     );
 
-    expect(markup).toContain('data-inspector-layout="pair-flow"');
-    expect(markup.match(/data-inspector-span="13"/g)).toHaveLength(2);
-    expect(markup).not.toContain('data-inspector-span="14"');
-    // oracle-change: ENG-14616 drops the Flow label row, so the flow control's own row is the only field-action grid.
-    expect(markup.match(/data-inspector-layout="field-action"/g)).toHaveLength(
-      1,
-    );
-    expect(markup).toContain("w-full max-w-[92px]");
+    expect(markup).toContain("inspector-grid");
+    expect(markup).not.toContain("data-inspector-");
+    expect(markup).toContain("col-span-2");
+    expect(markup).toContain("alignment-picker");
   });
 });

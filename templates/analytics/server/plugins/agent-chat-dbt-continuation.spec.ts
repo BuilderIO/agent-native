@@ -1,3 +1,4 @@
+import type * as CoreServer from "@agent-native/core/server";
 import type { AgentLoopFinalResponseGuardContext } from "@agent-native/core/server";
 import { describe, expect, it, vi } from "vitest";
 
@@ -6,25 +7,34 @@ vi.mock("../lib/sigma-setup-secret-sweep.js", () => ({}));
 vi.mock("@agent-native/core/org", () => ({
   getOrgContext: vi.fn(async () => ({ orgId: null })),
 }));
-vi.mock("@agent-native/core/server", () => ({
+vi.mock("@agent-native/core/server", async (importOriginal) => ({
+  lazyActionModule: (await importOriginal<typeof CoreServer>())
+    .lazyActionModule,
+  loadActionsFromStaticRegistry: (await importOriginal<typeof CoreServer>())
+    .loadActionsFromStaticRegistry,
   buildDeepLink: vi.fn(),
   createAgentChatPlugin: vi.fn(() => () => undefined),
   getRequestContext: vi.fn(() => ({})),
   getRequestOrgId: vi.fn(() => null),
   getRequestRunContext: vi.fn(() => null),
   getRequestUserEmail: vi.fn(() => null),
-  loadActionsFromStaticRegistry: vi.fn(() => ({})),
 }));
-vi.mock("../../.generated/actions-registry.js", () => ({
-  default: {
-    "query-dbt-semantic-metric": {
-      readOnly: true,
-      grounding: true,
-      tool: { description: "Query a dbt metric", parameters: {} },
-      run: vi.fn(),
+vi.mock("../../.generated/actions-registry.js", async () => {
+  const { lazyActionModule } = await import("@agent-native/core/server");
+  return {
+    default: {
+      "query-dbt-semantic-metric": lazyActionModule(
+        "query-dbt-semantic-metric",
+        {
+          readOnly: true,
+          grounding: true,
+          tool: { description: "Query a dbt metric", parameters: {} },
+        },
+        () => Promise.reject(new Error("not loaded in this test")),
+      ),
     },
-  },
-}));
+  };
+});
 vi.mock("../lib/analytics-agent-context", () => ({
   retrieveAnalyticsPromptReferences: vi.fn(),
   summarizeAnalyticsRun: vi.fn(() => ({})),

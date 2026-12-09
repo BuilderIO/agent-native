@@ -38,7 +38,7 @@ import {
   organizationResourceOwner,
   resourceGetByPath,
   resourceListAllOwners,
-  resourcePut,
+  resourcePutIfCurrent,
   SHARED_OWNER,
   type Resource,
 } from "../resources/store.js";
@@ -374,6 +374,7 @@ export async function setAutomationEnabledForOwner(
   const fields: JobFrontmatterPatch = { enabled: input.enabled };
   if (
     input.enabled &&
+    meta.lastStatus !== "running" &&
     (meta.pausedReason || meta.lastErrorCode || meta.consecutiveFailures)
   ) {
     // Enabling lifts a framework pause and starts a clean failure streak.
@@ -394,13 +395,25 @@ export async function setAutomationEnabledForOwner(
   }
 
   const updatedContent = patchJobFrontmatterFields(resource.content, fields);
-  await resourcePut(resource.owner, resource.path, updatedContent);
+  const updated = await resourcePutIfCurrent({
+    owner: resource.owner,
+    path: resource.path,
+    content: updatedContent,
+    expectedId: resource.id,
+    expectedUpdatedAt: resource.updatedAt,
+    expectedContent: resource.content,
+  });
+  if (!updated) {
+    throw Object.assign(
+      new Error("The automation changed. Refresh it and try again."),
+      {
+        statusCode: 409,
+      },
+    );
+  }
   await refreshEventSubscriptions();
 
-  return resourceToAutomationItem(event, userEmail, {
-    ...resource,
-    content: updatedContent,
-  });
+  return resourceToAutomationItem(event, userEmail, updated);
 }
 
 function routeError(event: H3Event, err: unknown, fallback: string) {

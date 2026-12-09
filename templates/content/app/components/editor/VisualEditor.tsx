@@ -162,6 +162,7 @@ import { flushBeforeSave } from "./collab-flush-before-save";
 import { ColumnResizeControls } from "./ColumnResizeControls";
 import {
   buildDocText,
+  captureAnchor,
   resolveAnchor,
   resolveAnchorPoint,
   type CommentTextAnchor,
@@ -186,6 +187,8 @@ import { reportEditorMerge } from "./editor-merge-telemetry";
 import { observeEditorMount } from "./editor-mount-telemetry";
 import {
   EDITOR_NON_EDIT_META,
+  currentEditorUndoMarker,
+  editorUndoMarker,
   isActiveSlashCommandDraft,
   runPersistableHistoryCommand,
 } from "./editor-transaction-meta";
@@ -2082,6 +2085,7 @@ interface VisualEditorProps {
     controller: VisualEditorHistoryController | null,
   ) => void;
   onHistoryStateChange?: (state: VisualEditorHistoryState) => void;
+  onUndoBeforeHistory?: () => boolean;
   onSelectionControllerChange?: (
     controller: VisualEditorSelectionController | null,
   ) => void;
@@ -2112,6 +2116,8 @@ export interface VisualEditorHistoryState {
 export interface VisualEditorHistoryController {
   undo: () => boolean;
   redo: () => boolean;
+  undoMarker: () => unknown;
+  currentUndoMarker: () => unknown;
   replaceWithAuthoritativeContent: (snapshot: {
     content: string;
     contentUpdatedAt: string;
@@ -2136,6 +2142,52 @@ export interface VisualEditorSelectionController {
   preserveSelection: (snapshot: VisualEditorSelectionSnapshot) => boolean;
   releaseSelectionPreservation: () => void;
   restoreSelection: (snapshot: VisualEditorSelectionSnapshot) => boolean;
+  captureTextSelection: () => VisualEditorTextSelection | null;
+  focus: (at?: VisualEditorTextSelection | null) => boolean;
+}
+
+export interface VisualEditorTextSelection {
+  anchor: { prefix: string; suffix: string; startOffset: number };
+  head: { prefix: string; suffix: string; startOffset: number };
+}
+
+type VisualEditorTextPoint = VisualEditorTextSelection["anchor"];
+
+function captureVisualEditorTextSelection(
+  doc: ProseMirrorNode,
+  selection: Selection,
+): VisualEditorTextSelection | null {
+  if (!(selection instanceof TextSelection)) return null;
+  const point = (position: number): VisualEditorTextPoint => {
+    const { prefix, suffix, startOffset } = captureAnchor(
+      doc,
+      position,
+      position,
+    );
+    return { prefix, suffix, startOffset };
+  };
+  return { anchor: point(selection.anchor), head: point(selection.head) };
+}
+
+function resolveVisualEditorTextPoint(
+  doc: ProseMirrorNode,
+  point: VisualEditorTextPoint,
+) {
+  return (
+    resolveAnchorPoint(doc, point) ??
+    resolveAnchorPoint(doc, { ...point, suffix: "" }) ??
+    resolveAnchorPoint(doc, { ...point, prefix: "" })
+  );
+}
+
+function resolveVisualEditorTextSelection(
+  doc: ProseMirrorNode,
+  kept: VisualEditorTextSelection,
+): TextSelection | null {
+  const anchor = resolveVisualEditorTextPoint(doc, kept.anchor);
+  const head = resolveVisualEditorTextPoint(doc, kept.head);
+  if (anchor == null || head == null) return null;
+  return TextSelection.create(doc, anchor, head);
 }
 
 const visualEditorDocJsonCache = new WeakMap<ProseMirrorNode, string>();
@@ -4056,6 +4108,7 @@ export function VisualEditor({
   notionPageId,
   onHistoryControllerChange,
   onHistoryStateChange,
+  onUndoBeforeHistory,
   onSelectionControllerChange,
   onPersistenceControllerChange,
   onSuggestionPlacementsChange,
@@ -4246,6 +4299,8 @@ export function VisualEditor({
   );
   const onHistoryStateChangeRef = useRef(onHistoryStateChange);
   onHistoryStateChangeRef.current = onHistoryStateChange;
+  const onUndoBeforeHistoryRef = useRef(onUndoBeforeHistory);
+  onUndoBeforeHistoryRef.current = onUndoBeforeHistory;
   const historyStateNotificationRef = useRef<VisualEditorHistoryState | null>(
     null,
   );
@@ -5011,12 +5066,21 @@ export function VisualEditor({
       },
       handleDOMEvents: {
         beforeinput(view, event) {
-          if (
-            (event.inputType === "historyUndo" ||
-              event.inputType === "historyRedo") &&
-            suggestionDecisionHoldsHistory(view.state)
-          ) {
+          const historyInput =
+            event.inputType === "historyUndo" ||
+            event.inputType === "historyRedo";
+          if (historyInput && suggestionDecisionHoldsHistory(view.state)) {
             event.preventDefault();
+            return true;
+          }
+          if (historyInput && view.editable && historyEditorRef.current) {
+            event.preventDefault();
+            const undo = event.inputType === "historyUndo";
+            if (undo && onUndoBeforeHistoryRef.current?.()) return true;
+            runPersistableHistoryCommand(
+              historyEditorRef.current,
+              undo ? "undo" : "redo",
+            );
             return true;
           }
           if (view.editable) markUserEditIntent();
@@ -5042,6 +5106,8 @@ export function VisualEditor({
             historyEditorRef.current
           ) {
             event.preventDefault();
+            if (!event.shiftKey && onUndoBeforeHistoryRef.current?.())
+              return true;
             runPersistableHistoryCommand(
               historyEditorRef.current,
               event.shiftKey ? "redo" : "undo",
@@ -5424,8 +5490,12 @@ export function VisualEditor({
       return;
     }
     onHistoryControllerChange?.({
-      undo: () => runPersistableHistoryCommand(editor, "undo"),
+      undo: () =>
+        onUndoBeforeHistoryRef.current?.() ||
+        runPersistableHistoryCommand(editor, "undo"),
       redo: () => runPersistableHistoryCommand(editor, "redo"),
+      undoMarker: () => editorUndoMarker(editor),
+      currentUndoMarker: () => currentEditorUndoMarker(editor),
       replaceWithAuthoritativeContent: (snapshot) => {
         const parsed = parseNfmForCollabReconcile(editor, snapshot.content);
         if (!parsed) return false;
@@ -5583,6 +5653,22 @@ export function VisualEditor({
         editor.view.focus();
         lastFocusedSelectionRef.current = snapshot;
         return true;
+      },
+      captureTextSelection: () => {
+        if (editor.isDestroyed || !editor.isFocused) return null;
+        return captureVisualEditorTextSelection(
+          editor.state.doc,
+          editor.state.selection,
+        );
+      },
+      focus: (at) => {
+        if (editor.isDestroyed || !editor.isEditable) return false;
+        const selection =
+          at && resolveVisualEditorTextSelection(editor.state.doc, at);
+        if (selection)
+          editor.view.dispatch(editor.state.tr.setSelection(selection));
+        editor.view.focus();
+        return editor.isFocused;
       },
     });
     return () => {

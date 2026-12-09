@@ -7481,6 +7481,9 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           });
           const titleRequestContext = {
             userEmail: ownerEmail,
+            ...(titleOwnerContext.authUserId
+              ? { authUserId: titleOwnerContext.authUserId }
+              : {}),
             ...orgScope,
             requestOrigin: getForwardedRequestOrigin(event),
             isLoopbackRequest: isLoopbackRequest(event),

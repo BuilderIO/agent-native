@@ -47,7 +47,7 @@ export const Playground: Story = {};
 /** Common ratios at one width. */
 export const Ratios: Story = {
   render: () => (
-    <div className="flex flex-col gap-4">
+    <div className="grid grid-cols-2 gap-4">
       {[
         { label: "1", ratio: 1 },
         { label: "4 / 3", ratio: 4 / 3 },

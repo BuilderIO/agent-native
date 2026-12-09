@@ -24,9 +24,6 @@ beforeEach(() => {
 afterEach(() => {
   act(() => root.unmount());
   container.remove();
-  document.body
-    .querySelectorAll("[data-radix-popper-content-wrapper]")
-    .forEach((element) => element.remove());
   vi.unstubAllGlobals();
 });
 

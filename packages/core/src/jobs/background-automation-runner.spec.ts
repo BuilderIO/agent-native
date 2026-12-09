@@ -10,6 +10,7 @@ import {
 
 import { createTestPglite } from "../a2a/test-pglite.js";
 import type { AgentEngine, EngineEvent } from "../agent/engine/types.js";
+import { PRIVATE_WRITE_TOOL_OUTCOME_UNKNOWN_MESSAGE } from "../agent/run-errors.js";
 import { auditAttribution } from "../audit/attribution.js";
 import {
   applyAutomationFailure,
@@ -2977,11 +2978,11 @@ describe("runBackgroundAutomation — thread transcript", () => {
           expect.arrayContaining([
             expect.objectContaining({
               type: "text",
-              text: expect.stringMatching(
-                unknownWrite
-                  ? /Still working\.[\s\S]*An action may already have applied/
-                  : /Still working\.[\s\S]*timed out after 2 minutes/,
-              ),
+              text: unknownWrite
+                ? `Still working.\n\nError: The agent run was stopped before it finished.\n\nError: ${PRIVATE_WRITE_TOOL_OUTCOME_UNKNOWN_MESSAGE}`
+                : expect.stringMatching(
+                    /Still working\.[\s\S]*timed out after 2 minutes/,
+                  ),
             }),
           ]),
         );

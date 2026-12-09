@@ -6,9 +6,12 @@ import { eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+
+const EDITOR_PROPERTY = /^--(?:an|agent-native)-/;
 import "../server/db/index.js";
 import {
   groupDesignTokens,
+  orderDesignTokens,
   guessTokenType,
   readTokenTypes,
   type DesignToken,
@@ -110,6 +113,7 @@ export default defineAction({
       };
       extractCssVars(state, file.content);
       for (const [k, v] of Object.entries(state.cssCustomProperties)) {
+        if (EDITOR_PROPERTY.test(k)) continue;
         setRawToken(k, v, file.filename, { accumulate: true });
       }
     }
@@ -180,11 +184,14 @@ export default defineAction({
       });
     }
 
+    const ordered = Array.isArray(designData.tokenOrder)
+      ? orderDesignTokens(tokens, designData.tokenOrder)
+      : tokens;
     return {
       designId,
       tokenCount: tokens.length,
-      groups: groupDesignTokens(tokens),
-      tokens,
+      groups: groupDesignTokens(ordered),
+      tokens: ordered,
     };
   },
 });

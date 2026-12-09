@@ -2183,28 +2183,12 @@ const messages = {
     runFromSource: "自行建置",
     runFromSourceBody:
       "透過命令列建立一個 Agent-Native 應用程式，並在 macOS、Windows 或 Linux 上本機執行。",
+    comingSoon: "即將推出",
     platforms: {
       mac: {
         primary: "下載 Apple Silicon 版本",
-        alternative: "Intel Mac 版本",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "下載 Windows 版本",
-        alternative: "ARM64",
-        gridPrimary: "x64 安裝程式",
-        gridAlternative: "Arm64 安裝程式",
-        note: "Windows 10 或更高版本。",
-      },
-      linux: {
-        primary: "下載 Linux 封存包",
-        appImage: "下載 AppImage",
-        deb: "下載 .deb",
-        gridPrimary: "x86_64",
-        gridAppImage: "通用",
-        gridDeb: "Debian / Ubuntu",
-        note: "封存包無需 FUSE 即可使用。某些發行版上的 AppImage 可能需要 FUSE 2。",
       },
     },
   },

@@ -7,6 +7,7 @@ import {
   getCurrentTurnRunEventsForThread,
   getRunById,
   getRunTurnRef,
+  hasUnsettledNonReplayableExecutionStep,
   reapIfStale,
   STALE_RUN_RECOVERY_MAX_SUCCESSORS_PER_TURN,
   type CurrentTurnRunEvent,
@@ -309,7 +310,13 @@ export async function inspectAutomationRecovery(
       .map(({ event }) => event),
   );
   const unknownWrite = findUnknownAutomationWrite(events);
-  if (unknownWrite && (run.status !== "completed" || failure)) {
+  const unsettledWrite = await withAutomationRecoveryStorage(() =>
+    hasUnsettledNonReplayableExecutionStep(ref.threadId, ref.turnId),
+  );
+  if (
+    unsettledWrite ||
+    (unknownWrite && (run.status !== "completed" || failure))
+  ) {
     const deliveryNote = deliveryNoteForEvents(events);
     return {
       state: "settle",
@@ -319,7 +326,7 @@ export async function inspectAutomationRecovery(
         automationOutcomeMessagesForLocale("en-US").outcomeUnknown,
         deliveryNote,
       ),
-      errorCode: automationWorkFailureCode(unknownWrite),
+      errorCode: "write_tool_outcome_unknown",
       deliveryNote,
     };
   }

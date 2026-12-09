@@ -10,8 +10,7 @@ import {
 } from "react";
 import type { ThemedToken } from "shiki/core";
 
-import { writeClipboardText } from "../../../agentkit.js";
-import { IconButton } from "../../../design-system/index.js";
+import { IconButton, writeClipboardText } from "../../../agentkit.js";
 import {
   CODE_THEMES,
   loadCodeHighlighter,
@@ -126,8 +125,6 @@ export function CodeBlockCopyButton({
             <IconCopy aria-hidden="true" size={16} />
           )
         }
-        size="compact"
-        className="size-6 rounded-[var(--agentkit-code-action-radius,var(--agentkit-radius-xs))]"
         onPress={() => void copy()}
       />
       {/* A changed name on the focused button is not reliably read. */}

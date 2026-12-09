@@ -540,6 +540,14 @@ view only when the user asked to focus one specific screen.
 
 Interact's Capture to the canvas saves the running page of an HTML screen as a new screen beside it through `capture-screen-to-canvas`, which needs the live page's `html` from that preview and fails with `capture_needs_live_page` without it; a running app or URL page cannot be captured.
 
+## Pages
+
+A design has one or more pages. A page is its own infinite canvas: it holds its own frames (screens) and its own canvas objects (shapes, text, paths), and nothing drawn on one page appears on another. `list-design-pages` returns each page with its frame ids. `create-design-page` adds an empty page and creates no screen; add frames to it afterwards with `create-file` and its `pageId`.
+
+Pass `pageId` to put work on a specific page: `create-file`, `view-screen`, `navigate`, `add-localhost-screens`, `open-visual-edit`, `create-journey-canvas` and `add-session-replay-screenshots-to-board` all take it, and omitting it means the first page. `capture-screen-to-canvas` puts the capture on the page of the frame it came from. Take the page from `view-screen` when the user is already on one, instead of assuming the first.
+
+`move-file-to-page` moves a frame between pages. `delete-design-page` refuses a page that still holds frames (`page_not_empty`), so delete or move them first; a page's own board is removed with it. `rename-design-page` and `reorder-design-pages` change the name and order. Each page keeps its canvas objects in a board file named `__board__-<pageId>.html` (the first page keeps `__board__.html`); never create, edit or delete a board file by hand.
+
 ## HTML Structure Requirements
 
 ### The save gate rejects malformed markup

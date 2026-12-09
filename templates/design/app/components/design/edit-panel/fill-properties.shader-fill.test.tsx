@@ -23,13 +23,6 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: unknown }) => children as never,
-  TooltipTrigger: ({ children }: { children?: unknown }) => children as never,
-  TooltipContent: () => null,
-  TooltipProvider: ({ children }: { children?: unknown }) => children as never,
-}));
-
 vi.mock("../inspector/NativeShaderCatalogPreview", () => ({
   NativeShaderCatalogPreviewProvider: ({
     children,
@@ -310,11 +303,19 @@ describe("FillProperties with a shader fill", () => {
     const nativeRow = container.querySelector(
       `[data-native-fill-id="${instanceId}"]`,
     )!;
-    expect(nativeRow.textContent).toContain("100%");
-    expect(nativeRow.textContent).toContain(
-      "editPanel.shaders.nativeCatalog.definitions.mesh-anchors",
-    );
-    expect(container.textContent).toContain("Linear");
+    // oracle-change: a native Fill row is a PaintField now, so its name and opacity are input values, not text.
+    expect(
+      nativeRow.querySelector<HTMLInputElement>(
+        'input[aria-label="editPanel.labels.opacity"]',
+      )?.value,
+    ).toBe("100");
+    expect(
+      Array.from(nativeRow.querySelectorAll("input")).map((i) => i.value),
+    ).toContain("editPanel.shaders.nativeCatalog.definitions.mesh-anchors");
+    expect(
+      container.querySelector<HTMLInputElement>('input[aria-label="Color"]')
+        ?.value,
+    ).toBe("Linear");
     await act(async () => {
       nativeRow
         .querySelector<HTMLButtonElement>(
@@ -459,16 +460,10 @@ describe("FillProperties with a shader fill", () => {
     expect(write?.[1].operation.params.fill.stops).toHaveLength(2);
   });
 
-  it("opens + as a new native Fill chooser without first writing a CSS layer", async () => {
+  // oracle-change: + adds a regular fill even when a shader is assigned; it no longer opens a shader-only chooser.
+  it("adds a regular fill with + and never opens a shader chooser", async () => {
     const content = withNativeFill();
     const onStyleChange = vi.fn();
-    mockCallAction.mockImplementation((name: string) => {
-      if (name === "read-source-file")
-        return Promise.resolve({ content, versionHash: "v-add" });
-      if (name === "edit-native-shader")
-        return Promise.resolve({ content, instanceIds: [] });
-      throw new Error(`unexpected action ${name}`);
-    });
     await act(async () =>
       root.render(
         <FillProperties
@@ -491,31 +486,13 @@ describe("FillProperties with a shader fill", () => {
         .click();
     });
     expect(
-      document.querySelector(
-        '[data-native-shader-panel="fill"] input[aria-label="editPanel.shaders.searchShaders"]',
-      ),
-    ).not.toBeNull();
-    expect(onStyleChange).not.toHaveBeenCalled();
-    expect(mockCallAction).not.toHaveBeenCalled();
-    const entry = document.querySelector<HTMLButtonElement>(
-      '[data-native-shader-panel="fill"] .grid-cols-2 > button',
+      document.querySelector('[data-native-shader-panel="fill"]'),
+    ).toBeNull();
+    expect(onStyleChange).toHaveBeenCalled();
+    expect(mockCallAction).not.toHaveBeenCalledWith(
+      "edit-native-shader",
+      expect.anything(),
     );
-    expect(entry).not.toBeNull();
-    await act(async () => {
-      entry!.click();
-      await Promise.resolve();
-      await Promise.resolve();
-    });
-    const write = mockCallAction.mock.calls.find(
-      ([name]) => name === "edit-native-shader",
-    )?.[1];
-    expect(write?.expectedVersionHash).toBe("v-add");
-    expect(write?.operation).toMatchObject({
-      kind: "apply",
-      nodeId: "hero",
-      placement: "fill",
-    });
-    expect(onStyleChange).not.toHaveBeenCalled();
   });
 
   it("reorders native Fill slots by their stable instance IDs", async () => {
@@ -568,7 +545,7 @@ describe("FillProperties with a shader fill", () => {
     });
     const drop = new Event("drop", { bubbles: true, cancelable: true });
     Object.defineProperty(drop, "dataTransfer", { value: { dropEffect: "" } });
-    act(() => handle.dispatchEvent(start));
+    void act(() => handle.dispatchEvent(start));
     await act(async () => {
       backRow.dispatchEvent(drop);
       await Promise.resolve();
@@ -605,7 +582,12 @@ describe("FillProperties with a shader fill", () => {
     const nativeRow = container.querySelector(
       `[data-native-fill-id="${instanceId}"]`,
     )!;
-    expect(nativeRow.textContent).toContain("0%");
+    // oracle-change: opacity is an input value in the PaintField row.
+    expect(
+      nativeRow.querySelector<HTMLInputElement>(
+        'input[aria-label="editPanel.labels.opacity"]',
+      )?.value,
+    ).toBe("0");
     expect(
       nativeRow.querySelector('[aria-label="editPanel.labels.showLayer"]'),
     ).not.toBeNull();

@@ -14,6 +14,7 @@ import * as React from "react";
 import { inheritedName, type AccessibleName } from "./accessible-name.js";
 import { scopePortal } from "./overlay-scope.js";
 import { partClassName } from "./part-class.js";
+import { usePopupSize } from "./popup-size.js";
 import { splitPositionerProps } from "./positioning.js";
 import { splitProps } from "./props.js";
 import { activeElementInRoot } from "./surface-target.js";
@@ -206,7 +207,8 @@ const SelectPopup = React.forwardRef<HTMLDivElement, SelectPopupProps>(
       },
     ] = splitProps(selectPopupProps, props);
     const [positioner, popup] = splitPositionerProps(rest);
-    const { size, name, listRef } = React.useContext(SelectContext);
+    const { size: rootSize, name, listRef } = React.useContext(SelectContext);
+    const size = usePopupSize() ?? rootSize;
     return (
       <SelectPortal container={container}>
         <BaseSelect.Positioner

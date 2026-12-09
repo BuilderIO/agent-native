@@ -16,12 +16,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { isCanvasOverlayInteractionTarget } from "@/components/design/canvas-interactions/review-overlay-interaction";
 import { stubFaithfulWheelEvent } from "@/components/design/canvas-interactions/test-wheel-event";
 import { useReviewFocusRequest } from "@/hooks/use-review-focus-request";
+import { FramePinSourcesContext } from "@/lib/frame-pin-sources";
 import { ReviewAgentProvider } from "@/lib/review-agent/review-agent-context";
 import {
   makeReviewAgentRequest,
   REVIEW_AGENT_TEST_NOW,
 } from "@/lib/review-agent/test-review-agent-request";
 import type { ReviewAgentController } from "@/lib/review-agent/use-review-agent-requests";
+import { ReviewCommentEventContext } from "@/lib/review-comment-events";
 
 const mocks = vi.hoisted(() => ({
   createMutate: vi.fn(),
@@ -31,6 +33,7 @@ const mocks = vi.hoisted(() => ({
   unreadMutate: vi.fn(),
   updateMutate: vi.fn(),
   deleteMutate: vi.fn(),
+  appRuns: { runs: [{ id: "run-9", finishedAt: "2026-12-02T10:00:00Z" }] },
   callAction: vi.fn().mockResolvedValue({ cancelled: true }),
   setClientAppState: vi.fn().mockResolvedValue(undefined),
   sendToAgent: vi.fn().mockResolvedValue({ delivered: true }),
@@ -94,6 +97,10 @@ const comment: ReviewComment = vi.hoisted(
 );
 
 let reviewComments: ReviewComment[] = [comment];
+const filteredByTarget = new Map<
+  string | null,
+  { source: ReviewComment[]; result: object }
+>();
 
 // The composer's ProseMirror root exposes its tiptap editor on the DOM node.
 interface Editor {
@@ -121,6 +128,13 @@ function makeReply(overrides: Partial<ReviewComment> = {}): ReviewComment {
 vi.mock("@agent-native/core/client/hooks", () => ({
   callAction: mocks.callAction,
   setClientAppState: mocks.setClientAppState,
+  useActionQuery: (
+    _name: string,
+    _params: unknown,
+    options?: { enabled?: boolean },
+  ) => ({
+    data: options?.enabled ? mocks.appRuns : undefined,
+  }),
   useAvatarUrl: () => null,
   useSession: () => ({ session: mocks.session }),
 }));
@@ -133,9 +147,14 @@ vi.mock("@agent-native/core/client/write-failure", () => ({
   reportWriteFailure: mocks.reportWriteFailure,
 }));
 
-vi.mock("sonner", () => ({
-  toast: { error: mocks.toastError, success: mocks.toastSuccess },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: { error: mocks.toastError, success: mocks.toastSuccess },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 vi.mock("@agent-native/core/client/org", () => ({
   useOrg: () => ({ data: { orgId: "org-1" } }),
@@ -206,9 +225,21 @@ vi.mock("@agent-native/core/client/review", async () => {
       mutate: mocks.updateMutate,
       isPending: false,
     }),
-    useReviewComments: () => ({
-      data: { comments: reviewComments, discussion: mocks.discussion },
-    }),
+    useReviewComments: (query: { targetId?: string | null }) => {
+      const key = query.targetId ?? null;
+      const cached = filteredByTarget.get(key);
+      if (cached?.source === reviewComments) return cached.result;
+      const result = {
+        data: {
+          comments: reviewComments.filter(
+            (item) => key === null || item.targetId === key,
+          ),
+          discussion: mocks.discussion,
+        },
+      };
+      filteredByTarget.set(key, { source: reviewComments, result });
+      return result;
+    },
   };
 });
 
@@ -634,12 +665,15 @@ describe("ReviewCanvasPins persisted thread popover", () => {
     expect(pin).not.toBeNull();
     await act(async () => pin?.click());
 
-    expect(document.body.textContent).toContain("Keep this popover open");
+    const cardOpen = () =>
+      document.querySelector('button[aria-label="review.closeThread"]') !==
+      null;
+    expect(cardOpen()).toBe(true);
 
     await act(async () => {
       window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     });
-    expect(document.body.textContent).not.toContain("Keep this popover open");
+    expect(cardOpen()).toBe(false);
   });
 
   it("opens the thread card with the reply box collapsed until it is focused", async () => {
@@ -817,7 +851,15 @@ describe("ReviewCanvasPins persisted thread popover", () => {
           );
       });
     };
-    const openThreadMenu = () => openMenuFrom("review.moreActions");
+    const openThreadMenu = async () => {
+      await act(async () => {
+        document
+          .querySelector<HTMLButtonElement>(
+            'button[aria-label="review.moreActions"]',
+          )
+          ?.click();
+      });
+    };
     // Dispatched outside act(): act holds passive effects until it exits, which
     // hides a listener being re-subscribed between the capture and bubble
     // phases of the one keydown.
@@ -837,7 +879,8 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       await act(async () => {});
     };
     const cardOpen = () =>
-      document.body.textContent?.includes("Keep this popover open") ?? false;
+      document.querySelector('button[aria-label="review.closeThread"]') !==
+      null;
     const placeDraft = async () => {
       await act(async () => {
         document
@@ -907,7 +950,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       await openThreadMenu();
       await act(async () => {
         Array.from(document.querySelectorAll<HTMLElement>('[role="menuitem"]'))
-          .find((item) => item.textContent?.trim() === "review.deleteThread")
+          .find((item) => item.textContent.trim() === "review.deleteThread…")
           ?.click();
       });
       expect(document.querySelector('[role="alertdialog"]')).not.toBeNull();
@@ -985,13 +1028,11 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         .querySelector<HTMLButtonElement>(
           'button[aria-label="review.moreActions"]',
         )
-        ?.dispatchEvent(
-          new PointerEvent("pointerdown", { bubbles: true, button: 0 }),
-        );
+        ?.click();
     });
     const deleteItem = Array.from(
       document.querySelectorAll<HTMLElement>('[role="menuitem"]'),
-    ).find((item) => item.textContent?.trim() === "review.deleteThread");
+    ).find((item) => item.textContent.trim() === "review.deleteThread…");
     await act(async () => deleteItem?.click());
 
     const dialog = document.querySelector('[role="alertdialog"]');
@@ -1303,6 +1344,134 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       });
       expect(left()).toBe(before + x);
     }
+  });
+
+  describe("comment placement", () => {
+    async function openPlane(onClose = vi.fn()) {
+      await act(async () => {
+        root.render(
+          <ReviewCanvasPins
+            active
+            onClose={onClose}
+            canvasSelector=".review-test-canvas"
+            resourceType="design"
+            resourceId="design-1"
+            targetId="screen-1"
+            canPost
+            canResolve
+          />,
+        );
+      });
+      const plane = document.querySelector<HTMLElement>(
+        "[data-review-click-plane]",
+      );
+      if (!plane) throw new Error("Missing comment placement plane");
+      return plane;
+    }
+
+    it("moves the keyboard target and submits at that point through native activation", async () => {
+      const plane = await openPlane();
+      expect(plane.tagName).toBe("BUTTON");
+      expect(plane.getAttribute("aria-label")).toBe("designEditor.pinComment");
+      await act(async () => plane.focus());
+      await act(async () => {
+        plane.dispatchEvent(
+          new KeyboardEvent("keydown", {
+            key: "ArrowRight",
+            bubbles: true,
+            shiftKey: true,
+          }),
+        );
+        plane.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }),
+        );
+      });
+      await act(async () => plane.click());
+      await act(async () =>
+        document
+          .querySelector<HTMLButtonElement>("[data-review-test-type]")
+          ?.click(),
+      );
+      await act(async () =>
+        document
+          .querySelector<HTMLButtonElement>("[data-review-test-submit]")
+          ?.click(),
+      );
+      expect(mocks.createMutate.mock.calls[0]?.[0].anchor.point).toEqual({
+        xPct: 60,
+        yPct: 49,
+      });
+    });
+
+    it("restores keyboard placement, then returns to the invoking tool on Escape", async () => {
+      mocks.useRealComposer = true;
+      const tool = document.createElement("button");
+      container.before(tool);
+      try {
+        tool.focus();
+        const onClose = vi.fn();
+        const plane = await openPlane(onClose);
+        await act(async () => plane.focus());
+        await act(async () => plane.click());
+        await vi.waitFor(() =>
+          expect(
+            document
+              .querySelector('[data-review-popover] [role="textbox"]')
+              ?.contains(document.activeElement),
+          ).toBe(true),
+        );
+        const escape = async () =>
+          act(async () => {
+            document.activeElement?.dispatchEvent(
+              new KeyboardEvent("keydown", {
+                key: "Escape",
+                bubbles: true,
+                cancelable: true,
+              }),
+            );
+          });
+        await escape();
+        expect(document.activeElement).toBe(plane);
+        expect(onClose).not.toHaveBeenCalled();
+        await escape();
+        expect(onClose).toHaveBeenCalledOnce();
+        expect(document.activeElement).toBe(tool);
+      } finally {
+        tool.remove();
+      }
+    });
+
+    it("discards a cancelled touch drag and accepts the next tap", async () => {
+      const plane = await openPlane();
+      const touch = async (type: string, x: number, pointerId = 1) =>
+        act(async () => {
+          plane.dispatchEvent(
+            new PointerEvent(type, {
+              bubbles: true,
+              pointerType: "touch",
+              pointerId,
+              button: 0,
+              clientX: x,
+              clientY: x,
+            }),
+          );
+        });
+      await touch("pointerdown", 100);
+      await touch("pointermove", 200);
+      expect(
+        document.querySelector("[data-review-region-preview]"),
+      ).not.toBeNull();
+      await touch("pointerup", 300, 2);
+      expect(document.querySelector("[data-review-thread-card]")).toBeNull();
+      await touch("pointercancel", 200);
+      expect(document.querySelector("[data-review-region-preview]")).toBeNull();
+      expect(document.querySelector("[data-review-thread-card]")).toBeNull();
+      await touch("pointerdown", 200);
+      await touch("pointerup", 200);
+      expect(
+        document.querySelectorAll("[data-review-thread-card]"),
+      ).toHaveLength(1);
+    });
   });
 
   it("supports a board-scoped region comment from a drag gesture", async () => {
@@ -2271,16 +2440,13 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       expect(pin()?.textContent).toBe("");
     });
 
-    it("rings the pin of the open thread in the pin ring token, offset from the pin", async () => {
+    it("marks the pin of the open thread selected", async () => {
       await renderPinsOnly();
-      expect(pin()?.className).not.toContain(
-        "ring-[hsl(var(--review-pin-ring))]",
-      );
+      expect(pin()?.hasAttribute("data-selected")).toBe(false);
 
       await act(async () => pin()?.click());
 
-      expect(pin()?.className).toContain("ring-[hsl(var(--review-pin-ring))]");
-      expect(pin()?.className).toContain("ring-offset-2");
+      expect(pin()?.hasAttribute("data-selected")).toBe(true);
     });
 
     it("names the pin by its authors, comment count and state", async () => {
@@ -2298,9 +2464,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       expect(pin()?.getAttribute("aria-label")).toBe(
         "Thread by Sam, Alex, and 2 others, 4 comments, unread",
       );
-      expect(
-        pin()?.querySelector("[data-review-pin-unread-dot]"),
-      ).not.toBeNull();
+      expect(pin()?.hasAttribute("data-unread")).toBe(true);
     });
 
     it("names one other author in the singular", async () => {
@@ -2548,13 +2712,6 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       'button[aria-label="review.moreActions"]',
     );
     await act(async () => {
-      moreActions?.dispatchEvent(
-        new PointerEvent("pointerdown", {
-          bubbles: true,
-          button: 0,
-          pointerType: "mouse",
-        }),
-      );
       moreActions?.click();
     });
     const copyLink = Array.from(
@@ -2608,18 +2765,11 @@ describe("ReviewCanvasPins persisted thread popover", () => {
     );
     expect(moreActions).not.toBeNull();
     await act(async () => {
-      moreActions?.dispatchEvent(
-        new PointerEvent("pointerdown", {
-          bubbles: true,
-          button: 0,
-          pointerType: "mouse",
-        }),
-      );
       moreActions?.click();
     });
     const deleteAction = Array.from(
       document.querySelectorAll<HTMLElement>('[role="menuitem"]'),
-    ).find((item) => item.textContent?.includes("review.deleteThread"));
+    ).find((item) => item.textContent.includes("review.deleteThread…"));
     expect(deleteAction).not.toBeUndefined();
     await act(async () => deleteAction?.click());
 
@@ -3099,13 +3249,241 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       expect.objectContaining({
         commentId: "comment-1",
         anchor: expect.objectContaining({
-          selector: "body > main > section:nth-of-type(2)",
           point: { xPct: 58.75, yPct: 25 },
-          relativePoint: { xPct: 70, yPct: 62.5 },
         }),
       }),
       expect.any(Object),
     );
+    const moved = mocks.updateMutate.mock.calls[0]?.[0]?.anchor;
+    expect(moved).not.toHaveProperty("nodeId");
+    expect(moved).not.toHaveProperty("selector");
+    expect(moved).not.toHaveProperty("relativePoint");
+  });
+
+  describe("node-attached threads", () => {
+    const rectOf = (left: number, top: number, width: number, height: number) =>
+      ({
+        left,
+        top,
+        right: left + width,
+        bottom: top + height,
+        width,
+        height,
+      }) as DOMRect;
+
+    function mountFrame(nodeId: string | null) {
+      const iframe = document.createElement("iframe");
+      iframe.setAttribute("data-design-preview-iframe", "");
+      const iframeDocument = document.implementation.createHTMLDocument();
+      Object.defineProperty(iframe, "contentDocument", {
+        configurable: true,
+        value: iframeDocument,
+      });
+      iframeDocument.body.innerHTML = nodeId
+        ? `<main><section data-agent-native-node-id="${nodeId}">Card</section></main>`
+        : "<main></main>";
+      iframe.getBoundingClientRect = () => rectOf(0, 0, 800, 600);
+      Object.defineProperty(iframe, "clientWidth", { value: 800 });
+      Object.defineProperty(iframe, "clientHeight", { value: 600 });
+      canvas.appendChild(iframe);
+      return iframeDocument.querySelector("section");
+    }
+
+    async function renderPins() {
+      await act(async () => {
+        root.render(
+          <ReviewCanvasPins
+            active={false}
+            onClose={vi.fn()}
+            canvasSelector=".review-test-canvas"
+            resourceType="design"
+            resourceId="design-1"
+            targetId="screen-1"
+            screenId="screen-1"
+            canPost
+            canResolve
+          />,
+        );
+      });
+    }
+
+    const pinOwner = () =>
+      document.querySelector<HTMLElement>("[data-review-pin]")?.parentElement;
+
+    it("lays the pin out from the node's live box and ignores any stored offset", async () => {
+      const node = mountFrame("card");
+      if (!node) throw new Error("Expected the node");
+      node.getBoundingClientRect = () => rectOf(100, 200, 200, 100);
+      reviewComments = [
+        {
+          ...comment,
+          anchor: {
+            nodeId: "card",
+            point: { xPct: 1, yPct: 1 },
+            relativePoint: { xPct: 10, yPct: 90 },
+          },
+        },
+      ];
+      await renderPins();
+      expect(pinOwner()?.style.left).toBe("300px");
+      expect(pinOwner()?.style.top).toBe("200px");
+
+      node.getBoundingClientRect = () => rectOf(400, 50, 120, 60);
+      await act(async () => {
+        window.dispatchEvent(new Event("resize"));
+      });
+      await renderPins();
+      expect(pinOwner()?.style.left).toBe("520px");
+      expect(pinOwner()?.style.top).toBe("50px");
+      expect(mocks.updateMutate).not.toHaveBeenCalled();
+    });
+
+    it("renders pins while the preview iframe document has no body yet", async () => {
+      mountFrame(null);
+      const iframe = document.querySelector<HTMLIFrameElement>(
+        "iframe[data-design-preview-iframe]",
+      );
+      if (!iframe) throw new Error("Expected the preview iframe");
+      Object.defineProperty(iframe, "contentDocument", {
+        configurable: true,
+        get: () => ({ body: null }),
+      });
+      reviewComments = [
+        {
+          ...comment,
+          anchor: { nodeId: "card", point: { xPct: 50, yPct: 25 } },
+        },
+      ];
+      await renderPins();
+      expect(document.querySelector("[data-review-pin]")).not.toBeNull();
+    });
+
+    it("flags a thread whose node is gone and keeps the pin at its last known spot", async () => {
+      mountFrame(null);
+      reviewComments = [
+        {
+          ...comment,
+          anchor: { nodeId: "deleted-card", point: { xPct: 50, yPct: 25 } },
+        },
+      ];
+      await renderPins();
+      const pin = document.querySelector("[data-review-pin]");
+      expect(pin?.getAttribute("data-review-node-detached")).toBe("true");
+      expect(pinOwner()?.style.left).toBe("400px");
+      expect(pinOwner()?.style.top).toBe("150px");
+    });
+
+    it("does not flag a thread whose node is present", async () => {
+      const node = mountFrame("card");
+      if (!node) throw new Error("Expected the node");
+      node.getBoundingClientRect = () => rectOf(100, 200, 200, 100);
+      reviewComments = [
+        { ...comment, anchor: { nodeId: "card", point: { xPct: 1, yPct: 1 } } },
+      ];
+      await renderPins();
+      expect(
+        document
+          .querySelector("[data-review-pin]")
+          ?.hasAttribute("data-review-node-detached"),
+      ).toBe(false);
+    });
+  });
+
+  describe("pin peek", () => {
+    async function renderPeekPins(active = false) {
+      reviewComments = [
+        {
+          ...comment,
+          authorName: "Shawn McClelland",
+          body: "This is another comment",
+          anchor: { point: { xPct: 50, yPct: 50 } },
+        },
+      ];
+      await act(async () => {
+        root.render(
+          <ReviewCanvasPins
+            active={active}
+            onClose={vi.fn()}
+            canvasSelector=".review-test-canvas"
+            resourceType="design"
+            resourceId="design-1"
+            targetId="screen-1"
+            canPost
+            canResolve
+          />,
+        );
+      });
+    }
+    const peek = () => document.querySelector(".comment-peek");
+    const pin = () =>
+      document.querySelector<HTMLButtonElement>("[data-review-pin]");
+
+    it("shows the first comment on hover and hides it on leave", async () => {
+      await renderPeekPins();
+      expect(peek()).toBeNull();
+      await act(async () => {
+        pin()?.dispatchEvent(
+          new PointerEvent("pointerover", { bubbles: true, buttons: 0 }),
+        );
+      });
+      expect(peek()?.textContent).toContain("Shawn McClelland");
+      expect(peek()?.textContent).toContain("This is another comment");
+      expect(pin()?.getAttribute("aria-describedby")).toBe(peek()?.id);
+      await act(async () => {
+        pin()?.dispatchEvent(
+          new PointerEvent("pointerout", {
+            bubbles: true,
+            relatedTarget: document.body,
+          }),
+        );
+      });
+      expect(peek()).not.toBeNull();
+      await vi.waitFor(async () => {
+        await act(async () => {});
+        expect(peek()).toBeNull();
+      });
+    });
+
+    it("focuses the reply field when a click on the peek opens the thread", async () => {
+      await renderPeekPins();
+      await act(async () => {
+        pin()?.dispatchEvent(
+          new PointerEvent("pointerover", { bubbles: true, buttons: 0 }),
+        );
+      });
+      await act(async () => {
+        peek()?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      });
+      expect(peek()).toBeNull();
+      await act(async () => {
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+      });
+      expect(document.activeElement?.matches("[data-review-reply-input]")).toBe(
+        true,
+      );
+    });
+
+    it("shows the same peek on keyboard focus", async () => {
+      await renderPeekPins();
+      await act(async () => pin()?.focus());
+      expect(peek()?.textContent).toContain("This is another comment");
+      await act(async () => pin()?.blur());
+      expect(peek()?.hasAttribute("data-open")).toBe(false);
+      await vi.waitFor(async () => {
+        await act(async () => {});
+        expect(peek()).toBeNull();
+      });
+    });
+
+    it("stays closed while the pointer is down, as when dragging", async () => {
+      await renderPeekPins();
+      await act(async () => {
+        pin()?.dispatchEvent(
+          new PointerEvent("pointerover", { bubbles: true, buttons: 1 }),
+        );
+      });
+      expect(peek()).toBeNull();
+    });
   });
 
   it("keeps Shift+Enter in the draft and caps uploaded image handles at five", async () => {
@@ -3608,7 +3986,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       const popover = pin?.parentElement;
       expect(popover?.style.left).toBe("330px");
       expect(popover?.style.top).toBe("205px");
-      expect(pin?.className).toContain("h-7");
+      expect(pin?.className).toContain("comment-pin");
 
       await act(async () => {
         world.style.transform = "translate(100px, 50px) scale(1)";
@@ -3617,7 +3995,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
 
       expect(popover?.style.left).toBe("240px");
       expect(popover?.style.top).toBe("140px");
-      expect(pin?.className).toContain("h-7");
+      expect(pin?.className).toContain("comment-pin");
     } finally {
       comment.anchor = previousAnchor;
       comment.targetId = previousTargetId;
@@ -3752,8 +4130,256 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       anchor: {
         nodeId: "capture-card",
         selector: "source-equivalent:v1:body > main > div:nth-of-type(3)",
-        relativePoint: { xPct: 25, yPct: 25 },
       },
+    });
+    expect(mocks.createMutate.mock.calls[0]?.[0]?.anchor).not.toHaveProperty(
+      "relativePoint",
+    );
+    expect(mocks.createMutate.mock.calls[0]?.[0]?.anchor).not.toHaveProperty(
+      "screenPoint",
+    );
+  });
+
+  it.each([true, false])(
+    "keeps the element's code location on a pin only when asked for it (%s)",
+    async (recordSourceAnchors) => {
+      const { fromFrame, requests } = crossOriginFrame();
+      const reported = vi.fn();
+      await act(async () => {
+        root.render(
+          <ReviewCommentEventContext.Provider value={reported}>
+            <ReviewCanvasPins
+              active
+              onClose={vi.fn()}
+              canvasSelector=".review-test-canvas"
+              resourceType="design"
+              resourceId="design-1"
+              targetId="screen-1"
+              canPost
+              canResolve
+              sourceType="fusion"
+              recordSourceAnchors={recordSourceAnchors}
+            />
+          </ReviewCommentEventContext.Provider>,
+        );
+      });
+      await act(async () => {
+        document
+          .querySelector<HTMLElement>("[data-review-click-plane]")
+          ?.dispatchEvent(
+            new MouseEvent("click", {
+              bubbles: true,
+              clientX: 150,
+              clientY: 175,
+            }),
+          );
+      });
+      const request = itemAt(
+        requests("agent-native:review-anchor-at-point"),
+        -1,
+      );
+      expect(request?.withSourceAnchor === true).toBe(recordSourceAnchors);
+      await act(async () => {
+        fromFrame({
+          type: "agent-native:review-anchor-at-point-result",
+          correlationId: request?.correlationId,
+          nodeId: "capture-card",
+          hitSelector: "source-equivalent:v1:body > main > div:nth-of-type(3)",
+          tagName: "div",
+          rect: { left: 100, top: 150, width: 200, height: 100 },
+          sourceAnchor: { file: "app/routes/home.tsx", line: 12, column: 4 },
+          viewportWidth: 800,
+          viewportHeight: 600,
+        });
+        document
+          .querySelector<HTMLButtonElement>("[data-review-test-type]")
+          ?.click();
+      });
+      await act(async () => {
+        document
+          .querySelector<HTMLButtonElement>("[data-review-test-submit]")
+          ?.click();
+      });
+      const anchor = mocks.createMutate.mock.calls[0]?.[0]?.anchor;
+      expect(anchor?.nodeId).toBe("capture-card");
+      expect(anchor?.sourceAnchor).toEqual(
+        recordSourceAnchors
+          ? { file: "app/routes/home.tsx", line: 12, column: 4 }
+          : undefined,
+      );
+      expect(anchor?.captureRunId).toBe(
+        recordSourceAnchors ? "run-9" : undefined,
+      );
+      mocks.createMutate.mock.calls[0]?.[1]?.onSuccess?.(comment);
+      expect(reported).toHaveBeenCalledWith(
+        recordSourceAnchors ? "interact" : "design",
+      );
+    },
+  );
+
+  describe("pins placed in Interact", () => {
+    afterEach(() => vi.useRealTimers());
+    const location = { file: "app/routes/home.tsx", line: 12, column: 4 };
+    const interactPin = (overrides: Record<string, unknown> = {}) => ({
+      ...comment,
+      targetId: "interact-screen",
+      anchor: {
+        nodeId: "capture-live",
+        point: { xPct: 25, yPct: 30 },
+        sourceAnchor: location,
+        ...overrides,
+      },
+    });
+    const renderFrame = async (
+      elements: Record<string, { anchor: typeof location; copies?: number }>,
+    ) => {
+      await act(async () => {
+        root.render(
+          <FramePinSourcesContext.Provider value={{ "frame-1": elements }}>
+            <ReviewCanvasPins
+              active={false}
+              onClose={vi.fn()}
+              canvasSelector=".review-test-canvas"
+              resourceType="design"
+              resourceId="design-1"
+              targetId="frame-1"
+              screenId="frame-1"
+              canPost
+              canResolve
+            />
+          </FramePinSourcesContext.Provider>,
+        );
+      });
+    };
+    const pins = () => document.querySelectorAll("[data-review-pin]").length;
+    const hidden = () =>
+      document.querySelector("[data-review-hidden-pins]")?.textContent;
+
+    it.each([
+      ["finds one element there", { "capture-live": { anchor: location } }, 1],
+      ["finds none", {}, 0],
+      [
+        "finds the line in two places",
+        {
+          "capture-a": { anchor: location },
+          "capture-b": { anchor: location },
+        },
+        0,
+      ],
+    ])(
+      "shows a pin placed on a frame at the same line of code only when the app %s",
+      async (_name, elements, shown) => {
+        vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+        const { fromFrame, requests } = crossOriginFrame();
+        reviewComments = [{ ...interactPin(), targetId: "frame-1" }];
+        await act(async () => {
+          root.render(
+            <ReviewCanvasPins
+              active={false}
+              onClose={vi.fn()}
+              canvasSelector=".review-test-canvas"
+              resourceType="design"
+              resourceId="design-1"
+              targetId="interact-screen"
+              canPost
+              canResolve
+              recordSourceAnchors
+            />,
+          );
+        });
+        expect(pins()).toBe(0);
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(450);
+        });
+        const request = itemAt(
+          requests("agent-native:review-source-elements"),
+          -1,
+        );
+        expect(request?.anchors).toBeUndefined();
+        await act(async () => {
+          fromFrame({
+            type: "agent-native:review-source-elements-result",
+            correlationId: request?.correlationId,
+            elements,
+          });
+        });
+        expect(pins()).toBe(shown);
+        expect(hidden()).toBe(shown ? undefined : "designEditor.pinsNotShown");
+      },
+    );
+
+    it("shows the pin on the frame's element from the same line of code", async () => {
+      reviewComments = [interactPin()];
+      await renderFrame({ card: { anchor: location } });
+      expect(pins()).toBe(1);
+      expect(hidden()).toBeUndefined();
+    });
+
+    it("counts a pin it cannot place instead of dropping it silently", async () => {
+      reviewComments = [interactPin()];
+      for (const other of [
+        { ...location, line: 99 },
+        { ...location, column: 9 },
+      ]) {
+        await renderFrame({ card: { anchor: other } });
+        expect(pins()).toBe(0);
+        expect(hidden()).toBe("designEditor.pinsNotShown");
+      }
+      await renderFrame({ card: { anchor: location, copies: 3 } });
+      expect(pins()).toBe(0);
+      expect(hidden()).toBe("designEditor.pinsNotShown");
+    });
+
+    it("keeps the board from drawing a second copy of a pin a frame already shows", async () => {
+      reviewComments = [interactPin()];
+      const renderBoard = async () => {
+        await act(async () => {
+          root.render(
+            <FramePinSourcesContext.Provider
+              value={{ "frame-1": { card: { anchor: location } } }}
+            >
+              <ReviewCanvasPins
+                active={false}
+                onClose={vi.fn()}
+                canvasSelector=".review-test-canvas"
+                resourceType="design"
+                resourceId="design-1"
+                targetId={null}
+                canPost
+                canResolve
+              />
+            </FramePinSourcesContext.Provider>,
+          );
+        });
+      };
+      await renderBoard();
+      expect(pins()).toBe(0);
+      reviewComments = [
+        interactPin({ sourceAnchor: { ...location, line: 99 } }),
+      ];
+      await renderBoard();
+      expect(pins()).toBe(1);
+    });
+
+    it("shows nothing from Interact on a frame with no captured elements", async () => {
+      reviewComments = [interactPin()];
+      await act(async () => {
+        root.render(
+          <ReviewCanvasPins
+            active={false}
+            onClose={vi.fn()}
+            canvasSelector=".review-test-canvas"
+            resourceType="design"
+            resourceId="design-1"
+            targetId="frame-1"
+            screenId="frame-1"
+            canPost
+            canResolve
+          />,
+        );
+      });
+      expect(pins()).toBe(0);
+      expect(hidden()).toBeUndefined();
     });
   });
 
@@ -3805,8 +4431,8 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         viewportHeight: 600,
       });
     });
-    expect(pinOwner()?.style.left).toBe("200px");
-    expect(pinOwner()?.style.top).toBe("250px");
+    expect(pinOwner()?.style.left).toBe("300px");
+    expect(pinOwner()?.style.top).toBe("200px");
 
     await act(async () => {
       fromFrame({
@@ -3818,7 +4444,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         viewportHeight: 600,
       });
     });
-    expect(pinOwner()?.style.top).toBe("100px");
+    expect(pinOwner()?.style.top).toBe("50px");
   });
 
   it("finds a pin's element by its selector when the page names it differently", async () => {
@@ -3873,8 +4499,8 @@ describe("ReviewCanvasPins persisted thread popover", () => {
     });
     const pinOwner =
       document.querySelector<HTMLElement>("[data-review-pin]")?.parentElement;
-    expect(pinOwner?.style.left).toBe("350px");
-    expect(pinOwner?.style.top).toBe("350px");
+    expect(pinOwner?.style.left).toBe("400px");
+    expect(pinOwner?.style.top).toBe("300px");
   });
 
   it("clears a structural guess when the bridge resolves a source-location ID", async () => {
@@ -3983,8 +4609,6 @@ describe("ReviewCanvasPins persisted thread popover", () => {
     expect(mocks.createMutate.mock.calls[0]?.[0]).toMatchObject({
       anchor: {
         nodeId: "src:hero-title",
-        point: { xPct: 50, yPct: 50 },
-        relativePoint: { xPct: 50, yPct: 50 },
       },
       metadata: { layerName: "Hero title", tagName: "h1" },
     });
@@ -4099,9 +4723,6 @@ describe("ReviewCanvasPins persisted thread popover", () => {
     });
 
     const submitted = mocks.createMutate.mock.calls[0]?.[0];
-    expect(submitted?.anchor).toMatchObject({
-      point: { xPct: 50, yPct: 50 },
-    });
     expect(submitted?.anchor).toHaveProperty("nodeId", "src:repeated");
     expect(submitted?.anchor).not.toHaveProperty("selector");
     expect(submitted?.anchor).not.toHaveProperty("relativePoint");
@@ -4217,9 +4838,11 @@ describe("ReviewCanvasPins persisted thread popover", () => {
     expect(mocks.createMutate.mock.calls[0]?.[0]).toMatchObject({
       anchor: {
         nodeId: "src:hero",
-        relativePoint: { xPct: 50, yPct: 50 },
       },
     });
+    expect(mocks.createMutate.mock.calls[0]?.[0]?.anchor).not.toHaveProperty(
+      "relativePoint",
+    );
   });
 
   it("clears the parent hit relative point when the bridge refines a clone to its ancestor", async () => {
@@ -4323,7 +4946,6 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       anchor: {
         nodeId: "src:card",
         selector: "body > main:nth-of-type(1) > section:nth-of-type(2)",
-        point: { xPct: 45, yPct: 36.666666666666664 },
       },
     });
     expect(submitted?.anchor).not.toHaveProperty("relativePoint");
@@ -4929,11 +5551,11 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       fileId: string;
       repromptId: string;
     };
-    const pins = Array.from(
+    const pins: Array<HTMLButtonElement | undefined> = Array.from(
       document.querySelectorAll<HTMLButtonElement>("[data-review-pin]"),
     );
     const pin = pins[pins.length - 1];
-    expect(pin?.querySelector("svg")).not.toBeNull();
+    expect(pin?.querySelector(".spinner")).not.toBeNull();
     expect(onClose).not.toHaveBeenCalled();
 
     await act(async () => {
@@ -5137,13 +5759,6 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         'button[aria-label="review.moreActions"]',
       );
       await act(async () => {
-        moreActions?.dispatchEvent(
-          new PointerEvent("pointerdown", {
-            bubbles: true,
-            button: 0,
-            pointerType: "mouse",
-          }),
-        );
         moreActions?.click();
       });
     };
@@ -5168,13 +5783,6 @@ describe("ReviewCanvasPins persisted thread popover", () => {
     const openCommentMenu = async (commentId: string) => {
       const trigger = commentMenuButton(commentId);
       await act(async () => {
-        trigger?.dispatchEvent(
-          new PointerEvent("pointerdown", {
-            bubbles: true,
-            button: 0,
-            pointerType: "mouse",
-          }),
-        );
         trigger?.click();
       });
     };
@@ -5210,7 +5818,8 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         "review.applyChangesAndResolve",
         "---",
         "review.copyLink",
-        "review.deleteThread",
+        "---",
+        "review.deleteThread…",
       ]);
       // Marking as unread stays off the card menu even though the viewer may
       // set preferences. Editing belongs to each comment's own menu.
@@ -5235,7 +5844,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       await renderPins({ currentUserEmail: "reviewer@example.com" });
       await openFirstThread();
       await openCardMenu();
-      expect(menuItem("review.deleteThread")).toBeUndefined();
+      expect(menuItem("review.deleteThread…")).toBeUndefined();
     });
 
     it("keeps the agent items away from viewers who cannot edit the design", async () => {
@@ -5246,14 +5855,22 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       });
       await openFirstThread();
       await openCardMenu();
-      expect(menuLayout()).toEqual(["review.copyLink", "review.deleteThread"]);
+      expect(menuLayout()).toEqual([
+        "review.copyLink",
+        "---",
+        "review.deleteThread…",
+      ]);
     });
 
     it("keeps the agent items away when the host offers no agent hand-off", async () => {
       await renderPins({ currentUserEmail: "reviewer@example.com" });
       await openFirstThread();
       await openCardMenu();
-      expect(menuLayout()).toEqual(["review.copyLink", "review.deleteThread"]);
+      expect(menuLayout()).toEqual([
+        "review.copyLink",
+        "---",
+        "review.deleteThread…",
+      ]);
     });
 
     it("hides the agent items once the thread is resolved", async () => {
@@ -5264,7 +5881,11 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       });
       await openFirstThread();
       await openCardMenu();
-      expect(menuLayout()).toEqual(["review.copyLink", "review.deleteThread"]);
+      expect(menuLayout()).toEqual([
+        "review.copyLink",
+        "---",
+        "review.deleteThread…",
+      ]);
     });
 
     it("offers Edit to the comment's author", async () => {
@@ -5280,7 +5901,11 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       // Nothing is left in the first comment's menu, so it has no button.
       expect(commentMenuButton("comment-1")).toBeNull();
       await openCardMenu();
-      expect(menuLayout()).toEqual(["review.copyLink", "review.deleteThread"]);
+      expect(menuLayout()).toEqual([
+        "review.copyLink",
+        "---",
+        "review.deleteThread…",
+      ]);
     });
 
     it("matches the author's email without regard to case or spaces", async () => {
@@ -5317,7 +5942,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         expect(menuLayout()).toEqual([
           "review.editComment",
           "---",
-          "review.deleteComment",
+          "review.deleteComment…",
         ]);
       });
 
@@ -5374,7 +5999,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         await renderPins({ currentUserEmail: "reviewer@example.com" });
         await openFirstThread();
         await openCommentMenu("agent-reply");
-        expect(menuLayout()).toEqual(["review.deleteComment"]);
+        expect(menuLayout()).toEqual(["review.deleteComment…"]);
       });
 
       it("hides Delete from a reply the viewer is not allowed to delete", async () => {
@@ -5392,7 +6017,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         await renderPins({ currentUserEmail: "reviewer@example.com" });
         await openFirstThread();
         await openCommentMenu("reply-1");
-        await act(async () => menuItem("review.deleteComment")?.click());
+        await act(async () => menuItem("review.deleteComment…")?.click());
         await act(async () => {
           // fixed-sleep-ok: Delete waits for the closed menu's zero-delay focus timer
           await new Promise((resolve) => setTimeout(resolve, 0));
@@ -5427,7 +6052,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         await renderPins({ currentUserEmail: "reviewer@example.com" });
         await openFirstThread();
         await openCardMenu();
-        await act(async () => menuItem("review.deleteThread")?.click());
+        await act(async () => menuItem("review.deleteThread…")?.click());
         await act(async () =>
           Array.from(
             document.querySelectorAll<HTMLButtonElement>(
@@ -6587,7 +7212,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         await renderPins();
         await openFromPin();
         await openCardMenu();
-        await act(async () => menuItem("review.deleteThread")?.click());
+        await act(async () => menuItem("review.deleteThread…")?.click());
         await act(async () =>
           Array.from(
             document.querySelectorAll<HTMLButtonElement>(
@@ -6724,7 +7349,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
           target?.focus();
           await act(async () => target?.click());
           await openCardMenu();
-          await act(async () => menuItem("review.deleteThread")?.click());
+          await act(async () => menuItem("review.deleteThread…")?.click());
           await act(async () => confirmButton()?.click());
           await act(async () => confirmButton()?.focus());
           reviewComments = remaining;
@@ -6828,43 +7453,48 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         });
 
         it("moves focus off the confirm button while the dialog is still animating out", async () => {
-          // Radix keeps a closed dialog mounted until its exit animation ends.
-          const realGetComputedStyle = window.getComputedStyle.bind(window);
-          const getComputedStyleSpy = vi
-            .spyOn(window, "getComputedStyle")
-            .mockImplementation((element, pseudo) => {
-              const style = realGetComputedStyle(element, pseudo);
-              if (element.getAttribute("role") !== "alertdialog") return style;
-              return new Proxy(style, {
-                get: (target, property) =>
-                  property === "animationName"
-                    ? element.getAttribute("data-state") === "closed"
-                      ? "dialog-out"
-                      : "dialog-in"
-                    : Reflect.get(target, property, target),
-              });
-            });
+          let finishExit: () => void = () => {};
+          const exit = new Promise<void>((resolve) => {
+            finishExit = resolve;
+          });
+          const original = Object.getOwnPropertyDescriptor(
+            Element.prototype,
+            "getAnimations",
+          );
+          Object.defineProperty(Element.prototype, "getAnimations", {
+            configurable: true,
+            value(this: Element) {
+              return this.getAttribute("role") === "alertdialog" &&
+                this.hasAttribute("data-ending-style")
+                ? [{ finished: exit }]
+                : [];
+            },
+          });
           try {
             await renderPins();
             await deleteThread(1, [first, third]);
 
             const dialog = document.querySelector('[role="alertdialog"]');
-            expect(dialog?.getAttribute("data-state")).toBe("closed");
+            expect(dialog).not.toBeNull();
             expect(document.activeElement).toBe(pins()[1]);
 
             await act(async () => {
-              dialog?.dispatchEvent(
-                new AnimationEvent("animationend", {
-                  animationName: "dialog-out",
-                  bubbles: true,
-                }),
-              );
+              finishExit();
+              await exit;
             });
 
             expect(document.querySelector('[role="alertdialog"]')).toBeNull();
             expect(document.activeElement).toBe(pins()[1]);
           } finally {
-            getComputedStyleSpy.mockRestore();
+            if (original)
+              Object.defineProperty(
+                Element.prototype,
+                "getAnimations",
+                original,
+              );
+            else
+              delete (Element.prototype as { getAnimations?: unknown })
+                .getAnimations;
           }
         });
 

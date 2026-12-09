@@ -22,6 +22,7 @@ vi.mock("../agent/run-store.js", async (importOriginal) => ({
   getRunById: mocks.get,
   getRunTurnRef: mocks.ref,
   getCurrentTurnRunEventsForThread: mocks.runEvents,
+  hasUnsettledNonReplayableExecutionStep: async () => false,
 }));
 
 it.each(["completed", "errored"])(

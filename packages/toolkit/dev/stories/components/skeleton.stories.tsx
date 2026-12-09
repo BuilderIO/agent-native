@@ -21,7 +21,25 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** Around text, with `loading` from the controls. */
-export const Playground: Story = {};
+export const Playground: Story = {
+  render: ({ children, ...args }) => (
+    <div className="flex max-w-80 items-center gap-3 rounded-card border border-line bg-surface-raised p-4">
+      <Skeleton {...args}>
+        <Avatar>
+          <AvatarFallback>AL</AvatarFallback>
+        </Avatar>
+      </Skeleton>
+      <div className="grid justify-items-start gap-1">
+        <span className="type-label">
+          <Skeleton {...args}>{children}</Skeleton>
+        </span>
+        <span className="text-xs text-fg-muted">
+          <Skeleton {...args}>Shared the cover artboard</Skeleton>
+        </span>
+      </div>
+    </div>
+  ),
+};
 
 /**
  * Empty, it fills its box, one line tall without a height. Around text it

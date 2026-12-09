@@ -6,6 +6,7 @@ import {
   IconSettings,
 } from "@tabler/icons-react";
 import { useState } from "react";
+import { expect } from "storybook/test";
 
 import {
   TabNav,
@@ -17,26 +18,57 @@ import guide from "./tab-nav.docs.md?raw";
 
 const controls = propControls(tabNavProps);
 
-const PAGES = ["Overview", "Activity", "Settings"] as const;
+const PAGES = [
+  {
+    name: "Overview",
+    icon: IconLayoutGrid,
+    summary: "Three artboards are ready for review.",
+  },
+  {
+    name: "Activity",
+    icon: IconActivity,
+    summary: "Ada updated the cover artwork.",
+  },
+  {
+    name: "Settings",
+    icon: IconSettings,
+    summary: "Only invited editors can make changes.",
+  },
+];
 
-function Example(props: TabNavProps) {
-  const [current, setCurrent] = useState<string>(PAGES[0]);
+function Example({
+  destination,
+  icons,
+  ...props
+}: TabNavProps & { destination?: boolean; icons?: boolean }) {
+  const [current, setCurrent] = useState(PAGES[0]);
   return (
-    <TabNav aria-label="Project" {...props}>
-      {PAGES.map((page) => (
-        <TabNavLink
-          key={page}
-          href={`#${page.toLowerCase()}`}
-          active={page === current}
-          onClick={(event) => {
-            event.preventDefault();
-            setCurrent(page);
-          }}
-        >
-          {page}
-        </TabNavLink>
-      ))}
-    </TabNav>
+    <div>
+      <TabNav aria-label="Project" {...props}>
+        {PAGES.map((page) => (
+          <TabNavLink
+            key={page.name}
+            href={`#project/${page.name.toLowerCase()}`}
+            active={page === current}
+            onClick={(event) => {
+              event.preventDefault();
+              setCurrent(page);
+            }}
+          >
+            {icons && <page.icon aria-hidden />}
+            {page.name}
+          </TabNavLink>
+        ))}
+      </TabNav>
+      {destination && (
+        <div aria-live="polite" className="mt-4 grid gap-1">
+          <span className="font-mono text-xs text-fg-muted">
+            /project/{current.name.toLowerCase()}
+          </span>
+          <p className="text-sm">{current.summary}</p>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -46,7 +78,7 @@ const meta = {
   parameters: { docs: { description: { component: guide } }, layout: "padded" },
   args: controls.args,
   argTypes: controls.argTypes,
-  render: (args) => <Example {...args} />,
+  render: (args) => <Example {...args} destination />,
 } satisfies Meta<typeof TabNav>;
 
 export default meta;
@@ -54,7 +86,16 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** The links with the props from the controls. */
-export const Playground: Story = {};
+export const Playground: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const activity = canvas.getByRole("link", { name: "Activity" });
+    await userEvent.click(activity);
+    await expect(activity).toHaveAttribute("aria-current", "page");
+    await expect(canvas.getByText("/project/activity")).toBeVisible();
+    await userEvent.click(canvas.getByRole("link", { name: "Overview" }));
+    await expect(canvas.getByText("/project/overview")).toBeVisible();
+  },
+};
 
 /** The current page's underline in every color, then in high contrast. */
 export const Colors: Story = {
@@ -100,21 +141,5 @@ export const Justify: Story = {
 
 /** Icons beside the labels. */
 export const WithIcons: Story = {
-  render: (args) => (
-    <TabNav aria-label="Project" {...args}>
-      <TabNavLink
-        href="#overview"
-        active
-        onClick={(event) => event.preventDefault()}
-      >
-        <IconLayoutGrid aria-hidden /> Overview
-      </TabNavLink>
-      <TabNavLink href="#activity" onClick={(event) => event.preventDefault()}>
-        <IconActivity aria-hidden /> Activity
-      </TabNavLink>
-      <TabNavLink href="#settings" onClick={(event) => event.preventDefault()}>
-        <IconSettings aria-hidden /> Settings
-      </TabNavLink>
-    </TabNav>
-  ),
+  render: (args) => <Example {...args} icons destination />,
 };

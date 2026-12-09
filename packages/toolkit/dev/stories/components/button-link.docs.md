@@ -5,7 +5,9 @@ A router link can supply its own element through `render`. IconButtonLink uses t
 ```tsx
 import { ButtonLink } from "@agent-native/toolkit/ui/base-ui/button";
 
-<ButtonLink href="/design">Open Design</ButtonLink>;
+export function DocsLink() {
+  return <ButtonLink href="/docs">Read the docs</ButtonLink>;
+}
 ```
 
 [Radix Themes design reference](https://www.radix-ui.com/themes/docs/components/button)

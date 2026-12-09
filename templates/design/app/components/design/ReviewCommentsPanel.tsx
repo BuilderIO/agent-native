@@ -1,3 +1,7 @@
+import {
+  useActionMutation,
+  useActionQuery,
+} from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import {
   useReviewComments,
@@ -7,31 +11,44 @@ import {
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import type {
   ReviewComment,
+  ReviewCommentNotificationMode,
   ReviewThreadPreference,
 } from "@agent-native/core/review";
 import {
   buildReviewThreads,
   type ReviewThread,
 } from "@agent-native/toolkit/app/review";
-import { IconFilter, IconPlus, IconSearch } from "@tabler/icons-react";
-import { useCallback, useId, useMemo, useRef, useState } from "react";
-
-import { Button } from "@/components/ui/button";
 import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
-import { Skeleton } from "@/components/ui/skeleton";
+  ButtonLink,
+  IconButton,
+} from "@agent-native/toolkit/ui/base-ui/button";
+import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
+import {
+  Menu,
+  MenuCheckboxItem,
+  MenuGroupLabel,
+  MenuItem,
+  MenuPopup,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuShortcut,
+  MenuSeparator,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import { ThreadRowList } from "@agent-native/toolkit/ui/base-ui/thread-row";
+import {
+  IconAdjustmentsHorizontal,
+  IconDots,
+  IconSearch,
+} from "@tabler/icons-react";
+import { useCallback, useMemo, useState, type CSSProperties } from "react";
+
+import { useShortcutLabel } from "@/hooks/use-shortcut-label";
 import { cn } from "@/lib/utils";
 
+import { reviewNodeReference } from "../../../shared/review-node-reference";
 import { ReviewThreadRow } from "./ReviewThreadRow";
 
 export interface ReviewCommentsPanelScreen {
@@ -46,52 +63,58 @@ export interface ReviewCommentsPanelProps {
   canComment: boolean;
   currentUserEmail?: string | null;
   currentTargetId?: string | null;
+  selectedNodeIds?: readonly string[];
   /** Canvas order. Threads on any other id are listed under the board group. */
   screens: ReviewCommentsPanelScreen[];
   signInHref?: string;
   onSelectThread?: (thread: ReviewThread) => void;
-  /** Omit where the comment tool cannot be started; the New thread button is then hidden. */
-  onNewThread?: () => void;
+  onHide?: () => void;
   activeThreadId?: string | null;
   className?: string;
 }
 
-export type ReviewThreadSort = "date" | "unread";
+const SORT_MENU_STYLE = {
+  "--menu-compact-min-width": "14rem",
+} as CSSProperties;
+const MORE_MENU_STYLE = {
+  "--menu-compact-min-width": "15rem",
+} as CSSProperties;
 
-export interface ReviewThreadGroup {
-  /** Null for board-level threads, which are listed last. */
-  screen: ReviewCommentsPanelScreen | null;
-  threads: ReviewThread[];
-}
+export type ReviewThreadSort = "date" | "unread";
 
 export function ReviewCommentsPanel({
   designId,
   canComment,
   currentUserEmail,
   currentTargetId,
+  selectedNodeIds,
   screens,
   signInHref,
   onSelectThread,
-  onNewThread,
+  onHide,
   activeThreadId,
   className,
 }: ReviewCommentsPanelProps) {
   const t = useT();
-  const [searchOpen, setSearchOpen] = useState(false);
+  const hideShortcut = useShortcutLabel("shift+c");
   const [search, setSearch] = useState("");
   const [showResolved, setShowResolved] = useState(false);
   const [onlyMine, setOnlyMine] = useState(false);
-  const [onlyUnread, setOnlyUnread] = useState(false);
   const [onlyCurrentPage, setOnlyCurrentPage] = useState(false);
+  const [onlySelectedLayer, setOnlySelectedLayer] = useState(false);
   const [sortBy, setSortBy] = useState<ReviewThreadSort>("date");
-  const baseId = useId();
-  const searchToggleRef = useRef<HTMLButtonElement>(null);
-  const filtersActive =
-    showResolved ||
-    onlyMine ||
-    onlyUnread ||
-    onlyCurrentPage ||
-    sortBy !== "date";
+  const notificationMode = useActionQuery<{
+    mode: ReviewCommentNotificationMode;
+  }>("get-comment-notification-mode", undefined, {
+    enabled: Boolean(currentUserEmail),
+  });
+  const setNotificationMode = useActionMutation<
+    { mode: ReviewCommentNotificationMode },
+    { mode: ReviewCommentNotificationMode }
+  >("set-comment-notification-mode", {
+    method: "PUT",
+    errorNotification: "shared",
+  });
   const setUnread = useSetReviewThreadUnread();
   const setUnreadBulk = useSetReviewThreadsUnread();
   const reviewState = useReviewComments({
@@ -126,13 +149,15 @@ export function ReviewCommentsPanel({
     return threads
       .filter((thread) => showResolved || thread.root.status !== "resolved")
       .filter(
-        (thread) => !onlyUnread || unreadThreadIds.has(thread.root.threadId),
-      )
-      .filter(
         (thread) =>
           pageTargetId === undefined ||
           (thread.root.targetId ?? null) === pageTargetId,
       )
+      .filter((thread) => {
+        if (!onlySelectedLayer || !selectedNodeIds?.length) return true;
+        const nodeId = reviewNodeReference(thread.root).targetNodeId;
+        return nodeId !== null && selectedNodeIds.includes(nodeId);
+      })
       .filter((thread) => {
         if (!onlyMine) return true;
         if (!normalizedUserEmail) return false;
@@ -158,17 +183,17 @@ export function ReviewCommentsPanel({
     normalizedUserEmail,
     onlyCurrentPage,
     onlyMine,
-    onlyUnread,
+    onlySelectedLayer,
+    selectedNodeIds,
     reviewPreferences,
     search,
     showResolved,
     sortBy,
     threads,
-    unreadThreadIds,
   ]);
-  const groups = useMemo(
-    () => groupReviewThreadsByScreen(visibleThreads, screens),
-    [screens, visibleThreads],
+  const screenNames = useMemo(
+    () => new Map(screens.map((screen) => [screen.id, screen.name])),
+    [screens],
   );
 
   const markThreadRead = useCallback(
@@ -231,226 +256,212 @@ export function ReviewCommentsPanel({
     },
     [markThreadRead, onSelectThread, unreadThreadIds],
   );
-  const closeSearch = useCallback(() => {
-    setSearchOpen(false);
-    setSearch("");
-  }, []);
-  const toggleSearch = useCallback(() => {
-    if (searchOpen) closeSearch();
-    else setSearchOpen(true);
-  }, [closeSearch, searchOpen]);
-
   const loading = reviewState.isLoading;
   const failed = reviewState.isError;
 
   return (
     <div
       data-review-comments-panel
-      className={cn(
-        "design-sidebar-comments flex min-h-0 flex-1 flex-col",
-        className,
-      )}
+      className={cn("flex min-h-0 flex-1 flex-col", className)}
     >
       {!canComment && !normalizedUserEmail && signInHref ? (
-        <Button
-          asChild
+        <ButtonLink
+          href={signInHref}
           variant="outline"
           size="sm"
-          className="mx-2 mt-2 min-h-[var(--design-row-height)] shrink-0"
+          className="mx-2 mt-2 shrink-0"
         >
-          <a href={signInHref}>{t("review.signInToComment")}</a>
-        </Button>
+          {t("review.signInToComment")}
+        </ButtonLink>
       ) : null}
 
-      <div className="flex h-12 shrink-0 items-center gap-1 border-b border-border py-2 pl-4 pr-2">
-        {/* `text-xs` here would be shrunk to 10px by `.design-sidebar-comments .text-xs` in global.css. */}
-        <span
-          role="status"
-          className="min-w-0 flex-1 truncate text-[12px] leading-4 text-muted-foreground"
-        >
-          {loading || failed
-            ? null
-            : t("review.threadsCount", { count: visibleThreads.length })}
-        </span>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon-sm"
-          className={cn(
-            "shrink-0 rounded-[10px]",
-            searchOpen && "bg-secondary",
-          )}
-          ref={searchToggleRef}
+      <Text role="status" className="sr-only">
+        {loading || failed
+          ? null
+          : t("review.threadsCount", { count: visibleThreads.length })}
+      </Text>
+
+      <div className="box-border flex h-12 shrink-0 items-center gap-1 border-b border-line-subtle p-2">
+        <Input
+          size="lg"
+          radius="large"
+          style={
+            { "--input-background": "var(--surface-nav)" } as CSSProperties
+          }
+          value={search}
+          onChange={(event) => setSearch(event.currentTarget.value)}
+          placeholder={t("review.searchPlaceholder")}
           aria-label={t("review.search")}
-          aria-pressed={searchOpen}
-          onClick={toggleSearch}
+          className="min-w-0 flex-1"
         >
-          <IconSearch className="size-4" />
-        </Button>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              className="relative shrink-0 rounded-[10px]"
-              aria-label={
-                filtersActive
-                  ? `${t("review.filter")}, ${t("review.filtersActive")}`
-                  : t("review.filter")
-              }
+          <InputSlot>
+            <IconSearch aria-hidden />
+          </InputSlot>
+        </Input>
+        <Menu>
+          <MenuTrigger
+            render={
+              <IconButton
+                type="button"
+                variant="ghost"
+                color="gray"
+                size="lg"
+                className="shrink-0"
+                aria-label={t("review.filter")}
+              />
+            }
+          >
+            <IconAdjustmentsHorizontal />
+          </MenuTrigger>
+          <MenuPopup size="sm" align="end" style={SORT_MENU_STYLE}>
+            <MenuRadioGroup
+              value={sortBy}
+              onValueChange={(value) => setSortBy(value as ReviewThreadSort)}
             >
-              <IconFilter className="size-4" />
-              {filtersActive ? (
-                <span
-                  aria-hidden="true"
-                  className="absolute end-1.5 top-1.5 size-1.5 rounded-full bg-primary"
-                />
-              ) : null}
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-52">
-            <DropdownMenuLabel>{t("review.filter")}</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuCheckboxItem
+              <MenuRadioItem value="date" indicator="check">
+                {t("review.sortByDate")}
+              </MenuRadioItem>
+              <MenuRadioItem value="unread" indicator="check">
+                {t("review.sortByUnread")}
+              </MenuRadioItem>
+            </MenuRadioGroup>
+            <MenuSeparator />
+            <MenuCheckboxItem
               checked={showResolved}
               onCheckedChange={setShowResolved}
             >
               {t("review.showResolved")}
-            </DropdownMenuCheckboxItem>
-            <DropdownMenuCheckboxItem
+            </MenuCheckboxItem>
+            <MenuCheckboxItem
               checked={onlyMine}
               onCheckedChange={setOnlyMine}
               disabled={!normalizedUserEmail}
             >
               {t("review.onlyYours")}
-            </DropdownMenuCheckboxItem>
-            <DropdownMenuCheckboxItem
-              checked={onlyUnread}
-              onCheckedChange={setOnlyUnread}
-              disabled={!canSetThreadPreferences}
-            >
-              {t("review.unread")}
-            </DropdownMenuCheckboxItem>
-            <DropdownMenuCheckboxItem
+            </MenuCheckboxItem>
+            <MenuCheckboxItem
               checked={onlyCurrentPage}
               onCheckedChange={setOnlyCurrentPage}
               disabled={!hasCurrentTarget}
             >
               {t("review.currentPage")}
-            </DropdownMenuCheckboxItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuLabel>{t("review.sort")}</DropdownMenuLabel>
-            <DropdownMenuRadioGroup
-              value={sortBy}
-              onValueChange={(value) => setSortBy(value as ReviewThreadSort)}
+            </MenuCheckboxItem>
+            <MenuCheckboxItem
+              checked={onlySelectedLayer}
+              onCheckedChange={setOnlySelectedLayer}
+              disabled={!selectedNodeIds?.length}
             >
-              <DropdownMenuRadioItem value="date">
-                {t("review.sortByDate")}
-              </DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="unread">
-                {t("review.sortByUnread")}
-              </DropdownMenuRadioItem>
-            </DropdownMenuRadioGroup>
-            {canSetThreadPreferences && unreadThreadIds.size ? (
+              {t("review.selectedLayer")}
+            </MenuCheckboxItem>
+          </MenuPopup>
+        </Menu>
+        <Menu>
+          <MenuTrigger
+            render={
+              <IconButton
+                type="button"
+                variant="ghost"
+                color="gray"
+                size="lg"
+                className="shrink-0"
+                aria-label={t("review.moreActions")}
+              />
+            }
+          >
+            <IconDots />
+          </MenuTrigger>
+          <MenuPopup size="sm" align="end" style={MORE_MENU_STYLE}>
+            {onHide ? (
               <>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onSelect={markAllRead}>
-                  {t("review.markAllRead")}
-                </DropdownMenuItem>
+                <MenuItem
+                  onClick={onHide}
+                  trailing={<MenuShortcut>{hideShortcut}</MenuShortcut>}
+                >
+                  {t("canvasMenu.toggleCommentsHide")}
+                </MenuItem>
+                <MenuSeparator />
               </>
             ) : null}
-          </DropdownMenuContent>
-        </DropdownMenu>
-        {onNewThread ? (
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            className="shrink-0 rounded-[10px]"
-            aria-label={t("review.newThread")}
-            disabled={!canComment}
-            onClick={onNewThread}
-          >
-            <IconPlus className="size-4" />
-          </Button>
-        ) : null}
+            <MenuGroupLabel>{t("review.notifications")}</MenuGroupLabel>
+            <MenuRadioGroup
+              value={notificationMode.data?.mode ?? "all"}
+              onValueChange={(mode) =>
+                setNotificationMode.mutate({
+                  mode: mode as ReviewCommentNotificationMode,
+                })
+              }
+            >
+              <MenuRadioItem
+                value="all"
+                indicator="check"
+                disabled={!normalizedUserEmail}
+              >
+                {t("review.notificationsAll")}
+              </MenuRadioItem>
+              <MenuRadioItem
+                value="mentions"
+                indicator="check"
+                disabled={!normalizedUserEmail}
+              >
+                {t("review.notificationsMentions")}
+              </MenuRadioItem>
+              <MenuRadioItem
+                value="none"
+                indicator="check"
+                disabled={!normalizedUserEmail}
+              >
+                {t("review.notificationsNone")}
+              </MenuRadioItem>
+            </MenuRadioGroup>
+            <MenuSeparator />
+            <MenuItem
+              onClick={markAllRead}
+              disabled={!canSetThreadPreferences || unreadThreadIds.size === 0}
+            >
+              {t("review.markAllRead")}
+            </MenuItem>
+          </MenuPopup>
+        </Menu>
       </div>
-
-      {searchOpen ? (
-        <div className="relative shrink-0 border-b border-border px-2 py-2">
-          <IconSearch className="pointer-events-none absolute start-4 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            autoFocus
-            size="sm"
-            value={search}
-            onChange={(event) => setSearch(event.currentTarget.value)}
-            onKeyDown={(event) => {
-              if (event.key !== "Escape") return;
-              event.stopPropagation();
-              closeSearch();
-              // The input unmounts on close; keep focus on the control that opened it.
-              searchToggleRef.current?.focus();
-            }}
-            placeholder={t("review.search")}
-            aria-label={t("review.search")}
-            className="ps-7 text-xs"
-          />
-        </div>
-      ) : null}
 
       <div className="min-h-0 flex-1 overflow-y-auto">
         {failed ? (
-          <p
+          <Text
+            as="p"
             role="alert"
-            className="px-4 py-6 text-center text-xs text-destructive"
+            textStyle="caption"
+            color="danger"
+            align="center"
+            className="px-4 py-6"
           >
             {t("common.genericError")}
-          </p>
+          </Text>
         ) : loading ? (
           <ReviewThreadsSkeleton label={t("review.loading")} />
-        ) : groups.length ? (
-          groups.map((group, index) => {
-            const headingId = `${baseId}-group-${index}`;
-            return (
-              <div
-                key={group.screen?.id ?? "board"}
-                role="group"
-                aria-labelledby={headingId}
-                className={cn(index > 0 && "border-t border-border")}
-              >
-                <div className="flex h-10 min-w-0 items-center gap-1 px-4 text-[11px] leading-4 tracking-[0.055px]">
-                  <h3
-                    id={headingId}
-                    className="min-w-0 truncate font-[550] text-foreground"
-                  >
-                    {group.screen?.name ?? t("review.boardGroup")}
-                  </h3>
-                  {group.screen?.route ? (
-                    <span className="min-w-0 truncate text-muted-foreground">
-                      {group.screen.route}
-                    </span>
-                  ) : null}
-                </div>
-                <ul className="m-0 list-none p-0">
-                  {group.threads.map((thread) => (
-                    <li key={thread.root.threadId}>
-                      <ReviewThreadRow
-                        thread={thread}
-                        unread={unreadThreadIds.has(thread.root.threadId)}
-                        active={activeThreadId === thread.root.threadId}
-                        onSelect={handleSelectThread}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })
+        ) : visibleThreads.length ? (
+          <ThreadRowList>
+            {visibleThreads.map((thread) => (
+              <li key={thread.root.threadId}>
+                <ReviewThreadRow
+                  thread={thread}
+                  unread={unreadThreadIds.has(thread.root.threadId)}
+                  active={activeThreadId === thread.root.threadId}
+                  pageName={screenNames.get(thread.root.targetId ?? "") ?? null}
+                  onSelect={handleSelectThread}
+                />
+              </li>
+            ))}
+          </ThreadRowList>
         ) : (
-          <p className="px-4 py-6 text-center text-xs text-muted-foreground">
+          <Text
+            as="p"
+            textStyle="caption"
+            color="gray"
+            align="center"
+            className="px-4 py-6"
+          >
             {t("review.emptyState")}
-          </p>
+          </Text>
         )}
       </div>
     </div>
@@ -461,10 +472,16 @@ function ReviewThreadsSkeleton({ label }: { label: string }) {
   return (
     <div role="status" aria-label={label} className="flex flex-col">
       {Array.from({ length: 4 }, (_, index) => (
-        <div key={index} className="flex h-8 items-center gap-2 px-4">
-          <Skeleton className="size-4 shrink-0 rounded-full" />
-          <Skeleton className="h-3 flex-1" />
-          <Skeleton className="h-3 w-10 shrink-0" />
+        <div key={index} className="flex items-center gap-2 px-4 py-2">
+          <div className="w-4 shrink-0">
+            <Skeleton />
+          </div>
+          <div className="min-w-0 flex-1">
+            <Skeleton />
+          </div>
+          <div className="w-10 shrink-0">
+            <Skeleton />
+          </div>
         </div>
       ))}
     </div>
@@ -473,37 +490,6 @@ function ReviewThreadsSkeleton({ label }: { label: string }) {
 
 function threadComments(thread: ReviewThread): ReviewComment[] {
   return [thread.root, ...thread.replies];
-}
-
-/**
- * Threads grouped by the screen they target, in canvas order. Groups with no
- * threads are left out. A thread whose target is not one of `screens` is a
- * board-level thread, so it lands in the trailing board group.
- */
-export function groupReviewThreadsByScreen(
-  threads: readonly ReviewThread[],
-  screens: readonly ReviewCommentsPanelScreen[],
-): ReviewThreadGroup[] {
-  const screenById = new Map(screens.map((screen) => [screen.id, screen]));
-  const threadsByScreenId = new Map<string, ReviewThread[]>();
-  const boardThreads: ReviewThread[] = [];
-  for (const thread of threads) {
-    const targetId = thread.root.targetId;
-    if (targetId && screenById.has(targetId)) {
-      const bucket = threadsByScreenId.get(targetId) ?? [];
-      bucket.push(thread);
-      threadsByScreenId.set(targetId, bucket);
-    } else {
-      boardThreads.push(thread);
-    }
-  }
-  const groups: ReviewThreadGroup[] = [];
-  for (const screen of screens) {
-    const screenThreads = threadsByScreenId.get(screen.id);
-    if (screenThreads) groups.push({ screen, threads: screenThreads });
-  }
-  if (boardThreads.length) groups.push({ screen: null, threads: boardThreads });
-  return groups;
 }
 
 export function getUnreadReviewThreadIds(

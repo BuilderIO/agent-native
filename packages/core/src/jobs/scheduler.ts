@@ -1298,14 +1298,17 @@ async function executeJob(
   if (
     options.manual &&
     !options.resume &&
-    isBackgroundAutomationRunActive(meta, now)
+    (meta.lastStatus === "running" ||
+      isBackgroundAutomationRunActive(meta, now))
   ) {
     const error = "The automation is already running.";
     if (options.historyId) {
       await finishAutomationRun(
         options.historyId,
-        "error",
+        "skipped",
         `${error} No delivery was confirmed.`,
+        undefined,
+        { requirePersisted: true },
       );
     }
     return { status: "skipped", error };
@@ -1718,18 +1721,37 @@ async function recordExecutionOutcome(
   failed?: ExecutionFailure,
   assertCanWrite?: () => Promise<void>,
 ): Promise<void> {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    if (
+      await tryRecordExecutionOutcome(resource, outcome, failed, assertCanWrite)
+    )
+      return;
+  }
+  throw new AutomationRecoveryStorageError(
+    new Error(
+      `"${resource.path}" kept changing while its outcome was being recorded.`,
+    ),
+  );
+}
+
+async function tryRecordExecutionOutcome(
+  resource: Resource,
+  outcome: ExecutionOutcome,
+  failed?: ExecutionFailure,
+  assertCanWrite?: () => Promise<void>,
+): Promise<boolean> {
   const latest = await resourceGetByPath(resource.owner, resource.path);
   if (!latest) {
     console.log(
       `[recurring-jobs] "${resource.path}" was deleted mid-run; dropping its outcome.`,
     );
-    return;
+    return true;
   }
   if (latest.id !== resource.id) {
     console.log(
       `[recurring-jobs] "${resource.path}" was replaced mid-run; dropping its outcome.`,
     );
-    return;
+    return true;
   }
   const current = parseJobResource(latest.content);
 
@@ -1743,7 +1765,7 @@ async function recordExecutionOutcome(
     ((expectedLastRun !== undefined || expectedHistoryId !== undefined) &&
       current.meta.lastStatus !== "running")
   )
-    return;
+    return true;
   const meta: JobFrontmatter = { ...current.meta, ...execution };
   const now = new Date();
   let extra: JobFrontmatterPatch = {};
@@ -1806,10 +1828,7 @@ async function recordExecutionOutcome(
   }
   await assertCanWrite?.();
   if (!(await updateResource(latest, meta, current.body, extra))) {
-    console.log(
-      `[recurring-jobs] "${resource.path}" changed while its outcome was being recorded; dropping the outcome.`,
-    );
-    return;
+    return false;
   }
   if (failed) countAutomationCredentialState(failed.failure.code);
   if (failed && pausedAfter !== undefined) {
@@ -1826,4 +1845,5 @@ async function recordExecutionOutcome(
       via: "successful_run",
     });
   }
+  return true;
 }

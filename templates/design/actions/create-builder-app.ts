@@ -12,8 +12,10 @@ import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
 import { schema } from "../server/db/index.js";
-import { mutateDesignData } from "../server/lib/design-data-mutation.js";
+import { isAnStudioEnabled } from "../server/lib/an-studio.js";
 import "../server/db/index.js";
+import { createDesignAppProject } from "../server/lib/create-design-app-project.js";
+import { mutateDesignData } from "../server/lib/design-data-mutation.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import { resolveBuilderStatus } from "../shared/builder-app.js";
 import { readFusionApp, writeFusionApp } from "../shared/full-app.js";
@@ -93,6 +95,14 @@ export default defineAction({
           `"${existingApp.branchName}". Call sync-builder-app to check its ` +
           `status, or send-builder-message to continue building on it.`,
       };
+    }
+
+    if (await isAnStudioEnabled()) {
+      return createDesignAppProject({
+        designId,
+        title: design.title,
+        prompt,
+      });
     }
 
     const builderStatus = await resolveBuilderStatus();

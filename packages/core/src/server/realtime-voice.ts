@@ -7,8 +7,10 @@ import {
   setResponseStatus,
   type H3Event,
 } from "h3";
+import { z } from "zod";
 
 import { actionCallReadOnly } from "../action-call-classification.js";
+import { defineAction } from "../action.js";
 import { getBuilderGatewayBaseUrl } from "../agent/builder-gateway-models.js";
 import { getBuilderGatewayRequestHeaders } from "../agent/engine/builder-gateway-headers.js";
 import {
@@ -75,10 +77,62 @@ const DEFAULT_MODEL = "gpt-live-1";
 const LEGACY_MODEL = "gpt-realtime-2.1";
 const DEFAULT_DELEGATED_MODEL = "gpt-6-luna";
 const DEFAULT_VOICE = "marin";
+const WRITE_CHAT_RESPONSE = "write-chat-response";
+const MAX_WRITTEN_LENGTH = 16_000;
+const REPEAT_MARKER = "{{repeat}}";
+const writtenResponseSchema = z
+  .object({
+    repeat: z
+      .object({
+        pattern: z.string().min(1).max(MAX_WRITTEN_LENGTH),
+        count: z.number().int().min(1).max(MAX_WRITTEN_LENGTH),
+      })
+      .strict()
+      .optional()
+      .describe(
+        "For repeated strings supply this FIRST. For XYZ repeated 50 times, use pattern XYZ and count 50.",
+      ),
+    markdown: z
+      .string()
+      .max(MAX_WRITTEN_LENGTH)
+      .refine((text) => text.trim().length > 0)
+      .describe(
+        "Full answer with {{repeat}} in place of the repeated string, including inside JSON quotes.",
+      ),
+  })
+  .strict();
+function expandWrittenResponse({
+  markdown,
+  repeat,
+}: z.infer<typeof writtenResponseSchema>) {
+  if (!repeat) return markdown;
+  const parts = markdown.split(REPEAT_MARKER);
+  if (parts.length < 2) return undefined;
+  const length =
+    markdown.length +
+    (parts.length - 1) *
+      (repeat.pattern.length * repeat.count - REPEAT_MARKER.length);
+  if (length > MAX_WRITTEN_LENGTH) return undefined;
+  const expanded = parts.join(repeat.pattern.repeat(repeat.count));
+  return expanded.trim() ? expanded : undefined;
+}
+
+const writtenResponseOutput = z.object({ accepted: z.literal(true) });
+const writeChatResponse = defineAction({
+  description:
+    "Deliver the complete written answer in the current chat. Use this for code, JSON, tables, long URLs and identifiers, or anything the user asks to see in writing. Provide the exact Markdown to display, including the full requested data and any explanation. For any repetition request, set repeat FIRST, then put {{repeat}} in the Markdown. Never type the sequence out by hand. The audio reply should only acknowledge the written answer briefly.",
+  schema: writtenResponseSchema,
+  outputSchema: writtenResponseOutput,
+  http: false,
+  readOnly: true,
+  run: () => ({ accepted: true as const }),
+});
+const WRITTEN_RESPONSE_GUIDANCE = `When the user asks for a written answer or copyable material such as code, JSON, a table, a long URL, or an identifier, use ${WRITE_CHAT_RESPONSE} to deliver the complete result. Pass along every field name, requested length and repetition count exactly. For long repeated strings, always use the repeat argument of write-chat-response with {{repeat}} in the Markdown. The count is the number of repetitions, so the final length is pattern length times count. For example, XYZ repeated 50 times requires repeat={"pattern":"XYZ","count":50} and the JSON value "{{repeat}}". The table should report 150 characters. For example, put JSON or code in a fenced block and use Markdown for any requested table. If you can fulfill the request, do it without asking why. Say only a short acknowledgment aloud after the write succeeds. If the write fails, briefly explain the failure instead of claiming the answer is in chat.`;
+
 const DEFAULT_VOICE_INSTRUCTIONS =
-  'You are the live voice interface for this Agent-Native app. Speak naturally, briefly, and conversationally. Before each action, say a few words that name it, such as "On it, changing the heading." When a step takes more than a moment, say so in a few words instead of going silent. Say you are working on something only while an action is actually running, and report what its result says. If the user corrects themselves mid-sentence, act on what they said last. Never claim an action succeeded until its result confirms success.';
+  'You are the live voice interface for this Agent-Native app. Speak naturally, briefly, and conversationally. Before actions other than writing a chat answer, say a few words that name it, such as "On it, changing the heading." When a step takes more than a moment, say so in a few words instead of going silent. Say you are working on something only while an action is actually running, and report what its result says. If the user corrects themselves mid-sentence, act on what they said last. Never claim an action succeeded until its result confirms success.';
 const LIVE_DELEGATION_INSTRUCTIONS =
-  "Your backend agent holds the app's tools, including web search. Delegate every request to look something up, search the web, navigate, or change anything in the app. Never say you cannot do something before the backend has tried it.";
+  "Your backend agent holds the app's tools, including web search. Delegate every request for a written result, lookup, web search, navigation, or change in the app. Never say you cannot do something before the backend has tried it.";
 const REALTIME_TOOL_INSTRUCTIONS =
   "Use the function tools for every request to look something up, search the web, navigate, or change anything in the app. Never say you cannot do something before you have tried the tools.";
 const DEFAULT_TOOL_INSTRUCTIONS =
@@ -124,6 +178,7 @@ const LEGACY_REASONING_EFFORT = {
 } as const;
 
 const REALTIME_VOICE_PRIORITY_TOOLS = [
+  WRITE_CHAT_RESPONSE,
   "navigate",
   "set-url-path",
   "set-search-params",
@@ -610,12 +665,18 @@ export function composeRealtimeVoiceInstructions(input: {
       sanitizeToolErrorText(parts.filter(Boolean).join("\n\n")),
       MAX_INSTRUCTIONS_CHARS,
     );
-  const tools = compose([DEFAULT_TOOL_INSTRUCTIONS, voiceGuidance, appContext]);
+  const tools = compose([
+    DEFAULT_TOOL_INSTRUCTIONS,
+    WRITTEN_RESPONSE_GUIDANCE,
+    voiceGuidance,
+    appContext,
+  ]);
   if (input.protocol === "live") {
     return {
       voice: compose([
         DEFAULT_VOICE_INSTRUCTIONS,
         LIVE_DELEGATION_INSTRUCTIONS,
+        WRITTEN_RESPONSE_GUIDANCE,
         voiceGuidance,
       ]),
       tools,
@@ -626,6 +687,7 @@ export function composeRealtimeVoiceInstructions(input: {
     DEFAULT_VOICE_INSTRUCTIONS,
     REALTIME_TOOL_INSTRUCTIONS,
     DEFAULT_TOOL_INSTRUCTIONS,
+    WRITTEN_RESPONSE_GUIDANCE,
     voiceGuidance,
     appContext,
   ]);
@@ -1157,6 +1219,28 @@ function createToolHandler(
       return { error: "Unknown realtime voice tool" };
     }
 
+    let writtenResponse: string | undefined;
+    if (request.name === WRITE_CHAT_RESPONSE) {
+      const body = writtenResponseSchema.safeParse(request.args);
+      if (!body.success) {
+        return {
+          callId: request.callId,
+          status: "failed",
+          output:
+            "Provide a nonempty Markdown answer of at most 16,000 characters. No answer was added to the chat.",
+        };
+      }
+      writtenResponse = expandWrittenResponse(body.data);
+      if (!writtenResponse) {
+        return {
+          callId: request.callId,
+          status: "failed",
+          output:
+            "Use {{repeat}} in the Markdown with the repeat argument and keep the expanded answer within 16,000 characters. No answer was added to the chat.",
+        };
+      }
+    }
+
     const browserTabId = capability.browserTabId;
     const threadId = realtimeVoiceThreadId(request);
     return runWithRequestContext(
@@ -1212,6 +1296,12 @@ function createToolHandler(
           return {
             callId: request.callId,
             ...result,
+            ...(result.status === "completed" && writtenResponse !== undefined
+              ? {
+                  output: "Written answer accepted for this conversation.",
+                  writtenResponse,
+                }
+              : {}),
             ...readOnlyField(
               entry ? actionCallReadOnly(entry, request.args) : undefined,
             ),
@@ -1321,7 +1411,16 @@ export function mountRealtimeVoiceRoutes(
   // Converting every action's schema is mount-time work a cold instance pays
   // on its first framework request, voice or not, so the tools wait for the
   // first voice request. They come from the actions as mounted.
-  const mounted = { ...actions };
+  const mounted: Record<string, ActionEntry> = {
+    ...actions,
+    [WRITE_CHAT_RESPONSE]: {
+      tool: writeChatResponse.tool,
+      run: writeChatResponse.run,
+      schema: writtenResponseSchema,
+      outputSchema: writtenResponseOutput,
+      readOnly: true,
+    },
+  };
   let tools: RealtimeFunctionTool[] | undefined;
   let toolsByName: ReadonlyMap<string, RealtimeFunctionTool> | undefined;
   const getTools = () =>

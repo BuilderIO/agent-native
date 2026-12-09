@@ -63,6 +63,7 @@ import {
 } from "../shared/og-description.js";
 import {
   evaluatePropertyFormula,
+  isBlockingProperty,
   isBlocksPropertyType,
   isComputedPropertyType,
   isPrimaryBlocksField,
@@ -220,8 +221,16 @@ export const contentDatabaseCompactRowsSchema =
 function contentDatabaseTableQueryMode(
   query: ContentDatabaseTableQuery | undefined,
   sourceFields: DatabasePropertySchema["sourceFields"],
+  derivedPropertyIds: ReadonlySet<string>,
 ) {
   if (!query) return undefined;
+  if (
+    [...query.filters, ...query.sorts].some((constraint) =>
+      derivedPropertyIds.has(constraint.key),
+    )
+  ) {
+    return "client-required";
+  }
   const secondaryPropertyIds = new Set<string>();
   for (const field of sourceFields) {
     let role: unknown = null;
@@ -832,17 +841,21 @@ export async function getContentDatabasePageResponse(
       `Table constraints support up to ${CONTENT_DATABASE_MAX_READ_LIMIT} rows; this database has ${totalVisibleItems}.`,
     );
   }
-  const tableQueryMode = contentDatabaseTableQueryMode(
-    tableQuery,
-    propertySchema.sourceFields,
-  );
-  const serverTableQuery = tableQueryMode === "server" ? tableQuery : undefined;
-
   const databaseProperties = await listPropertiesForDatabase(
     databaseId,
     undefined,
     { propertySchema },
   );
+  const tableQueryMode = contentDatabaseTableQueryMode(
+    tableQuery,
+    propertySchema.sourceFields,
+    new Set(
+      databaseProperties
+        .filter((property) => isBlockingProperty(property.definition))
+        .map((property) => property.definition.id),
+    ),
+  );
+  const serverTableQuery = tableQueryMode === "server" ? tableQuery : undefined;
   const boundedProjectionPropertyIds =
     serverTableQuery && !database.systemRole
       ? boundedTableQueryProjectionPropertyIds(
@@ -1299,7 +1312,8 @@ export async function getContentDatabasePageResponse(
           .filter(
             (property) =>
               !isBlocksPropertyType(property.definition.type) &&
-              !isComputedPropertyType(property.definition.type),
+              !isComputedPropertyType(property.definition.type) &&
+              !isBlockingProperty(property.definition),
           )
           .map((property) => ({
             propertyId: property.definition.id,

@@ -578,6 +578,7 @@ describe("Builder CMS read client", () => {
       }),
     ).resolves.toMatchObject({
       state: "error",
+      errorCode: "builder_source_changed",
       message: expect.stringContaining("changed before the saved cursor"),
     });
   });
@@ -649,6 +650,7 @@ describe("Builder CMS read client", () => {
       }),
     ).resolves.toMatchObject({
       state: "error",
+      errorCode: "builder_source_changed",
       message: expect.stringContaining(
         "collection changed between refresh pages",
       ),
@@ -725,6 +727,7 @@ describe("Builder CMS read client", () => {
       }),
     ).resolves.toMatchObject({
       state: "error",
+      errorCode: "builder_source_changed",
       message: expect.stringContaining("changed before the saved cursor"),
     });
     const continuationRequest = fetchImpl.mock.calls.at(-1)?.[0] as URL;
@@ -1065,6 +1068,55 @@ describe("Builder CMS read client", () => {
       expect(input.searchParams.get("noCache")).toBe("true");
       expect(Number(input.searchParams.get("cachebust"))).toBeGreaterThan(0);
     }
+  });
+
+  it("returns a live entry's data only when Builder sent it", async () => {
+    resolveBuilderRequestAuthorizationMock.mockResolvedValue({
+      token: "general-oauth-token",
+      authorization: "Bearer general-oauth-token",
+      source: "oauth",
+      oauthResource: "general",
+      oauthSelectedPublicKey: "selected-space-key",
+    });
+    const entry = (data?: Record<string, unknown>) =>
+      vi.fn(async (input: URL) =>
+        input.pathname === "/api/v1/models"
+          ? new Response(
+              JSON.stringify({
+                models: [
+                  { id: "model-uuid", name: "blog_article", fields: [] },
+                ],
+              }),
+              { status: 200 },
+            )
+          : new Response(
+              JSON.stringify({
+                results: [
+                  {
+                    id: "builder-entry-1",
+                    modelId: "model-uuid",
+                    published: "published",
+                    ...(data ? { data } : {}),
+                  },
+                ],
+                totalCount: 1,
+              }),
+              { status: 200 },
+            ),
+      );
+    const read = (fetchImpl: ReturnType<typeof entry>) =>
+      readBuilderCmsEntryLiveState({
+        model: "blog_article",
+        entryId: "builder-entry-1",
+        fetchImpl: fetchImpl as unknown as typeof fetch,
+      });
+
+    await expect(
+      read(entry({ title: "Live title", handle: "live-title" })),
+    ).resolves.toMatchObject({
+      data: { title: "Live title", handle: "live-title" },
+    });
+    await expect(read(entry())).resolves.toMatchObject({ data: null });
   });
 
   describe("when the general grant predates builder:content:read", () => {
@@ -1877,6 +1929,63 @@ describe("Builder CMS read client", () => {
       String((fetchImpl.mock.calls[3]?.[1] as RequestInit).body),
     );
     expect(secondPageBody.params.arguments.offset).toBe(100);
+  });
+
+  it("reports a Builder MCP continuation page without a collection count as an invalid response", async () => {
+    resolveBuilderRequestAuthorizationMock.mockResolvedValue({
+      token: "oauth-access-token",
+      authorization: "Bearer oauth-access-token",
+      source: "oauth",
+    });
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            jsonrpc: "2.0",
+            result: { supportedVersions: ["2026-07-28"] },
+          }),
+          { status: 200 },
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            jsonrpc: "2.0",
+            result: {
+              content: [
+                {
+                  type: "text",
+                  text: JSON.stringify({
+                    content: [
+                      {
+                        id: "builder-entry-101",
+                        data: { title: "Builder entry 101" },
+                      },
+                    ],
+                  }),
+                },
+              ],
+            },
+          }),
+          { status: 200 },
+        ),
+      );
+
+    const result = await readBuilderCmsContentEntries({
+      model: "agent-native-blog-article-test",
+      limit: 10_000,
+      maxPages: 1,
+      offset: 100,
+      expectedCollectionCount: 300,
+      fetchImpl: fetchImpl as unknown as typeof fetch,
+    });
+
+    expect(result).toMatchObject({
+      state: "error",
+      errorCode: "builder_response_invalid",
+      message: expect.stringContaining("without the collection count"),
+    });
   });
 
   it("advances MCP pagination by the provider window when entries are invalid", async () => {

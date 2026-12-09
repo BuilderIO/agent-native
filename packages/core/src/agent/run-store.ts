@@ -1412,6 +1412,21 @@ export async function recordLateAgentExecutionStepOutcome(
   }
 }
 
+export async function hasUnsettledNonReplayableExecutionStep(
+  threadId: string,
+  turnId: string,
+): Promise<boolean> {
+  await ensureRunTables();
+  const { rows } = await getDbExec().execute({
+    sql: `SELECT 1 FROM agent_execution_steps
+          WHERE thread_id = ? AND turn_id = ? AND replay_policy = 'never'
+            AND status IN ('dispatched', 'unknown')
+          LIMIT 1`,
+    args: [threadId, turnId],
+  });
+  return rows.length > 0;
+}
+
 export interface CompletedAgentExecutionStep {
   stepId: string;
   operationId: string;

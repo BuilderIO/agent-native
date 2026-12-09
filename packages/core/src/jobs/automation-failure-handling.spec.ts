@@ -863,6 +863,60 @@ describe("scheduled automations that cannot run", () => {
     });
   });
 
+  it("does not start a queued dispatch while an earlier firing is finishing", async () => {
+    const owner = "alice@agent-native.test";
+    const name = "queued-behind-unconfirmed-write";
+    const row = putJob(owner, name, [
+      'schedule: "*/15 * * * *"',
+      "enabled: true",
+      `createdBy: ${owner}`,
+      'appId: "calendar"',
+    ]);
+    const historyId = await startAutomationRun({
+      owner,
+      automation: name,
+      path: row.path,
+      appId: "calendar",
+      dispatchPending: true,
+    });
+    const entered = Promise.withResolvers<void>();
+    const unblock = Promise.withResolvers<void>();
+    runAgentLoopMock.mockImplementationOnce(async ({ send }) => {
+      entered.resolve();
+      await unblock.promise;
+      await send({
+        type: "tool_done",
+        tool: "send-notification",
+        isError: true,
+        outcomeUnknown: true,
+        result: "Write outcome unconfirmed",
+      });
+      return okUsage;
+    });
+    const running = runJobNow(owner, name, deps);
+    try {
+      await Promise.race([
+        entered.promise,
+        running.then(() => {
+          throw new Error("The first firing settled before the worker entered");
+        }),
+      ]);
+      await runQueuedAutomation(historyId, deps);
+    } finally {
+      unblock.resolve();
+      await running;
+    }
+    expect(runAgentLoopMock).toHaveBeenCalledOnce();
+    expect(readJob(owner, name)).toMatchObject({
+      enabled: false,
+      pausedReason: "write_tool_outcome_unknown",
+    });
+    expect(await getAutomationRun(historyId)).toMatchObject({
+      status: "skipped",
+      finishedAt: expect.any(Number),
+    });
+  });
+
   it.each([false, true])(
     "pauses when an unknown write precedes a terminal run error (isError: %s)",
     async (isError) => {

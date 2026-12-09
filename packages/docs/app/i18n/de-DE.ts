@@ -2276,28 +2276,12 @@ const deDE = {
     runFromSource: "Bauen Sie Ihr eigenes",
     runFromSourceBody:
       "Erstellen Sie eine Agent-Native-App über die Befehlszeile und führen Sie sie lokal unter macOS, Windows oder Linux aus.",
+    comingSoon: "Demnächst",
     platforms: {
       mac: {
         primary: "Für Apple Silicon herunterladen",
-        alternative: "Intel-Mac",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Für Windows herunterladen",
-        alternative: "ARM64",
-        gridPrimary: "x64-Installer",
-        gridAlternative: "Arm64-Installer",
-        note: "Windows 10 oder neuer.",
-      },
-      linux: {
-        primary: "Linux-Archiv herunterladen",
-        appImage: "AppImage herunterladen",
-        deb: ".deb herunterladen",
-        gridPrimary: "x86_64",
-        gridAppImage: "Universal",
-        gridDeb: "Debian / Ubuntu",
-        note: "Das Archiv funktioniert ohne FUSE. AppImage benötigt auf einigen Distributionen eventuell FUSE 2.",
       },
     },
   },

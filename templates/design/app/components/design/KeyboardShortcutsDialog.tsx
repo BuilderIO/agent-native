@@ -1,26 +1,53 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconSearch, IconX } from "@tabler/icons-react";
-import { type RefObject, useCallback, useMemo, useRef, useState } from "react";
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import {
+  Dialog,
+  DialogHeader,
+  DialogPopup,
+  DialogSplit,
+  DialogSplitContent,
+  DialogSplitHeading,
+  DialogSplitNav,
+  DialogTitle,
+} from "@agent-native/toolkit/ui/base-ui/dialog";
+import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
+import {
+  Kbd,
+  KbdList,
+  KbdListItem,
+  KbdListKeys,
+  KbdListOr,
+} from "@agent-native/toolkit/ui/base-ui/kbd";
+import {
+  NavigationMenu,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+} from "@agent-native/toolkit/ui/base-ui/navigation-menu";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import { IconSearch } from "@tabler/icons-react";
+import {
+  Fragment,
+  type RefObject,
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import {
   buildShortcutSections,
   type ShortcutRow,
   type ShortcutSectionCategory,
 } from "@/components/design/keyboard-shortcut-sections";
-import { formatShortcutKeycaps } from "@/components/design/keyboard-shortcuts";
-import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
+  formatAccessibleShortcut,
+  formatShortcutKeycaps,
+} from "@/components/design/keyboard-shortcuts";
 import {
   isApplePlatform,
   isShowKeyboardShortcutsHotkey,
 } from "@/hooks/useDesignHotkeys";
-import { cn } from "@/lib/utils";
 
 const DIALOG_ATTRIBUTE = "data-keyboard-shortcuts-dialog";
 
@@ -50,26 +77,6 @@ interface KeyboardShortcutsDialogProps {
   onClose: () => void;
 }
 
-const ACCESSIBLE_KEY_NAME_BY_TOKEN: Record<string, string> = {
-  alt: "alt",
-  arrowdown: "arrowDown",
-  arrowleft: "arrowLeft",
-  arrowright: "arrowRight",
-  arrowup: "arrowUp",
-  backspace: "backspace",
-  ctrl: "control",
-  delete: "delete",
-  enter: "enter",
-  shift: "shift",
-  tab: "tab",
-  "?": "questionMark",
-  "\\": "backslash",
-  "=": "equals",
-  "-": "minus",
-  "[": "leftBracket",
-  "]": "rightBracket",
-};
-
 // Programmatic scrolls from a category click fire scroll events too; the
 // scroll-spy ignores them so the clicked category stays highlighted even when
 // the list cannot scroll far enough to put it at the top.
@@ -83,19 +90,11 @@ function KeycapGroup({
   applePlatform: boolean;
 }) {
   return (
-    <span
-      data-keycap-group={binding}
-      aria-hidden="true"
-      className="inline-flex items-center gap-1 whitespace-nowrap"
-    >
+    <span data-keycap-group={binding} aria-hidden="true">
       {formatShortcutKeycaps(binding, applePlatform).map((keycap, index) => (
-        <kbd
-          key={`${keycap}-${index}`}
-          aria-hidden="true"
-          className="inline-flex h-5 min-w-5 items-center justify-center rounded bg-muted px-1.5 font-sans text-[11px] font-medium leading-none text-muted-foreground"
-        >
+        <Kbd key={`${keycap}-${index}`} variant="soft" aria-hidden="true">
           {keycap}
-        </kbd>
+        </Kbd>
       ))}
     </span>
   );
@@ -106,65 +105,45 @@ function ShortcutBindings({ bindings }: { bindings: readonly string[] }) {
   const applePlatform = isApplePlatform();
   const orLabel = t("designEditor.keyboardShortcuts.keys.or");
   const accessibleBindings = bindings.map((binding) =>
-    binding
-      .split("+")
-      .map((rawToken) => {
-        const token = rawToken.toLowerCase();
-        if (token === "$mod") {
-          return t(
-            `designEditor.keyboardShortcuts.keys.${applePlatform ? "command" : "control"}`,
-          );
-        }
-        if (token === "alt" && applePlatform) {
-          return t("designEditor.keyboardShortcuts.keys.option");
-        }
-        const keyName = ACCESSIBLE_KEY_NAME_BY_TOKEN[token];
-        if (keyName) {
-          return t(`designEditor.keyboardShortcuts.keys.${keyName}`);
-        }
-        return rawToken.length === 1 ? rawToken.toLocaleUpperCase() : rawToken;
-      })
-      .join(" "),
+    formatAccessibleShortcut(binding, applePlatform, t),
   );
 
   return (
-    <span
+    <KbdListKeys
       data-shortcut-bindings
       role="group"
       aria-label={accessibleBindings.join(` ${orLabel} `)}
-      className="flex shrink-0 items-center gap-1.5"
     >
       {bindings.map((binding, index) => (
-        <span key={binding} className="flex items-center gap-1.5">
+        <Fragment key={binding}>
           {index > 0 ? (
-            <span aria-hidden="true" className="text-xs text-muted-foreground">
-              {orLabel}
-            </span>
+            <KbdListOr aria-hidden="true">{orLabel}</KbdListOr>
           ) : null}
           <KeycapGroup binding={binding} applePlatform={applePlatform} />
-        </span>
+        </Fragment>
       ))}
-    </span>
+    </KbdListKeys>
   );
 }
 
 function ShortcutRowView({ row }: { row: ShortcutRow }) {
   const t = useT();
   return (
-    <li
+    <KbdListItem
       data-shortcut-id={row.id}
-      className="flex min-h-8 items-center justify-between gap-4 py-1"
+      label={
+        <>
+          {row.label}
+          {row.badge ? (
+            <Badge color="gray" className="ms-2">
+              {t("designEditor.keyboardShortcuts.screenContext")}
+            </Badge>
+          ) : null}
+        </>
+      }
     >
-      <span className="min-w-0 truncate text-sm text-foreground">
-        {row.label}
-        {row.badge ? (
-          <span className="ms-2 rounded bg-muted px-1 py-0.5 align-middle text-[10px] uppercase tracking-wide text-muted-foreground">
-            {t("designEditor.keyboardShortcuts.screenContext")}
-          </span>
-        ) : null}
-      </span>
       <ShortcutBindings bindings={row.bindings} />
-    </li>
+    </KbdListItem>
   );
 }
 
@@ -234,67 +213,63 @@ function KeyboardShortcutsBody({
     : sections[0]?.category;
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col sm:flex-row">
-      <div className="flex shrink-0 flex-col gap-2 border-b border-border p-2 sm:w-48 sm:border-b-0 sm:border-e">
-        <div className="relative">
-          <IconSearch
-            aria-hidden="true"
-            className="pointer-events-none absolute start-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-          />
-          <Input
-            ref={searchRef}
-            data-shortcuts-search
-            type="search"
-            size="sm"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder={t("designEditor.keyboardShortcuts.search")}
-            aria-label={t("designEditor.keyboardShortcuts.searchLabel")}
-            autoComplete="off"
-            spellCheck={false}
-            className="ps-8 text-sm md:text-sm [&::-webkit-search-cancel-button]:hidden"
-          />
-        </div>
-        <nav
+    <DialogSplit>
+      <DialogSplitNav>
+        <Input
+          ref={searchRef}
+          data-shortcuts-search
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder={t("designEditor.keyboardShortcuts.search")}
+          aria-label={t("designEditor.keyboardShortcuts.searchLabel")}
+          autoComplete="off"
+          spellCheck={false}
+        >
+          <InputSlot>
+            <IconSearch aria-hidden="true" />
+          </InputSlot>
+        </Input>
+        <NavigationMenu
           data-shortcuts-categories
           aria-label={t("designEditor.keyboardShortcuts.categoriesLabel")}
-          className="flex gap-1 overflow-x-auto sm:flex-col sm:overflow-y-auto sm:overflow-x-hidden"
         >
-          {sections.map((section) => (
-            <button
-              key={section.category}
-              type="button"
-              data-shortcuts-category={section.category}
-              aria-current={
-                highlighted === section.category ? "true" : undefined
-              }
-              onClick={() => handleCategoryClick(section.category)}
-              className={cn(
-                "shrink-0 rounded-md px-2.5 py-1.5 text-start text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                highlighted === section.category &&
-                  "bg-accent font-medium text-foreground",
-              )}
-            >
-              {section.label}
-            </button>
-          ))}
-        </nav>
-      </div>
+          <NavigationMenuList>
+            {sections.map((section) => (
+              <NavigationMenuItem key={section.category}>
+                <NavigationMenuLink
+                  render={<button type="button" />}
+                  data-shortcuts-category={section.category}
+                  active={highlighted === section.category}
+                  aria-current={
+                    highlighted === section.category ? "true" : undefined
+                  }
+                  onClick={() => handleCategoryClick(section.category)}
+                >
+                  {section.label}
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+            ))}
+          </NavigationMenuList>
+        </NavigationMenu>
+      </DialogSplitNav>
 
-      <div
+      <DialogSplitContent
         ref={listRef}
         data-shortcuts-list
         onScroll={handleScroll}
-        className="relative min-h-0 flex-1 overflow-y-auto px-4 pb-24"
       >
         {sections.length === 0 ? (
-          <p
+          <Text
+            as="p"
             data-shortcuts-empty
             role="status"
-            className="py-8 text-center text-sm text-muted-foreground"
+            color="gray"
+            align="center"
+            className="py-8"
           >
             {t("designEditor.keyboardShortcuts.empty", { query: query.trim() })}
-          </p>
+          </Text>
         ) : (
           sections.map((section) => (
             <section
@@ -302,22 +277,19 @@ function KeyboardShortcutsBody({
               data-shortcut-section={section.category}
               aria-labelledby={`shortcuts-heading-${section.category}`}
             >
-              <h3
-                id={`shortcuts-heading-${section.category}`}
-                className="sticky top-0 z-10 bg-background pb-1 pt-4 text-xs font-semibold text-muted-foreground"
-              >
+              <DialogSplitHeading id={`shortcuts-heading-${section.category}`}>
                 {section.label}
-              </h3>
-              <ul role="list">
+              </DialogSplitHeading>
+              <KbdList>
                 {section.rows.map((row) => (
                   <ShortcutRowView key={row.id} row={row} />
                 ))}
-              </ul>
+              </KbdList>
             </section>
           ))
         )}
-      </div>
-    </div>
+      </DialogSplitContent>
+    </DialogSplit>
   );
 }
 
@@ -335,37 +307,18 @@ export function KeyboardShortcutsDialog({
         if (!nextOpen) onClose();
       }}
     >
-      <DialogContent
+      <DialogPopup
         {...{ [DIALOG_ATTRIBUTE]: "" }}
-        hideClose
+        closeLabel={t("designEditor.keyboardShortcuts.close")}
         aria-describedby={undefined}
-        className="flex h-[min(640px,calc(100dvh-32px))] w-[calc(100vw-24px)] max-w-[760px] flex-col gap-0 overflow-hidden p-0"
-        onOpenAutoFocus={(event) => {
-          event.preventDefault();
-          searchRef.current?.focus({ preventScroll: true });
-        }}
-        // The editor restores focus itself (handleCloseKeyboardShortcuts), so
-        // Radix's own return would race it.
-        onCloseAutoFocus={(event) => event.preventDefault()}
+        initialFocus={searchRef}
+        finalFocus={false}
       >
-        <div className="flex h-12 shrink-0 items-center justify-between border-b border-border ps-4 pe-2">
-          <DialogTitle className="text-sm font-semibold leading-none">
-            {t("designEditor.keyboardShortcuts.title")}
-          </DialogTitle>
-          <DialogClose asChild>
-            <Button
-              data-keyboard-shortcuts-close
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              aria-label={t("designEditor.keyboardShortcuts.close")}
-            >
-              <IconX className="size-4" />
-            </Button>
-          </DialogClose>
-        </div>
+        <DialogHeader>
+          <DialogTitle>{t("designEditor.keyboardShortcuts.title")}</DialogTitle>
+        </DialogHeader>
         <KeyboardShortcutsBody searchRef={searchRef} />
-      </DialogContent>
+      </DialogPopup>
     </Dialog>
   );
 }

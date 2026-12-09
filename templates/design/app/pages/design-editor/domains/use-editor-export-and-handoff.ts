@@ -4,6 +4,7 @@ import {
   buildAgentShareDeepLink,
   type AgentShareDestination,
 } from "@agent-native/toolkit/sharing";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   buildCodeLayerProjection,
   buildCodeLayerTree,
@@ -13,13 +14,13 @@ import { MAX_EXPORT_RESOURCE_BYTES } from "@shared/export-limits";
 import { readFusionApp } from "@shared/full-app";
 import { normalizeDesignSourceType } from "@shared/source-mode";
 import { useState, useCallback, useRef, useMemo } from "react";
-import { toast } from "sonner";
 
 import { type ExportSettingsValue } from "@/components/design/inspector";
 import { type LayersPanelHandle } from "@/components/design/LayersPanel";
 import { getBreakpointIframeId } from "@/components/design/multi-screen/iframe-targeting";
 import type { ElementInfo } from "@/components/design/types";
 import { type BrowserDesignExportContext } from "@/lib/design-export-tracking";
+import { saveDesignZip, type SaveFilePicker } from "@/lib/design-zip-save";
 import {
   type LiveFigmaSvgSnapshot,
   type LiveFigmaSvgSource,
@@ -358,7 +359,7 @@ export function useEditorExportAndHandoff({
             ? error.message
             : t("designEditor.toasts.codingHandoffError");
         setCodingHandoffError(message);
-        if (!options?.silent) toast.error(message);
+        if (!options?.silent) toast.add({ type: "error", title: message });
         return null;
       } finally {
         setCodingHandoffLoading(false);
@@ -382,17 +383,23 @@ export function useEditorExportAndHandoff({
     try {
       await flushEditsForServerExport();
     } catch (error) {
-      toast.error(
-        error instanceof Error && error.message
-          ? error.message
-          : t("designEditor.toasts.codingHandoffError"),
-      );
+      toast.add({
+        type: "error",
+        title:
+          error instanceof Error && error.message
+            ? error.message
+            : t("designEditor.toasts.codingHandoffError"),
+      });
       return "";
     }
     const text = getCodingHandoffClipboardText(
       await ensureCodingHandoff({ refresh: true }),
     );
-    if (!text) toast.error(t("designEditor.toasts.codingHandoffError"));
+    if (!text)
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.codingHandoffError"),
+      });
     return text;
   }, [
     ensureCodingHandoff,
@@ -406,12 +413,21 @@ export function useEditorExportAndHandoff({
     if (!text) return;
     try {
       if (!(await writeClipboardText(text))) {
-        toast.error(t("designEditor.toasts.clipboardBlocked"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.clipboardBlocked"),
+        });
         return;
       }
-      toast.success(t("designEditor.toasts.codingHandoffCopied"));
+      toast.add({
+        type: "success",
+        title: t("designEditor.toasts.codingHandoffCopied"),
+      });
     } catch {
-      toast.error(t("designEditor.toasts.clipboardBlocked"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.clipboardBlocked"),
+      });
     }
   }, [refreshCodingHandoffText, t]);
 
@@ -733,16 +749,24 @@ export function useEditorExportAndHandoff({
               id,
             );
         if (!(await writeClipboardText(clipboardPrompt))) {
-          toast.error(t("designEditor.toasts.clipboardBlocked"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.clipboardBlocked"),
+          });
           return;
         }
-        toast.success(t("designEditor.pendingVisualStyles.copiedToast"), {
+        toast.add({
+          type: "success",
+          title: t("designEditor.pendingVisualStyles.copiedToast"),
           description: t(
             "designEditor.pendingVisualStyles.copiedToastDescription",
           ),
         });
       } catch {
-        toast.error(t("designEditor.toasts.clipboardBlocked"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.clipboardBlocked"),
+        });
       }
     },
     [composeHandoff, externalAgentHost, id, t],
@@ -773,27 +797,38 @@ export function useEditorExportAndHandoff({
     try {
       await flushEditsForServerExport();
     } catch (error) {
-      toast.error(
-        error instanceof Error && error.message
-          ? error.message
-          : t("designEditor.toasts.htmlExportError"),
-      );
+      toast.add({
+        type: "error",
+        title:
+          error instanceof Error && error.message
+            ? error.message
+            : t("designEditor.toasts.htmlExportError"),
+      });
       return;
     }
     exportHtmlMutation.mutate({ id } as any, {
       onSuccess: (result: any) => {
         if (typeof result?.html !== "string") {
-          toast.error(t("designEditor.toasts.htmlCreateError"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.htmlCreateError"),
+          });
           return;
         }
         triggerBlobDownload(
           new Blob([result.html], { type: "text/html;charset=utf-8" }),
           result.filename || fallbackExportName("html"),
         );
-        toast.success(t("designEditor.toasts.htmlDownloaded"));
+        toast.add({
+          type: "success",
+          title: t("designEditor.toasts.htmlDownloaded"),
+        });
       },
       onError: (error) => {
-        toast.error(error.message || t("designEditor.toasts.htmlExportError"));
+        toast.add({
+          type: "error",
+          title: error.message || t("designEditor.toasts.htmlExportError"),
+        });
       },
     });
   }, [
@@ -819,47 +854,48 @@ export function useEditorExportAndHandoff({
     t,
   });
 
-  const handleDownloadZip = useCallback(async () => {
-    if (!id) return;
-    try {
-      await flushEditsForServerExport();
-    } catch (error) {
-      toast.error(
-        error instanceof Error && error.message
-          ? error.message
-          : t("designEditor.toasts.zipExportError"),
-      );
-      return;
-    }
-    exportZipMutation.mutate({ id } as any, {
-      onSuccess: (result: any) => {
-        if (typeof result?.zipBase64 !== "string") {
-          toast.error(t("designEditor.toasts.zipCreateError"));
-          return;
+  const handleDownloadZip = useCallback(
+    async (picker?: SaveFilePicker) => {
+      if (!id) return;
+      try {
+        const status = await saveDesignZip({
+          picker,
+          suggestedName: fallbackExportName("zip"),
+          createZip: async () => {
+            await flushEditsForServerExport();
+            const result = await exportZipMutation.mutateAsync({ id });
+            if (typeof result.zipBase64 !== "string" || !result.zipBase64) {
+              throw new Error(t("designEditor.toasts.zipCreateError"));
+            }
+            return result;
+          },
+          download: triggerBlobDownload,
+        });
+        if (status === "saved") {
+          toast.add({
+            type: "success",
+            title: t("designEditor.toasts.zipDownloaded"),
+          });
         }
-        const binary = window.atob(result.zipBase64);
-        const bytes = new Uint8Array(binary.length);
-        for (let i = 0; i < binary.length; i += 1) {
-          bytes[i] = binary.charCodeAt(i);
-        }
-        triggerBlobDownload(
-          new Blob([bytes], { type: "application/zip" }),
-          result.filename || fallbackExportName("zip"),
-        );
-        toast.success(t("designEditor.toasts.zipDownloaded"));
-      },
-      onError: (error) => {
-        toast.error(error.message || t("designEditor.toasts.zipExportError"));
-      },
-    });
-  }, [
-    exportZipMutation,
-    fallbackExportName,
-    flushEditsForServerExport,
-    id,
-    t,
-    triggerBlobDownload,
-  ]);
+      } catch (error) {
+        toast.add({
+          type: "error",
+          title:
+            error instanceof Error && error.message
+              ? error.message
+              : t("designEditor.toasts.zipExportError"),
+        });
+      }
+    },
+    [
+      exportZipMutation,
+      fallbackExportName,
+      flushEditsForServerExport,
+      id,
+      t,
+      triggerBlobDownload,
+    ],
+  );
 
   const pngSelectedElements = useMemo(() => {
     const selectedIds = new Set(selectedLayerIdsState);
@@ -1113,7 +1149,10 @@ export function useEditorExportAndHandoff({
       if (error instanceof PngCaptureError) {
         console.error(`${format.toUpperCase()} capture failed:`, error);
         if (format === "pdf") {
-          toast.error(t("designEditor.toasts.pdfExportError"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.pdfExportError"),
+          });
           return;
         }
         const copy = {
@@ -1134,7 +1173,7 @@ export function useEditorExportAndHandoff({
                 : error.code === "selection-unresolved"
                   ? copy.selectionUnresolved
                   : copy.noPreview;
-        toast.error(t(key));
+        toast.add({ type: "error", title: t(key) });
         return;
       }
       console.error(`${format.toUpperCase()} capture failed:`, error);
@@ -1161,11 +1200,12 @@ export function useEditorExportAndHandoff({
           : format === "pdf"
             ? "designEditor.toasts.pdfExportError"
             : "designEditor.toasts.pngExportError";
-      toast.error(
-        t(errorKey, {
+      toast.add({
+        type: "error",
+        title: t(errorKey, {
           limit: Math.floor(MAX_EXPORT_RESOURCE_BYTES / (1024 * 1024)),
         }),
-      );
+      });
     },
     [t],
   );
