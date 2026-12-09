@@ -66,7 +66,7 @@ export async function createDesignAppProject({
         ),
       },
       message:
-        "Builder is not connected. Direct the user to connect, then retry create-builder-app.",
+        "Builder is not connected. Call connect-builder to show the connect card, then retry create-builder-app once the user connects.",
     };
   }
 

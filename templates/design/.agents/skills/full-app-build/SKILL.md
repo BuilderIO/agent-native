@@ -181,9 +181,10 @@ to revert its last turn. Design has no publish or deploy step in this version.
 When Builder credentials or the branch project ID aren't set up, the fusion
 actions return a `not-configured` status with a `cta` object instead of
 throwing — mirror the guidance `migrate-inline-design-to-app` already gives:
-surface the CTA's `label`/`description` and point the user at
-`connect-builder-app` or the given `connectUrl` to connect Builder, then
-retry the same fusion action. Don't silently fall back to an inline design in
+call `connect-builder` to render the inline connect card, tell the user to
+connect from it, then retry the same fusion action. This holds even when
+another check says Builder is connected: a pending Studio link needs the user
+to connect once more. Don't silently fall back to an inline design in
 this case — tell the user full app building needs Builder connected first.
 
 ## Timing Expectations
