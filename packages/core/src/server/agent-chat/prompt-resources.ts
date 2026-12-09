@@ -58,8 +58,10 @@ import {
 } from "../request-context.js";
 import { selectWorkspaceAppCandidates } from "../workspace-app-selection.js";
 import {
+  isModelInvocableSkill,
   isRuntimeVisibleScope,
   parseSkillFrontmatter,
+  skillListingDescription,
   sortResourceSkills,
 } from "./skill-frontmatter.js";
 
@@ -449,18 +451,27 @@ function ensureSentence(value: string): string {
  *  registry actually has for reading a skill; with none, the index is dropped
  *  because it would send the model to a tool it cannot call. */
 export function buildCompactSkillsSummary(
-  skills: ReadonlyArray<{ meta: { name: string; description?: string } }>,
+  allSkills: ReadonlyArray<{
+    meta: {
+      name: string;
+      description?: string;
+      whenToUse?: string;
+      disableModelInvocation?: boolean;
+    };
+  }>,
   skillReadTool: string | null,
   options?: { maxEntries?: number; maxDescriptionChars?: number },
 ): string | null {
+  const skills = allSkills.filter((s) => isModelInvocableSkill(s.meta));
   if (skills.length === 0 || !skillReadTool) return null;
   const listedSkills = skills.slice(
     0,
     options?.maxEntries ?? PROMPT_SKILL_SUMMARY_LIMIT,
   );
   const lines = listedSkills.map((s) => {
-    const description = s.meta.description?.trim()
-      ? ` - ${ensureSentence(compactPromptLine(s.meta.description, options?.maxDescriptionChars ?? PROMPT_SUMMARY_DESCRIPTION_MAX_CHARS))}`
+    const listing = skillListingDescription(s.meta);
+    const description = listing
+      ? ` - ${ensureSentence(compactPromptLine(listing, options?.maxDescriptionChars ?? PROMPT_SUMMARY_DESCRIPTION_MAX_CHARS))}`
       : "";
     return `- \`${s.meta.name}\`${description} Read with \`${skillReadTool} --slug "${skillDocsSlug(s.meta.name)}"\` before starting a task it applies to; reuse that page for the rest of the conversation.`;
   });
@@ -936,9 +947,12 @@ async function loadResourceSkillPromptEntries(
         if (isRequired) seen.add(name);
         if (
           !isRuntimeVisibleScope(meta.scope) ||
-          (meta.requiresLab && !enabledLabs.has(meta.requiresLab)) ||
-          (!isRequired && meta.userInvocable === false)
+          (meta.requiresLab && !enabledLabs.has(meta.requiresLab))
         ) {
+          continue;
+        }
+        if (!isRequired && !isModelInvocableSkill(meta)) {
+          seen.add(name);
           continue;
         }
         const scope = resourceScopeForOwner(resource.owner, owner);
@@ -970,7 +984,7 @@ async function loadResourceSkillPromptEntries(
         }
         seen.add(name);
         const description = compactPromptLine(
-          meta.description || "(no description)",
+          skillListingDescription(meta) || "(no description)",
           maxDescriptionChars,
         );
         entries.push({ resource, full, name, description, scope });
@@ -2120,7 +2134,9 @@ export async function loadResourcesForPrompt(
       buildCompactSkillsSummary(runtimeSkills, skillReadTool, promptSkills),
     );
   } else if (!runtimeToolHints) {
-    for (const skill of runtimeSkills) {
+    for (const skill of runtimeSkills.filter((s) =>
+      isModelInvocableSkill(s.meta),
+    )) {
       addSection(
         promptResourceBlock({
           name: skill.meta.name,

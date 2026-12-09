@@ -762,11 +762,20 @@ export const MentionPopover = forwardRef<
                                     <span className="min-w-0 truncate text-[0.8125rem] font-medium leading-4">
                                       {skill.name}
                                     </span>
-                                    {skill.description && (
+                                    {(skill.argumentHint ||
+                                      skill.description) && (
                                       <span
                                         data-mention-description
                                         className="ms-auto max-w-[60%] shrink-0 truncate text-[0.8125rem] leading-4 text-fg-muted"
                                       >
+                                        {skill.argumentHint && (
+                                          <span
+                                            data-mention-argument-hint
+                                            className="me-1.5 font-mono text-[0.75rem]"
+                                          >
+                                            {skill.argumentHint}
+                                          </span>
+                                        )}
                                         {skill.description}
                                       </span>
                                     )}
