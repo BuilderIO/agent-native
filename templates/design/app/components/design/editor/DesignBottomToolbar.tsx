@@ -72,6 +72,7 @@ import {
   getActiveShapeGroupTool,
   getToolbarGroups,
   resolveGroupTool,
+  type CreateGroupTool,
   type FrameGroupTool,
   type PenGroupTool,
   type ToolbarGroupId,
@@ -103,7 +104,7 @@ export type InteractCaptureTarget =
 type ToolDescriptor<Tool extends string> = {
   key: Tool;
   label: string;
-  shortcut?: string;
+  shortcut?: string | undefined;
   description?: string;
   disabled?: boolean;
   icon: () => ReactNode;
@@ -119,7 +120,6 @@ type ToolbarGroup = {
   icon: ReactNode;
   primaryShortcut?: string | undefined;
   description?: string | undefined;
-  variantActive?: boolean;
   onClick: () => void;
   options: DesignToolbarOption[];
 };
@@ -469,8 +469,13 @@ export function DesignBottomToolbar({
   const applePlatform = useApplePlatform();
   // Each group's main button keeps the last tool armed, so a second click draws
   // another Rectangle rather than going back to a Frame.
-  const activeFrameTool = getActiveFrameGroupTool(activeTool, frameToolDraws);
-  const activeShapeTool = getActiveShapeGroupTool(activeTool);
+  const activeCreateTool: CreateGroupTool | null =
+    getActiveFrameGroupTool(activeTool, frameToolDraws) ??
+    getActiveShapeGroupTool(activeTool);
+  const lastCreateTool = useLastUsedTool<CreateGroupTool>(
+    activeCreateTool,
+    frameToolDraws,
+  );
   const activePenTool = getActivePenGroupTool(activeTool);
   const lastPenTool = useLastUsedTool<PenGroupTool>(activePenTool, "pen");
   useEffect(() => {
@@ -588,60 +593,50 @@ export function DesignBottomToolbar({
   })();
 
   const createGroup = ((): ToolbarGroup => {
-    const shapeOption = (
+    const shapeTool = (
       key: ShapeTool,
-      icon: ReactNode,
+      icon: () => ReactNode,
       binding?: string,
-    ): DesignToolbarOption => ({
+    ): ToolDescriptor<CreateGroupTool> => ({
       key,
       label: t(`designEditor.tools.${key}`),
+      shortcut: binding,
+      description: t(`designEditor.toolHelp.${key}`),
       icon,
-      ...(binding ? { shortcut: shortcut(binding) } : {}),
-      active: key === activeShapeTool,
-      onSelect: () => onShape(key),
+      select: () => onShape(key),
     });
-    const selectFrame = () => {
-      onFrameToolDrawsChange("frame");
-      onFrame();
-    };
-    const selectScreen = () => {
-      onFrameToolDrawsChange("screen");
-      onFrame();
-    };
-    return {
+    const frameTool = (
+      key: FrameGroupTool,
+      icon: () => ReactNode,
+      binding?: string,
+    ): ToolDescriptor<CreateGroupTool> => ({
+      key,
+      label: t(`designEditor.tools.${key}`),
+      shortcut: binding,
+      description: t(`designEditor.toolHelp.${key}`),
+      icon,
+      select: () => {
+        onFrameToolDrawsChange(key);
+        onFrame();
+      },
+    });
+    return buildToolVariantGroup<CreateGroupTool>({
       id: "frame",
-      active: activeFrameTool !== null,
-      label: t("designEditor.tools.frame"),
       groupLabel: t("designEditor.tools.frame"),
-      icon: <IconFrame />,
-      primaryShortcut: "F",
-      description: t("designEditor.toolHelp.frame"),
-      variantActive: activeShapeTool !== null,
-      onClick: selectFrame,
-      options: [
-        {
-          key: "frame",
-          label: t("designEditor.tools.frame"),
-          icon: <IconFrame />,
-          shortcut: shortcut("F"),
-          active: activeFrameTool === "frame",
-          onSelect: selectFrame,
-        },
-        {
-          key: "screen",
-          label: t("designEditor.tools.screen"),
-          icon: <IconDevices />,
-          active: activeFrameTool === "screen",
-          onSelect: selectScreen,
-        },
-        shapeOption("rect", <IconSquare />, "r"),
-        shapeOption("ellipse", <IconOval />, "o"),
-        shapeOption("line", <IconLine />, "l"),
-        shapeOption("arrow", <IconArrowRight />, "shift+l"),
-        shapeOption("polygon", <IconHexagon />),
-        shapeOption("star", <IconStar />),
+      active: activeCreateTool,
+      lastUsed: lastCreateTool,
+      shortcutLabel: shortcut,
+      tools: [
+        frameTool("frame", () => <IconFrame />, "F"),
+        frameTool("screen", () => <IconDevices />),
+        shapeTool("rect", () => <IconSquare />, "r"),
+        shapeTool("ellipse", () => <IconOval />, "o"),
+        shapeTool("line", () => <IconLine />, "l"),
+        shapeTool("arrow", () => <IconArrowRight />, "shift+l"),
+        shapeTool("polygon", () => <IconHexagon />),
+        shapeTool("star", () => <IconStar />),
       ],
-    };
+    });
   })();
 
   const textGroup: ToolbarGroup = {
@@ -700,7 +695,6 @@ export function DesignBottomToolbar({
         ? {
             ...group,
             active: false,
-            variantActive: false,
             options: group.options.map((option) => ({
               ...option,
               active: false,
@@ -717,7 +711,6 @@ export function DesignBottomToolbar({
       icon={group.icon}
       optionsLabel={optionsLabel(group.groupLabel)}
       options={group.options}
-      variantActive={group.variantActive ?? false}
       onPrimary={group.onClick}
       primaryShortcut={group.primaryShortcut}
       description={group.description}
@@ -733,7 +726,7 @@ export function DesignBottomToolbar({
       shortcut: group.primaryShortcut
         ? shortcut(group.primaryShortcut)
         : undefined,
-      active: group.active || (group.variantActive ?? false),
+      active: group.active,
       onSelect: group.onClick,
       options: group.options,
     },

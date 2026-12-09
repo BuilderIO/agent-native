@@ -37,12 +37,10 @@ async function openDesign(
 
 async function useTool(app: App, name: ToolbarTool) {
   await selectTool(app.page, name);
-  // oracle-change: an armed shape shows as the Frame group's pressed options chevron, not a Rectangle button
+  // oracle-change: an armed shape takes over the Frame group's main button again.
   await expect(
     app.page.locator(
-      name === "Rectangle"
-        ? '[data-design-bottom-toolbar] [data-design-toolbar-group="frame"] [data-toolbar-disclosure][data-pressed]'
-        : `[data-design-bottom-toolbar] button[aria-label="${name}"][aria-pressed="true"]`,
+      `[data-design-bottom-toolbar] button[aria-label="${name}"][aria-pressed="true"]`,
     ),
   ).toHaveCount(1);
 }

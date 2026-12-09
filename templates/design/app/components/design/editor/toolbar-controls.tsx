@@ -222,7 +222,6 @@ export function DesignToolbarTool({
   onPrimary,
   primaryShortcut,
   description,
-  variantActive = false,
   disabled,
   disabledReason,
 }: {
@@ -237,7 +236,6 @@ export function DesignToolbarTool({
   /** Shown in the tooltip beside the label. */
   primaryShortcut?: string | undefined;
   description?: string | undefined;
-  variantActive?: boolean;
   disabled?: boolean | undefined;
   disabledReason?: string | undefined;
 }) {
@@ -281,7 +279,6 @@ export function DesignToolbarTool({
           <ToolbarButton
             aria-label={optionsLabel}
             data-toolbar-disclosure=""
-            data-pressed={variantActive ? "" : undefined}
             render={<MenuTrigger />}
           >
             <IconChevronDown />
