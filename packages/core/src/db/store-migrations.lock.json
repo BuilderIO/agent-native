@@ -643,6 +643,12 @@
       "checksum": "a17c0175452484cc"
     }
   ],
+  "identity_subjects": [
+    {
+      "name": "baseline",
+      "checksum": null
+    }
+  ],
   "integration_campaigns": [
     {
       "name": "baseline",

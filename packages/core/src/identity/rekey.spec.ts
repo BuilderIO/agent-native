@@ -1209,6 +1209,37 @@ describe("rekeyIdentity", () => {
     }
   });
 
+  it("moves the credential subject to the new address and refuses one already taken", async () => {
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
+    try {
+      await seed(pg);
+      await pg.exec(`
+        CREATE TABLE identity_subjects (email TEXT PRIMARY KEY, subject_id TEXT NOT NULL UNIQUE, created_at BIGINT NOT NULL);
+        INSERT INTO identity_subjects VALUES ('old@example.test', 'subject-old', 1);
+        INSERT INTO identity_subjects VALUES ('new@example.test', 'subject-new', 2);
+      `);
+      await expect(
+        pg.db.transaction((tx) =>
+          rekeyIdentity(dbAdapter(tx), "old@example.test", "new@example.test"),
+        ),
+      ).rejects.toThrow(/Credential subject collision/);
+
+      await pg.exec(
+        `DELETE FROM identity_subjects WHERE email = 'new@example.test'`,
+      );
+      await pg.db.transaction((tx) =>
+        rekeyIdentity(dbAdapter(tx), "old@example.test", "new@example.test"),
+      );
+      expect(
+        await pg
+          .prepare("SELECT email, subject_id FROM identity_subjects")
+          .all(),
+      ).toEqual([{ email: "new@example.test", subject_id: "subject-old" }]);
+    } finally {
+      await pg.close();
+    }
+  });
+
   it("refuses a destination tool-consent key collision", async () => {
     const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     try {

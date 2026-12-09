@@ -139,11 +139,13 @@ describe("personal grant encrypted-vault lifecycle", () => {
     }));
     expect(result.meta?.id).toBe(grantId);
     expect(result.resolved).toEqual(bundle);
-    expect(
-      (
-        await pg.query("SELECT scope_id FROM app_secrets WHERE scope = 'user'")
-      ).rows.every((row) => row.scope_id === newEmail),
-    ).toBe(true);
+    const owners = (
+      await pg.query(
+        "SELECT COALESCE(i.email, s.scope_id) AS owner FROM app_secrets s LEFT JOIN identity_subjects i ON i.subject_id = s.scope_id WHERE s.scope = 'user'",
+      )
+    ).rows.map((row) => row.owner);
+    expect(owners.length).toBeGreaterThan(0);
+    expect(new Set(owners)).toEqual(new Set([newEmail]));
     expect(
       await runWithRequestContext(
         { authUserId: "recreated-principal", userEmail: newEmail },

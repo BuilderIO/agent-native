@@ -152,7 +152,12 @@ describe("secrets storage bootstrap", () => {
   });
 
   it("rewrites BIGINT to BIGINT for Postgres so millisecond timestamps fit", async () => {
-    const execute = vi.fn(async () => ({ rows: [] as unknown[] }));
+    const execute = vi.fn(async (input: string | { sql: string }) => {
+      const sql = typeof input === "string" ? input : input.sql;
+      if (/FROM identity_subjects/.test(sql))
+        return { rows: [{ subject_id: "subject-alice" }] as unknown[] };
+      return { rows: [] as unknown[] };
+    });
 
     vi.doMock("../db/client.js", () => ({
       getEnclosingTransactionDbExec: () => undefined,
@@ -187,6 +192,8 @@ describe("secrets storage bootstrap", () => {
       if (/information_schema/i.test(String(sql))) {
         return { rows: [{ "?column?": 1 }] as unknown[] };
       }
+      if (/FROM identity_subjects/.test(String(sql)))
+        return { rows: [{ subject_id: "subject-alice" }] as unknown[] };
       return { rows: [] as unknown[] };
     });
 
@@ -946,8 +953,10 @@ describe("secrets storage CRUD (real pglite)", () => {
       ]),
     ).resolves.toBe(false);
     const remaining = await pglite.query(
-      "SELECT key FROM app_secrets WHERE scope = ? AND scope_id = ? ORDER BY key",
-      [userRef.scope, userRef.scopeId],
+      `SELECT s.key FROM app_secrets s
+         JOIN identity_subjects i ON i.subject_id = s.scope_id
+        WHERE s.scope = 'user' AND i.email = ? ORDER BY s.key`,
+      [userRef.scopeId],
     );
     expect(remaining.rows.map((row) => row.key)).toEqual([
       "OPENAI_API_KEY",
@@ -988,6 +997,91 @@ describe("secrets storage CRUD (real pglite)", () => {
     ).resolves.toBe(true);
     await expect(mod.readAppSecret(first)).resolves.toBeNull();
     await expect(mod.readAppSecret(second)).resolves.toBeNull();
+  });
+});
+
+describe("user scope keyed by subject (real pglite)", () => {
+  let pglite: Awaited<ReturnType<typeof createTestPglite>>;
+  let mod: typeof import("./storage.js");
+
+  beforeEach(async () => {
+    const loaded = await loadStorageWithPglite();
+    pglite = loaded.pglite;
+    mod = loaded.mod;
+  });
+
+  afterEach(async () => {
+    await pglite.close();
+    vi.resetModules();
+    vi.doUnmock("../db/client.js");
+  });
+
+  async function subjectOf(email: string): Promise<string | undefined> {
+    const row = (await pglite
+      .prepare("SELECT subject_id FROM identity_subjects WHERE email = ?")
+      .get(email)) as { subject_id: string } | undefined;
+    return row?.subject_id;
+  }
+
+  it("stores a user's secrets under their subject_id, never their email", async () => {
+    await mod.writeAppSecret({ ...userRef, value: "sk-live-abc12345" });
+
+    const subjectId = await subjectOf("alice@example.test");
+    expect(subjectId).toBeTruthy();
+    expect(
+      await pglite.prepare("SELECT scope_id FROM app_secrets").all(),
+    ).toEqual([{ scope_id: subjectId }]);
+    await expect(
+      mod.readAppSecret({ ...userRef, scopeId: "Alice@Example.test" }),
+    ).resolves.toMatchObject({ value: "sk-live-abc12345" });
+  });
+
+  it("reads email-keyed rows until the first write moves them onto the new subject", async () => {
+    await mod.writeAppSecret({ ...userRef, value: "older-value" });
+    await pglite.exec(`
+      UPDATE app_secrets SET scope_id = 'alice@example.test';
+      DELETE FROM identity_subjects;
+    `);
+
+    await expect(mod.readAppSecret(userRef)).resolves.toMatchObject({
+      value: "older-value",
+    });
+    expect(await subjectOf("alice@example.test")).toBeUndefined();
+
+    await mod.writeAppSecret({
+      ...userRef,
+      key: "SLACK_BOT_TOKEN",
+      value: "newer-value",
+    });
+
+    const subjectId = await subjectOf("alice@example.test");
+    expect(
+      await pglite
+        .prepare("SELECT key, scope_id FROM app_secrets ORDER BY key")
+        .all(),
+    ).toEqual([
+      { key: "OPENAI_API_KEY", scope_id: subjectId },
+      { key: "SLACK_BOT_TOKEN", scope_id: subjectId },
+    ]);
+    await expect(mod.readAppSecret(userRef)).resolves.toMatchObject({
+      value: "older-value",
+    });
+  });
+
+  it("gives an address its owner moved away from no access to their secrets", async () => {
+    await mod.writeAppSecret({ ...userRef, value: "sk-live-abc12345" });
+    await pglite.exec(
+      `UPDATE identity_subjects SET email = 'alice.new@example.test'`,
+    );
+
+    await expect(mod.readAppSecret(userRef)).resolves.toBeNull();
+    await mod.writeAppSecret({ ...userRef, value: "reused-address-value" });
+    await expect(
+      mod.readAppSecret({ ...userRef, scopeId: "alice.new@example.test" }),
+    ).resolves.toMatchObject({ value: "sk-live-abc12345" });
+    await expect(mod.readAppSecret(userRef)).resolves.toMatchObject({
+      value: "reused-address-value",
+    });
   });
 });
 

@@ -479,10 +479,12 @@ async function hasForeignPersonalCredentialInOrg(
   try {
     const { rows } = await getDbExec().execute({
       sql: `SELECT 1 FROM app_secrets s
-              JOIN org_members m ON LOWER(m.email) = LOWER(s.scope_id)
-                                AND m.federation_removal_pending_at IS NULL
+              LEFT JOIN identity_subjects i ON i.subject_id = s.scope_id
+              JOIN org_members m
+                ON LOWER(m.email) = LOWER(COALESCE(i.email, s.scope_id))
+               AND m.federation_removal_pending_at IS NULL
              WHERE s.key = ? AND s.scope = 'user'
-               AND m.org_id = ? AND LOWER(s.scope_id) <> ?
+               AND m.org_id = ? AND LOWER(COALESCE(i.email, s.scope_id)) <> ?
              LIMIT 1`,
       args: [key, ctx.orgId!, ctx.userEmail.toLowerCase()],
     });

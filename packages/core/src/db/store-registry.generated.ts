@@ -214,6 +214,11 @@ export const FRAMEWORK_STORES: ReadonlyArray<
       import("../server/identity-sso-store.js").then((m) => m.identitySsoStore),
   ],
   [
+    "identity_subjects",
+    () =>
+      import("../identity/subjects.js").then((m) => m.identitySubjectsStore),
+  ],
+  [
     "integration_campaigns",
     () =>
       import("../integrations/integration-campaigns-store.js").then(

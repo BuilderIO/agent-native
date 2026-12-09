@@ -39,6 +39,7 @@ export type IdentityColumn = {
     | "typed-scope"
     | "custom-scope"
     | "scope-key"
+    | "subject"
     | "unsupported-oauth";
   /** Email-change behavior. Omitted means rewrite the value to the new address. */
   emailChange?: IdentityEmailChange;
@@ -180,6 +181,7 @@ export const IDENTITY_REKEY_COLUMNS: readonly IdentityColumn[] = [
   { table: "tool_shares", column: "principal_id", mode: "user-share" },
   { table: "tool_shares", column: "created_by" },
   { table: "app_secrets", column: "scope_id", mode: "user-scope" },
+  { table: "identity_subjects", column: "email", mode: "subject" },
   {
     table: "integration_installations",
     column: "secret_scope_id",
@@ -1480,6 +1482,20 @@ export async function rekeyIdentity(
         await db.unsafe(
           `UPDATE app_secrets SET scope_id = CASE WHEN scope = 'user' THEN $3 ELSE $4 END WHERE ${where}`,
           [...args, newEmail, `solo:${newEmail}`],
+        );
+    } else if (entry.mode === "subject") {
+      const destination = await db.unsafe(
+        `SELECT 1 FROM identity_subjects WHERE email = LOWER($1) LIMIT 1`,
+        [newEmail],
+      );
+      if (destination.length)
+        throw new Error(
+          "Credential subject collision detected; no identity data was changed.",
+        );
+      if (!options.dryRun)
+        await db.unsafe(
+          `UPDATE identity_subjects SET email = LOWER($2) WHERE ${where}`,
+          [...args, newEmail],
         );
     } else if (entry.mode === "secret-scope") {
       if (!options.dryRun)
