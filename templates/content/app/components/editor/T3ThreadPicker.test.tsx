@@ -75,17 +75,59 @@ afterEach(() => {
   document.body.innerHTML = "";
 });
 
-function renderPicker() {
+function renderPicker({
+  thread,
+  discussionId,
+  onChange = () => {},
+}: {
+  thread?: string;
+  discussionId?: string;
+  onChange?: (choice: {
+    threadId: string | null;
+    title: string | null;
+  }) => void;
+} = {}) {
   act(() =>
     root.render(
       <T3ThreadPicker
-        mention={claudeCode}
+        mention={thread ? { ...claudeCode, thread } : claudeCode}
+        discussionId={discussionId}
         threadTitle={null}
-        onChange={() => {}}
+        onChange={onChange}
         onClose={() => {}}
       />,
     ),
   );
+}
+
+function t3Request(
+  overrides: Partial<T3AgentRequest> & Pick<T3AgentRequest, "id">,
+): T3AgentRequest {
+  return {
+    documentId: "document-1",
+    threadId: "discussion-1",
+    commentId: `comment-${overrides.id}`,
+    agent: "claude-code",
+    status: "working",
+    t3ThreadId: `t3-${overrides.id}`,
+    t3ThreadTitle: null,
+    t3ThreadLink: null,
+    replyCommentId: null,
+    error: null,
+    createdAt: "2026-12-07T12:00:00.000Z",
+    updatedAt: "2026-12-07T12:00:00.000Z",
+    ...overrides,
+  };
+}
+
+function pickerRows() {
+  return [...document.querySelectorAll<HTMLElement>('[role="option"]')];
+}
+
+function pickRow(text: string) {
+  const row = pickerRows().find((option) => option.textContent === text);
+  if (!row) throw new Error(`No "${text}" in the thread picker`);
+  act(() => row.click());
 }
 
 function openPicker() {
@@ -124,6 +166,84 @@ describe("T3ThreadPicker", () => {
 
     expect(document.querySelector("[data-t3-threads-loading]")).toBeNull();
     expect(document.body.textContent).toContain("Fix the sidebar");
+  });
+
+  describe("in a reply", () => {
+    beforeEach(() => {
+      requests.current = [
+        t3Request({
+          id: "discussion",
+          threadId: "discussion-1",
+          status: "working",
+          t3ThreadTitle: "Answer the reviewer",
+        }),
+        t3Request({
+          id: "page",
+          threadId: "discussion-2",
+          status: "answered",
+          t3ThreadTitle: "Fix the sidebar",
+          updatedAt: "2026-12-07T12:30:00.000Z",
+        }),
+      ];
+      threads.result = {
+        isPending: false,
+        isError: false,
+        isSuccess: true,
+        data: {
+          threads: [
+            { threadId: "t3-discussion", title: "Answer the reviewer" },
+            { threadId: "t3-page", title: "Fix the sidebar" },
+            { threadId: "t3-other", title: "Other work" },
+          ],
+        },
+      };
+    });
+
+    it("R1/R3: shows the discussion's thread, listed first as answering it, before the page's last answered thread and New thread", () => {
+      renderPicker({ thread: "t3-discussion", discussionId: "discussion-1" });
+
+      expect(
+        host.querySelector("[data-t3-thread-picker]")?.textContent,
+      ).toContain("Answer the reviewer");
+      openPicker();
+      expect(pickerRows().map((row) => row.textContent)).toEqual([
+        "Answer the reviewercomments.t3AnsweringThisDiscussion",
+        "Fix the sidebarcomments.t3LastAnsweredHere",
+        "comments.t3NewThread",
+        "Other work",
+      ]);
+    });
+
+    it("R3: still lets the reply start a new thread or go to another one", () => {
+      const picks: unknown[] = [];
+      renderPicker({
+        thread: "t3-discussion",
+        discussionId: "discussion-1",
+        onChange: (choice) => picks.push(choice),
+      });
+
+      openPicker();
+      pickRow("comments.t3NewThread");
+      openPicker();
+      pickRow("Other work");
+
+      expect(picks).toEqual([
+        { threadId: null, title: null },
+        { threadId: "t3-other", title: "Other work" },
+      ]);
+    });
+
+    it("R4: lists only the page's last answered thread outside a discussion", () => {
+      renderPicker({ thread: "t3-page" });
+
+      openPicker();
+      expect(pickerRows().map((row) => row.textContent)).toEqual([
+        "Fix the sidebarcomments.t3LastAnsweredHere",
+        "comments.t3NewThread",
+        "Answer the reviewer",
+        "Other work",
+      ]);
+    });
   });
 });
 
