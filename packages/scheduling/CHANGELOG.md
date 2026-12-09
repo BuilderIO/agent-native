@@ -1,5 +1,16 @@
 # @agent-native/scheduling
 
+## 0.4.12
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [26dabb9]
+- Updated dependencies [3c67906]
+- Updated dependencies [34a6dc7]
+- Updated dependencies
+  - @agent-native/toolkit@0.240.1
+
 ## 0.4.11
 
 ### Patch Changes
@@ -1549,18 +1560,5 @@
 - Release all public npm packages with a patch version bump.
 - Updated dependencies
   - @agent-native/toolkit@0.17.6
-
-## 0.1.51
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 4776e61: Reduce CI lint warnings with safer type narrowing, callback binding, and explicit async intent.
-- Updated dependencies [ac1ecfc]
-- Updated dependencies
-- Updated dependencies [5a12f71]
-- Updated dependencies [d2b314b]
-- Updated dependencies [5c96078]
-  - @agent-native/toolkit@0.17.5
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

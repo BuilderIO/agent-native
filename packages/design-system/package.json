@@ -1,6 +1,6 @@
 {
   "name": "@agent-native/design-system",
-  "version": "0.240.0",
+  "version": "0.240.1",
   "description": "Design tokens, color generation and scoped CSS for composable creative editors.",
   "license": "MIT",
   "repository": {
