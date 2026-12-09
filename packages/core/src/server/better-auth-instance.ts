@@ -128,7 +128,11 @@ import {
 import { getWorkspaceA2ADerivedSecret } from "./derived-secret.js";
 import { emailAuthLinkLandingUrl } from "./email-auth-links.js";
 import { resolveEmailPasswordAuthPolicy } from "./email-password-auth-policy.js";
-import { getDeploymentEmailReadiness, sendEmail } from "./email.js";
+import {
+  EmailProviderError,
+  getDeploymentEmailReadiness,
+  sendEmail,
+} from "./email.js";
 import {
   canonicalFrameworkPathname,
   publicFrameworkPath,
@@ -2267,6 +2271,12 @@ async function createBetterAuthInstance(
   const emailReadiness = getDeploymentEmailReadiness();
   const { requireEmailVerification, disableSignUp } =
     resolveEmailPasswordAuthPolicy(emailReadiness);
+  console.info("[auth] email/password sign-up policy", {
+    emailProvider: emailReadiness.provider,
+    emailReadiness: emailReadiness.status,
+    requireEmailVerification,
+    disableSignUp,
+  });
 
   const shouldMirrorGoogleAccountTokens =
     (config?.googleScopes?.length ?? 0) > 0;
@@ -2435,16 +2445,32 @@ async function createBetterAuthInstance(
         : CORE_VERIFY_SIGNUP_EMAIL_ID,
       { email: user.email, verifyUrl: deliveredVerifyUrl },
     );
-    await sendEmail({
-      to: user.email,
-      ...renderedEmail,
-      disableClickTracking: true,
-      templateId: emailChange
-        ? CORE_CHANGE_EMAIL_VERIFICATION_EMAIL_ID
-        : CORE_VERIFY_SIGNUP_EMAIL_ID,
-      authCritical: true,
-      timeoutMs: VERIFICATION_EMAIL_TIMEOUT_MS,
-    });
+    try {
+      await sendEmail({
+        to: user.email,
+        ...renderedEmail,
+        disableClickTracking: true,
+        templateId: emailChange
+          ? CORE_CHANGE_EMAIL_VERIFICATION_EMAIL_ID
+          : CORE_VERIFY_SIGNUP_EMAIL_ID,
+        authCritical: true,
+        timeoutMs: VERIFICATION_EMAIL_TIMEOUT_MS,
+      });
+    } catch (error) {
+      console.error("[auth] verification email send failed", {
+        provider: emailReadiness.provider,
+        readiness: emailReadiness.status,
+        recipientDomain: user.email.split("@")[1],
+        ...(error instanceof EmailProviderError
+          ? {
+              from: error.from,
+              status: error.responseStatus,
+              response: error.responseBody,
+            }
+          : { error }),
+      });
+      throw error;
+    }
   };
 
   const auth = betterAuth({
