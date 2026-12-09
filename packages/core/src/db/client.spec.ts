@@ -1,4 +1,10 @@
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -17,6 +23,7 @@ describe("PGlite dev reloads", () => {
     __agentNativePgliteClientsPendingClose?: Map<string, { client: unknown }>;
     __agentNativePgliteProcessLocks?: Map<string, unknown>;
     __agentNativePgliteProcessExitCleanupRegistered?: boolean;
+    __agentNativePgliteLockProbeAnswerer?: boolean;
   };
   let dataDir = "";
 
@@ -30,6 +37,7 @@ describe("PGlite dev reloads", () => {
     delete processState.__agentNativePgliteClientsPendingClose;
     delete processState.__agentNativePgliteProcessLocks;
     delete processState.__agentNativePgliteProcessExitCleanupRegistered;
+    delete processState.__agentNativePgliteLockProbeAnswerer;
     vi.doUnmock("@electric-sql/pglite");
     vi.resetModules();
     if (dataDir) rmSync(dataDir, { recursive: true, force: true });
@@ -78,6 +86,41 @@ describe("PGlite dev reloads", () => {
 
     expect(reloaded).toBe(first);
     expect(create).toHaveBeenCalledTimes(1);
+  });
+
+  it("reclaims an own-pid lock no live thread answers for, but not one that is answered", async () => {
+    dataDir = mkdtempSync(join(tmpdir(), "agent-native-pglite-thread-lock-"));
+    const lockPath = `${dataDir}.agent-native-pglite.lock`;
+    const create = vi.fn(async () => ({ close: vi.fn(async () => {}) }));
+    vi.doMock("@electric-sql/pglite", () => ({ PGlite: { create } }));
+    const { getPgliteClient } = await import("./client.js");
+    const { BroadcastChannel } = await import("node:worker_threads");
+    const liveThread = new BroadcastChannel(
+      "agent-native-pglite-process-locks",
+    );
+    liveThread.onmessage = (event) => {
+      const probe = (event as { data: { probe?: string } }).data.probe;
+      if (probe === "live") liveThread.postMessage({ held: probe });
+    };
+    try {
+      writeFileSync(
+        lockPath,
+        JSON.stringify({ pid: process.pid, token: "live" }),
+      );
+      await expect(getPgliteClient(`pglite:${dataDir}`)).rejects.toThrow(
+        /already owned by process/,
+      );
+      expect(JSON.parse(readFileSync(lockPath, "utf8")).token).toBe("live");
+
+      writeFileSync(
+        lockPath,
+        JSON.stringify({ pid: process.pid, token: "dead" }),
+      );
+      await getPgliteClient(`pglite:${dataDir}`);
+      expect(JSON.parse(readFileSync(lockPath, "utf8")).token).not.toBe("dead");
+    } finally {
+      liveThread.close();
+    }
   });
 
   it("keeps the process lock until an interrupted PGlite client closes", async () => {
