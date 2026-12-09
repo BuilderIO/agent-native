@@ -28,6 +28,7 @@ import {
 import {
   appendOutputTail,
   buildStepFailureReport,
+  settleBuildStep,
 } from "./build-failure-report.js";
 import { resolveDeployPostBuildInvocation } from "./deploy-build.js";
 import {
@@ -478,45 +479,42 @@ function runBuildStep(
       process.stderr.write(chunk);
     });
 
-    child.on("error", (err) => {
-      const template = inferFirstPartyTemplate(process.cwd());
-      const tags = {
-        source: "build-step",
-        buildStep: opts.label,
-        ...(template ? { template } : {}),
-      };
-      captureCliException(err, {
-        handled: false,
-        tags,
-        extra: { stage: "spawn" },
-      });
-      reportToSentryAndExit(1, err, { tags, extra: { stage: "spawn" } });
-    });
-
-    child.on("close", (code, signal) => {
-      const exitCode = code ?? (signal ? 1 : 0);
-      if (exitCode === 0) {
-        resolve();
-        return;
-      }
-      const report = buildStepFailureReport({
-        label: opts.label,
-        exitCode,
-        signal: signal ?? null,
-        template: inferFirstPartyTemplate(process.cwd()),
-        output,
-      });
-      const err = report.error;
-      captureCliException(err, {
-        handled: false,
-        tags: report.tags,
-        extra: report.extra,
-      });
-      reportToSentryAndExit(exitCode, err, {
-        fingerprint: report.fingerprint,
-        tags: report.tags,
-        extra: report.extra,
-      });
+    settleBuildStep(child, {
+      onError: (err) => {
+        const template = inferFirstPartyTemplate(process.cwd());
+        const tags = {
+          source: "build-step",
+          buildStep: opts.label,
+          ...(template ? { template } : {}),
+        };
+        captureCliException(err, {
+          handled: false,
+          tags,
+          extra: { stage: "spawn" },
+        });
+        reportToSentryAndExit(1, err, { tags, extra: { stage: "spawn" } });
+      },
+      onSuccess: resolve,
+      onFailure: (exitCode, signal) => {
+        const report = buildStepFailureReport({
+          label: opts.label,
+          exitCode,
+          signal,
+          template: inferFirstPartyTemplate(process.cwd()),
+          output,
+        });
+        const err = report.error;
+        captureCliException(err, {
+          handled: false,
+          tags: report.tags,
+          extra: report.extra,
+        });
+        reportToSentryAndExit(exitCode, err, {
+          fingerprint: report.fingerprint,
+          tags: report.tags,
+          extra: report.extra,
+        });
+      },
     });
   });
 }

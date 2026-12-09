@@ -1,3 +1,5 @@
+import type { EventEmitter } from "node:events";
+
 import { KnownCliError } from "./telemetry-sanitize.js";
 
 export interface BuildStepFailureInput {
@@ -10,6 +12,7 @@ export interface BuildStepFailureInput {
 }
 
 const MAX_OUTPUT_TAIL = 8192;
+const OUTPUT_DRAIN_MS = 1000;
 const ANSI_RE = /\u001b\[[0-9;]*m/g;
 
 // First match wins. Labels are fixed text; nothing from the output is copied.
@@ -34,6 +37,51 @@ const TS_CODE_RE = /\berror (TS\d{4,5})\b/;
 /** Appends a chunk of step output, keeping only the last few kilobytes. */
 export function appendOutputTail(tail: string, chunk: Buffer | string): string {
   return (tail + chunk.toString()).slice(-MAX_OUTPUT_TAIL);
+}
+
+/**
+ * Settles a build step exactly once. Termination follows `exit`, because
+ * `close` waits for every holder of the stdio pipes and a descendant that
+ * inherited them can delay it forever. A failure then waits for `close` so
+ * buffered output is complete, but no longer than `drainMs`. A spawn `error`
+ * is final: Node follows it with `close`, which must not report again.
+ */
+export function settleBuildStep(
+  child: EventEmitter,
+  handlers: {
+    onError: (err: Error) => void;
+    onSuccess: () => void;
+    onFailure: (exitCode: number, signal: string | null) => void;
+  },
+  drainMs: number = OUTPUT_DRAIN_MS,
+): void {
+  let settled = false;
+  let exited = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const settle = (): boolean => {
+    if (settled) return false;
+    settled = true;
+    clearTimeout(timer);
+    return true;
+  };
+
+  child.on("error", (err: Error) => {
+    if (settle()) handlers.onError(err);
+  });
+  child.on("exit", (code: number | null, signal: string | null) => {
+    if (settled || exited) return;
+    exited = true;
+    const exitCode = code ?? (signal ? 1 : 0);
+    if (exitCode === 0) {
+      if (settle()) handlers.onSuccess();
+      return;
+    }
+    const finish = () => {
+      if (settle()) handlers.onFailure(exitCode, signal ?? null);
+    };
+    child.once("close", finish);
+    timer = setTimeout(finish, drainMs);
+  });
 }
 
 /**

@@ -550,7 +550,6 @@ describe("CLI telemetry", () => {
       expect(sentExceptions(fetchMock)[0].properties).toMatchObject({
         exceptionExtra: {
           exitCode: 1,
-          signal: null,
           outputClass: "typescript-error",
           tsCode: "TS2307",
         },

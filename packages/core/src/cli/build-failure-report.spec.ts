@@ -1,9 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { EventEmitter } from "node:events";
+
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   appendOutputTail,
   buildStepFailureReport,
   classifyBuildOutput,
+  settleBuildStep,
 } from "./build-failure-report.js";
 import { errorHint } from "./telemetry-sanitize.js";
 
@@ -136,7 +139,14 @@ describe("buildStepFailureReport", () => {
       },
     });
 
-    const sent = JSON.stringify(report);
+    const sent = JSON.stringify({
+      ...report,
+      error: {
+        name: report.error.name,
+        message: report.error.message,
+        stack: report.error.stack,
+      },
+    });
     expect(report.extra).toEqual({
       exitCode: 1,
       signal: null,
@@ -169,5 +179,86 @@ describe("buildStepFailureReport", () => {
     });
 
     expect(errorHint(report.error)).toBe('Build step "deploy-build" failed');
+  });
+});
+
+describe("settleBuildStep", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  function watch(drainMs = 1000) {
+    vi.useFakeTimers();
+    const child = new EventEmitter();
+    const handlers = {
+      onError: vi.fn(),
+      onSuccess: vi.fn(),
+      onFailure: vi.fn(),
+    };
+    settleBuildStep(child, handlers, drainMs);
+    return { child, handlers };
+  }
+
+  it("resolves a successful exit without waiting for close", () => {
+    const { child, handlers } = watch();
+
+    child.emit("exit", 0, null);
+
+    expect(handlers.onSuccess).toHaveBeenCalledTimes(1);
+    expect(handlers.onFailure).not.toHaveBeenCalled();
+  });
+
+  it("reports a failure on close as soon as the output has drained", () => {
+    const { child, handlers } = watch();
+
+    child.emit("exit", 2, null);
+    expect(handlers.onFailure).not.toHaveBeenCalled();
+    child.emit("close", 2, null);
+    vi.advanceTimersByTime(5000);
+
+    expect(handlers.onFailure).toHaveBeenCalledTimes(1);
+    expect(handlers.onFailure).toHaveBeenCalledWith(2, null);
+  });
+
+  it("reports a failure at the deadline when close never comes", () => {
+    const { child, handlers } = watch(1000);
+
+    child.emit("exit", null, "SIGKILL");
+    vi.advanceTimersByTime(999);
+    expect(handlers.onFailure).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1);
+    child.emit("close", null, "SIGKILL");
+
+    expect(handlers.onFailure).toHaveBeenCalledTimes(1);
+    expect(handlers.onFailure).toHaveBeenCalledWith(1, "SIGKILL");
+  });
+
+  it("reports a spawn error once and ignores the close that follows", () => {
+    const { child, handlers } = watch();
+    const err = Object.assign(new Error("spawn nope ENOENT"), {
+      code: "ENOENT",
+    });
+
+    child.emit("error", err);
+    child.emit("close", -2, null);
+    child.emit("exit", 1, null);
+    vi.advanceTimersByTime(5000);
+
+    expect(handlers.onError).toHaveBeenCalledTimes(1);
+    expect(handlers.onError).toHaveBeenCalledWith(err);
+    expect(handlers.onFailure).not.toHaveBeenCalled();
+    expect(handlers.onSuccess).not.toHaveBeenCalled();
+  });
+
+  it("does not report twice when an error arrives while draining", () => {
+    const { child, handlers } = watch();
+
+    child.emit("exit", 1, null);
+    child.emit("error", new Error("late"));
+    child.emit("close", 1, null);
+    vi.advanceTimersByTime(5000);
+
+    expect(handlers.onError).toHaveBeenCalledTimes(1);
+    expect(handlers.onFailure).not.toHaveBeenCalled();
   });
 });
