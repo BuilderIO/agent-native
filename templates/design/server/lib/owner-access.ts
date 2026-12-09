@@ -35,7 +35,8 @@ export async function withOwnerBuilderAccess<T>(
     studio = await getAnStudioKey(owner);
   } catch (error) {
     if (!(error instanceof AnStudioAccountError)) throw error;
-    if (error.code === "account_exists") return fn(caller, true);
+    if (error.code === "account_exists")
+      return fn(caller, caller.toLowerCase() === owner.email.toLowerCase());
     fail(error.message, { statusCode: 503, errorCode: error.code });
   }
   return runWithRequestContext(

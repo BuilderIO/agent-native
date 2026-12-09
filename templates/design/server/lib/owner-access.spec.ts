@@ -84,8 +84,18 @@ describe("withOwnerBuilderAccess", () => {
         linkPending,
       ]),
       // oracle-change: account_exists no longer marks the owner existing in Design
-    ).resolves.toEqual(["editor@example.com", true]);
+    ).resolves.toEqual(["editor@example.com", false]);
     expect(mocks.context).not.toHaveBeenCalled();
+  });
+
+  it("asks only the owner to link Studio", async () => {
+    mocks.caller.mockReturnValue("owner@example.com");
+    mocks.getKey.mockRejectedValue(
+      new AnStudioAccountError("account_exists", "exists"),
+    );
+    await expect(
+      withOwnerBuilderAccess("d1", async (_caller, linkPending) => linkPending),
+    ).resolves.toBe(true);
   });
 
   it("fails loudly when the key can't be set up", async () => {
