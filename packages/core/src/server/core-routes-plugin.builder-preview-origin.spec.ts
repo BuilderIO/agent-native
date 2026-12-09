@@ -380,7 +380,7 @@ describe("Builder connect Studio link", () => {
     );
     const callback = await dispatch(
       nitroApp,
-      `${LOOPBACK_ORIGIN}${CALLBACK_PATH}?state=${encodeURIComponent(state!)}&code=authorization-code`,
+      `${LOOPBACK_ORIGIN}${CALLBACK_PATH}?state=${encodeURIComponent(state ?? "")}&code=authorization-code`,
       headers,
     );
     return { nitroApp, callback };
