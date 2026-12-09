@@ -69,12 +69,21 @@ interface AnUser {
   name: string | null;
 }
 
-async function readAnUser(email: string): Promise<AnUser> {
+async function readAnUserRow(email: string) {
   const { rows } = await getDbExec().execute({
     sql: `SELECT id, name FROM "user" WHERE LOWER(email) = ? LIMIT 1`,
     args: [email],
   });
-  const row = rows[0];
+  return rows[0];
+}
+
+async function readAnUserId(email: string): Promise<string | undefined> {
+  const row = await readAnUserRow(email);
+  return typeof row?.id === "string" ? row.id : undefined;
+}
+
+async function readAnUser(email: string): Promise<AnUser> {
+  const row = await readAnUserRow(email);
   if (!row || typeof row.id !== "string") {
     throw new AnStudioAccountError(
       "setup_failed",
@@ -371,7 +380,11 @@ export async function removeAnStudioMember(
   const spaceId = await readSpaceId(owner.orgId);
   if (!spaceId) return;
   try {
-    await removeBuilderSpaceMember({ email, spaceId });
+    await removeBuilderSpaceMember({
+      email,
+      spaceId,
+      agentNativeUserId: await readAnUserId(email),
+    });
   } catch (error) {
     const code =
       error instanceof BuilderAccountProvisioningError ? error.code : null;
