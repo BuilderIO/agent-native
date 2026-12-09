@@ -113,6 +113,12 @@ export default defineAction({
       .describe(
         "Internal Builder continuation mode. Read the next page from the persisted continuation offset.",
       ),
+    builderContinuationRetry: z
+      .boolean()
+      .optional()
+      .describe(
+        "Internal Builder continuation mode. Someone clicked Retry, so the continued read's webhook events say it was started by hand.",
+      ),
     expectedBuilderContinuationOffset: z
       .number()
       .int()
@@ -233,7 +239,10 @@ export default defineAction({
           runFullRefresh: args.fullRefresh === true,
           finishPagination: args.finishBuilderPagination === true,
           trigger:
-            args.finishBuilderPagination === true ? "background" : "manual",
+            args.finishBuilderPagination === true &&
+            args.builderContinuationRetry !== true
+              ? "background"
+              : "manual",
           refreshClaimId: claimedSource.claimId,
         }).catch(async (error: unknown) => {
           await releaseBuilderCmsSourceRefreshClaim({

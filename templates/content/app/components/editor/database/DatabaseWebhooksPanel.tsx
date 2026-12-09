@@ -108,12 +108,21 @@ export function DatabaseWebhooksPanel({
   const [confirmingDelete, setConfirmingDelete] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<string | null>(null);
   const mounted = useRef(true);
+  const unacknowledgedSecret = useRef<string | null>(null);
+  const translate = useRef(t);
   const removeButtons = useRef(new Map<string, HTMLButtonElement>());
+  const addButton = useRef<HTMLButtonElement>(null);
   const confirmId = useId();
+  useEffect(() => {
+    translate.current = t;
+  }, [t]);
   useEffect(() => {
     mounted.current = true;
     return () => {
       mounted.current = false;
+      const pending = unacknowledgedSecret.current;
+      unacknowledgedSecret.current = null;
+      if (pending) showSecretToast(pending, translate.current);
     };
   }, []);
 
@@ -127,6 +136,7 @@ export function DatabaseWebhooksPanel({
 
   const refresh = () =>
     queryClient.invalidateQueries({ queryKey: ["action", LIST_ACTION] });
+  const webhooks = list.data?.webhooks ?? [];
 
   const cancelRemove = (webhookId: string) => {
     setConfirmingDelete(null);
@@ -137,6 +147,19 @@ export function DatabaseWebhooksPanel({
     setDeleting(webhook.id);
     try {
       await callAction("delete-content-webhook", { id: webhook.id });
+      const index = webhooks.findIndex(
+        (candidate) => candidate.id === webhook.id,
+      );
+      const others = webhooks.filter(
+        (candidate) => candidate.id !== webhook.id,
+      );
+      const neighbor = others.find(
+        (_, position) => position === Math.min(index, others.length - 1),
+      );
+      const nextFocus =
+        (neighbor ? removeButtons.current.get(neighbor.id) : undefined) ??
+        addButton.current;
+      nextFocus?.focus();
       setConfirmingDelete(null);
       toast.success(t("databaseWebhooks.removed"));
       await refresh();
@@ -149,14 +172,19 @@ export function DatabaseWebhooksPanel({
     }
   };
 
-  const webhooks = list.data?.webhooks ?? [];
   return (
     <div className="grid gap-3" data-database-webhooks>
       <p className="px-1 text-xs text-muted-foreground">
         {t("databaseWebhooks.intro")}
       </p>
       {secret ? (
-        <WebhookSecretNotice secret={secret} onDone={() => setSecret(null)} />
+        <WebhookSecretNotice
+          secret={secret}
+          onDone={() => {
+            unacknowledgedSecret.current = null;
+            setSecret(null);
+          }}
+        />
       ) : null}
       {list.isPending ? (
         <div className="flex items-center gap-2 px-1 text-sm text-muted-foreground">
@@ -251,6 +279,9 @@ export function DatabaseWebhooksPanel({
           onCancel={() => setAdding(false)}
           onCreated={async (newSecret) => {
             if (mounted.current) {
+              const shown = unacknowledgedSecret.current;
+              if (shown) showSecretToast(shown, t);
+              unacknowledgedSecret.current = newSecret;
               setAdding(false);
               setSecret(newSecret);
             } else {
@@ -261,6 +292,7 @@ export function DatabaseWebhooksPanel({
         />
       ) : (
         <Button
+          ref={addButton}
           size="sm"
           variant="outline"
           className="justify-self-start"

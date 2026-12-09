@@ -1056,18 +1056,18 @@ async function updateState(
 async function claimSync(
   sourceId: string,
   now: string,
-): Promise<string | null> {
+): Promise<{ claimId: string; state: GitHubSourceState } | null> {
   const claimId = randomUUID();
-  let claimed = false;
+  const claim: { won: GitHubSourceState | null } = { won: null };
   await updateState(
     sourceId,
     now,
     (state) => {
-      claimed = false;
+      claim.won = null;
       if (state.claim && Date.parse(state.claim.until) > Date.parse(now)) {
         return null;
       }
-      claimed = true;
+      claim.won = state;
       return {
         ...state,
         claim: {
@@ -1078,7 +1078,7 @@ async function claimSync(
     },
     () => ({ syncState: "refreshing" }),
   );
-  return claimed ? claimId : null;
+  return claim.won ? { claimId, state: claim.won } : null;
 }
 
 /** Waits, at most until `until`, for the sync holding the link's lease to end. */
@@ -2443,13 +2443,13 @@ export async function syncGitHubSource(
       },
     );
   }
-  const claimId = await claimSync(options.sourceId, now);
-  if (!claimId) return emptyResult("busy", loaded.state.pendingCommitSha);
+  const claim = await claimSync(options.sourceId, now);
+  if (!claim) return emptyResult("busy", loaded.state.pendingCommitSha);
+  const { claimId } = claim;
 
   const { database, source } = loaded;
   let state = loaded.state;
-  const claimed = await readSource(options.sourceId);
-  const firstImport = !(claimed ?? loaded).state.syncedCommitSha;
+  const firstImport = !claim.state.syncedCommitSha;
   const webhookEvents = { queued: 0 };
   let endState: "synced" | "partial" | "error" = "error";
   const release = (

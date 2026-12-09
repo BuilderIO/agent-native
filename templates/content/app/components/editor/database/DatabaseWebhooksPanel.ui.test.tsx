@@ -156,7 +156,7 @@ describe("DatabaseWebhooksPanel", () => {
   });
 
   it("adds a webhook for new rows and the chosen events, and shows its secret once", async () => {
-    await open();
+    const view = await open();
     await click(byText("Add webhook"));
     const save = byText("Add webhook") as HTMLButtonElement;
     expect(save.disabled).toBe(true);
@@ -189,6 +189,9 @@ describe("DatabaseWebhooksPanel", () => {
     await click(byText("Done"));
     expect(document.querySelector("[data-webhook-secret]")).toBeNull();
     expect(document.body.textContent).not.toContain(SECRET);
+
+    view.rerender(inEnglish(null));
+    expect(toast).not.toHaveBeenCalled();
   });
 
   it("removes a webhook only after the second click", async () => {
@@ -204,6 +207,7 @@ describe("DatabaseWebhooksPanel", () => {
       expect(document.body.textContent).toContain("No webhooks yet."),
     );
     expect(bodiesOf("delete-content-webhook")).toEqual([{ id: "wh-1" }]);
+    expect(document.activeElement).toBe(byText("Add webhook"));
   });
 
   it("keeps the secret reachable when the panel closes before the webhook is added", async () => {
@@ -230,6 +234,27 @@ describe("DatabaseWebhooksPanel", () => {
         "Webhook added. Copy its signing secret now: it won't be shown again.",
         expect.objectContaining({ description: SECRET }),
       ),
+    );
+  });
+
+  it("moves a secret nobody clicked Done on to a notice when the panel closes", async () => {
+    const view = await open();
+    await click(byText("Add webhook"));
+    await typeInto(
+      controlFor("URL") as HTMLInputElement,
+      "https://hooks.example.com/closing",
+    );
+    await click(byText("Add webhook"));
+    await vi.waitFor(() =>
+      expect(document.querySelector("[data-webhook-secret]")).not.toBeNull(),
+    );
+    expect(toast).not.toHaveBeenCalled();
+
+    view.rerender(inEnglish(null));
+
+    expect(toast).toHaveBeenCalledWith(
+      "Webhook added. Copy its signing secret now: it won't be shown again.",
+      expect.objectContaining({ description: SECRET }),
     );
   });
 

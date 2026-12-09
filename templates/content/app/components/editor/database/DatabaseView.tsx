@@ -2120,6 +2120,7 @@ function DatabaseTable({
       expectedBuilderContinuationOffset?: number,
       onSuccess?: () => void,
       fullRefresh = false,
+      retry = false,
     ) => {
       if (!acquireDatabaseSourceOperation(refreshSourceInFlightRef, sourceId)) {
         return false;
@@ -2131,6 +2132,7 @@ function DatabaseTable({
           expectedBuilderContinuationOffset,
           fullRefresh: fullRefresh || undefined,
           finishBuilderPagination: fullRefresh || undefined,
+          builderContinuationRetry: retry || undefined,
         },
         {
           onError,
@@ -4473,6 +4475,7 @@ function DatabaseTable({
                 () => handleBuilderContinuationError(continuationKey),
                 builderSource.metadata.lastReadNextOffset,
                 () => handleBuilderContinuationSuccess(continuationKey),
+                true,
                 true,
               );
             }}

@@ -2798,6 +2798,7 @@ function mergeMessages(overrides: PartialMessages): Messages {
     designScreen: enUS.designScreen,
     builderAutosave: enUS.builderAutosave,
     agentContext: enUS.agentContext,
+    databaseWebhooks: enUS.databaseWebhooks,
     creativeContext: {
       ...enUS.creativeContext,
       ...overrides.creativeContext,

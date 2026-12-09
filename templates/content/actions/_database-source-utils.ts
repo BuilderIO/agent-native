@@ -289,7 +289,7 @@ type SourceMetadataRecord = {
   lastReadSuspiciousEmpty?: boolean;
   activeReadSourceRowIds?: string[];
   activeReadStartedAt?: string;
-  activeReadIsInitialImport?: true;
+  initialImportPending?: true;
   sourceFetchState?: "idle" | "fetching" | "error";
   builderContinuationClaimId?: string;
   builderContinuationClaimOffset?: number;
@@ -6800,15 +6800,18 @@ export function serializeBuilderCmsSourceReadMetadataRecord(args: {
           ? "error"
           : "idle"),
   };
+  const readCompleted =
+    metadata.sourceFetchState === "idle" &&
+    args.readState === "live" &&
+    args.suspiciousEmpty !== true;
   if (
-    metadata.sourceFetchState === "fetching" &&
-    ((args.progress?.startOffset ?? 0) > 0
-      ? existingMetadata?.activeReadIsInitialImport === true
-      : args.initialImport === true)
+    !readCompleted &&
+    (args.initialImport === true ||
+      existingMetadata?.initialImportPending === true)
   ) {
-    metadata.activeReadIsInitialImport = true;
+    metadata.initialImportPending = true;
   } else {
-    delete metadata.activeReadIsInitialImport;
+    delete metadata.initialImportPending;
   }
   if (
     args.completedBuilderContinuationClaimId &&
@@ -9192,9 +9195,7 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
     sourceMetadata.lastReadNextOffset > 0
       ? sourceMetadata.lastReadNextOffset
       : 0;
-  const continuesInitialImport =
-    savedContinueOffset > 0 &&
-    sourceMetadata.activeReadIsInitialImport === true;
+  const continuesInitialImport = sourceMetadata.initialImportPending === true;
   const existingFields = await db
     .select()
     .from(schema.contentDatabaseSourceFields)
@@ -9573,7 +9574,6 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
       activeReadSourceRowIds: hasMore ? nextActiveReadSourceRowIds : undefined,
       activeReadStartedAt: readStartedAt,
       refreshClaimId: args.refreshClaimId,
-      initialImport: continuesInitialImport,
     });
     await reportSync(hasMore ? "partial" : "synced");
     return;

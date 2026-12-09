@@ -953,19 +953,19 @@ async function updateState(
 async function claimSync(
   sourceId: string,
   now: string,
-): Promise<string | null> {
+): Promise<{ claimId: string; state: GitHubPullRequestsState } | null> {
   const claimId = randomUUID();
   // Set by the update below, which runs before it returns.
-  const claim = { won: false };
+  const claim: { won: GitHubPullRequestsState | null } = { won: null };
   await updateState(
     sourceId,
     now,
     (state) => {
-      claim.won = false;
+      claim.won = null;
       if (state.claim && Date.parse(state.claim.until) > Date.parse(now)) {
         return null;
       }
-      claim.won = true;
+      claim.won = state;
       return {
         ...state,
         claim: {
@@ -976,7 +976,7 @@ async function claimSync(
     },
     () => ({ syncState: "refreshing" }),
   );
-  return claim.won ? claimId : null;
+  return claim.won ? { claimId, state: claim.won } : null;
 }
 
 /** Waits, at most until `until`, for the sync holding the link's lease to end. */
@@ -1331,11 +1331,11 @@ export async function syncGitHubPullRequests(
       { errorCode: "SOURCE_NOT_FOUND", statusCode: 404 },
     );
   }
-  const claimId = await claimSync(options.sourceId, now);
-  if (!claimId) return emptyResult("busy");
+  const claim = await claimSync(options.sourceId, now);
+  if (!claim) return emptyResult("busy");
+  const { claimId } = claim;
   const { state, database } = loaded;
-  const claimed = await readSource(options.sourceId);
-  const firstImport = !(claimed ?? loaded).state.syncedAt;
+  const firstImport = !claim.state.syncedAt;
   let endState: "synced" | "error" = "error";
   const release = (
     change: (state: GitHubPullRequestsState) => GitHubPullRequestsState,
@@ -1563,7 +1563,7 @@ export async function syncGitHubPullRequests(
       updated: result.updated,
       renamed: 0,
       trashed: result.trashed,
-      remaining: 0,
+      remaining: endState === "error" ? null : 0,
     })
       .then(sendQueuedContentWebhooks)
       .catch((error: unknown) => {
