@@ -26,7 +26,7 @@ afterEach(() => {
 });
 
 describe("launchdarkly client server bundle", () => {
-  it("packages the SDK so a deployed bundle resolves it without node_modules", async () => {
+  it("bundles a statically imported SDK into the server output", async () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "launchdarkly-bundle-"));
     outDir = dir;
     const sdkFile = path.join(dir, "sdk-stub.js");
