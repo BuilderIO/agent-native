@@ -533,8 +533,11 @@ describe("CLI telemetry", () => {
       const report = buildStepFailureReport({
         label: "react-router-build",
         exitCode: 1,
-        signal: "SIGBUS",
-        outputTail: `${projectPath}/app/a.ts(1,1): error TS2307: nope`,
+        signal: null,
+        output: {
+          stdout: "",
+          stderr: `${projectPath}/app/a.ts(1,1): error TS2307: nope`,
+        },
       });
 
       cli.captureException(report.error, {
@@ -547,7 +550,7 @@ describe("CLI telemetry", () => {
       expect(sentExceptions(fetchMock)[0].properties).toMatchObject({
         exceptionExtra: {
           exitCode: 1,
-          signal: "SIGBUS",
+          signal: null,
           outputClass: "typescript-error",
           tsCode: "TS2307",
         },

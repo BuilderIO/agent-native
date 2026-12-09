@@ -468,13 +468,13 @@ function runBuildStep(
       env: opts.env ?? process.env,
     });
 
-    let outputTail = "";
+    const output = { stdout: "", stderr: "" };
     child.stdout?.on("data", (chunk: Buffer) => {
-      outputTail = appendOutputTail(outputTail, chunk);
+      output.stdout = appendOutputTail(output.stdout, chunk);
       process.stdout.write(chunk);
     });
     child.stderr?.on("data", (chunk: Buffer) => {
-      outputTail = appendOutputTail(outputTail, chunk);
+      output.stderr = appendOutputTail(output.stderr, chunk);
       process.stderr.write(chunk);
     });
 
@@ -493,7 +493,7 @@ function runBuildStep(
       reportToSentryAndExit(1, err, { tags, extra: { stage: "spawn" } });
     });
 
-    child.on("exit", (code, signal) => {
+    child.on("close", (code, signal) => {
       const exitCode = code ?? (signal ? 1 : 0);
       if (exitCode === 0) {
         resolve();
@@ -504,7 +504,7 @@ function runBuildStep(
         exitCode,
         signal: signal ?? null,
         template: inferFirstPartyTemplate(process.cwd()),
-        outputTail,
+        output,
       });
       const err = report.error;
       captureCliException(err, {

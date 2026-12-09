@@ -5,8 +5,8 @@ export interface BuildStepFailureInput {
   exitCode: number;
   signal: string | null;
   template?: string;
-  /** The last stretch of the step's output; read here, never sent. */
-  outputTail?: string;
+  /** The last few kilobytes from each stream; read here, never sent. */
+  output?: { stdout: string; stderr: string };
 }
 
 const MAX_OUTPUT_TAIL = 8192;
@@ -41,17 +41,15 @@ export function appendOutputTail(tail: string, chunk: Buffer | string): string {
  * code when one is there. Empty when nothing is recognised. This describes the
  * output; it does not say what made the step fail.
  */
-export function classifyBuildOutput(output: string | undefined): {
-  outputClass?: string;
-  tsCode?: string;
-} {
+export function classifyBuildOutput(
+  output: { stdout: string; stderr: string } | undefined,
+): { outputClass?: string; tsCode?: string } {
   if (!output) return {};
-  const text = output.replace(ANSI_RE, "");
+  const text = `${output.stderr}\n${output.stdout}`.replace(ANSI_RE, "");
   const match = OUTPUT_CLASSES.find(([, test]) => test.test(text));
-  if (!match) return {};
-  const tsCode = match[0] === "typescript-error" && text.match(TS_CODE_RE);
+  const tsCode = text.match(TS_CODE_RE);
   return {
-    outputClass: match[0],
+    ...(match ? { outputClass: match[0] } : {}),
     ...(tsCode ? { tsCode: tsCode[1] } : {}),
   };
 }
@@ -88,7 +86,7 @@ export function buildStepFailureReport(input: BuildStepFailureInput): {
     extra: {
       exitCode: input.exitCode,
       signal: input.signal,
-      ...classifyBuildOutput(input.outputTail),
+      ...classifyBuildOutput(input.output),
     },
   };
 }

@@ -91,7 +91,9 @@ describe("buildStepFailureReport", () => {
     ["something unrecognised", {}],
     ["", {}],
   ])("classifies the output %j", (output, expected) => {
-    expect(classifyBuildOutput(output)).toEqual(expected);
+    expect(classifyBuildOutput({ stdout: output, stderr: "" })).toEqual(
+      expected,
+    );
   });
 
   it("puts a recognised diagnostic in the report", () => {
@@ -99,7 +101,7 @@ describe("buildStepFailureReport", () => {
       label: "react-router-build",
       exitCode: 2,
       signal: null,
-      outputTail: "app/routes/a.tsx(3,1): error TS2307: Cannot find module",
+      output: "app/routes/a.tsx(3,1): error TS2307: Cannot find module",
     });
 
     expect(report.extra).toEqual({
@@ -121,7 +123,7 @@ describe("buildStepFailureReport", () => {
       label: "deploy-build",
       exitCode: 1,
       signal: null,
-      outputTail: [
+      output: [
         "error: failed reading /home/ada/acme-secret/.env",
         "https://acme.example.com/hook?token=sk_live_abc123 ada@acme.test",
         "Error: ENOSPC",
@@ -139,14 +141,17 @@ describe("buildStepFailureReport", () => {
     }
   });
 
-  it("keeps only the end of the output in memory", () => {
-    let tail = appendOutputTail("", `error TS2307 ${"x".repeat(20000)}`);
-    tail = appendOutputTail(tail, Buffer.from("\nBus error"));
+  it("keeps separate bounded output tails and extracts TS codes independently", () => {
+    const output = {
+      stdout: appendOutputTail("", `${"x".repeat(20000)} Reached heap limit`),
+      stderr: appendOutputTail("", Buffer.from("error TS2307")),
+    };
 
-    expect(tail.length).toBeLessThanOrEqual(8192);
-    expect(tail.endsWith("Bus error")).toBe(true);
-    expect(classifyBuildOutput(tail)).toEqual({
-      outputClass: "native-crash-message",
+    expect(output.stdout.length).toBeLessThanOrEqual(8192);
+    expect(output.stderr.length).toBeLessThanOrEqual(8192);
+    expect(classifyBuildOutput(output)).toEqual({
+      outputClass: "out-of-memory",
+      tsCode: "TS2307",
     });
   });
 

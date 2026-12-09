@@ -155,7 +155,7 @@ When a command fails, the `$exception` event reports what broke in Agent-Native'
 Those two fields hold only these values:
 
 - `exceptionTags`: `source` (the part of the CLI that failed), `buildStep` (one of our build step names), `template` (only one of our own template names), `command` and `handled` (a label for the check that reported it).
-- `exceptionExtra`: `exitCode` and `signal` (how a build step exited), `outputClass` (when a failed build step's output matches one of a short fixed list of known messages, such as `typescript-error` or `out-of-memory`, the matching label), `tsCode` (a TypeScript diagnostic code such as `TS2307`, sent only with `typescript-error`), `stage` and `durationMs`. The CLI reads the output only to pick a label; none of the output itself is sent, and the label describes what the output shows, not why the step failed.
+- `exceptionExtra`: `exitCode` and `signal` (how a build step exited), `outputClass` (when a failed build step's output matches one of a short fixed list of known messages, such as `typescript-error` or `out-of-memory`, the matching label), `tsCode` (a TypeScript diagnostic code such as `TS2307`, when present in the captured output), `stage` and `durationMs`. The CLI reads the output only to pick a label; none of the output itself is sent, and the label describes what the output shows, not why the step failed.
 
 The hint is the start of the message, so a message that opens with plain words of yours, such as a project name, could carry them. A digit, underscore, slash or other symbol ends the hint, and so does a word too long to fit, so paths, URLs, emails and most tokens can't get through.
 
