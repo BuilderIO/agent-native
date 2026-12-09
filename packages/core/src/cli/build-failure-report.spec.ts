@@ -17,12 +17,14 @@ describe("buildStepFailureReport", () => {
       label: "react-router-build",
       exitCode: 1,
       signal: null,
+      outputDrainTimedOut: false,
       output: { stdout: "", stderr: "" },
     });
     const b = buildStepFailureReport({
       label: "react-router-build",
       exitCode: 2,
       signal: null,
+      outputDrainTimedOut: false,
       output: { stdout: "", stderr: "" },
       template: "content",
     });
@@ -41,12 +43,14 @@ describe("buildStepFailureReport", () => {
       label: "deploy-build",
       exitCode: 1,
       signal: "SIGKILL",
+      outputDrainTimedOut: false,
       output: { stdout: "", stderr: "" },
     });
     const failed = buildStepFailureReport({
       label: "deploy-build",
       exitCode: 1,
       signal: null,
+      outputDrainTimedOut: false,
       output: { stdout: "", stderr: "" },
     });
 
@@ -71,6 +75,7 @@ describe("buildStepFailureReport", () => {
       label: "deploy-build",
       exitCode: 1,
       signal: "SIGTERM",
+      outputDrainTimedOut: false,
       output: { stdout: "", stderr: "" },
     });
 
@@ -110,6 +115,7 @@ describe("buildStepFailureReport", () => {
       label: "react-router-build",
       exitCode: 2,
       signal: null,
+      outputDrainTimedOut: false,
       output: {
         stdout: "",
         stderr: "app/routes/a.tsx(3,1): error TS2307: Cannot find module",
@@ -141,6 +147,7 @@ describe("buildStepFailureReport", () => {
       label: "deploy-build",
       exitCode: 1,
       signal: null,
+      outputDrainTimedOut: false,
       output: {
         stdout: "",
         stderr: [
@@ -180,12 +187,6 @@ describe("buildStepFailureReport", () => {
       output: { stdout: "", stderr: "" },
       outputDrainTimedOut: false,
     });
-    const unset = buildStepFailureReport({
-      label: "deploy-build",
-      exitCode: 1,
-      signal: null,
-      output: { stdout: "", stderr: "" },
-    });
     const timedOut = buildStepFailureReport({
       label: "deploy-build",
       exitCode: 1,
@@ -195,7 +196,6 @@ describe("buildStepFailureReport", () => {
     });
 
     expect(normal.extra).not.toHaveProperty("outputDrainTimedOut");
-    expect(unset.extra).not.toHaveProperty("outputDrainTimedOut");
     expect(timedOut.extra).toEqual({
       exitCode: 1,
       signal: null,
@@ -224,6 +224,7 @@ describe("buildStepFailureReport", () => {
       label: "deploy-build",
       exitCode: 1,
       signal: null,
+      outputDrainTimedOut: false,
       output: { stdout: "", stderr: "" },
     });
 

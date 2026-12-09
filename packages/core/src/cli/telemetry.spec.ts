@@ -509,6 +509,7 @@ describe("CLI telemetry", () => {
         label: "deploy-build",
         exitCode: 1,
         signal: null,
+        outputDrainTimedOut: false,
         output: { stdout: "", stderr: "" },
       });
 
@@ -541,6 +542,7 @@ describe("CLI telemetry", () => {
         label: "react-router-build",
         exitCode: 1,
         signal: null,
+        outputDrainTimedOut: false,
         output: {
           stdout: `building ${leaks[1]} as ${leaks[2]}`,
           stderr: `${projectPath}/app/a.ts(1,1): error TS2307: nope\n${leaks[0]}`,
