@@ -1247,6 +1247,7 @@ describe("DatabaseView UI regressions", () => {
       'input[placeholder="Search"]',
     );
     expect(searchInput).toBeTruthy();
+    databaseItemsState.settled = false;
 
     await act(async () => {
       if (!searchInput) return;
@@ -2125,6 +2126,20 @@ describe("DatabaseView UI regressions", () => {
     cellRendersByItemId.clear();
     await renderDatabaseView();
     expect([...cellRendersByItemId.keys()]).toEqual([]);
+  });
+
+  it("keeps a filtered table with no matching rows on screen while it reads its rows again", async () => {
+    const { loadingDatabase, noRowsMatchThisView } =
+      messagesByLocale["en-US"].database;
+    await renderStatusFilteredTable();
+    databaseResponse.items = [];
+    await renderDatabaseView();
+    expect(container.textContent).toContain(noRowsMatchThisView);
+
+    databaseQueryState.tableQueryAnswered = false;
+    await renderDatabaseView();
+    expect(container.textContent).toContain(noRowsMatchThisView);
+    expect(container.textContent).not.toContain(loadingDatabase);
   });
 
   // oracle-change(templates/content/app/components/editor/database/DatabaseView.error-toasts.test.tsx): the filter chips are gone; the toolbar's Filter menu is the modal popover that keeps clicks off the table now

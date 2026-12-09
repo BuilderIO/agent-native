@@ -1887,7 +1887,10 @@ function DatabaseTable({
     (isDatabaseInitialLoading || isClientQueryExpansionPending);
   const isDatabaseViewLoading =
     isDatabaseViewRowsPending ||
-    (!database.itemsFailed && database.isFetching && Boolean(tableQuery));
+    (!database.itemsFailed &&
+      !database.itemsSettled &&
+      database.isFetching &&
+      Boolean(tableQuery));
   const searchFindsNothing =
     searchQuery.trim().length > 0 &&
     activeFilters.length > 0 &&
