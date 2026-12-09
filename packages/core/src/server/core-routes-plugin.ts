@@ -5025,14 +5025,16 @@ export function createCoreRoutesPlugin(
             ownerEmail,
             requestedConnectionScope,
           );
-          if ("deny" in scopeAuthorization) {
-            return denyConnect(
-              403,
-              scopeAuthorization.deny.message,
-              scopeAuthorization.deny.reason,
-            );
+          const anStudioLinkPending =
+            !requestedConnectionScope &&
+            Boolean(await getSetting(anStudioLinkPendingKey(ownerEmail)));
+          const scopeDenied =
+            "deny" in scopeAuthorization ? scopeAuthorization.deny : null;
+          if (scopeDenied && !anStudioLinkPending) {
+            return denyConnect(403, scopeDenied.message, scopeDenied.reason);
           }
-          const scopedConnectAuthorization = scopeAuthorization.member;
+          const scopedConnectAuthorization =
+            "member" in scopeAuthorization ? scopeAuthorization.member : null;
           // Account creation always uses POST /builder/provision so it never
           // depends on a popup or a browser's popup policy.
           if (shouldProvisionAgentNativeAccount) {
@@ -5095,12 +5097,14 @@ export function createCoreRoutesPlugin(
             );
           }
           const anStudioLink =
-            !requestedConnectionScope &&
-            Boolean(await getSetting(anStudioLinkPendingKey(ownerEmail))) &&
+            anStudioLinkPending &&
             (await isAnStudioFlagEnabled({
               userEmail: ownerEmail,
               orgId: connectOrgId,
             }));
+          if (scopeDenied && !anStudioLink) {
+            return denyConnect(403, scopeDenied.message, scopeDenied.reason);
+          }
           // The standard OAuth client discovers Builder's protected-resource
           // metadata, dynamically registers, and creates its S256 verifier.
           // Persist that opaque protocol state encrypted and consume it once.
