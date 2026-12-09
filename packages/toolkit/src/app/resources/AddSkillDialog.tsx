@@ -117,13 +117,19 @@ type AddSkillStepsProps = AddSkillDialogProps & {
 
 export function AddSkillDialog(props: AddSkillDialogProps) {
   const importer = useSkillImport();
+  const [session, setSession] = useState(0);
+  const [wasOpen, setWasOpen] = useState(props.open);
+  if (props.open !== wasOpen) {
+    setWasOpen(props.open);
+    if (props.open) setSession((count) => count + 1);
+  }
   return (
     <Dialog open={props.open} onOpenChange={props.onOpenChange}>
       <DialogContent
         className="sm:max-w-xl [&>*]:min-w-0"
         data-add-skill-dialog
       >
-        <AddSkillSteps {...props} importer={importer} />
+        <AddSkillSteps key={session} {...props} importer={importer} />
       </DialogContent>
     </Dialog>
   );
