@@ -130,7 +130,10 @@ await test("read-only Mail QA blocks other POSTs and scopes read actions to the 
     allowsMailPost("/calendar-2/_agent-native/actions/get-gmail-thread"),
     false,
   );
-  assert.equal(allowsMailPost("/_agent-native/actions/get-gmail-thread"), false);
+  assert.equal(
+    allowsMailPost("/_agent-native/actions/get-gmail-thread"),
+    false,
+  );
   assert.equal(allowsMailPost(`https://outside.invalid${readPath}`), false);
   assert.equal(allowsMailPost(readPath, "mail-2", true), false);
 });
