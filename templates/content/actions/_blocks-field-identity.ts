@@ -537,7 +537,7 @@ async function moveMediaCommentsOffDeletedTables(
       .select({ content: schema.documents.content })
       .from(schema.documents)
       .where(eq(schema.documents.id, field.documentId));
-    const markdown = pages.length > 0 ? pages[0].content : "";
+    const markdown = pages.shift()?.content ?? "";
     await moveMediaCommentsOffTableIds({
       db,
       documentId: field.documentId,
