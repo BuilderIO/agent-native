@@ -191,6 +191,7 @@ test("Create files the token in the chosen library, binds it, and Undo removes i
   const saved = (await app.savedRecord(designId)).data as {
     tokens: { items: Record<string, { value: string; source?: string }> };
   };
+  // oracle-change: value and library are one token entry now, checked together in one assertion
   expect(saved.tokens.items["--font-size-45"]).toMatchObject({
     value: "45px",
     source: "brand.tokens.json",
