@@ -1,6 +1,5 @@
 import { trackEvent } from "@agent-native/core/client/analytics";
 import { useLocale, useT } from "@agent-native/core/client/i18n";
-import { getAppStatus, getWorkspaceAppStatus } from "@agent-native/core/shared";
 import { Link } from "react-router";
 
 import { sendAhrefsEvent } from "../lib/ahrefs-analytics";
@@ -158,9 +157,6 @@ export function TemplateCard({
 }) {
   const { locale } = useLocale();
   const t = useT();
-  const status = appsCutover
-    ? getWorkspaceAppStatus(template.slug)
-    : getAppStatus(template.slug);
   const templatePath = sitePathForLocale(`/apps/${template.slug}`, locale);
   const heroCopy =
     template.slug === "clips"
@@ -201,7 +197,7 @@ export function TemplateCard({
         <div className="flex flex-auto flex-col items-start gap-[var(--spacing-3)] p-[var(--spacing-5)]">
           <h3 className="m-0 flex items-center gap-[var(--spacing-2)] font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-heading-5)] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--b-text-primary)]">
             {template.name}
-            {status && <AppStatusBadge status={status} />}
+            <AppStatusBadge appId={template.slug} />
           </h3>
           <p className="m-0 font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-paragraph-2)] leading-[1.4] text-[var(--b-text-secondary)]">
             {description}

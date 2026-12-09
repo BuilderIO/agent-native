@@ -613,7 +613,6 @@ const enUS = {
     },
   },
   templatesPage: {
-    previewBadge: "Preview",
     title: "Open-source agentic apps you own",
     eyebrow: "Start from a working app and let the agent evolve it.",
     body: "You can customize everything.",

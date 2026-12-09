@@ -611,7 +611,6 @@ const hiIN = {
     },
   },
   templatesPage: {
-    previewBadge: "पूर्वावलोकन",
     title: "ओपन-सोर्स, एजेंट-नेटिव ऐप्स आपके स्वामित्व में हैं",
     eyebrow: "एक working app से शुरू करें और agent को इसे evolve करने दें।",
     body: "आप हर चीज़ customize कर सकते हैं।",

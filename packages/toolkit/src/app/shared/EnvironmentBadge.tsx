@@ -1,5 +1,8 @@
 import { trackEvent } from "@agent-native/core/client/analytics";
-import { injectedAgentNativeConfig } from "@agent-native/core/client/app-config";
+import {
+  injectedAgentNativeAppId,
+  injectedAgentNativeConfig,
+} from "@agent-native/core/client/app-config";
 import { useT } from "@agent-native/core/client/i18n";
 import {
   isSessionNavigationPending,
@@ -69,6 +72,11 @@ export function isAgentNativeDesktopUserAgent(
   return /AgentNativeDesktop/i.test(userAgent ?? "");
 }
 
+const SHARED_WORKSPACE_HOSTS = new Set([
+  "apps.agent-native.com",
+  "labs.agent-native.com",
+]);
+
 export function resolveEnvironmentChannel(
   config: AgentNativeConfig,
   hostname: string | undefined,
@@ -85,11 +93,11 @@ export function resolveEnvironmentChannel(
     return configured;
   }
 
-  const targets = resolveEnvironmentTargets(hostname);
-  if (!targets || !hostname) return null;
-  return hostname.trim().toLowerCase().startsWith("beta.")
-    ? "beta"
-    : "production";
+  if (!hostname) return null;
+  const host = hostname.trim().toLowerCase();
+  if (SHARED_WORKSPACE_HOSTS.has(host)) return "production";
+  if (!resolveEnvironmentTargets(host)) return null;
+  return host.startsWith("beta.") ? "beta" : "production";
 }
 
 export function isBetaOptOutActive(
@@ -213,6 +221,7 @@ function EnvironmentBadgeContent({
   placement,
   targets,
   badgeText,
+  labeled,
   collapsed,
   className,
 }: {
@@ -220,6 +229,7 @@ function EnvironmentBadgeContent({
   placement: EnvironmentBadgePlacement;
   targets: EnvironmentBadgeTargets;
   badgeText?: string;
+  labeled: boolean;
   collapsed: boolean;
   className?: string;
 }) {
@@ -265,6 +275,7 @@ function EnvironmentBadgeContent({
   );
 
   if (!isBuilder) {
+    if (!labeled) return null;
     return (
       <Popover>
         <PopoverTrigger asChild>
@@ -369,12 +380,14 @@ function ProductionEnvironmentBadge({
   placement,
   targets,
   badgeText,
+  labeled,
   collapsed,
   className,
 }: {
   placement: EnvironmentBadgePlacement;
   targets: EnvironmentBadgeTargets;
   badgeText?: string;
+  labeled: boolean;
   collapsed: boolean;
   className?: string;
 }) {
@@ -421,6 +434,7 @@ function ProductionEnvironmentBadge({
       placement={placement}
       targets={targets}
       badgeText={badgeText}
+      labeled={labeled}
       collapsed={collapsed}
       className={className}
     />
@@ -453,11 +467,11 @@ export function EnvironmentBadge({
     typeof window === "undefined" ? undefined : window.location.hostname;
   const environment = resolveEnvironmentChannel(config, hostname);
   const targets = resolveEnvironmentTargets(hostname);
-  const resolvedBadgeText =
-    badgeText ??
-    config.deployment?.badgeText ??
-    config.badgeText ??
-    getAppStatus(appId);
+  const status = getAppStatus(appId ?? injectedAgentNativeAppId());
+  const customText =
+    badgeText ?? config.deployment?.badgeText ?? config.badgeText;
+  const resolvedBadgeText = customText ?? status;
+  const labeled = customText !== undefined || status === "alpha";
 
   useEffect(() => {
     setHydrated(true);
@@ -471,6 +485,8 @@ export function EnvironmentBadge({
   ) {
     return null;
   }
+
+  if (!labeled && (environment === "local" || !targets)) return null;
 
   if (environment === "local") {
     return (
@@ -507,6 +523,7 @@ export function EnvironmentBadge({
         placement={placement}
         targets={targets}
         badgeText={resolvedBadgeText}
+        labeled={labeled}
         collapsed={effectiveCollapsed}
         className={className}
       />
@@ -519,6 +536,7 @@ export function EnvironmentBadge({
       placement={placement}
       targets={targets}
       badgeText={resolvedBadgeText}
+      labeled={labeled}
       collapsed={effectiveCollapsed}
       className={className}
     />

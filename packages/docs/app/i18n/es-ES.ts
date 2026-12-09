@@ -620,7 +620,6 @@ const esES = {
     },
   },
   templatesPage: {
-    previewBadge: "Vista previa",
     title: "Aplicaciones nativas del agente de código abierto de su propiedad",
     eyebrow:
       "Empieza con una app funcional y deja que el agente la evolucione.",

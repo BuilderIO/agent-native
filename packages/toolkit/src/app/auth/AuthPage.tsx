@@ -3321,7 +3321,9 @@ export function AuthPage(props: AuthPageProps) {
           />
         </picture>
         <span className="app-name-label">{marketingAppName}</span>
-        <span className="app-status-badge">{marketingStatus}</span>
+        {marketingStatus === "alpha" ? (
+          <span className="app-status-badge">{marketingStatus}</span>
+        ) : null}
       </h2>
       <div className="marketing-copy">
         <p className="auth-marketing-headline" data-marketing-field="headline">

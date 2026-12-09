@@ -598,7 +598,6 @@ const messages = {
     },
   },
   templatesPage: {
-    previewBadge: "預覽",
     title: "您擁有的開放原始碼、Agent-Native 應用程式",
     eyebrow: "從一個可執行的 app 開始，讓 agent 繼續改進它。",
     body: "你可以自訂一切。",
