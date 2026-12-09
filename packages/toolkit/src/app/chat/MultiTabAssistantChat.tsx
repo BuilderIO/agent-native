@@ -3918,10 +3918,6 @@ export function MultiTabAssistantChat({
           (parentMap[id]
             ? translate("agentChat.tabs.subAgent")
             : (newChatTitle ?? translate("agentChat.tabs.newChat"))),
-        // Only a just-created sub-agent tab is running by default. A regular
-        // tab whose thread row has not landed yet is idle (or completed)
-        // until a chatRunning event says otherwise; defaulting it to
-        // "running" spun the indicator on restored idle chats.
         status:
           chatTabStatusFromAgentTeamStatus(subAgentStatuses[id]) ??
           (parentMap[id]

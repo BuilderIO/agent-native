@@ -181,7 +181,6 @@ export function AgentPanelTab({
   onClose?: (() => void) | undefined;
   closeLabel: string;
   tabRef?: ((el: HTMLElement | null) => void) | undefined;
-  /** `strip` tabs never squeeze below 112px; they grow to the panel width first, then the strip scrolls. */
   size?: "default" | "compact" | "strip";
 }) {
   return (

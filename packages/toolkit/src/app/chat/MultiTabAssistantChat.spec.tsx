@@ -7417,8 +7417,6 @@ describe("MultiTabAssistantChat agent-team tabs", () => {
       await Promise.resolve();
       await Promise.resolve();
     });
-    // thread-gone has no thread row and no run: in no render - including the
-    // first, before the thread list reconciles open tabs - may it spin.
     const goneSnapshots = snapshots.filter((snapshot) =>
       snapshot.some((tab) => tab.id === "thread-gone"),
     );
