@@ -326,7 +326,6 @@ async function provisionAnStudioKey(
       spaceId: issuedSpaceId,
     };
   }).catch(async (error: unknown) => {
-    // Written after the lock's transaction, whose rollback would discard it.
     if (
       error instanceof AnStudioAccountError &&
       error.code === "account_exists"

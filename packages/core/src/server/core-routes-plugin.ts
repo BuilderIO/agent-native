@@ -4452,7 +4452,6 @@ export function createCoreRoutesPlugin(
           } => {
           const withConnections = {
             ...status,
-            // Until the Studio link finishes, an existing grant can't run Studio chat.
             ...(status.anStudioLinkPending ? { configured: false } : {}),
             ...connections,
             effective,
