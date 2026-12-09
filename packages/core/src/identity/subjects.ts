@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import { getDbExec } from "../db/client.js";
+import { getDbExec, type DbExec } from "../db/client.js";
 import { ensureTableExists } from "../db/ddl-guard.js";
 import { sql, type SqlFragment } from "../db/sql.js";
 import { defineStore } from "../db/store-registry.js";
@@ -13,6 +13,7 @@ export const IDENTITY_SUBJECTS_CREATE_SQL = `CREATE TABLE IF NOT EXISTS identity
 
 export const identitySubjectsStore = defineStore({
   id: "identity_subjects",
+  after: ["app_secrets"],
   migrations: [
     {
       name: "baseline",
@@ -23,8 +24,55 @@ export const identitySubjectsStore = defineStore({
         );
       },
     },
+    {
+      name: "backfill-user-secrets",
+      kind: "data",
+      run: async (exec) => {
+        await backfillUserSecretSubjects(exec);
+      },
+    },
   ],
 });
+
+/**
+ * Gives every email that keys user-scope `app_secrets` rows a subject and
+ * moves the newest row per key onto it. A key the subject already holds keeps
+ * the subject's row: reads already return that one.
+ */
+export async function backfillUserSecretSubjects(exec: DbExec): Promise<void> {
+  const { rows } = await exec.execute({
+    sql: `SELECT to_regclass('app_secrets') IS NOT NULL AS present`,
+    args: [],
+  });
+  const present = rows[0]?.present;
+  if (typeof present !== "boolean")
+    throw new Error("Could not tell whether app_secrets exists.");
+  if (!present) return;
+  await exec.execute({
+    sql: `WITH emails AS (
+            SELECT DISTINCT LOWER(s.scope_id) AS email FROM app_secrets s
+             WHERE s.scope = 'user'
+               AND NOT EXISTS (SELECT 1 FROM identity_subjects i WHERE i.subject_id = s.scope_id)
+          ), created AS (
+            INSERT INTO identity_subjects (email, subject_id, created_at)
+            SELECT email, gen_random_uuid()::text, ? FROM emails
+            ON CONFLICT (email) DO NOTHING
+            RETURNING email, subject_id
+          ), subjects AS (
+            SELECT email, subject_id FROM created
+            UNION ALL
+            SELECT i.email, i.subject_id FROM identity_subjects i JOIN emails e ON e.email = i.email
+          ), moves AS (
+            SELECT DISTINCT ON (sub.subject_id, s.key) s.id, sub.subject_id
+              FROM app_secrets s JOIN subjects sub ON sub.email = LOWER(s.scope_id)
+             WHERE s.scope = 'user'
+               AND NOT EXISTS (SELECT 1 FROM app_secrets k WHERE k.scope = 'user' AND k.scope_id = sub.subject_id AND k.key = s.key)
+             ORDER BY sub.subject_id, s.key, s.updated_at DESC
+          )
+          UPDATE app_secrets t SET scope_id = moves.subject_id FROM moves WHERE t.id = moves.id`, // guard:allow-unbounded-read — the emails of user-scope rows, read once per database
+    args: [Date.now()],
+  });
+}
 
 export function ensureIdentitySubjectsTable(): Promise<void> {
   return identitySubjectsStore.ready();
