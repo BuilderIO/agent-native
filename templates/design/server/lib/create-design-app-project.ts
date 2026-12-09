@@ -37,11 +37,19 @@ export async function createDesignAppProject({
   title: string;
   prompt: string;
 }) {
-  const access = await withOwnerBuilderAccess(designId, async () => ({
-    builderStatus: await resolveBuilderStatus(),
-    studio: Boolean(getRequestContext()?.anStudio),
-  }));
-  if (!access.builderStatus.connected && !access.studio) {
+  const access = await withOwnerBuilderAccess(
+    designId,
+    async (_caller, studioLinkPending) => ({
+      builderStatus: await resolveBuilderStatus(),
+      studio: Boolean(getRequestContext()?.anStudio),
+      studioLinkPending,
+    }),
+  );
+  // A new app must not land in the owner's old Builder space; connecting runs the Studio link.
+  if (
+    access.studioLinkPending ||
+    (!access.builderStatus.connected && !access.studio)
+  ) {
     return {
       status: "not-configured" as const,
       designId,

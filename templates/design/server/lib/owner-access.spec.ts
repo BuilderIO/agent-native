@@ -79,9 +79,12 @@ describe("withOwnerBuilderAccess", () => {
       new AnStudioAccountError("account_exists", "exists"),
     );
     await expect(
-      withOwnerBuilderAccess("d1", async (caller) => caller),
+      withOwnerBuilderAccess("d1", async (caller, linkPending) => [
+        caller,
+        linkPending,
+      ]),
       // oracle-change: account_exists no longer marks the owner existing in Design
-    ).resolves.toBe("editor@example.com");
+    ).resolves.toEqual(["editor@example.com", true]);
     expect(mocks.context).not.toHaveBeenCalled();
   });
 
