@@ -1,3 +1,18 @@
+## 0.175.5
+
+### Patch Changes
+
+- 330eedf: restore markdown list markers and open durable chat streams while workers finish setup
+- c4f89b2: Handle coded Builder gateway internal errors consistently across streamed and HTTP responses.
+- 37d360e: Standardize Agent-Native branding in the migration runner documentation.
+- 3b19335: Use custom app names and optional logos in transactional emails while preserving Agent-Native branding for first-party templates.
+- Release all public npm packages with a patch version bump.
+- 24348cb: Prevent auth and password-reset fields from auto-focusing on initial load, avoiding an unexpected mobile keyboard.
+- bda7ef3: Improve shared-resource notification emails with sender context, a resource-name block, and a focused call to action.
+- Updated dependencies
+  - @agent-native/recap-cli@0.5.18
+  - @agent-native/toolkit@0.17.4
+
 ## 0.175.4
 
 ### Patch Changes

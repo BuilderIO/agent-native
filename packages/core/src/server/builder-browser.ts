@@ -2678,6 +2678,7 @@ export async function provisionBuilderAccount(input: {
     agentNativeUserId: string;
     agentNativeOrgId: string;
     spaceId?: string;
+    builderAccessToken?: string;
   };
   email: string;
   name?: string;
@@ -2690,16 +2691,21 @@ export async function provisionBuilderAccount(input: {
   const agentNativeApp = cleanTrackingParam(input.agentNativeApp);
   const agentNativeTemplate = cleanTrackingParam(input.agentNativeTemplate);
   const studio = input.studio;
-  const version = studio
-    ? "agent-native-account-v4"
-    : input.newAccountOnly
-      ? "agent-native-account-v3"
-      : agentNativeApp || agentNativeTemplate
-        ? "agent-native-account-v2"
-        : "agent-native-account-v1";
+  const link = Boolean(studio?.builderAccessToken);
+  const version = link
+    ? "agent-native-account-v6"
+    : studio
+      ? "agent-native-account-v4"
+      : input.newAccountOnly
+        ? "agent-native-account-v3"
+        : agentNativeApp || agentNativeTemplate
+          ? "agent-native-account-v2"
+          : "agent-native-account-v1";
   const { status, parsed, rawErrorBody, bodyReadErrorType } =
     await postSignedAccountRequest(
-      "/api/v1/accounts/agent-native",
+      link
+        ? "/api/v1/accounts/agent-native/link"
+        : "/api/v1/accounts/agent-native",
       version,
       [
         email,
@@ -2714,6 +2720,7 @@ export async function provisionBuilderAccount(input: {
               studio.spaceId ?? "",
               studio.agentNativeUserId,
               studio.agentNativeOrgId,
+              ...(link ? [studio.builderAccessToken ?? ""] : []),
             ]
           : []),
       ],
@@ -2727,6 +2734,9 @@ export async function provisionBuilderAccount(input: {
               agentNativeUserId: studio.agentNativeUserId,
               agentNativeOrgId: studio.agentNativeOrgId,
               ...(studio.spaceId ? { spaceId: studio.spaceId } : {}),
+              ...(link
+                ? { builderAccessToken: studio.builderAccessToken }
+                : {}),
             }
           : {}),
         ...(agentNativeApp ? { agentNativeApp } : {}),
