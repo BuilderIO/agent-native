@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -66,10 +66,14 @@ const client = await getLaunchDarklyClient();
 console.log(JSON.stringify({ sdkKey: client.sdkKey, stub: client.stub }));
 process.exit(0);`,
     );
-    const output = execFileSync(process.execPath, [runner], {
+    const result = spawnSync(process.execPath, [runner], {
       cwd: dir,
       encoding: "utf8",
     });
-    expect(JSON.parse(output)).toEqual({ sdkKey: "sdk-key", stub: true });
+    expect(result.status).toBe(0);
+    expect(JSON.parse(result.stdout)).toEqual({
+      sdkKey: "sdk-key",
+      stub: true,
+    });
   });
 });
