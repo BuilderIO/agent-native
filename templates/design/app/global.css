@@ -164,24 +164,29 @@ svg[data-design-icon] {
   background: var(--fill-neutral);
 }
 
+/* guard:allow-part-class Design's chat sits on the nav surface and these parts have no surface input */
 [data-design-agent-panel]
   .agentkit-message[data-role="user"]
   .conversation-message-body {
   box-shadow: inset 0 0 0 1px var(--line-default);
 }
 
+/* guard:allow-part-class Design's chat sits on the nav surface and these parts have no surface input */
 [data-design-agent-panel] .item[data-variant="outline"] {
   border-color: var(--line-default);
 }
 
+/* guard:allow-part-class Design's chat sits on the nav surface and these parts have no surface input */
 [data-design-agent-panel] .item[data-variant="outline"]:not(:hover) {
   background-color: var(--surface-raised);
 }
 
+/* guard:allow-part-class Design's chat sits on the nav surface and these parts have no surface input */
 [data-design-agent-panel] .tabs[data-variant="pill"] .tabs-list {
   --_tabs-tab-padding-x: var(--space-2);
 }
 
+/* guard:allow-part-class Design's chat sits on the nav surface and these parts have no surface input */
 [data-design-agent-panel]
   .tabs[data-variant="pill"]
   .tabs-list

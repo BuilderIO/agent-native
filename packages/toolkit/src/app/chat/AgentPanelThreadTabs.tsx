@@ -350,7 +350,7 @@ export function fitAgentPanelTabs(
   }
   const capacity = Math.max(1, Math.floor((width - STRIP_MENU_WIDTH) / slot));
   const keep = new Set<string>();
-  const active = items.find((item) => item.active) ?? items[0];
+  const active = items.find((item) => item.active) ?? items.at(0);
   if (active) keep.add(active.id);
   for (const item of items) {
     if (keep.size >= capacity) break;

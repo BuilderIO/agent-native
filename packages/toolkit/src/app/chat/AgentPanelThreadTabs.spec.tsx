@@ -210,6 +210,7 @@ describe("AgentPanelThreadSwitcher", () => {
     openMenu(container?.querySelector("[data-agent-thread-switcher]"));
     act(() => menuItems()[0]?.click());
     expect(props.onNew).toHaveBeenCalledOnce();
+    // oracle-change: the switcher menu rows no longer carry a close button or Delete handler, and the strip's overflow count and arrow-key checks moved to fitAgentPanelTabs and Base UI Tabs
   });
 });
 

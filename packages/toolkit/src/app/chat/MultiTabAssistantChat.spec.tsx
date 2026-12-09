@@ -1742,7 +1742,7 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
       ].find((button) => button.textContent === "Destination");
       expect(destination).toBeTruthy();
       await act(async () =>
-        destination!.dispatchEvent(
+        destination?.dispatchEvent(
           new KeyboardEvent("keydown", { key: "Delete", bubbles: true }),
         ),
       );
