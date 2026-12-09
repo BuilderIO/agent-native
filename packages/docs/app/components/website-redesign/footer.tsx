@@ -47,13 +47,13 @@ export const FOOTER_APPS: ReadonlyArray<{ slug: string; name: string }> = [
   { slug: "chat", name: "Chat" },
 ];
 
-const launchApps = LAUNCH_APP_SLUGS.map((slug) => ({
-  slug,
-  name:
-    slug === "content"
-      ? "Docs"
-      : FOOTER_APPS.find((app) => app.slug === slug)!.name,
-}));
+const launchApps = LAUNCH_APP_SLUGS.map((slug) => {
+  const app = FOOTER_APPS.find((entry) => entry.slug === slug);
+  if (!app) {
+    throw new Error(`Missing footer entry for launch app "${slug}"`);
+  }
+  return { slug, name: slug === "content" ? "Docs" : app.name };
+});
 
 function footerColumns(
   t: (key: string) => string,

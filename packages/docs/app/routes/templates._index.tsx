@@ -30,9 +30,13 @@ import {
 import enUS from "../i18n/en-US";
 import { withDefaultSocialImage } from "../seo";
 
-const launchTemplates = LAUNCH_APP_SLUGS.map(
-  (slug) => templates.find((template) => template.slug === slug)!,
-);
+const launchTemplates = LAUNCH_APP_SLUGS.map((slug) => {
+  const template = templates.find((entry) => entry.slug === slug);
+  if (!template) {
+    throw new Error(`Missing template for launch app "${slug}"`);
+  }
+  return template;
+});
 
 const DESKTOP_PLATFORM_NAME = "macOS";
 
