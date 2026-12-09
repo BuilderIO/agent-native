@@ -1660,27 +1660,7 @@ export default {
     backToDesigns: "Retour aux designs",
     designNotFoundDescription:
       "Cette création n’existe pas ou a été supprimée.",
-    requestAccessDescription: "Demandez l’accès à son propriétaire.",
-    requestAccess: "Demander l’accès",
     noAccessTitle: "Vous n’avez pas accès à cette création",
-    accessRequestSentTitle: "Demande envoyée",
-    accessRequestSentDescription:
-      "Nous préviendrons le propriétaire. Vous êtes connecté en tant que {{email}}.",
-    signInToViewTitle:
-      "Inscrivez-vous ou connectez-vous pour voir cette création",
-    checkEmailTitle: "Consultez votre messagerie",
-    checkEmailDescription:
-      "Nous avons envoyé un lien de connexion à {{email}}. Ouvrez-le pour voir cette création.",
-    useDifferentEmail: "Utiliser une autre adresse e-mail",
-    signInEmailLabel: "E-mail",
-    continueWithEmail: "Continuer avec l’e-mail",
-    signInOrDivider: "OU",
-    continueWithGoogle: "Continuer avec Google",
-    noAccountQuestion: "Vous n’avez pas de compte ?",
-    signUpLink: "S’inscrire",
-    emailSignInFailed: "Impossible d’envoyer le lien de connexion. Réessayez.",
-    googleSignInFailed:
-      "Impossible de démarrer la connexion avec Google. Réessayez.",
     designLoadFailed: "Impossible de charger cette création.",
     accessCheckFailed: "Impossible de vérifier l’accès à cette création.",
     retryAccessCheck: "Réessayer",

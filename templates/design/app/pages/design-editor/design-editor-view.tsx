@@ -47,7 +47,7 @@ import { QuestionFlow } from "@/components/design/QuestionFlow";
 import { ReviewCommentsPanel } from "@/components/design/ReviewCommentsPanel";
 import { ShareLivePreview } from "@/components/design/ShareLivePreview";
 import { TurnSelectionNotice } from "@/components/design/TurnSelectionNotice";
-import { DesignAccessState } from "@/components/DesignAccessState";
+import { DesignAccessScreen } from "@/components/DesignAccessScreen";
 import { DesignCommandMenu } from "@/components/DesignCommandMenu";
 import { SaveStatusIndicator } from "@/components/visual-editor/SaveStatusIndicator";
 import { useDesignViewers } from "@/hooks/use-design-viewers";
@@ -89,10 +89,7 @@ import {
   LOCALHOST_COMPILED_SOURCE_EXTENSIONS,
   NO_LOCALHOST_WRITE_CONTENT_MESSAGE,
 } from "./editor-constants";
-import {
-  buildSignInHrefForComment,
-  buildSignInHrefForDesignIntent,
-} from "./editor-helpers";
+import { buildSignInHrefForDesignIntent } from "./editor-helpers";
 import { resolveLocalhostSourceWriteContent } from "./editor-state";
 import { resolveScreenRoute } from "./interact-routes";
 import { resolveLeftSidebarWidth } from "./left-sidebar-width";
@@ -258,14 +255,11 @@ export function useDesignEditorView(editor: {
     pendingGenerationActive,
     generating,
     designLoading,
+    designFetching,
     refetchDesign,
     designAccessStatus,
     designAccessStatusLoading,
     designAccessStatusError,
-    refetchDesignAccessStatus,
-    requestDesignAccessMutation,
-    designAccessRequestSent,
-    handleRequestDesignAccess,
     design,
     canShareDesign,
     canEditDesign,
@@ -600,23 +594,11 @@ export function useDesignEditorView(editor: {
 
   if (!design) {
     return (
-      <DesignAccessState
-        accessStatus={designAccessStatus}
-        accessStatusError={
-          designAccessStatusError ||
-          !designAccessStatus ||
-          designAccessStatus.hasAccess
-        }
-        readFailed={
-          !designAccessStatusError && Boolean(designAccessStatus?.hasAccess)
-        }
-        accessRequestPending={requestDesignAccessMutation.isPending}
-        accessRequestSent={designAccessRequestSent}
-        signInHref={buildSignInHrefForComment()}
-        onRequestAccess={() => void handleRequestDesignAccess()}
-        onRetryAccessCheck={() => {
-          void Promise.all([refetchDesign(), refetchDesignAccessStatus()]);
-        }}
+      <DesignAccessScreen
+        designId={id}
+        reloading={designFetching}
+        onReload={() => void refetchDesign()}
+        loading={<DesignEditorSkeleton embedded={embedded} />}
       />
     );
   }
