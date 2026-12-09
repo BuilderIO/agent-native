@@ -101,7 +101,10 @@ describe("buildStepFailureReport", () => {
       label: "react-router-build",
       exitCode: 2,
       signal: null,
-      output: "app/routes/a.tsx(3,1): error TS2307: Cannot find module",
+      output: {
+        stdout: "",
+        stderr: "app/routes/a.tsx(3,1): error TS2307: Cannot find module",
+      },
     });
 
     expect(report.extra).toEqual({
@@ -123,11 +126,14 @@ describe("buildStepFailureReport", () => {
       label: "deploy-build",
       exitCode: 1,
       signal: null,
-      output: [
-        "error: failed reading /home/ada/acme-secret/.env",
-        "https://acme.example.com/hook?token=sk_live_abc123 ada@acme.test",
-        "Error: ENOSPC",
-      ].join("\n"),
+      output: {
+        stdout: "",
+        stderr: [
+          "error: failed reading /home/ada/acme-secret/.env",
+          "https://acme.example.com/hook?token=sk_live_abc123 ada@acme.test",
+          "Error: ENOSPC",
+        ].join("\n"),
+      },
     });
 
     const sent = JSON.stringify(report);
