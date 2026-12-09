@@ -10,6 +10,7 @@ import {
   tweakSelectionsHash,
   type TweakSelections,
 } from "@shared/resolve-tweaks";
+import { isRunningAppSourceType } from "@shared/source-mode";
 import type { QueryClient } from "@tanstack/react-query";
 import {
   useCallback,
@@ -355,14 +356,25 @@ export function useTweaks({
       equals: areTweakSelectionsEqual,
     },
   );
+  const handsOffToSource = useMemo(() => {
+    if (!design?.data) return false;
+    try {
+      const parsed = JSON.parse(design.data);
+      return isRunningAppSourceType(parsed?.sourceType ?? parsed?.sourceMode);
+      // coercion-ok: unreadable design data has no running app to hand token changes to.
+    } catch {
+      return false;
+    }
+  }, [design?.data]);
   const pendingTweakChanges = useMemo(() => {
     if (sourceBaseline.status === "unreadable") return [];
     return getTweakHandoffChanges({
       tweaks,
       before: sourceBaseline.value,
       after: tweakSelections,
+      includeDirect: handsOffToSource,
     });
-  }, [sourceBaseline, tweakSelections, tweaks]);
+  }, [handsOffToSource, sourceBaseline, tweakSelections, tweaks]);
   const resetTweakSelectionsToSourceBaseline = useCallback(() => {
     if (
       sourceBaseline.status === "unreadable" ||

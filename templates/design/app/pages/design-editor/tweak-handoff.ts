@@ -23,6 +23,8 @@ export function getTweakHandoffChanges(args: {
   tweaks: TweakDefinition[];
   before: TweakSelections;
   after: TweakSelections;
+  /** CSS variables set directly, such as design tokens; only a running app's source takes them. */
+  includeDirect?: boolean;
 }): TweakHandoffChange[] {
   const isDirect = (key: string) =>
     isDirectCssVarSelectionKey(key) &&
@@ -48,6 +50,7 @@ export function getTweakHandoffChanges(args: {
   const afterVars = new Map(
     Object.entries(resolveTweaksToCssVars(args.tweaks, args.after)),
   );
+  if (args.includeDirect === false) return declared;
   const direct = Object.keys(args.after).flatMap((cssVar) => {
     const newValue = afterVars.get(cssVar);
     if (!isDirect(cssVar) || newValue === undefined) return [];

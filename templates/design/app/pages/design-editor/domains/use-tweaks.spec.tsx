@@ -176,6 +176,19 @@ describe("useTweaks save scheduling", () => {
     expect(result.current.pendingTweakChanges).toEqual([]);
   });
 
+  it("hands off a board's own tweaks but not design tokens when no app is running", () => {
+    const { result } = mountTweaks({
+      data: JSON.stringify({
+        ...JSON.parse(DESIGN.data),
+        tweakSelections: { speed: 3, "--color-gray-950": "#202020" },
+        tweakSourceBaseline: { speed: 0 },
+      }),
+    });
+    expect(result.current.pendingTweakChanges).toMatchObject([
+      { id: "speed", oldValue: 0, newValue: 3 },
+    ]);
+  });
+
   it("keeps pending changes unknown and warns when the baseline data is malformed", async () => {
     const { result, saves } = mountTweaks({ data: "{" });
     await flushMicrotasks();
