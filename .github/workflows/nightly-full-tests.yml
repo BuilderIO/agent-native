@@ -26,11 +26,19 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Restore fast-test timings
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .tmp/test-timings.json
+          key: fast-test-timings-${{ github.run_id }}
+          restore-keys: fast-test-timings-
+
       # No CI_WORKSPACE_FILTERS here, so the planner emits every package lane.
       - name: Partition test packages into sharded lanes
         id: lanes
         env:
           LANES: 8
+          CI_TEST_TIMINGS: .tmp/test-timings.json
         run: node --experimental-strip-types scripts/ci-test-lanes.ts
 
   full-tests:
@@ -75,25 +83,36 @@ jobs:
 
       - name: Run core fast-test shard
         if: matrix.coreShard != ''
-        run: >-
-          pnpm --filter @agent-native/core exec vitest run --dir src
-          --shard=${{ matrix.coreShard }}
-          --exclude "**/*.db.test.ts"
-          --exclude "**/*.integration.spec.ts"
-          --exclude "**/*.integration.test.ts"
-          --exclude "**/*.e2e.spec.ts"
-          --exclude "**/*.e2e.test.ts"
-          --exclude "**/e2e/**"
-          --exclude "**/*.live.spec.ts"
-          --exclude "**/*.live.test.ts"
-          --exclude "**/*.perf.spec.ts"
-          --exclude "**/*.perf.test.ts"
-          --exclude "**/create-e2e.spec.ts"
+        env:
+          CORE_FILES: ${{ toJSON(matrix.coreFiles) }}
+        run: |
+          set -euo pipefail
+          mapfile -t core_test_files < <(
+            node -e 'for (const file of JSON.parse(process.env.CORE_FILES)) console.log(file)'
+          )
+          if ((${#core_test_files[@]} == 0)); then
+            echo "::error::Planner emitted a Core shard with no test files"
+            exit 1
+          fi
+          pnpm --filter @agent-native/core exec vitest run --dir src "${core_test_files[@]}" \
+            --reporter=default --reporter=json --outputFile.json=vitest-timings.json \
+            --exclude "**/*.db.test.ts" \
+            --exclude "**/*.integration.spec.ts" \
+            --exclude "**/*.integration.test.ts" \
+            --exclude "**/*.e2e.spec.ts" \
+            --exclude "**/*.e2e.test.ts" \
+            --exclude "**/e2e/**" \
+            --exclude "**/*.live.spec.ts" \
+            --exclude "**/*.live.test.ts" \
+            --exclude "**/*.perf.spec.ts" \
+            --exclude "**/*.perf.test.ts" \
+            --exclude "**/create-e2e.spec.ts"
 
       - name: Run package fast tests for lane
         if: matrix.filters != ''
         run: >-
           pnpm -r --no-bail --workspace-concurrency=1 ${{ matrix.filters }} run test
+          --reporter=default --reporter=json --outputFile.json=vitest-timings.json
           --exclude "**/*.db.test.ts"
           --exclude "**/*.integration.spec.ts"
           --exclude "**/*.integration.test.ts"
@@ -126,13 +145,15 @@ jobs:
             --exclude "**/create-e2e.spec.ts"
           )
           status=0
-          while IFS=$'\t' read -r name shard; do
+          for i in $(seq 0 $(($(jq length <<<"$PACKAGE_SHARDS") - 1))); do
+            name="$(jq -r ".[$i].name" <<<"$PACKAGE_SHARDS")"
+            shard="$(jq -r ".[$i].shard" <<<"$PACKAGE_SHARDS")"
             echo "::group::$name ($shard)"
-            pnpm --filter "$name" run test --shard="$shard" "${excludes[@]}" || status=1
+            pnpm --filter "$name" run test --shard="$shard" \
+              --reporter=default --reporter=json "--outputFile.json=vitest-timings-$i.json" \
+              "${excludes[@]}" || status=1
             echo "::endgroup::"
-          done < <(
-            node -e 'for (const { name, shard } of JSON.parse(process.env.PACKAGE_SHARDS)) console.log(name + "\t" + shard)'
-          )
+          done
           exit "$status"
 
       - name: Run isolated Design HTML integrity performance checks
@@ -141,6 +162,45 @@ jobs:
         env:
           VITEST_CONCURRENCY: "1"
         run: pnpm run test:perf
+
+      - name: Collect per-file timings
+        if: always()
+        run: node --experimental-strip-types scripts/ci-test-timings.ts collect . .tmp/timings/${{ matrix.lane }}.json
+
+      - name: Upload per-file timings
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-timings-${{ matrix.lane }}
+          path: .tmp/timings/${{ matrix.lane }}.json
+          if-no-files-found: warn
+
+  save-timings:
+    name: Save fast-test timings
+    needs: full-tests
+    if: always() && needs.full-tests.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: test-timings-*
+          path: .tmp/timings
+
+      - name: Merge timings
+        run: node --experimental-strip-types scripts/ci-test-timings.ts merge .tmp/timings .tmp/test-timings.json
+
+      - name: Save fast-test timings
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .tmp/test-timings.json
+          key: fast-test-timings-${{ github.run_id }}
 
   root-tests:
     name: Root test guards

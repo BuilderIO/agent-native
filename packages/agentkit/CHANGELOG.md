@@ -1,5 +1,19 @@
 # @agent-native/agentkit
 
+## 0.239.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.238.0
+
+### Patch Changes
+
+- 36f3c53: Add shared conversation and composer parts for AgentKit. Keep guided answers readable after submission, distinguish failed and skipped work, and wrap long structured answers on narrow screens.
+- Release all public npm packages with a patch version bump.
+- 76b2b6b: Keep one hidden context block when a host and the composer both attach context, so the markup no longer shows up in chat titles or reaches the model as message text.
+
 ## 0.237.2
 
 ### Patch Changes

@@ -131,6 +131,7 @@ export interface SSEEvent {
   result?: string;
   isError?: boolean;
   completedSideEffect?: boolean;
+  notExecuted?: boolean;
   approvalPause?: boolean;
   artifacts?: ArtifactReceipt[];
   mcpApp?: AgentMcpAppPayload;
@@ -2161,6 +2162,9 @@ export function processEvent(
         delete part.approvalPauseCandidate;
         delete part.approvalResumeCandidate;
         if (ev.isError !== undefined) part.isError = ev.isError;
+        if (ev.notExecuted) {
+          part.structuredMeta = { ...part.structuredMeta, notExecuted: true };
+        }
         if (ev.errorCode === UNKNOWN_TOOL_ERROR_CODE) {
           part.errorCode = ev.errorCode;
         }
@@ -2175,7 +2179,11 @@ export function processEvent(
         if (ev.chatUIResult !== undefined) {
           part.chatUIResult = ev.chatUIResult;
         }
-        if (part.activity !== true && part.isError !== true) {
+        if (
+          part.activity !== true &&
+          part.isError !== true &&
+          !ev.notExecuted
+        ) {
           markCompletedToolAfterAssistantText(state, part.toolName);
         }
         // Journal/ledger replay merge first (may splice the card at doneIdx —

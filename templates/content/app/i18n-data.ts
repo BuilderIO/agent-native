@@ -2456,6 +2456,13 @@ const enUS = {
     suggestionRemoveText: "Remove “{{text}}”",
     suggestionAddParagraph: "Add paragraph “{{text}}”",
     suggestionRemoveParagraph: "Remove paragraph “{{text}}”",
+    suggestionFormat: "Format “{{text}}”: {{formats}}",
+    suggestionRemoveFormat: "Remove formatting from “{{text}}”: {{formats}}",
+    suggestionAddLineBreak: "Add a line break after “{{text}}”",
+    suggestionRemoveLineBreak: "Remove the line break after “{{text}}”",
+    suggestionAddParagraphBreak: "Add a paragraph break after “{{text}}”",
+    suggestionRemoveParagraphBreak:
+      "Remove the paragraph break after “{{text}}”",
     suggestionDetails: "Suggestion details",
     moreActions: "More actions",
     addReaction: "Add reaction",

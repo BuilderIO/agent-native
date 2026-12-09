@@ -2,13 +2,14 @@ import {
   IconBackspace,
   IconCheck,
   IconChevronDown,
-  IconUnlink,
+  IconCornerDownLeft,
+  IconPlus,
 } from "@tabler/icons-react";
 import * as React from "react";
 
-import { IconButton } from "./button.js";
 import type { PropertyNumberApi } from "./layout-properties.js";
 import { Popover, PopoverPopup } from "./popover.js";
+import { Tooltip, TooltipPopup, TooltipTrigger } from "./tooltip.js";
 
 /** One row of the token list. */
 export interface PropertyTokenOption {
@@ -27,6 +28,11 @@ export interface PropertyTokenOptionGroup {
   id: string;
   /** The group's heading. Leave it out for a group that needs none. */
   label?: string | undefined;
+  /**
+   * The options hold exactly the typed value. They are listed first, with no
+   * heading, ahead of the row that uses the typed value.
+   */
+  matchesDraft?: boolean;
   options: readonly PropertyTokenOption[];
 }
 
@@ -39,7 +45,33 @@ export interface PropertyTokenComboboxLabels {
   loading: string;
   error: string;
   empty: string;
-  noMatches: string;
+  /** Shown when the query matches nothing; a function gets the query. */
+  noMatches: string | ((query: string) => string);
+}
+
+/**
+ * What the create form gets from the list it replaces. A popup the form opens
+ * (a select, a menu) marks itself `data-property-token-popup` so focus and
+ * presses inside it keep the list open.
+ */
+export interface PropertyTokenCreateFormApi {
+  /** Returns to the list. */
+  cancel: () => void;
+  /** Closes the list once the form has applied its token. */
+  done: () => void;
+}
+
+/** Rows made from the typed text, after any token that equals it. */
+export interface PropertyTokenDraftRows {
+  /** Labels the row that commits the typed text as a custom value. */
+  use?: string | undefined;
+  /** Labels the row that opens `form` in place of the list. */
+  create?:
+    | {
+        label: string;
+        form: (api: PropertyTokenCreateFormApi) => React.ReactNode;
+      }
+    | undefined;
 }
 
 /** What the number field needs to become the combobox's input. */
@@ -55,13 +87,15 @@ export interface PropertyTokenComboboxField {
     | "aria-autocomplete"
     | "aria-controls"
     | "aria-expanded"
-  > & { role: "combobox" };
+  > & { role: "combobox"; title: string | undefined };
   /** The open button, for the field's suffix; null without `showChevron`. */
   suffix: React.ReactNode;
 }
 
 type Row =
   | { kind: "detach"; id: string }
+  | { kind: "use"; id: string }
+  | { kind: "create"; id: string }
   | { kind: "option"; id: string; option: PropertyTokenOption };
 
 const defaultLabels: PropertyTokenComboboxLabels = {
@@ -73,11 +107,6 @@ const defaultLabels: PropertyTokenComboboxLabels = {
   noMatches: "No matches",
 };
 
-function isNumericDraft(draft: string) {
-  const trimmed = draft.trim();
-  return trimmed === "" || /^[-+]?[\d.(]/.test(trimmed);
-}
-
 function matches(option: PropertyTokenOption, needle: string) {
   return (
     option.label.toLowerCase().includes(needle) ||
@@ -86,11 +115,15 @@ function matches(option: PropertyTokenOption, needle: string) {
 }
 
 /**
- * Binds a numeric property to a named value from a list. The list opens on
- * ArrowDown or its button and filters as the text stops looking like a number.
- * ArrowUp and ArrowDown move through it, Enter picks, Escape closes, and
- * Backspace detaches a bound token. Render a `PropertyNumber` from `children`
- * and spread the field onto it.
+ * Binds a numeric property to a named value from a list. Typing in the field,
+ * ArrowDown, Alt+ArrowDown or the open button opens the list; the last two
+ * move focus to its search field. Nothing is highlighted until the user moves
+ * or types. ArrowUp and ArrowDown move through the rows, Enter picks the
+ * highlighted row or commits the typed value, Escape restores the value and
+ * closes, Tab commits, and Backspace detaches a bound token. `draftRows` adds
+ * a row that uses the typed value and one that opens a create form in place
+ * of the list. Render a `PropertyNumber` from `children` and spread the field
+ * onto it.
  * @import import { PropertyTokenCombobox } from "@agent-native/toolkit/ui/base-ui/property-token-combobox";
  */
 export function PropertyTokenCombobox({
@@ -98,6 +131,9 @@ export function PropertyTokenCombobox({
   status = "ready",
   bound,
   mixed = false,
+  mixedDetach,
+  leadingRows,
+  draftRows,
   disabled = false,
   onOpen,
   refocusKey,
@@ -114,6 +150,9 @@ export function PropertyTokenCombobox({
   status?: PropertyTokenListStatus;
   bound?: { label: string; detach: () => void } | null;
   mixed?: boolean;
+  mixedDetach?: { label: string; detach: () => void } | null;
+  leadingRows?: readonly PropertyTokenOption[];
+  draftRows?: (query: string) => PropertyTokenDraftRows | null;
   disabled?: boolean;
   onOpen?: () => void;
   refocusKey?: string | undefined;
@@ -128,12 +167,19 @@ export function PropertyTokenCombobox({
   const listId = React.useId();
   const apiRef = React.useRef<PropertyNumberApi | null>(null);
   const anchorRef = React.useRef<HTMLDivElement>(null);
+  const popupRef = React.useRef<HTMLDivElement>(null);
   const edited = React.useRef(false);
   const refocus = React.useRef(false);
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
-  const [active, setActive] = React.useState(0);
+  const [active, setActive] = React.useState(-1);
+  const [creating, setCreating] = React.useState(false);
   const detachable = mixed ? null : (bound ?? null);
+  const detachRow = detachable
+    ? { label: labels.detach, detach: detachable.detach }
+    : mixed
+      ? (mixedDetach ?? null)
+      : null;
 
   const sections = React.useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -150,41 +196,66 @@ export function PropertyTokenCombobox({
           : groups;
     return listed.filter((group) => group.options.length > 0);
   }, [groups, query]);
+  const exact = sections.filter((group) => group.matchesDraft);
+  const others = sections.filter((group) => !group.matchesDraft);
+  const typed = query.trim() ? (draftRows?.(query) ?? null) : null;
+  const leading = query.trim() ? [] : (leadingRows ?? []);
 
-  const rows = React.useMemo<Row[]>(
-    () => [
-      ...(detachable && !query
-        ? [{ kind: "detach" as const, id: `${listId}-detach` }]
-        : []),
-      ...sections.flatMap((group) =>
+  const rows = React.useMemo<Row[]>(() => {
+    const optionRows = (list: readonly PropertyTokenOptionGroup[]) =>
+      list.flatMap((group) =>
         group.options.map((option) => ({
           kind: "option" as const,
           id: `${listId}-${option.id}`,
           option,
         })),
-      ),
-    ],
-    [detachable, query, sections, listId],
-  );
-  const activeIndex = rows.length ? Math.min(active, rows.length - 1) : -1;
+      );
+    return [
+      ...(detachRow && !query
+        ? [{ kind: "detach" as const, id: `${listId}-detach` }]
+        : []),
+      ...leading.map((option) => ({
+        kind: "option" as const,
+        id: `${listId}-${option.id}`,
+        option,
+      })),
+      ...optionRows(exact),
+      ...(typed?.use ? [{ kind: "use" as const, id: `${listId}-use` }] : []),
+      ...(typed?.create && exact.length === 0
+        ? [{ kind: "create" as const, id: `${listId}-create` }]
+        : []),
+      ...optionRows(others),
+    ];
+  }, [detachRow, query, leading, exact, others, typed, listId]);
+  const activeIndex =
+    active >= 0 && rows.length ? Math.min(active, rows.length - 1) : -1;
   const activeRow = activeIndex >= 0 ? rows[activeIndex] : undefined;
-  const activeRowId = open ? activeRow?.id : undefined;
+  const activeRowId = open && !creating ? activeRow?.id : undefined;
+  const selectedRowId = rows.find(
+    (row) => row.kind === "option" && row.option.selected,
+  )?.id;
   React.useEffect(() => {
     if (!activeRowId) return;
     document.getElementById(activeRowId)?.scrollIntoView({ block: "nearest" });
   }, [activeRowId]);
+  React.useEffect(() => {
+    if (!open || !selectedRowId) return;
+    document
+      .getElementById(selectedRowId)
+      ?.scrollIntoView({ block: "nearest" });
+  }, [open, selectedRowId]);
 
   const openList = () => {
     onOpen?.();
-    const current = rows.findIndex(
-      (row) => row.kind === "option" && row.option.selected,
-    );
-    setActive(current >= 0 ? current : 0);
+    setActive(-1);
+    setCreating(false);
     setOpen(true);
   };
   const closeList = () => {
     setOpen(false);
+    setCreating(false);
     setQuery("");
+    setActive(-1);
   };
   const finish = () => {
     apiRef.current?.resetDraft();
@@ -199,19 +270,46 @@ export function PropertyTokenCombobox({
     apiRef.current?.focus();
   }, [refocusKey]);
 
+  const commitTyped = () => {
+    closeList();
+    edited.current = false;
+    apiRef.current?.blur();
+  };
+
   const pick = (index: number) => {
     const row = rows.at(index);
     if (!row) return;
+    if (row.kind === "use") {
+      commitTyped();
+      return;
+    }
+    if (row.kind === "create") {
+      apiRef.current?.resetDraft();
+      edited.current = false;
+      setActive(-1);
+      setCreating(true);
+      return;
+    }
     finish();
     if (row.kind === "detach") {
       refocus.current = true;
-      detachable?.detach();
+      detachRow?.detach();
     } else if (row.option.selected) {
       apiRef.current?.focus();
     } else if (!row.option.disabled) {
       refocus.current = true;
       row.option.onSelect();
     }
+  };
+
+  const move = (key: "ArrowDown" | "ArrowUp") => {
+    if (!rows.length) return;
+    if (activeIndex < 0) {
+      setActive(key === "ArrowDown" ? 0 : rows.length - 1);
+      return;
+    }
+    const step = key === "ArrowDown" ? 1 : rows.length - 1;
+    setActive((activeIndex + step) % rows.length);
   };
 
   const onKeyDown: React.KeyboardEventHandler<HTMLInputElement> = (event) => {
@@ -225,11 +323,11 @@ export function PropertyTokenCombobox({
       ) {
         event.preventDefault();
         openList();
-      } else if (backspace && detachable && !edited.current) {
+      } else if (backspace && detachRow && !edited.current) {
         event.preventDefault();
         finish();
         refocus.current = true;
-        detachable.detach();
+        detachRow.detach();
       }
       return;
     }
@@ -239,12 +337,11 @@ export function PropertyTokenCombobox({
         return;
       }
       event.preventDefault();
-      const step = event.key === "ArrowDown" ? 1 : rows.length - 1;
-      setActive((activeIndex + step) % rows.length);
+      move(event.key);
     } else if (event.key === "Enter" && activeIndex >= 0) {
       event.preventDefault();
       pick(activeIndex);
-    } else if (backspace && detachable && !edited.current) {
+    } else if (backspace && detachRow && !edited.current) {
       event.preventDefault();
       pick(0);
     } else if (
@@ -258,23 +355,24 @@ export function PropertyTokenCombobox({
 
   const onDraftChange = (draft: string) => {
     edited.current = true;
-    if (isNumericDraft(draft)) {
-      closeList();
-      return;
-    }
-    onOpen?.();
+    if (!open) onOpen?.();
     setQuery(draft);
-    setActive(0);
+    setActive(draft.trim() ? 0 : -1);
+    setCreating(false);
     setOpen(true);
   };
 
+  const noMatches =
+    typeof labels.noMatches === "function"
+      ? labels.noMatches(query.trim())
+      : labels.noMatches;
   const message =
     status === "loading"
       ? labels.loading
       : status === "error"
         ? labels.error
         : query
-          ? labels.noMatches
+          ? noMatches
           : labels.empty;
 
   const field: PropertyTokenComboboxField = {
@@ -287,34 +385,44 @@ export function PropertyTokenCombobox({
       "aria-expanded": open,
       "aria-controls": open ? listId : undefined,
       "aria-autocomplete": "list",
-      "aria-activedescendant": open ? activeRow?.id : undefined,
+      "aria-activedescendant": activeRowId,
+      title: detachable?.label,
     },
     suffix: showChevron ? (
-      <IconButton
-        type="button"
-        size="sm"
-        variant="ghost"
-        color="gray"
-        tabIndex={-1}
-        aria-label={labels.open}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        disabled={disabled}
+      <IconChevronDown
+        aria-hidden
         data-property-token-chevron=""
-        onMouseDown={(event) => event.preventDefault()}
-        onClick={() => {
-          if (open) {
-            closeList();
-            return;
-          }
-          apiRef.current?.focus();
-          openList();
-        }}
         className={chevronClassName}
-      >
-        <IconChevronDown aria-hidden />
-      </IconButton>
+      />
     ) : null,
+  };
+
+  const insideCombobox = (node: Node | null) =>
+    node !== null &&
+    (anchorRef.current?.contains(node) === true ||
+      popupRef.current?.contains(node) === true ||
+      (node instanceof Element &&
+        node.closest("[data-property-token-popup]") !== null));
+
+  const rowProps = (row: Row, index: number) => ({
+    row,
+    index,
+    activeIndex,
+    onPick: pick,
+    onActive: setActive,
+  });
+  const firstRows = [...leading, ...exact.flatMap((group) => group.options)];
+  const optionRow = (option: PropertyTokenOption) => {
+    const index = rows.findIndex(
+      (row) => row.kind === "option" && row.option === option,
+    );
+    const row = rows.at(index);
+    if (!row || index < 0) return null;
+    return (
+      <OptionRow key={row.id} {...rowProps(row, index)}>
+        <OptionContent option={option} highlighted={index === activeIndex} />
+      </OptionRow>
+    );
   };
 
   return (
@@ -324,9 +432,15 @@ export function PropertyTokenCombobox({
         if (next) return;
         if (
           details.reason === "outside-press" &&
-          anchorRef.current?.contains(details.event.target as Node)
+          insideCombobox(details.event.target as Node)
         ) {
           details.cancel();
+          return;
+        }
+        if (details.reason === "escape-key" && creating) {
+          details.cancel();
+          setCreating(false);
+          apiRef.current?.focus();
           return;
         }
         closeList();
@@ -335,91 +449,130 @@ export function PropertyTokenCombobox({
       <div
         ref={anchorRef}
         className="property-token-combobox"
+        data-bound={detachable ? "" : undefined}
         style={{ inlineSize: "100%", minInlineSize: 0 }}
         onFocusCapture={() => {
           edited.current = false;
           onOpen?.();
         }}
+        onClick={(event) => {
+          if (disabled || open) return;
+          const target = event.target as Element;
+          if (target.closest(".number-field-scrub-area")) return;
+          apiRef.current?.focus();
+          openList();
+        }}
         onBlurCapture={(event) => {
-          const next = event.relatedTarget as Node | null;
-          if (!next || !anchorRef.current?.contains(next)) closeList();
+          if (!insideCombobox(event.relatedTarget as Node | null)) closeList();
         }}
       >
         {children(field)}
       </div>
       <PopoverPopup
+        ref={popupRef}
+        aria-label={labels.open}
         anchor={anchorRef}
         align="start"
         sideOffset={4}
         padding="none"
-        width="max(200px, var(--anchor-width))"
+        width={creating ? "max(240px, var(--anchor-width))" : "max-content"}
         initialFocus={false}
         finalFocus={false}
+        role="presentation"
         container={container}
+        onBlurCapture={(event: React.FocusEvent<HTMLDivElement>) => {
+          if (!insideCombobox(event.relatedTarget as Node | null)) closeList();
+        }}
         {...popupProps}
       >
         <div
           id={listId}
           role="listbox"
           aria-label={labels.open}
-          className="autocomplete-list"
-          data-size="md"
-          data-variant="soft"
-          data-color="gray"
-          style={{ maxHeight: "min(var(--available-height), 360px)" }}
+          className="combobox-list property-token-list"
+          data-size="sm"
+          data-variant="solid"
+          style={{
+            minInlineSize: "var(--anchor-width)",
+            maxHeight: "min(var(--available-height), 360px)",
+          }}
         >
           {rows.length === 0 ? (
-            <div className="autocomplete-empty">{message}</div>
-          ) : null}
-          {rows[0]?.kind === "detach" ? (
-            <Row
-              row={rows[0]}
-              index={0}
-              activeIndex={activeIndex}
-              onPick={pick}
-              onActive={setActive}
+            <div
+              className="combobox-empty"
+              role="option"
+              aria-disabled="true"
+              aria-selected="false"
+              aria-live="polite"
             >
-              <IconUnlink aria-hidden />
-              <span style={truncate}>{labels.detach}</span>
-              <IconBackspace aria-hidden className="property-token-shortcut" />
-            </Row>
+              {message}
+            </div>
+          ) : status === "loading" || status === "error" ? (
+            <div role="status" className="combobox-status">
+              {message}
+            </div>
           ) : null}
-          {sections.map((group, groupIndex) => (
+          {detachRow && rows[0]?.kind === "detach" ? (
+            <OptionRow {...rowProps(rows[0], 0)}>
+              <span className="combobox-item-indicator" />
+              <span style={truncate}>{detachRow.label}</span>
+              <IconBackspace aria-hidden className="property-token-shortcut" />
+            </OptionRow>
+          ) : null}
+          {firstRows.length > 0 ? (
+            <div role="group" className="combobox-group">
+              {firstRows.map((option) => optionRow(option))}
+            </div>
+          ) : null}
+          {rows.map((row, index) =>
+            row.kind === "use" ? (
+              <OptionRow key={row.id} {...rowProps(row, index)}>
+                <span className="combobox-item-indicator" />
+                <span style={truncate}>{typed?.use}</span>
+                <IconCornerDownLeft
+                  aria-hidden
+                  className="property-token-shortcut"
+                />
+              </OptionRow>
+            ) : row.kind === "create" && !creating ? (
+              <OptionRow key={row.id} {...rowProps(row, index)}>
+                <span className="combobox-item-indicator">
+                  <IconPlus aria-hidden />
+                </span>
+                <span style={truncate}>{typed?.create?.label}</span>
+              </OptionRow>
+            ) : null,
+          )}
+          {creating && typed?.create ? (
+            <div className="property-token-create">
+              {typed.create.form({
+                cancel: () => {
+                  setCreating(false);
+                  apiRef.current?.focus();
+                },
+                done: () => {
+                  refocus.current = true;
+                  closeList();
+                  edited.current = false;
+                },
+              })}
+            </div>
+          ) : null}
+          {others.map((group, groupIndex) => (
             <div
               key={group.id}
               role="group"
               aria-label={group.label}
-              className="autocomplete-group"
+              className="combobox-group"
             >
-              {group.label ? (
-                <div role="presentation" className="autocomplete-group-label">
-                  {group.label}
-                </div>
-              ) : groupIndex > 0 || rows[0]?.kind === "detach" ? (
-                <div role="separator" className="autocomplete-separator" />
+              {groupIndex === 0 &&
+              (rows[0]?.kind !== "option" || firstRows.length > 0) ? (
+                <div role="none" className="combobox-separator" />
               ) : null}
-              {group.options.map((option) => {
-                const index = rows.findIndex(
-                  (row) => row.kind === "option" && row.option === option,
-                );
-                const row = rows.at(index);
-                if (!row) return null;
-                return (
-                  <Row
-                    key={row.id}
-                    row={row}
-                    index={index}
-                    activeIndex={activeIndex}
-                    onPick={pick}
-                    onActive={setActive}
-                  >
-                    {option.icon}
-                    <span style={truncate}>{option.label}</span>
-                    {option.detail ? <small>{option.detail}</small> : null}
-                    {option.selected ? <IconCheck aria-hidden /> : null}
-                  </Row>
-                );
-              })}
+              {groupIndex > 0 ? (
+                <div role="none" className="combobox-separator" />
+              ) : null}
+              {group.options.map((option) => optionRow(option))}
             </div>
           ))}
         </div>
@@ -436,7 +589,67 @@ const truncate = {
   whiteSpace: "nowrap",
 } as const;
 
-function Row({
+function OptionContent({
+  option,
+  highlighted,
+}: {
+  option: PropertyTokenOption;
+  highlighted: boolean;
+}) {
+  return (
+    <>
+      <span className="combobox-item-indicator">
+        {option.selected ? <IconCheck aria-hidden /> : null}
+      </span>
+      {option.icon}
+      <TruncatedName
+        label={option.label}
+        detail={option.detail}
+        highlighted={highlighted}
+      />
+      {option.detail ? <small>{option.detail}</small> : null}
+    </>
+  );
+}
+
+function TruncatedName({
+  label,
+  detail,
+  highlighted,
+}: {
+  label: string;
+  detail: string | undefined;
+  highlighted: boolean;
+}) {
+  const ref = React.useRef<HTMLSpanElement>(null);
+  const [hovered, setHovered] = React.useState(false);
+  const [cut, setCut] = React.useState(false);
+  React.useLayoutEffect(() => {
+    const node = ref.current;
+    if (node && (hovered || highlighted)) {
+      setCut(node.scrollWidth > node.clientWidth);
+    }
+  }, [hovered, highlighted, label]);
+  return (
+    <Tooltip
+      open={cut && (hovered || highlighted)}
+      onOpenChange={(next) => setHovered(next)}
+    >
+      <TooltipTrigger
+        render={<span ref={ref} style={truncate} />}
+        data-property-token-name=""
+      >
+        {label}
+      </TooltipTrigger>
+      <TooltipPopup side="left" sideOffset={12}>
+        <div>{label}</div>
+        {detail ? <div>{detail}</div> : null}
+      </TooltipPopup>
+    </Tooltip>
+  );
+}
+
+function OptionRow({
   row,
   index,
   activeIndex,
@@ -462,7 +675,7 @@ function Row({
       data-highlighted={highlighted ? "" : undefined}
       data-disabled={option?.disabled ? "" : undefined}
       data-property-token-option={option ? option.id : row.kind}
-      className="autocomplete-item property-token-option"
+      className="combobox-item property-token-option"
       onPointerDown={(event) => {
         event.preventDefault();
         if (!option?.disabled) onPick(index);

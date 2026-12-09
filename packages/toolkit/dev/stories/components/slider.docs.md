@@ -5,7 +5,11 @@ Slider adjusts a value on a bounded scale. It suits opacity, volume and other va
 ```tsx
 import { Slider } from "@agent-native/toolkit/ui/base-ui/slider";
 
-<Slider min={0} max={100} step={5} defaultValue={75} thumbLabel="Opacity" />;
+export function Example() {
+  return (
+    <Slider min={0} max={100} step={5} defaultValue={75} thumbLabel="Opacity" />
+  );
+}
 ```
 
 [Base UI behavior and API](https://base-ui.com/react/components/slider)

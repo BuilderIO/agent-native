@@ -1894,16 +1894,58 @@ describe("Builder article autosave", () => {
       });
       expect(read).toMatchObject({ succeeded: 1, failed: 0 });
     };
+    const prepareReview = async () => {
+      const database = await deps.resolveDatabase(ids.rowDocumentId);
+      if (!database) throw new Error("The article has no collection.");
+      const snapshot = await deps.getSourceSnapshot({
+        database,
+        sourceId: ids.sourceId,
+        documentId: ids.rowDocumentId,
+        unreadBodies: new Map(),
+      });
+      const changeSet = snapshot?.changeSets.findLast(
+        (candidate) =>
+          candidate.direction === "outbound" && !!candidate.bodyChange,
+      );
+      if (!changeSet) throw new Error("The article has no body to review.");
+      const prepared = await deps.prepareReview({
+        databaseId: ids.databaseId,
+        sourceId: ids.sourceId,
+        changeSetIds: [changeSet.id],
+        documentIds: [ids.rowDocumentId],
+      });
+      return (
+        prepared.preparedChangeSetMappings.find(
+          (mapping) => mapping.requestedChangeSetId === changeSet.id,
+        )?.preparedChangeSetId ?? changeSet.id
+      );
+    };
+    const saveReviewed = (changeSetId: string) =>
+      executeWithDeps(
+        {
+          databaseId: ids.databaseId,
+          sourceId: ids.sourceId,
+          changeSetId,
+        },
+        {
+          ...realExecutionDeps(ids.sourceId, changeSetId),
+          executeWrite,
+          readLiveEntry,
+        },
+      );
     return {
+      created,
       deps,
       executeWrite,
       ids,
       live,
+      prepareReview,
       readBody,
       readBuilderBody,
       readLiveEntry,
       refreshSource,
       run,
+      saveReviewed,
       typeBodyInBuilder,
     };
   }
@@ -2120,55 +2162,125 @@ describe("Builder article autosave", () => {
     },
   );
 
-  it("needs a new review before a save approved over no body replaces one", async () => {
+  const keepEachSave = ({
+    created,
+    executeWrite,
+    live,
+  }: Awaited<ReturnType<typeof createFromTitleThenType>>) =>
+    executeWrite.mockImplementation(async (...calls: unknown[]) => {
+      const [write] = calls as [
+        { request: { body: { data?: { blocks?: unknown } } } },
+      ];
+      const blocks = write.request.body.data?.blocks;
+      if (Array.isArray(blocks)) live.blocksHash = builderBlocksHash(blocks);
+      live.lastUpdated = Number(live.lastUpdated) + 1000;
+      return {
+        ok: true,
+        status: 200,
+        entryId: created,
+        responseBody: {
+          id: created,
+          published: "draft",
+          lastUpdated: live.lastUpdated,
+          data: { title: "New title" },
+        },
+      };
+    });
+
+  it("saves on its own again once Review Builder update saves over a conflict", async () => {
+    const article = await createFromTitleThenType(
+      "Typed after the title was saved.",
+    );
     const {
-      deps,
       executeWrite,
       ids,
       live,
+      prepareReview,
       readBuilderBody,
-      readLiveEntry,
+      refreshSource,
+      run,
+      saveReviewed,
+      typeBodyInBuilder,
+    } = article;
+    keepEachSave(article);
+    typeBodyInBuilder(Number(live.lastUpdated) + 1000);
+    await run("2026-06-29T15:00:40.000Z");
+    refreshSource.mockImplementation(async () => {
+      await readBuilderBody();
+      return {};
+    });
+    const stopped = await run("2026-06-29T15:01:40.000Z", true);
+    expect(stopped.autosave).toMatchObject({
+      state: "review",
+      reason: "edit_conflict",
+    });
+
+    await asOwner(async () => saveReviewed(await prepareReview()));
+
+    expect(executeWrite).toHaveBeenCalledTimes(2);
+    expect(await record(ids.sourceId, ids.rowDocumentId)).toMatchObject({
+      state: "saved",
+      reason: null,
+    });
+
+    await getDb()
+      .update(schema.documents)
+      .set({
+        content: "Typed after the title was saved, and after the review.",
+        updatedAt: "2026-06-29T15:03:00.000Z",
+      })
+      .where(eq(schema.documents.id, ids.rowDocumentId));
+    const saved = await run("2026-06-29T15:03:10.000Z");
+
+    expect(executeWrite).toHaveBeenCalledTimes(3);
+    const [save] = executeWrite.mock.calls[2] as unknown as [
+      { request: { body: { data: { blocks?: unknown[] } } } },
+    ];
+    expect(JSON.stringify(save.request.body.data.blocks)).toContain(
+      "and after the review.",
+    );
+    expect(saved.autosave).toMatchObject({ state: "saved", error: null });
+  });
+
+  it("saves on its own again once Review Builder update saves after Builder changed under an automatic save", async () => {
+    const article = await createFromTitleThenType(
+      "Typed after the title was saved.",
+    );
+    const { executeWrite, ids, prepareReview, saveReviewed } = article;
+    keepEachSave(article);
+    await getDb()
+      .update(schema.contentDatabaseBuilderAutosaves)
+      .set({
+        state: "failed",
+        reason: "builder_changed",
+        lastError: "Builder changed after this save was prepared.",
+      })
+      .where(
+        eq(
+          schema.contentDatabaseBuilderAutosaves.documentId,
+          ids.rowDocumentId,
+        ),
+      );
+
+    await asOwner(async () => saveReviewed(await prepareReview()));
+
+    expect(executeWrite).toHaveBeenCalledTimes(2);
+    expect(await record(ids.sourceId, ids.rowDocumentId)).toMatchObject({
+      state: "saved",
+      reason: null,
+      lastError: null,
+    });
+  });
+
+  it("needs a new review before a save approved over no body replaces one", async () => {
+    const {
+      executeWrite,
+      live,
+      prepareReview: prepare,
+      readBuilderBody,
+      saveReviewed: push,
       typeBodyInBuilder,
     } = await createFromTitleThenType("Typed after the title was saved.");
-    const prepare = async () => {
-      const database = await deps.resolveDatabase(ids.rowDocumentId);
-      if (!database) throw new Error("The article has no collection.");
-      const snapshot = await deps.getSourceSnapshot({
-        database,
-        sourceId: ids.sourceId,
-        documentId: ids.rowDocumentId,
-        unreadBodies: new Map(),
-      });
-      const changeSet = snapshot?.changeSets.findLast(
-        (candidate) =>
-          candidate.direction === "outbound" && !!candidate.bodyChange,
-      );
-      if (!changeSet) throw new Error("The article has no body to review.");
-      const prepared = await deps.prepareReview({
-        databaseId: ids.databaseId,
-        sourceId: ids.sourceId,
-        changeSetIds: [changeSet.id],
-        documentIds: [ids.rowDocumentId],
-      });
-      return (
-        prepared.preparedChangeSetMappings.find(
-          (mapping) => mapping.requestedChangeSetId === changeSet.id,
-        )?.preparedChangeSetId ?? changeSet.id
-      );
-    };
-    const push = (changeSetId: string) =>
-      executeWithDeps(
-        {
-          databaseId: ids.databaseId,
-          sourceId: ids.sourceId,
-          changeSetId,
-        },
-        {
-          ...realExecutionDeps(ids.sourceId, changeSetId),
-          executeWrite,
-          readLiveEntry,
-        },
-      );
 
     await asOwner(async () => {
       const approved = await prepare();

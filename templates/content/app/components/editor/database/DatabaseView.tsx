@@ -363,7 +363,9 @@ import {
   type PreviewDocumentSaveDeferred,
   type PreviewDocumentSaveSuccess,
 } from "../previewDocumentSaveController";
+import { useViewChangeAfterPaint } from "./after-next-paint";
 import {
+  builderSourceContinuationIsActive,
   builderSourceContinuationKey,
   builderSourceRowFetchStatus,
   builderSourceWriteMode,
@@ -439,6 +441,7 @@ import {
 } from "./DetailsSourcePanel";
 import { databaseFilterSelectedValues } from "./filter-chips";
 import { contentFilterFields, useContentFilterKitState } from "./filter-kit";
+import { useRowsAfterFirstPaint } from "./first-paint-rows";
 import { DatabaseFormView } from "./FormView";
 import { DatabaseGalleryView } from "./GalleryView";
 import type { GitHubCollectionPlace } from "./github-availability";
@@ -492,6 +495,7 @@ import {
   measureDatabaseLabel,
 } from "./table-column-widths";
 import { DatabaseTimelineView } from "./TimelineView";
+import type { DatabaseFiltersChange, DatabaseSortsChange } from "./types";
 import { useConnectNotionHere } from "./use-connect-notion-here";
 import {
   normalizeClientColumnWrapOverrides,
@@ -2168,6 +2172,7 @@ function DatabaseTable({
         documentId?: string;
         limit?: number;
         retryFailed?: boolean;
+        retryTerminal?: boolean;
       } = {},
     ) => {
       if (
@@ -2175,10 +2180,13 @@ function DatabaseTable({
       ) {
         return false;
       }
+      let nextRequest = request;
       const pump = () => {
+        const sent = nextRequest;
+        nextRequest = { ...request, retryFailed: false, retryTerminal: false };
         let result: ProcessBuilderBodyHydrationResponse | null = null;
         processBuilderBodies.mutate(
-          { sourceId, ...request },
+          { sourceId, ...sent },
           {
             onSuccess: (nextResult) => {
               result = nextResult;
@@ -2499,6 +2507,7 @@ function DatabaseTable({
         setPreviewCommentIntent(intent);
         return;
       }
+      startDatabaseItemPreviewReads(queryClient, item, document.id);
       runPreviewTransition(() => {
         previewSessionRef.current = null;
         setPreviewCommentIntent(intent);
@@ -2860,6 +2869,18 @@ function DatabaseTable({
       return next;
     });
   }
+
+  const changeViewAfterPaint = useViewChangeAfterPaint(
+    activeView.id,
+    updatePersonalQueryView,
+  );
+  const changeHeaderSorts: DatabaseSortsChange = (change) =>
+    changeViewAfterPaint((view) => ({ ...view, sorts: change(view.sorts) }));
+  const changeHeaderFilters: DatabaseFiltersChange = (change) =>
+    changeViewAfterPaint((view) => ({
+      ...view,
+      filters: change(view.filters),
+    }));
 
   const saveSharedDatabaseView = useCallback(
     async (
@@ -4418,7 +4439,11 @@ function DatabaseTable({
             }
             progressHighWater={builderProgressHighWater[builderSource.id]}
             onRetryContent={() =>
-              runBuilderHydration(builderSource.id, {}, { retryFailed: true })
+              runBuilderHydration(
+                builderSource.id,
+                {},
+                { retryFailed: true, retryTerminal: true },
+              )
             }
             retryContentPending={databaseSourceOperationIsPending(
               sourcePendingOperations,
@@ -4426,7 +4451,10 @@ function DatabaseTable({
               ["refresh", "hydration", "disconnect"],
             )}
             onRetry={() => {
-              if (!continuationKey) {
+              if (
+                !continuationKey ||
+                !builderSourceContinuationIsActive(builderSource)
+              ) {
                 runSourceRefresh(builderSource.id);
                 return;
               }
@@ -4809,8 +4837,8 @@ function DatabaseTable({
               }
               onConnectSource={openSourcesFromAddProperty}
               onClearResultConstraints={clearSearchAndFilters}
-              onSortsChange={setActiveSorts}
-              onFiltersChange={setActiveFilters}
+              onSortsChange={changeHeaderSorts}
+              onFiltersChange={changeHeaderFilters}
               onResizeColumn={resizeColumn}
               onFitColumn={fitColumn}
               onPropertyHiddenChange={setPropertyHiddenInActiveView}
@@ -5023,7 +5051,11 @@ function DatabaseTable({
           if (targetSourceId) runSourceRefresh(targetSourceId);
         }}
         onHydrateBuilderBodies={(sourceId) =>
-          runBuilderHydration(sourceId, {}, { retryFailed: true })
+          runBuilderHydration(
+            sourceId,
+            {},
+            { retryFailed: true, retryTerminal: true },
+          )
         }
         onSourceUnlinked={() => {
           setSettingsPanel("source");
@@ -6913,8 +6945,8 @@ function DatabaseTableView({
   addPropertyOpenRequestId: number;
   onAddPropertyOpenRequestHandled: (requestId: number) => void;
   onConnectSource: () => void;
-  onSortsChange: (sorts: DatabaseSort[]) => void;
-  onFiltersChange: (filters: DatabaseFilter[]) => void;
+  onSortsChange: DatabaseSortsChange;
+  onFiltersChange: DatabaseFiltersChange;
   onResizeColumn: (
     key: ColumnKey,
     column: { width: number; min: number },
@@ -7088,6 +7120,10 @@ function DatabaseTableView({
     { type: "table", groupByPropertyId },
     groupableProperties,
   );
+  const firstPaintRowItems = useRowsAfterFirstPaint(rowItems, {
+    enabled: !grouped,
+    loading: isLoading,
+  });
   const cleanDefaultTable =
     items.length === 0 &&
     properties.length === 0 &&
@@ -8004,7 +8040,7 @@ function DatabaseTableView({
                               onOpenPage={onRowOpenPage}
                             />
                           ))
-                        : rowItems.map((item, index) => (
+                        : firstPaintRowItems.map((item, index) => (
                             <DatabaseTableRow
                               key={item.id}
                               item={item}
@@ -15672,8 +15708,8 @@ function DatabaseNameHeader({
   filters: DatabaseFilter[];
   source: ContentDatabaseSource | null;
   onFit: () => void;
-  onSortsChange: (sorts: DatabaseSort[]) => void;
-  onFiltersChange: (filters: DatabaseFilter[]) => void;
+  onSortsChange: DatabaseSortsChange;
+  onFiltersChange: DatabaseFiltersChange;
   onResize: (event: ReactPointerEvent) => void;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -16594,8 +16630,8 @@ function DatabasePropertyHeader({
   dropSide: DatabaseDropSide | null;
   sorts: DatabaseSort[];
   filters: DatabaseFilter[];
-  onSortsChange: (sorts: DatabaseSort[]) => void;
-  onFiltersChange: (filters: DatabaseFilter[]) => void;
+  onSortsChange: DatabaseSortsChange;
+  onFiltersChange: DatabaseFiltersChange;
   onPropertyHiddenChange: (propertyId: string, hidden: boolean) => void;
   onPointerDown: (event: ReactPointerEvent<HTMLElement>) => void;
   onResize: (event: ReactPointerEvent) => void;
@@ -16857,8 +16893,8 @@ export function ColumnHeaderMenuContent({
   sourceField?: ContentDatabaseSource["fields"][number] | null;
   sorts: DatabaseSort[];
   filters: DatabaseFilter[];
-  onSortsChange: (sorts: DatabaseSort[]) => void;
-  onFiltersChange: (filters: DatabaseFilter[]) => void;
+  onSortsChange: DatabaseSortsChange;
+  onFiltersChange: DatabaseFiltersChange;
   onHide?: () => void | Promise<void>;
   hideDisabled?: boolean;
 }) {
@@ -16881,9 +16917,9 @@ export function ColumnHeaderMenuContent({
             <DropdownMenuItem
               key={quickFilter.operator}
               onSelect={() =>
-                onFiltersChange(
+                onFiltersChange((current) =>
                   upsertDatabaseQuickFilter(
-                    filters,
+                    current,
                     columnKey,
                     label,
                     quickFilter.operator,
@@ -16899,8 +16935,8 @@ export function ColumnHeaderMenuContent({
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 onSelect={() =>
-                  onFiltersChange(
-                    clearDatabaseFiltersForColumn(filters, columnKey),
+                  onFiltersChange((current) =>
+                    clearDatabaseFiltersForColumn(current, columnKey),
                   )
                 }
               >
@@ -16919,8 +16955,8 @@ export function ColumnHeaderMenuContent({
             <DropdownMenuItem
               key={direction}
               onSelect={() =>
-                onSortsChange(
-                  upsertDatabaseSort(sorts, columnKey, label, direction),
+                onSortsChange((current) =>
+                  upsertDatabaseSort(current, columnKey, label, direction),
                 )
               }
             >
@@ -16937,7 +16973,9 @@ export function ColumnHeaderMenuContent({
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 onSelect={() =>
-                  onSortsChange(clearDatabaseSort(sorts, columnKey))
+                  onSortsChange((current) =>
+                    clearDatabaseSort(current, columnKey),
+                  )
                 }
               >
                 {dbText("clearSort")}
@@ -17957,15 +17995,7 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
   );
 });
 
-export function RowActionsCell({
-  item,
-  databaseDocumentId,
-  canEdit,
-  onPreviewItem,
-  onDeletedPreviewItem,
-  onOpenPage,
-  onAddSubItem,
-}: {
+type RowActionsCellProps = {
   item: ContentDatabaseItem;
   databaseDocumentId: string;
   canEdit: boolean;
@@ -17977,19 +18007,55 @@ export function RowActionsCell({
   onDeletedPreviewItem?: (item: ContentDatabaseItem) => boolean;
   onOpenPage: () => void;
   onAddSubItem?: (() => void) | undefined;
-}) {
+};
+
+export function RowActionsCell(props: RowActionsCellProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpenedOnce, setMenuOpenedOnce] = useState(false);
+  if (menuOpen && !menuOpenedOnce) setMenuOpenedOnce(true);
+  return (
+    <div className="flex items-center justify-center">
+      <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
+        <DropdownMenuTrigger asChild>
+          <ContentTableRowActionButton
+            label={dbText("rowActionsFor", {
+              title: props.item.document.title || "Untitled",
+            })}
+          />
+        </DropdownMenuTrigger>
+        {menuOpenedOnce ? (
+          <RowActionsMenu {...props} setMenuOpen={setMenuOpen} />
+        ) : null}
+      </DropdownMenu>
+    </div>
+  );
+}
+
+function RowActionsMenu({
+  item,
+  databaseDocumentId,
+  canEdit,
+  onPreviewItem,
+  onDeletedPreviewItem,
+  onOpenPage,
+  onAddSubItem,
+  setMenuOpen,
+}: RowActionsCellProps & { setMenuOpen: (open: boolean) => void }) {
   const t = useT();
   const queryClient = useQueryClient();
   const openComments = useContext(DatabaseItemCommentsContext);
   const contentSpaces = useContentSpaces();
-  const { data: databaseDocument } = useDocument(databaseDocumentId);
+  const { data: databaseDocument } = useDocument(
+    databaseDocumentId,
+    {},
+    { refetchOnMount: false },
+  );
   const rowSources = useDatabaseRowSources(databaseDocumentId);
   const deleteContentSpace = useDeleteContentSpace();
   const duplicateItem = useDuplicateDatabaseItem(databaseDocumentId);
   const removeItems = useRemoveDatabaseItems(databaseDocumentId);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
-  const keepFocusOnCloseRef = useRef(false);
+  const rowPreviewKeepsFocusRef = useRef(false);
   const title = item.document.title || "Untitled";
   const removesFavoriteMembership =
     contentSpaces.data?.favoritesDocumentId === databaseDocumentId;
@@ -18098,98 +18164,89 @@ export function RowActionsCell({
   }
 
   return (
-    <div className="flex items-center justify-center">
-      <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
-        <DropdownMenuTrigger asChild>
-          <ContentTableRowActionButton
-            label={dbText("rowActionsFor", { title })}
-          />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent
-          align="end"
-          className="w-44"
-          onCloseAutoFocus={(event) => {
-            // The row preview closes when focus leaves it, so the menu must
-            // not hand focus back to this button after opening the preview.
-            if (!keepFocusOnCloseRef.current) return;
-            keepFocusOnCloseRef.current = false;
+    <>
+      <DropdownMenuContent
+        align="end"
+        className="w-44"
+        onCloseAutoFocus={(event) => {
+          if (!rowPreviewKeepsFocusRef.current) return;
+          rowPreviewKeepsFocusRef.current = false;
+          event.preventDefault();
+        }}
+      >
+        <DropdownMenuItem
+          onSelect={(event) => {
             event.preventDefault();
+            setMenuOpen(false);
+            onOpenPage();
           }}
         >
+          {dbText("openPage")}
+        </DropdownMenuItem>
+        {onAddSubItem ? (
+          <DropdownMenuItem
+            onSelect={() => {
+              setMenuOpen(false);
+              onAddSubItem();
+            }}
+          >
+            {dbText("addSubItem")}
+          </DropdownMenuItem>
+        ) : null}
+        {opensAsPage ? (
+          <DropdownMenuItem onSelect={() => void copyLink()}>
+            {t("sidebar.copyLink")}
+          </DropdownMenuItem>
+        ) : null}
+        {canComment ? (
+          <DropdownMenuItem
+            onSelect={() => {
+              rowPreviewKeepsFocusRef.current = true;
+              openComments(item, { pageComment: true });
+            }}
+          >
+            {t("editor.comment")}
+          </DropdownMenuItem>
+        ) : null}
+        {canDuplicateRow ? (
+          <DropdownMenuItem
+            disabled={duplicateItem.isPending}
+            onSelect={(event) => {
+              event.preventDefault();
+              void duplicateRow();
+            }}
+          >
+            {dbText("duplicateRow")}
+          </DropdownMenuItem>
+        ) : null}
+        {canRemoveFromDatabase || canDeleteWorkspace ? (
+          <DropdownMenuSeparator />
+        ) : null}
+        {removesFavoriteMembership && canRemoveFromDatabase ? (
           <DropdownMenuItem
             onSelect={(event) => {
               event.preventDefault();
               setMenuOpen(false);
-              onOpenPage();
+              void removeRowOrDeleteWorkspace();
             }}
           >
-            {dbText("openPage")}
+            {sidebarText("removeFromFavorites")}
           </DropdownMenuItem>
-          {onAddSubItem ? (
-            <DropdownMenuItem
-              onSelect={() => {
-                setMenuOpen(false);
-                onAddSubItem();
-              }}
-            >
-              {dbText("addSubItem")}
-            </DropdownMenuItem>
-          ) : null}
-          {opensAsPage ? (
-            <DropdownMenuItem onSelect={() => void copyLink()}>
-              {t("sidebar.copyLink")}
-            </DropdownMenuItem>
-          ) : null}
-          {canComment ? (
-            <DropdownMenuItem
-              onSelect={() => {
-                keepFocusOnCloseRef.current = true;
-                openComments(item, { pageComment: true });
-              }}
-            >
-              {t("editor.comment")}
-            </DropdownMenuItem>
-          ) : null}
-          {canDuplicateRow ? (
-            <DropdownMenuItem
-              disabled={duplicateItem.isPending}
-              onSelect={(event) => {
-                event.preventDefault();
-                void duplicateRow();
-              }}
-            >
-              {dbText("duplicateRow")}
-            </DropdownMenuItem>
-          ) : null}
-          {canRemoveFromDatabase || canDeleteWorkspace ? (
-            <DropdownMenuSeparator />
-          ) : null}
-          {removesFavoriteMembership && canRemoveFromDatabase ? (
-            <DropdownMenuItem
-              onSelect={(event) => {
-                event.preventDefault();
-                setMenuOpen(false);
-                void removeRowOrDeleteWorkspace();
-              }}
-            >
-              {sidebarText("removeFromFavorites")}
-            </DropdownMenuItem>
-          ) : canRemoveFromDatabase || canDeleteWorkspace ? (
-            <DropdownMenuItem
-              className="text-destructive focus:bg-destructive/10 focus:text-destructive"
-              onSelect={(event) => {
-                event.preventDefault();
-                setMenuOpen(false);
-                setConfirmDeleteOpen(true);
-              }}
-            >
-              {canDeleteWorkspace
-                ? "Delete workspace"
-                : dbText("removeFromDatabase")}
-            </DropdownMenuItem>
-          ) : null}
-        </DropdownMenuContent>
-      </DropdownMenu>
+        ) : canRemoveFromDatabase || canDeleteWorkspace ? (
+          <DropdownMenuItem
+            className="text-destructive focus:bg-destructive/10 focus:text-destructive"
+            onSelect={(event) => {
+              event.preventDefault();
+              setMenuOpen(false);
+              setConfirmDeleteOpen(true);
+            }}
+          >
+            {canDeleteWorkspace
+              ? "Delete workspace"
+              : dbText("removeFromDatabase")}
+          </DropdownMenuItem>
+        ) : null}
+      </DropdownMenuContent>
 
       <AlertDialog
         open={
@@ -18235,7 +18292,7 @@ export function RowActionsCell({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
+    </>
   );
 }
 

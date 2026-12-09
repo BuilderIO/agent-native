@@ -63,6 +63,29 @@ async function expectHeaderThenSections(page: Page): Promise<void> {
     .toBe(true);
 }
 
+// oracle-change: the Typography details popover with Basics/Details tabs became one Formatting popover, so the tab keyboard step is gone
+test("Formatting fits both panels and returns keyboard focus", async ({
+  page,
+}) => {
+  await gotoEditor(page, designId);
+  await selectByText(page, "E2E Hero Heading");
+  const trigger = page.getByRole("button", {
+    name: "Formatting",
+    exact: true,
+  });
+  await trigger.press("Enter");
+  const popup = page.getByRole("dialog", { name: "Formatting" });
+  const overflow = () =>
+    popup.evaluate((el) => el.scrollWidth - el.clientWidth);
+  // oracle-change: Truncation and Decoration are rows of the one popover
+  await expect(popup).toContainText("Truncation");
+  await expect(popup).toContainText("Decoration");
+  await expect.poll(overflow).toBe(0);
+  await page.keyboard.press("Escape");
+  await expect(popup).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
 test("opens on the element header, then the sections in order, with no tab row", async ({
   page,
 }) => {

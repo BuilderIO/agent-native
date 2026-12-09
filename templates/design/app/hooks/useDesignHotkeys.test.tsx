@@ -308,6 +308,31 @@ describe("useDesignHotkeys — drawing tool bindings", () => {
     }
   });
 
+  it("leaves placement arrows to the comment plane while keeping tool shortcuts", async () => {
+    const plane = document.createElement("button");
+    plane.setAttribute("data-review-click-plane", "");
+    document.body.append(plane);
+    const onNudge = vi.fn();
+    const onMoveTool = vi.fn();
+    try {
+      await withHotkeys({ onNudge, onMoveTool }, () => {
+        expect(dispatchKey("ArrowRight", {}, plane).defaultPrevented).toBe(
+          false,
+        );
+        expect(
+          dispatchKey("ArrowUp", { shiftKey: true }, plane).defaultPrevented,
+        ).toBe(false);
+        expect(onNudge).not.toHaveBeenCalled();
+        dispatchKey("v", {}, plane);
+        expect(onMoveTool).toHaveBeenCalledOnce();
+        dispatchKey("ArrowRight", {}, document.body);
+        expect(onNudge).toHaveBeenCalledOnce();
+      });
+    } finally {
+      plane.remove();
+    }
+  });
+
   it("uses a Latin key before its physical-key fallback", async () => {
     const onMoveTool = vi.fn();
     const onFrameTool = vi.fn();

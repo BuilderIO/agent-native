@@ -219,7 +219,7 @@ export async function readAbortStateBeforeDeadline<TState>(
   return null;
 }
 
-const MAX_PENDING_HEARTBEATS = 2;
+const MAX_UNSETTLED_HEARTBEATS = 4;
 
 export const DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS = 40_000;
 
@@ -1913,23 +1913,20 @@ export function startRun(
   let heartbeatInFlight = false;
   let livenessResolved = false;
   let heartbeatAttempt = 0;
-  let pendingHeartbeats = 0;
+  let unsettledHeartbeats = 0;
   const leaseRenewalDiagnostics = options?.executionLease
     ? new LeaseRenewalDiagnostics(runId, {
         intervalMs: 1_500,
         attemptDeadlineMs: HEARTBEAT_ATTEMPT_DEADLINE_MS,
-        maxPending: MAX_PENDING_HEARTBEATS,
+        maxPending: MAX_UNSETTLED_HEARTBEATS,
       })
     : undefined;
   const heartbeatTimer: ReturnType<typeof setInterval> = setInterval(() => {
-    if (!heartbeatInFlight && pendingHeartbeats < MAX_PENDING_HEARTBEATS) {
+    if (!heartbeatInFlight && unsettledHeartbeats < MAX_UNSETTLED_HEARTBEATS) {
       heartbeatInFlight = true;
-      const measurement = leaseRenewalDiagnostics?.start(pendingHeartbeats);
-      pendingHeartbeats += 1;
+      const measurement = leaseRenewalDiagnostics?.start(unsettledHeartbeats);
+      unsettledHeartbeats += 1;
       const attempt = ++heartbeatAttempt;
-      // One renewal stuck acquiring a connection must not hold the slot until
-      // the lease lapses, so a later tick retries while it settles. Only one
-      // retry may overlap it, or a stalled pool would fill with renewals.
       const releaseStuckHeartbeat = setTimeout(() => {
         measurement?.deadlineReached();
         if (heartbeatAttempt === attempt) heartbeatInFlight = false;
@@ -1977,7 +1974,7 @@ export function startRun(
         })
         .finally(() => {
           clearTimeout(releaseStuckHeartbeat);
-          pendingHeartbeats -= 1;
+          unsettledHeartbeats -= 1;
           if (heartbeatAttempt === attempt) heartbeatInFlight = false;
         });
     }

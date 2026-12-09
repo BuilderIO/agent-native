@@ -6,9 +6,11 @@ import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   Toolbar,
   ToolbarSeparator,
+  ToolbarGroup as ButtonGroup,
 } from "@agent-native/toolkit/ui/base-ui/toolbar";
 import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import {
+  MagnifyingGlassIcon,
   Pencil1Icon,
   Pencil2Icon,
   PlayIcon,
@@ -48,6 +50,7 @@ import type {
 import {
   DesignModeTab,
   DesignToolbarCompactProvider,
+  DesignToolbarButton,
   DesignToolbarMenuTool,
   DesignToolbarOverflowMenu,
   DesignToolbarTool,
@@ -87,7 +90,14 @@ const STORAGE_SETUP_TOAST_ID = "design-file-storage-setup";
 export const DESIGN_FILE_STORAGE_REQUIRED_EVENT =
   "design:file-storage-required";
 
-export type InteractCaptureTarget = "page" | "visible" | "pick";
+export const INTERACT_CAPTURE_OPTIONS = [
+  ["page", "captureWholePage"],
+  ["visible", "captureVisible"],
+  ["pick", "capturePick"],
+] as const;
+export type InteractCaptureTarget =
+  | (typeof INTERACT_CAPTURE_OPTIONS)[number][0]
+  | "refresh";
 
 /** One tool of a group: its menu row, and the group's main button while it is the one shown. */
 type ToolDescriptor<Tool extends string> = {
@@ -397,6 +407,7 @@ export function DesignBottomToolbar({
   onPen,
   onCommentPin,
   canComment,
+  onCommands,
   onAskAgent,
   askAgentActive = false,
   onImage,
@@ -407,6 +418,7 @@ export function DesignBottomToolbar({
   onInteractComment,
   interactCommentActive = false,
   onCapture,
+  refreshFrameName,
   selectCaptureDisabledReason,
   onModeChange,
   showModeTabs,
@@ -429,6 +441,7 @@ export function DesignBottomToolbar({
   onCommentPin: () => void;
   /** Comments need a signed-in commenter; a widget's write ticket does not cover them. */
   canComment: boolean;
+  onCommands?: (() => void) | undefined;
   onAskAgent?: (() => void) | undefined;
   askAgentActive?: boolean;
   onImage?: (() => void) | undefined;
@@ -439,6 +452,7 @@ export function DesignBottomToolbar({
   onInteractComment?: () => void;
   interactCommentActive?: boolean;
   onCapture?: (target: InteractCaptureTarget) => void;
+  refreshFrameName?: string | null | undefined;
   selectCaptureDisabledReason?: string | null | undefined;
   onModeChange: (mode: EditorMode) => void;
   showModeTabs: boolean;
@@ -801,19 +815,28 @@ export function DesignBottomToolbar({
     if (!onCapture) return null;
     const label = t("designEditor.responsiveInteract.capture");
     const icon = <IconScan />;
-    const options = (
-      [
-        ["page", "captureWholePage"],
-        ["visible", "captureVisible"],
-        ["pick", "capturePick"],
-      ] as const
-    ).map(([target, key]) => ({
-      key: target,
-      label: t(`designEditor.responsiveInteract.${key}`),
-      icon: null,
-      disabled: Boolean(selectCaptureReason),
-      onSelect: () => onCapture(target),
-    }));
+    const options = [
+      ...(refreshFrameName
+        ? [
+            {
+              key: "refresh",
+              label: t("designEditor.responsiveInteract.captureRefresh", {
+                name: refreshFrameName,
+              }),
+              icon: null,
+              disabled: Boolean(selectCaptureReason),
+              onSelect: () => onCapture("refresh"),
+            },
+          ]
+        : []),
+      ...INTERACT_CAPTURE_OPTIONS.map(([target, key]) => ({
+        key: target,
+        label: t(`designEditor.responsiveInteract.${key}`),
+        icon: null,
+        disabled: Boolean(selectCaptureReason),
+        onSelect: () => onCapture(target),
+      })),
+    ];
     return {
       id: "capture",
       node: (
@@ -840,6 +863,31 @@ export function DesignBottomToolbar({
     };
   })();
   const leadingGroups = groups.filter((group) => group.id === "move");
+  const commandsLabel = t("root.searchCommands");
+  const commandsIcon = <MagnifyingGlassIcon aria-hidden="true" />;
+  const commandsItem: FoldableItem | null = onCommands
+    ? {
+        id: "commands",
+        node: (
+          <ButtonGroup key="commands" data-design-toolbar-group="commands">
+            <DesignToolbarButton
+              label={commandsLabel}
+              icon={commandsIcon}
+              shortcut="$mod+k"
+              dialogShortcut={applePlatform ? "Meta+k" : "Control+k"}
+              onClick={onCommands}
+            />
+          </ButtonGroup>
+        ),
+        entry: {
+          key: "commands",
+          label: `${commandsLabel}…`,
+          icon: commandsIcon,
+          shortcut: shortcut("$mod+k"),
+          onSelect: onCommands,
+        },
+      }
+    : null;
   const foldableItems: FoldableItem[] = (
     interact
       ? [
@@ -872,6 +920,7 @@ export function DesignBottomToolbar({
               })
             : null,
           captureItem,
+          commandsItem,
         ]
       : [
           ...groups
@@ -880,6 +929,7 @@ export function DesignBottomToolbar({
           imageItem,
           askAgentItem,
           ...groups.filter((group) => group.id === "comment").map(groupItem),
+          commandsItem,
         ]
   ).filter((item): item is FoldableItem => item !== null);
   const canCompact = interact && Boolean(interactControls);

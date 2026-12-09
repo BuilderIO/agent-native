@@ -1,5 +1,18 @@
 # @agent-native/pinpoint
 
+## 0.1.129
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.128
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 605687b: Requires zod ^4.6.7, which builds schemas about 2.5x faster at server startup. Provider tool schemas still send tuples open (zod 4.6 closes them with `items: false` and `maxItems`), and action input errors still name the field that failed inside a union, which zod 4.6 otherwise reports as "Invalid input". `flattenUnionIssues` is exported from `@agent-native/core/action` for apps that report zod issues themselves.
+
 ## 0.1.127
 
 ### Patch Changes
@@ -589,18 +602,6 @@
 - 4776e61: Reduce CI lint warnings with safer type narrowing, callback binding, and explicit async intent.
 
 ## 0.1.30
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.29
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.28
 
 ### Patch Changes
 

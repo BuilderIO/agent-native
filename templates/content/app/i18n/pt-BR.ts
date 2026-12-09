@@ -1648,6 +1648,14 @@ const comments = {
   suggestionRemoveText: "Remover “{{text}}”",
   suggestionAddParagraph: "Adicionar parágrafo “{{text}}”",
   suggestionRemoveParagraph: "Remover parágrafo “{{text}}”",
+  suggestionFormat: "Formatar “{{text}}”: {{formats}}",
+  suggestionRemoveFormat: "Remover formatação de “{{text}}”: {{formats}}",
+  suggestionAddLineBreak: "Adicionar quebra de linha depois de “{{text}}”",
+  suggestionRemoveLineBreak: "Remover a quebra de linha depois de “{{text}}”",
+  suggestionAddParagraphBreak:
+    "Adicionar quebra de parágrafo depois de “{{text}}”",
+  suggestionRemoveParagraphBreak:
+    "Remover a quebra de parágrafo depois de “{{text}}”",
   suggestionDetails: "Detalhes da sugestão",
   proposalEditCount_one: "{{count}} edição",
   proposalEditCount_many: "{{count}} edições",

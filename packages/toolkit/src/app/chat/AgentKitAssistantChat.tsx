@@ -4,6 +4,7 @@ import {
   selectAgentSuggestions,
   isCurrentAgentSuggestion,
   AGENT_NATIVE_SUBMISSION_EXPIRES_AT_METADATA_KEY,
+  type AgentKitGuidedAnswer,
   type AgentKitUploadDriver,
   type AgentThreadState,
 } from "@agent-native/agentkit";
@@ -80,6 +81,11 @@ import {
 } from "@agent-native/core/client/agentkit-chat/transport";
 import { agentNativePath } from "@agent-native/core/client/api-path";
 import {
+  hasBeforeAgentTurnGates,
+  runBeforeAgentTurnGates,
+  subscribeBeforeAgentTurnGates,
+} from "@agent-native/core/client/application-state";
+import {
   compareAndSetClientAppState,
   deleteClientAppState,
   isClientAppStateMutationPending,
@@ -96,7 +102,6 @@ import { useSession } from "@agent-native/core/client/use-session";
 import { AGENTKIT_CHAT_MIGRATION_GUIDE_URL } from "@agent-native/core/package-lifecycle/migration-message";
 import {
   parseBase64DataUrl,
-  splitAgentChatContextFromMessage,
   stripAgentChatContextFromMessage,
   stripInlineAttachmentPayloads,
 } from "@agent-native/core/shared";
@@ -116,14 +121,19 @@ import {
   MentionMediaRendererProvider,
   readAgentPromptAttachment,
 } from "@agent-native/toolkit/composer";
-import { IconButton } from "@agent-native/toolkit/design-system";
-import { Button } from "@agent-native/toolkit/ui/button";
+import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@agent-native/toolkit/ui/dropdown-menu";
+  Callout,
+  CalloutIcon,
+  CalloutText,
+} from "@agent-native/toolkit/ui/base-ui/callout";
+import { Link } from "@agent-native/toolkit/ui/base-ui/link";
+import {
+  Menu,
+  MenuItem,
+  MenuPopup,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
 import { cn } from "@agent-native/toolkit/utils";
 import {
   IconAlertTriangle,
@@ -152,6 +162,7 @@ import {
 } from "../../composer/composer-notice.js";
 import { mergeHiddenComposerContextItems } from "../../composer/context-items.js";
 import { approvalRequestKind } from "../agentkit/react/approval-card.js";
+import { stripAgentMessageContext } from "../agentkit/react/components.js";
 import { Spinner, toast } from "../agentkit/react/controls.js";
 import {
   AgentKitChat,
@@ -219,6 +230,7 @@ import { AgentApprovalCard } from "./chat/agent-approval-card.js";
 import { renderMarkdownToClipboardHtml } from "./chat/markdown-renderer.js";
 import {
   RunErrorRecoveryCard,
+  RunTimeoutHistory,
   BuilderSetupCard,
   LoopLimitContinueCard,
   IMPLEMENT_PLAN_PROMPT,
@@ -1438,6 +1450,7 @@ type AgentKitComposerSubmit = (
 ) => Promise<void>;
 
 type AgentKitSuggestionSubmitOptions = PromptComposerSubmitOptions & {
+  guidedQuestionAnswers?: readonly AgentKitGuidedAnswer[];
   suggestion?: Exclude<AgentSuggestionInput, string>;
   validateSubmission?: () => void;
   validateSubmissionScope?: () => void;
@@ -1482,6 +1495,7 @@ type AgentKitSuggestionSubmitRef = React.MutableRefObject<{
 
 interface AgentKitSurfaceContextValue {
   props: AgentKitAssistantChatProps;
+  timeoutGroups: ReadonlyMap<string, TimeoutGroup>;
   handoffSnapshot: AgentThreadSnapshot | null;
   hasRenderedMessages: boolean;
   canChat: boolean;
@@ -3610,6 +3624,9 @@ const AgentKitAssistantChatBody = forwardRef<
             : {}),
         };
         const metadata = {
+          ...(composerOptions.guidedQuestionAnswers?.length
+            ? { guidedQuestionAnswers: composerOptions.guidedQuestionAnswers }
+            : {}),
           ...(composerOptions.suggestion
             ? { suggestion: composerOptions.suggestion }
             : {}),
@@ -5084,8 +5101,13 @@ const AgentKitAssistantChatBody = forwardRef<
     ],
   );
 
+  const timeoutGroups = useMemo(
+    () => groupAdjacentTimeouts(thread.runs, thread.messages),
+    [thread.runs, thread.messages],
+  );
   const surfaceContext: AgentKitSurfaceContextValue = {
     props,
+    timeoutGroups,
     handoffSnapshot: props.handoffSnapshot,
     hasRenderedMessages,
     canChat,
@@ -5223,7 +5245,7 @@ const AgentKitAssistantChatBody = forwardRef<
               <Button
                 type="button"
                 variant="outline"
-                size="xs"
+                size="sm"
                 onClick={history.retryHistory}
                 disabled={history.isRetryingHistory}
                 aria-busy={history.isRetryingHistory || undefined}
@@ -5341,7 +5363,7 @@ function AgentKitAssistantEmptyState({ threadId }: { threadId: string }) {
           className="w-full"
           text={
             hostHint ? (
-              <span className="mx-auto block max-w-[30rem] text-sm font-normal leading-5 tracking-normal text-muted-foreground">
+              <span className="mx-auto block max-w-[30rem] text-sm font-normal leading-5 tracking-normal text-fg-muted">
                 {hostHint}
               </span>
             ) : (
@@ -5387,7 +5409,7 @@ function AgentKitSelectionPill({
   const { formatNumber } = useFormatters();
   return (
     <div className="agent-selection-attached-pill shrink-0 px-3 pt-1.5 -mb-1">
-      <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/50 px-2 py-0.5 text-[11px] text-muted-foreground">
+      <div className="inline-flex items-center gap-1.5 rounded-full border border-line bg-fill-neutral/50 px-2 py-0.5 text-[11px] text-fg-muted">
         <IconQuote size={11} aria-hidden="true" />
         <span>
           {t("agentChat.selection.attached", {
@@ -5395,14 +5417,16 @@ function AgentKitSelectionPill({
             formattedCount: formatNumber(length),
           })}
         </span>
-        <button
+        <IconButton
           type="button"
           aria-label={t("agentChat.selection.clear")}
           onClick={onClear}
-          className="flex h-4 w-4 items-center justify-center rounded text-muted-foreground hover:bg-accent/60 hover:text-foreground"
+          size="sm"
+          variant="ghost"
+          color="gray"
         >
-          <IconX size={11} aria-hidden="true" />
-        </button>
+          <IconX aria-hidden="true" />
+        </IconButton>
       </div>
     </div>
   );
@@ -5426,12 +5450,13 @@ function AgentKitTranscript({ children, threadId }: AgentKitRegionRenderProps) {
     queryKey: ["guided-questions", "agentkit"],
     browserTabId: surface.props.browserTabId,
     threadId,
-    onSubmitMessage: async ({ message, context }) => {
+    onSubmitMessage: async ({ message, context, guidedQuestionAnswers }) => {
       await surface.onSubmit(
         appendAgentChatContextToMessage(message, context),
         [],
         [],
         {
+          guidedQuestionAnswers,
           intent: hasActiveAgentRuns(controller.getThread(threadId))
             ? "queued"
             : "immediate",
@@ -5498,54 +5523,56 @@ function AgentKitTranscript({ children, threadId }: AgentKitRegionRenderProps) {
         : t("agentChat.auth.requiredDescription");
     return (
       <div className="flex h-full flex-col items-center justify-center gap-3 px-4 py-16">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-fill-neutral">
           {surface.authSessionAvailable ? (
-            <IconRefresh className="h-5 w-5 text-muted-foreground" />
+            <IconRefresh className="h-5 w-5 text-fg-muted" />
           ) : (
-            <IconMessage className="h-5 w-5 text-muted-foreground" />
+            <IconMessage className="h-5 w-5 text-fg-muted" />
           )}
         </div>
         <div className="max-w-[280px] text-center">
-          <p className="mb-1 text-sm font-medium text-foreground">
-            {authTitle}
-          </p>
-          <p className="text-xs leading-relaxed text-muted-foreground">
+          <p className="mb-1 text-sm font-medium text-fg">{authTitle}</p>
+          <p className="text-xs leading-relaxed text-fg-muted">
             {authDescription}
           </p>
         </div>
         <div className="flex gap-2">
           {!surface.authError.sessionExpired &&
           !surface.authSessionAvailable ? (
-            <button
+            <Button
               type="button"
+              size="sm"
               onClick={() => {
                 window.location.href = buildSignInReturnHref();
               }}
-              className="rounded-md bg-foreground px-3 py-1.5 text-xs text-background hover:opacity-90"
             >
               {t("agentChat.auth.logIn")}
-            </button>
+            </Button>
           ) : null}
           {surface.authError.sessionExpired && !surface.authSessionAvailable ? (
-            <button
+            <Button
               type="button"
+              size="sm"
+              variant="outline"
+              color="danger"
               onClick={() => {
                 void signOut().catch(() =>
                   toast.error(t("agentChat.auth.logOutFailed")),
                 );
               }}
-              className="rounded-md border border-destructive/30 px-3 py-1.5 text-xs text-destructive hover:bg-destructive/10"
             >
               {t("agentChat.auth.logOut")}
-            </button>
+            </Button>
           ) : null}
-          <button
+          <Button
             type="button"
+            size="sm"
+            variant="outline"
+            color="gray"
             onClick={() => window.location.reload()}
-            className="rounded-md border border-border px-3 py-1.5 text-xs text-muted-foreground hover:bg-accent hover:text-foreground"
           >
             {t("agentChat.auth.refreshChat")}
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -5571,9 +5598,9 @@ function AgentKitTranscript({ children, threadId }: AgentKitRegionRenderProps) {
       >
         <IconAlertTriangle
           aria-hidden="true"
-          className="size-5 text-[hsl(var(--agent-kit-warning))]"
+          className="size-5 text-status-warning-fg"
         />
-        <p className="max-w-[420px] text-center text-sm text-muted-foreground">
+        <p className="max-w-[420px] text-center text-sm text-fg-muted">
           {surface.threadRestore.notFound
             ? t("agentChat.message.threadNotFound")
             : t("agentChat.message.threadLoadFailed")}
@@ -5581,7 +5608,7 @@ function AgentKitTranscript({ children, threadId }: AgentKitRegionRenderProps) {
         <Button
           type="button"
           variant="outline"
-          size="xs"
+          size="sm"
           onClick={surface.retryThreadRestore}
         >
           {t("agentChat.common.retry")}
@@ -5602,7 +5629,7 @@ function AgentKitTranscript({ children, threadId }: AgentKitRegionRenderProps) {
             <Button
               type="button"
               variant="outline"
-              size="xs"
+              size="sm"
               onClick={surface.retryThreadRestore}
             >
               {t("agentChat.common.retry")}
@@ -5646,29 +5673,39 @@ function AgentKitTranscript({ children, threadId }: AgentKitRegionRenderProps) {
                 : t("agentChat.recovery.copyFailed")}
             </span>
           ) : null}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <IconButton
-                label={t("agentChat.message.actions")}
-                title={t("agentChat.message.actions")}
-                icon={<IconDotsVertical aria-hidden="true" />}
-                size="compact"
-                className="agentkit-active-run-actions-trigger"
-              />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" sideOffset={6}>
-              <DropdownMenuItem onSelect={() => void copyActiveRunRequestId()}>
-                {activeRunRequestIdCopyStatus === "copied" ? (
-                  <IconCircleCheck size={14} aria-hidden="true" />
-                ) : activeRunRequestIdCopyStatus === "failed" ? (
-                  <IconAlertTriangle size={14} aria-hidden="true" />
-                ) : (
-                  <IconCopy size={14} aria-hidden="true" />
-                )}
+          <Menu>
+            <MenuTrigger
+              render={
+                <IconButton
+                  type="button"
+                  aria-label={t("agentChat.message.actions")}
+                  title={t("agentChat.message.actions")}
+                  size="sm"
+                  variant="ghost"
+                  color="gray"
+                  className="agentkit-active-run-actions-trigger"
+                >
+                  <IconDotsVertical aria-hidden="true" />
+                </IconButton>
+              }
+            />
+            <MenuPopup align="end" sideOffset={6}>
+              <MenuItem
+                onClick={() => void copyActiveRunRequestId()}
+                leading={
+                  activeRunRequestIdCopyStatus === "copied" ? (
+                    <IconCircleCheck aria-hidden="true" />
+                  ) : activeRunRequestIdCopyStatus === "failed" ? (
+                    <IconAlertTriangle aria-hidden="true" />
+                  ) : (
+                    <IconCopy aria-hidden="true" />
+                  )
+                }
+              >
                 {t("agentChat.message.copyRequestId")}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+              </MenuItem>
+            </MenuPopup>
+          </Menu>
         </div>
       ) : null}
       {handoffMessages.map((message) => (
@@ -6040,6 +6077,11 @@ function AgentKitComposerSurface({
     });
     return () => cancelAnimationFrame(frame);
   }, [firstRunOwnsSurface, props.centerComposerWhenEmpty]);
+  const hasTurnGate = React.useSyncExternalStore(
+    subscribeBeforeAgentTurnGates,
+    hasBeforeAgentTurnGates,
+    () => false,
+  );
   const submitComposer = async (
     message: string,
     files: PromptComposerFile[],
@@ -6456,16 +6498,16 @@ function AgentKitComposerSurface({
           toolbarSlot={
             <>
               {props.selectedEngine === CHATGPT_SUBSCRIPTION_ENGINE_NAME ? (
-                <span className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+                <span className="inline-flex items-center gap-2 text-xs text-fg-muted">
                   <span>{t("agentChat.composer.chatgptPlanUsing")}</span>
-                  <a
+                  <Link
                     href="https://chatgpt.com/settings/usage"
                     target="_blank"
                     rel="noreferrer"
-                    className="font-medium text-foreground underline-offset-2 hover:underline"
+                    color="gray"
                   >
                     {t("agentChat.composer.chatgptManageUsage")}
-                  </a>
+                  </Link>
                 </span>
               ) : null}
               {props.showContextPicker !== false ? (
@@ -6500,6 +6542,7 @@ function AgentKitComposerSurface({
           contextButtonTooltipDisabled={fileStoragePromptOpen}
           onAttachmentError={setComposerError}
           onAttachmentsChange={props.onComposerAttachmentsChange}
+          {...(hasTurnGate ? { onBeforeSubmit: runBeforeAgentTurnGates } : {})}
           onSubmit={submitComposer}
           composerRef={composerRef}
           stopButton={stopButton}
@@ -6513,7 +6556,7 @@ function AgentKitComposerSurface({
                 <Button
                   type="button"
                   variant="outline"
-                  size="xs"
+                  size="sm"
                   disabled={!canChat || isSubmissionInFlight}
                   onClick={() =>
                     void retryDeferredSubmission().catch(() => undefined)
@@ -6647,18 +6690,13 @@ function AgentKitUserMessage(props: AgentKitRenderProps<AgentMessage>) {
   );
   if (message.role !== "user") return <AgentMessageView {...props} />;
   if (message.metadata?.hideUserMessage === true) return null;
-  const visible: AgentMessage = {
-    ...message,
-    parts: message.parts.map((part) =>
-      part.type === "text"
-        ? { ...part, text: splitAgentChatContextFromMessage(part.text).message }
-        : part,
-    ),
-  };
-  if (!mentions) return <AgentMessageView {...props} value={visible} />;
+  const messageView = (
+    <AgentMessageView {...props} value={stripAgentMessageContext(message)} />
+  );
+  if (!mentions) return messageView;
   return (
     <AgentUserMessageMentionsContext.Provider value={mentions}>
-      <AgentMessageView {...props} value={visible} />
+      {messageView}
     </AgentUserMessageMentionsContext.Provider>
   );
 }
@@ -6725,25 +6763,27 @@ function AgentKitMessageSupplement(props: AgentKitRenderProps<AgentMessage>) {
   );
   const runWarning = asRecord(asRecord(value.metadata?.custom)?.runWarning);
   const missingFinalResponse =
-    runWarning?.errorCode === "final_response_missing_after_tool";
+    runWarning?.errorCode === "final_response_missing_after_tool" &&
+    (typeof runWarning.message !== "string" ||
+      !text.includes(runWarning.message));
   const loopBreakerStopped = runWarning?.errorCode === "tool_loop_stopped";
   return (
     <>
       {missingFinalResponse ? (
-        <div
-          className="rounded-md border border-amber-500/25 bg-amber-500/[0.06] px-3 py-2 text-xs text-muted-foreground"
-          role="status"
-        >
-          {t("agentChat.message.missingFinal")}
-        </div>
+        <Callout color="warning" role="status">
+          <CalloutIcon>
+            <IconAlertTriangle />
+          </CalloutIcon>
+          <CalloutText>{t("agentChat.message.missingFinal")}</CalloutText>
+        </Callout>
       ) : null}
       {loopBreakerStopped ? (
-        <div
-          className="rounded-md border border-amber-500/25 bg-amber-500/[0.06] px-3 py-2 text-xs text-muted-foreground"
-          role="status"
-        >
-          <span>{t("agentChat.error.stopped")}</span>
-        </div>
+        <Callout color="warning" role="status">
+          <CalloutIcon>
+            <IconAlertTriangle />
+          </CalloutIcon>
+          <CalloutText>{t("agentChat.error.stopped")}</CalloutText>
+        </Callout>
       ) : null}
       {value.role === "assistant" && value.status === "complete" ? (
         <>
@@ -6779,12 +6819,12 @@ function AgentKitTool({ value, active }: AgentKitRenderProps<AgentToolCall>) {
   ) {
     const details = surface.props.renderToolStepDetails?.(value);
     return details ? (
-      <details className="px-2 py-1 text-sm text-muted-foreground">
+      <details className="px-2 py-1 text-sm text-fg-muted">
         <summary className="cursor-pointer">{label}</summary>
         {details}
       </details>
     ) : (
-      <div className="px-2 py-1 text-sm text-muted-foreground">{label}</div>
+      <div className="px-2 py-1 text-sm text-fg-muted">{label}</div>
     );
   }
   const input = asRecord(value.input) ?? {};
@@ -6903,7 +6943,7 @@ function AgentKitApproval({
   };
   return (
     <AgentApprovalCard
-      toolName={toolName}
+      toolName={metadata?.actionQuestion === true ? "" : toolName}
       question={value.title}
       approveLabel={t("agentChat.approval.approve")}
       denyLabel={t("agentChat.approval.deny")}
@@ -7004,11 +7044,7 @@ function AgentKitConnectionRequest({
   );
 }
 
-function AgentKitRunFailure({
-  error,
-  runId,
-  threadId,
-}: {
+interface AgentKitRunFailureProps {
   error: {
     code: string;
     message: string;
@@ -7017,7 +7053,125 @@ function AgentKitRunFailure({
   };
   runId: string;
   threadId: string;
-}) {
+}
+
+function AgentKitRunFailure(props: AgentKitRunFailureProps) {
+  return props.error.code === "run_timeout" ? (
+    <AgentKitTimeoutFailure {...props} />
+  ) : (
+    <AgentKitRunFailureCard {...props} />
+  );
+}
+
+type TimeoutAttempt = Pick<AgentKitRunFailureProps, "error" | "runId">;
+type TimeoutGroup = { latest: string; earlier: TimeoutAttempt[] };
+
+function groupAdjacentTimeouts(
+  runs: AgentThreadState["runs"],
+  messages: readonly AgentMessage[],
+): ReadonlyMap<string, TimeoutGroup> {
+  const groups = new Map<string, TimeoutGroup>();
+  const values = Object.values(runs);
+  if (
+    values.filter(
+      (run) => run.status === "failed" && run.error?.code === "run_timeout",
+    ).length < 2
+  ) {
+    return groups;
+  }
+
+  const retried = new Set<string>();
+  const promptByRun = new Map<string, string>();
+  const promptTimes: Array<{ id: string; time: string }> = [];
+  for (const message of messages) {
+    if (message.role !== "user") continue;
+    const recoveryOf = asRecord(
+      asRecord(message.metadata)?.custom,
+    )?.agentNativeRecoveryOfRunId;
+    if (typeof recoveryOf === "string") {
+      retried.add(recoveryOf);
+      continue;
+    }
+    if (asRecord(message.metadata)?.hideUserMessage === true) continue;
+    const submittedId = submittedRunIdOf(message);
+    if (submittedId) promptByRun.set(submittedId, message.id);
+    if (message.createdAt)
+      promptTimes.push({ id: message.id, time: message.createdAt });
+  }
+
+  const runTime = (run: AgentThreadState["runs"][string]) =>
+    run.startedAt ?? run.completedAt ?? "";
+  values.sort(
+    (a, b) => runTime(a).localeCompare(runTime(b)) || a.id.localeCompare(b.id),
+  );
+  promptTimes.sort((a, b) => a.time.localeCompare(b.time));
+  let promptIndex = 0;
+  let upcomingPrompt = promptTimes.at(promptIndex);
+  let promptByTime: string | undefined;
+  let prompt: string | undefined;
+  let attempts: TimeoutAttempt[] = [];
+  const finishGroup = () => {
+    const latest = attempts.at(-1);
+    if (latest && attempts.length > 1) {
+      const group = { latest: latest.runId, earlier: attempts.slice(0, -1) };
+      for (const { runId } of attempts) groups.set(runId, group);
+    }
+    attempts = [];
+  };
+
+  for (const run of values) {
+    const time = runTime(run);
+    while (upcomingPrompt && upcomingPrompt.time <= time) {
+      promptByTime = upcomingPrompt.id;
+      promptIndex++;
+      upcomingPrompt = promptTimes.at(promptIndex);
+    }
+    const nextPrompt = promptByRun.get(run.id) ?? promptByTime;
+    if (nextPrompt !== undefined && nextPrompt !== prompt) {
+      finishGroup();
+      prompt = nextPrompt;
+    }
+
+    if (run.status !== "failed" || run.error?.code !== "run_timeout") {
+      finishGroup();
+      continue;
+    }
+    if (!retried.has(run.id))
+      attempts.push({ runId: run.id, error: run.error });
+  }
+  finishGroup();
+  return groups;
+}
+
+function AgentKitTimeoutFailure(props: AgentKitRunFailureProps) {
+  const group = useAgentKitSurface().timeoutGroups.get(props.runId);
+  if (!group) return <AgentKitRunFailureCard {...props} />;
+  if (group.latest !== props.runId) return null;
+
+  return (
+    <>
+      <AgentKitRunFailureCard {...props} />
+      <RunTimeoutHistory>
+        {group.earlier.map(({ runId, error }) => (
+          <AgentKitRunFailureCard
+            key={runId}
+            threadId={props.threadId}
+            runId={runId}
+            error={error}
+            compact
+          />
+        ))}
+      </RunTimeoutHistory>
+    </>
+  );
+}
+
+function AgentKitRunFailureCard({
+  error,
+  runId,
+  threadId,
+  compact = false,
+}: AgentKitRunFailureProps & { compact?: boolean }) {
   const { session } = useSession();
   const control = useAgentKitControl(threadId);
   const thread = useAgentThread(threadId);
@@ -7046,11 +7200,13 @@ function AgentKitRunFailure({
     );
   }, [authErrorReason, surface.props.tabId, threadId]);
   const setupFailure = isAiSetupRunFailure(error);
-  const supersededAt = thread.runs[runId]?.startedAt;
+  const runStartedAt = thread.runs[runId]?.startedAt;
+  const timedOut = error.code === "run_timeout";
   const superseded = Object.values(thread.runs).some(
     (run) =>
-      run.id !== runId &&
-      Boolean(run.startedAt && supersededAt && run.startedAt > supersededAt),
+      runStartedAt !== undefined &&
+      ((run.startedAt ?? "") > runStartedAt ||
+        (timedOut && run.startedAt === runStartedAt && run.id > runId)),
   );
   const newerCreditsLimitRun =
     isCreditsLimitErrorCode(error.code) &&
@@ -7058,8 +7214,8 @@ function AgentKitRunFailure({
       (run) =>
         run.id !== runId &&
         isCreditsLimitErrorCode(run.error?.code) &&
-        ((run.startedAt ?? "") > (supersededAt ?? "") ||
-          ((run.startedAt ?? "") === (supersededAt ?? "") && run.id > runId)),
+        ((run.startedAt ?? "") > (runStartedAt ?? "") ||
+          ((run.startedAt ?? "") === (runStartedAt ?? "") && run.id > runId)),
     );
   const lastUserMessage = [...thread.messages]
     .reverse()
@@ -7194,6 +7350,7 @@ function AgentKitRunFailure({
     <>
       <RunErrorRecoveryCard
         info={info}
+        compact={compact || (timedOut && superseded)}
         verificationEmail={
           session?.emailVerified === true ? null : session?.email
         }
@@ -7586,7 +7743,7 @@ function AgentKitConnectionError({
               <Button
                 type="button"
                 variant="outline"
-                size="xs"
+                size="sm"
                 disabled={recovering}
                 aria-busy={recovering || undefined}
                 onClick={() => void recover().catch(() => undefined)}
@@ -7598,14 +7755,14 @@ function AgentKitConnectionError({
               </Button>
             ) : null}
             {chatGPTPlanUsageError ? (
-              <a
+              <Link
                 href="https://chatgpt.com/settings/usage"
                 target="_blank"
                 rel="noreferrer"
-                className="font-medium text-foreground underline-offset-2 hover:underline"
+                color="gray"
               >
                 {t("agentChat.composer.chatgptManageUsage")}
-              </a>
+              </Link>
             ) : null}
           </>
         ) : undefined

@@ -7,7 +7,7 @@ import {
   useActionMutation,
   useSession,
 } from "@agent-native/core/client/hooks";
-import { useT } from "@agent-native/core/client/i18n";
+import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import { useLab } from "@agent-native/core/client/labs";
 import { warmRoute } from "@agent-native/core/client/route-warmup";
 import { scheduleAfterPaint } from "@agent-native/core/client/use-after-paint";
@@ -102,7 +102,6 @@ import type {
   PromptTemplateOption,
   UploadedFile,
 } from "@/components/editor/PromptDialog";
-import { DesignFileMenu } from "@/components/home/DesignFileMenu";
 import {
   DesignHomeLibrary,
   type DesignHomeLibraryTab,
@@ -123,6 +122,12 @@ import {
 } from "@/home-suggestions";
 import { useDesignArchive } from "@/hooks/use-design-archive";
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
+import {
+  anStudioLimitNotice,
+  DELETE_OLD_APP_CONTEXT,
+  isAnStudioAppLimit,
+} from "@/lib/an-studio-limit";
+import { openDesignPath } from "@/lib/design-editor-route";
 import {
   parseDesignFilter,
   readStoredDesignFilter,
@@ -150,6 +155,7 @@ import {
   subscribeToDesignHomeLibraryTab,
   writeHomeLibraryHasRecents,
 } from "../home-library-state";
+import { useAnStudioEnabled } from "../lib/an-studio";
 
 type ProjectType = "prototype" | "other";
 interface Design {
@@ -200,6 +206,7 @@ function readDesignSearchFilter(search: string, urlFilter?: DesignFilter) {
 
 export default function Index() {
   const t = useT();
+  const { formatDate: formatLocaleDate } = useFormatters();
   const location = useLocation();
   const navigationType = useNavigationType();
   const navigate = useNavigate();
@@ -243,10 +250,12 @@ export default function Index() {
   const composerRef = useRef<TiptapComposerHandle>(null);
   const focusComposer = useCallback(() => composerRef.current?.focus(), []);
   const submissionErrorRef = useRef(false);
-  const fullAppBuildingEnabled = useLab(FULL_APP_BUILDING_LAB);
+  const anStudioEnabled = useAnStudioEnabled();
+  const fullAppBuildingEnabled =
+    useLab(FULL_APP_BUILDING_LAB) || anStudioEnabled;
   const [newDesignHandoffPending, setNewDesignHandoffPending] = useState(false);
   const [newTemplateId, setNewTemplateId] = useState<string | null>(null);
-  const [newDesignMode] = useState<"design" | "app">("design");
+  const newDesignMode: "design" | "app" = anStudioEnabled ? "app" : "design";
   const [renameId, setRenameId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState("");
   const renameOriginalTitleRef = useRef("");
@@ -476,7 +485,8 @@ export default function Index() {
     window.dispatchEvent(new Event("agent-engine:configured-changed"));
   }, []);
   const quickActionsEnabled = agentEngineConfigured;
-  const { session: suggestionSession } = useSession();
+  const { session: suggestionSession, isLoading: suggestionSessionLoading } =
+    useSession();
   const greetingName = homeGreetingName(suggestionSession?.name);
   const homeSuggestionsIdentity = [
     suggestionSession?.authUserId ??
@@ -541,6 +551,7 @@ export default function Index() {
     "get-user-profile",
     {},
     {
+      enabled: !suggestionSessionLoading,
       queryKeyScope: [homeSuggestionsIdentityScope],
       staleTime: 0,
     },
@@ -1036,7 +1047,7 @@ export default function Index() {
             })
             .catch(() => {});
           reportPromptSubmitted(result.id);
-          void navigate(`/design/${result.id}`);
+          openDesignPath(navigate, `/design/${result.id}`);
           return;
         } catch (error) {
           setNewDesignHandoffPending(false);
@@ -1100,6 +1111,34 @@ export default function Index() {
               error instanceof Error && error.message
                 ? error.message
                 : String(error);
+            const limitNotice = anStudioLimitNotice(error, t, formatLocaleDate);
+            if (limitNotice) {
+              sendToDesignAgentChat({
+                message: prompt,
+                context:
+                  `Design ${id} could not start its app. ` +
+                  (isAnStudioAppLimit(error)
+                    ? `Tell the user: "${limitNotice}" ${DELETE_OLD_APP_CONTEXT} Only then retry create-builder-app.`
+                    : `Tell the user exactly this and nothing else: "${limitNotice}" Do not retry, and do not offer an upgrade.`),
+                submit: true,
+              });
+              return;
+            }
+            if (
+              (error as { errorCode?: unknown } | null)?.errorCode ===
+              "app_limit_reached"
+            ) {
+              sendToDesignAgentChat({
+                message: prompt,
+                context:
+                  `Design ${id} could not start its app: ${message} ` +
+                  `Offer to delete one of the user's older apps (list-designs, ` +
+                  `then delete-design once they pick one), and only then ` +
+                  `retry create-builder-app.`,
+                submit: true,
+              });
+              return;
+            }
             sendToDesignAgentChat({
               message: prompt,
               context:
@@ -1143,7 +1182,7 @@ export default function Index() {
       homeSuggestionPromptTextRef.current = null;
       trace("persist", "new-design-handoff", { id });
       setNewDesignHandoffPending(true);
-      void navigate(`/design/${id}`);
+      openDesignPath(navigate, `/design/${id}`);
     },
     [
       createDesign,
@@ -1168,7 +1207,7 @@ export default function Index() {
     try {
       const { id, ready } = createDesign(t("home.untitledDesign"), "blank");
       await ready;
-      void navigate(`/design/${id}`);
+      openDesignPath(navigate, `/design/${id}`);
     } catch (error) {
       skipToEditorPendingRef.current = false;
       setNewDesignHandoffPending(false);
@@ -1232,7 +1271,7 @@ export default function Index() {
             queryKey: ["action", "list-designs"],
           });
           if (data?.id) {
-            void navigate(`/design/${data.id}`);
+            openDesignPath(navigate, `/design/${data.id}`);
           } else {
             setNewDesignHandoffPending(false);
           }
@@ -1582,28 +1621,28 @@ export default function Index() {
                         items={designs}
                         selectedIds={selectedDesignIds}
                         onSelectedIdsChange={setSelectedDesignIds}
-                        onOpen={(id) => void navigate(`/design/${id}`)}
+                        onOpen={(id) =>
+                          openDesignPath(navigate, `/design/${id}`)
+                        }
                         onIntent={warmDesignOpen}
                         presence={designPresence.data?.presence}
-                        renderMenu={(targets) => (
-                          <DesignFileMenu
-                            targets={targets}
-                            onOpen={(id) => void navigate(`/design/${id}`)}
-                            onRename={(design) => startRename(design as Design)}
-                            renamingIds={renamingDesignIds.filter(
-                              (id): id is string => id !== undefined,
-                            )}
-                            onDuplicate={handleDuplicate}
-                            onArchive={(ids) => {
-                              ids.forEach((id) => designArchive.archive(id));
-                              clearSelection();
-                            }}
-                            onDelete={(ids) => {
-                              if (ids.length > 1) setBulkDeleteOpen(true);
-                              else setDeleteId(ids[0] ?? null);
-                            }}
-                          />
-                        )}
+                        actions={{
+                          onRename: (design) => startRename(design as Design),
+                          renamingIds: renamingDesignIds.filter(
+                            (id): id is string => id !== undefined,
+                          ),
+                          onDuplicate: handleDuplicate,
+                          onArchive: (ids) => {
+                            ids.forEach((id) => designArchive.archive(id));
+                            clearSelection();
+                          },
+                          onDelete: (ids) => {
+                            if (ids.length > 1) {
+                              setSelectedDesignIds(new Set(ids));
+                              setBulkDeleteOpen(true);
+                            } else setDeleteId(ids[0] ?? null);
+                          },
+                        }}
                       />
                       {totalPages > 1 ? (
                         <nav

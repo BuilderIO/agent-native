@@ -35,7 +35,7 @@ module.exports = () => ({
       if (process.env.FAIL_QUERY === "pressure") throw new Error("pressure failed");
       return [{ connections: 8, idle_in_txn: 0, oldest_idle_txn_s: 0, max_same_query: 1 }];
     }
-    if (query.includes("FROM a2a_tasks")) return [{ tasks: 0, failed: 0, unfinished: 0 }];
+    if (query.includes("FROM a2a_tasks")) return [{ tasks: 0, failed: 0, open: 0 }];
     if (query.includes("percentile_cont")) return [{ turns: 1, ok: 1, bad: 0, user_stopped: 0, stalled: 0, stale_running: 0, p50_wait_s: 0, p90_wait_s: 0, max_wait_s: 0 }];
     return [];
   },

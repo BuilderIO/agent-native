@@ -118,6 +118,22 @@ export type StylesChangeHandler = (
   meta?: StyleChangeMeta,
 ) => void;
 
+export interface StyleTargetPatch {
+  fileId: string;
+  layerId: string;
+  styles: Record<string, string>;
+}
+
+export type StylesByTargetHandler = (
+  patches: readonly StyleTargetPatch[],
+) => boolean;
+
+export interface UndoableEdit {
+  undo: () => boolean;
+}
+
+export type TrackUndoableEdit = (edit: () => void) => UndoableEdit | null;
+
 export interface BreakpointOverrideFieldContext {
   nodeId: string | undefined;
   breakpointWidths: readonly number[];

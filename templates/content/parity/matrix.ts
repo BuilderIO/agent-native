@@ -531,7 +531,7 @@ export const parityMatrix: ParityRow[] = [
     id: "editor.analytics-charts",
     surface: "editor",
     label:
-      "Turn a pasted Analytics panel link into a chart that keeps the panel's numbers, refresh it, and see when its panel changed",
+      "Turn a pasted Analytics panel link into a chart that keeps the panel's numbers, refresh it (on its own, when an editor opens the page), and see when its panel changed",
     uiEntrypoints: [
       "app/components/editor/analytics-chart/analytics-chart-paste.ts",
       "app/components/editor/analytics-chart/AnalyticsChartBlock.tsx",

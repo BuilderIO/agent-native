@@ -68,12 +68,10 @@ export const Radius: Story = {
   render: (args) => (
     <div className="flex items-center gap-4">
       {RADII.map((radius) => (
-        <Switch
-          key={radius}
-          {...args}
-          radius={radius}
-          aria-label={`Radius ${radius}`}
-        />
+        <div key={radius} className="grid justify-items-center gap-2">
+          <span className="text-xs text-fg-muted">{radius}</span>
+          <Switch {...args} radius={radius} aria-label={`Radius ${radius}`} />
+        </div>
       ))}
     </div>
   ),

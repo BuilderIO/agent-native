@@ -128,6 +128,7 @@ import type {
 import { isTrustedCanvasBridgeMessage } from "./bridge-security";
 import { hydrateInitialSourceTokens } from "./bridge/source-token-hydration";
 import { isCanvasOverlayInteractionTarget } from "./canvas-interactions/review-overlay-interaction";
+import { animateReviewReveal } from "./canvas-interactions/review-reveal";
 import { ANIMATION_PAUSE_BRIDGE_SCRIPT } from "./design-canvas/animation-pause";
 import {
   canvasImageBootstrapMarkup,
@@ -193,6 +194,7 @@ import {
 import {
   buildInteractPreviewDocument,
   INTERACT_CAPTURE_BRIDGE_SCRIPT,
+  interactSourceBridgeScriptFor,
 } from "./design-canvas/interact-document";
 import {
   inlineDesignStylesheets,
@@ -691,6 +693,7 @@ interface DesignCanvasProps {
   sharedTunnelUrl?: string;
   allowLocalNetworkAccessPrompt?: boolean;
   previewUrlOverride?: string;
+  reportRouteInInteract?: boolean;
   previewUrlSourceKey?: string;
   connectionId?: string;
   nativePreviewActive?: boolean;
@@ -986,6 +989,7 @@ interface DesignCanvasProps {
   reviewTargetId?: string | null;
   reviewBoardGeometry?: ReviewBoardGeometry | null;
   onReviewFocusBoardPoint?: (point: ReviewAnchorWorldPoint) => boolean | void;
+  onReviewPanToReveal?: (overflow: { x: number; y: number }) => void;
   reviewCurrentUserEmail?: string | null;
   reviewFocusRequest?: ReviewFocusRequest | null;
   onReviewActiveThreadChange?: ReviewActiveThreadReporter;
@@ -1451,6 +1455,14 @@ function readIframeScrollOffset(iframe: HTMLIFrameElement | null | undefined): {
 const INSPECTOR_POPUP_SELECTOR =
   '[role="menu"], [role="listbox"], [role="dialog"], [data-slot="popover-content"]';
 
+function enterPicksFromOpenList(input: HTMLInputElement): boolean {
+  if (input.getAttribute("role") !== "combobox") return false;
+  if (input.getAttribute("aria-expanded") !== "true") return false;
+  const activeId = input.getAttribute("aria-activedescendant");
+  const active = activeId ? input.ownerDocument.getElementById(activeId) : null;
+  return active?.getAttribute("data-property-token-option") !== "use";
+}
+
 type VisualEditSharedSnapshot = {
   designId: string;
   fileId: string;
@@ -1538,6 +1550,7 @@ export function DesignCanvas({
   sharedTunnelUrl,
   allowLocalNetworkAccessPrompt = true,
   previewUrlOverride,
+  reportRouteInInteract = false,
   previewUrlSourceKey,
   connectionId,
   nativePreviewActive = true,
@@ -1650,6 +1663,7 @@ export function DesignCanvas({
   reviewTargetId,
   reviewBoardGeometry,
   onReviewFocusBoardPoint,
+  onReviewPanToReveal,
   reviewCurrentUserEmail,
   reviewFocusRequest,
   onReviewActiveThreadChange,
@@ -1790,6 +1804,31 @@ export function DesignCanvas({
     null,
   );
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const reviewRevealCancelRef = useRef<(() => void) | null>(null);
+  const scrollReviewToReveal = useCallback(
+    (overflow: { x: number; y: number }) => {
+      const scroll = scrollContainerRef.current;
+      if (!scroll) return;
+      reviewRevealCancelRef.current?.();
+      reviewRevealCancelRef.current = animateReviewReveal(
+        scroll,
+        () => ({ x: scroll.scrollLeft, y: scroll.scrollTop }),
+        (next) => {
+          scroll.scrollLeft = next.x;
+          scroll.scrollTop = next.y;
+        },
+        {
+          x: scroll.scrollLeft + overflow.x,
+          y: scroll.scrollTop + overflow.y,
+        },
+        () => {
+          reviewRevealCancelRef.current = null;
+        },
+      );
+    },
+    [],
+  );
+  useEffect(() => () => reviewRevealCancelRef.current?.(), []);
   const focusScrollSurfaceRef = useRef<
     | ((fromIframeLoad?: boolean, iframeReportedFocusSafe?: boolean) => void)
     | null
@@ -2259,8 +2298,9 @@ export function DesignCanvas({
         target.readOnly ||
         !isInspectorTarget(target) ||
         target.closest(
-          '[role="menu"], [role="listbox"], [role="combobox"][aria-expanded="true"], [role="dialog"], [data-slot="popover-content"]',
-        )
+          '[role="menu"], [role="listbox"], [role="dialog"], [data-slot="popover-content"]',
+        ) ||
+        enterPicksFromOpenList(target)
       ) {
         return;
       }
@@ -2532,7 +2572,15 @@ export function DesignCanvas({
   const includeLiveEditEditorChrome = !readOnly;
   const liveEditBridgeScript = useMemo(() => {
     if (!urlBackedFrame) return "";
-    if (interactMode) return INTERACT_CAPTURE_BRIDGE_SCRIPT;
+    if (interactMode) {
+      return reportRouteInInteract
+        ? LIVE_ROUTE_BRIDGE_SCRIPT +
+            interactSourceBridgeScriptFor(
+              typeof window === "undefined" ? "" : window.location.origin,
+            ) +
+            INTERACT_CAPTURE_BRIDGE_SCRIPT
+        : INTERACT_CAPTURE_BRIDGE_SCRIPT;
+    }
     return (
       LIVE_ROUTE_BRIDGE_SCRIPT +
       (includeLiveEditEditorChrome
@@ -2552,6 +2600,7 @@ export function DesignCanvas({
     embeddedGestureBridgeForCurrentState,
     includeLiveEditEditorChrome,
     interactMode,
+    reportRouteInInteract,
     urlBackedFrame,
   ]);
   const liveEditBridgeKey = useMemo(
@@ -7797,7 +7846,10 @@ export function DesignCanvas({
     },
     [editMode, focusScrollSurface, interactMode],
   );
-  useLayoutEffect(() => focusScrollSurface(), [focusScrollSurface]);
+  useLayoutEffect(() => {
+    if (document.activeElement?.closest("[data-design-bottom-toolbar]")) return;
+    focusScrollSurface();
+  }, [focusScrollSurface]);
 
   const [isPanningState, setIsPanningState] = useState(false);
 
@@ -8581,8 +8633,10 @@ export function DesignCanvas({
         screenId={screenId}
         boardGeometry={reviewBoardGeometry}
         onFocusBoardPoint={onReviewFocusBoardPoint}
+        onPanToReveal={onReviewPanToReveal ?? scrollReviewToReveal}
         canPost={reviewCanPost}
         canResolve={reviewCanResolve}
+        recordSourceAnchors={reportRouteInInteract}
         currentUserEmail={reviewCurrentUserEmail}
         focusRequest={reviewFocusRequest}
         onActiveThreadChange={onReviewActiveThreadChange}
@@ -8900,7 +8954,7 @@ function SingleScreenCreationOverlay({
     null,
   );
   const penGestureRef = useRef<SingleScreenPenGestureState | null>(null);
-  const penOverlayRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
   const [penPointer, setPenPointer] = useState<PenPoint | null>(null);
   const [penCloseHover, setPenCloseHover] = useState(false);
 
@@ -8935,20 +8989,49 @@ function SingleScreenCreationOverlay({
     setPenPath(nextPath);
   }, []);
 
-  const clearPenPath = useCallback(() => {
-    const gesture = penGestureRef.current;
-    penGestureRef.current = null;
-    if (
-      gesture &&
-      penOverlayRef.current?.hasPointerCapture(gesture.pointerId)
-    ) {
-      penOverlayRef.current.releasePointerCapture(gesture.pointerId);
+  const releaseCapture = useCallback((pointerId: number) => {
+    const overlay = overlayRef.current;
+    if (overlay?.hasPointerCapture(pointerId)) {
+      overlay.releasePointerCapture(pointerId);
     }
-    updatePenPath(null);
-    setPenGesturePreview(null);
-    setPenPointer(null);
-    setPenCloseHover(false);
-  }, [updatePenPath]);
+  }, []);
+
+  const clearPenPath = useCallback(
+    (restore: PenPath | null = null) => {
+      const gesture = penGestureRef.current;
+      penGestureRef.current = null;
+      if (gesture) releaseCapture(gesture.pointerId);
+      updatePenPath(restore);
+      setPenGesturePreview(null);
+      setPenPointer(null);
+      setPenCloseHover(false);
+    },
+    [releaseCapture, updatePenPath],
+  );
+
+  const clearDrag = useCallback(() => {
+    const active = dragRef.current;
+    if (!active) return;
+    dragRef.current = null;
+    setDrag(null);
+    releaseCapture(active.pointerId);
+  }, [releaseCapture]);
+
+  const cancelGesture = useCallback(
+    (pointerId?: number) => {
+      const gesture = penGestureRef.current;
+      if (
+        gesture &&
+        (pointerId === undefined || gesture.pointerId === pointerId)
+      ) {
+        clearPenPath(gesture.pathBefore);
+      }
+      if (pointerId === undefined || dragRef.current?.pointerId === pointerId) {
+        clearDrag();
+      }
+    },
+    [clearDrag, clearPenPath],
+  );
 
   const finishPenPath = useCallback(
     (
@@ -9064,17 +9147,16 @@ function SingleScreenCreationOverlay({
   useEffect(() => {
     const previousTool = previousToolRef.current;
     previousToolRef.current = tool;
+    if (previousTool !== tool) cancelGesture();
     if (previousTool === "pen" && tool !== "pen") {
       finishPenPath(penPathRef.current, { preserveActiveTool: true });
       if (!penPathRef.current) continuationPenPathRef.current = null;
     }
     if (!tool) {
-      dragRef.current = null;
-      setDrag(null);
       setPenPointer(null);
       setPenCloseHover(false);
     }
-  }, [finishPenPath, tool]);
+  }, [cancelGesture, finishPenPath, tool]);
 
   const emit = useCallback(
     (state: CreationDragState) => {
@@ -9134,7 +9216,8 @@ function SingleScreenCreationOverlay({
 
   const handlePointerDown = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
-      if (e.button !== 0 || !tool) return;
+      if (e.button !== 0 || !tool || dragRef.current || penGestureRef.current)
+        return;
       if (tool === "pen") {
         e.preventDefault();
         e.stopPropagation();
@@ -9193,10 +9276,9 @@ function SingleScreenCreationOverlay({
       };
       dragRef.current = next;
       setDrag(next);
-      (e.target as HTMLElement).setPointerCapture(e.pointerId);
+      e.currentTarget.setPointerCapture(e.pointerId);
     },
     [
-      finishPenPath,
       getPenAnchor,
       penHitRadius,
       seedSelectedPenContinuation,
@@ -9207,11 +9289,29 @@ function SingleScreenCreationOverlay({
     ],
   );
 
+  const sampleDrag = useCallback(
+    (
+      current: CreationDragState,
+      { clientX, clientY }: React.PointerEvent<HTMLDivElement>,
+    ): CreationDragState => ({
+      ...current,
+      currentContent: toContentPoint(clientX, clientY),
+      moved:
+        current.moved ||
+        Math.hypot(
+          clientX - current.startClient.x,
+          clientY - current.startClient.y,
+        ) > CREATION_CLICK_MOVE_THRESHOLD_PX,
+    }),
+    [toContentPoint],
+  );
+
   const handlePointerMove = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
       if (tool === "pen") {
         const gesture = penGestureRef.current;
-        if (!gesture || gesture.pointerId !== e.pointerId) {
+        if (gesture && gesture.pointerId !== e.pointerId) return;
+        if (!gesture) {
           updatePenPointer(e.clientX, e.clientY, e.shiftKey);
           return;
         }
@@ -9245,21 +9345,11 @@ function SingleScreenCreationOverlay({
       }
       const current = dragRef.current;
       if (!current || current.pointerId !== e.pointerId) return;
-      const movedPastThreshold =
-        Math.hypot(
-          e.clientX - current.startClient.x,
-          e.clientY - current.startClient.y,
-        ) > CREATION_CLICK_MOVE_THRESHOLD_PX;
-      const point = toContentPoint(e.clientX, e.clientY);
-      const next: CreationDragState = {
-        ...current,
-        currentContent: point,
-        moved: current.moved || movedPastThreshold,
-      };
+      const next = sampleDrag(current, e);
       dragRef.current = next;
       setDrag(next);
     },
-    [tool, toContentPoint, updatePenPath, updatePenPointer],
+    [sampleDrag, tool, toContentPoint, updatePenPath, updatePenPointer],
   );
 
   const handlePointerUp = useCallback(
@@ -9296,9 +9386,7 @@ function SingleScreenCreationOverlay({
         setPenGesturePreview(null);
         setPenPointer(null);
         setPenCloseHover(false);
-        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-          e.currentTarget.releasePointerCapture(e.pointerId);
-        }
+        releaseCapture(e.pointerId);
         if (gesture.closing) {
           finishPenPath(nextPath, { preserveActiveTool: true });
         } else {
@@ -9308,38 +9396,41 @@ function SingleScreenCreationOverlay({
       }
       const current = dragRef.current;
       if (!current || current.pointerId !== e.pointerId) return;
-      dragRef.current = null;
-      setDrag(null);
-      emit(current);
+      const final = sampleDrag(current, e);
+      clearDrag();
+      emit(final);
     },
-    [emit, finishPenPath, tool, toContentPoint, updatePenPath],
+    [
+      clearDrag,
+      emit,
+      finishPenPath,
+      releaseCapture,
+      sampleDrag,
+      tool,
+      toContentPoint,
+      updatePenPath,
+    ],
   );
 
   const handlePointerCancel = useCallback(
-    (e: React.PointerEvent<HTMLDivElement>) => {
-      if (tool === "pen") {
-        const gesture = penGestureRef.current;
-        if (!gesture || gesture.pointerId !== e.pointerId) return;
-        penGestureRef.current = null;
-        updatePenPath(gesture.pathBefore);
-        setPenGesturePreview(null);
-        setPenPointer(null);
-        setPenCloseHover(false);
-        return;
-      }
-      const current = dragRef.current;
-      if (!current || current.pointerId !== e.pointerId) return;
-      dragRef.current = null;
-      setDrag(null);
-    },
-    [tool, updatePenPath],
+    (e: React.PointerEvent<HTMLDivElement>) => cancelGesture(e.pointerId),
+    [cancelGesture],
   );
 
   useEffect(() => {
-    if (tool !== "pen") return;
+    if (!tool) return;
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (
+        event.key === "Escape" &&
+        (dragRef.current || penGestureRef.current)
+      ) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        cancelGesture();
+        return;
+      }
       const path = penPathRef.current;
-      if (!path) return;
+      if (tool !== "pen" || !path) return;
       const target = event.target;
       if (
         target instanceof HTMLElement &&
@@ -9378,12 +9469,6 @@ function SingleScreenCreationOverlay({
       event.preventDefault();
       event.stopPropagation();
       event.stopImmediatePropagation();
-      if (event.key === "Escape" && penGestureRef.current) {
-        const pathBefore = penGestureRef.current.pathBefore;
-        clearPenPath();
-        updatePenPath(pathBefore);
-        return;
-      }
       const continuesExistingPath =
         event.key === "Enter" && continuationPenPathRef.current !== null;
       finishPenPath(path, {
@@ -9400,13 +9485,13 @@ function SingleScreenCreationOverlay({
 
     window.addEventListener("keydown", handleKeyDown, true);
     return () => window.removeEventListener("keydown", handleKeyDown, true);
-  }, [clearPenPath, finishPenPath, tool, updatePenPath]);
+  }, [cancelGesture, clearPenPath, finishPenPath, tool, updatePenPath]);
 
   const cursorClass =
     tool === null
       ? "pointer-events-none"
       : cn(
-          "pointer-events-auto",
+          "pointer-events-auto touch-none",
           tool === "text" ? "cursor-text" : "cursor-crosshair",
         );
   const isLineTool = tool === "line" || tool === "arrow";
@@ -9456,7 +9541,7 @@ function SingleScreenCreationOverlay({
 
   return (
     <div
-      ref={penOverlayRef}
+      ref={overlayRef}
       data-design-canvas-creation-overlay
       data-creation-tool={tool}
       className={cn("absolute inset-0 z-20", cursorClass)}
@@ -9464,6 +9549,7 @@ function SingleScreenCreationOverlay({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerCancel}
+      onLostPointerCapture={handlePointerCancel}
       onDoubleClick={(event) => {
         if (tool !== "pen" || !penPathRef.current) return;
         event.preventDefault();

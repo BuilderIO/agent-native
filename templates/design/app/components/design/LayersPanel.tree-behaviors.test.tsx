@@ -202,6 +202,31 @@ describe("LayersPanel drag and drop", () => {
     });
   });
 
+  it("moves keyboard-selected siblings in document order without a drag payload", async () => {
+    const onMoveLayer = vi.fn();
+    const host = await renderPanel({
+      layers: flat,
+      selectedIds: ["b", "a"],
+      onMoveLayer,
+    });
+    await act(async () => {
+      treeitem(host, "b").dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "ArrowUp",
+          altKey: true,
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+    });
+    expect(onMoveLayer).toHaveBeenCalledExactlyOnceWith({
+      draggedIds: ["a", "b"],
+      targetId: "c",
+      placement: "after",
+      duplicate: false,
+    });
+  });
+
   it("drops nothing when the editor refuses the move", async () => {
     const onMoveLayer = vi.fn();
     const canMoveLayer = vi.fn(() => false);

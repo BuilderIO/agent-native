@@ -5,7 +5,7 @@ use std::fs::File;
 use std::io::{ErrorKind, Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
-use std::sync::{Arc, Condvar, Mutex, OnceLock, PoisonError};
+use std::sync::{Arc, Condvar, Mutex, MutexGuard, OnceLock, PoisonError};
 use std::time::{Duration, Instant};
 use tauri::{AppHandle, Emitter, Manager, State};
 
@@ -895,6 +895,7 @@ struct NativeFullscreenSession {
     lost_segment_count: u32,
     paused_at: Option<Instant>,
     pause_failure: Option<String>,
+    finalizing: Option<Arc<SegmentFinalize>>,
     restart: RestartInfo,
     pending_recording_output: bool,
     custom_pipeline: bool,
@@ -906,6 +907,45 @@ struct NativeFullscreenSession {
     #[cfg(target_os = "macos")]
     rich_recording: Option<RichRecording>,
     disk_monitor_stop: Option<Arc<AtomicBool>>,
+}
+
+struct SegmentFinalize {
+    stopped_at: Instant,
+    stops_child: bool,
+    outcome: Mutex<Option<Result<(), String>>>,
+    done: Condvar,
+}
+
+impl SegmentFinalize {
+    fn new(stops_child: bool) -> Self {
+        Self {
+            stopped_at: Instant::now(),
+            stops_child,
+            outcome: Mutex::new(None),
+            done: Condvar::new(),
+        }
+    }
+
+    fn finish(&self, outcome: Result<(), String>) {
+        self.outcome
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .get_or_insert(outcome);
+        self.done.notify_all();
+    }
+
+    fn wait(&self) -> Result<(), String> {
+        let mut outcome = self.outcome.lock().unwrap_or_else(PoisonError::into_inner);
+        loop {
+            if let Some(outcome) = outcome.as_ref() {
+                return outcome.clone();
+            }
+            outcome = self
+                .done
+                .wait(outcome)
+                .unwrap_or_else(PoisonError::into_inner);
+        }
+    }
 }
 
 #[derive(Clone)]
@@ -4942,7 +4982,7 @@ async fn stop_and_save_take(
 }
 
 pub(crate) fn kill_active_screencapture_child(state: &NativeFullscreenRecordingState) {
-    let Ok(mut guard) = state.inner.lock() else {
+    let Ok(mut guard) = lock_settled_session(state) else {
         return;
     };
     if let Some(session) = guard.as_mut() {
@@ -4998,10 +5038,14 @@ pub(crate) fn remove_leftover_rich_tracks(app: &AppHandle) {
 }
 
 fn terminate_screencapture_child_before_detach(session: &mut NativeFullscreenSession) {
-    if !matches!(
-        session.backend.as_ref(),
-        Some(NativeFullscreenBackend::Screencapture { .. })
-    ) {
+    let stops_child = match session.finalizing.as_ref() {
+        Some(pending) => pending.stops_child,
+        None => matches!(
+            session.backend.as_ref(),
+            Some(NativeFullscreenBackend::Screencapture { .. })
+        ),
+    };
+    if !stops_child {
         return;
     }
     if let Err(err) = finalize_active_backend(session, false) {
@@ -5153,7 +5197,7 @@ pub async fn native_fullscreen_recording_pause(
     app: AppHandle,
     state: State<'_, NativeFullscreenRecordingState>,
 ) -> Result<(), String> {
-    let mut guard = state.inner.lock().map_err(|e| e.to_string())?;
+    let mut guard = lock_settled_session(&state)?;
     let session = guard
         .as_mut()
         .ok_or_else(|| "No native full-screen recording is active.".to_string())?;
@@ -5216,7 +5260,13 @@ pub async fn native_fullscreen_recording_pause(
             "Unable to pause recording safely: the capture backend is unavailable; the local recording was retained for recovery.",
         ));
     }
-    let stop_outcome = finalize_active_backend(session, true);
+    let pause_started = Instant::now();
+    let Some((mut guard, stop_outcome)) = finalize_segment_unlocked(&state, guard) else {
+        return Err("No native full-screen recording is active.".to_string());
+    };
+    let session = guard
+        .as_mut()
+        .ok_or_else(|| "No native full-screen recording is active.".to_string())?;
     #[cfg(target_os = "macos")]
     {
         restore_camera_bubble_after_restart_failure(&app, &state, &session.restart);
@@ -5256,7 +5306,7 @@ pub async fn native_fullscreen_recording_pause(
             "Unable to pause recording safely: no usable local segment was finalized; the recording was retained for recovery.",
         ));
     }
-    session.paused_at = Some(Instant::now());
+    session.paused_at = Some(pause_started);
     let current_segment_bytes = session
         .segments
         .last()
@@ -5276,7 +5326,7 @@ pub async fn native_fullscreen_recording_resume(
     app: AppHandle,
     state: State<'_, NativeFullscreenRecordingState>,
 ) -> Result<(), String> {
-    let mut guard = state.inner.lock().map_err(|e| e.to_string())?;
+    let mut guard = lock_settled_session(&state)?;
     let session = guard
         .as_mut()
         .ok_or_else(|| "No native full-screen recording is active.".to_string())?;
@@ -5451,8 +5501,8 @@ pub async fn native_fullscreen_recording_rotate_segment(
 
     #[cfg(target_os = "macos")]
     {
-        let mut guard = state.inner.lock().map_err(|e| e.to_string())?;
-        let Some(session) = guard.as_mut() else {
+        let guard = state.inner.lock().map_err(|e| e.to_string())?;
+        let Some(session) = guard.as_ref() else {
             return Ok(());
         };
         if session.pending_recording_output || session.paused_at.is_some() {
@@ -5465,16 +5515,19 @@ pub async fn native_fullscreen_recording_rotate_segment(
             return Ok(());
         }
 
-        rotate_screencapturekit_segment(&app, &state, session)
+        rotate_screencapturekit_segment(&app, &state, guard)
     }
 }
 
 #[cfg(target_os = "macos")]
-fn rotate_screencapturekit_segment(
+fn rotate_screencapturekit_segment<'a>(
     app: &AppHandle,
-    state: &NativeFullscreenRecordingState,
-    session: &mut NativeFullscreenSession,
+    state: &'a NativeFullscreenRecordingState,
+    guard: MutexGuard<'a, Option<NativeFullscreenSession>>,
 ) -> Result<(), String> {
+    let Some(session) = guard.as_ref() else {
+        return Ok(());
+    };
     let restart = session.restart.clone();
     let next_counter = restart.segment_counter.saturating_add(1);
     let extension = native_extension_for_mime_type(session.mime_type);
@@ -5496,7 +5549,12 @@ fn rotate_screencapturekit_segment(
         segment_path.display()
     );
     let rotation_started = Instant::now();
-    let stop_outcome = finalize_active_backend(session, true);
+    let Some((mut guard, stop_outcome)) = finalize_segment_unlocked(state, guard) else {
+        return Ok(());
+    };
+    let Some(session) = guard.as_mut() else {
+        return Ok(());
+    };
     if let Err(err) = &stop_outcome {
         eprintln!("[clips-tray] segment rotation finalize reported an error: {err}");
     }
@@ -5595,7 +5653,16 @@ fn take_and_finalize_active_session(
     if let Some(rich) = session.rich_recording.as_mut() {
         rich.stop_capture();
     }
-    let ended_at = session.backend.as_ref().and_then(stream_ended_at);
+    let ended_at = session
+        .backend
+        .as_ref()
+        .and_then(stream_ended_at)
+        .or_else(|| {
+            session
+                .finalizing
+                .as_ref()
+                .map(|pending| pending.stopped_at)
+        });
     let stop_outcome = finalize_active_backend(&mut session, true);
     recover_from_unusable_current_segment(&mut session, "final stop", false);
     println!(
@@ -5658,10 +5725,323 @@ fn finalize_active_backend(
     session: &mut NativeFullscreenSession,
     wait_for_finalize: bool,
 ) -> Result<(), String> {
+    if let Some(pending) = session.finalizing.take() {
+        return pending.wait();
+    }
     let Some(mut backend) = session.backend.take() else {
         return Ok(());
     };
     stop_native_recording(&mut backend, wait_for_finalize)
+}
+
+fn finalize_segment_unlocked<'a>(
+    state: &'a NativeFullscreenRecordingState,
+    mut guard: MutexGuard<'a, Option<NativeFullscreenSession>>,
+) -> Option<(
+    MutexGuard<'a, Option<NativeFullscreenSession>>,
+    Result<(), String>,
+)> {
+    let session = guard.as_mut()?;
+    let Some(mut backend) = session.backend.take() else {
+        return Some((guard, Ok(())));
+    };
+    let pending = Arc::new(SegmentFinalize::new(matches!(
+        backend,
+        NativeFullscreenBackend::Screencapture { .. }
+    )));
+    session.finalizing = Some(Arc::clone(&pending));
+    drop(guard);
+    let outcome = stop_native_recording(&mut backend, true);
+    drop(backend);
+    let mut guard = state.inner.lock().unwrap_or_else(PoisonError::into_inner);
+    pending.finish(outcome.clone());
+    let session = guard.as_mut().filter(|session| {
+        session
+            .finalizing
+            .as_ref()
+            .is_some_and(|current| Arc::ptr_eq(current, &pending))
+    })?;
+    session.finalizing = None;
+    Some((guard, outcome))
+}
+
+fn lock_settled_session(
+    state: &NativeFullscreenRecordingState,
+) -> Result<MutexGuard<'_, Option<NativeFullscreenSession>>, String> {
+    let mut waited_on_take: Option<(String, Instant)> = None;
+    loop {
+        let guard = state.inner.lock().map_err(|e| e.to_string())?;
+        if let Some((safe_id, started_at)) = &waited_on_take {
+            if !guard.as_ref().is_some_and(|session| {
+                session.restart.safe_id == *safe_id && session.started_at == *started_at
+            }) {
+                return Err("No native full-screen recording is active.".to_string());
+            }
+        }
+        let in_flight = guard.as_ref().and_then(|session| {
+            session
+                .finalizing
+                .clone()
+                .map(|pending| (pending, session.restart.safe_id.clone(), session.started_at))
+        });
+        let Some((pending, safe_id, started_at)) = in_flight else {
+            return Ok(guard);
+        };
+        waited_on_take = Some((safe_id, started_at));
+        drop(guard);
+        let _ = pending.wait();
+    }
+}
+
+#[cfg(test)]
+mod segment_finalize_tests {
+    use super::detached_discard_tests::hardware_free_session;
+    use super::*;
+
+    #[test]
+    fn a_finalize_slower_than_the_first_wait_is_still_saved() {
+        let mut waited = Duration::ZERO;
+        let outcome = wait_for_slow_finalize(|timeout| {
+            waited += timeout;
+            (waited >= Duration::from_secs(45)).then_some("saved")
+        });
+
+        assert_eq!(outcome, Some("saved"));
+    }
+
+    #[test]
+    fn a_finalize_that_never_lands_is_given_up_after_two_minutes() {
+        let mut waited = Duration::ZERO;
+        let outcome = wait_for_slow_finalize(|timeout| {
+            waited += timeout;
+            None::<()>
+        });
+
+        assert_eq!(outcome, None);
+        assert_eq!(waited, Duration::from_secs(120));
+    }
+
+    #[cfg(unix)]
+    fn session_saving_until_released(
+        name: &str,
+        exit_code: u8,
+    ) -> (
+        NativeFullscreenRecordingState,
+        std::process::ChildStdin,
+        PathBuf,
+    ) {
+        use std::io::{BufRead, BufReader};
+
+        let output_path =
+            std::env::temp_dir().join(format!("clips-{name}-{}.mov", std::process::id()));
+        std::fs::write(&output_path, b"segment").unwrap();
+        let mut child = Command::new("sh")
+            .args([
+                "-c",
+                &format!("trap '' INT; echo ready; read _; exit {exit_code}"),
+            ])
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::null())
+            .spawn()
+            .unwrap();
+        let save_gate = child.stdin.take().unwrap();
+        let mut ready = String::new();
+        BufReader::new(child.stdout.take().unwrap())
+            .read_line(&mut ready)
+            .unwrap();
+        assert_eq!(ready, "ready\n");
+        let mut session = hardware_free_session(output_path.clone(), vec![output_path.clone()]);
+        session.backend = Some(NativeFullscreenBackend::Screencapture {
+            child,
+            output_path: output_path.clone(),
+        });
+        let state = NativeFullscreenRecordingState::default();
+        *state.inner.lock().unwrap() = Some(session);
+        (state, save_gate, output_path)
+    }
+
+    #[cfg(unix)]
+    fn lock_when<'a>(
+        state: &'a NativeFullscreenRecordingState,
+        save_gate: &mut std::process::ChildStdin,
+        failure: &str,
+        ready: impl Fn(&NativeFullscreenSession) -> bool,
+    ) -> MutexGuard<'a, Option<NativeFullscreenSession>> {
+        use std::io::Write;
+
+        let deadline = Instant::now() + Duration::from_secs(10);
+        loop {
+            if let Ok(guard) = state.inner.try_lock() {
+                if guard.as_ref().is_some_and(&ready) {
+                    return guard;
+                }
+            }
+            if Instant::now() >= deadline {
+                let _ = save_gate.write_all(b"\n");
+                panic!("{failure}");
+            }
+            std::thread::yield_now();
+        }
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_slow_save_leaves_the_recording_lock_free_and_resume_waits_for_it() {
+        let (state, mut save_gate, output_path) = session_saving_until_released("slow-save", 0);
+
+        std::thread::scope(|scope| {
+            let save = scope.spawn(|| {
+                finalize_segment_unlocked(&state, state.inner.lock().unwrap()).map(
+                    |(guard, outcome)| {
+                        let settled = guard
+                            .as_ref()
+                            .is_some_and(|session| session.finalizing.is_none());
+                        (settled, outcome)
+                    },
+                )
+            });
+            let guard = lock_when(
+                &state,
+                &mut save_gate,
+                "the recording lock stayed held while the segment saved",
+                |session| session.finalizing.is_some(),
+            );
+            assert!(guard
+                .as_ref()
+                .is_some_and(|session| session.backend.is_none()));
+            drop(guard);
+            let resume = scope.spawn(|| {
+                lock_settled_session(&state)
+                    .unwrap()
+                    .as_ref()
+                    .is_some_and(|session| session.finalizing.is_none())
+            });
+            drop(lock_when(
+                &state,
+                &mut save_gate,
+                "resume went ahead without waiting for the save",
+                |session| {
+                    session
+                        .finalizing
+                        .as_ref()
+                        .is_some_and(|pending| Arc::strong_count(pending) == 3)
+                },
+            ));
+            drop(save_gate);
+
+            assert!(resume.join().unwrap());
+            assert_eq!(save.join().unwrap(), Some((true, Ok(()))));
+        });
+        let _ = std::fs::remove_file(&output_path);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_pause_waiting_on_a_save_does_not_land_on_the_next_take() {
+        let (state, mut save_gate, output_path) = session_saving_until_released("next-take", 0);
+
+        std::thread::scope(|scope| {
+            let save = scope
+                .spawn(|| finalize_segment_unlocked(&state, state.inner.lock().unwrap()).is_some());
+            drop(lock_when(
+                &state,
+                &mut save_gate,
+                "the recording lock stayed held while the segment saved",
+                |session| session.finalizing.is_some(),
+            ));
+            let pause = scope.spawn(|| lock_settled_session(&state).map(|guard| guard.is_some()));
+            let mut guard = lock_when(
+                &state,
+                &mut save_gate,
+                "pause went ahead without waiting for the save",
+                |session| {
+                    session
+                        .finalizing
+                        .as_ref()
+                        .is_some_and(|pending| Arc::strong_count(pending) == 3)
+                },
+            );
+            let cancelled = guard.take();
+            *guard = Some(hardware_free_session(
+                PathBuf::from("next-take.mp4"),
+                Vec::new(),
+            ));
+            drop(guard);
+            drop(save_gate);
+
+            assert_eq!(
+                pause.join().unwrap(),
+                Err("No native full-screen recording is active.".to_string())
+            );
+            assert!(!save.join().unwrap());
+            drop(cancelled);
+        });
+        let _ = std::fs::remove_file(&output_path);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn stop_takes_over_a_save_in_flight_and_reports_its_outcome() {
+        let (state, mut save_gate, output_path) = session_saving_until_released("stop-takeover", 3);
+
+        std::thread::scope(|scope| {
+            let save = scope
+                .spawn(|| finalize_segment_unlocked(&state, state.inner.lock().unwrap()).is_some());
+            let mut taken = lock_when(
+                &state,
+                &mut save_gate,
+                "the recording lock stayed held while the segment saved",
+                |session| session.finalizing.is_some(),
+            )
+            .take()
+            .unwrap();
+            let stop = scope.spawn(move || {
+                let outcome = finalize_active_backend(&mut taken, true);
+                (outcome, taken.finalizing.is_none())
+            });
+            drop(save_gate);
+
+            let (outcome, settled) = stop.join().unwrap();
+            assert!(outcome.is_err_and(|error| error.contains("exited unsuccessfully")));
+            assert!(settled);
+            assert!(!save.join().unwrap());
+            assert!(state.inner.lock().unwrap().is_none());
+        });
+        let _ = std::fs::remove_file(&output_path);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn cancel_waits_for_a_screencapture_child_still_saving_before_it_detaches() {
+        let (state, mut save_gate, output_path) = session_saving_until_released("cancel-child", 0);
+
+        std::thread::scope(|scope| {
+            let save = scope
+                .spawn(|| finalize_segment_unlocked(&state, state.inner.lock().unwrap()).is_some());
+            let mut taken = lock_when(
+                &state,
+                &mut save_gate,
+                "the recording lock stayed held while the segment saved",
+                |session| session.finalizing.is_some(),
+            )
+            .take()
+            .unwrap();
+            let pending = Arc::clone(taken.finalizing.as_ref().unwrap());
+            let cancel = scope.spawn(move || {
+                terminate_screencapture_child_before_detach(&mut taken);
+                (
+                    taken.finalizing.is_none(),
+                    pending.outcome.lock().unwrap().is_some(),
+                )
+            });
+            drop(save_gate);
+
+            assert_eq!(cancel.join().unwrap(), (true, true));
+            assert!(!save.join().unwrap());
+        });
+        let _ = std::fs::remove_file(&output_path);
+    }
 }
 
 /// The capture pipeline has just soft-paused. Its tracks pause with it before
@@ -5815,6 +6195,7 @@ mod detached_discard_tests {
             lost_segment_count: 0,
             paused_at: None,
             pause_failure: None,
+            finalizing: None,
             restart: RestartInfo {
                 safe_id: "test".to_string(),
                 live_upload_enabled: false,
@@ -8746,6 +9127,7 @@ fn new_fullscreen_session(
         lost_segment_count: 0,
         paused_at: None,
         pause_failure: None,
+        finalizing: None,
         restart,
         pending_recording_output: false,
         custom_pipeline,
@@ -8881,8 +9263,39 @@ fn region_source_rect(
     )))
 }
 
-#[cfg(target_os = "macos")]
+#[cfg(any(target_os = "macos", test))]
 const SCK_FINALIZE_TIMEOUT: Duration = Duration::from_secs(10);
+
+// Finalize time grows with segment length and load; a segment saved without
+// its moov is dropped, so keep waiting rather than lose the media.
+#[cfg(any(target_os = "macos", test))]
+const SCK_FINALIZE_SLOW_GRACE: Duration = Duration::from_secs(110);
+
+#[cfg(any(target_os = "macos", test))]
+fn wait_for_slow_finalize<T>(mut wait: impl FnMut(Duration) -> Option<T>) -> Option<T> {
+    let finalize_started = Instant::now();
+    let outcome = wait(SCK_FINALIZE_TIMEOUT);
+    if outcome.is_some() {
+        return outcome;
+    }
+    eprintln!(
+        "[clips-tray] SCRecordingOutput finalize is slow (>{}s); waiting up to {}s more",
+        SCK_FINALIZE_TIMEOUT.as_secs(),
+        SCK_FINALIZE_SLOW_GRACE.as_secs()
+    );
+    let outcome = wait(SCK_FINALIZE_SLOW_GRACE);
+    match &outcome {
+        Some(_) => eprintln!(
+            "[clips-tray] SCRecordingOutput finalize completed after {}ms",
+            finalize_started.elapsed().as_millis()
+        ),
+        None => eprintln!(
+            "[clips-tray] SCRecordingOutput finalize callback did not fire within {}s after stop_capture; saving file as-is — if its moov is missing this segment is dropped and that part of the clip is lost",
+            (SCK_FINALIZE_TIMEOUT + SCK_FINALIZE_SLOW_GRACE).as_secs()
+        ),
+    }
+    outcome
+}
 
 #[cfg(target_os = "macos")]
 const SCK_STOP_TIMEOUT: Duration = Duration::from_secs(3);
@@ -9146,14 +9559,7 @@ pub(crate) fn stop_native_recording(
             let mut waited_for_finalize = false;
             let finalize_outcome = if wait_for_finalize {
                 waited_for_finalize = true;
-                let outcome = finish.wait(SCK_FINALIZE_TIMEOUT);
-                if outcome.is_none() {
-                    eprintln!(
-                        "[clips-tray] SCRecordingOutput finalize callback did not fire within {}s after stop_capture; saving file as-is",
-                        SCK_FINALIZE_TIMEOUT.as_secs()
-                    );
-                }
-                outcome
+                wait_for_slow_finalize(|timeout| finish.wait(timeout))
             } else {
                 None
             };
@@ -9168,7 +9574,7 @@ pub(crate) fn stop_native_recording(
             if waited_for_finalize && finalize_outcome.is_none() {
                 eprintln!(
                     "[clips-tray] SCK finalize timed out after {}s — moov atom may be missing",
-                    SCK_FINALIZE_TIMEOUT.as_secs()
+                    (SCK_FINALIZE_TIMEOUT + SCK_FINALIZE_SLOW_GRACE).as_secs()
                 );
             }
 
@@ -13021,6 +13427,7 @@ mod segment_recovery_tests {
             lost_segment_count: 0,
             paused_at: None,
             pause_failure: None,
+            finalizing: None,
             restart: RestartInfo {
                 safe_id: "test".to_string(),
                 live_upload_enabled: false,

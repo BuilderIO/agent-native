@@ -71,11 +71,15 @@ function colorScopeTokens(scale: string): TokenMap {
   return tokens;
 }
 
-function colorScopesCss(): string[] {
+function colorScopesCss(root: string, within: string): string[] {
   return COLORS.map((color) =>
     block(
       color === "accent"
-        ? [":root", ...COLOR_SCOPES, `[data-color="accent"]`].join(",\n")
+        ? [
+            root,
+            ...COLOR_SCOPES.map((selector) => within + selector),
+            `[data-color="accent"]`,
+          ].join(",\n")
         : `[data-color="${color}"]`,
       colorScopeTokens(COLOR_SCALES[color]),
     ),
@@ -99,11 +103,16 @@ const preset = (name: string, value: string) => `[${name}][${name}="${value}"]`;
  */
 export function tokensCss(
   palette: Palette = createPalette(DEFAULT_PALETTE_INPUT),
+  target: "document" | "scope" = "document",
 ): string {
+  const root = target === "scope" ? ":where(:scope)" : ":root";
+  const within = target === "scope" ? ":where(:scope, :scope *)" : "";
+  const light = `${root},\n${within}.light`;
+  const dark = `${within}.dark`;
   const sections: string[] = [GENERATED_HEADER];
 
   sections.push(
-    block(":root", {
+    block(root, {
       "--radius-factor": "1",
       ...staticPrimitives(),
       ...switchColorLiterals,
@@ -111,38 +120,35 @@ export function tokensCss(
   );
 
   sections.push(
-    ":where(.light) { color-scheme: light; }",
-    ":where(.dark) { color-scheme: dark; }",
+    `${within}:where(.light) { color-scheme: light; }`,
+    `${within}:where(.dark) { color-scheme: dark; }`,
   );
   sections.push(
-    block(":root,\n.light", {
+    block(light, {
       ...palette.light.srgb,
       ...CANVAS_SELECTION_LIGHT_ROLES,
     }),
   );
   sections.push(
-    block(".dark", { ...palette.dark.srgb, ...CANVAS_SELECTION_DARK_ROLES }),
+    block(dark, { ...palette.dark.srgb, ...CANVAS_SELECTION_DARK_ROLES }),
   );
   sections.push(
-    p3Block([
-      block(":root,\n.light", palette.light.p3),
-      block(".dark", palette.dark.p3),
-    ]),
+    p3Block([block(light, palette.light.p3), block(dark, palette.dark.p3)]),
   );
 
-  sections.push(...colorScopesCss());
+  sections.push(...colorScopesCss(root, within));
 
-  sections.push(block(":root", densityTokens("default")));
+  sections.push(block(root, densityTokens("default")));
   for (const density of DENSITIES) {
     sections.push(
-      block(preset("data-density", density), densityTokens(density)),
+      block(within + preset("data-density", density), densityTokens(density)),
     );
   }
 
   for (const radius of RADIUS_PRESETS) {
     const selectors = ":scope[data-radius],\n[data-app-theme][data-app-theme]";
     sections.push(
-      `@scope ([data-radius="${radius}"]) {\n${block(
+      `@scope (${within}[data-radius="${radius}"]) {\n${block(
         selectors,
         {
           ...radiusStepTokens(),
@@ -155,14 +161,14 @@ export function tokensCss(
   }
 
   sections.push(
-    block(preset("data-corners", "round"), {
+    block(within + preset("data-corners", "round"), {
       "--corner-shape": "round",
       "--corner-scale": "1",
     }),
   );
   sections.push(
     `@supports (corner-shape: superellipse(2)) {\n${block(
-      preset("data-corners", "squircle"),
+      within + preset("data-corners", "squircle"),
       {
         "--corner-shape": "superellipse(1.3)",
         "--corner-scale": "1.25",

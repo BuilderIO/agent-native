@@ -4,7 +4,11 @@ import {
   useAgentChatHomeHandoff,
   useAgentChatHomeHandoffLinks,
 } from "@agent-native/core/client/agent-chat";
-import { getBrowserTabId, useSession } from "@agent-native/core/client/hooks";
+import {
+  getBrowserTabId,
+  useActionQuery,
+  useSession,
+} from "@agent-native/core/client/hooks";
 import { isEmbedAuthActive } from "@agent-native/core/client/host";
 import { useT } from "@agent-native/core/client/i18n";
 import { useIsMcpAppWidgetEmbed } from "@agent-native/core/client/mcp-app-host";
@@ -43,6 +47,7 @@ import {
 import { isEmbedChromeRequested } from "@/lib/embed-chrome";
 import { cn } from "@/lib/utils";
 
+import { useAnStudioEnabled } from "../../lib/an-studio";
 import { DesignComposerContextProvider } from "../editor/DesignComposerContextProvider";
 import {
   FigmaLinkComposerBubble,
@@ -134,6 +139,14 @@ export function Layout({ children }: LayoutProps) {
     if (!designId) return null;
     return { type: "design" as const, id: designId };
   }, [location.pathname]);
+  const anStudioEnabled = useAnStudioEnabled();
+  const { data: designRole } = useActionQuery<{ role: string | null }>(
+    "get-design-role",
+    { designId: designScope?.id ?? "" },
+    { enabled: anStudioEnabled && !!designScope },
+  );
+  const agentAvailable =
+    !designRole || designRole.role === "owner" || designRole.role === "editor";
   const designChatHistory = useMemo(
     () => (designScope ? createDesignChatHistory(designScope.id) : undefined),
     [designScope],
@@ -288,6 +301,7 @@ export function Layout({ children }: LayoutProps) {
           shell
         ) : (
           <AgentSidebar
+            enabled={agentAvailable}
             composerContextProvider={DesignComposerContextProvider}
             position="right"
             chatViewTransition

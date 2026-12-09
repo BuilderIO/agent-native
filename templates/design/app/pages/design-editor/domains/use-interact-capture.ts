@@ -3,6 +3,7 @@ import {
   useActionMutation,
 } from "@agent-native/core/client/hooks";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import type { AppEventProperties } from "@shared/app-events";
 import type {
   CodeLayerProjection,
   CodeLayerTreeNode,
@@ -31,8 +32,10 @@ import {
   isDesignHotkeyBlockedByOpenLayer,
   isDesignHotkeyEditableTarget,
 } from "@/hooks/useDesignHotkeys";
+import { trackDesignRelay } from "@/lib/design-relay-tracking";
 import { resolveCodeLayerTargetFromBridge } from "@/pages/design-editor/code-layer-state";
 
+import { useAnStudioEnabled } from "../../../lib/an-studio";
 import type { RuntimeLayerSnapshot } from "../command-types";
 import {
   interactCaptureSupport,
@@ -59,15 +62,18 @@ export interface InteractPick {
   fileId: string;
   steps: InteractPickTagStep[];
   activeLayerId: string;
+  selector: string;
   anchor: InteractRect;
 }
 
 export interface InteractCaptureControls {
   selectActive: boolean;
   toggleSelect: () => void;
+  startSelecting: () => void;
   stopSelect: () => void;
   capture: (target: InteractCaptureTarget) => void;
   capturing: boolean;
+  refreshFrameName: string | null;
   pick: InteractPick | null;
   selectPickStep: (layerId: string) => void;
   selectCaptureDisabledReason: string | null;
@@ -187,7 +193,15 @@ export function useInteractCapture({
   selectLayer,
   setActiveFileId,
   onRuntimeLayerSnapshot,
+  showOnCanvas,
+  refreshFrame = null,
 }: {
+  refreshFrame?: {
+    id: string;
+    name: string;
+    mode: "page" | "visible";
+    buildBatchId?: string;
+  } | null;
   t: Translate;
   designId: string | undefined;
   interactActive: boolean;
@@ -207,6 +221,7 @@ export function useInteractCapture({
     fileId: string,
     snapshot: RuntimeLayerSnapshot,
   ) => void;
+  showOnCanvas: (screenId: string) => void;
 }): InteractCaptureControls {
   const [selectActive, setSelectActive] = useState(false);
   const [capturing, setCapturing] = useState(false);
@@ -224,6 +239,7 @@ export function useInteractCapture({
     selectLayer,
     setActiveFileId,
     onRuntimeLayerSnapshot,
+    showOnCanvas,
     t,
   });
   latestRef.current = {
@@ -231,8 +247,10 @@ export function useInteractCapture({
     selectLayer,
     setActiveFileId,
     onRuntimeLayerSnapshot,
+    showOnCanvas,
     t,
   };
+  const anStudioEnabled = useAnStudioEnabled();
   const captureMutation = useActionMutation("capture-screen-to-canvas");
   const captureMutationRef = useRef(captureMutation.mutateAsync);
   captureMutationRef.current = captureMutation.mutateAsync;
@@ -326,13 +344,21 @@ export function useInteractCapture({
       frame: HTMLIFrameElement,
       sourceFileId: string,
       mode: InteractCaptureMode,
+      refreshing?: { id: string; name: string; buildBatchId?: string },
     ) => {
       const { t } = latestRef.current;
       if (!designId) return;
+      const showOnCanvasAction = (screenId: string) => ({
+        children: t("designEditor.interactCapture.showOnCanvas"),
+        onClick: () => latestRef.current.showOnCanvas(screenId),
+      });
       setCapturing(true);
+      const startedAt = performance.now();
       try {
+        const runningApp = isRunningAppFrame(frame);
         const result = await requestInteractCapture(frame, mode, {
-          inlineResources: isRunningAppFrame(frame),
+          inlineResources: runningApp,
+          codeLocations: runningApp && anStudioEnabled,
         });
         if (!result.ok) {
           toast.add({
@@ -359,6 +385,11 @@ export function useInteractCapture({
           sourceFileId,
           html: result.html,
           mode,
+          ...(result.app ? { app: result.app } : {}),
+          ...(refreshing ? { refreshFrameId: refreshing.id } : {}),
+          ...(refreshing?.buildBatchId
+            ? { buildBatchId: refreshing.buildBatchId }
+            : {}),
           viewport: {
             width: capDimension(result.viewport.width),
             height: capDimension(result.viewport.height),
@@ -383,8 +414,38 @@ export function useInteractCapture({
               }
             : {}),
         });
+        if (refreshing) {
+          toast.add({
+            type: "success",
+            actionProps: showOnCanvasAction(refreshing.id),
+            title: saved.build
+              ? t("designEditor.interactCapture.refreshedBuild", {
+                  name: refreshing.name,
+                  landed: saved.build.landed,
+                  missed: saved.build.missed,
+                })
+              : t("designEditor.interactCapture.refreshed", {
+                  name: refreshing.name,
+                }),
+          });
+          return;
+        }
+        if (saved.appCapture) {
+          const captured: AppEventProperties["app_frame_captured"] = {
+            scope:
+              mode === "page"
+                ? "page"
+                : mode === "visible"
+                  ? "viewport"
+                  : "pick",
+            ms: Math.round(performance.now() - startedAt),
+            firstCapture: saved.appCapture.firstCapture,
+          };
+          trackDesignRelay("app_frame_captured", captured);
+        }
         toast.add({
           type: "success",
+          actionProps: showOnCanvasAction(saved.id),
           title: pageClipped
             ? t("designEditor.interactCapture.capturedPageTop", {
                 name: saved.filename,
@@ -406,7 +467,7 @@ export function useInteractCapture({
         setCapturing(false);
       }
     },
-    [designId],
+    [anStudioEnabled, designId],
   );
 
   const capture = useCallback(
@@ -431,12 +492,19 @@ export function useInteractCapture({
         });
         return;
       }
+      if (target === "refresh") {
+        if (refreshFrame) {
+          void saveCapture(frame, screenId, refreshFrame.mode, refreshFrame);
+        }
+        return;
+      }
       void saveCapture(frame, screenId, target === "page" ? "page" : "visible");
     },
     [
       activeScreen?.id,
       canEditDesign,
       capturing,
+      refreshFrame,
       refuseUnsupported,
       saveCapture,
       startSelect,
@@ -502,6 +570,7 @@ export function useInteractCapture({
       return {
         ...current,
         activeLayerId: layerId,
+        selector: chainStep?.selector ?? current.selector,
         anchor: chainStep
           ? frameRectToWindow(frame, chainStep.rect)
           : current.anchor,
@@ -585,6 +654,8 @@ export function useInteractCapture({
           fileId,
           steps,
           activeLayerId: picked.layerId,
+          selector:
+            itemAt(chain, picked.chainIndex)?.selector ?? pickedStep.selector,
           anchor: frameRectToWindow(frame, pickedStep.rect),
         });
         latestRef.current.selectLayer(picked.layerId);
@@ -691,12 +762,20 @@ export function useInteractCapture({
     toggleSelect,
   ]);
 
+  const startSelecting = useCallback(() => {
+    if (selectActiveRef.current || refuseUnsupported()) return;
+    stopComment();
+    startSelect("select");
+  }, [refuseUnsupported, startSelect, stopComment]);
+
   return {
     selectActive,
     toggleSelect,
+    startSelecting,
     stopSelect,
     capture,
     capturing,
+    refreshFrameName: refreshFrame?.name ?? null,
     pick,
     selectPickStep,
     selectCaptureDisabledReason,

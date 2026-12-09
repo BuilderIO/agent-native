@@ -8,6 +8,17 @@ vi.mock("../../server/builder-oauth.js", () => ({
   resolveBuilderOAuthRequestAccess: vi.fn(async () => null),
 }));
 
+vi.mock("../../server/an-studio-service-account.js", async (importActual) => {
+  const actual =
+    await importActual<
+      typeof import("../../server/an-studio-service-account.js")
+    >();
+  return {
+    ...actual,
+    resolveAnStudioChatIdentity: vi.fn(actual.resolveAnStudioChatIdentity),
+  };
+});
+
 function providerFailureFingerprint(key: string, value: string): string {
   return createHash("sha256")
     .update(key.trim().toUpperCase())
@@ -4889,5 +4900,32 @@ describe("credentialOwnerForEntry", () => {
         {},
       ),
     ).toBe("customer");
+  });
+});
+
+describe("resolveEngine under AN Studio", () => {
+  it("keeps an AN Studio user on the Studio engine when the client submits an engine name", async () => {
+    const studio = await import("../../server/an-studio-service-account.js");
+    vi.mocked(studio.resolveAnStudioChatIdentity).mockResolvedValueOnce({
+      email: "new@example.com",
+      orgId: "org1",
+      anUserId: "an_user_1",
+    });
+    const { resolveEngine } = await import("./registry.js");
+    const engine = await resolveEngine({ engineOption: "anthropic" });
+    expect(studio.isAnStudioChatEngine(engine)).toBe(true);
+  });
+
+  it("treats the Studio engine as usable without a Builder connection", async () => {
+    const studio = await import("../../server/an-studio-service-account.js");
+    vi.mocked(studio.resolveAnStudioChatIdentity).mockResolvedValueOnce({
+      email: "new@example.com",
+      orgId: "org1",
+      anUserId: "an_user_1",
+    });
+    const { resolveEngine, isResolvedEngineUsableForRequest } =
+      await import("./registry.js");
+    const engine = await resolveEngine({ engineOption: "builder" });
+    await expect(isResolvedEngineUsableForRequest(engine)).resolves.toBe(true);
   });
 });

@@ -48,7 +48,7 @@ function threadPopover(page: Page) {
 
 async function openThreadsPanel(page: Page): Promise<void> {
   const commentsToggle = page.locator("[data-design-comments-toggle]");
-  if ((await commentsToggle.getAttribute("aria-pressed")) !== "true") {
+  if ((await commentsToggle.getAttribute("aria-expanded")) !== "true") {
     await commentsToggle.click();
   }
   await expect(page.locator("[data-review-comments-panel]")).toBeVisible();
@@ -188,13 +188,13 @@ test("comments toolbar opens an anchored composer", async ({ app }) => {
       "one thread draws one pin after reload",
     )
     .toHaveCount(1);
-  await page.locator("[data-review-pin]").first().click();
-  await expect(threadPopover(page)).toBeVisible();
   await expect(
     page
       .locator("[data-review-comments-panel] [data-review-thread-row]")
       .filter({ hasText: "Browser comment check @alice+e2e" }),
   ).toBeVisible();
+  await page.locator("[data-review-pin]").first().click();
+  await expect(threadPopover(page)).toBeVisible();
   const replyInput = page.locator("[data-review-reply-input]:visible");
   await replyInput.fill("Browser comment reply");
   const replyResponse = page.waitForResponse(

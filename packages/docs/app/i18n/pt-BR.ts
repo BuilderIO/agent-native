@@ -622,6 +622,7 @@ const ptBR = {
     eyebrow: "Comece com uma app funcional e deixe o agente evoluí-la.",
     body: "Você pode personalizar tudo.",
     firstPartyTitle: "Criados pelo Agent-Native",
+    downloadDesktopApp: "Baixar o aplicativo para desktop",
     viewLegacyApps: "Ver apps antigas",
     community:
       "Quer uma app em branco? Comece do zero com o guia do framework.",
@@ -2262,28 +2263,12 @@ const ptBR = {
     runFromSource: "Crie o seu",
     runFromSourceBody:
       "Crie um app Agent-Native pela linha de comando e execute-o localmente no macOS, Windows ou Linux.",
+    comingSoon: "Em breve",
     platforms: {
       mac: {
         primary: "Baixar para Apple Silicon",
-        alternative: "Mac Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Baixar para Windows",
-        alternative: "ARM64",
-        gridPrimary: "Instalador x64",
-        gridAlternative: "Instalador Arm64",
-        note: "Windows 10 ou posterior.",
-      },
-      linux: {
-        primary: "Baixar arquivo Linux",
-        appImage: "Baixar AppImage",
-        deb: "Baixar .deb",
-        gridPrimary: "x86_64",
-        gridAppImage: "Universal",
-        gridDeb: "Debian / Ubuntu",
-        note: "O arquivo funciona sem FUSE. AppImage pode exigir FUSE 2 em algumas distribuições.",
       },
     },
   },
@@ -2678,6 +2663,7 @@ const ptBR = {
     databaseProviders: "Provedores de banco de dados",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",

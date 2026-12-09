@@ -75,24 +75,22 @@ async function expectOneStrokeRow(app: App) {
   ).toHaveCount(1);
 }
 
-test("clicking the empty Stroke heading adds and persists a stroke", async ({
+test("clicking the empty Stroke section's + button adds and persists a stroke", async ({
   app,
 }) => {
   const id = await openSeeded(app);
   await select(app, "mouse-rectangle");
   const before = await app.savedNodes(id);
-  const heading = strokeSection(app).locator("h3 button");
-  const plus = strokeSection(app)
-    .getByRole("button", { name: "Add stroke", exact: true })
-    .last();
-  const headingBox = (await heading.boundingBox())!;
-  const plusBox = (await plus.boundingBox())!;
-  expect(
-    headingBox.x + 12,
-    "the click lands on the heading label, left of the + button",
-  ).toBeLessThan(plusBox.x);
+  const plus = strokeSection(app).getByRole("button", {
+    name: "Add stroke",
+    exact: true,
+  });
+  // oracle-change: the empty section title is no longer a button; the header + button is the only add control
+  await expect(plus).toHaveCount(1);
+  // oracle-change: the + button sits outside the h3, so the heading itself is not the add control
+  await expect(strokeSection(app).locator("h3 button")).toHaveCount(0);
 
-  await heading.click({ position: { x: 12, y: headingBox.height / 2 } });
+  await plus.click();
 
   await expectOneStrokeRow(app);
   await app.settled();
@@ -113,13 +111,17 @@ test("clicking the empty Stroke heading adds and persists a stroke", async ({
   ).toEqual(BOXES["mouse-rectangle"]);
 });
 
-test("the empty Stroke heading activates with Enter and with Space", async ({
+test("the empty Stroke section's + button activates with Enter and with Space", async ({
   app,
 }) => {
   const page = app.page;
   const id = await openSeeded(app);
   const before = await app.savedNodes(id);
-  const heading = strokeSection(app).locator("h3 button");
+  // oracle-change: the add control moved from the h3 title to the header + button
+  const heading = strokeSection(app).getByRole("button", {
+    name: "Add stroke",
+    exact: true,
+  });
 
   await select(app, "mouse-rectangle");
   await expect(heading).toHaveAccessibleName("Add stroke");

@@ -1902,6 +1902,14 @@ const comments = {
   suggestionRemoveText: "Eliminar «{{text}}»",
   suggestionAddParagraph: "Añadir párrafo «{{text}}»",
   suggestionRemoveParagraph: "Eliminar párrafo «{{text}}»",
+  suggestionFormat: "Dar formato a «{{text}}»: {{formats}}",
+  suggestionRemoveFormat: "Quitar formato de «{{text}}»: {{formats}}",
+  suggestionAddLineBreak: "Añadir un salto de línea después de «{{text}}»",
+  suggestionRemoveLineBreak: "Quitar el salto de línea después de «{{text}}»",
+  suggestionAddParagraphBreak:
+    "Añadir un salto de párrafo después de «{{text}}»",
+  suggestionRemoveParagraphBreak:
+    "Quitar el salto de párrafo después de «{{text}}»",
   suggestionDetails: "Detalles de la sugerencia",
   proposalEditCount_one: "{{count}} cambio",
   proposalEditCount_many: "{{count}} cambios",
