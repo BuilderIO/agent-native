@@ -67,6 +67,7 @@ export function resolvePublicAppOriginConfig(): {
   appUrl?: string;
   workspaceGatewayUrl?: string;
   workspaceOAuthOrigin?: string;
+  oauthRelayUrl?: string;
   frameHostOrigins?: string[];
   workspaceRuntime?: boolean;
   workspaceAppMountPaths?: string[];
@@ -107,6 +108,9 @@ export function resolvePublicAppOriginConfig(): {
       : {}),
     ...(config.workspace.oauthOrigin
       ? { workspaceOAuthOrigin: config.workspace.oauthOrigin }
+      : {}),
+    ...(config.integrations.oauthRelayUrl
+      ? { oauthRelayUrl: config.integrations.oauthRelayUrl }
       : {}),
     ...(frameHostOrigins.length ? { frameHostOrigins } : {}),
     ...(workspaceRuntime ? { workspaceRuntime: true } : {}),

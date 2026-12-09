@@ -8,6 +8,7 @@ import {
   getQuery,
   getRequestHeader,
   setChunkedCookie,
+  setResponseHeader,
   setResponseStatus,
   type H3Event,
 } from "h3";
@@ -30,6 +31,12 @@ import {
   oauthErrorPage,
   resolveOAuthRedirectUri,
 } from "../server/google-oauth.js";
+import {
+  getOAuthRelayEndpoints,
+  isSameOriginOAuthRelayRedeem,
+  readOAuthRelayRedeemBody,
+  readOAuthRelayStartRequest,
+} from "../server/oauth-relay.js";
 import { queryEchoSafeRedirect } from "../server/query-echo-safe-redirect.js";
 import { runWithRequestContext } from "../server/request-context.js";
 import { isWorkspaceOAuthCallbackRelayEnabled } from "../server/workspace-oauth.js";
@@ -260,10 +267,13 @@ export function mountMcpOAuthRoutes(
         .replace(/^\/+/, "")
         .replace(/\/+$/, "");
       const parts = pathname ? pathname.split("/") : [];
-      if (method !== "GET") {
+      const relayRedeem =
+        method === "POST" && parts.length === 1 && parts[0] === "callback";
+      if (method !== "GET" && !relayRedeem) {
         setResponseStatus(event, 405);
         return { error: "Method not allowed" };
       }
+      if (relayRedeem) return handleMcpOAuthRelayRedeem(event, options);
       if (parts.length === 1 && parts[0] === "start") {
         return handleMcpOAuthStart(event);
       }
@@ -285,6 +295,11 @@ async function handleMcpOAuthStart(
   if (!principal) return unauthorized(event);
 
   const query = getQuery(event);
+  const relayStart = readOAuthRelayStartRequest(event);
+  if (relayStart.requested && !relayStart.endpoints) {
+    return refuse(event, 400, "This deployment has no OAuth relay.");
+  }
+  const relayEndpoints = relayStart.requested ? relayStart.endpoints : null;
   const t3Code = query.purpose === T3_CODE_OAUTH_PURPOSE;
   if (t3Code) {
     const labOrg = await getOrgContext(event);
@@ -448,17 +463,28 @@ async function handleMcpOAuthStart(
       },
     );
   }
+  // A pre-registered client's redirect URI is fixed, so only a dynamically
+  // registered client can register the relay callback instead.
+  if (relayEndpoints && (useRootGoogleCallback || clientInformation)) {
+    return refuse(
+      event,
+      400,
+      "This MCP server's OAuth client can't complete sign-in from an embedded app. Open the app in its own tab to connect it.",
+    );
+  }
   // A pre-registered client has a fixed redirect URI on the shared workspace
   // callback. A dynamically registered client registers whatever URI this
   // flow sends, so keep it on this app's mount: the provider then returns the
   // user straight to the app that owns the flow cookie.
-  const redirectUri = resolveOAuthRedirectUri(
-    event,
-    useRootGoogleCallback
-      ? "/_agent-native/google/callback"
-      : "/_agent-native/mcp/servers/oauth/callback",
-    { appScopedCallback: !useRootGoogleCallback && !clientInformation },
-  );
+  const redirectUri =
+    relayEndpoints?.callbackUrl ??
+    resolveOAuthRedirectUri(
+      event,
+      useRootGoogleCallback
+        ? "/_agent-native/google/callback"
+        : "/_agent-native/mcp/servers/oauth/callback",
+      { appScopedCallback: !useRootGoogleCallback && !clientInformation },
+    );
   if (!redirectUri) {
     return refuse(event, 400, "Invalid MCP OAuth redirect URI.");
   }
@@ -541,6 +567,16 @@ async function handleMcpOAuthStart(
       ...(t3Code ? { purpose: T3_CODE_OAUTH_PURPOSE } : {}),
       expiresAt: Date.now() + FLOW_TTL_SECONDS * 1_000,
     };
+    if (relayEndpoints) {
+      // The relay redeem is a fetch from a cross-site frame, which only
+      // carries a SameSite=None cookie in the frame's partition.
+      setMcpOAuthFlowCookie(event, flow, true, { crossSite: true });
+      setResponseHeader(event, "Cache-Control", "no-store");
+      return {
+        authorizationUrl: started.authorizationUrl.href,
+        state: started.state,
+      };
+    }
     setMcpOAuthFlowCookie(event, flow, redirectUri.startsWith("https://"));
     return redirectWithStagedCookies(event, started.authorizationUrl.href);
   } catch (error) {
@@ -721,9 +757,56 @@ export async function resolveManagedMcpOAuthClient(
   return undefined;
 }
 
+interface McpOAuthCallbackResult {
+  code?: string;
+  state?: string;
+  iss?: string;
+  error?: string;
+}
+
 async function handleMcpOAuthCallback(
   event: H3Event,
   options: McpOAuthRoutesOptions,
+): Promise<Response | Record<string, unknown>> {
+  const query = getQuery(event);
+  return finishMcpOAuthCallback(event, options, {
+    code: text(query.code),
+    state: text(query.state),
+    iss: text(query.iss),
+    error: text(query.error),
+  });
+}
+
+async function handleMcpOAuthRelayRedeem(
+  event: H3Event,
+  options: McpOAuthRoutesOptions,
+): Promise<Response | Record<string, unknown>> {
+  const relay = getOAuthRelayEndpoints();
+  if (!relay) return refuse(event, 404, "This deployment has no OAuth relay.");
+  if (!isSameOriginOAuthRelayRedeem(event)) {
+    return refuse(event, 403, "Cross-origin request rejected");
+  }
+  const body = await readOAuthRelayRedeemBody(event);
+  if (!body) return refuse(event, 400, "Invalid OAuth relay result.");
+  return finishMcpOAuthCallback(
+    event,
+    options,
+    "code" in body
+      ? { state: body.state, code: body.code, iss: body.iss }
+      : { state: body.state, error: body.error },
+    relay.callbackUrl,
+  );
+}
+
+/**
+ * `relayCallbackUrl` is set only for the relay redeem, which must finish a
+ * flow started with the relay as its redirect URI and nothing else.
+ */
+async function finishMcpOAuthCallback(
+  event: H3Event,
+  options: McpOAuthRoutesOptions,
+  { code, state, iss, error: providerError }: McpOAuthCallbackResult,
+  relayCallbackUrl?: string,
 ): Promise<Response | Record<string, unknown>> {
   const session = await getSessionForEvent(event);
   if (!session?.email) return unauthorized(event);
@@ -732,18 +815,19 @@ async function handleMcpOAuthCallback(
   });
   if (!authenticatedPrincipal) return unauthorized(event);
 
-  const query = getQuery(event);
-  const code = text(query.code);
-  const state = text(query.state);
-  const iss = text(query.iss);
-  const providerError = text(query.error);
   const flow = readMcpOAuthFlowCookie(event);
   const org = flow?.scope === "org" ? await getOrgContext(event) : null;
-  clearMcpOAuthFlowCookies(event);
+  clearMcpOAuthFlowCookies(event, { crossSite: Boolean(relayCallbackUrl) });
   if (
     !state ||
     !flow ||
-    !isValidMcpOAuthFlow(flow, session.email, org?.orgId ?? undefined, state)
+    !isValidMcpOAuthFlow(
+      flow,
+      session.email,
+      org?.orgId ?? undefined,
+      state,
+      relayCallbackUrl,
+    )
   ) {
     return refuse(event, 400, "MCP OAuth state is invalid or expired.");
   }
@@ -789,6 +873,7 @@ async function handleMcpOAuthCallback(
     );
     if (flow.purpose === T3_CODE_OAUTH_PURPOSE) {
       await saveT3CodeConnection(flow.scopeId, { url: flow.url, credentials });
+      if (relayCallbackUrl) return { ok: true, connected: true };
       return queryEchoSafeRedirect(
         event,
         redirectWithStagedCookies(
@@ -842,6 +927,7 @@ async function handleMcpOAuthCallback(
   } catch (error) {
     console.warn("[mcp-client/oauth] saved server did not reconnect:", error);
   }
+  if (relayCallbackUrl) return { ok: true, connected };
   const returnPath = resolveMcpOAuthReturnPath(connected, flow);
   return queryEchoSafeRedirect(
     event,
@@ -856,6 +942,7 @@ export function setMcpOAuthFlowCookie(
   event: H3Event,
   flow: McpOAuthFlow,
   secure: boolean,
+  { crossSite = false }: { crossSite?: boolean } = {},
 ): void {
   const encrypted = encryptSecretValue(JSON.stringify(flow));
   const chunkCount = Math.ceil(encrypted.length / FLOW_COOKIE_CHUNK_SIZE);
@@ -864,8 +951,9 @@ export function setMcpOAuthFlowCookie(
   }
   setChunkedCookie(event, FLOW_COOKIE, encrypted, {
     httpOnly: true,
-    secure,
-    sameSite: "lax",
+    ...(crossSite
+      ? { secure: true, sameSite: "none" as const, partitioned: true }
+      : { secure, sameSite: "lax" as const }),
     path: "/",
     maxAge: FLOW_TTL_SECONDS,
     chunkMaxLength: FLOW_COOKIE_CHUNK_SIZE,
@@ -879,10 +967,22 @@ export function readMcpOAuthFlowCookie(event: H3Event): McpOAuthFlow | null {
     : null;
 }
 
-export function clearMcpOAuthFlowCookies(event: H3Event): void {
-  deleteCookie(event, FLOW_COOKIE, { path: "/" });
+export function clearMcpOAuthFlowCookies(
+  event: H3Event,
+  { crossSite = false }: { crossSite?: boolean } = {},
+): void {
+  // A partitioned cookie is only removed by a delete that is partitioned too.
+  const attrs = crossSite
+    ? {
+        path: "/",
+        secure: true,
+        sameSite: "none" as const,
+        partitioned: true,
+      }
+    : { path: "/" };
+  deleteCookie(event, FLOW_COOKIE, attrs);
   for (let index = 1; index <= FLOW_COOKIE_MAX_CHUNKS; index += 1) {
-    deleteCookie(event, `${FLOW_COOKIE}.${index}`, { path: "/" });
+    deleteCookie(event, `${FLOW_COOKIE}.${index}`, attrs);
   }
 }
 
@@ -891,6 +991,7 @@ export function isValidMcpOAuthFlow(
   email: string,
   orgId: string | undefined,
   state: string,
+  relayCallbackUrl?: string,
 ): boolean {
   const scopeMatches =
     flow.scope === "user"
@@ -903,7 +1004,9 @@ export function isValidMcpOAuthFlow(
     scopeMatches &&
     typeof flow.scopeId === "string" &&
     typeof flow.redirectUri === "string" &&
-    isMcpOAuthRedirectUri(flow.redirectUri)
+    (relayCallbackUrl
+      ? flow.redirectUri === relayCallbackUrl
+      : isMcpOAuthRedirectUri(flow.redirectUri))
   );
 }
 

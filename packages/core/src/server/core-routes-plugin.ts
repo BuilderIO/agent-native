@@ -354,6 +354,12 @@ import {
 } from "./h3-helpers.js";
 import { handleIdentitySso } from "./identity-sso.js";
 import { isDirectLoopbackRequest, isLoopbackRequest } from "./loopback.js";
+import {
+  getOAuthRelayEndpoints,
+  isSameOriginOAuthRelayRedeem,
+  readOAuthRelayRedeemBody,
+  readOAuthRelayStartRequest,
+} from "./oauth-relay.js";
 import { createOpenRouteHandler } from "./open-route.js";
 import {
   PERSONAL_PROVIDER_KEYS_RESTRICTED_ERROR_CODE,
@@ -4849,6 +4855,14 @@ export function createCoreRoutesPlugin(
           const connectAttemptId = requestUrl.searchParams.get(
             BUILDER_CONNECT_ATTEMPT_PARAM,
           );
+          const relayStart = readOAuthRelayStartRequest(event);
+          if (relayStart.requested && !relayStart.endpoints) {
+            setResponseStatus(event, 400);
+            return { error: "This deployment has no OAuth relay." };
+          }
+          const relayEndpoints = relayStart.requested
+            ? relayStart.endpoints
+            : null;
           const ownerContext = await resolveBuilderOwnerContext(
             event,
             "connect",
@@ -5038,10 +5052,15 @@ export function createCoreRoutesPlugin(
           }
 
           const state = createBuilderConnectState();
-          const callbackUrl = resolveBuilderConnectCallbackUrl(event, state);
+          // The relay keys its stored result by the OAuth state parameter, so
+          // its redirect URI carries no state of its own.
+          const callbackUrl =
+            relayEndpoints?.callbackUrl ??
+            resolveBuilderConnectCallbackUrl(event, state);
           if (
             !callbackUrl ||
-            !isBuilderConnectCallbackUrlAllowed(callbackUrl, event)
+            (!relayEndpoints &&
+              !isBuilderConnectCallbackUrlAllowed(callbackUrl, event))
           ) {
             const msg =
               "This deployment cannot start Builder OAuth from the current origin.";
@@ -5107,21 +5126,25 @@ export function createCoreRoutesPlugin(
               ...(connectAttemptId ? { attemptId: connectAttemptId } : {}),
             });
             await purgeExpiredBuilderConnectPendingStates().catch(() => 0); // coercion-ok: connect already persisted the new pending row; purge of abandoned rows must not fail OAuth start
-            setCookie(
-              event,
-              BUILDER_CONNECT_STATE_COOKIE,
-              appendBuilderConnectStateCookie(
-                getCookie(event, BUILDER_CONNECT_STATE_COOKIE),
-                state,
-              ),
-              {
-                httpOnly: true,
-                secure: callbackUrl.startsWith("https://"),
-                sameSite: "lax",
-                path: "/",
-                maxAge: Math.ceil(BUILDER_CONNECT_PENDING_TTL_MS / 1_000),
-              },
-            );
+            // The cookie recovers a state Builder drops from a GET callback;
+            // a relay redeem always carries its state in the POST body.
+            if (!relayEndpoints) {
+              setCookie(
+                event,
+                BUILDER_CONNECT_STATE_COOKIE,
+                appendBuilderConnectStateCookie(
+                  getCookie(event, BUILDER_CONNECT_STATE_COOKIE),
+                  state,
+                ),
+                {
+                  httpOnly: true,
+                  secure: callbackUrl.startsWith("https://"),
+                  sameSite: "lax",
+                  path: "/",
+                  maxAge: Math.ceil(BUILDER_CONNECT_PENDING_TTL_MS / 1_000),
+                },
+              );
+            }
           } catch (err) {
             await trackBuilderLifecycle(
               event,
@@ -5169,8 +5192,13 @@ export function createCoreRoutesPlugin(
               stage: "connect",
               connect_token_owner_matches_context:
                 !connectTokenOwner || connectTokenOwner === ownerEmail,
+              ...(relayEndpoints ? { oauth_relay: true } : {}),
             },
           );
+          if (relayEndpoints) {
+            setResponseHeader(event, "Cache-Control", "no-store");
+            return { authorizationUrl, state };
+          }
           return redirectToBuilderAuthorization(event, authorizationUrl);
         }),
       );
@@ -5441,9 +5469,31 @@ export function createCoreRoutesPlugin(
       getH3App(nitroApp).use(
         `${P}/builder/callback`,
         defineEventHandler(async (event: H3Event) => {
-          if (getMethod(event) !== "GET") {
+          const method = getMethod(event);
+          if (method !== "GET" && method !== "POST") {
             setResponseStatus(event, 405);
             return { error: "Method not allowed" };
+          }
+          // POST is the OAuth relay redeem: a framed app hands over the result
+          // the relay collected. It runs every check the GET callback runs.
+          const relayRedeem = method === "POST";
+          const relayEndpoints = relayRedeem ? getOAuthRelayEndpoints() : null;
+          if (relayRedeem) {
+            if (!relayEndpoints) {
+              setResponseStatus(event, 404);
+              return { error: "This deployment has no OAuth relay." };
+            }
+            if (!isSameOriginOAuthRelayRedeem(event)) {
+              setResponseStatus(event, 403);
+              return { error: "Cross-origin request rejected" };
+            }
+          }
+          const relayBody = relayRedeem
+            ? await readOAuthRelayRedeemBody(event)
+            : null;
+          if (relayRedeem && !relayBody) {
+            setResponseStatus(event, 400);
+            return { error: "Invalid OAuth relay result." };
           }
           // Builder's provider contract puts credentials on this first-hop
           // URL. Keep the response out of caches and suppress referrer
@@ -5457,9 +5507,9 @@ export function createCoreRoutesPlugin(
           const requestConnectAttemptId = requestUrl.searchParams.get(
             BUILDER_CONNECT_ATTEMPT_PARAM,
           );
-          const relayStateRaw = requestUrl.searchParams.get(
-            BUILDER_RELAY_STATE_PARAM,
-          );
+          const relayStateRaw = relayRedeem
+            ? null
+            : requestUrl.searchParams.get(BUILDER_RELAY_STATE_PARAM);
           if (relayStateRaw) {
             let relayPayload: BuilderPreviewRelayState | null = null;
             try {
@@ -5588,8 +5638,11 @@ export function createCoreRoutesPlugin(
           // Builder sometimes drops the top-level OAuth state. Recover it
           // from the host-only cookie set by /builder/connect; the pending row
           // and authenticated session still bind it to this account.
-          const queryState = requestUrl.searchParams.get("state");
-          const rawStateCookie = getCookie(event, BUILDER_CONNECT_STATE_COOKIE);
+          const queryState =
+            relayBody?.state ?? requestUrl.searchParams.get("state");
+          const rawStateCookie = relayRedeem
+            ? undefined
+            : getCookie(event, BUILDER_CONNECT_STATE_COOKIE);
           const cookieStates = parseBuilderConnectStateCookie(rawStateCookie);
           // A consumed, expired, or already-failed state must not make a
           // recoverable callback look ambiguous. A null selection means the
@@ -5610,6 +5663,7 @@ export function createCoreRoutesPlugin(
           // state in the cookie, or the next restart resolves against two
           // states and fails for a reason the user cannot clear.
           const dropConnectStateCookie = (finishedState: string) => {
+            if (relayRedeem) return;
             const cookie = getCookie(event, BUILDER_CONNECT_STATE_COOKIE);
             if (!cookie) return;
             const remaining = removeBuilderConnectStateCookie(
@@ -5667,6 +5721,10 @@ export function createCoreRoutesPlugin(
                 },
               );
             }
+            if (relayRedeem) {
+              setResponseStatus(event, status);
+              return { error: message };
+            }
             return sendBuilderPopupErrorPage(event, status, message, {
               parentOrigin,
               ...(callbackAttemptId ? { attemptId: callbackAttemptId } : {}),
@@ -5720,18 +5778,24 @@ export function createCoreRoutesPlugin(
             typeof pending.redirectUri === "string"
               ? pending.redirectUri
               : null;
-          const storedCallbackOrigin = redirectUri
-            ? getBuilderConnectCallbackOriginFromUrl(redirectUri)
-            : null;
+          const storedCallbackOrigin =
+            redirectUri && !relayRedeem
+              ? getBuilderConnectCallbackOriginFromUrl(redirectUri)
+              : null;
           if (storedCallbackOrigin) {
             callbackOriginOverride = storedCallbackOrigin;
             parentOrigin = storedCallbackOrigin;
           }
-          const expectedRedirectUri = resolveBuilderConnectCallbackUrl(
-            event,
-            state,
-            callbackOriginOverride,
-          );
+          // A relay flow was started with the relay callback as its redirect
+          // URI; only the relay redeem may finish it, and the token exchange
+          // must send that same URI.
+          const expectedRedirectUri = relayEndpoints
+            ? relayEndpoints.callbackUrl
+            : resolveBuilderConnectCallbackUrl(
+                event,
+                state,
+                callbackOriginOverride,
+              );
 
           if (
             !ownerEmail ||
@@ -5741,11 +5805,12 @@ export function createCoreRoutesPlugin(
             !redirectUri ||
             !expectedRedirectUri ||
             redirectUri !== expectedRedirectUri ||
-            !isBuilderConnectCallbackUrlAllowed(
-              redirectUri,
-              event,
-              callbackOriginOverride,
-            )
+            (!relayRedeem &&
+              !isBuilderConnectCallbackUrlAllowed(
+                redirectUri,
+                event,
+                callbackOriginOverride,
+              ))
           ) {
             if (Date.now() >= expiresAt) {
               await deleteSetting(`builder-connect-pending:${state}`).catch(
@@ -5761,9 +5826,22 @@ export function createCoreRoutesPlugin(
             );
           }
 
-          const denied = requestUrl.searchParams.get("error");
-          const code = requestUrl.searchParams.get("code");
-          const iss = requestUrl.searchParams.get("iss") ?? undefined;
+          const denied = relayBody
+            ? "error" in relayBody
+              ? relayBody.error
+              : null
+            : requestUrl.searchParams.get("error");
+          const code = relayBody
+            ? "code" in relayBody
+              ? relayBody.code
+              : null
+            : requestUrl.searchParams.get("code");
+          const iss =
+            (relayBody
+              ? "code" in relayBody
+                ? relayBody.iss
+                : undefined
+              : requestUrl.searchParams.get("iss")) ?? undefined;
           if (denied || !code) {
             return fail(
               400,
@@ -5925,6 +6003,7 @@ export function createCoreRoutesPlugin(
             scope: credentialScope,
             attribution: routeAuditAttribution(event),
           });
+          if (relayRedeem) return { ok: true };
           setResponseHeader(event, "Content-Type", "text/html; charset=utf-8");
           return createBuilderBrowserCallbackPage(
             `${parentOrigin}${getAppBasePath() || "/"}`,

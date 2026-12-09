@@ -2130,6 +2130,7 @@ function getAppOriginClientConfigScript() {
     env.WORKSPACE_OAUTH_ORIGIN,
     env.VITE_WORKSPACE_OAUTH_ORIGIN,
   );
+  const oauthRelayUrl = firstNonEmpty(env.AGENT_NATIVE_OAUTH_RELAY_URL);
   const workspaceRuntime = [
     env.AGENT_NATIVE_WORKSPACE,
     env.VITE_AGENT_NATIVE_WORKSPACE,
@@ -2213,6 +2214,7 @@ function getAppOriginClientConfigScript() {
     ...(appUrl ? { appUrl } : {}),
     ...(workspaceGatewayUrl ? { workspaceGatewayUrl } : {}),
     ...(workspaceOAuthOrigin ? { workspaceOAuthOrigin } : {}),
+    ...(oauthRelayUrl ? { oauthRelayUrl } : {}),
     ...(workspaceRuntime ? { workspaceRuntime: true } : {}),
     ...(workspaceAppMountConfig?.paths
       ? { workspaceAppMountPaths: workspaceAppMountConfig.paths }
