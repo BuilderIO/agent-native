@@ -5,6 +5,7 @@ const mocks = vi.hoisted(() => ({
   readSecret: vi.fn(),
   writeSecret: vi.fn(),
   execute: vi.fn(),
+  putSetting: vi.fn(),
 }));
 
 vi.mock("../db/store-registry.js", () => ({
@@ -27,13 +28,25 @@ vi.mock("../secrets/storage.js", () => ({
   writeAppSecret: mocks.writeSecret,
   deleteAppSecret: vi.fn(),
 }));
+vi.mock("../settings/store.js", () => ({ putSetting: mocks.putSetting }));
 vi.mock("./builder-browser.js", () => ({
-  BuilderAccountProvisioningError: class extends Error {},
+  BuilderAccountProvisioningError: class extends Error {
+    constructor(readonly code: string) {
+      super(code);
+    }
+  },
   provisionBuilderAccount: mocks.provision,
   removeBuilderSpaceMember: vi.fn(),
 }));
 
-import { fetchWithAnStudioKey } from "./an-studio-account.js";
+import {
+  AnStudioAccountError,
+  anStudioLinkPendingKey,
+  fetchWithAnStudioKey,
+  getAnStudioKey,
+  linkAnStudioKey,
+} from "./an-studio-account.js";
+import { BuilderAccountProvisioningError } from "./builder-browser.js";
 import { runWithRequestContext } from "./request-context.js";
 
 const owner = { email: "owner@example.com", orgId: "org1" };
@@ -125,5 +138,53 @@ describe("fetchWithAnStudioKey", () => {
     expect((await result).status).toBe(401);
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     expect(mocks.provision).not.toHaveBeenCalled();
+  });
+});
+
+describe("Studio link", () => {
+  beforeEach(() => {
+    mocks.execute.mockReset().mockImplementation(async ({ sql }) => ({
+      rows: sql.includes('FROM "user"')
+        ? [{ id: "an_owner", name: "Owner" }]
+        : [],
+    }));
+    mocks.readSecret.mockReset().mockResolvedValue(null);
+    mocks.putSetting.mockReset();
+    mocks.provision.mockReset();
+  });
+
+  it("marks an existing Builder account so the next connect links it", async () => {
+    mocks.provision.mockRejectedValue(
+      new (BuilderAccountProvisioningError as unknown as new (
+        code: string,
+      ) => Error)("account_exists"),
+    );
+    await expect(getAnStudioKey(owner)).rejects.toMatchObject({
+      code: "account_exists",
+    });
+    expect(mocks.putSetting).toHaveBeenCalledWith(
+      "an-studio-link:owner@example.com",
+      expect.anything(),
+    );
+  });
+
+  it.each([
+    ["email_mismatch", "wrong_builder_account"],
+    ["account_linked", "account_linked"],
+  ])("reports a %s link refusal as %s", async (builderCode, code) => {
+    mocks.provision.mockRejectedValue(
+      new (BuilderAccountProvisioningError as unknown as new (
+        code: string,
+      ) => Error)(builderCode),
+    );
+    const error = await linkAnStudioKey(owner, "fake-token").catch((e) => e);
+    expect(error).toBeInstanceOf(AnStudioAccountError);
+    expect(error.code).toBe(code);
+    expect(mocks.provision).toHaveBeenCalledWith(
+      expect.objectContaining({
+        email: "owner@example.com",
+        studio: expect.objectContaining({ builderAccessToken: "fake-token" }),
+      }),
+    );
   });
 });

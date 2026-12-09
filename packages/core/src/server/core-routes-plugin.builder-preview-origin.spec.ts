@@ -16,6 +16,17 @@ const mocks = vi.hoisted(() => ({
   saveOAuth: vi.fn(),
   track: vi.fn(),
   recordAudit: vi.fn(),
+  linkAnStudio: vi.fn(),
+}));
+
+vi.mock("./an-studio-account.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./an-studio-account.js")>()),
+  linkAnStudioKey: mocks.linkAnStudio,
+}));
+
+vi.mock("./an-studio-service-account.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./an-studio-service-account.js")>()),
+  isAnStudioFlagEnabled: vi.fn(async () => true),
 }));
 
 vi.mock("../deploy/route-discovery.js", async (importOriginal) => ({
@@ -100,6 +111,11 @@ vi.mock("../audit/org-admin.js", async (importOriginal) => ({
   recordOrgAdminAuditEvent: mocks.recordAudit,
 }));
 
+import {
+  AnStudioAccountError,
+  anStudioLinkPendingKey,
+} from "./an-studio-account.js";
+import { BUILDER_CONNECT_ATTEMPT_PARAM } from "./builder-browser.js";
 import { createCoreRoutesPlugin } from "./core-routes-plugin.js";
 
 const OWNER = "owner@example.com";
@@ -205,6 +221,7 @@ beforeEach(() => {
   mocks.saveOAuth.mockReset().mockResolvedValue("user");
   mocks.track.mockReset().mockResolvedValue(undefined);
   mocks.recordAudit.mockReset().mockResolvedValue(undefined);
+  mocks.linkAnStudio.mockReset().mockResolvedValue(undefined);
 
   vi.stubEnv("NODE_ENV", "production");
   vi.stubEnv("AWS_LAMBDA_FUNCTION_NAME", "builder-preview-origin-test");
@@ -325,5 +342,82 @@ describe("Builder preview-origin routes", () => {
     expect(connect.headers.get("cross-origin-opener-policy")).toBe(
       "unsafe-none",
     );
+  });
+});
+
+describe("Builder connect Studio link", () => {
+  const ATTEMPT = "attempt-1";
+  const headers = { host: "127.0.0.1:8080", "sec-fetch-site": "cross-site" };
+
+  async function connectAndCallback() {
+    const nitroApp = createNitroApp();
+    await createCoreRoutesPlugin()(nitroApp);
+    mocks.settings.set(anStudioLinkPendingKey(OWNER), { at: 1 });
+    mocks.exchangeOAuth.mockResolvedValue({
+      tokens: { access_token: "fake-builder-token" },
+    });
+    const status = await dispatch(nitroApp, LOOPBACK_ORIGIN + STATUS_PATH, {
+      host: "127.0.0.1:8080",
+      origin: PREVIEW_ORIGIN,
+      "sec-fetch-site": "same-origin",
+      "x-agent-native-preview-origin": PREVIEW_ORIGIN,
+    });
+    const connectUrl = new URL(getStatusConnectUrl(status.body));
+    connectUrl.searchParams.set(BUILDER_CONNECT_ATTEMPT_PARAM, ATTEMPT);
+    const connect = await dispatch(
+      nitroApp,
+      LOOPBACK_ORIGIN + connectUrl.pathname + connectUrl.search,
+      headers,
+    );
+    const state = new URL(
+      connect.headers.get("location") ?? "",
+    ).searchParams.get("state");
+    expect(mocks.settings.get(`builder-connect-pending:${state}`)).toEqual(
+      expect.objectContaining({
+        purpose: "an-studio-link",
+        attemptId: ATTEMPT,
+      }),
+    );
+    const callback = await dispatch(
+      nitroApp,
+      `${LOOPBACK_ORIGIN}${CALLBACK_PATH}?state=${encodeURIComponent(state ?? "")}&code=authorization-code`,
+      headers,
+    );
+    return { nitroApp, callback };
+  }
+
+  it("links the Builder token into Studio instead of saving OAuth credentials", async () => {
+    const { nitroApp, callback } = await connectAndCallback();
+
+    expect(callback.status).toBe(200);
+    expect(mocks.linkAnStudio).toHaveBeenCalledWith(
+      { email: OWNER, orgId: "org-example" },
+      "fake-builder-token",
+    );
+    expect(mocks.saveOAuth).not.toHaveBeenCalled();
+    expect(mocks.settings.has(anStudioLinkPendingKey(OWNER))).toBe(false);
+
+    const status = await dispatch(
+      nitroApp,
+      `${LOOPBACK_ORIGIN}${STATUS_PATH}?${BUILDER_CONNECT_ATTEMPT_PARAM}=${ATTEMPT}`,
+      {
+        host: "127.0.0.1:8080",
+        origin: PREVIEW_ORIGIN,
+        "sec-fetch-site": "same-origin",
+      },
+    );
+    expect(status.body).toEqual(
+      expect.objectContaining({ anStudioLinked: true }),
+    );
+  });
+
+  it("answers a refused link with the Studio error instead of connecting", async () => {
+    mocks.linkAnStudio.mockRejectedValue(
+      new AnStudioAccountError("wrong_builder_account", "Wrong account"),
+    );
+    const { callback } = await connectAndCallback();
+
+    expect(callback.status).toBe(403);
+    expect(mocks.saveOAuth).not.toHaveBeenCalled();
   });
 });
