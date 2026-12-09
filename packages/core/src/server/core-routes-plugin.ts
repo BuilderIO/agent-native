@@ -214,6 +214,7 @@ import {
   BUILDER_CONNECT_PARAM,
   BUILDER_CONNECT_MODE_PARAM,
   BUILDER_AGENT_NATIVE_PROVISION_MODE,
+  BUILDER_BRANCH_PROJECT_ID_SECRET_KEYS,
   BUILDER_CONNECT_ATTEMPT_PARAM,
   BUILDER_CONNECT_STATE_COOKIE,
   BUILDER_ENV_KEYS,
@@ -261,6 +262,7 @@ import {
   type BuilderRelayCredentials,
   type BuilderPreviewRelayState,
 } from "./builder-browser.js";
+import { BUILDER_CREDENTIAL_KEYS } from "./builder-credential-keys.js";
 import { createBuilderDesktopMessagesHandler } from "./builder-desktop-messages-route.js";
 import {
   BUILDER_OAUTH_SCOPE,
@@ -4489,6 +4491,11 @@ export function createCoreRoutesPlugin(
             const connectAttemptId = requestUrl.searchParams.get(
               BUILDER_CONNECT_ATTEMPT_PARAM,
             );
+            await prefetchSecrets([
+              ...BUILDER_BRANCH_PROJECT_ID_SECRET_KEYS,
+              ...BUILDER_STATUS_LEGACY_CREDENTIAL_KEYS,
+              ...BUILDER_CREDENTIAL_KEYS,
+            ]);
             const projectId = await resolveBuilderBranchProjectId();
             const requestStatus = {
               ...envStatus,
