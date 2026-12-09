@@ -3398,6 +3398,7 @@ export default {
       starting: "アプリを起動しています…",
       building: "アプリをビルドしています…",
       buildFailed: "アプリをビルドできませんでした",
+      firstPromptChat: "アプリが起動しました。Builder にビルドさせてください。",
       retry: "再試行",
     },
     menu: {

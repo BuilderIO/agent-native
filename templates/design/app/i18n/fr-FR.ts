@@ -3465,6 +3465,7 @@ export default {
       starting: "Démarrage de votre app…",
       building: "Création de votre app…",
       buildFailed: "Impossible de créer votre app",
+      firstPromptChat: "L’app est lancée. Demande à Builder de la construire.",
       retry: "Réessayer",
     },
     menu: {

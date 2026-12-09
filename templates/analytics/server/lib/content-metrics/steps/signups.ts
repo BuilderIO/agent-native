@@ -137,10 +137,14 @@ export function buildSignupsQuery(
   const readRows = config.blogPageviewsTable
     ? `
   UNION ALL
-  SELECT 'read', handle, day, NULL, COUNT(DISTINCT user_id), COUNT(DISTINCT IF(from_source, user_id, NULL)), NULL, NULL
-  FROM read_before GROUP BY handle, day
+  SELECT 'read', handle, NULL, NULL, NULL, NULL, NULL, STRING_AGG(FORMAT('%s %d %d', day, signups, source_signups), ',')
+  FROM (
+    SELECT handle, day, COUNT(DISTINCT user_id) AS signups, COUNT(DISTINCT IF(from_source, user_id, NULL)) AS source_signups
+    FROM read_before GROUP BY handle, day
+  )
+  GROUP BY handle
   UNION ALL
-  SELECT 'read_any', NULL, day, NULL, COUNT(DISTINCT user_id), COUNT(DISTINCT IF(from_source, user_id, NULL)), NULL, NULL
+  SELECT 'read_any', NULL, day, COUNT(DISTINCT user_id), COUNT(DISTINCT IF(from_source, user_id, NULL)), NULL, NULL, NULL
   FROM read_before GROUP BY day`
     : "";
   const sql = `WITH signups AS (
@@ -195,13 +199,15 @@ export function buildSignupsQuery(
   SELECT (SELECT FORMAT_DATE('%F', MAX(day)) FROM visits) AS data_through,
     (SELECT FORMAT_DATE('%F', MAX(DATE(signup_at))) FROM signups WHERE signup_at < ${endExclusive}) AS signups_through${readsThrough}
 ), results AS (
-  SELECT 'article' AS kind, v.handle, v.day, v.new_visitors, COALESCE(c.signups, 0) AS signups,
-    COALESCE(c.source_signups, 0) AS source_signups, CAST(NULL AS STRING) AS app, CAST(NULL AS INT64) AS no_visitor
+  SELECT 'article' AS kind, v.handle, CAST(NULL AS STRING) AS day, CAST(NULL AS INT64) AS signups,
+    CAST(NULL AS INT64) AS source_signups, CAST(NULL AS STRING) AS app, CAST(NULL AS INT64) AS no_visitor,
+    STRING_AGG(FORMAT('%s %d %d %d', v.day, v.new_visitors, COALESCE(c.signups, 0), COALESCE(c.source_signups, 0)), ',') AS days
   FROM visitors v LEFT JOIN counts c ON c.handle = v.handle AND c.day = v.day
+  GROUP BY v.handle
   UNION ALL
-  SELECT 'app', NULL, day, NULL, signups, NULL, app, no_visitor FROM apps${readRows}
+  SELECT 'app', NULL, day, signups, NULL, app, no_visitor, NULL FROM apps${readRows}
 )
-SELECT f.*, r.kind, r.handle, r.day, r.new_visitors, r.signups, r.source_signups, r.app, r.no_visitor
+SELECT f.*, r.kind, r.handle, r.day, r.signups, r.source_signups, r.app, r.no_visitor, r.days
 FROM fresh f LEFT JOIN results r ON TRUE`;
   // raw-sql-ok: BigQuery SQL built only from regex-checked table names, source and ISO dates, never sent to the app database.
   return { sql, startDate, endDate, signupsFrom, countsFrom };
@@ -240,6 +246,34 @@ function allArticlesItem(): ContentItemInput {
     publishedAt: null,
     metadata: {},
   };
+}
+
+const ARTICLE_DAY = /^(\d{4}-\d{2}-\d{2}) (\d+) (\d+) (\d+)$/;
+const READ_DAY = /^(\d{4}-\d{2}-\d{2}) (\d+) (\d+)$/;
+
+function unpackDays(
+  row: Record<string, unknown>,
+): Array<Record<string, unknown>> {
+  if (typeof row.days !== "string") return [row];
+  const article = row.kind === "article";
+  return row.days.split(",").map((entry) => {
+    const match = (article ? ARTICLE_DAY : READ_DAY).exec(entry);
+    if (!match) {
+      throw new Error(
+        `The signups join returned an unreadable day "${entry}" for ${String(row.handle)}; nothing was written.`,
+      );
+    }
+    const [, day, first, second, third] = match;
+    return article
+      ? {
+          ...row,
+          day,
+          new_visitors: Number(first),
+          signups: Number(second),
+          source_signups: Number(third),
+        }
+      : { ...row, day, signups: Number(first), source_signups: Number(second) };
+  });
 }
 
 export function articleHandle(url: string | null): string | null {
@@ -312,9 +346,10 @@ export const signupsStep: ContentStep = {
         throw error;
       }
       bytesProcessed = result.cached ? 0 : (result.bytesProcessed ?? null);
-      if (result.truncated || result.rows.length >= MAX_ROWS) {
+      const rows = result.rows.flatMap(unpackDays);
+      if (result.truncated || rows.length >= MAX_ROWS) {
         throw new Error(
-          `The signups join returned ${result.rows.length} rows, more than this step reads; nothing was written.`,
+          `The signups join returned ${rows.length} rows, more than this step reads; nothing was written.`,
         );
       }
 
@@ -336,7 +371,7 @@ export const signupsStep: ContentStep = {
       let dataThrough: string | null = null;
       let signupsThrough: string | null = null;
       let readsThrough: string | null = null;
-      for (const row of result.rows) {
+      for (const row of rows) {
         dataThrough = text(row.data_through) ?? dataThrough;
         signupsThrough = text(row.signups_through) ?? signupsThrough;
         readsThrough = text(row.reads_through) ?? readsThrough;

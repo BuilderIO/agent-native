@@ -182,6 +182,7 @@ export function createServer(
             phase: "runtime",
             appName: getAppConfig().app.name,
             missingDeploySettings: getMissingDeploySettings(),
+            includeSecretStrength: false,
           }),
         };
       }),

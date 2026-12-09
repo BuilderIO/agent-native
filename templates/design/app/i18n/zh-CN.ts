@@ -3267,6 +3267,7 @@ export default {
       starting: "正在启动你的应用…",
       building: "正在构建你的应用…",
       buildFailed: "无法构建你的应用",
+      firstPromptChat: "应用已启动。让 Builder 开始构建。",
       retry: "重试",
     },
     menu: {

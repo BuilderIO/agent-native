@@ -142,17 +142,11 @@ async function laidOutSize(app: App, nodeId: string) {
 
 async function draw(app: App, tool: "Rectangle" | "Frame", box: Box) {
   await selectTool(app.page, tool);
-  // oracle-change: shapes are armed from the Frame menu, so a drawn shape highlights the Frame options chevron instead of a button of its own
+  // oracle-change: an armed shape takes over the Frame group's main button again.
   const toolbar = app.page.locator("[data-design-bottom-toolbar]");
-  if (tool === "Frame") {
-    await expect(
-      toolbar.getByRole("button", { name: "Frame", exact: true }),
-    ).toHaveAttribute("aria-pressed", "true");
-  } else {
-    await expect(
-      toolbar.getByRole("button", { name: "Frame options", exact: true }),
-    ).toHaveAttribute("data-pressed", "");
-  }
+  await expect(
+    toolbar.getByRole("button", { name: tool, exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   const start = await app.pagePoint(box.left, box.top);
   const end = await app.pagePoint(box.left + box.width, box.top + box.height);
   await app.page.mouse.move(start.x, start.y);

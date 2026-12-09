@@ -3349,6 +3349,7 @@ export default {
       starting: "आपका ऐप शुरू हो रहा है…",
       building: "आपका ऐप बनाया जा रहा है…",
       buildFailed: "आपका ऐप नहीं बन सका",
+      firstPromptChat: "ऐप चालू है। Builder से इसे बनवाएं।",
       retry: "फिर से कोशिश करें",
     },
     menu: {

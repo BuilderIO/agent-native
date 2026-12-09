@@ -1,5 +1,28 @@
 # @agent-native/toolkit
 
+## 0.240.2
+
+### Patch Changes
+
+- 8381a40: A freshly created chat app passes typecheck again, the chat panel retries a failed model list before showing "Couldn't load models", and fresh installs no longer print a Vite warning about `style-to-js` on first start. The chat page now shows "Couldn't load models" with a retry instead of "Connect agent" when the model list can't be read, and a Builder.io connection made through the pop-up counts as connected. `/_agent-native/builder/status` reads each secret scope once instead of once per key, which cuts its database round trips from 36 to 16. The runtime config notice shows only in dev or to signed-in users, and the public `/ping` probe no longer reports weak secrets. With a custom `getSession`, the built-in login route returns 501 instead of a success that signs no one in. `create` run from npm now says to run `corepack enable` before `pnpm install`.
+- Release all public npm packages with a patch version bump.
+- b306e46: Use the monochrome Agent-Native mark in shared branding and application sidebars.
+- Updated dependencies
+  - @agent-native/agentkit@0.240.2
+  - @agent-native/design-system@0.240.2
+
+## 0.240.1
+
+### Patch Changes
+
+- 26dabb9: Link an existing Builder account into an Agent-Native Studio space on the next Builder connect instead of saving OAuth credentials.
+- 3c67906: Keep a Builder connect waiting for a pending Studio link instead of finishing on an older Builder connection.
+- 34a6dc7: Sync inline webview themes via `?colorScheme=dark|light` on frame 0 and same-window `agent-native-theme-update` messages without overwriting the user's saved theme preference.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.240.1
+  - @agent-native/design-system@0.240.1
+
 ## 0.240.0
 
 ### Minor Changes
@@ -2073,21 +2096,5 @@
 - Release all public npm packages with a patch version bump.
 - dcc9f89: Remove the separate AI editing pill so the agent presence circle carries the status tooltip.
 - 5b7a8ea: Replace flashing skeleton pulses with a smooth whole-surface loading shine.
-
-## 0.17.6
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.17.5
-
-### Patch Changes
-
-- ac1ecfc: Keep slash-prefixed prompts when no command handler is available.
-- Release all public npm packages with a patch version bump.
-- 5a12f71: Use opaque white and soft-gray checkerboards for transparency.
-- d2b314b: Keep uploaded files and pasted text visible in chat history without importing new-deck references.
-- 5c96078: Use soft-gray checkerboards for transparency in shared visual color controls.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

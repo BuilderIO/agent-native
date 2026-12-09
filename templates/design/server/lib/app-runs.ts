@@ -8,6 +8,7 @@ import { assertAccess } from "@agent-native/core/sharing";
 import { and, desc, eq } from "drizzle-orm";
 import { nanoid } from "nanoid";
 
+import { readFusionApp, writeFusionApp } from "../../shared/full-app.js";
 import { getDb, schema } from "../db/index.js";
 import {
   assertWithinCreditLimits,
@@ -15,6 +16,7 @@ import {
   type LimitOwner,
 } from "./an-studio-limits.js";
 import { isAnStudioEnabled } from "./an-studio.js";
+import { mutateDesignData } from "./design-data-mutation.js";
 import { withOwnerBuilderAccess } from "./owner-access.js";
 
 export type AppRunKind = "prompt" | "build" | "interact-chat" | "reject";
@@ -110,6 +112,36 @@ export async function runFusionAgent(
     buildBatchId?: string;
     undoesRunId?: string;
   },
+  args: SendArgs,
+): Promise<SendFusionMessageResult> {
+  const result = await sendWithRunLog(run, args);
+  if (result.completed) await markRunFinished(run.designId);
+  return result;
+}
+
+async function markRunFinished(designId: string): Promise<void> {
+  const at = new Date().toISOString();
+  try {
+    await mutateDesignData({
+      designId,
+      mutate: (current) => {
+        const app = readFusionApp(current);
+        return app
+          ? writeFusionApp(current, { ...app, lastRunFinishedAt: at })
+          : current;
+      },
+      isApplied: (current) => {
+        const app = readFusionApp(current);
+        return !app || (app.lastRunFinishedAt ?? "") >= at;
+      },
+    });
+  } catch (error) {
+    console.error("[design:app-runs] could not mark the run finished", error);
+  }
+}
+
+async function sendWithRunLog(
+  run: Parameters<typeof runFusionAgent>[0],
   args: SendArgs,
 ): Promise<SendFusionMessageResult> {
   if (!(await isAnStudioEnabled(run.designId)))

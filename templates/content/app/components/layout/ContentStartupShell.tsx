@@ -84,7 +84,7 @@ export function ContentStartupShell({
               EXPANDED_ONLY,
             )}
           >
-            <AgentNativeIcon className="h-3.5 w-6 shrink-0 text-primary" />
+            <AgentNativeIcon className="h-3.5 w-6 shrink-0 text-foreground" />
             <span className="truncate text-sm font-semibold text-primary">
               Content
             </span>
@@ -96,7 +96,7 @@ export function ContentStartupShell({
             )}
           >
             <div className="flex size-8 items-center justify-center">
-              <AgentNativeIcon className="h-3.5 w-6 shrink-0 text-primary" />
+              <AgentNativeIcon className="h-3.5 w-6 shrink-0 text-foreground" />
             </div>
           </div>
           <div

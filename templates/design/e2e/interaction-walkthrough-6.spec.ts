@@ -61,16 +61,10 @@ async function useTool(page: Page, name: ToolbarTool) {
   const frameGroup = page.locator(
     '[data-design-bottom-toolbar] [data-design-toolbar-group="frame"]',
   );
-  // oracle-change: Frame arms the group's main button; a shape armed from the Frame menu marks the group's options button
-  if (name === "Frame" || name === "Page") {
-    await expect(
-      frameGroup.getByRole("button", { name: "Frame", exact: true }),
-    ).toHaveAttribute("aria-pressed", "true");
-  } else {
-    await expect(
-      frameGroup.locator("[data-toolbar-disclosure]"),
-    ).toHaveAttribute("data-pressed", "");
-  }
+  // oracle-change: the Frame group's main button takes the armed tool's name, shapes and Page included.
+  await expect(
+    frameGroup.getByRole("button", { name, exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
 }
 
 /** Page pixels are whole numbers; this returns the design point the pointer really reaches. */

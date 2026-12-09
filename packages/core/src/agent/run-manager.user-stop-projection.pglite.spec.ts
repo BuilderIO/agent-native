@@ -88,7 +88,7 @@ const { buildAssistantTurnFromRunJournal } =
   await import("./run-thread-projector.js");
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await ensureRunTables();
   await pglite.exec(
     "CREATE TABLE stop_projection_saves (run_id TEXT PRIMARY KEY, reply TEXT)",

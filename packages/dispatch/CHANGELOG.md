@@ -1,5 +1,31 @@
 # @agent-native/dispatch
 
+## 0.43.13
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [8381a40]
+- Updated dependencies
+- Updated dependencies [b306e46]
+  - @agent-native/toolkit@0.240.2
+  - @agent-native/agentkit@0.240.2
+  - @agent-native/design-system@0.240.2
+
+## 0.43.12
+
+### Patch Changes
+
+- 2851d06: Open workspace apps at their own address from `/apps/<id>` in a normal browser tab instead of embedding them inside Dispatch.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [26dabb9]
+- Updated dependencies [3c67906]
+- Updated dependencies [34a6dc7]
+- Updated dependencies
+  - @agent-native/toolkit@0.240.1
+  - @agent-native/agentkit@0.240.1
+  - @agent-native/design-system@0.240.1
+
 ## 0.43.11
 
 ### Patch Changes
@@ -1901,29 +1927,5 @@
 - Updated dependencies [163dd55]
 - Updated dependencies [5b7a8ea]
   - @agent-native/toolkit@0.18.0
-
-## 0.31.28
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.17.6
-
-## 0.31.27
-
-### Patch Changes
-
-- 4ef1d8c: Route one-pager integration requests to Content or inline responses instead of Plan.
-- Release all public npm packages with a patch version bump.
-- 3e18636: Fix transactional email previews to render the canonical Agent-Native logo.
-- 4776e61: Reduce CI lint warnings with safer type narrowing, callback binding, and explicit async intent.
-- dd834e7: Prevent vault actions and the Dispatch UI from exposing stored secret values.
-- Updated dependencies [ac1ecfc]
-- Updated dependencies
-- Updated dependencies [5a12f71]
-- Updated dependencies [d2b314b]
-- Updated dependencies [5c96078]
-  - @agent-native/toolkit@0.17.5
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

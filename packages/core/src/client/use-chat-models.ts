@@ -43,6 +43,11 @@ export interface UseChatModelsResult {
   selectedEngine: string;
   selectedEffort: ReasoningEffort;
   isLoading: boolean;
+  /**
+   * The catalog could not be read, retries included. An empty
+   * `availableModels` then means unreadable, not that nothing is connected.
+   */
+  isError: boolean;
   selectionReady: boolean;
   unavailableSelection: PersistedModelSelection | null;
   onModelChange: (model: string, engine: string) => void;
@@ -302,6 +307,7 @@ export function useChatModels({
     [],
   );
   const [isLoading, setIsLoading] = useState(enabled);
+  const [isError, setIsError] = useState(false);
   const [unavailableSelection, setUnavailableSelection] =
     useState<PersistedModelSelection | null>(null);
   const unavailableSelectionRef = useRef<{
@@ -421,11 +427,14 @@ export function useChatModels({
       retryTimerRef.current = null;
     }
     setIsLoading(true);
+    setIsError(false);
 
     const isCurrentRefresh = () =>
       mountedRef.current && refreshGenerationRef.current === refreshGeneration;
-    const finish = () => {
-      if (isCurrentRefresh()) setIsLoading(false);
+    const finish = (failed = false) => {
+      if (!isCurrentRefresh()) return;
+      setIsLoading(false);
+      setIsError(failed);
     };
 
     function scheduleRetry(attempt: number): boolean {
@@ -450,7 +459,7 @@ export function useChatModels({
                 "[agent-chat] engine list unavailable; model picker is showing an unvalidated default",
               );
             }
-            finish();
+            finish(true);
             return;
           }
           const {
@@ -617,7 +626,7 @@ export function useChatModels({
         })
         .catch(() => {
           if (!isCurrentRefresh()) return;
-          if (!scheduleRetry(attempt)) finish();
+          if (!scheduleRetry(attempt)) finish(true);
         });
     }
 
@@ -644,6 +653,7 @@ export function useChatModels({
         retryTimerRef.current = null;
       }
       setIsLoading(false);
+      setIsError(false);
       return;
     }
     refreshEngines();
@@ -674,6 +684,7 @@ export function useChatModels({
     selectedEngine,
     selectedEffort,
     isLoading,
+    isError,
     selectionReady:
       !isLoading &&
       unavailableSelection === null &&

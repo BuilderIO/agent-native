@@ -205,7 +205,6 @@ async function requestStudioKey(
     const code =
       error instanceof BuilderAccountProvisioningError ? error.code : null;
     if (code === "account_exists") {
-      await putSetting(anStudioLinkPendingKey(email), { at: Date.now() });
       throw new AnStudioAccountError(
         "account_exists",
         "This email already has a Builder account. Connect Builder to continue.",
@@ -215,7 +214,7 @@ async function requestStudioKey(
     if (code === "invalid_builder_token" || code === "email_mismatch") {
       throw new AnStudioAccountError(
         "wrong_builder_account",
-        "Sign in with the Builder account for this email.",
+        `Sign in to Builder as ${email}.`,
         { cause: error },
       );
     }
@@ -326,6 +325,14 @@ async function provisionAnStudioKey(
       builderUserId: credentials.userId,
       spaceId: issuedSpaceId,
     };
+  }).catch(async (error: unknown) => {
+    if (
+      error instanceof AnStudioAccountError &&
+      error.code === "account_exists"
+    ) {
+      await putSetting(anStudioLinkPendingKey(email), { at: Date.now() });
+    }
+    throw error;
   });
 }
 

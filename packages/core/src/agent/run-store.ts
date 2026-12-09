@@ -1947,6 +1947,19 @@ function earlierTurnProjectionPendingSql(): string {
   )`;
 }
 
+/** Publish a reserved run only after the request has accepted its submission. */
+export async function publishPreparedBackgroundRun(
+  runId: string,
+): Promise<boolean> {
+  const { rowsAffected } = await getDbExec().execute({
+    sql: `UPDATE agent_runs
+          SET dispatch_mode = 'background', heartbeat_at = ?
+          WHERE id = ? AND status = 'running' AND dispatch_mode = 'background-preparing'`,
+    args: [Date.now(), runId],
+  });
+  return rowsAffected > 0;
+}
+
 export async function claimBackgroundRun(runId: string): Promise<boolean> {
   if (getScopedDbExec() === undefined) await ensureRunTables();
   const client = getDbExec();
@@ -2331,7 +2344,11 @@ export async function tryClaimRunSlot(
   options?: {
     turnId?: string;
     replayCompletedTurn?: boolean;
-    dispatchMode?: "foreground" | "foreground-self-chain" | "background";
+    dispatchMode?:
+      | "foreground"
+      | "foreground-self-chain"
+      | "background"
+      | "background-preparing";
     dispatchPayload?: string;
     continuationOrder?: number;
     turnInitiator?: AgentTurnInitiator;
@@ -3166,7 +3183,11 @@ async function attemptStaleRunRecovery(
       }
     | undefined;
   const dispatchMode = row?.dispatch_mode ?? "";
-  if (!row?.thread_id || !dispatchMode.startsWith("background")) {
+  if (
+    !row?.thread_id ||
+    !dispatchMode.startsWith("background") ||
+    dispatchMode === "background-preparing"
+  ) {
     return { outcome: "not_background" };
   }
   const payload = row.dispatch_payload;

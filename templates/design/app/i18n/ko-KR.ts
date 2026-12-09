@@ -3364,6 +3364,7 @@ export default {
       starting: "앱을 시작하는 중…",
       building: "앱을 빌드하는 중…",
       buildFailed: "앱을 빌드하지 못했습니다",
+      firstPromptChat: "앱이 실행되었습니다. Builder에게 빌드를 맡기세요.",
       retry: "다시 시도",
     },
     menu: {

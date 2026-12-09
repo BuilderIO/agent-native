@@ -47,24 +47,26 @@ const app = {
   updatedAt: "2026-01-01T00:00:00.000Z",
 };
 
+// oracle-change(templates/design/actions/sync-builder-app.spec.ts): sync no longer sends the first prompt; the claim-once behaviour is covered here
 describe("sendPendingFirstPrompt", () => {
   it("sends once across concurrent syncs and keeps a failed prompt to retry", async () => {
     mocks.data = writeFusionApp({}, app);
     mocks.run.mockResolvedValueOnce({ sent: true, error: "fetch failed" });
 
     const results = await Promise.all([
-      sendPendingFirstPrompt("d1", app),
-      sendPendingFirstPrompt("d1", app),
+      sendPendingFirstPrompt("d1", app, {}),
+      sendPendingFirstPrompt("d1", app, {}),
     ]);
     expect(mocks.run).toHaveBeenCalledTimes(1);
-    expect(results).toContain("fetch failed");
+    expect(results).toContainEqual({ sent: true, error: "fetch failed" });
+    expect(results).toContain(null);
     expect(readFusionApp(mocks.data)).toMatchObject({
       pendingPrompt: app.pendingPrompt,
       status: "error",
     });
 
     mocks.run.mockResolvedValueOnce({ sent: true });
-    expect(await sendPendingFirstPrompt("d1", app)).toBeNull();
+    expect(await sendPendingFirstPrompt("d1", app, {})).toEqual({ sent: true });
     expect(mocks.run).toHaveBeenCalledTimes(2);
     expect(readFusionApp(mocks.data)?.pendingPrompt).toBeUndefined();
   });

@@ -2,8 +2,8 @@
 // oracle-change: the toolbar follows the Figma shell: Shapes lists Rectangle, Ellipse, Line, Arrow; the switch reads Interact | Design; Comment is named Comment
 // @vitest-environment happy-dom
 
-import { FrameIcon } from "@radix-ui/react-icons";
-import type { ComponentProps, ReactNode } from "react";
+import { CircleIcon, FrameIcon } from "@radix-ui/react-icons";
+import type { ComponentProps, ReactElement, ReactNode } from "react";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -157,7 +157,6 @@ vi.mock("@/components/design/editor/toolbar-controls", async () => {
       onPrimary,
       primaryShortcut,
       description,
-      variantActive,
     }: {
       groupId: string;
       active: boolean;
@@ -177,13 +176,8 @@ vi.mock("@/components/design/editor/toolbar-controls", async () => {
       onPrimary: () => void;
       primaryShortcut?: string;
       description?: string;
-      variantActive?: boolean;
     }) => (
-      <div
-        data-group={groupId}
-        data-options-label={optionsLabel}
-        data-variant-active={variantActive}
-      >
+      <div data-group={groupId} data-options-label={optionsLabel}>
         <button
           type="button"
           data-main={groupId}
@@ -418,12 +412,16 @@ describe("DesignBottomToolbar", () => {
     container.querySelector<HTMLButtonElement>(`[data-option="${key}"]`);
   const mainButton = (group: string) =>
     container.querySelector<HTMLButtonElement>(`[data-main="${group}"]`);
-  const frameIconMarkup = new DOMParser()
-    .parseFromString(renderToStaticMarkup(<FrameIcon />), "text/html")
-    .querySelector("svg")?.innerHTML;
+  const markupOf = (icon: ReactElement) =>
+    new DOMParser()
+      .parseFromString(renderToStaticMarkup(icon), "text/html")
+      .querySelector("svg")?.innerHTML;
+  const frameIconMarkup = markupOf(<FrameIcon />);
+  const ovalIconMarkup = markupOf(<CircleIcon />);
   const iconOf = (group: string) => {
     const svg = mainButton(group)?.querySelector("svg");
     if (svg?.innerHTML === frameIconMarkup) return "frame";
+    if (svg?.innerHTML === ovalIconMarkup) return "oval";
     return (
       svg?.getAttribute("data-icon") ??
       Array.from(svg?.classList ?? [])
@@ -766,31 +764,29 @@ describe("DesignBottomToolbar", () => {
     expect(onShape).toHaveBeenLastCalledWith("star");
   });
 
-  // oracle-change: the main button stays Frame whatever shape is armed; the armed shape lights the chevron instead.
-  it("keeps Frame on the main button while a shape is armed, and lights the chevron", async () => {
+  // oracle-change: the main button follows the armed shape again, so the toolbar shows the tool in use.
+  it("puts the armed shape on the main button, and keeps it there once drawing is over", async () => {
     const onFrame = vi.fn();
-    await renderToolbar({ onFrame });
+    const onShape = vi.fn();
+    await renderToolbar({ onFrame, onShape });
     expect(iconOf("frame")).toBe("frame");
     expect(pressed("frame")).toBe("false");
 
-    await renderToolbar({ onFrame, activeTool: "ellipse" });
+    await renderToolbar({ onFrame, onShape, activeTool: "ellipse" });
     expect(mainButton("frame")?.getAttribute("aria-label")).toBe(
-      "designEditor.tools.frame",
+      "designEditor.tools.ellipse",
     );
-    expect(iconOf("frame")).toBe("frame");
-    expect(pressed("frame")).toBe("false");
-    expect(
-      container
-        .querySelector('[data-group="frame"]')
-        ?.getAttribute("data-variant-active"),
-    ).toBe("true");
+    expect(iconOf("frame")).toBe("oval");
+    expect(pressed("frame")).toBe("true");
 
     // Drawing is over and the canvas is back on Move.
-    await renderToolbar({ onFrame, activeTool: "move" });
-    expect(iconOf("frame")).toBe("frame");
+    await renderToolbar({ onFrame, onShape, activeTool: "move" });
+    expect(iconOf("frame")).toBe("oval");
+    expect(pressed("frame")).toBe("false");
     expect(pressed("move")).toBe("true");
     await act(async () => mainButton("frame")?.click());
-    expect(onFrame).toHaveBeenCalledOnce();
+    expect(onShape).toHaveBeenLastCalledWith("ellipse");
+    expect(onFrame).not.toHaveBeenCalled();
   });
 
   it("highlights a group while any of its tools is armed, and only that group", async () => {
@@ -819,18 +815,6 @@ describe("DesignBottomToolbar", () => {
     // A comment tool left over from a pin session is not armed without pin mode.
     await renderToolbar({ activeTool: "comment", pinMode: false });
     expect(pressed("comment")).toBe("false");
-  });
-
-  // oracle-change: a shape tool no longer lights the main button, it lights the chevron.
-  it("shows Frame on the Frame button and unpresses it once another tool is armed", async () => {
-    await renderToolbar();
-    expect(iconOf("frame")).toBe("frame");
-
-    await renderToolbar({ activeTool: "frame" });
-    expect(pressed("frame")).toBe("true");
-
-    await renderToolbar({ activeTool: "rect" });
-    expect(pressed("frame")).toBe("false");
   });
 
   it("names the chevron after its group, not after the armed variant", async () => {
