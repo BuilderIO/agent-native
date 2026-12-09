@@ -12,6 +12,7 @@ import {
   listUnclaimedBackgroundRunRows,
   UNCLAIMED_BACKGROUND_RUN_GRACE_MS,
 } from "./run-store.js";
+import { claimSetupResume } from "./setup-resume-claim.js";
 
 it("returns a non-retryable 409 when a submission conflicts during run preparation", async () => {
   const messageId = "conflicting-message";
@@ -138,4 +139,89 @@ it("keeps an aging run hidden from the background sweep during preparation", asy
     dispatchClock.mockRestore();
     vi.unstubAllEnvs();
   }
+});
+
+it("preserves an admitted resume claim when the same queued request loses the slot", async () => {
+  const ownerEmail = "owner@example.com";
+  const threadId = randomUUID();
+  const turnId = randomUUID();
+  const refusedRunId = randomUUID();
+  const inPreparation = Promise.withResolvers<string>();
+  const finishPreparation = Promise.withResolvers<void>();
+  const engine: AgentEngine = {
+    name: "test",
+    label: "Test",
+    defaultModel: "test-model",
+    supportedModels: ["test-model"],
+    capabilities: {
+      thinking: false,
+      promptCaching: false,
+      vision: false,
+      computerUse: false,
+      parallelToolCalls: false,
+    },
+    async *stream() {
+      yield { type: "stop", reason: "end_turn" };
+    },
+  };
+  const handler = createProductionAgentHandler({
+    systemPrompt: "Test",
+    engine,
+    durableBackgroundRuns: false,
+    assertAiSetupReady: async () => {},
+    onRunPrepared: async ({ runId }) => {
+      inPreparation.resolve(runId);
+      await finishPreparation.promise;
+    },
+  });
+  const app = createApp();
+  app.use("/_agent-native/agent-chat", handler);
+  const body = JSON.stringify({
+    message: "Resume",
+    threadId,
+    turnId,
+    queuedMessageId: randomUUID(),
+    metadata: {
+      custom: {
+        agentNativeResumeAfterSetup: true,
+        agentNativeRecoveryOfRunId: refusedRunId,
+      },
+    },
+  });
+  const submit = () =>
+    runWithRequestContext({ userEmail: ownerEmail, run: {} }, () =>
+      app.fetch(
+        new Request("http://app.example.com/_agent-native/agent-chat", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body,
+        }),
+      ),
+    );
+  const first = submit();
+  const runId = await Promise.race([
+    inPreparation.promise,
+    first.then(async (response) => {
+      throw new Error(
+        `First POST returned ${response.status}: ${await response.text()}`,
+      );
+    }),
+  ]);
+  try {
+    await (await submit()).text();
+    const competingClaim = await claimSetupResume({
+      ownerEmail,
+      threadId,
+      refusedRunId,
+      turnId: randomUUID(),
+    });
+    expect.soft(competingClaim).toBeNull();
+    await competingClaim?.release();
+  } finally {
+    finishPreparation.resolve();
+  }
+  const response = await first;
+  expect(response.status).toBe(200);
+  expect(response.headers.get("X-Run-Id")).toBe(runId);
+  await response.text();
 });
