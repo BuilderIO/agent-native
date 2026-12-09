@@ -3073,7 +3073,11 @@ describe("server/auth", () => {
       );
       const result = await authUrlHandler(initiator);
       const consentUrl = new URL(result.url);
-      const stateValue = consentUrl.searchParams.get("state")!;
+      const stateValue = consentUrl.searchParams.get("state");
+      const redirectUri = consentUrl.searchParams.get("redirect_uri");
+      if (!stateValue || !redirectUri) {
+        throw new Error("Google consent must include state and a callback.");
+      }
       const state = decodeOAuthState(
         stateValue,
         "https://127.0.0.1/_agent-native/google/callback",
@@ -3082,7 +3086,6 @@ describe("server/auth", () => {
         ok: true,
         handoffScheme: "agentnative-app",
       });
-      const redirectUri = consentUrl.searchParams.get("redirect_uri")!;
       const callback = new URL(redirectUri);
       expect(callback.origin).toBe("https://127.0.0.1");
       expect(callback.pathname).toBe("/_agent-native/google/callback");
