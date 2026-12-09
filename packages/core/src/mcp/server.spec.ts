@@ -6712,10 +6712,14 @@ describe("handleMcpRequest — web-standard runtime fallback (no Node req/res)",
         },
       },
     );
+    const tools: Array<{
+      name: string;
+      annotations?: Record<string, unknown>;
+    }> = out.result.tools;
     const declared = Object.fromEntries(
-      out.result.tools.map((t: any) => [
-        t.name,
-        t.annotations?.["agent-native/declaresApproval"],
+      tools.map(({ name, annotations }) => [
+        name,
+        annotations?.["agent-native/declaresApproval"],
       ]),
     );
     expect(declared).toMatchObject({
