@@ -104,9 +104,8 @@ function allowsMailPost(path: string, app = "mail-2", signingIn = false) {
 
 await test("read-only Mail QA allows inbox and thread POSTs after sign-in", () => {
   for (const action of [
-    "sync-mail-cache",
     "prefetch-mail-thread",
-    "list-inbox-threads",
+    "list-inbox-previews",
     "get-gmail-thread",
     "get-mail-account-signatures",
   ]) {
@@ -120,18 +119,31 @@ await test("read-only Mail QA blocks other POSTs and scopes read actions to the 
     "manage-gmail-thread",
     "delete-gmail-label",
     "get-unlisted",
-    "sync-mail-cache/extra",
+    "get-gmail-thread/extra",
   ]) {
     assert.equal(allowsMailPost(`${mailActionPath}${action}`), false, action);
   }
 
-  const readPath = `${mailActionPath}sync-mail-cache`;
+  const readPath = `${mailActionPath}get-gmail-thread`;
   assert.equal(allowsMailPost(readPath, "calendar-2"), false);
   assert.equal(
-    allowsMailPost("/calendar-2/_agent-native/actions/sync-mail-cache"),
+    allowsMailPost("/calendar-2/_agent-native/actions/get-gmail-thread"),
     false,
   );
-  assert.equal(allowsMailPost("/_agent-native/actions/sync-mail-cache"), false);
+  assert.equal(
+    allowsMailPost("/_agent-native/actions/get-gmail-thread"),
+    false,
+  );
   assert.equal(allowsMailPost(`https://outside.invalid${readPath}`), false);
   assert.equal(allowsMailPost(readPath, "mail-2", true), false);
+});
+
+await test("read-only Mail QA blocks the actions that write mailbox mirrors, reminders or the user's navigation", () => {
+  for (const action of [
+    "sync-mail-cache",
+    "list-inbox-threads",
+    "list-mail-for-chat",
+  ]) {
+    assert.equal(allowsMailPost(`${mailActionPath}${action}`), false, action);
+  }
 });

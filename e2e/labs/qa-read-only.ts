@@ -33,12 +33,9 @@ const mailReadPostActions = new Set([
   "get-selected-gmail-thread-metadata",
   "list-bot-whispers",
   "list-inbox-previews",
-  "list-inbox-threads",
-  "list-mail-for-chat",
   "prefetch-mail-thread",
   "read-mail-thread",
   "search-mail-contacts",
-  "sync-mail-cache",
   "validate-mail-summary",
 ]);
 
