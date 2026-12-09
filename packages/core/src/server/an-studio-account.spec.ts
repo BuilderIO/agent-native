@@ -39,14 +39,19 @@ vi.mock("./builder-browser.js", () => ({
   removeBuilderSpaceMember: vi.fn(),
 }));
 
+import { deleteAppSecret } from "../secrets/storage.js";
 import {
   AnStudioAccountError,
   anStudioLinkPendingKey,
   fetchWithAnStudioKey,
   getAnStudioKey,
   linkAnStudioKey,
+  removeAnStudioMember,
 } from "./an-studio-account.js";
-import { BuilderAccountProvisioningError } from "./builder-browser.js";
+import {
+  BuilderAccountProvisioningError,
+  removeBuilderSpaceMember,
+} from "./builder-browser.js";
 import { runWithRequestContext } from "./request-context.js";
 
 const owner = { email: "owner@example.com", orgId: "org1" };
@@ -164,6 +169,9 @@ describe("Studio link", () => {
     await expect(linkAnStudioKey(owner, "fake-token")).rejects.toMatchObject({
       code: "not_a_member",
     });
+    expect(mocks.execute).toHaveBeenCalledWith(
+      expect.objectContaining({ args: ["org1", "owner@example.com"] }),
+    );
     expect(mocks.provision).not.toHaveBeenCalled();
   });
 
@@ -200,5 +208,73 @@ describe("Studio link", () => {
         studio: expect.objectContaining({ builderAccessToken: "fake-token" }),
       }),
     );
+  });
+});
+
+describe("removeAnStudioMember", () => {
+  const gone = { email: " Gone@Example.com ", orgId: "org1" };
+  const builderError = (code: string) =>
+    new (BuilderAccountProvisioningError as unknown as new (
+      code: string,
+    ) => Error)(code);
+
+  beforeEach(() => {
+    mocks.execute.mockReset().mockImplementation(async ({ sql }) => ({
+      rows: sql.includes('FROM "user"')
+        ? [{ id: "an_gone", name: "Gone" }]
+        : sql.includes("FROM an_studio_spaces")
+          ? [{ space_id: "space-1" }]
+          : [],
+    }));
+    vi.mocked(removeBuilderSpaceMember).mockReset();
+    vi.mocked(deleteAppSecret).mockReset();
+  });
+
+  it("removes the member by AN user id under the key lock and drops their key", async () => {
+    await removeAnStudioMember(gone);
+    expect(mocks.execute).toHaveBeenCalledWith(
+      expect.objectContaining({ args: ["an-studio-key:gone@example.com"] }),
+    );
+    expect(removeBuilderSpaceMember).toHaveBeenCalledWith({
+      email: "gone@example.com",
+      spaceId: "space-1",
+      agentNativeUserId: "an_gone",
+    });
+    expect(deleteAppSecret).toHaveBeenCalledWith({
+      key: expect.stringContaining("space-1"),
+      scope: "user",
+      scopeId: "gone@example.com",
+    });
+  });
+
+  it("omits the AN user id when there is no AN user", async () => {
+    mocks.execute.mockImplementation(async ({ sql }) => ({
+      rows: sql.includes("FROM an_studio_spaces")
+        ? [{ space_id: "space-1" }]
+        : [],
+    }));
+    await removeAnStudioMember(gone);
+    expect(removeBuilderSpaceMember).toHaveBeenCalledWith(
+      expect.objectContaining({ agentNativeUserId: undefined }),
+    );
+  });
+
+  it.each(["member_not_found", "owner_cannot_be_removed"])(
+    "still drops the key when Builder says %s",
+    async (code) => {
+      vi.mocked(removeBuilderSpaceMember).mockRejectedValue(builderError(code));
+      await removeAnStudioMember(gone);
+      expect(deleteAppSecret).toHaveBeenCalled();
+    },
+  );
+
+  it("keeps the key and fails when Builder removal fails otherwise", async () => {
+    vi.mocked(removeBuilderSpaceMember).mockRejectedValue(
+      builderError("setup_failed"),
+    );
+    await expect(removeAnStudioMember(gone)).rejects.toMatchObject({
+      code: "setup_failed",
+    });
+    expect(deleteAppSecret).not.toHaveBeenCalled();
   });
 });
