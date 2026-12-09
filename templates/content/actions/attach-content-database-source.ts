@@ -18,6 +18,7 @@ import { sanitizeNormalizationFormula } from "../shared/properties.js";
 import {
   ANALYTICS_SOURCE_MAX_ROWS,
   analyticsPanelSourceName,
+  analyticsMatchColumnProblem,
   analyticsPanelSourceTableFromInput,
   analyticsSourceStillFits,
 } from "./_analytics-panel-source-adapter.js";
@@ -465,6 +466,23 @@ export default defineAction({
     }
 
     const relationshipMode = relationshipModeFor(args);
+    const assertAnalyticsMatchColumn = (candidate: {
+      modelFields: BuilderCmsModelFieldSummary[];
+      adapterMetadata?: Record<string, unknown> | undefined;
+    }) => {
+      if (sourceType !== "analytics-panel" || !args.join) return;
+      const problem = analyticsMatchColumnProblem({
+        fields: candidate.modelFields,
+        keyField: args.join.secondary.keyField,
+        metadata: candidate.adapterMetadata,
+      });
+      if (problem) {
+        fail(problem, {
+          errorCode: "analytics_source_key_missing",
+          statusCode: 400,
+        });
+      }
+    };
 
     assertDetailsSourceJoin({
       relationshipMode,
@@ -481,15 +499,18 @@ export default defineAction({
       })
     ) {
       initialDetailsSource = await readBeforeLocalDetailsBootstrap({
-        readCandidate: () =>
-          readDetailsSourceCandidate({
+        readCandidate: async () => {
+          const candidate = await readDetailsSourceCandidate({
             sourceType,
             sourceTable,
             limit: args.limit,
             offset: args.offset,
             now,
             documentId: database.documentId,
-          }),
+          });
+          assertAnalyticsMatchColumn(candidate);
+          return candidate;
+        },
         bootstrapLocalSource: async () => {
           const setup = await sourceSetupPayload(database.id);
           const localSourceId = await replaceSourceMetadata({
@@ -542,16 +563,7 @@ export default defineAction({
           documentId: database.documentId,
         }));
 
-      const keyField = args.join.secondary.keyField;
-      if (
-        sourceType === "analytics-panel" &&
-        !modelFields.some((field) => field.name === keyField)
-      ) {
-        fail(
-          `The ${analyticsPanelSourceName(adapterMetadata) ?? "Analytics"} panel has no ${keyField} column to match rows on. Pick one of its columns as the match key.`,
-          { errorCode: "analytics_source_key_missing", statusCode: 400 },
-        );
-      }
+      assertAnalyticsMatchColumn({ modelFields, adapterMetadata });
 
       const secondaryId = await insertSecondarySource({
         database,
@@ -574,14 +586,19 @@ export default defineAction({
           message: adapterMessage,
           metadata: adapterMetadata,
         });
+        const removeSource = () =>
+          getDb()
+            .delete(schema.contentDatabaseSources)
+            .where(eq(schema.contentDatabaseSources.id, secondaryId));
         const problem = await analyticsSourceStillFits({
           documentId: database.documentId,
           metadata: adapterMetadata ?? {},
+        }).catch(async (error: unknown) => {
+          await removeSource();
+          throw error;
         });
         if (problem) {
-          await getDb()
-            .delete(schema.contentDatabaseSources)
-            .where(eq(schema.contentDatabaseSources.id, secondaryId));
+          await removeSource();
           fail(problem, {
             errorCode: "analytics_source_too_wide",
             statusCode: 403,

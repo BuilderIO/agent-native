@@ -591,6 +591,29 @@ function withoutReadOnlyRefreshClaim(
   return metadata;
 }
 
+export async function recordAnalyticsDashboardAudience(args: {
+  sourceId: string;
+  dashboardAudience: unknown;
+  now: string;
+}) {
+  const audience =
+    args.dashboardAudience === "public" || args.dashboardAudience === "org"
+      ? args.dashboardAudience
+      : "private";
+  await mutateContentDatabaseSourceMetadata({
+    sourceId: args.sourceId,
+    now: args.now,
+    buildPatch: (current) => ({
+      metadataJson: JSON.stringify({
+        ...(parseObject<SourceMetadataRecord>(current.metadataJson) ?? {}),
+        dashboardAudience: audience,
+      }),
+    }),
+    failureMessage:
+      "Source metadata changed repeatedly while saving the dashboard's audience.",
+  });
+}
+
 export async function recordReadOnlySourceRefreshFailure(args: {
   sourceId: string;
   refreshClaimId: string;

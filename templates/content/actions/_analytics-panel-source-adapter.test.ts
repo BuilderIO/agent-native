@@ -32,6 +32,7 @@ vi.mock("./_embed-page-access.js", async (importOriginal) => ({
 
 import {
   analyticsJoinColumnProblem,
+  analyticsMatchColumnProblem,
   analyticsPanelSourceName,
   analyticsPanelSourceTableFromInput,
   analyticsSourceStillFits,
@@ -409,5 +410,27 @@ describe("analyticsSourceStillFits", () => {
     await expect(
       analyticsSourceStillFits({ documentId: "doc_1", metadata: {} }),
     ).resolves.toMatch(/than the Analytics dashboard/);
+  });
+});
+
+describe("analyticsMatchColumnProblem", () => {
+  const fields = [{ name: "url", type: "url", required: false }];
+
+  it("refuses a match key the panel doesn't have, naming the panel", () => {
+    expect(
+      analyticsMatchColumnProblem({
+        fields,
+        keyField: "page_path",
+        metadata: { panel: { title: "Top articles" } },
+      }),
+    ).toBe(
+      "The Top articles panel has no page_path column to match rows on. Pick one of its columns as the match key.",
+    );
+  });
+
+  it("passes a key the panel has", () => {
+    expect(
+      analyticsMatchColumnProblem({ fields, keyField: "url", metadata: {} }),
+    ).toBeNull();
   });
 });

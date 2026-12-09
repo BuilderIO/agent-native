@@ -348,7 +348,7 @@ export const ANALYTICS_PANEL_ROWS_MAX_COLUMNS = 50;
 /** How far into a panel's rows a read may start. */
 export const ANALYTICS_PANEL_ROWS_MAX_OFFSET = 100_000;
 /** The longest text a read of a panel's rows keeps in one cell. */
-export const ANALYTICS_PANEL_ROWS_MAX_CELL_TEXT = 4000;
+export const ANALYTICS_PANEL_ROWS_MAX_CELL_TEXT = 2000;
 
 export const analyticsPanelRowCellSchema = z.union([
   z.string().max(ANALYTICS_PANEL_ROWS_MAX_CELL_TEXT),

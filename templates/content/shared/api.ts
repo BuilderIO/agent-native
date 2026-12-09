@@ -1254,13 +1254,13 @@ export interface ContentGitHubSourceStatus {
   } | null;
 }
 
-/** Where a GitHub pull requests link stands, for the Sources panel and agents. */
 export interface ContentAnalyticsSourceStatus {
   dashboardTitle: string | null;
   totalRows: number | null;
   fetchedRowCount: number | null;
 }
 
+/** Where a GitHub pull requests link stands, for the Sources panel and agents. */
 export interface ContentGitHubPullRequestsSourceStatus {
   /** The GitHub search the rows follow, or null to keep only added ones. */
   search: string | null;

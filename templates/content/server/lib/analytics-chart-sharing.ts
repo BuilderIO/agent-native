@@ -116,7 +116,7 @@ export async function collectionRowPagesAudience(
   const exec = getDbExec();
   // guard:allow-unscoped — reads the sharing of the row pages of a collection whose editor access the caller already passed.
   const { rows: pages } = await exec.execute({
-    sql: "SELECT p.id, p.org_id, p.visibility FROM documents p JOIN content_database_items i ON i.document_id = p.id JOIN content_databases d ON d.id = i.database_id WHERE d.document_id = $1 AND p.trashed_at IS NULL",
+    sql: "SELECT p.id, p.org_id, p.visibility FROM documents p JOIN content_database_items i ON i.document_id = p.id JOIN content_databases d ON d.id = i.database_id WHERE d.document_id = $1",
     args: [documentId],
   });
   let audience: EmbedVisibility = "private";
@@ -135,24 +135,27 @@ export async function collectionRowPagesAudience(
     sql: "SELECT s.resource_id, s.principal_type, s.principal_id FROM document_shares s JOIN content_database_items i ON i.document_id = s.resource_id JOIN content_databases d ON d.id = i.database_id WHERE d.document_id = $1",
     args: [documentId],
   });
-  const sharesByPage = new Map<
-    string,
-    { principalType: string; principalId: string }[]
+  const sharesByOrg = new Map<
+    string | null,
+    Map<string, { principalType: string; principalId: string }>
   >();
   for (const share of shares) {
     const pageId = String(share.resource_id);
     if (!pageOrgs.has(pageId)) continue;
-    const pageShares = sharesByPage.get(pageId) ?? [];
-    pageShares.push({
-      principalType: String(share.principal_type),
-      principalId: String(share.principal_id),
+    const orgId = pageOrgs.get(pageId) ?? null;
+    const principalType = String(share.principal_type);
+    const principalId = String(share.principal_id);
+    const orgShares = sharesByOrg.get(orgId) ?? new Map();
+    orgShares.set(`${principalType}:${principalId}`, {
+      principalType,
+      principalId,
     });
-    sharesByPage.set(pageId, pageShares);
+    sharesByOrg.set(orgId, orgShares);
   }
-  for (const [pageId, pageShares] of sharesByPage) {
+  for (const [orgId, orgShares] of sharesByOrg) {
     audience = widerAudience(
       audience,
-      await sharesAudience(pageOrgs.get(pageId), pageShares),
+      await sharesAudience(orgId, [...orgShares.values()]),
     );
     if (audience === "public") return audience;
   }

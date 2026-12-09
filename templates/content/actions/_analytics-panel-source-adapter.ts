@@ -135,7 +135,11 @@ async function readBatch(
     ANALYTICS_SOURCE_REQUEST_TIMEOUT_MS,
     orgId,
   );
-  if (!answer.ok) analyticsRefusal(answer.message, answer.code, 502);
+  if (!answer.ok) {
+    analyticsRefusal(answer.message, answer.code, 502, {
+      dashboardAudienceUnknown: true,
+    });
+  }
   return answer.data;
 }
 
@@ -157,6 +161,15 @@ export function analyticsPanelSourceName(
   return typeof title === "string" && title.trim()
     ? title.trim().slice(0, 200)
     : null;
+}
+
+export function analyticsMatchColumnProblem(args: {
+  fields: readonly BuilderCmsModelFieldSummary[];
+  keyField: string;
+  metadata: Record<string, unknown> | undefined;
+}): string | null {
+  if (args.fields.some((field) => field.name === args.keyField)) return null;
+  return `The ${analyticsPanelSourceName(args.metadata) ?? "Analytics"} panel has no ${args.keyField} column to match rows on. Pick one of its columns as the match key.`;
 }
 
 export function analyticsJoinColumnProblem(args: {

@@ -17,6 +17,8 @@ import type {
 import { sanitizeNormalizationFormula } from "../shared/properties.js";
 import {
   ANALYTICS_SOURCE_MAX_ROWS,
+  analyticsMatchColumnProblem,
+  analyticsSourceStillFits,
   readAnalyticsPanelSource,
 } from "./_analytics-panel-source-adapter.js";
 import {
@@ -465,6 +467,27 @@ export default defineAction({
           message: read.message,
           metadata: read.metadata,
         });
+        const tooWide = await analyticsSourceStillFits({
+          documentId: database.documentId,
+          metadata: read.metadata ?? {},
+        });
+        if (tooWide) {
+          fail(tooWide, {
+            errorCode: "analytics_source_too_wide",
+            statusCode: 403,
+          });
+        }
+        const missingKey = analyticsMatchColumnProblem({
+          fields: modelFields,
+          keyField: args.join.secondary.keyField,
+          metadata: read.metadata,
+        });
+        if (missingKey) {
+          fail(missingKey, {
+            errorCode: "analytics_source_key_missing",
+            statusCode: 400,
+          });
+        }
       }
       await removeRowsOwnedOnlyBySource({
         databaseId: database.id,
@@ -478,14 +501,16 @@ export default defineAction({
         entries,
         now,
       });
-      await seedSecondarySourceFields({
-        sourceId: source.id,
-        ownerEmail: database.ownerEmail,
-        sourceType: normalizedType,
-        modelFields,
-        sampleEntry: entries[0],
-        now,
-      });
+      if (normalizedType !== "analytics-panel" || modelFields.length > 0) {
+        await seedSecondarySourceFields({
+          sourceId: source.id,
+          ownerEmail: database.ownerEmail,
+          sourceType: normalizedType,
+          modelFields,
+          sampleEntry: entries[0],
+          now,
+        });
+      }
       await writeSourceFederation({
         sourceId: source.id,
         federation: identityFederation(

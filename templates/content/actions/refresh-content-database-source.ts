@@ -17,6 +17,7 @@ import {
   ANALYTICS_SOURCE_MAX_ROWS,
   analyticsJoinColumnProblem,
   analyticsPanelSourceName,
+  analyticsSourceStillFits,
   readAnalyticsPanelSource,
 } from "./_analytics-panel-source-adapter.js";
 import { getContentDatabaseSourceAdapter } from "./_content-database-source-adapters.js";
@@ -26,6 +27,7 @@ import {
   getContentDatabaseSourceSnapshot,
   getContentDatabaseSourceSnapshotById,
   getExistingSourceForWrite,
+  recordAnalyticsDashboardAudience,
   recordReadOnlySourceRefreshFailure,
   releaseBuilderCmsSourceRefreshClaim,
   resyncBuilderCmsSourceSnapshot,
@@ -97,6 +99,9 @@ function narrowerDashboardAudience(
   error: unknown,
 ): Record<string, unknown> | undefined {
   if (!(error instanceof ActionContractError)) return undefined;
+  if (error.details?.dashboardAudienceUnknown === true) {
+    return { dashboardAudience: "private" };
+  }
   if (error.errorCode !== "analytics_source_too_wide") return undefined;
   const audience = error.details?.dashboardAudience;
   return audience === "private" || audience === "org" || audience === "public"
@@ -393,6 +398,21 @@ export default defineAction({
             offset: 0,
             documentId: database.documentId,
           });
+          await recordAnalyticsDashboardAudience({
+            sourceId: source.id,
+            dashboardAudience: read.metadata?.dashboardAudience,
+            now,
+          });
+          const tooWide = await analyticsSourceStillFits({
+            documentId: database.documentId,
+            metadata: read.metadata ?? {},
+          });
+          if (tooWide) {
+            fail(tooWide, {
+              errorCode: "analytics_source_too_wide",
+              statusCode: 403,
+            });
+          }
           const columnsKnown = read.fields.length > 0;
           const missingKey = columnsKnown
             ? analyticsJoinColumnProblem({
