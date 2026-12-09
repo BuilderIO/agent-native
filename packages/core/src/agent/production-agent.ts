@@ -516,6 +516,7 @@ import {
   setRunError,
   setRunTerminalReason,
   claimBackgroundRun,
+  publishPreparedBackgroundRun,
   readBackgroundRunClaim,
   recordRunDiagnostic,
   countRunsForTurn,
@@ -17953,6 +17954,7 @@ export function createProductionAgentHandler(
               threadId,
               refusedRunId: setupResumeOfRunId,
               turnId: effectiveTurnId,
+              allowSameTurnReentry: false,
             })
           : undefined;
       prepCleanup.setupResumeClaim = setupResumeClaim;
@@ -17988,7 +17990,7 @@ export function createProductionAgentHandler(
             Boolean(requestTurnId.trim()) &&
             !approvedToolCallsForExecution,
           dispatchMode: dispatchToBackground
-            ? "background"
+            ? "background-preparing"
             : foregroundSelfChainEligible
               ? "foreground-self-chain"
               : "foreground",
@@ -18373,16 +18375,50 @@ export function createProductionAgentHandler(
           return { earlyResponse: stream };
         }
       } catch (error) {
+        const { QueuedSubmissionAdmissionError } =
+          await import("../chat-threads/store.js");
+        const admissionError =
+          error instanceof QueuedSubmissionAdmissionError &&
+          (error.code === "queued_message_id_conflict" ||
+            error.code === "queued_message_id_terminal")
+            ? error
+            : null;
         if (runRowState.foregroundInserted) {
-          const terminalized = await updateRunStatusIfRunning(runId, "errored");
-          if (terminalized) {
-            await setRunTerminalReason(runId, "run_preparation_failed");
-            await setRunError(
+          if (admissionError) {
+            await updateRunTerminalStateIfRunning(runId, {
+              status: "errored",
+              terminalReason: `error:${admissionError.code}`,
+              errorCode: admissionError.code,
+              errorDetail: admissionError.message,
+            });
+          } else {
+            const terminalized = await updateRunStatusIfRunning(
               runId,
-              "run_preparation_failed",
-              error instanceof Error ? error.message : String(error),
+              "errored",
             );
+            if (terminalized) {
+              await setRunTerminalReason(runId, "run_preparation_failed");
+              await setRunError(
+                runId,
+                "run_preparation_failed",
+                error instanceof Error ? error.message : String(error),
+              );
+            }
           }
+        }
+        await setupResumeClaim?.release();
+        if (admissionError) {
+          setResponseStatus(event, 409);
+          return {
+            earlyResponse: {
+              error:
+                admissionError.code === "queued_message_id_conflict"
+                  ? "This message ID was already used for a different submission"
+                  : "This message ID is no longer available for submission",
+              code: admissionError.code,
+              retryable: false,
+            },
+          };
         }
         throw error;
       }
@@ -18422,6 +18458,17 @@ export function createProductionAgentHandler(
       ) {
         await markRunAborted(runId, "user");
         return { earlyResponse: { ok: true, stopped: true } };
+      }
+
+      if (runRowState.foregroundInserted) {
+        prepCleanup.dispatchMayOwnRun = true;
+        if (!(await publishPreparedBackgroundRun(runId))) {
+          prepCleanup.dispatchMayOwnRun = false;
+          if (await isTurnAborted(effectiveThreadId, effectiveTurnId)) {
+            return { earlyResponse: { ok: true, stopped: true } };
+          }
+          throw new Error("Prepared background run no longer holds its slot");
+        }
       }
 
       let dispatched = false;
@@ -19802,13 +19849,15 @@ export function createProductionAgentHandler(
           );
         }
       }
-      try {
-        await prepCleanup.setupResumeClaim?.release();
-      } catch (releaseErr) {
-        console.warn(
-          "[agent-chat] failed to release setup resume claim:",
-          releaseErr,
-        );
+      if (!prepCleanup.runStarted && !prepCleanup.dispatchMayOwnRun) {
+        try {
+          await prepCleanup.setupResumeClaim?.release();
+        } catch (releaseErr) {
+          console.warn(
+            "[agent-chat] failed to release setup resume claim:",
+            releaseErr,
+          );
+        }
       }
       throw error;
     }

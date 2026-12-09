@@ -78,7 +78,7 @@
     }
   ],
   "coverage": {
-    "syncCommit": "4dd622939c63fb1b8c1d92dde52ca0d4e4d5b2cd",
+    "syncCommit": "d688d76714e61806a2edae83cce1b30259914d12",
     "code": [
       {
         "file": "packages/core/src/agent/run-store.ts",
@@ -188,12 +188,12 @@
       {
         "file": "packages/core/src/agent/run-store.ts",
         "name": "tryClaimRunSlot",
-        "sha256": "e6126146016be0bd2737352c53137222aab4b3c64235bfb5622d43776ec233da"
+        "sha256": "7b06adb7ff84531304b4e8dc40a3d10a71e374e85b4baddc59e1e6610c3d0aef"
       },
       {
         "file": "packages/core/src/agent/run-store.ts",
         "name": "attemptStaleRunRecovery",
-        "sha256": "ad73090034f9876ea38496be86a78ababc80ef43fbbd387af7111305636caa17"
+        "sha256": "f19a34d7508fe8d1c01cd74ba11483e7992e3d6f2c05a42b1c92613b81df41a9"
       },
       {
         "file": "packages/core/src/agent/run-store.ts",
