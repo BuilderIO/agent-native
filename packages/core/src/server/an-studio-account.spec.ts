@@ -146,11 +146,25 @@ describe("Studio link", () => {
     mocks.execute.mockReset().mockImplementation(async ({ sql }) => ({
       rows: sql.includes('FROM "user"')
         ? [{ id: "an_owner", name: "Owner" }]
-        : [],
+        : sql.includes("FROM org_members")
+          ? [{ "?column?": 1 }]
+          : [],
     }));
     mocks.readSecret.mockReset().mockResolvedValue(null);
     mocks.putSetting.mockReset();
     mocks.provision.mockReset();
+  });
+
+  it("refuses to link someone who has left the organization", async () => {
+    mocks.execute.mockImplementation(async ({ sql }) => ({
+      rows: sql.includes('FROM "user"')
+        ? [{ id: "an_owner", name: "Owner" }]
+        : [],
+    }));
+    await expect(linkAnStudioKey(owner, "fake-token")).rejects.toMatchObject({
+      code: "not_a_member",
+    });
+    expect(mocks.provision).not.toHaveBeenCalled();
   });
 
   it("marks an existing Builder account so the next connect links it", async () => {
