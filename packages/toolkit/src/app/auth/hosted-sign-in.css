@@ -45,6 +45,14 @@ body:has(.hosted-sign-in) {
   font: var(--font-size-2) / var(--line-height-2) var(--font-family-sans);
 }
 
+.hosted-sign-in .hosted-sign-in-card .verification-copy {
+  color: var(--fg-muted);
+}
+
+.hosted-sign-in .hosted-sign-in-card .verification-copy strong {
+  color: var(--fg-default);
+}
+
 .hosted-sign-in .full-auth-options:not([hidden]) {
   position: relative;
   display: flex;
