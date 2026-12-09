@@ -9,7 +9,6 @@ import {
 import { cn } from "@agent-native/toolkit/utils";
 import { IconCheck, IconChevronDown, IconX } from "@tabler/icons-react";
 import React, {
-  useCallback,
   useLayoutEffect,
   useRef,
   useState,
@@ -17,6 +16,12 @@ import React, {
 } from "react";
 
 import { Button, IconButton } from "../../ui/base-ui/button.js";
+import {
+  Tabs,
+  TabsList,
+  TabsTab,
+  TabsTabClose,
+} from "../../ui/base-ui/tabs.js";
 
 /** Below this panel width the tab strip becomes one thread switcher. */
 export const AGENT_PANEL_TABS_MIN_PANEL_WIDTH = 384;
@@ -250,10 +255,8 @@ export interface AgentPanelThreadNavProps {
 function AgentPanelThreadMenuContent({
   items,
   onSelect,
-  onClose,
   onNew,
   newLabel,
-  closeLabel,
   align,
 }: Omit<AgentPanelThreadNavProps, "tabListLabel" | "activeTabRef"> & {
   align: "start" | "end";
@@ -280,40 +283,11 @@ function AgentPanelThreadMenuContent({
           aria-current={item.active ? "true" : undefined}
           trailing={item.active ? <IconCheck aria-hidden="true" /> : undefined}
           onClick={() => onSelect(item.id)}
-          onKeyDown={(event) => {
-            if (
-              onClose &&
-              (event.key === "Delete" || event.key === "Backspace")
-            ) {
-              event.preventDefault();
-              onClose(item.id);
-            }
-          }}
         >
           <span className="min-w-0 flex-1 truncate" title={item.label}>
             {item.label}
           </span>
           {item.running ? <RunningDot /> : null}
-          {onClose ? (
-            <IconButton
-              size="sm"
-              variant="ghost"
-              color="gray"
-              type="button"
-              tabIndex={-1}
-              aria-label={closeLabel}
-              data-agent-thread-menu-close=""
-              onPointerUp={(event) => event.stopPropagation()}
-              onClick={(event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                onClose(item.id);
-              }}
-              className="shrink-0"
-            >
-              <IconX size={16} aria-hidden="true" />
-            </IconButton>
-          ) : null}
         </MenuItem>
       ))}
     </MenuPopup>
@@ -356,105 +330,115 @@ export function AgentPanelThreadSwitcher({
   );
 }
 
-interface StripOverflow {
-  start: boolean;
-  end: boolean;
-  hidden: number;
-}
+const STRIP_TAB_MIN_WIDTH = 112;
+const STRIP_GAP = 2;
+const STRIP_MENU_WIDTH = 28;
 
-export function measureAgentPanelTabOverflow(
-  scroller: HTMLElement,
-): StripOverflow {
-  const max = scroller.scrollWidth - scroller.clientWidth;
-  if (max <= 1) return { start: false, end: false, hidden: 0 };
-  const bounds = scroller.getBoundingClientRect();
-  let hidden = 0;
-  for (const tab of scroller.querySelectorAll<HTMLElement>(
-    "[data-agent-tab-item]",
-  )) {
-    const rect = tab.getBoundingClientRect();
-    if (rect.left < bounds.left - 1 || rect.right > bounds.right + 1) hidden++;
+/**
+ * The tabs that fit whole in `width`, always including the active one, in their
+ * original order. A tab is never drawn cut off: whatever does not fit moves
+ * into the chats menu.
+ */
+export function fitAgentPanelTabs(
+  items: AgentPanelThreadItem[],
+  width: number | null,
+): { visible: AgentPanelThreadItem[]; overflowing: boolean } {
+  if (width === null) return { visible: items, overflowing: false };
+  const slot = STRIP_TAB_MIN_WIDTH + STRIP_GAP;
+  if (items.length * slot - STRIP_GAP <= width) {
+    return { visible: items, overflowing: false };
   }
-  // RTL scrolls with a negative scrollLeft; distance from the start is the same.
-  const scrolled = Math.abs(scroller.scrollLeft);
-  return { start: scrolled > 1, end: scrolled < max - 1, hidden };
+  const capacity = Math.max(1, Math.floor((width - STRIP_MENU_WIDTH) / slot));
+  const keep = new Set<string>();
+  const active = items.find((item) => item.active) ?? items[0];
+  if (active) keep.add(active.id);
+  for (const item of items) {
+    if (keep.size >= capacity) break;
+    keep.add(item.id);
+  }
+  return {
+    visible: items.filter((item) => keep.has(item.id)),
+    overflowing: true,
+  };
 }
 
 export function AgentPanelThreadTabStrip(props: AgentPanelThreadNavProps) {
   const t = useT();
-  const scrollerRef = useRef<HTMLDivElement>(null);
-  const [overflow, setOverflow] = useState<StripOverflow>({
-    start: false,
-    end: false,
-    hidden: 0,
-  });
-  const measure = useCallback(() => {
-    const scroller = scrollerRef.current;
-    if (!scroller) return;
-    const next = measureAgentPanelTabOverflow(scroller);
-    setOverflow((prev) =>
-      prev.start === next.start &&
-      prev.end === next.end &&
-      prev.hidden === next.hidden
-        ? prev
-        : next,
-    );
-  }, []);
-
-  useLayoutEffect(() => {
-    const scroller = scrollerRef.current;
-    if (!scroller) return;
-    scroller.addEventListener("scroll", measure, { passive: true });
-    const observer =
-      typeof ResizeObserver === "undefined"
-        ? null
-        : new ResizeObserver(measure);
-    observer?.observe(scroller);
-    return () => {
-      scroller.removeEventListener("scroll", measure);
-      observer?.disconnect();
-    };
-  }, [measure]);
-
-  const itemsKey = props.items
-    .map((item) => `${item.id}:${item.label}:${item.active ? 1 : 0}`)
-    .join("|");
-  useLayoutEffect(() => {
-    measure();
-  }, [itemsKey, measure]);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const width = useElementInlineSize(rootRef);
+  const { visible, overflowing } = fitAgentPanelTabs(props.items, width);
 
   return (
-    <div className="flex min-w-0 flex-1 items-center gap-0.5">
-      <AgentPanelTabList
-        ref={scrollerRef}
-        label={props.tabListLabel}
-        data-overflow-start={overflow.start ? "" : undefined}
-        data-overflow-end={overflow.end ? "" : undefined}
+    <div ref={rootRef} className="flex min-w-0 flex-1 items-center gap-0.5">
+      <Tabs
+        value={props.items.find((item) => item.active)?.id ?? null}
+        onValueChange={(id) => props.onSelect(String(id))}
+        variant="pill"
+        className="min-w-0"
       >
-        {props.items.map((item) => (
-          <AgentPanelTab
-            key={item.id}
-            size="strip"
-            label={item.label}
-            active={item.active}
-            running={item.running}
-            tabRef={item.active ? props.activeTabRef : undefined}
-            onSelect={() => props.onSelect(item.id)}
-            onClose={props.onClose ? () => props.onClose?.(item.id) : undefined}
-            closeLabel={props.closeLabel}
-          />
-        ))}
-      </AgentPanelTabList>
-      {overflow.hidden > 0 ? (
+        <TabsList aria-label={props.tabListLabel} className="min-w-0">
+          {visible.map((item) => {
+            const close =
+              item.active && props.onClose
+                ? () => props.onClose?.(item.id)
+                : undefined;
+            return (
+              <React.Fragment key={item.id}>
+                <TabsTab
+                  value={item.id}
+                  ref={item.active ? props.activeTabRef : undefined}
+                  title={item.label}
+                  aria-keyshortcuts={
+                    props.onClose ? "Delete Backspace" : undefined
+                  }
+                  data-agent-tab-item=""
+                  onKeyDown={(event) =>
+                    closeAgentPanelTabOnKey(
+                      event,
+                      props.onClose
+                        ? () => props.onClose?.(item.id)
+                        : undefined,
+                    )
+                  }
+                  className="min-w-0 max-w-28"
+                >
+                  <span className="truncate">{item.label}</span>
+                  {item.running ? <RunningDot /> : null}
+                </TabsTab>
+                {close ? (
+                  <TabsTabClose
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    aria-label={props.closeLabel}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      close();
+                    }}
+                  >
+                    <IconX size={16} aria-hidden="true" />
+                  </TabsTabClose>
+                ) : null}
+              </React.Fragment>
+            );
+          })}
+        </TabsList>
+      </Tabs>
+      {overflowing ? (
         <Menu>
           <MenuTrigger
-            type="button"
             data-agent-tabs-more=""
             render={
-              <Button size="sm" type="button" variant="ghost" color="gray" />
+              <IconButton
+                type="button"
+                size="sm"
+                variant="ghost"
+                color="gray"
+                aria-label={t("agentChat.tabs.openChats")}
+              />
             }
           >
-            {t("agentChat.tabs.moreTabs", { count: overflow.hidden })}
+            <IconChevronDown size={16} aria-hidden="true" />
           </MenuTrigger>
           <AgentPanelThreadMenuContent {...props} align="end" />
         </Menu>

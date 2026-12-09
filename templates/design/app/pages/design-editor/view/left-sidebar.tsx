@@ -378,6 +378,7 @@ export function renderLeftSidebar({
                   className="min-h-0 min-w-0 flex-1 border-0 bg-transparent shadow-none"
                   chatOnly={true}
                   onCollapse={collapseLeftPanel}
+                  showCollapseButton={false}
                   storageKey={DESIGN_CHAT_STORAGE_KEY}
                   emptyStateText={t("chat.emptyState")}
                   suggestions={designAgentSuggestions}

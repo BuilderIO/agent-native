@@ -1740,12 +1740,12 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
       const destination = [
         ...container.querySelectorAll('button,[role="button"]'),
       ].find((button) => button.textContent === "Destination");
-      const close =
-        destination?.parentElement?.querySelector<HTMLButtonElement>(
-          'button[aria-label="Close tab"]',
-        );
-      expect(close).toBeTruthy();
-      await act(async () => close!.click());
+      expect(destination).toBeTruthy();
+      await act(async () =>
+        destination!.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "Delete", bubbles: true }),
+        ),
+      );
       expect(results).toContainEqual({
         submitMessageId: "closed-lookup-draft",
         delivered: false,
