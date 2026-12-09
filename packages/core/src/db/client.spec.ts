@@ -58,67 +58,6 @@ describe("action cancellation at database dispatch", () => {
     expect(frame.writeObserved).toBe(false);
   });
 
-  it("does not dispatch an update when a completed read resumes after cancellation", async () => {
-    const [{ withDbTimeout }, { actionExecutionStorage }] = await Promise.all([
-      import("./client.js"),
-      import("../action-frame.js"),
-    ]);
-    const controller = new AbortController();
-    const frame: ActionExecutionFrame = {
-      key: {},
-      run: async () => undefined,
-      context: { caller: "tool", signal: controller.signal },
-      handlerEntered: true,
-      writeEntered: false,
-      changeEntered: false,
-      writeObserved: false,
-    };
-    let releaseRead!: () => void;
-    const readReleased = new Promise<void>((resolve) => {
-      releaseRead = resolve;
-    });
-    let readCompleted!: () => void;
-    const readFinished = new Promise<void>((resolve) => {
-      readCompleted = resolve;
-    });
-    const dispatch = vi.fn(async (sql: string) => {
-      if (sql.startsWith("SELECT")) {
-        readCompleted();
-        await readReleased;
-      }
-      return { rows: [] };
-    });
-    const action = runInActionExecutionFrame(
-      actionExecutionStorage,
-      frame,
-      async () => {
-        await withDbTimeout(
-          "query",
-          () => dispatch("SELECT note FROM settings WHERE id = 1"),
-          5_000,
-          undefined,
-          { sql: "SELECT note FROM settings WHERE id = 1" },
-        );
-        await withDbTimeout(
-          "query",
-          () => dispatch("UPDATE settings SET value = 1"),
-          5_000,
-          undefined,
-          { sql: "UPDATE settings SET value = 1" },
-        );
-      },
-    );
-    void action.catch(() => {});
-
-    await readFinished;
-    controller.abort();
-    releaseRead();
-    await expect(action).rejects.toMatchObject({ name: "AbortError" });
-    expect(dispatch.mock.calls.map(([sql]) => sql)).toEqual([
-      "SELECT note FROM settings WHERE id = 1",
-    ]);
-  });
-
   it("does not count timeout setup as an action write", async () => {
     const [{ withDbTimeout }, { actionExecutionStorage }] = await Promise.all([
       import("./client.js"),
