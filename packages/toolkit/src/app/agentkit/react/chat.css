@@ -418,9 +418,6 @@
     color: var(--agentkit-palette-muted);
   }
 
-  /* A stacked row puts its description under the name: two lines, taller
-     than the button's one-line height, so the row grows to fit them and
-     keeps at least that height. */
   [data-agent-native-mention-popover="true"] [data-mention-density="stacked"] {
     block-size: auto;
     min-block-size: var(--control-height-4);
