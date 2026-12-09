@@ -58,7 +58,7 @@ describe("apps domain cutover", () => {
   it.each([
     ["analytics", "analytics-2"],
     ["calendar", "calendar-2"],
-    ["chat", "slack-2"],
+    ["chat", "chat"],
     ["clips", "clips"],
     ["content", "content-2"],
     ["design", "design"],

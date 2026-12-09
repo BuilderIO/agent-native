@@ -8,7 +8,7 @@ const ENV_OVERRIDE =
 const APP_ROUTES = new Map([
   ["analytics", "analytics-2"],
   ["calendar", "calendar-2"],
-  ["chat", "slack-2"],
+  ["chat", "chat"],
   ["clips", "clips"],
   ["content", "content-2"],
   ["design", "design"],
@@ -31,7 +31,6 @@ export const LEGACY_APP_SLUGS = [
   "calendar",
   "dispatch",
   "chat",
-  "tasks",
 ] as const;
 
 export function isAppsDomainCutoverEnabled({
