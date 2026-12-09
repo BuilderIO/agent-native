@@ -238,4 +238,24 @@ describe("CLI Sentry telemetry", () => {
 
     expect(safe.fingerprint).toEqual(["build-step", "deploy-build", "signal"]);
   });
+
+  it("drops malformed outputClass and tsCode extras and keeps valid ones", async () => {
+    const { sanitizeSentryEvent } = await import("./sentry-telemetry.js");
+
+    const malformed = sanitizeSentryEvent({
+      type: undefined,
+      extra: { outputClass: "customer-secret", tsCode: "TS2307 project-name" },
+    });
+    const valid = sanitizeSentryEvent({
+      type: undefined,
+      extra: { outputClass: "typescript-error", tsCode: "TS2307" },
+    });
+
+    expect(malformed.extra).not.toHaveProperty("outputClass");
+    expect(malformed.extra).not.toHaveProperty("tsCode");
+    expect(valid.extra).toMatchObject({
+      outputClass: "typescript-error",
+      tsCode: "TS2307",
+    });
+  });
 });
