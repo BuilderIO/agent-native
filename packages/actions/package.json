@@ -1,6 +1,6 @@
 {
   "name": "@agent-native/actions",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Define app operations once and get typed UI hooks, HTTP endpoints, a CLI, an MCP server, and AI SDK tools in any framework.",
   "keywords": [
     "actions",

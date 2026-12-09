@@ -3,6 +3,17 @@
 All notable user-facing changes to Design are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-08
+
+### Improved
+
+- Stroke is now Border and Outline for boxes: set each border side's width, style and color, and give an outline an offset. Vectors keep Stroke, with Start and End point as dropdowns for open paths.
+- The inspector is cleaner: Layout merges into one section with min and max rows, layout guides open a settings dialog, token fields and the font picker filter as you type, and dialogs open flush against the inspector.
+
+### Changed
+
+- Asking for access to a design now works the way it does in Content and Clips. A design link you can't open says whether you don't have access or the design doesn't exist, in the editor and in Present. Signed in, you can request access with an optional note, and the page opens the design once the owner approves; signed out, you sign in first and come back to the link. The owner gets a notification and an email, and approves from either or from the Share dialog, choosing the role to grant.
+
 ## 2026-12-07
 
 ### Added
@@ -2194,11 +2205,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - A screen whose Alpine overlay would cover it on load — `x-cloak` without its hiding rule, or a broken Alpine script URL — is now caught when it is saved instead of shipping as a blank or covered design.
 - Linking a design system means you never get generic direction cards: exploring variants without real HTML is now refused for that design rather than rendering placeholder screens that ignore your tokens.
 - Your design system, original prompt, and reference screenshots now reach the turn that actually generates the design, instead of being spent on the questions step.
-
-## 2026-08-12
-
-### Improved
-
-- Shared designs now keep viewers read-only and let commenters add review comments without editing the design.
 
 For the full list of updates, see the [changelog folder](./changelog/).
