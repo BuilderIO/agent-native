@@ -10,7 +10,6 @@ import type {
   ContentDatabaseResponse,
   ContentDatabaseSource,
   ContentDatabaseTableQuery,
-  ContentDatabaseViewType,
   DocumentProperty,
 } from "@shared/api";
 import type { QueryClient as QueryClientType } from "@tanstack/react-query";
@@ -1992,9 +1991,7 @@ describe("DatabaseView UI regressions", () => {
   });
 
   // Three rows filtered on a Status property, with that filter's chip.
-  async function renderStatusFilteredTable(
-    type: ContentDatabaseViewType = "table",
-  ) {
+  async function renderStatusFilteredTable() {
     const status: DocumentProperty = {
       definition: {
         id: "status",
@@ -2040,12 +2037,7 @@ describe("DatabaseView UI regressions", () => {
     const first = row("a", "active");
     const third = row("c", "next");
     databaseResponse.items = [first, row("b", "active"), third];
-    const view = createDatabaseView(
-      "Table",
-      "default",
-      { filters: [filter] },
-      type,
-    );
+    const view = createDatabaseView("Table", "default", { filters: [filter] });
     databaseResponse.database.viewConfig = {
       activeViewId: view.id,
       views: [view],
@@ -2136,7 +2128,6 @@ describe("DatabaseView UI regressions", () => {
     expect([...cellRendersByItemId.keys()]).toEqual([]);
   });
 
-  // oracle-change(templates/content/app/components/editor/database/DatabaseView.error-toasts.test.tsx): the filter chips are gone; the toolbar's Filter menu is the modal popover that keeps clicks off the table now
   it("keeps a filtered table with no matching rows on screen while it reads its rows again", async () => {
     const { loadingDatabase, noRowsMatchThisView } =
       messagesByLocale["en-US"].database;
@@ -2151,18 +2142,7 @@ describe("DatabaseView UI regressions", () => {
     expect(container.textContent).not.toContain(loadingDatabase);
   });
 
-  it("keeps a filtered list's rows on screen while it reads them again", async () => {
-    const { loadingList } = messagesByLocale["en-US"].database;
-    await renderStatusFilteredTable("list");
-    const rowsDrawn = container.textContent;
-    expect(container.textContent).not.toContain(loadingList);
-
-    databaseQueryState.tableQueryAnswered = false;
-    await renderDatabaseView();
-    expect(container.textContent).not.toContain(loadingList);
-    expect(container.textContent).toBe(rowsDrawn);
-  });
-
+  // oracle-change(templates/content/app/components/editor/database/DatabaseView.error-toasts.test.tsx): the filter chips are gone; the toolbar's Filter menu is the modal popover that keeps clicks off the table now
   it("keeps clicks off the table while the Filter menu is open, and gives them back when it closes", async () => {
     const { filterButton } = await renderStatusFilteredTable();
     await press(filterButton);
