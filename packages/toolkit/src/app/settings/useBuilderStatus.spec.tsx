@@ -4669,6 +4669,15 @@ describe("isBuilderConnectComplete", () => {
     ).toBe(true);
   });
 
+  it("keeps an old credential from finishing a pending AN Studio link", () => {
+    expect(
+      isBuilderConnectComplete(
+        { configured: true, anStudioLinkPending: true },
+        null,
+      ),
+    ).toBe(false);
+  });
+
   it("finishes a scoped connect only when that grant is newly saved", () => {
     const target = {
       scope: "org" as const,

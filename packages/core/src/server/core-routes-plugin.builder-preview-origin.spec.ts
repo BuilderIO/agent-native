@@ -362,6 +362,9 @@ describe("Builder connect Studio link", () => {
       "sec-fetch-site": "same-origin",
       "x-agent-native-preview-origin": PREVIEW_ORIGIN,
     });
+    expect(status.body).toEqual(
+      expect.objectContaining({ anStudioLinkPending: true }),
+    );
     const connectUrl = new URL(getStatusConnectUrl(status.body));
     connectUrl.searchParams.set(BUILDER_CONNECT_ATTEMPT_PARAM, ATTEMPT);
     const connect = await dispatch(
@@ -409,6 +412,7 @@ describe("Builder connect Studio link", () => {
     expect(status.body).toEqual(
       expect.objectContaining({ anStudioLinked: true }),
     );
+    expect(status.body).not.toHaveProperty("anStudioLinkPending");
   });
 
   it("links a member while personal API keys are restricted", async () => {

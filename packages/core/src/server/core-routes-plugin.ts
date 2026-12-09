@@ -4504,6 +4504,10 @@ export function createCoreRoutesPlugin(
               builderEnabled: !!projectId,
               branchProjectIdConfigured: !!projectId,
               branchProjectId: projectId || undefined,
+              ...(userEmail &&
+              (await getSetting(anStudioLinkPendingKey(userEmail)))
+                ? { anStudioLinkPending: true }
+                : {}),
             };
 
             if (
