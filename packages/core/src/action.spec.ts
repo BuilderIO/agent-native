@@ -3262,6 +3262,41 @@ describe("defineAction — outputSchema (return-value validation)", () => {
     }
   });
 
+  it.each([
+    { actionName: "rename-draft", label: "rename-draft" },
+    { actionName: undefined, label: "An action" },
+  ])(
+    "logs a refused invalid call before $label has loaded",
+    async ({ actionName, label }) => {
+      const action = defineAction({
+        description: "Rename the draft.",
+        run: async () => ({ ok: true }),
+      });
+      const load = vi.fn(async () => ({ default: action }));
+      const entry = deployedAction("rename-draft", { default: action }, load);
+      const log = vi.spyOn(console, "error").mockImplementation(() => {});
+      try {
+        await expect(
+          recordInvalidActionCall(
+            entry,
+            {},
+            { caller: "tool", actionName },
+            new Error("invalid"),
+          ),
+        ).resolves.toBe(false);
+        expect(log).toHaveBeenCalledExactlyOnceWith(
+          expect.stringContaining(
+            `[action] ${label} refused invalid arguments before its run, but its action has not loaded`,
+          ),
+        );
+        expect(load).not.toHaveBeenCalled();
+      } finally {
+        log.mockRestore();
+        await ensureActionEntryLoaded(entry);
+      }
+    },
+  );
+
   it('returns the configured fallback on mismatch under the "fallback" strategy', async () => {
     const fallback = { id: "fallback", count: 0 };
     const action = defineAction({
@@ -4794,6 +4829,14 @@ describe("preparedCallIsFor", () => {
       run: async () => "ok",
     });
 
+  it("accepts a prepared call for an entry without an execution key", async () => {
+    const save = define("Save");
+    const prepared = await actionCallIntent(save, { id: "a" });
+    if (!prepared.valid) throw prepared.error;
+
+    expect(preparedCallIsFor(prepared, { run: save.run })).toBe(true);
+  });
+
   it("matches a lazy entry by the action it loaded", async () => {
     const save = define("Save");
     const remove = define("Remove");
@@ -4818,6 +4861,32 @@ describe("schema and label readers on an action a deploy build has not loaded", 
       run: async () => ({ ok: true }),
     }),
   };
+
+  it("validates a prepared call with the schema from the loaded action", async () => {
+    const load = vi.fn(async () => module);
+    const entry = deployedAction("save-note", module, load);
+
+    const intent = await actionCallIntent(entry, { title: 42 });
+
+    expect(load).toHaveBeenCalledTimes(1);
+    expect(intent.valid).toBe(false);
+    if (intent.valid) throw new Error("expected an invalid call");
+    expect(intent.error).toBeInstanceOf(ActionInputValidationError);
+    expect(intent.error).toHaveProperty("paths", ["title"]);
+  });
+
+  it.each([null, "metadata", {}])(
+    "snapshots the input as-is when the entry schema is %j",
+    async (schema) => {
+      const input = { title: "Plan" };
+      const result = actionCallIntent({ schema }, input);
+      input.title = "Updated plan";
+      const prepared = await result;
+      if (!prepared.valid) throw prepared.error;
+
+      expect(preparedCallArguments(prepared)).toEqual({ title: "Plan" });
+    },
+  );
 
   it("throw instead of falling back", async () => {
     const loaded = deployedAction("save-note", module);
