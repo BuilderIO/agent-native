@@ -857,6 +857,16 @@ describe("add-content-database-source-field-property Builder refresh", () => {
       .where(
         eq(schema.contentDatabaseSourceRows.sourceRowId, f.rows[0].entryId),
       );
+    const originalSourceRows = (
+      await db
+        .select({
+          id: schema.contentDatabaseSourceRows.id,
+          sourceValuesJson: schema.contentDatabaseSourceRows.sourceValuesJson,
+        })
+        .from(schema.contentDatabaseSourceRows)
+        .where(eq(schema.contentDatabaseSourceRows.sourceId, f.sourceId))
+    ).sort((left, right) => left.id.localeCompare(right.id));
+    let sourceRowsAfterConflict: typeof originalSourceRows | null = null;
     const readBuilderEntries = vi
       .spyOn(
         await import("./_builder-cms-read-client.js"),
@@ -901,6 +911,16 @@ describe("add-content-database-source-field-property Builder refresh", () => {
         ) {
           throw error;
         }
+        sourceRowsAfterConflict = (
+          await db
+            .select({
+              id: schema.contentDatabaseSourceRows.id,
+              sourceValuesJson:
+                schema.contentDatabaseSourceRows.sourceValuesJson,
+            })
+            .from(schema.contentDatabaseSourceRows)
+            .where(eq(schema.contentDatabaseSourceRows.sourceId, f.sourceId))
+        ).sort((left, right) => left.id.localeCompare(right.id));
         await db
           .update(schema.contentDatabaseSourceRows)
           .set({
@@ -928,6 +948,7 @@ describe("add-content-database-source-field-property Builder refresh", () => {
       }),
     );
 
+    expect(sourceRowsAfterConflict).toEqual(originalSourceRows);
     expect(readBuilderEntries).toHaveBeenCalledOnce();
     expect(result.itemValues).toEqual([
       {
