@@ -355,8 +355,6 @@ export function documentStateResult(
     updatedAt: updated.updatedAt,
     revision,
     bodyRevision: updated.bodyRevision,
-    // A restore on a live-copy page writes through the live document. An open
-    // editor that read only the new body would apply it a second time.
     collabContentRevision:
       updated.collabBodyRevision === updated.bodyRevision ? revision : null,
     contentHash: documentContentHash(updated.content),

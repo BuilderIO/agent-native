@@ -594,7 +594,6 @@ export function applyHistoryToDocumentBody(
       content: restored.content,
       contentUpdatedAt: restored.updatedAt,
       contentRevision: restored.revision ?? null,
-      // A restore on a live-copy page is already in the live document.
       ...(restored.collabContentRevision !== undefined
         ? { collabContentRevision: restored.collabContentRevision }
         : {}),

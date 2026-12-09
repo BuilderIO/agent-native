@@ -866,9 +866,6 @@ describe("opening a page", () => {
     expectNoSave(opened);
   });
 
-  // A version restore on a live-copy page writes the restored body into the
-  // live document on the server. If this tab also wrote it, the server's
-  // update would add the restored paragraph a second time.
   it.each(["before", "after"] as const)(
     "shows a restore the live document already holds once, when the server's update arrives %s the editor hears of it",
     async (order) => {
@@ -902,7 +899,7 @@ describe("opening a page", () => {
         collabContentRevision: "restored-2",
       };
       act(() => {
-        expect(history!.replaceWithAuthoritativeContent(snapshot)).toBe(true);
+        expect(history?.replaceWithAuthoritativeContent(snapshot)).toBe(true);
         opened.render(snapshot);
       });
       await settle();

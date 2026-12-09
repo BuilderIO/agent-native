@@ -2805,8 +2805,6 @@ describe("a version restore on a switched page", () => {
       content: "First draft",
       bodyRevision: before.bodyRevision + 1,
     });
-    // The live document already holds the restored body. An open editor that
-    // missed this marker would apply the body itself, doubling the text.
     expect(restored.collabContentRevision).toBe(restored.revision);
     expect((await page("restore")).content).toBe("First draft");
     expect(await gateFor("restore")).toEqual({ writePath: "live_copy" });

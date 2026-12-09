@@ -80,7 +80,6 @@ describe("document editor history", () => {
         contentRevision: restored.revision,
       },
     );
-    // A live-copy restore tells the editor its live document already has it.
     applyHistoryToDocumentBody(false, controller, {
       ...restored,
       collabContentRevision: restored.revision,

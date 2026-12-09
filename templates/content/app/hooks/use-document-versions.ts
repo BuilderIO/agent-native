@@ -200,10 +200,6 @@ function patchHistoryWrite(
       ? { contentHash: page.contentHash }
       : {}),
   };
-  // On a live-copy page the restored body is already in the live document,
-  // and its update can reach the editor after this body does. Without the
-  // marker the editor applies the body itself, and the server's update then
-  // inserts the restored text a second time.
   if (page.collabContentRevision !== undefined) {
     patchDocumentCaches(queryClient, documentId, patch, {
       ...patch,
