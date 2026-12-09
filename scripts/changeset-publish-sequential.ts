@@ -43,10 +43,6 @@ const rootDir = path.resolve(
 );
 const registry = "https://registry.npmjs.org";
 const npmDistTag = process.env.AGENT_NATIVE_NPM_DIST_TAG ?? "latest";
-// npm hides each new version for minutes and moves the tag a publish names
-// only once that version appears, so publishing straight to npmDistTag points
-// it at packages whose dependencies npm is still hiding. Every version goes
-// here first and moves to npmDistTag after all of them are fetchable.
 const stagingDistTag = `${npmDistTag}-staging`;
 const availabilityPollIntervalMs = 10_000;
 const distTagReadBackTimeoutMs = 10 * 60_000;
@@ -641,9 +637,6 @@ async function moveDistTag(pkg: PublishPackage): Promise<void> {
   }
 }
 
-// Moves in dependency order and skips any package whose dependencies or peers
-// in this release did not move, so npmDistTag never names a package that needs
-// a version npmDistTag does not name yet.
 export async function promoteDistTags(
   packages: PublishPackage[],
   failedNames: Set<string>,
@@ -806,8 +799,6 @@ async function publishPackage(pkg: PublishPackage): Promise<boolean> {
       "--access",
       access,
       "--tag",
-      // A brand-new package has no npmDistTag version to keep, so its first
-      // version goes straight there.
       bootstrapToken ? npmDistTag : stagingDistTag,
       `--registry=${registry}`,
       bootstrapToken ? "--no-provenance" : "--provenance",
