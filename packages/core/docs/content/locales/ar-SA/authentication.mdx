@@ -339,6 +339,74 @@ export default createAuthPlugin({
 
 يجب أيضًا تهيئة رد الاتصال الاختياري `AuthOptions.getBrowserSession` للمصادقة المخصصة من أجل إمكانات واجهة المستخدم وموافقات المتصفح. يقبل `H3Event` ويعيد `AuthSession | null`، مثل `getSession`، لكن يجب أن يقرأ ملفات تعريف ارتباط المتصفح فقط، ولا يقرأ مطلقًا رموز الحامل أو رموز الاستعلام أو أي ترويسات أخرى. من دون هذا الخطاف الصريح، تُرجع هذه العمليات المخصصة للمتصفح `401`.
 
+مع `getSession` مخصص، لا يملك إطار العمل نموذج تسجيل دخول خاصًا به. يعيد `POST /_agent-native/auth/login` الرمز `501`، ولا يمسح `/_agent-native/auth/logout` إلا ملفات تعريف الارتباط الخاصة بإطار العمل، لذلك يسجّل المستخدمون الدخول والخروج عبر SDK المتصفح الخاص بموفّر المصادقة. يتحكم خياران في مستند تسجيل الدخول:
+
+- `loginHtml`: مستند HTML كامل يُقدَّم على `/sign-in` و`/login` و`/signup` والمسار القديم `/_agent-native/sign-in`، وتعيده أيضًا صفحات إطار العمل مثل MCP Connect وموافقة OAuth عندما يكون الزائر غير مسجّل الدخول. يحصل كل زائر على النسخة نفسها المخزنة مؤقتًا في CDN، لذا اجعله ثابتًا وتحقق من الجلسة عبر JavaScript في المتصفح. يصل الزوار المجهولون لصفحة خاصة إلى `/sign-in` مع وجهتهم مرمّزة في الاستعلام؛ وتتولى `signInJourneyInlineScript()` من `@agent-native/core/shared` فك ترميزها والتحقق منها، كما في المثال أدناه. بدون `loginHtml` تعرض هذه المسارات صفحة "Sign in is not configured".
+- `rootAuth`: يقدّم مستند تسجيل الدخول على `/` أيضًا، مع نص برمجي ينقل الزائر المسجّل الدخول إلى المسار الرئيسي للتطبيق. قيمته الافتراضية `true` عند تعيين `loginHtml`، ولا يفعل شيئًا عندما يكون المسار الرئيسي `/` أو في مساحة عمل ذات مصادقة مشتركة.
+
+يعمل الخياران مع Better Auth أيضًا، حيث يحل `loginHtml` محل صفحة تسجيل الدخول المدمجة، وتكون القيمة الافتراضية لـ `rootAuth` أيضًا `true` عند تعيين `marketing`.
+
+### مثال Clerk {#byoa-clerk}
+
+يسجّل SDK المتصفح من Clerk دخول المستخدم ويحتفظ بملف تعريف الارتباط `__session` الخاص بـ Clerk على نطاق تطبيقك. يتحقق `getSession` على الخادم من ملف تعريف الارتباط هذا باستخدام `@clerk/backend` في طلبات API وطلبات إطار العمل؛ ولا يستدعيه SSR أبدًا. أضف أولًا البريد الإلكتروني إلى رمز جلسة Clerk (Clerk Dashboard، **Sessions**، **Customize session token**) بالشكل `{"primaryEmail": "{{user.primary_email_address}}"}`، حتى يُتحقق من كل طلب دون استدعاء إضافي لـ Clerk API.
+
+```ts filename="server/plugins/auth.ts"
+import { createClerkClient } from "@clerk/backend";
+import {
+  createAuthPlugin,
+  readDeployCredentialEnv,
+} from "@agent-native/core/server";
+import { signInJourneyInlineScript } from "@agent-native/core/shared";
+
+const publishableKey = readDeployCredentialEnv("CLERK_PUBLISHABLE_KEY");
+const frontendApi = readDeployCredentialEnv("CLERK_FRONTEND_API");
+const clerk = createClerkClient({
+  secretKey: readDeployCredentialEnv("CLERK_SECRET_KEY"),
+  publishableKey,
+});
+
+async function clerkSession(request: Request) {
+  const state = await clerk.authenticateRequest(request, {
+    authorizedParties: ["https://app.example.com"],
+  });
+  if (!state.isAuthenticated) return null;
+  const email = state.toAuth().sessionClaims.primaryEmail;
+  return typeof email === "string" ? { email } : null;
+}
+
+export default createAuthPlugin({
+  getSession: (event) => clerkSession(event.req),
+  getBrowserSession: (event) =>
+    clerkSession(
+      new Request(event.req.url, {
+        headers: { cookie: event.req.headers.get("cookie") ?? "" },
+      }),
+    ),
+  loginHtml: `<!doctype html>
+<html>
+  <head>
+    <script defer crossorigin="anonymous" src="https://${frontendApi}/npm/@clerk/ui@1/dist/ui.browser.js"></script>
+    <script defer crossorigin="anonymous" data-clerk-publishable-key="${publishableKey}"
+      src="https://${frontendApi}/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script>
+  </head>
+  <body>
+    <div id="sign-in"></div>
+    <script>${signInJourneyInlineScript()}</script>
+    <script>
+      addEventListener("load", async () => {
+        await Clerk.load({ ui: { ClerkUI: window.__internal_ClerkUICtor } });
+        const target = __anCreateSignInJourney("", "/").journeyForLocation(location).resumeHref;
+        if (Clerk.isSignedIn) location.replace(target);
+        else Clerk.mountSignIn(document.getElementById("sign-in"), { forceRedirectUrl: target });
+      });
+    </script>
+  </body>
+</html>`,
+});
+```
+
+عيّن `CLERK_SECRET_KEY` و`CLERK_PUBLISHABLE_KEY` و`CLERK_FRONTEND_API` (مضيف Frontend API من Clerk Dashboard)، واستبدل `authorizedParties` بأصل تطبيقك. وسيطا `__anCreateSignInJourney` هما المسار الأساسي للتطبيق ومساره الرئيسي. يمرّر `getBrowserSession` ترويسة cookie فقط، لذلك لا يمكن لرمز bearer أن يحل محل جلسة المتصفح. سجّل الخروج باستخدام `Clerk.signOut()`.
+
 ## تطبيقات مساحة العمل العامة {#public-workspace-apps}
 
 تعتبر تطبيقات مساحة العمل داخلية بشكل افتراضي. للسماح للزائرين المجهولين بتحميل ملف عام

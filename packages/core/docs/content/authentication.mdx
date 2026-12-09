@@ -397,6 +397,74 @@ export default createAuthPlugin({
 
 Custom authentication must also configure the optional `AuthOptions.getBrowserSession` callback for UI capabilities and browser approvals. It accepts an `H3Event` and returns `AuthSession | null`, like `getSession`, but must read browser cookies only, never bearer tokens, query tokens, or other headers. Without this explicit hook, those browser-only operations return `401`.
 
+With a custom `getSession`, the framework has no sign-in form of its own. `POST /_agent-native/auth/login` returns `501`, and `/_agent-native/auth/logout` clears only the framework's cookies, so users sign in and out through your provider's browser SDK. Two options control the sign-in document:
+
+- `loginHtml`: a complete HTML document served at `/sign-in`, `/login`, `/signup`, and the legacy `/_agent-native/sign-in`, and by framework pages such as MCP connect and OAuth approval when the visitor is signed out. Every visitor gets the same CDN-cached copy, so keep it static and check the session in browser JavaScript. Anonymous visitors to a private page land on `/sign-in` with their destination encoded in the query; `signInJourneyInlineScript()` from `@agent-native/core/shared` decodes and validates it, as in the example below. Without `loginHtml`, these paths show a "Sign in is not configured" page.
+- `rootAuth`: also serve the sign-in document at `/`, with a script that moves a signed-in visitor to the app's home path. It defaults to `true` when `loginHtml` is set, and does nothing when the home path is `/` or in a shared-auth workspace.
+
+Both options work with Better Auth too, where `loginHtml` replaces the built-in sign-in page and `rootAuth` also defaults to `true` when `marketing` is set.
+
+### Clerk example {#byoa-clerk}
+
+Clerk's browser SDK signs the user in and keeps Clerk's `__session` cookie on your app's domain. The server `getSession` verifies that cookie with `@clerk/backend` on API and framework requests; SSR never calls it. First add the email to Clerk's session token (Clerk Dashboard, **Sessions**, **Customize session token**) as `{"primaryEmail": "{{user.primary_email_address}}"}`, so each request is verified without an extra Clerk API call.
+
+```ts filename="server/plugins/auth.ts"
+import { createClerkClient } from "@clerk/backend";
+import {
+  createAuthPlugin,
+  readDeployCredentialEnv,
+} from "@agent-native/core/server";
+import { signInJourneyInlineScript } from "@agent-native/core/shared";
+
+const publishableKey = readDeployCredentialEnv("CLERK_PUBLISHABLE_KEY");
+const frontendApi = readDeployCredentialEnv("CLERK_FRONTEND_API");
+const clerk = createClerkClient({
+  secretKey: readDeployCredentialEnv("CLERK_SECRET_KEY"),
+  publishableKey,
+});
+
+async function clerkSession(request: Request) {
+  const state = await clerk.authenticateRequest(request, {
+    authorizedParties: ["https://app.example.com"],
+  });
+  if (!state.isAuthenticated) return null;
+  const email = state.toAuth().sessionClaims.primaryEmail;
+  return typeof email === "string" ? { email } : null;
+}
+
+export default createAuthPlugin({
+  getSession: (event) => clerkSession(event.req),
+  getBrowserSession: (event) =>
+    clerkSession(
+      new Request(event.req.url, {
+        headers: { cookie: event.req.headers.get("cookie") ?? "" },
+      }),
+    ),
+  loginHtml: `<!doctype html>
+<html>
+  <head>
+    <script defer crossorigin="anonymous" src="https://${frontendApi}/npm/@clerk/ui@1/dist/ui.browser.js"></script>
+    <script defer crossorigin="anonymous" data-clerk-publishable-key="${publishableKey}"
+      src="https://${frontendApi}/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script>
+  </head>
+  <body>
+    <div id="sign-in"></div>
+    <script>${signInJourneyInlineScript()}</script>
+    <script>
+      addEventListener("load", async () => {
+        await Clerk.load({ ui: { ClerkUI: window.__internal_ClerkUICtor } });
+        const target = __anCreateSignInJourney("", "/").journeyForLocation(location).resumeHref;
+        if (Clerk.isSignedIn) location.replace(target);
+        else Clerk.mountSignIn(document.getElementById("sign-in"), { forceRedirectUrl: target });
+      });
+    </script>
+  </body>
+</html>`,
+});
+```
+
+Set `CLERK_SECRET_KEY`, `CLERK_PUBLISHABLE_KEY`, and `CLERK_FRONTEND_API` (the Frontend API host from the Clerk Dashboard), and replace `authorizedParties` with your app's origin. The arguments to `__anCreateSignInJourney` are the app's base path and home path. `getBrowserSession` passes only the cookie header, so a bearer token can't stand in for the browser session. Sign out with `Clerk.signOut()`.
+
 ## Public Workspace Apps {#public-workspace-apps}
 
 Workspace apps are internal by default. To let anonymous visitors load a public
