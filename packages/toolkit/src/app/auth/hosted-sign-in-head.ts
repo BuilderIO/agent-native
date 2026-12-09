@@ -8,6 +8,7 @@ import input from "@agent-native/design-system/parts/input.css?raw";
 import loadingScreen from "@agent-native/design-system/parts/loading-screen.css?raw";
 import separator from "@agent-native/design-system/parts/separator.css?raw";
 import signInForm from "@agent-native/design-system/parts/sign-in-form.css?raw";
+import spinner from "@agent-native/design-system/parts/spinner.css?raw";
 import theme from "@agent-native/design-system/themes/baseline.css?raw";
 import tokens from "@agent-native/design-system/tokens.css?raw";
 
@@ -23,6 +24,7 @@ const styles = [
   tokens,
   theme,
   button,
+  spinner,
   card,
   field,
   form,
