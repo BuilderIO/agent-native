@@ -1,4 +1,3 @@
-import { useT } from "@agent-native/core/client/i18n";
 import {
   IconId,
   IconThumbUpFilled,
@@ -5141,7 +5140,6 @@ export function AgentApprovalPrompt({
   runId: string;
 }) {
   const { labels, requestComposerFocus, threadId } = useAgentKit();
-  const t = useT();
   const control = useAgentKitControl();
   const [selected, setSelected] = useState<string[]>([]);
   const [input, setInput] = useState("");
@@ -5370,7 +5368,7 @@ export function AgentApprovalPrompt({
     ) : undefined;
   return (
     <ApprovalCard
-      title={kind === "approval" ? approvalQuestion(request, t) : request.title}
+      title={kind === "approval" ? approvalQuestion(request) : request.title}
       detail={kind === "approval" ? undefined : request.description}
       status={
         kind === "approval"

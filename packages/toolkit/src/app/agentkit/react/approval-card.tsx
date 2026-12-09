@@ -1,5 +1,4 @@
 import type { AgentApprovalRequest } from "@agent-native/agentkit/protocol";
-import { humanizeToolName } from "@agent-native/core/client/tool-display";
 import { IconChevronDown, IconShieldCheck } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
@@ -54,18 +53,36 @@ type ApprovalTranslate = (
   options?: Record<string, unknown>,
 ) => string;
 
-export function toolApprovalQuestion(toolName: unknown, t: ApprovalTranslate) {
+function approvalToolLabel(toolName: unknown): string | undefined {
+  if (
+    typeof toolName !== "string" ||
+    !/^[A-Za-z0-9_][A-Za-z0-9._:-]*$/.test(toolName)
+  ) {
+    return undefined;
+  }
+
+  const name = toolName.startsWith("mcp__")
+    ? (toolName.split("__").filter(Boolean).at(-1) ?? toolName)
+    : toolName;
+  return name
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/[._:-]+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+export function toolApprovalQuestion(toolName: unknown, t?: ApprovalTranslate) {
   const tool =
-    typeof toolName === "string" &&
-    /^[A-Za-z0-9_][A-Za-z0-9._:-]*$/.test(toolName)
-      ? humanizeToolName(toolName)
-      : t("agentChat.approval.action");
-  return t("agentChat.approval.question", { tool });
+    approvalToolLabel(toolName) ||
+    (t ? t("agentChat.approval.action") : "the requested action");
+  return t
+    ? t("agentChat.approval.question", { tool })
+    : `Approve to run ${tool}?`;
 }
 
 export function approvalQuestion(
   request: AgentApprovalRequest,
-  t: ApprovalTranslate,
+  t?: ApprovalTranslate,
 ) {
   const title = request.title.trim();
   if (
