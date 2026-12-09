@@ -6248,6 +6248,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       "textDecorationStyle",
       "textShadow",
       "textTransform",
+      "textWrap",
       "transform",
       "transformOrigin",
       "verticalAlign",
@@ -6877,6 +6878,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       textDecorationStyle: true,
       textShadow: true,
       textTransform: true,
+      textWrap: true,
       whiteSpace: true,
       wordBreak: true
     };
@@ -7255,6 +7257,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       "--an-vector-stroke-gradient",
       "--an-css-border-gradient",
       "--an-css-border-solid-color",
+      "--an-layout-guides",
       "border",
       "borderWidth",
       "borderStyle",
@@ -7490,6 +7493,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         textAlign: cs.textAlign,
         textTransform: cs.textTransform,
         textDecorationLine: cs.textDecorationLine,
+        textWrap: cs.getPropertyValue("text-wrap"),
+        wordBreak: cs.wordBreak,
         display: cs.display,
         overflow: cs.overflow,
         flexDirection: cs.flexDirection,

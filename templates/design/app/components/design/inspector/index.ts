@@ -28,8 +28,11 @@ export {
   type AutoLayoutSizing,
   type AutoLayoutSizingAxis,
   type AutoLayoutWrap,
+  SizingConstraintRows,
   SizingField,
+  type SizingConstraintKind,
   type SizingFieldProps,
+  useOpenSizingConstraints,
 } from "./AutoLayoutMatrix";
 export {
   ConstraintsPreview,

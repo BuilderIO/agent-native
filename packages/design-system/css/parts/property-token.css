@@ -37,6 +37,23 @@
   .property-token-field:not([data-bound]) > .select-trigger .select-icon {
     display: none;
   }
+  /* The field opens its list, so its frame, icon and chevron take the arrow;
+     only the text you can type in takes the text cursor. */
+  .property-token-combobox .input {
+    cursor: default;
+  }
+  .property-token-combobox .input-control {
+    cursor: text;
+  }
+  /* The list is the field's width; rows may widen it so they never clip,
+     but an empty or status message wraps inside it instead. */
+  .property-token-list > :is(.combobox-empty, .combobox-status) {
+    inline-size: 0;
+    min-inline-size: 100%;
+  }
+  .property-token-combobox [data-property-token-chevron] {
+    color: var(--fg-muted);
+  }
   .property-token-combobox[data-bound] .input-control {
     color: var(--fg-brand);
     text-overflow: ellipsis;
@@ -71,14 +88,30 @@
   .property-token-badge {
     flex-shrink: 1;
     min-inline-size: 0;
-    height: var(--control-height-1);
-    padding-inline: var(--space-1);
   }
-  /* The field's own edge and text color: binding marks the value, it does not
-     restyle it. */
-  .property-token-field .badge.property-token-badge {
-    box-shadow: inset 0 0 0 1px var(--line-strong);
+  /* The chip's text sits where the unbound value's text does: binding a
+     token never moves the value. */
+  .badge.property-token-badge[data-variant="surface"] {
+    block-size: var(--control-line-height-2);
+    padding-inline: var(--space-2);
+    margin-inline-start: calc(var(--space-1) * -1);
+    background-color: var(--gray-a2);
     color: var(--fg-default);
+  }
+  .select-value:has(> .property-token-badge) {
+    margin-inline-start: calc(var(--space-1) * -1);
+  }
+  .select-value > .badge.property-token-badge[data-variant="surface"] {
+    margin-inline-start: 0;
+  }
+  :is(.input[data-token-chip], .input:has(> [data-token-chip]))
+    > .input-control {
+    color: transparent;
+  }
+  .input-slot.property-token-chip {
+    min-inline-size: 0;
+    flex-shrink: 1;
+    padding-inline: 0;
   }
   .property-token-badge > span {
     overflow: hidden;
@@ -99,6 +132,10 @@
     color: var(--fg-muted);
     font: inherit;
   }
+  .property-token-option[data-highlighted]
+    :is(small, .property-token-shortcut) {
+    color: inherit;
+  }
   .property-token-swatch {
     forced-color-adjust: none;
     flex: none;
@@ -106,9 +143,6 @@
     block-size: var(--size-2);
     border-radius: var(--radius-1);
     box-shadow: inset 0 0 0 1px var(--line-subtle);
-  }
-  .property-token-search {
-    padding: var(--space-1) var(--space-1) 0;
   }
   .property-token-create {
     display: grid;

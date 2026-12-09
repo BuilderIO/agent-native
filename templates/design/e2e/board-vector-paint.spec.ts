@@ -260,14 +260,9 @@ test("a board pen shape's fill and stroke paint the shape, not the wrapper box",
   const strokeAddButtons = strokeSection.getByRole("button", {
     name: "Add stroke",
   });
-  await expect(strokeAddButtons).toHaveCount(2);
-  const headingAddStroke = strokeAddButtons.first();
-  const headingBounds = await headingAddStroke.boundingBox();
-  if (!headingBounds) throw new Error("Stroke heading has no bounds");
-  await page.mouse.click(
-    headingBounds.x + headingBounds.width - 4,
-    headingBounds.y + headingBounds.height / 2,
-  );
+  // oracle-change: the empty Stroke title is no longer a button; the header + button is the only add control
+  await expect(strokeAddButtons).toHaveCount(1);
+  await strokeAddButtons.click();
   await expect
     .poll(async () => (await boardVectorPaint(page))?.wrapperBorderWidth, {
       timeout: 15_000,

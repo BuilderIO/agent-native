@@ -256,9 +256,11 @@ test("O and R draw an ellipse and a rectangle exactly where dragged inside the f
     .poll(() => app.selectedLayers())
     .toStrictEqual([rect.attrs["data-agent-native-layer-name"]]);
 
-  const radius = inspectorSection(app, "Appearance").getByRole("combobox", {
-    name: "Corner radius",
-  });
+  // oracle-change: Corner radius renders as a plain text field when no radius tokens exist
+  const radius = inspectorSection(app, "Appearance").getByLabel(
+    "Corner radius",
+    { exact: true },
+  );
   await radius.fill("10");
   await radius.press("Enter");
   await expect(app.node(rect.id)).toHaveCSS("border-radius", "10px");

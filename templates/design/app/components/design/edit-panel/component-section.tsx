@@ -232,7 +232,7 @@ function MakeItRealCard({
       : t("designEditor.makeItRealCard.connect");
 
   return (
-    <div className="space-y-1">
+    <div className="flex flex-col gap-1">
       <div className="flex items-center gap-2 rounded-control border border-dashed border-line bg-fill-neutral px-2 py-1.5">
         <span
           className="size-1.5 shrink-0 rounded-full bg-fill-brand"

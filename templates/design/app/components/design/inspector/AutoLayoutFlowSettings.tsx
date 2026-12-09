@@ -244,7 +244,6 @@ function SettingsPopover({
       <InspectorControlPopoverContent
         title={title}
         onClose={() => setOpen(false)}
-        align="end"
       >
         {children}
       </InspectorControlPopoverContent>

@@ -228,7 +228,6 @@ function StrokeSettingsPopover({ children }: { children: ReactNode }) {
       <InspectorControlPopoverContent
         title={label}
         onClose={() => setOpen(false)}
-        align="end"
       >
         {children}
       </InspectorControlPopoverContent>
@@ -816,8 +815,6 @@ export function StrokeProperties({
   return (
     <PanelSection
       title={t("editPanel.sections.stroke")}
-      onEmptyTitleClick={addStroke}
-      emptyTitleActionLabel={t("editPanel.labels.addStroke")}
       actions={
         <>
           <SectionIconButton
@@ -930,8 +927,6 @@ function TextStrokeProperties({
   return (
     <PanelSection
       title={t("editPanel.sections.stroke")}
-      onEmptyTitleClick={addStroke}
-      emptyTitleActionLabel={t("editPanel.labels.addStroke")}
       actions={
         <SectionIconButton
           label={t("editPanel.labels.addStroke")}
@@ -1156,7 +1151,7 @@ function VectorEndpointControls({
 
   return (
     <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-1">
-      <div className="min-w-0 space-y-1">
+      <div className="min-w-0 flex flex-col gap-1">
         <SubsectionLabel>
           {t("designEditor.vectorEndpoints.startPoint")}
         </SubsectionLabel>
@@ -1169,7 +1164,7 @@ function VectorEndpointControls({
       >
         <IconArrowsLeftRight />
       </SectionIconButton>
-      <div className="min-w-0 space-y-1">
+      <div className="min-w-0 flex flex-col gap-1">
         <SubsectionLabel>
           {t("designEditor.vectorEndpoints.endPoint")}
         </SubsectionLabel>
@@ -1372,8 +1367,6 @@ function VectorStrokeProperties({
   return (
     <PanelSection
       title={t("editPanel.sections.stroke")}
-      onEmptyTitleClick={addStroke}
-      emptyTitleActionLabel={t("editPanel.labels.addStroke")}
       actions={
         <SectionIconButton
           label={t("editPanel.labels.addStroke")}

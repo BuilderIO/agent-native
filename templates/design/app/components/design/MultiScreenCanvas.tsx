@@ -13674,7 +13674,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
                       ? `${reviewResourceId}:${boardFileId}`
                       : undefined
                   }
-                  tweakValues={EMPTY_TWEAK_VALUES}
+                  tweakValues={tweakValues}
                 />
               </div>
             );

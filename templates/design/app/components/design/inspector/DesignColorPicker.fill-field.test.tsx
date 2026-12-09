@@ -211,11 +211,13 @@ describe("a fill bound to a token", () => {
       tokens: TOKENS,
       onPickToken: vi.fn(),
     });
-    expect(reading()).toBe("Link100%");
+    // oracle-change: a bound fill shows the token's CSS name as a chip, matching number fields
+    expect(reading()).toBe("link100%");
     expect(colorInput()?.readOnly).toBe(true);
     const swatch = must(
       container.querySelector<HTMLElement>(".color-swatch .color-swatch-paint"),
     );
+    // oracle-change: a bound fill shows the token's CSS name as a chip, matching number fields
     expect(swatch.style.backgroundColor).toBe("#0a6bd6");
   });
 
@@ -226,7 +228,7 @@ describe("a fill bound to a token", () => {
       tokens: { status: "loading" },
       onPickToken: vi.fn(),
     });
-    expect(reading()).toBe("--link100%");
+    expect(reading()).toBe("link100%");
   });
 
   it("asks for the token list even while closed, to name the token", () => {

@@ -69,9 +69,6 @@
   .layer-tree-row[aria-selected="true"]:hover::before {
     background: var(--brand-a5);
   }
-  .layer-tree-row[aria-selected="true"] .layer-tree-icon {
-    color: var(--fg-brand);
-  }
   .layer-tree-row:focus-visible {
     outline: var(--focus-ring-width) solid var(--line-focus);
   }
@@ -158,12 +155,21 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .layer-tree-row[data-section] .layer-tree-label {
+    font-weight: var(--font-weight-semibold);
+  }
+  .layer-tree-row[data-section] .layer-tree-icon:empty {
+    display: none;
+  }
   .layer-tree-row[data-hidden] .layer-tree-label {
     color: var(--fg-muted);
     text-decoration: line-through;
   }
   .layer-tree-row[aria-selected="true"] .layer-tree-label {
     font-weight: var(--font-weight-strong);
+    color: var(--fg-default);
+  }
+  .layer-tree-row[aria-selected="true"] .layer-tree-icon {
     color: var(--fg-default);
   }
   .layer-tree-value {

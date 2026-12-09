@@ -408,7 +408,6 @@ function ExportRow({
           <InspectorControlPopoverContent
             title={t("editPanel.export.settings")}
             onClose={() => setSettingsOpen(false)}
-            align="end"
             sideOffset={8}
           >
             {supported.includes("suffix") ? (
