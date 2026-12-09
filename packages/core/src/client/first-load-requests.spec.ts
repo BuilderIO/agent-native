@@ -80,6 +80,31 @@ describe("first-load request scheduler", () => {
     expect(fetch).toHaveBeenCalledTimes(FIRST_LOAD_MAX_IN_FLIGHT + 3);
   });
 
+  it("sends a keepalive write at once and counts it against the cap", async () => {
+    vi.useFakeTimers();
+    const { fetch, pending } = deferredFetch();
+    const scheduled = createFirstLoadRequestScheduler({
+      fetch,
+      pageHref: () => PAGE,
+    });
+    for (let i = 0; i < FIRST_LOAD_MAX_IN_FLIGHT; i += 1) {
+      void scheduled(`/_agent-native/page-${i}`);
+    }
+    void scheduled("/_agent-native/application-state/__url__", {
+      method: "PUT",
+      keepalive: true,
+    });
+    expect(fetch).toHaveBeenCalledTimes(FIRST_LOAD_MAX_IN_FLIGHT + 1);
+
+    void scheduled("/_agent-native/next");
+    nth(pending, 0).resolve(new Response("ok"));
+    await flush();
+    expect(fetch).toHaveBeenCalledTimes(FIRST_LOAD_MAX_IN_FLIGHT + 1);
+    nth(pending, 1).resolve(new Response("ok"));
+    await flush();
+    expect(fetch).toHaveBeenCalledTimes(FIRST_LOAD_MAX_IN_FLIGHT + 2);
+  });
+
   it("frees the slot of a request that stays open", async () => {
     vi.useFakeTimers();
     const { fetch } = deferredFetch();

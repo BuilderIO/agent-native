@@ -3,7 +3,7 @@ import { isBackendRequest } from "./backend-fetch.js";
 import { markPassThroughFetch } from "./fetch-transport.js";
 
 export const FIRST_LOAD_MAX_IN_FLIGHT = 4;
-export const FIRST_LOAD_SLOT_RELEASE_MS = 3_000;
+export const FIRST_LOAD_SLOT_RELEASE_MS = 6_000;
 export const FIRST_LOAD_QUIET_MS = 1_500;
 export const FIRST_LOAD_MAX_WINDOW_MS = 15_000;
 
@@ -21,11 +21,10 @@ function requestPriority(
     : undefined;
 }
 
-function isLongLived(
+function isStream(
   input: RequestInfo | URL,
   init: RequestInit | undefined,
 ): boolean {
-  if (init?.keepalive) return true;
   const headers = new Headers(
     init?.headers ??
       (typeof Request !== "undefined" && input instanceof Request
@@ -118,15 +117,16 @@ export function createFirstLoadRequestScheduler(options: {
   const scheduled = ((input: RequestInfo | URL, init?: RequestInit) => {
     if (
       !open ||
-      isLongLived(input, init) ||
+      isStream(input, init) ||
       !isAppServerRequest(input, options.pageHref())
     ) {
       return inner(input, init);
     }
     if (
-      inFlight < FIRST_LOAD_MAX_IN_FLIGHT &&
-      normal.length === 0 &&
-      low.length === 0
+      init?.keepalive ||
+      (inFlight < FIRST_LOAD_MAX_IN_FLIGHT &&
+        normal.length === 0 &&
+        low.length === 0)
     ) {
       return run(input, init);
     }
