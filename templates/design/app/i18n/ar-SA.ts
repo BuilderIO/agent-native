@@ -415,6 +415,7 @@ export default {
       addStroke: "إضافة حدود",
       addBorder: "إضافة إطار",
       addOutline: "إضافة مخطط",
+      mixedContentHint: "انقر على + لاستبدال المحتوى المختلط",
       offset: "الإزاحة",
       addEffect: "إضافة تأثير",
       removeLayer: "إزالة طبقة",

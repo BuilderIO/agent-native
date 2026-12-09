@@ -420,6 +420,7 @@ export default {
       addStroke: "Añadir trazo",
       addBorder: "Añadir borde",
       addOutline: "Añadir contorno",
+      mixedContentHint: "Haz clic en + para reemplazar el contenido mixto",
       offset: "Desfase",
       addEffect: "Añadir efecto",
       removeLayer: "Eliminar capa",

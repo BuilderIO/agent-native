@@ -328,7 +328,7 @@ describe("vector stroke gradient inspector", () => {
       );
     });
 
-    const text = host.textContent ?? "";
+    const text = host.textContent;
     expect(text).toContain("editPanel.sections.border");
     expect(text).toContain("editPanel.sections.outline");
     expect(text).not.toContain("editPanel.sections.stroke");
@@ -414,7 +414,7 @@ describe("vector stroke gradient inspector", () => {
         }),
       );
     });
-    const text = host.textContent ?? "";
+    const text = host.textContent;
     expect(text).toContain("editPanel.sections.stroke");
     expect(text).not.toContain("editPanel.sections.border");
     expect(text).not.toContain("editPanel.sections.outline");

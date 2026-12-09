@@ -344,6 +344,7 @@ export default {
       addStroke: "Add stroke",
       addBorder: "Add border",
       addOutline: "Add outline",
+      mixedContentHint: "Click + to replace mixed content",
       offset: "Offset",
       addEffect: "Add effect",
       removeLayer: "Remove layer",

@@ -608,6 +608,7 @@ export default {
       addStroke: "新增外框",
       addBorder: "新增邊框",
       addOutline: "新增輪廓",
+      mixedContentHint: "點擊 + 以取代混合內容",
       offset: "偏移",
       addEffect: "新增效果",
       removeLayer: "移除圖層",

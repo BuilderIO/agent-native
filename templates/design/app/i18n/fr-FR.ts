@@ -421,6 +421,7 @@ export default {
       addStroke: "Ajouter un contour",
       addBorder: "Ajouter une bordure",
       addOutline: "Ajouter un contour",
+      mixedContentHint: "Cliquez sur + pour remplacer le contenu mixte",
       offset: "Décalage",
       addEffect: "Ajouter un effet",
       removeLayer: "Supprimer le calque",

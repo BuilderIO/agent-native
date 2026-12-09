@@ -415,6 +415,7 @@ export default {
       addStroke: "선 추가",
       addBorder: "테두리 추가",
       addOutline: "윤곽선 추가",
+      mixedContentHint: "+를 클릭하여 혼합된 내용을 바꿉니다",
       offset: "오프셋",
       addEffect: "효과 추가",
       removeLayer: "레이어 제거",

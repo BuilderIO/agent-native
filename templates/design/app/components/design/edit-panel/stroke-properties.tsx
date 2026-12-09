@@ -190,7 +190,6 @@ function StrokeSettingsRow({
   );
 }
 
-/** A sharp corner drawn with the real join. */
 function StrokeJoinIcon({ join }: { join: string }) {
   return (
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
@@ -396,10 +395,6 @@ function BoxLineStyleSelect({
   );
 }
 
-/**
- * One native CSS box line. A border joins the box model, can be set per side,
- * and has no alignment; an outline is drawn outside layout and has an offset.
- */
 function BoxLineControl({
   kind,
   visible,
@@ -419,17 +414,17 @@ function BoxLineControl({
   kind: StrokeLayerKind;
   visible: boolean;
   color: string;
-  gradient?: string;
-  supportsGradient?: boolean;
+  gradient?: string | undefined;
+  supportsGradient?: boolean | undefined;
   width: string;
   sideWidths?: SideWidths;
   styleValue: string;
   outlineOffset?: string;
   onStyleChange: StyleChangeHandler;
-  onStylesChange?: StylesChangeHandler;
+  onStylesChange?: StylesChangeHandler | undefined;
   onRemove: () => void;
   element: ElementInfo;
-  breakpointOverrideContext?: BreakpointOverrideFieldContext;
+  breakpointOverrideContext?: BreakpointOverrideFieldContext | undefined;
 }) {
   const t = useT();
   const prefix = kind === "border" ? "border" : "outline";
@@ -665,7 +660,6 @@ function definedStyles(
   return patch;
 }
 
-/** A native CSS border: width, style and color per side, no alignment. */
 export function addBorderPatch(
   styles: Record<string, string>,
 ): Record<string, string> {
@@ -681,7 +675,6 @@ export function addBorderPatch(
   };
 }
 
-/** A native CSS outline: drawn outside layout, so it never moves the box. */
 export function addOutlinePatch(
   styles: Record<string, string>,
 ): Record<string, string> {
@@ -696,14 +689,11 @@ export function addOutlinePatch(
   };
 }
 
-const MIXED_CONTENT_HINT =
-  "Click + to replace mixed content"; /* i18n-ignore mixed-content helper text */
-
 type BoxLineSectionProps = {
   element: ElementInfo;
   onStyleChange: StyleChangeHandler;
-  onStylesChange?: StylesChangeHandler;
-  breakpointOverrideContext?: BreakpointOverrideFieldContext;
+  onStylesChange?: StylesChangeHandler | undefined;
+  breakpointOverrideContext?: BreakpointOverrideFieldContext | undefined;
 };
 
 export function BorderProperties({
@@ -794,7 +784,7 @@ export function BorderProperties({
     >
       {isMixed ? (
         <Text as="p" color="gray">
-          {MIXED_CONTENT_HINT}
+          {t("editPanel.labels.mixedContentHint")}
         </Text>
       ) : borderExists ? (
         <BoxLineControl
@@ -876,7 +866,7 @@ export function OutlineProperties({
     >
       {isMixed ? (
         <Text as="p" color="gray">
-          {MIXED_CONTENT_HINT}
+          {t("editPanel.labels.mixedContentHint")}
         </Text>
       ) : outlineExists ? (
         <BoxLineControl
@@ -903,7 +893,6 @@ export function OutlineProperties({
   );
 }
 
-/** Text keeps its glyph stroke and SVG its geometry stroke; every other element gets Border and Outline. */
 export function StrokeProperties({
   element,
   onStyleChange,
@@ -954,7 +943,7 @@ function TextStrokeProperties({
 }: {
   element: ElementInfo;
   onStyleChange: StyleChangeHandler;
-  onStylesChange?: StylesChangeHandler;
+  onStylesChange?: StylesChangeHandler | undefined;
 }) {
   const t = useT();
   const styles = element.computedStyles;
@@ -1064,7 +1053,7 @@ function VectorEndpointControls({
   element: ElementInfo;
   styles: Record<string, string>;
   onStyleChange: StyleChangeHandler;
-  onStylesChange?: StylesChangeHandler;
+  onStylesChange?: StylesChangeHandler | undefined;
 }) {
   const t = useT();
   const startStyle = styles[VECTOR_START_ENDPOINT_PROPERTY];
@@ -1406,8 +1395,8 @@ function VectorStrokeProperties({
 }: {
   element: ElementInfo;
   onStyleChange: StyleChangeHandler;
-  onStylesChange?: StylesChangeHandler;
-  breakpointOverrideContext?: BreakpointOverrideFieldContext;
+  onStylesChange?: StylesChangeHandler | undefined;
+  breakpointOverrideContext?: BreakpointOverrideFieldContext | undefined;
 }) {
   const t = useT();
   const styles = element.computedStyles;
@@ -1435,7 +1424,6 @@ function VectorStrokeProperties({
   )
     ? (styles["--an-vector-stroke-position"] as StrokePosition)
     : "center";
-  // A closed path has no start or end; the path kind is the only one that can be closed.
   const supportsEndpointControls =
     element.tagName?.toLowerCase() === "svg" &&
     isVectorEndpointPrimitiveKind(element.primitiveKind) &&

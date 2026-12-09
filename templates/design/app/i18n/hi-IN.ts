@@ -414,6 +414,7 @@ export default {
       addStroke: "स्ट्रोक जोड़ें",
       addBorder: "बॉर्डर जोड़ें",
       addOutline: "आउटलाइन जोड़ें",
+      mixedContentHint: "मिश्रित सामग्री बदलने के लिए + पर क्लिक करें",
       offset: "ऑफ़सेट",
       addEffect: "प्रभाव जोड़ें",
       removeLayer: "परत हटाएं",

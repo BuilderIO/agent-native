@@ -424,6 +424,7 @@ export default {
       addStroke: "Kontur hinzufügen",
       addBorder: "Rahmen hinzufügen",
       addOutline: "Kontur hinzufügen",
+      mixedContentHint: "Auf + klicken, um gemischte Inhalte zu ersetzen",
       offset: "Versatz",
       addEffect: "Effekt hinzufügen",
       removeLayer: "Ebene entfernen",

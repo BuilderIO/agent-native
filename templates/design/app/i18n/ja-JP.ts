@@ -419,6 +419,7 @@ export default {
       addStroke: "線を追加",
       addBorder: "ボーダーを追加",
       addOutline: "アウトラインを追加",
+      mixedContentHint: "+ をクリックして混在した内容を置き換えます",
       offset: "オフセット",
       addEffect: "エフェクトを追加",
       removeLayer: "レイヤーを削除",

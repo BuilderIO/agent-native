@@ -405,6 +405,7 @@ export default {
       addStroke: "添加描边",
       addBorder: "添加边框",
       addOutline: "添加轮廓",
+      mixedContentHint: "点击 + 以替换混合内容",
       offset: "偏移",
       addEffect: "添加效果",
       removeLayer: "移除图层",
