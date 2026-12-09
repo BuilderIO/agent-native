@@ -533,13 +533,11 @@ async function moveMediaCommentsOffDeletedTables(
     const stored = await loadStoredIdentity(db, field.id);
     if (!stored) continue;
     // guard:allow-unscoped — the body of a page whose block table this write deletes.
-    const page = (
-      await db
-        .select({ content: schema.documents.content })
-        .from(schema.documents)
-        .where(eq(schema.documents.id, field.documentId))
-    ).at(0);
-    const markdown = page?.content ?? "";
+    const pages = await db
+      .select({ content: schema.documents.content })
+      .from(schema.documents)
+      .where(eq(schema.documents.id, field.documentId));
+    const markdown = pages.length > 0 ? pages[0].content : "";
     await moveMediaCommentsOffTableIds({
       db,
       documentId: field.documentId,
