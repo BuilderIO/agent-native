@@ -8,6 +8,7 @@ import { ItemMedia } from "../../../ui/base-ui/item.js";
 import { cn } from "../../../utils.js";
 
 const SESSION_REPLAY_MASK_PROPS = { "data-an-mask": "" } as const;
+const STRUCTURED_APPROVAL_COPY = /(?:^|\n)\s*(?:```|\{|\[)/;
 
 export type ApprovalDecision = "approve" | "deny";
 
@@ -87,6 +88,7 @@ export function approvalQuestion(
   const title = request.title.trim();
   if (
     title &&
+    !STRUCTURED_APPROVAL_COPY.test(title) &&
     title !== "Approve this tool call?" &&
     (request.metadata?.actionQuestion === true ||
       request.metadata?.input === undefined)
@@ -94,6 +96,22 @@ export function approvalQuestion(
     return title;
   }
   return toolApprovalQuestion(request.metadata?.toolName, t);
+}
+
+export function approvalDescription(request: AgentApprovalRequest) {
+  const description = request.description?.trim();
+  const { toolName, toolCallId } = request.metadata ?? {};
+  if (
+    !description ||
+    STRUCTURED_APPROVAL_COPY.test(description) ||
+    description === toolName ||
+    (typeof toolName === "string" &&
+      typeof toolCallId === "string" &&
+      description === `${toolName} · ${toolCallId}`)
+  ) {
+    return undefined;
+  }
+  return description;
 }
 
 export interface ApprovalCardAction {

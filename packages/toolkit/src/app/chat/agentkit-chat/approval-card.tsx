@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import {
   ApprovalCard,
+  approvalDescription,
   approvalQuestion,
   approvalRequestKind,
   type ApprovalCardAction,
@@ -102,6 +103,7 @@ function SimpleToolApproval({
   return (
     <ApprovalCard
       title={approvalQuestion(request, t)}
+      detail={approvalDescription(request)}
       status={t("agentChat.approval.pending")}
       actions={actions}
       busy={resolution.pending}
