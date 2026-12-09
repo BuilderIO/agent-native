@@ -1,4 +1,8 @@
-import { defineAction, fail } from "@agent-native/core/action";
+import {
+  ActionContractError,
+  defineAction,
+  fail,
+} from "@agent-native/core/action";
 import { recordChange } from "@agent-native/core/server";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
@@ -62,10 +66,11 @@ export function sourceRefreshSummary(args: {
       : `${snapshot.sourceName} refreshed read-only from Notion but stopped at ${args.notionStoppedAt} rows; more rows remain in Notion, and the next refresh reads on from there.`;
   }
   if (snapshot.sourceType === "analytics-panel") {
-    const metadata: Record<string, unknown> = snapshot.metadata;
-    const { totalRows, fetchedRowCount } = metadata;
-    return typeof totalRows === "number" &&
-      typeof fetchedRowCount === "number" &&
+    const totalRows = snapshot.metadata.analytics?.totalRows ?? null;
+    const fetchedRowCount =
+      snapshot.metadata.analytics?.fetchedRowCount ?? null;
+    return totalRows !== null &&
+      fetchedRowCount !== null &&
       fetchedRowCount < totalRows
       ? `${snapshot.sourceName} refreshed from Analytics and kept the first ${fetchedRowCount} of ${totalRows} rows.`
       : `${snapshot.sourceName} refreshed from Analytics.`;
@@ -88,6 +93,17 @@ function notionSweep(metadata: Record<string, unknown>) {
     : null;
 }
 
+function narrowerDashboardAudience(
+  error: unknown,
+): Record<string, unknown> | undefined {
+  if (!(error instanceof ActionContractError)) return undefined;
+  if (error.errorCode !== "analytics_source_too_wide") return undefined;
+  const audience = error.details?.dashboardAudience;
+  return audience === "private" || audience === "org" || audience === "public"
+    ? { dashboardAudience: audience }
+    : undefined;
+}
+
 async function failReadOnlyRefresh(args: {
   sourceId: string;
   claimId: string;
@@ -101,6 +117,7 @@ async function failReadOnlyRefresh(args: {
     message:
       args.error instanceof Error ? args.error.message : String(args.error),
     now: new Date().toISOString(),
+    metadataPatch: narrowerDashboardAudience(args.error),
   }).catch((recordError: unknown) => {
     console.warn(
       `[${args.logLabel}] saving the refresh error failed:`,
@@ -376,12 +393,15 @@ export default defineAction({
             offset: 0,
             documentId: database.documentId,
           });
-          const missingKey = analyticsJoinColumnProblem({
-            metadata: claim.metadata,
-            fields: read.fields,
-            panelTitle:
-              analyticsPanelSourceName(read.metadata) ?? source.sourceName,
-          });
+          const columnsKnown = read.fields.length > 0;
+          const missingKey = columnsKnown
+            ? analyticsJoinColumnProblem({
+                metadata: claim.metadata,
+                fields: read.fields,
+                panelTitle:
+                  analyticsPanelSourceName(read.metadata) ?? source.sourceName,
+              })
+            : null;
           if (missingKey) {
             fail(missingKey, {
               errorCode: "analytics_source_key_missing",
@@ -398,14 +418,16 @@ export default defineAction({
             keepRowsNotRead: false,
             refreshClaimId: claimId,
           });
-          await seedSecondarySourceFields({
-            sourceId: source.id,
-            ownerEmail: database.ownerEmail,
-            sourceType: "analytics-panel",
-            modelFields: read.fields,
-            sampleEntry: read.entries[0],
-            now,
-          });
+          if (columnsKnown) {
+            await seedSecondarySourceFields({
+              sourceId: source.id,
+              ownerEmail: database.ownerEmail,
+              sourceType: "analytics-panel",
+              modelFields: read.fields,
+              sampleEntry: read.entries[0],
+              now,
+            });
+          }
           await updateReadOnlySourceMetadata({
             sourceId: source.id,
             sourceType: "analytics-panel",

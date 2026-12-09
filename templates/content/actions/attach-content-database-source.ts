@@ -19,6 +19,7 @@ import {
   ANALYTICS_SOURCE_MAX_ROWS,
   analyticsPanelSourceName,
   analyticsPanelSourceTableFromInput,
+  analyticsSourceStillFits,
 } from "./_analytics-panel-source-adapter.js";
 import {
   readBuilderCmsContentEntries,
@@ -541,6 +542,17 @@ export default defineAction({
           documentId: database.documentId,
         }));
 
+      const keyField = args.join.secondary.keyField;
+      if (
+        sourceType === "analytics-panel" &&
+        !modelFields.some((field) => field.name === keyField)
+      ) {
+        fail(
+          `The ${analyticsPanelSourceName(adapterMetadata) ?? "Analytics"} panel has no ${keyField} column to match rows on. Pick one of its columns as the match key.`,
+          { errorCode: "analytics_source_key_missing", statusCode: 400 },
+        );
+      }
+
       const secondaryId = await insertSecondarySource({
         database,
         expectedPrimarySourceId: existingSource.id,
@@ -552,6 +564,30 @@ export default defineAction({
         sourceTable,
         now,
       });
+      if (sourceType === "analytics-panel") {
+        await updateReadOnlySourceMetadata({
+          sourceId: secondaryId,
+          sourceType,
+          sourceTable,
+          fetchedAt: adapterFetchedAt,
+          now,
+          message: adapterMessage,
+          metadata: adapterMetadata,
+        });
+        const problem = await analyticsSourceStillFits({
+          documentId: database.documentId,
+          metadata: adapterMetadata ?? {},
+        });
+        if (problem) {
+          await getDb()
+            .delete(schema.contentDatabaseSources)
+            .where(eq(schema.contentDatabaseSources.id, secondaryId));
+          fail(problem, {
+            errorCode: "analytics_source_too_wide",
+            statusCode: 403,
+          });
+        }
+      }
       await storeSecondarySourceRows({
         sourceId: secondaryId,
         ownerEmail: database.ownerEmail,
@@ -582,10 +618,7 @@ export default defineAction({
           ...builderCmsAttachReadMetadata(builderRead),
         });
       }
-      if (
-        sourceType === "notion-database" ||
-        sourceType === "analytics-panel"
-      ) {
+      if (sourceType === "notion-database") {
         await updateReadOnlySourceMetadata({
           sourceId: secondaryId,
           sourceType,

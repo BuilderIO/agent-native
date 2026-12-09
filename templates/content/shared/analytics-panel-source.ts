@@ -3,6 +3,8 @@ import {
   type AnalyticsPanelCaptureRequest,
 } from "@agent-native/core/shared";
 
+import type { ContentAnalyticsSourceStatus } from "./api.js";
+
 export const ANALYTICS_PANEL_SOURCE_TYPE = "analytics-panel";
 
 export function analyticsPanelSourceTable(
@@ -14,6 +16,28 @@ export function analyticsPanelSourceTable(
   );
   if (filters.length === 0) return path;
   return `${path}?${new URLSearchParams(filters).toString()}`;
+}
+
+function countOf(value: unknown): number | null {
+  return typeof value === "number" && Number.isInteger(value) && value >= 0
+    ? value
+    : null;
+}
+
+export function analyticsSourceStatus(
+  metadata: Record<string, unknown>,
+): ContentAnalyticsSourceStatus {
+  const dashboard = metadata.dashboard;
+  const title =
+    dashboard && typeof dashboard === "object"
+      ? (dashboard as { title?: unknown }).title
+      : undefined;
+  return {
+    dashboardTitle:
+      typeof title === "string" && title.trim() ? title.trim() : null,
+    totalRows: countOf(metadata.totalRows),
+    fetchedRowCount: countOf(metadata.fetchedRowCount),
+  };
 }
 
 export function parseAnalyticsPanelSourceTable(

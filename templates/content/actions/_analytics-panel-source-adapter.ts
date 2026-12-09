@@ -3,11 +3,15 @@ import {
   analyticsPanelRowsSchema,
   checkEmbedAudience,
   parseAnalyticsPanelLink,
-  type AnalyticsCaptureCell,
+  type AnalyticsPanelRowCell,
   type AnalyticsPanelRows,
   type EmbedVisibility,
 } from "@agent-native/core/shared";
 
+import {
+  collectionRowPagesAudience,
+  widerAudience,
+} from "../server/lib/analytics-chart-sharing.js";
 import {
   analyticsLinkOrigins,
   requestAnalytics,
@@ -39,7 +43,7 @@ const HTTP_URL = /^https?:\/\/\S+$/i;
 
 type ColumnType = "number" | "checkbox" | "date" | "url" | "text";
 
-function columnType(values: readonly AnalyticsCaptureCell[]): ColumnType {
+function columnType(values: readonly AnalyticsPanelRowCell[]): ColumnType {
   const present = values.filter((value) => value !== null && value !== "");
   if (present.length === 0) return "text";
   if (present.every((value) => typeof value === "number")) return "number";
@@ -56,7 +60,7 @@ function columnType(values: readonly AnalyticsCaptureCell[]): ColumnType {
 }
 
 function cellValue(
-  value: AnalyticsCaptureCell,
+  value: AnalyticsPanelRowCell,
   type: ColumnType,
 ): DocumentPropertyValue {
   if (value === null) return null;
@@ -80,7 +84,7 @@ function columnLabel(column: string, labels: Record<string, string>): string {
 
 function uniqueColumn(
   columns: readonly string[],
-  rows: readonly (readonly AnalyticsCaptureCell[])[],
+  rows: readonly (readonly AnalyticsPanelRowCell[])[],
 ): number | null {
   if (rows.length === 0) return null;
   for (let index = 0; index < columns.length; index++) {
@@ -102,9 +106,22 @@ function analyticsRefusal(
   message: string,
   errorCode: string,
   statusCode: number,
+  details?: Record<string, unknown>,
 ): never {
-  fail(message, { errorCode, statusCode });
+  fail(message, { errorCode, statusCode, ...(details ? { details } : {}) });
 }
+
+const COLLECTION_REFUSALS = {
+  signedOut: {
+    message: "Sign in to read Analytics panels into a collection.",
+    errorCode: "analytics_source_signed_out",
+  },
+  editRequired: {
+    message:
+      "Only the collection's editors can add or refresh its Analytics panel.",
+    errorCode: "analytics_source_edit_required",
+  },
+};
 
 async function readBatch(
   request: NonNullable<ReturnType<typeof parseAnalyticsPanelSourceTable>>,
@@ -159,7 +176,7 @@ export function analyticsJoinColumnProblem(args: {
   ) {
     return null;
   }
-  return `The ${args.panelTitle} panel no longer has the ${keyField} column this collection matches its rows on, so its rows stay as they were. Add the column back in Analytics, or pick another match key.`;
+  return `The ${args.panelTitle} panel no longer has the ${keyField} column this collection matches its rows on, so its rows stay as they were. Add the column back in Analytics, or remove this source and add the panel again with another match key.`;
 }
 
 export function analyticsPanelAudienceProblem(args: {
@@ -175,8 +192,51 @@ export function analyticsPanelAudienceProblem(args: {
     ),
     strict: true,
   });
+  return verdict === "ok" ? null : audienceProblemMessage(args.dashboard.title);
+}
+
+function audienceProblemMessage(dashboardTitle: string): string {
+  return `More people can open this collection, or one of its row pages, than the ${dashboardTitle} dashboard. A collection lists the panel's rows, so it can't reach more people than its dashboard. Narrow that sharing, or share the dashboard more widely in Analytics first.`;
+}
+
+async function collectionReach(
+  documentId: string,
+  collection: EmbedPage,
+): Promise<EmbedPage> {
+  return {
+    ...collection,
+    visibility: widerAudience(
+      collection.visibility,
+      await collectionRowPagesAudience(documentId),
+    ),
+  };
+}
+
+export async function analyticsSourceStillFits(args: {
+  documentId: string;
+  metadata: Record<string, unknown>;
+}): Promise<string | null> {
+  const collection = await authorizeEmbedPage(
+    args.documentId,
+    "editor",
+    COLLECTION_REFUSALS,
+  );
+  const audience = args.metadata.dashboardAudience;
+  const { verdict } = checkEmbedAudience({
+    action: "insert",
+    page: (await collectionReach(args.documentId, collection)).visibility,
+    source: audience === "public" || audience === "org" ? audience : "private",
+    strict: true,
+  });
   if (verdict === "ok") return null;
-  return `More people can open this collection than the ${args.dashboard.title} dashboard. A collection lists the panel's rows, so it can't reach more people than its dashboard. Narrow the collection's sharing, or share the dashboard more widely in Analytics first.`;
+  const dashboard = args.metadata.dashboard;
+  const title =
+    dashboard && typeof dashboard === "object"
+      ? (dashboard as { title?: unknown }).title
+      : undefined;
+  return audienceProblemMessage(
+    typeof title === "string" && title.trim() ? title.trim() : "Analytics",
+  );
 }
 
 export async function readAnalyticsPanelSource(args: {
@@ -196,35 +256,36 @@ export async function readAnalyticsPanelSource(args: {
     );
   }
   const collection = args.documentId
-    ? await authorizeEmbedPage(args.documentId, "editor", {
-        signedOut: {
-          message: "Sign in to read Analytics panels into a collection.",
-          errorCode: "analytics_source_signed_out",
-        },
-        editRequired: {
-          message:
-            "Only the collection's editors can add or refresh its Analytics panel.",
-          errorCode: "analytics_source_edit_required",
-        },
-      })
+    ? await authorizeEmbedPage(args.documentId, "editor", COLLECTION_REFUSALS)
     : null;
   const orgId = collection?.authorityOrgId ?? null;
 
   const first = await readBatch(request, 0, orgId);
-  if (collection) {
+  if (collection && args.documentId) {
     const problem = analyticsPanelAudienceProblem({
-      collection,
+      collection: await collectionReach(args.documentId, collection),
       dashboard: first.dashboard,
     });
-    if (problem) analyticsRefusal(problem, "analytics_source_too_wide", 403);
+    if (problem) {
+      analyticsRefusal(problem, "analytics_source_too_wide", 403, {
+        dashboardAudience: visibilityForPageOrganization(
+          first.dashboard.visibility,
+          collection,
+        ),
+      });
+    }
   }
   const rows = [...first.rows];
+  let truncated = first.truncated;
   const cap = Math.min(ANALYTICS_SOURCE_MAX_ROWS, Math.max(1, args.limit));
   let nextOffset = first.nextOffset;
   while (nextOffset !== null && rows.length < cap) {
     const batch = await readBatch(request, nextOffset, orgId);
     if (
       batch.panel.fingerprint !== first.panel.fingerprint ||
+      batch.resultFingerprint !== first.resultFingerprint ||
+      batch.totalRows !== first.totalRows ||
+      batch.dashboard.visibility !== first.dashboard.visibility ||
       batch.columns.join("\u0000") !== first.columns.join("\u0000")
     ) {
       analyticsRefusal(
@@ -234,6 +295,7 @@ export async function readAnalyticsPanelSource(args: {
       );
     }
     rows.push(...batch.rows);
+    truncated ||= batch.truncated;
     nextOffset = batch.nextOffset;
   }
   const kept = rows.slice(0, cap);
@@ -293,7 +355,7 @@ export async function readAnalyticsPanelSource(args: {
       fetchedRowCount: kept.length,
       rowKeyColumn: keyIndex === null ? null : first.columns[keyIndex],
       hasMore,
-      truncated: first.truncated,
+      truncated,
     },
   };
 }

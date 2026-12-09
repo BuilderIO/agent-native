@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   requestAnalytics: vi.fn(),
   authorizeEmbedPage: vi.fn(),
+  collectionRowPagesAudience: vi.fn(),
 }));
 
 vi.mock("../server/db/index.js", () => ({
@@ -17,6 +18,13 @@ vi.mock("../server/lib/analytics-peer.js", () => ({
   analyticsLinkOrigins: () => ["https://analytics.example.test"],
 }));
 
+vi.mock("../server/lib/analytics-chart-sharing.js", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("../server/lib/analytics-chart-sharing.js")
+  >()),
+  collectionRowPagesAudience: mocks.collectionRowPagesAudience,
+}));
+
 vi.mock("./_embed-page-access.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./_embed-page-access.js")>()),
   authorizeEmbedPage: mocks.authorizeEmbedPage,
@@ -26,6 +34,7 @@ import {
   analyticsJoinColumnProblem,
   analyticsPanelSourceName,
   analyticsPanelSourceTableFromInput,
+  analyticsSourceStillFits,
   readAnalyticsPanelSource,
 } from "./_analytics-panel-source-adapter";
 
@@ -67,6 +76,7 @@ function batch(offset: number, count: number, totalRows: number) {
       totalRows,
       nextOffset: end < totalRows ? end : null,
       truncated: false,
+      resultFingerprint: "result-1",
       capturedAt: "2026-12-09T15:00:00.000Z",
     },
   };
@@ -80,6 +90,8 @@ beforeEach(() => {
     orgId: "org_1",
     authorityOrgId: "org_1",
   });
+  mocks.collectionRowPagesAudience.mockReset();
+  mocks.collectionRowPagesAudience.mockResolvedValue("private");
 });
 
 describe("readAnalyticsPanelSource", () => {
@@ -212,6 +224,24 @@ describe("readAnalyticsPanelSource", () => {
     ).rejects.toThrow(/More people can open this collection/);
   });
 
+  it("refuses when a row page reaches more people than the dashboard, and says how far the dashboard reaches", async () => {
+    mocks.collectionRowPagesAudience.mockResolvedValue("public");
+    mocks.requestAnalytics.mockResolvedValueOnce(batch(0, 10, 10));
+
+    await expect(
+      readAnalyticsPanelSource({
+        sourceTable: "traffic/articles",
+        limit: 5000,
+        offset: 0,
+        documentId: "doc_1",
+      }),
+    ).rejects.toMatchObject({
+      errorCode: "analytics_source_too_wide",
+      details: { dashboardAudience: "org" },
+    });
+    expect(mocks.collectionRowPagesAudience).toHaveBeenCalledWith("doc_1");
+  });
+
   it("passes on Analytics' refusal", async () => {
     mocks.requestAnalytics.mockResolvedValueOnce({
       ok: false,
@@ -244,6 +274,40 @@ describe("readAnalyticsPanelSource", () => {
         documentId: "doc_1",
       }),
     ).rejects.toThrow(/changed while its rows were being read/);
+  });
+
+  it("refuses batches that come from different runs of the panel", async () => {
+    const rerun = batch(1000, 10, 1010);
+    rerun.data.resultFingerprint = "result-2";
+    mocks.requestAnalytics
+      .mockResolvedValueOnce(batch(0, 1000, 1010))
+      .mockResolvedValueOnce(rerun);
+
+    await expect(
+      readAnalyticsPanelSource({
+        sourceTable: "traffic/articles",
+        limit: 5000,
+        offset: 0,
+        documentId: "doc_1",
+      }),
+    ).rejects.toMatchObject({ errorCode: "analytics_source_changed" });
+  });
+
+  it("keeps a later batch's note that rows were cut", async () => {
+    const cut = batch(1000, 10, 1010);
+    cut.data.truncated = true;
+    mocks.requestAnalytics
+      .mockResolvedValueOnce(batch(0, 1000, 1010))
+      .mockResolvedValueOnce(cut);
+
+    const read = await readAnalyticsPanelSource({
+      sourceTable: "traffic/articles",
+      limit: 5000,
+      offset: 0,
+      documentId: "doc_1",
+    });
+
+    expect(read.metadata).toMatchObject({ truncated: true });
   });
 
   it("refuses a source that names no panel", async () => {
@@ -294,7 +358,7 @@ describe("analyticsJoinColumnProblem", () => {
         panelTitle: "Top articles",
       }),
     ).toBe(
-      "The Top articles panel no longer has the page_path column this collection matches its rows on, so its rows stay as they were. Add the column back in Analytics, or pick another match key.",
+      "The Top articles panel no longer has the page_path column this collection matches its rows on, so its rows stay as they were. Add the column back in Analytics, or remove this source and add the panel again with another match key.",
     );
   });
 
@@ -313,5 +377,37 @@ describe("analyticsJoinColumnProblem", () => {
         panelTitle: "Top articles",
       }),
     ).toBeNull();
+  });
+});
+
+describe("analyticsSourceStillFits", () => {
+  it("passes while the collection and its row pages reach no further than the dashboard", async () => {
+    await expect(
+      analyticsSourceStillFits({
+        documentId: "doc_1",
+        metadata: { dashboardAudience: "org", dashboard: { title: "Traffic" } },
+      }),
+    ).resolves.toBeNull();
+  });
+
+  it("names the dashboard when sharing widened while the panel was read", async () => {
+    mocks.authorizeEmbedPage.mockResolvedValue({
+      visibility: "public",
+      orgId: "org_1",
+      authorityOrgId: "org_1",
+    });
+
+    await expect(
+      analyticsSourceStillFits({
+        documentId: "doc_1",
+        metadata: { dashboardAudience: "org", dashboard: { title: "Traffic" } },
+      }),
+    ).resolves.toMatch(/than the Traffic dashboard/);
+  });
+
+  it("counts a source with no recorded audience as the narrowest", async () => {
+    await expect(
+      analyticsSourceStillFits({ documentId: "doc_1", metadata: {} }),
+    ).resolves.toMatch(/than the Analytics dashboard/);
   });
 });

@@ -31,6 +31,7 @@ import {
   assertAnalyticsSourcesFitAudience,
   assertAnalyticsTablesFitAudience,
   assertAnalyticsTablesFitSharingChange,
+  collectionRowPagesAudience,
   sharesAudience,
 } from "./analytics-chart-sharing.js";
 
@@ -400,5 +401,70 @@ describe("assertAnalyticsSourcesFitAudience", () => {
     ).rejects.toMatchObject({
       errorCode: "analytics_source_wider_than_dashboard",
     });
+  });
+});
+
+describe("collectionRowPagesAudience", () => {
+  function rowPages(
+    pages: { id: string; visibility: string }[],
+    shares: {
+      resource_id: string;
+      principal_type: string;
+      principal_id: string;
+    }[] = [],
+  ) {
+    mocks.execute.mockImplementation(async ({ sql }: { sql: string }) => ({
+      rows: sql.includes("FROM documents p")
+        ? pages.map((page) => ({ ...page, org_id: "org_1" }))
+        : sql.includes("FROM document_shares s")
+          ? shares
+          : [],
+    }));
+  }
+
+  it("is private when no row page is shared", async () => {
+    rowPages([
+      { id: "row_1", visibility: "private" },
+      { id: "row_2", visibility: "private" },
+    ]);
+    await expect(collectionRowPagesAudience("doc_1")).resolves.toBe("private");
+  });
+
+  it("takes the widest row page's own visibility", async () => {
+    rowPages([
+      { id: "row_1", visibility: "org" },
+      { id: "row_2", visibility: "private" },
+    ]);
+    await expect(collectionRowPagesAudience("doc_1")).resolves.toBe("org");
+    rowPages([
+      { id: "row_1", visibility: "org" },
+      { id: "row_2", visibility: "public" },
+    ]);
+    await expect(collectionRowPagesAudience("doc_1")).resolves.toBe("public");
+  });
+
+  it("counts who a row page is shared with", async () => {
+    rowPages(
+      [{ id: "row_1", visibility: "private" }],
+      [
+        {
+          resource_id: "row_1",
+          principal_type: "user",
+          principal_id: "colleague@example.test",
+        },
+      ],
+    );
+    await expect(collectionRowPagesAudience("doc_1")).resolves.toBe("org");
+    rowPages(
+      [{ id: "row_1", visibility: "private" }],
+      [
+        {
+          resource_id: "row_1",
+          principal_type: "user",
+          principal_id: "outsider@elsewhere.test",
+        },
+      ],
+    );
+    await expect(collectionRowPagesAudience("doc_1")).resolves.toBe("public");
   });
 });

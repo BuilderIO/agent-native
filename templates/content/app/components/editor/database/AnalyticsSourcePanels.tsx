@@ -125,16 +125,8 @@ export function AnalyticsPanelLinkView({
   );
 }
 
-function sourceNumber(source: ContentDatabaseSource, key: string) {
-  const value = (source.metadata as Record<string, unknown>)[key];
-  return typeof value === "number" && Number.isFinite(value) ? value : null;
-}
-
 function sourceDashboardTitle(source: ContentDatabaseSource) {
-  const dashboard = (source.metadata as Record<string, unknown>).dashboard;
-  if (!dashboard || typeof dashboard !== "object") return null;
-  const title = (dashboard as { title?: unknown }).title;
-  return typeof title === "string" && title.trim() ? title.trim() : null;
+  return source.metadata.analytics?.dashboardTitle ?? null;
 }
 
 function asSentence(reason: string | null | undefined) {
@@ -194,8 +186,8 @@ export function AnalyticsDetailsSourcePanel({
   const sync = useAnalyticsSourceRefresh(source, documentId);
   const failed = source.syncState === "error" || !!source.lastError;
   const dashboard = sourceDashboardTitle(source);
-  const kept = sourceNumber(source, "fetchedRowCount");
-  const total = sourceNumber(source, "totalRows");
+  const kept = source.metadata.analytics?.fetchedRowCount ?? null;
+  const total = source.metadata.analytics?.totalRows ?? null;
   const matchedOn = sourceMatchedOnText(source.metadata.federation);
   const notes = [
     dashboard ? t("analyticsSource.dashboard", { dashboard }) : null,

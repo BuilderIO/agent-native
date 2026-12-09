@@ -847,6 +847,54 @@ describe("readDashboardPanelRows", () => {
     });
   });
 
+  it("keeps an empty result's columns from the query's schema", async () => {
+    mocks.resolvePanel.mockResolvedValue({
+      rows: [],
+      schema: [
+        { name: "href", type: "STRING" },
+        { name: "pageviews", type: "INTEGER" },
+      ],
+    });
+    const rows = await readDashboardPanelRows(
+      { dashboardId: "growth", panelId: "articles" },
+      CTX,
+    );
+    expect(rows.columns).toEqual(["href", "pageviews"]);
+    expect(rows.rows).toEqual([]);
+  });
+
+  it("keeps long text whole and numbers as the query returned them", async () => {
+    const longUrl = `https://example.test/${"a".repeat(1200)}`;
+    mocks.resolvePanel.mockResolvedValue(
+      result([{ href: longUrl, title: "Long", pageviews: 1.23456789 }]),
+    );
+    const rows = await readDashboardPanelRows(
+      { dashboardId: "growth", panelId: "articles" },
+      CTX,
+    );
+    expect(rows.rows).toEqual([[longUrl, "Long", 1.23456789]]);
+    expect(rows.truncated).toBe(false);
+  });
+
+  it("gives every batch of one result the same fingerprint, and a new result a new one", async () => {
+    const first = await readDashboardPanelRows(
+      { dashboardId: "growth", panelId: "articles", limit: 50 },
+      CTX,
+    );
+    const second = await readDashboardPanelRows(
+      { dashboardId: "growth", panelId: "articles", offset: 50, limit: 50 },
+      CTX,
+    );
+    expect(second.resultFingerprint).toBe(first.resultFingerprint);
+
+    mocks.resolvePanel.mockResolvedValue(result(ROWS.slice(1)));
+    const changed = await readDashboardPanelRows(
+      { dashboardId: "growth", panelId: "articles", offset: 50, limit: 50 },
+      CTX,
+    );
+    expect(changed.resultFingerprint).not.toBe(first.resultFingerprint);
+  });
+
   it("refuses a panel that is gone, as a kept chart does", async () => {
     await expect(
       readDashboardPanelRows({ dashboardId: "growth", panelId: "gone" }, CTX),

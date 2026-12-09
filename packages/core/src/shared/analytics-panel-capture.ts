@@ -347,6 +347,16 @@ export const ANALYTICS_PANEL_ROWS_MAX_PAGE = 1000;
 export const ANALYTICS_PANEL_ROWS_MAX_COLUMNS = 50;
 /** How far into a panel's rows a read may start. */
 export const ANALYTICS_PANEL_ROWS_MAX_OFFSET = 100_000;
+/** The longest text a read of a panel's rows keeps in one cell. */
+export const ANALYTICS_PANEL_ROWS_MAX_CELL_TEXT = 4000;
+
+export const analyticsPanelRowCellSchema = z.union([
+  z.string().max(ANALYTICS_PANEL_ROWS_MAX_CELL_TEXT),
+  z.number(),
+  z.boolean(),
+  z.null(),
+]);
+export type AnalyticsPanelRowCell = z.infer<typeof analyticsPanelRowCellSchema>;
 
 export const analyticsPanelRowsRequestSchema =
   analyticsPanelCaptureRequestSchema.extend({
@@ -384,13 +394,21 @@ export const analyticsPanelRowsSchema = z.object({
   labels: labelsSchema.optional(),
   rows: z
     .array(
-      z.array(analyticsCaptureCellSchema).max(ANALYTICS_PANEL_ROWS_MAX_COLUMNS),
+      z
+        .array(analyticsPanelRowCellSchema)
+        .max(ANALYTICS_PANEL_ROWS_MAX_COLUMNS),
     )
     .max(ANALYTICS_PANEL_ROWS_MAX_PAGE),
   offset: z.number().int().min(0),
   totalRows: z.number().int().min(0),
   nextOffset: z.number().int().min(1).nullable(),
   truncated: z.boolean(),
+  resultFingerprint: z
+    .string()
+    .max(128)
+    .describe(
+      "Identifies the whole result these rows come from. Batches with different fingerprints come from different runs and don't belong together.",
+    ),
   capturedAt: z.string().datetime(),
 });
 export type AnalyticsPanelRows = z.infer<typeof analyticsPanelRowsSchema>;

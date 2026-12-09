@@ -38,6 +38,7 @@ import {
   sourceSetupPayload,
   storeSecondarySourceRows,
   updateBuilderCmsSourceReadMetadata,
+  updateReadOnlySourceMetadata,
   writeSourceFederation,
 } from "./_database-source-utils.js";
 import {
@@ -328,6 +329,7 @@ async function readSourceEntries(args: {
   readState: "live" | "unconfigured" | "error" | null;
   fetchedAt: string | null;
   message: string | null;
+  metadata?: Record<string, unknown>;
 }> {
   if (args.sourceType === "builder-cms") {
     const { read, modelFields } = await readBuilderCmsEntriesForRoleChange({
@@ -368,6 +370,7 @@ async function readSourceEntries(args: {
       readState: read.state,
       fetchedAt: read.fetchedAt,
       message: read.message,
+      ...(read.metadata ? { metadata: read.metadata } : {}),
     };
   }
   if (args.sourceType === "notion-database") {
@@ -444,13 +447,25 @@ export default defineAction({
         throw new Error("Add an item source before adding source details.");
       }
 
-      const { entries, modelFields } = await readSourceEntries({
+      const read = await readSourceEntries({
         sourceType: normalizedType,
         source,
         limit: args.limit ?? 100,
         offset: args.offset ?? 0,
         documentId: database.documentId,
       });
+      const { entries, modelFields } = read;
+      if (normalizedType === "analytics-panel") {
+        await updateReadOnlySourceMetadata({
+          sourceId: source.id,
+          sourceType: normalizedType,
+          sourceTable: source.sourceTable,
+          fetchedAt: read.fetchedAt ?? now,
+          now,
+          message: read.message,
+          metadata: read.metadata,
+        });
+      }
       await removeRowsOwnedOnlyBySource({
         databaseId: database.id,
         sourceId: source.id,

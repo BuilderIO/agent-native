@@ -10,6 +10,7 @@ import {
   ANALYTICS_CAPTURE_SOURCES,
   analyticsCaptureChartConfigSchema,
   analyticsCaptureRecords,
+  ANALYTICS_PANEL_ROWS_MAX_CELL_TEXT,
   ANALYTICS_PANEL_ROWS_MAX_COLUMNS,
   analyticsPanelCaptureSchema,
   analyticsPanelRowsRequestSchema,
@@ -22,6 +23,7 @@ import {
   type AnalyticsCaptureSource,
   type AnalyticsPanelCapture,
   type AnalyticsPanelCaptureRequest,
+  type AnalyticsPanelRowCell,
   type AnalyticsPanelRows,
   type AnalyticsPanelRowsRequest,
   type AnalyticsPanelStatus,
@@ -309,6 +311,7 @@ type RanPanel = {
   filters: Record<string, string>;
   vars: ReturnType<typeof resolveVerificationVars>;
   rows: Array<Record<string, unknown>>;
+  schemaColumns: string[];
   truncated: boolean;
 };
 
@@ -381,6 +384,7 @@ async function runPanelAsCaller(
     filters,
     vars,
     rows: data.rows,
+    schemaColumns: data.schema.map((field) => field.name),
     truncated: data.truncated === true,
   };
 }
@@ -448,14 +452,21 @@ export async function readDashboardPanelRows(
       400,
     );
   }
-  const queryColumns = Object.keys(ran.rows[0] ?? {}).filter(
+  const firstRow = ran.rows.length > 0 ? ran.rows[0] : undefined;
+  const allColumns = firstRow ? Object.keys(firstRow) : ran.schemaColumns;
+  const queryColumns = allColumns.filter(
     (column) => column.length <= CAPTURE_LABEL_CHARS,
   );
   const columns = queryColumns.slice(0, ANALYTICS_PANEL_ROWS_MAX_COLUMNS);
   const end = Math.min(ran.rows.length, parsed.offset + parsed.limit);
-  const rows = ran.rows
-    .slice(parsed.offset, end)
-    .map((row) => columns.map((column) => captureCell(row[column])));
+  let clipped = false;
+  const rows = ran.rows.slice(parsed.offset, end).map((row) =>
+    columns.map((column) => {
+      const cell = rowCell(row[column]);
+      clipped ||= cell.clipped;
+      return cell.value;
+    }),
+  );
   const labels = columnLabels(ran.panel.config, columns);
   const batch = analyticsPanelRowsSchema.parse({
     ...capturedIdentity(ran, type),
@@ -465,10 +476,51 @@ export async function readDashboardPanelRows(
     offset: parsed.offset,
     totalRows: ran.rows.length,
     nextOffset: end < ran.rows.length ? end : null,
-    truncated: ran.truncated || columns.length < queryColumns.length,
+    truncated: ran.truncated || clipped || columns.length < allColumns.length,
+    resultFingerprint: resultFingerprint(columns, ran.rows),
     capturedAt: new Date(ctx.now ?? Date.now()).toISOString(),
   });
   return fitRowsToChars(batch, ctx.maxChars);
+}
+
+function rowCell(value: unknown): {
+  value: AnalyticsPanelRowCell;
+  clipped: boolean;
+} {
+  if (value === null || value === undefined) {
+    return { value: null, clipped: false };
+  }
+  if (typeof value === "number") {
+    return { value: Number.isFinite(value) ? value : null, clipped: false };
+  }
+  if (typeof value === "boolean") return { value, clipped: false };
+  const text: unknown =
+    typeof value === "string"
+      ? value
+      : typeof value === "bigint"
+        ? value.toString()
+        : value instanceof Date
+          ? value.toISOString()
+          : JSON.stringify(value);
+  if (typeof text !== "string") return { value: null, clipped: false };
+  return {
+    value: text.slice(0, ANALYTICS_PANEL_ROWS_MAX_CELL_TEXT),
+    clipped: text.length > ANALYTICS_PANEL_ROWS_MAX_CELL_TEXT,
+  };
+}
+
+function resultFingerprint(
+  columns: readonly string[],
+  rows: ReadonlyArray<Record<string, unknown>>,
+): string {
+  const hash = createHash("sha256");
+  hash.update(JSON.stringify(columns));
+  for (const row of rows) {
+    hash.update(
+      JSON.stringify(columns.map((column) => rowCell(row[column]).value)),
+    );
+  }
+  return hash.digest("hex");
 }
 
 export function fitRowsToChars(
