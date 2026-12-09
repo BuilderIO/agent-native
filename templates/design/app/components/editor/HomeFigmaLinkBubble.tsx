@@ -12,6 +12,7 @@ import { IconBrandFigma } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
+import { openDesignPath } from "@/lib/design-editor-route";
 import {
   importResultNotification,
   type ImportResult,
@@ -82,7 +83,7 @@ export function HomeFigmaLinkBubble({ link }: { link: FigmaLink }) {
         title: notification.title,
         description: notification.description,
       });
-      void navigate(`/design/${result.designId}`);
+      openDesignPath(navigate, `/design/${result.designId}`);
     } catch (cause) {
       setError(
         actionErrorMessage(cause) ??

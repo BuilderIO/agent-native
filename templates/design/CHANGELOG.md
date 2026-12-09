@@ -7,10 +7,15 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Added
 
+- After a capture in Interact, the success toast has a Show on canvas button that takes you to the new screen in Design.
+- For Fusion app screens, the inspector's Code section shows the selected layer's source line with its file on the right, a Developer disclosure with the path and View full code, and holding ⌥ on the canvas shows the layer's file:line chip, which jumps to that section.
+- Select in Interact opens a toolbar on the picked layer (font, weight, size, align, color and spacing for text; fill, radius and gap for boxes) with a note line; each change previews live as a numbered pin, and the batch can be saved to the design or sent to the agent together.
 - Drag frames or selected layers from the layer hierarchy onto another page to move them there.
 
 ### Improved
 
+- Interact's Screen panel opens on Responsive, lists Responsive, Desktop, Tablet and Mobile in one row, rotates tablets and phones, and themes the preview Light or Dark from the app's own default; the preview always fits, so the zoom menu is gone.
+- The color picker now opens on your design tokens when the app has them.
 - Drag tokens within a group or use the new menu commands and shortcuts to save their order.
 - Hovering a comment pin now grows the pin itself into a preview of the thread's first comment, and clicking it opens the thread to the right of the pin, moving the canvas if the thread would not fit. In Present, a pin by the right edge grows and opens to the left instead.
 - Drag pages to reorder them, or use the right-click menu and keyboard shortcuts for page and file actions.

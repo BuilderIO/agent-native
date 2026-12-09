@@ -2222,28 +2222,12 @@ const koKR = {
     runFromSource: "직접 만들기",
     runFromSourceBody:
       "명령줄에서 Agent-Native 앱을 생성하고 macOS, Windows, Linux에서 로컬로 실행하세요.",
+    comingSoon: "곧 공개",
     platforms: {
       mac: {
         primary: "Apple Silicon용 다운로드",
-        alternative: "Intel Mac용",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Windows용 다운로드",
-        alternative: "ARM64",
-        gridPrimary: "x64 설치 프로그램",
-        gridAlternative: "Arm64 설치 프로그램",
-        note: "Windows 10 이상.",
-      },
-      linux: {
-        primary: "Linux 아카이브 다운로드",
-        appImage: "AppImage 다운로드",
-        deb: ".deb 다운로드",
-        gridPrimary: "x86_64",
-        gridAppImage: "범용",
-        gridDeb: "Debian / Ubuntu",
-        note: "아카이브는 FUSE 없이 동작합니다. 일부 배포판에서는 AppImage에 FUSE 2가 필요할 수 있습니다.",
       },
     },
   },

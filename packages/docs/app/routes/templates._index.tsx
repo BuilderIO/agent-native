@@ -17,7 +17,11 @@ import {
 import { CommunityAppCard } from "../components/CommunityAppCard";
 import { CommunityAppSubmissionDialog } from "../components/CommunityAppSubmissionDialog";
 import { sitePathForLocale } from "../components/docs-locale";
-import { featuredTemplates, TemplateCard } from "../components/TemplateCard";
+import {
+  featuredTemplates,
+  TemplateCard,
+  templates,
+} from "../components/TemplateCard";
 import { Button } from "../components/website-redesign/ds/button";
 import {
   GridInner,
@@ -46,6 +50,12 @@ export default function TemplatesPage() {
   const t = useT();
   const { locale } = useLocale();
   const appsCutover = useAppsDomainCutover();
+  const apps = appsCutover
+    ? [
+        ...featuredTemplates,
+        ...templates.filter((template) => template.slug === "chat"),
+      ]
+    : featuredTemplates;
   const { apps: seedApps } = useLoaderData<typeof loader>();
   const { data: communityCatalog } = useActionQuery(
     "list-community-apps",
@@ -104,8 +114,12 @@ export default function TemplatesPage() {
             {/* Breaks back out of the section's padding so cards fill the
                 content measure while keeping their gutters. */}
             <div className="-mx-4 grid min-w-0 gap-1 bg-[var(--b-bg-page)] p-0 sm:-mx-6 sm:grid-cols-2 lg:grid-cols-3">
-              {featuredTemplates.map((template) => (
-                <TemplateCard key={template.name} template={template} />
+              {apps.map((template) => (
+                <TemplateCard
+                  key={template.name}
+                  template={template}
+                  appsCutover={appsCutover}
+                />
               ))}
             </div>
             {appsCutover ? (

@@ -51,6 +51,28 @@
   - @agent-native/toolkit@0.18.0
   - @agent-native/recap-cli@0.5.21
 
+## 0.239.0
+
+### Minor Changes
+
+- 2a3b0ac: AN Studio now gives each user their own Builder key in their organization's Studio space instead of sharing one service account. Adds `getAnStudioKey`, `removeAnStudioMember` and `registerOffboardPrepareHook`, and removes the `anStudioBuilderAccount` setting.
+- 07f8a63: `isEmbedCopyDue` and `EMBED_COPY_REFRESH_INTERVAL_MS` (from `@agent-native/core/shared`) say when a page should ask a source app again for a fresh copy of a resource it keeps, such as an Analytics chart: once the copy is an hour old, and at most once an hour, counting asks that left the copy unchanged.
+- 415eb9b: Add `get-mod-data` and `set-mod-data` actions for host app mods. Store preferences in an `options` collection and record metadata under a collection such as `app.document`, keyed by the record ID. Values default to private user scope within the active workspace. Organization members can read shared values, and organization admins and owners can write them.
+
+### Patch Changes
+
+- 1acc077: Deploy builds no longer import an action's module for preflight, wrong-method or unauthorized requests to its route. One action module that fails to import no longer fails every agent, MCP and A2A request; that action's own calls fail with the import error. Helpers that fall back when an action's code throws now rethrow when the action has not loaded, instead of answering with a fallback.
+- 4dd6229: Make actions a deploy build loads on first use behave like the actions they stand in for. A lazy entry, and any copy of it, now resolves its execution key and schema through the action it loaded, and its manifest carries the input-schema verdict. A clean refusal such as `NoWriteError` or an error thrown before any write no longer reads as an unknown write that blocks every later call of the action in the turn, refused calls are recorded in audit and tracking again, prepared arguments are validated once, and an action whose schema cannot be advertised stays out of tool lists. Preparing or running a call loads a lazy entry's action first (a module that fails to load throws, and a run it stops reads as one that never started), recording a refused call never throws, and a synchronous read of an unloaded entry's identity throws `LazyActionNotLoadedError` instead of treating it as an action with no identity. MCP script-write recovery now loads the action its reconcile or fence needs, and the lazy manifest refuses symbol properties it would drop, on objects and functions alike, so such an action (for example one whose `needsApproval` carries the inline-approval marker) stays eager.
+- Release all public npm packages with a patch version bump.
+- 6bd3faa: Opening an app from an outside agent no longer reads as if the app were on screen. The result says when the client cannot display apps, how to open the link, and to give the user the link when that fails. The `an` skill now covers reading mail and calendar, picks a panel, a browser tool or a link in the reply by what the host has, finds app actions with `list_app_actions`, and also installs as `/agent-native`. The result offers a browser link when one is available.
+- d5fe041: The Twitter/X provider in the provider API catalog calls TwitterAPI.io (`https://api.twitterapi.io`) again, sending `TWITTER_BEARER_TOKEN` in its `X-API-Key` header, since the Analytics data source now saves a TwitterAPI.io API key under that name. Key placeholders for `TWITTER_BEARER_TOKEN` now go only to `https://api.twitterapi.io`, not X's own API.
+- cd0d30d: Add workspace app status labels and update Rewind setup guidance for existing Clips Desktop installations.
+- 21a0abf: New Builder Code starter apps include the toolkit's Base UI components (`@/components/ui/base-ui`) and an app-owned `app/tokens/tokens.css` for color, type, spacing, radius and shadow, and the starter's frontend-design skill tells the agent to build from them.
+- Updated dependencies
+  - @agent-native/actions@0.1.6
+  - @agent-native/agentkit@0.239.0
+  - @agent-native/recap-cli@0.5.117
+
 ## 0.238.0
 
 ### Minor Changes
@@ -5054,36 +5076,5 @@
 - Updated dependencies
   - @agent-native/recap-cli@0.5.18
   - @agent-native/toolkit@0.17.4
-
-## 0.175.4
-
-### Patch Changes
-
-- 20be465: Keep ordinary cross-app todo requests in chat and make oversized provider tool names safe for A2A handoffs.
-- 9426034: Stop a rejected provider credential from re-breaking the first prompt on a fixed cadence
-
-  A 401 pins the rejected credential so the next lane serves everyone after it, but
-  two things kept unpinning it and making the next person's first prompt pay to
-  rediscover the same rejection:
-  - `ai-sdk-engine` cleared the auth-failure marker after every stream, error or
-    not, so one unrelated failure (a 500, an overload) re-admitted a credential a
-    401 had just pinned. Clearing asserts the credential works, so only a turn
-    that actually completed does it now.
-  - Both auth-failure markers released on a flat 15-minute TTL. The marker is
-    fingerprinted on the credential value, so a rotated credential never matched
-    the old marker anyway — the TTL only ever re-tested a credential that was
-    still wrong. Repeat failures on the same fingerprint now back off
-    exponentially from that base up to 24h, while a first, genuinely transient
-    401 still releases on the original TTL.
-
-- Release all public npm packages with a patch version bump.
-- db91905: Allow hosted deployments to resolve their Notion OAuth client credentials for signed-in users.
-- 5ef18e1: Let agents inspect successful public image responses from web-request as vision context.
-- 557e694: Polish the agent recovery card action spacing.
-- 318819b: Give the Dispatch workspace embed handshake a cold-boot connect budget so opening an app whose server is still starting no longer fails as unreachable. `McpClientManager` now accepts a `connectTimeoutMs` option, and the embed session mint spends up to 90s per attempt within a 95s total budget instead of the 5s interactive default, matching the dev gateway's own readiness wait.
-- Updated dependencies [db91905]
-- Updated dependencies
-  - @agent-native/toolkit@0.17.3
-  - @agent-native/recap-cli@0.5.17
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

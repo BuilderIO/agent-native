@@ -3,6 +3,7 @@ export * from "./AppShellSkeleton.js";
 export * from "./AgentNativeIcon.js";
 export * from "./AgentMark.js";
 export * from "./AppSidebar.js";
+export * from "./AppStageBadge.js";
 export * from "./AppearancePicker.js";
 export * from "./ClientOnly.js";
 export * from "./CommandMenu.js";

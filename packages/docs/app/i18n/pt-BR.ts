@@ -2262,28 +2262,12 @@ const ptBR = {
     runFromSource: "Crie o seu",
     runFromSourceBody:
       "Crie um app Agent-Native pela linha de comando e execute-o localmente no macOS, Windows ou Linux.",
+    comingSoon: "Em breve",
     platforms: {
       mac: {
         primary: "Baixar para Apple Silicon",
-        alternative: "Mac Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Baixar para Windows",
-        alternative: "ARM64",
-        gridPrimary: "Instalador x64",
-        gridAlternative: "Instalador Arm64",
-        note: "Windows 10 ou posterior.",
-      },
-      linux: {
-        primary: "Baixar arquivo Linux",
-        appImage: "Baixar AppImage",
-        deb: "Baixar .deb",
-        gridPrimary: "x86_64",
-        gridAppImage: "Universal",
-        gridDeb: "Debian / Ubuntu",
-        note: "O arquivo funciona sem FUSE. AppImage pode exigir FUSE 2 em algumas distribuições.",
       },
     },
   },

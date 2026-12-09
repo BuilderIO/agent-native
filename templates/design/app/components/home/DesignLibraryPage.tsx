@@ -32,6 +32,7 @@ import { useNavigate } from "react-router";
 
 import { QueryErrorState } from "@/components/QueryErrorState";
 import { useDesignArchive } from "@/hooks/use-design-archive";
+import { openDesignPath } from "@/lib/design-editor-route";
 import {
   readStoredDesignFilter,
   writeStoredDesignFilter,
@@ -227,7 +228,7 @@ export function DesignLibraryPage({ archived }: { archived: boolean }) {
           items={designs}
           selectedIds={selectedIds}
           onSelectedIdsChange={setSelectedIds}
-          onOpen={(id) => void navigate(`/design/${id}`)}
+          onOpen={(id) => openDesignPath(navigate, `/design/${id}`)}
           onIntent={warmDesignOpen}
           presence={presence.data?.presence}
           actions={{
