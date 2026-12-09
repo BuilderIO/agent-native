@@ -52,6 +52,7 @@ const existing: DatabaseWebhook = {
 
 let stored: DatabaseWebhook[] = [];
 let createGate: Promise<void> = Promise.resolve();
+let createRefusal: string | null = null;
 
 const json = (body: unknown) =>
   new Response(JSON.stringify(body), {
@@ -65,6 +66,12 @@ const fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
   if (url.includes("list-content-webhooks")) return json({ webhooks: stored });
   if (url.includes("create-content-webhook")) {
     await createGate;
+    if (createRefusal) {
+      return new Response(
+        JSON.stringify({ error: "Refused", errorCode: createRefusal }),
+        { status: 400, headers: { "content-type": "application/json" } },
+      );
+    }
     const webhook: DatabaseWebhook = {
       ...existing,
       id: "wh-new",
@@ -129,7 +136,9 @@ async function open(canManage = true) {
 beforeEach(() => {
   stored = [existing];
   createGate = Promise.resolve();
+  createRefusal = null;
   vi.mocked(toast).mockClear();
+  vi.mocked(toast.error).mockClear();
   vi.stubGlobal("fetch", fetch);
   fetch.mockClear();
 });
@@ -192,6 +201,46 @@ describe("DatabaseWebhooksPanel", () => {
 
     view.rerender(inEnglish(null));
     expect(toast).not.toHaveBeenCalled();
+  });
+
+  it("says why an address was refused and puts the cursor back in it", async () => {
+    createRefusal = "WEBHOOK_URL_NOT_ALLOWED";
+    await open();
+    await click(byText("Add webhook"));
+    const field = controlFor("URL") as HTMLInputElement;
+    await typeInto(field, "https://10.0.0.5/hooks");
+    await click(byText("Add webhook"));
+
+    await vi.waitFor(() =>
+      expect(toast.error).toHaveBeenCalledWith("Couldn't add the webhook", {
+        description:
+          "Content only sends to a public HTTPS address with no username or password in it.",
+      }),
+    );
+    await vi.waitFor(() => expect(document.activeElement).toBe(field));
+    expect(document.querySelector("[data-webhook-secret]")).toBeNull();
+  });
+
+  it("keeps keyboard focus on the secret, then returns it to Add webhook", async () => {
+    await open();
+    await click(byText("Add webhook"));
+    await typeInto(
+      controlFor("URL") as HTMLInputElement,
+      "https://hooks.example.com/keys",
+    );
+    await click(byText("Add webhook"));
+    await vi.waitFor(() =>
+      expect(document.activeElement?.getAttribute("aria-label")).toBe(
+        "Copy signing secret",
+      ),
+    );
+
+    await click(byText("Done"));
+    expect(document.activeElement).toBe(byText("Add webhook"));
+
+    await click(byText("Add webhook"));
+    await click(byText("Cancel"));
+    expect(document.activeElement).toBe(byText("Add webhook"));
   });
 
   it("removes a webhook only after the second click", async () => {

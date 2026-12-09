@@ -78,6 +78,17 @@ async function copySecret(secret: string, t: Translate) {
   }
 }
 
+function addFailedReason(error: unknown, t: Translate) {
+  switch ((error as { errorCode?: unknown } | null)?.errorCode) {
+    case "WEBHOOK_URL_NOT_ALLOWED":
+      return t("databaseWebhooks.urlNotAllowed");
+    case "WEBHOOK_LIMIT":
+      return t("databaseWebhooks.limitReached");
+    default:
+      return actionErrorMessage(error);
+  }
+}
+
 function showSecretToast(secret: string, t: Translate) {
   toast(t("databaseWebhooks.copyNow"), {
     description: secret,
@@ -111,7 +122,8 @@ export function DatabaseWebhooksPanel({
   const unacknowledgedSecret = useRef<string | null>(null);
   const translate = useRef(t);
   const removeButtons = useRef(new Map<string, HTMLButtonElement>());
-  const addButton = useRef<HTMLButtonElement>(null);
+  const addButton = useRef<HTMLButtonElement | null>(null);
+  const focusAddWhenShown = useRef(false);
   const confirmId = useId();
   useEffect(() => {
     translate.current = t;
@@ -182,6 +194,7 @@ export function DatabaseWebhooksPanel({
           secret={secret}
           onDone={() => {
             unacknowledgedSecret.current = null;
+            addButton.current?.focus();
             setSecret(null);
           }}
         />
@@ -240,11 +253,11 @@ export function DatabaseWebhooksPanel({
                 <div
                   role="group"
                   aria-labelledby={`${confirmId}-${webhook.id}`}
-                  className="flex items-center gap-2 rounded bg-muted/60 p-1.5 text-xs"
+                  className="flex flex-wrap items-center gap-2 rounded bg-muted/60 p-1.5 text-xs"
                 >
                   <span
                     id={`${confirmId}-${webhook.id}`}
-                    className="min-w-0 flex-1"
+                    className="min-w-0 basis-full"
                   >
                     {t("databaseWebhooks.confirmRemove")}
                   </span>
@@ -276,7 +289,10 @@ export function DatabaseWebhooksPanel({
       {adding ? (
         <AddWebhookForm
           databaseId={databaseId}
-          onCancel={() => setAdding(false)}
+          onCancel={() => {
+            focusAddWhenShown.current = true;
+            setAdding(false);
+          }}
           onCreated={async (newSecret) => {
             if (mounted.current) {
               const shown = unacknowledgedSecret.current;
@@ -292,7 +308,13 @@ export function DatabaseWebhooksPanel({
         />
       ) : (
         <Button
-          ref={addButton}
+          ref={(element) => {
+            addButton.current = element;
+            if (element && focusAddWhenShown.current) {
+              focusAddWhenShown.current = false;
+              element.focus();
+            }
+          }}
           size="sm"
           variant="outline"
           className="justify-self-start"
@@ -386,6 +408,11 @@ function AddWebhookForm({
     "row.created",
   ]);
   const [saving, setSaving] = useState(false);
+  const urlInput = useRef<HTMLInputElement>(null);
+  const [failedSaves, setFailedSaves] = useState(0);
+  useEffect(() => {
+    if (failedSaves > 0) urlInput.current?.focus();
+  }, [failedSaves]);
   const toggle = (event: ContentWebhookEventType, checked: boolean) =>
     setEvents((current) =>
       checked
@@ -407,8 +434,9 @@ function AddWebhookForm({
       await onCreated(created.secret);
     } catch (error) {
       toast.error(t("databaseWebhooks.addFailed"), {
-        description: actionErrorMessage(error),
+        description: addFailedReason(error, t),
       });
+      setFailedSaves((count) => count + 1);
     } finally {
       setSaving(false);
     }
@@ -425,6 +453,7 @@ function AddWebhookForm({
       <div className="grid gap-1.5">
         <Label htmlFor={urlId}>{t("databaseWebhooks.url")}</Label>
         <Input
+          ref={urlInput}
           id={urlId}
           type="url"
           inputMode="url"
@@ -518,6 +547,7 @@ function WebhookSecretNotice({
         <button
           type="button"
           aria-label={t("databaseWebhooks.copySecret")}
+          autoFocus
           className="flex size-7 shrink-0 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           onClick={() => void copySecret(secret, t)}
         >

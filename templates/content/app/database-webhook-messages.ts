@@ -26,6 +26,10 @@ const en = {
   waiting: "Waiting to send",
   url: "URL",
   urlHint: "A public HTTPS address.",
+  urlNotAllowed:
+    "Content only sends to a public HTTPS address with no username or password in it.",
+  limitReached:
+    "This collection already has as many webhooks as it can. Remove one to add another.",
   eventsLegend: "Send an event when",
   eventRowCreated: "A row is added",
   eventSourceSynced: "A source syncs changed rows",
@@ -75,6 +79,10 @@ const translations: Record<
     waiting: "Pendiente de envío",
     url: "URL",
     urlHint: "Una dirección HTTPS pública.",
+    urlNotAllowed:
+      "Content solo envía a una dirección HTTPS pública sin usuario ni contraseña.",
+    limitReached:
+      "Esta colección ya tiene el máximo de webhooks. Quita uno para añadir otro.",
     eventsLegend: "Enviar un evento cuando",
     eventRowCreated: "Se añade una fila",
     eventSourceSynced: "Una fuente sincroniza filas con cambios",
@@ -118,6 +126,10 @@ const translations: Record<
     waiting: "En attente d'envoi",
     url: "URL",
     urlHint: "Une adresse HTTPS publique.",
+    urlNotAllowed:
+      "Content n'envoie qu'à une adresse HTTPS publique, sans nom d'utilisateur ni mot de passe.",
+    limitReached:
+      "Cette collection a déjà le nombre maximal de webhooks. Supprimez-en un pour en ajouter un autre.",
     eventsLegend: "Envoyer un événement quand",
     eventRowCreated: "Une ligne est ajoutée",
     eventSourceSynced: "Une source synchronise des lignes modifiées",
@@ -162,6 +174,10 @@ const translations: Record<
     waiting: "Wartet auf Versand",
     url: "URL",
     urlHint: "Eine öffentliche HTTPS-Adresse.",
+    urlNotAllowed:
+      "Content sendet nur an eine öffentliche HTTPS-Adresse ohne Benutzername oder Passwort.",
+    limitReached:
+      "Diese Sammlung hat bereits die maximale Anzahl an Webhooks. Entferne einen, um einen neuen hinzuzufügen.",
     eventsLegend: "Ein Ereignis senden, wenn",
     eventRowCreated: "Eine Zeile wird hinzugefügt",
     eventSourceSynced: "Eine Quelle synchronisiert geänderte Zeilen",
@@ -206,6 +222,10 @@ const translations: Record<
     waiting: "Aguardando envio",
     url: "URL",
     urlHint: "Um endereço HTTPS público.",
+    urlNotAllowed:
+      "O Content só envia para um endereço HTTPS público, sem usuário nem senha.",
+    limitReached:
+      "Esta coleção já tem o máximo de webhooks. Remova um para adicionar outro.",
     eventsLegend: "Enviar um evento quando",
     eventRowCreated: "Uma linha é adicionada",
     eventSourceSynced: "Uma fonte sincroniza linhas alteradas",
@@ -247,6 +267,8 @@ const translations: Record<
     waiting: "等待发送",
     url: "URL",
     urlHint: "一个公开的 HTTPS 地址。",
+    urlNotAllowed: "Content 只会发送到不含用户名或密码的公开 HTTPS 地址。",
+    limitReached: "此集合的 webhook 数量已达上限。请先移除一个再添加。",
     eventsLegend: "在以下情况发送事件",
     eventRowCreated: "添加了一行",
     eventSourceSynced: "数据源同步了有变化的行",
@@ -285,6 +307,8 @@ const translations: Record<
     waiting: "等待傳送",
     url: "URL",
     urlHint: "一個公開的 HTTPS 位址。",
+    urlNotAllowed: "Content 只會傳送到不含使用者名稱或密碼的公開 HTTPS 位址。",
+    limitReached: "此集合的 webhook 數量已達上限。請先移除一個再新增。",
     eventsLegend: "在以下情況傳送事件",
     eventRowCreated: "新增了一列",
     eventSourceSynced: "資料來源同步了有變更的列",
@@ -326,6 +350,10 @@ const translations: Record<
     waiting: "送信待ち",
     url: "URL",
     urlHint: "公開されている HTTPS アドレス。",
+    urlNotAllowed:
+      "Content が送信できるのは、ユーザー名やパスワードを含まない公開 HTTPS アドレスだけです。",
+    limitReached:
+      "このコレクションの webhook は上限に達しています。1 つ削除してから追加してください。",
     eventsLegend: "イベントを送信するタイミング",
     eventRowCreated: "行が追加されたとき",
     eventSourceSynced: "ソースが変更された行を同期したとき",
@@ -368,6 +396,10 @@ const translations: Record<
     waiting: "전송 대기 중",
     url: "URL",
     urlHint: "공개 HTTPS 주소입니다.",
+    urlNotAllowed:
+      "Content는 사용자 이름이나 비밀번호가 없는 공개 HTTPS 주소로만 보냅니다.",
+    limitReached:
+      "이 컬렉션의 웹훅이 이미 최대 개수입니다. 하나를 제거한 뒤 추가하세요.",
     eventsLegend: "이벤트를 보낼 때",
     eventRowCreated: "행이 추가될 때",
     eventSourceSynced: "소스가 변경된 행을 동기화할 때",
@@ -407,6 +439,9 @@ const translations: Record<
     waiting: "भेजे जाने का इंतज़ार",
     url: "URL",
     urlHint: "एक सार्वजनिक HTTPS पता।",
+    urlNotAllowed:
+      "Content केवल ऐसे सार्वजनिक HTTPS पते पर भेजता है जिसमें यूज़रनेम या पासवर्ड न हो।",
+    limitReached: "इस संग्रह में पहले से ही अधिकतम वेबहुक हैं। नया जोड़ने के लिए एक हटाएँ।",
     eventsLegend: "इवेंट तब भेजें जब",
     eventRowCreated: "कोई पंक्ति जोड़ी जाए",
     eventSourceSynced: "कोई सोर्स बदली हुई पंक्तियाँ सिंक करे",
@@ -448,6 +483,10 @@ const translations: Record<
     waiting: "في انتظار الإرسال",
     url: "عنوان URL",
     urlHint: "عنوان HTTPS عام.",
+    urlNotAllowed:
+      "لا يرسل Content إلا إلى عنوان HTTPS عام لا يحتوي على اسم مستخدم أو كلمة مرور.",
+    limitReached:
+      "وصلت هذه المجموعة إلى الحد الأقصى من خطافات الويب. أزِل واحدًا لإضافة آخر.",
     eventsLegend: "إرسال حدث عندما",
     eventRowCreated: "يُضاف صف",
     eventSourceSynced: "يزامن مصدر صفوفًا متغيرة",
