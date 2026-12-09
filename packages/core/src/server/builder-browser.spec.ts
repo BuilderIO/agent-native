@@ -102,6 +102,7 @@ import {
   type BuilderRelayCredentials,
   createBuilderBrowserCallbackErrorPage,
   createBuilderBrowserCallbackPage,
+  removeBuilderSpaceMember,
 } from "./builder-browser.js";
 
 describe("Builder account provisioning", () => {
@@ -361,6 +362,46 @@ describe("Builder account provisioning", () => {
     );
     expect(JSON.parse(String(init.body))).toMatchObject({
       builderAccessToken: "fake-builder-token",
+    });
+  });
+
+  it("signs the AN user id last when removing a Studio member", async () => {
+    const secret = "test-builder-sso-secret-with-at-least-32-chars";
+    vi.stubEnv(BUILDER_ACCOUNT_PROVISIONING_SECRET_ENV, secret);
+    const fetchSpy = vi.fn(
+      async () => new Response(JSON.stringify({ ok: true }), { status: 200 }),
+    );
+    vi.stubGlobal("fetch", fetchSpy);
+    await removeBuilderSpaceMember({
+      email: "gone@example.com",
+      spaceId: "space-1",
+      agentNativeUserId: "an_user_1",
+    });
+    const [url, init] = fetchSpy.mock.calls[0] as unknown as [URL, RequestInit];
+    expect(String(url)).toMatch(/\/remove-member$/);
+    const headers = init.headers as Record<string, string>;
+    expect(headers["x-agent-native-account-signature"]).toBe(
+      createHmac("sha256", secret)
+        .update(
+          [
+            "agent-native-account-v5",
+            headers["x-agent-native-account-timestamp"],
+            headers["x-agent-native-account-request-id"],
+            "gone@example.com",
+            "",
+            "",
+            "",
+            "remove-member",
+            "space-1",
+            "an_user_1",
+          ].join("\n"),
+        )
+        .digest("base64url"),
+    );
+    expect(JSON.parse(String(init.body))).toEqual({
+      email: "gone@example.com",
+      spaceId: "space-1",
+      agentNativeUserId: "an_user_1",
     });
   });
 
