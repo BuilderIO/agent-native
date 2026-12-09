@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
 import {
@@ -88,34 +88,18 @@ function readAuthPageData(html: string): Record<string, unknown> {
 
 describe("server/auth", () => {
   let originalEnv: NodeJS.ProcessEnv;
-  let loadedAuth: typeof import("./auth.js") | undefined;
-  function freshAuth(): typeof import("./auth.js") {
-    if (!loadedAuth)
-      throw new Error("Auth module not loaded by the test setup");
-    return loadedAuth;
-  }
-  type AuthSetup = { setup: () => void; afterBrowserMocks?: boolean };
 
-  const authFixture = (
-    setup: () => void = () => {},
-  ): { authSetup: AuthSetup } => ({ authSetup: { setup } });
-  const browserAuthFixture = (
-    setup: () => void = () => {},
-  ): { authSetup: AuthSetup } => ({
-    authSetup: { setup, afterBrowserMocks: true },
-  });
+  beforeAll(async () => {
+    await import("./auth.js");
+    vi.resetModules();
+  }, 120_000);
 
-  beforeEach<{ authSetup?: AuthSetup }>(async ({ authSetup }) => {
+  beforeEach(() => {
     originalEnv = { ...process.env };
     clearAuthPublicPathRegistry();
-    if (authSetup && !authSetup.afterBrowserMocks) {
-      authSetup.setup();
-      loadedAuth = await import("./auth.js");
-    }
   });
 
   afterEach(() => {
-    loadedAuth = undefined;
     clearAuthPublicPathRegistry();
     resetAppConfigForTests();
     process.env = originalEnv;
@@ -141,9 +125,7 @@ describe("server/auth", () => {
 
   // oracle-change: The 21 email verification assertions moved to email-password-auth-policy.spec.ts.
   describe("password recovery without an email provider", () => {
-    let autoMountAuth: typeof import("./auth.js").autoMountAuth;
-
-    beforeEach(async () => {
+    it("refuses the reset request honestly instead of claiming a link was sent", async () => {
       vi.stubEnv("NODE_ENV", "production");
       vi.doMock("./better-auth-instance.js", () => ({
         getBetterAuth: vi.fn(async () => ({
@@ -171,10 +153,7 @@ describe("server/auth", () => {
         getDeploymentEmailReadiness: vi.fn(() => MISSING_EMAIL_READINESS),
       }));
 
-      ({ autoMountAuth } = await import("./auth.js"));
-    });
-
-    it("refuses the reset request honestly instead of claiming a link was sent", async () => {
+      const { autoMountAuth } = await import("./auth.js");
       const app = createMockApp();
       await autoMountAuth(app);
 
@@ -1349,38 +1328,29 @@ describe("server/auth", () => {
   });
 
   describe("autoMountAuth", () => {
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "secret");
-      }),
-    )("throws when app is null/undefined in production mode", async () => {
-      const { autoMountAuth } = freshAuth();
+    it("throws when app is null/undefined in production mode", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "secret");
+      const { autoMountAuth } = await import("./auth.js");
 
       await expect(autoMountAuth(null as any)).rejects.toThrow(
         "autoMountAuth: H3 app is required",
       );
     });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "development");
-      }),
-    )("returns false when app is null in dev mode", async () => {
-      const { autoMountAuth } = freshAuth();
+    it("returns false when app is null in dev mode", async () => {
+      vi.stubEnv("NODE_ENV", "development");
+      const { autoMountAuth } = await import("./auth.js");
 
       expect(await autoMountAuth(null as any)).toBe(false);
     });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "development");
-        vi.stubEnv("DEBUG", "1");
-        delete process.env.ACCESS_TOKEN;
-        delete process.env.ACCESS_TOKENS;
-      }),
-    )("enables Better Auth in dev mode", async () => {
-      const { autoMountAuth } = freshAuth();
+    it("enables Better Auth in dev mode", async () => {
+      vi.stubEnv("NODE_ENV", "development");
+      vi.stubEnv("DEBUG", "1");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      const { autoMountAuth } = await import("./auth.js");
 
       const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
       const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
@@ -1631,15 +1601,12 @@ describe("server/auth", () => {
       }
     });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("DEBUG", "1");
-        delete process.env.ACCESS_TOKEN;
-        delete process.env.ACCESS_TOKENS;
-      }),
-    )("enables Better Auth when no tokens in production", async () => {
-      const { autoMountAuth } = freshAuth();
+    it("enables Better Auth when no tokens in production", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("DEBUG", "1");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      const { autoMountAuth } = await import("./auth.js");
 
       const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
       const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
@@ -3741,13 +3708,10 @@ describe("server/auth", () => {
         expect(html).not.toContain("Continue signing in");
       });
 
-      it.extend(
-        authFixture(() => {
-          vi.stubEnv("NODE_ENV", "production");
-          vi.stubEnv("BETTER_AUTH_SECRET", "");
-        }),
-      )("leaves a custom getSession's sign-in page alone", async () => {
-        const { autoMountAuth } = freshAuth();
+      it("leaves a custom getSession's sign-in page alone", async () => {
+        vi.stubEnv("NODE_ENV", "production");
+        vi.stubEnv("BETTER_AUTH_SECRET", "");
+        const { autoMountAuth } = await import("./auth.js");
         const app = createMockApp();
         await autoMountAuth(app, { getSession: async () => null });
         const guard = app.use.mock.calls
@@ -3763,146 +3727,122 @@ describe("server/auth", () => {
       });
     });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-      }),
-    )(
-      "custom auth without loginHtml does not render an access-token page",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("custom auth without loginHtml does not render an access-token page", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app, {
-          getSession: async () => null,
-        });
+      const app = createMockApp();
+      await autoMountAuth(app, {
+        getSession: async () => null,
+      });
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        const result = await guard(createMockEvent({ path: "/login" }));
-        expect(result).toBeInstanceOf(Response);
+      const result = await guard(createMockEvent({ path: "/login" }));
+      expect(result).toBeInstanceOf(Response);
 
-        const html = await (result as Response).text();
-        expect(html).toContain("Sign in is not configured");
-        expect(html).not.toContain("This app is private");
-        expect(html).not.toContain("Private deployment");
-        expect(html).not.toContain("ACCESS_TOKEN");
-      },
-    );
+      const html = await (result as Response).text();
+      expect(html).toContain("Sign in is not configured");
+      expect(html).not.toContain("This app is private");
+      expect(html).not.toContain("Private deployment");
+      expect(html).not.toContain("ACCESS_TOKEN");
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("APP_BASE_PATH", "/docs");
-      }),
-    )(
-      "recognizes auth routes under APP_BASE_PATH in the global guard",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("recognizes auth routes under APP_BASE_PATH in the global guard", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("APP_BASE_PATH", "/docs");
+      const { autoMountAuth } = await import("./auth.js");
 
-        const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
-        const app = createMockApp();
-        await autoMountAuth(app);
-        logSpy.mockRestore();
+      const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+      const app = createMockApp();
+      await autoMountAuth(app);
+      logSpy.mockRestore();
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        const result = await guard(
-          createMockEvent({ path: "/docs/_agent-native/auth/session" }),
-        );
-        expect(result).toBeUndefined();
-      },
-    );
+      const result = await guard(
+        createMockEvent({ path: "/docs/_agent-native/auth/session" }),
+      );
+      expect(result).toBeUndefined();
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv(
-          "AGENT_NATIVE_CONFIG_RUNTIME_FRAMEWORK_ROUTE_PREFIX",
-          "/_platform",
-        );
-      }),
-    )(
-      "allows Better Auth endpoints under a custom framework route prefix",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("allows Better Auth endpoints under a custom framework route prefix", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv(
+        "AGENT_NATIVE_CONFIG_RUNTIME_FRAMEWORK_ROUTE_PREFIX",
+        "/_platform",
+      );
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app);
+      const app = createMockApp();
+      await autoMountAuth(app);
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        await expect(
-          guard(createJsonPostEvent("/_platform/auth/ba/sign-in/email", {})),
-        ).resolves.toBeUndefined();
-        await expect(
-          guard(createJsonPostEvent("/_platform/actions/list", {})),
-        ).resolves.toEqual({ error: "Unauthorized" });
-      },
-    );
+      await expect(
+        guard(createJsonPostEvent("/_platform/auth/ba/sign-in/email", {})),
+      ).resolves.toBeUndefined();
+      await expect(
+        guard(createJsonPostEvent("/_platform/actions/list", {})),
+      ).resolves.toEqual({ error: "Unauthorized" });
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("APP_BASE_PATH", "/portal");
-        vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_AUDIENCE", "public");
-        vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_PROTECTED_PATHS", '["/admin"]');
-      }),
-    )(
-      "allows public workspace app pages while keeping API and framework routes protected",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("allows public workspace app pages while keeping API and framework routes protected", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("APP_BASE_PATH", "/portal");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_AUDIENCE", "public");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_PROTECTED_PATHS", '["/admin"]');
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app);
+      const app = createMockApp();
+      await autoMountAuth(app);
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        await expect(
-          guard(createMockEvent({ path: "/portal" })),
-        ).resolves.toBeUndefined();
-        await expect(
-          guard(createMockEvent({ path: "/portal/pricing" })),
-        ).resolves.toBeUndefined();
+      await expect(
+        guard(createMockEvent({ path: "/portal" })),
+      ).resolves.toBeUndefined();
+      await expect(
+        guard(createMockEvent({ path: "/portal/pricing" })),
+      ).resolves.toBeUndefined();
 
-        await expect(
-          guard(createMockEvent({ path: "/portal/admin/users" })),
-        ).resolves.toBeUndefined();
+      await expect(
+        guard(createMockEvent({ path: "/portal/admin/users" })),
+      ).resolves.toBeUndefined();
 
-        const adminDataResult = await guard(
-          createMockEvent({
-            path: "/portal/admin/users.data",
-            headers: { accept: "text/x-script" },
-          }),
-        );
-        expect(adminDataResult).toBeUndefined();
+      const adminDataResult = await guard(
+        createMockEvent({
+          path: "/portal/admin/users.data",
+          headers: { accept: "text/x-script" },
+        }),
+      );
+      expect(adminDataResult).toBeUndefined();
 
-        const apiResult = await guard(
-          createMockEvent({ path: "/portal/api/private" }),
-        );
-        expect(apiResult).toEqual({ error: "Unauthorized" });
+      const apiResult = await guard(
+        createMockEvent({ path: "/portal/api/private" }),
+      );
+      expect(apiResult).toEqual({ error: "Unauthorized" });
 
-        const actionResult = await guard(
-          createMockEvent({ path: "/portal/_agent-native/actions/list" }),
-        );
-        expect(actionResult).toEqual({ error: "Unauthorized" });
-      },
-    );
+      const actionResult = await guard(
+        createMockEvent({ path: "/portal/_agent-native/actions/list" }),
+      );
+      expect(actionResult).toEqual({ error: "Unauthorized" });
+    });
 
     it("returns 503 when workspace app access cannot be checked", async () => {
       vi.stubEnv("NODE_ENV", "production");
@@ -4105,149 +4045,131 @@ describe("server/auth", () => {
       });
     });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        defineAppConfig({
-          app: {
-            id: "custom-control-plane",
-            name: "Custom control plane",
-            sourceTemplate: "dispatch",
-          },
-        });
-      }),
-    )(
-      "does not apply Dispatch access to a renamed Dispatch scaffold",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("does not apply Dispatch access to a renamed Dispatch scaffold", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      defineAppConfig({
+        app: {
+          id: "custom-control-plane",
+          name: "Custom control plane",
+          sourceTemplate: "dispatch",
+        },
+      });
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app, {
-          getSession: async () => ({
-            email: "member@example.com",
-            orgId: "org-1",
+      const app = createMockApp();
+      await autoMountAuth(app, {
+        getSession: async () => ({
+          email: "member@example.com",
+          orgId: "org-1",
+        }),
+      });
+
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+
+      await expect(
+        guard(createMockEvent({ path: "/_agent-native/actions/list" })),
+      ).resolves.toBeUndefined();
+    });
+
+    it("admits only a canonical registered approval path with a minted grant id", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      const { autoMountAuth, registerAuthPublicPaths } =
+        await import("./auth.js");
+      const app = createMockApp();
+
+      registerAuthPublicPaths(
+        ["/_agent-native/org/apps/mcp/approvals/:id(uuidv4)"],
+        app,
+      );
+      await autoMountAuth(app);
+
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      await expect(
+        guard(
+          createMockEvent({
+            path: "/_agent-native/org/apps/mcp/approvals/12345678-1234-4123-8123-123456789abc",
           }),
-        });
+        ),
+      ).resolves.toBeUndefined();
+      // The review page is public only where an MCP mount registered it.
+      for (const path of [
+        "/_agent-native/org/apps/mcp/approvals",
+        "/_agent-native/org/apps/mcp/approvals/grant-1/more",
+        "/_agent-native/mcp/approvals/grant-1",
+        "/_agent-native/org/apps/mcp/approvals/grant-1",
+        "/_agent-native/org/apps/mcp/approvals/12345678-1234-1123-8123-123456789abc",
+        "/_agent-native/org/apps/mcp/approvals/12345678-1234-4123-7123-123456789abc",
+        "/_agent-native/org/apps/mcp/approvals/%2e%2e%5capi%5cprivate",
+      ]) {
+        await expect
+          .soft(guard(createJsonMethodEvent(path, "POST")), path)
+          .resolves.toEqual({
+            error: "Unauthorized",
+          });
+      }
+      for (const path of [
+        String.raw`/_agent-native/org/apps/mcp/approvals/..\..\..\..\..\api\private`,
+        "/_agent-native/org/apps/mcp/approvals/../api/private",
+      ]) {
+        const result = await guard(createJsonMethodEvent(path, "POST"));
+        expect(result, path).toBeInstanceOf(Response);
+        expect(result.status, path).toBe(400);
+      }
+    });
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
+    it("allows framework-managed bearer routes to reach their own verifier", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      const { autoMountAuth, registerAuthPublicPaths } =
+        await import("./auth.js");
+      const app = createMockApp();
 
-        await expect(
-          guard(createMockEvent({ path: "/_agent-native/actions/list" })),
-        ).resolves.toBeUndefined();
-      },
-    );
+      registerAuthPublicPaths(
+        [
+          "/_agent-native/actions/list-feature-flags",
+          "/_agent-native/actions/set-feature-flag",
+        ],
+        app,
+      );
+      await autoMountAuth(app);
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-      }),
-    )(
-      "admits only a canonical registered approval path with a minted grant id",
-      async () => {
-        const { autoMountAuth, registerAuthPublicPaths } = freshAuth();
-        const app = createMockApp();
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        registerAuthPublicPaths(
-          ["/_agent-native/org/apps/mcp/approvals/:id(uuidv4)"],
-          app,
-        );
-        await autoMountAuth(app);
+      await expect(
+        guard(
+          createMockEvent({
+            path: "/_agent-native/actions/list-feature-flags",
+          }),
+        ),
+      ).resolves.toBeUndefined();
+      await expect(
+        guard(
+          createMockEvent({
+            path: "/_agent-native/actions/set-feature-flag",
+          }),
+        ),
+      ).resolves.toBeUndefined();
+      await expect(
+        guard(
+          createMockEvent({
+            path: "/_agent-native/actions/list-feature-flags/nested",
+          }),
+        ),
+      ).resolves.toEqual({ error: "Unauthorized" });
+    });
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        await expect(
-          guard(
-            createMockEvent({
-              path: "/_agent-native/org/apps/mcp/approvals/12345678-1234-4123-8123-123456789abc",
-            }),
-          ),
-        ).resolves.toBeUndefined();
-        for (const path of [
-          "/_agent-native/org/apps/mcp/approvals",
-          "/_agent-native/org/apps/mcp/approvals/grant-1/more",
-          "/_agent-native/mcp/approvals/grant-1",
-          "/_agent-native/org/apps/mcp/approvals/grant-1",
-          "/_agent-native/org/apps/mcp/approvals/12345678-1234-1123-8123-123456789abc",
-          "/_agent-native/org/apps/mcp/approvals/12345678-1234-4123-7123-123456789abc",
-          "/_agent-native/org/apps/mcp/approvals/%2e%2e%5capi%5cprivate",
-        ]) {
-          await expect
-            .soft(guard(createJsonMethodEvent(path, "POST")), path)
-            .resolves.toEqual({
-              error: "Unauthorized",
-            });
-        }
-        for (const path of [
-          String.raw`/_agent-native/org/apps/mcp/approvals/..\..\..\..\..\api\private`,
-          "/_agent-native/org/apps/mcp/approvals/../api/private",
-        ]) {
-          const result = await guard(createJsonMethodEvent(path, "POST"));
-          expect(result).toBeInstanceOf(Response);
-          expect(result.status).toBe(400);
-        }
-      },
-    );
-
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-      }),
-    )(
-      "allows framework-managed bearer routes to reach their own verifier",
-      async () => {
-        const { autoMountAuth, registerAuthPublicPaths } = freshAuth();
-        const app = createMockApp();
-
-        registerAuthPublicPaths(
-          [
-            "/_agent-native/actions/list-feature-flags",
-            "/_agent-native/actions/set-feature-flag",
-          ],
-          app,
-        );
-        await autoMountAuth(app);
-
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
-
-        await expect(
-          guard(
-            createMockEvent({
-              path: "/_agent-native/actions/list-feature-flags",
-            }),
-          ),
-        ).resolves.toBeUndefined();
-        await expect(
-          guard(
-            createMockEvent({
-              path: "/_agent-native/actions/set-feature-flag",
-            }),
-          ),
-        ).resolves.toBeUndefined();
-        await expect(
-          guard(
-            createMockEvent({
-              path: "/_agent-native/actions/list-feature-flags/nested",
-            }),
-          ),
-        ).resolves.toEqual({ error: "Unauthorized" });
-      },
-    );
-
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-      }),
-    )("matches public route parameters as exact path segments", async () => {
-      const { autoMountAuth } = freshAuth();
+    it("matches public route parameters as exact path segments", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      const { autoMountAuth } = await import("./auth.js");
       const app = createMockApp();
 
       await autoMountAuth(app, {
@@ -4281,48 +4203,40 @@ describe("server/auth", () => {
       }
     });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("APP_BASE_PATH", "/dispatch");
-      }),
-    )(
-      "lets device-token remote relay routes reach their own verifier",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("lets device-token remote relay routes reach their own verifier", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("APP_BASE_PATH", "/dispatch");
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app);
+      const app = createMockApp();
+      await autoMountAuth(app);
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        for (const path of [
-          "/dispatch/_agent-native/integrations/remote/unregister",
-          "/dispatch/_agent-native/integrations/remote/heartbeat",
-          "/dispatch/_agent-native/integrations/remote/poll",
-          "/dispatch/_agent-native/integrations/remote/result",
-          "/dispatch/_agent-native/integrations/remote/run-events",
-        ]) {
-          await expect(
-            guard(createMockEvent({ path })),
-          ).resolves.toBeUndefined();
-        }
+      for (const path of [
+        "/dispatch/_agent-native/integrations/remote/unregister",
+        "/dispatch/_agent-native/integrations/remote/heartbeat",
+        "/dispatch/_agent-native/integrations/remote/poll",
+        "/dispatch/_agent-native/integrations/remote/result",
+        "/dispatch/_agent-native/integrations/remote/run-events",
+      ]) {
+        await expect(guard(createMockEvent({ path }))).resolves.toBeUndefined();
+      }
 
-        for (const path of [
-          "/dispatch/_agent-native/integrations/remote/register",
-          "/dispatch/_agent-native/integrations/remote/enqueue",
-          "/dispatch/_agent-native/integrations/remote/computer/commands",
-        ]) {
-          await expect(guard(createMockEvent({ path }))).resolves.toEqual({
-            error: "Unauthorized",
-          });
-        }
-      },
-    );
+      for (const path of [
+        "/dispatch/_agent-native/integrations/remote/register",
+        "/dispatch/_agent-native/integrations/remote/enqueue",
+        "/dispatch/_agent-native/integrations/remote/computer/commands",
+      ]) {
+        await expect(guard(createMockEvent({ path }))).resolves.toEqual({
+          error: "Unauthorized",
+        });
+      }
+    });
 
     it("shares late public-path registrations across Core module instances", async () => {
       vi.stubEnv("NODE_ENV", "production");
@@ -4388,255 +4302,265 @@ describe("server/auth", () => {
       ).resolves.toEqual({ error: "Unauthorized" });
     });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("APP_BASE_PATH", "/docs");
-        vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_AUDIENCE", "internal");
-        vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_PUBLIC_PATHS", "/,/share");
-      }),
-    )(
-      "allows selected public workspace page paths in an internal app",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("allows selected public workspace page paths in an internal app", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("APP_BASE_PATH", "/docs");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_AUDIENCE", "internal");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_PUBLIC_PATHS", "/,/share");
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app);
+      const app = createMockApp();
+      await autoMountAuth(app);
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        await expect(
-          guard(createMockEvent({ path: "/docs" })),
-        ).resolves.toBeUndefined();
-        await expect(
-          guard(createMockEvent({ path: "/docs/share/report" })),
-        ).resolves.toBeUndefined();
+      await expect(
+        guard(createMockEvent({ path: "/docs" })),
+      ).resolves.toBeUndefined();
+      await expect(
+        guard(createMockEvent({ path: "/docs/share/report" })),
+      ).resolves.toBeUndefined();
 
-        await expect(
-          guard(createMockEvent({ path: "/docs/admin" })),
-        ).resolves.toBeUndefined();
-      },
-    );
+      await expect(
+        guard(createMockEvent({ path: "/docs/admin" })),
+      ).resolves.toBeUndefined();
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("APP_NAME", "dispatch");
-        vi.stubEnv("APP_BASE_PATH", "/dispatch");
-        vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
-      }),
-    )(
-      "relays root workspace OAuth callbacks to the app from state",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("relays root workspace OAuth callbacks to the app from state", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("APP_NAME", "dispatch");
+      vi.stubEnv("APP_BASE_PATH", "/dispatch");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app);
+      const app = createMockApp();
+      await autoMountAuth(app);
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        const state = `${Buffer.from(JSON.stringify({ app: "calendar" })).toString("base64url")}.sig`;
-        const result = await guard(
-          createMockEvent({
-            path: "/_agent-native/google/callback",
-            query: { code: "abc", state },
-          }),
-        );
+      const state = `${Buffer.from(JSON.stringify({ app: "calendar" })).toString("base64url")}.sig`;
+      const result = await guard(
+        createMockEvent({
+          path: "/_agent-native/google/callback",
+          query: { code: "abc", state },
+        }),
+      );
 
-        expect(result).toBeInstanceOf(Response);
-        expect((result as Response).status).toBe(302);
-        expect((result as Response).headers.get("location")).toBe(
-          `/calendar/_agent-native/google/callback?code=abc&state=${state}`,
-        );
-      },
-    );
+      expect(result).toBeInstanceOf(Response);
+      expect((result as Response).status).toBe(302);
+      expect((result as Response).headers.get("location")).toBe(
+        `/calendar/_agent-native/google/callback?code=abc&state=${state}`,
+      );
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("APP_NAME", "dispatch");
-        vi.stubEnv("BETTER_AUTH_SECRET", "preview-relay-state-secret");
-      }),
-    )(
-      "redirects preview Google callbacks to the preview origin for cookie scoping",
-      async () => {
-        const { autoMountAuth } = freshAuth();
-        const {
-          AGENT_NATIVE_GOOGLE_OAUTH_RELAY_SECRET_ENV,
-          encodeOAuthState,
-          encodeNetlifyPreviewGoogleOAuthRelayState,
-        } = await import("./google-oauth.js");
-        vi.stubEnv(
-          AGENT_NATIVE_GOOGLE_OAUTH_RELAY_SECRET_ENV,
-          "shared-netlify-google-oauth-relay-secret-32",
-        );
-        const callbackUri =
-          "https://0123456789abcdef01234567--agent-native-mail.netlify.app/_agent-native/google/callback";
-        const innerState = encodeOAuthState({
-          redirectUri:
-            "https://beta.dispatch.agent-native.com/_agent-native/google/callback",
-        });
-        const outerState = encodeNetlifyPreviewGoogleOAuthRelayState(
-          innerState,
-          callbackUri,
-        );
-        const app = createMockApp();
-        await autoMountAuth(app);
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        const result = await guard(
-          createMockEvent({
-            path: "/_agent-native/google/callback",
-            query: { code: "google-code", state: outerState },
-            headers: {
-              host: "beta.dispatch.agent-native.com",
-              "x-forwarded-proto": "https",
-            },
-          }),
-        );
+    it("redirects preview Google callbacks to the preview origin for cookie scoping", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("APP_NAME", "dispatch");
+      vi.stubEnv("BETTER_AUTH_SECRET", "preview-relay-state-secret");
+      const { autoMountAuth } = await import("./auth.js");
+      const {
+        AGENT_NATIVE_GOOGLE_OAUTH_RELAY_SECRET_ENV,
+        encodeOAuthState,
+        encodeNetlifyPreviewGoogleOAuthRelayState,
+      } = await import("./google-oauth.js");
+      vi.stubEnv(
+        AGENT_NATIVE_GOOGLE_OAUTH_RELAY_SECRET_ENV,
+        "shared-netlify-google-oauth-relay-secret-32",
+      );
+      const callbackUri =
+        "https://0123456789abcdef01234567--agent-native-mail.netlify.app/_agent-native/google/callback";
+      const innerState = encodeOAuthState({
+        redirectUri:
+          "https://beta.dispatch.agent-native.com/_agent-native/google/callback",
+      });
+      const outerState = encodeNetlifyPreviewGoogleOAuthRelayState(
+        innerState,
+        callbackUri,
+      );
+      const app = createMockApp();
+      await autoMountAuth(app);
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      const result = await guard(
+        createMockEvent({
+          path: "/_agent-native/google/callback",
+          query: { code: "google-code", state: outerState },
+          headers: {
+            host: "beta.dispatch.agent-native.com",
+            "x-forwarded-proto": "https",
+          },
+        }),
+      );
 
-        expect(result).toBeInstanceOf(Response);
-        expect((result as Response).status).toBe(302);
-        const location = new URL(
-          (result as Response).headers.get("location") ?? "",
-        );
-        expect(location.origin).toBe(new URL(callbackUri).origin);
-        expect(location.pathname).toBe("/_agent-native/google/callback");
-        expect(location.searchParams.get("code")).toBe("google-code");
-        expect(location.searchParams.get("state")).toBe(innerState);
-        expect((result as Response).headers.get("set-cookie")).toBeNull();
-        expect((result as Response).headers.get("cache-control")).toBe(
-          "no-store",
-        );
-      },
-    );
+      expect(result).toBeInstanceOf(Response);
+      expect((result as Response).status).toBe(302);
+      const location = new URL(
+        (result as Response).headers.get("location") ?? "",
+      );
+      expect(location.origin).toBe(new URL(callbackUri).origin);
+      expect(location.pathname).toBe("/_agent-native/google/callback");
+      expect(location.searchParams.get("code")).toBe("google-code");
+      expect(location.searchParams.get("state")).toBe(innerState);
+      expect((result as Response).headers.get("set-cookie")).toBeNull();
+      expect((result as Response).headers.get("cache-control")).toBe(
+        "no-store",
+      );
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("APP_NAME", "dispatch");
-        vi.stubEnv("BETTER_AUTH_SECRET", "preview-relay-state-secret");
-      }),
-    )(
-      "redirects Labs branch-alias Google callbacks to the alias origin",
-      async () => {
-        const { autoMountAuth } = freshAuth();
-        const {
-          AGENT_NATIVE_GOOGLE_OAUTH_RELAY_SECRET_ENV,
-          encodeOAuthState,
-          encodeNetlifyPreviewGoogleOAuthRelayState,
-        } = await import("./google-oauth.js");
-        vi.stubEnv(
-          AGENT_NATIVE_GOOGLE_OAUTH_RELAY_SECRET_ENV,
-          "shared-netlify-google-oauth-relay-secret-32",
-        );
-        const callbackUri =
-          "https://c-f53058ae5fc7--agent-native-labs-workspace.netlify.app/_agent-native/google/callback";
-        const innerState = encodeOAuthState({
-          redirectUri:
-            "https://beta.dispatch.agent-native.com/_agent-native/google/callback",
-        });
-        const outerState = encodeNetlifyPreviewGoogleOAuthRelayState(
-          innerState,
-          callbackUri,
-        );
-        const app = createMockApp();
-        await autoMountAuth(app);
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        const result = await guard(
-          createMockEvent({
-            path: "/_agent-native/google/callback",
-            query: { code: "google-code", state: outerState },
-            headers: {
-              host: "beta.dispatch.agent-native.com",
-              "x-forwarded-proto": "https",
-            },
-          }),
-        );
+    it("redirects Labs branch-alias Google callbacks to the alias origin", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("APP_NAME", "dispatch");
+      vi.stubEnv("BETTER_AUTH_SECRET", "preview-relay-state-secret");
+      const { autoMountAuth } = await import("./auth.js");
+      const {
+        AGENT_NATIVE_GOOGLE_OAUTH_RELAY_SECRET_ENV,
+        encodeOAuthState,
+        encodeNetlifyPreviewGoogleOAuthRelayState,
+      } = await import("./google-oauth.js");
+      vi.stubEnv(
+        AGENT_NATIVE_GOOGLE_OAUTH_RELAY_SECRET_ENV,
+        "shared-netlify-google-oauth-relay-secret-32",
+      );
+      const callbackUri =
+        "https://c-f53058ae5fc7--agent-native-labs-workspace.netlify.app/_agent-native/google/callback";
+      const innerState = encodeOAuthState({
+        redirectUri:
+          "https://beta.dispatch.agent-native.com/_agent-native/google/callback",
+      });
+      const outerState = encodeNetlifyPreviewGoogleOAuthRelayState(
+        innerState,
+        callbackUri,
+      );
+      const app = createMockApp();
+      await autoMountAuth(app);
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      const result = await guard(
+        createMockEvent({
+          path: "/_agent-native/google/callback",
+          query: { code: "google-code", state: outerState },
+          headers: {
+            host: "beta.dispatch.agent-native.com",
+            "x-forwarded-proto": "https",
+          },
+        }),
+      );
 
-        expect((result as Response).status).toBe(302);
-        const location = new URL(
-          (result as Response).headers.get("location") ?? "",
-        );
-        expect(location.origin).toBe(new URL(callbackUri).origin);
-        expect(location.pathname).toBe("/_agent-native/google/callback");
-        expect(location.searchParams.get("state")).toBe(innerState);
-      },
-    );
+      expect((result as Response).status).toBe(302);
+      const location = new URL(
+        (result as Response).headers.get("location") ?? "",
+      );
+      expect(location.origin).toBe(new URL(callbackUri).origin);
+      expect(location.pathname).toBe("/_agent-native/google/callback");
+      expect(location.searchParams.get("state")).toBe(innerState);
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("APP_NAME", "dispatch");
-        vi.stubEnv("APP_BASE_PATH", "/dispatch");
-        vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_ID", "dispatch");
-      }),
-    )(
-      "relays mounted-app callbacks when only the workspace app id survives",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("relays mounted-app callbacks when only the workspace app id survives", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("APP_NAME", "dispatch");
+      vi.stubEnv("APP_BASE_PATH", "/dispatch");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_ID", "dispatch");
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app);
+      const app = createMockApp();
+      await autoMountAuth(app);
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        const state = `${Buffer.from(JSON.stringify({ app: "calendar" })).toString("base64url")}.sig`;
-        const result = await guard(
-          createMockEvent({
-            path: "/_agent-native/google/callback",
-            query: { code: "abc", state },
-          }),
-        );
+      const state = `${Buffer.from(JSON.stringify({ app: "calendar" })).toString("base64url")}.sig`;
+      const result = await guard(
+        createMockEvent({
+          path: "/_agent-native/google/callback",
+          query: { code: "abc", state },
+        }),
+      );
 
-        expect(result).toBeInstanceOf(Response);
-        expect((result as Response).status).toBe(302);
-        expect((result as Response).headers.get("location")).toBe(
-          `/calendar/_agent-native/google/callback?code=abc&state=${state}`,
-        );
-      },
-    );
+      expect(result).toBeInstanceOf(Response);
+      expect((result as Response).status).toBe(302);
+      expect((result as Response).headers.get("location")).toBe(
+        `/calendar/_agent-native/google/callback?code=abc&state=${state}`,
+      );
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("APP_NAME", "dispatch");
-        vi.stubEnv("APP_BASE_PATH", "/dispatch");
-        vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
-      }),
-    )(
-      "relays workspace Google provider callbacks to the provider route",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("relays workspace Google provider callbacks to the provider route", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("APP_NAME", "dispatch");
+      vi.stubEnv("APP_BASE_PATH", "/dispatch");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app);
+      const app = createMockApp();
+      await autoMountAuth(app);
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
+      const state = `${Buffer.from(
+        JSON.stringify({ app: "dispatch", p: "google_slides" }),
+      ).toString("base64url")}.sig`;
+      const result = await guard(
+        createMockEvent({
+          path: "/_agent-native/google/callback",
+          query: { code: "abc", state },
+        }),
+      );
+
+      expect(result).toBeInstanceOf(Response);
+      expect((result as Response).status).toBe(302);
+      expect((result as Response).headers.get("location")).toBe(
+        `/dispatch/_agent-native/connections/oauth/google_slides/callback?code=abc&state=${state}`,
+      );
+    });
+
+    it("relays standalone Google provider callbacks without an app prefix", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("APP_NAME", "calendar");
+      delete process.env.APP_BASE_PATH;
+      delete process.env.VITE_APP_BASE_PATH;
+      delete process.env.AGENT_NATIVE_WORKSPACE;
+      delete process.env.VITE_AGENT_NATIVE_WORKSPACE;
+      delete process.env.AGENT_NATIVE_WORKSPACE_APP_ID;
+      delete process.env.VITE_AGENT_NATIVE_WORKSPACE_APP_ID;
+      const { autoMountAuth } = await import("./auth.js");
+
+      const app = createMockApp();
+      await autoMountAuth(app);
+
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
+
+      for (const provider of [
+        "gmail",
+        "google_calendar",
+        "google_docs",
+        "google_drive",
+        "google_sheets",
+        "google_slides",
+      ] as const) {
         const state = `${Buffer.from(
-          JSON.stringify({ app: "dispatch", p: "google_slides" }),
+          JSON.stringify({ app: "calendar", p: provider }),
         ).toString("base64url")}.sig`;
         const result = await guard(
           createMockEvent({
@@ -4648,154 +4572,87 @@ describe("server/auth", () => {
         expect(result).toBeInstanceOf(Response);
         expect((result as Response).status).toBe(302);
         expect((result as Response).headers.get("location")).toBe(
-          `/dispatch/_agent-native/connections/oauth/google_slides/callback?code=abc&state=${state}`,
+          `/_agent-native/connections/oauth/${provider}/callback?code=abc&state=${state}`,
         );
-      },
-    );
+      }
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("APP_NAME", "calendar");
-        delete process.env.APP_BASE_PATH;
-        delete process.env.VITE_APP_BASE_PATH;
-        delete process.env.AGENT_NATIVE_WORKSPACE;
-        delete process.env.VITE_AGENT_NATIVE_WORKSPACE;
-        delete process.env.AGENT_NATIVE_WORKSPACE_APP_ID;
-        delete process.env.VITE_AGENT_NATIVE_WORKSPACE_APP_ID;
-      }),
-    )(
-      "relays standalone Google provider callbacks without an app prefix",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("relays a workspace Google provider callback when the mount base is absent", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("APP_NAME", "dispatch");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+      delete process.env.APP_BASE_PATH;
+      delete process.env.VITE_APP_BASE_PATH;
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app);
+      const app = createMockApp();
+      await autoMountAuth(app);
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        for (const provider of [
-          "gmail",
-          "google_calendar",
-          "google_docs",
-          "google_drive",
-          "google_sheets",
-          "google_slides",
-        ] as const) {
-          const state = `${Buffer.from(
-            JSON.stringify({ app: "calendar", p: provider }),
-          ).toString("base64url")}.sig`;
-          const result = await guard(
-            createMockEvent({
-              path: "/_agent-native/google/callback",
-              query: { code: "abc", state },
-            }),
-          );
+      const state = `${Buffer.from(
+        JSON.stringify({ app: "calendar", p: "google_calendar" }),
+      ).toString("base64url")}.sig`;
+      const result = await guard(
+        createMockEvent({
+          path: "/_agent-native/google/callback",
+          query: { code: "abc", state },
+        }),
+      );
 
-          expect(result).toBeInstanceOf(Response);
-          expect((result as Response).status).toBe(302);
-          expect((result as Response).headers.get("location")).toBe(
-            `/_agent-native/connections/oauth/${provider}/callback?code=abc&state=${state}`,
-          );
-        }
-      },
-    );
+      expect(result).toBeInstanceOf(Response);
+      expect((result as Response).status).toBe(302);
+      expect((result as Response).headers.get("location")).toBe(
+        `/calendar/_agent-native/connections/oauth/google_calendar/callback?code=abc&state=${state}`,
+      );
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("APP_NAME", "dispatch");
-        vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
-        delete process.env.APP_BASE_PATH;
-        delete process.env.VITE_APP_BASE_PATH;
-      }),
-    )(
-      "relays a workspace Google provider callback when the mount base is absent",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("relays mounted standalone Google provider callbacks under the app prefix", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("APP_NAME", "calendar");
+      vi.stubEnv("APP_BASE_PATH", "/calendar");
+      delete process.env.AGENT_NATIVE_WORKSPACE;
+      delete process.env.VITE_AGENT_NATIVE_WORKSPACE;
+      delete process.env.AGENT_NATIVE_WORKSPACE_APP_ID;
+      delete process.env.VITE_AGENT_NATIVE_WORKSPACE_APP_ID;
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app);
+      const app = createMockApp();
+      await autoMountAuth(app);
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        const state = `${Buffer.from(
-          JSON.stringify({ app: "calendar", p: "google_calendar" }),
-        ).toString("base64url")}.sig`;
-        const result = await guard(
-          createMockEvent({
-            path: "/_agent-native/google/callback",
-            query: { code: "abc", state },
-          }),
-        );
+      const state = `${Buffer.from(
+        JSON.stringify({ app: "calendar", p: "google_calendar" }),
+      ).toString("base64url")}.sig`;
+      const result = await guard(
+        createMockEvent({
+          path: "/_agent-native/google/callback",
+          query: { code: "abc", state },
+        }),
+      );
 
-        expect(result).toBeInstanceOf(Response);
-        expect((result as Response).status).toBe(302);
-        expect((result as Response).headers.get("location")).toBe(
-          `/calendar/_agent-native/connections/oauth/google_calendar/callback?code=abc&state=${state}`,
-        );
-      },
-    );
+      expect(result).toBeInstanceOf(Response);
+      expect((result as Response).headers.get("location")).toBe(
+        `/calendar/_agent-native/connections/oauth/google_calendar/callback?code=abc&state=${state}`,
+      );
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("APP_NAME", "calendar");
-        vi.stubEnv("APP_BASE_PATH", "/calendar");
-        delete process.env.AGENT_NATIVE_WORKSPACE;
-        delete process.env.VITE_AGENT_NATIVE_WORKSPACE;
-        delete process.env.AGENT_NATIVE_WORKSPACE_APP_ID;
-        delete process.env.VITE_AGENT_NATIVE_WORKSPACE_APP_ID;
-      }),
-    )(
-      "relays mounted standalone Google provider callbacks under the app prefix",
-      async () => {
-        const { autoMountAuth } = freshAuth();
-
-        const app = createMockApp();
-        await autoMountAuth(app);
-
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
-
-        const state = `${Buffer.from(
-          JSON.stringify({ app: "calendar", p: "google_calendar" }),
-        ).toString("base64url")}.sig`;
-        const result = await guard(
-          createMockEvent({
-            path: "/_agent-native/google/callback",
-            query: { code: "abc", state },
-          }),
-        );
-
-        expect(result).toBeInstanceOf(Response);
-        expect((result as Response).headers.get("location")).toBe(
-          `/calendar/_agent-native/connections/oauth/google_calendar/callback?code=abc&state=${state}`,
-        );
-      },
-    );
-
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("APP_NAME", "dispatch");
-        vi.stubEnv("APP_BASE_PATH", "/dispatch");
-        vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
-      }),
-    )("relays workspace Google MCP callbacks to the MCP route", async () => {
-      const { autoMountAuth } = freshAuth();
+    it("relays workspace Google MCP callbacks to the MCP route", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("APP_NAME", "dispatch");
+      vi.stubEnv("APP_BASE_PATH", "/dispatch");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+      const { autoMountAuth } = await import("./auth.js");
 
       const app = createMockApp();
       await autoMountAuth(app);
@@ -4822,378 +4679,313 @@ describe("server/auth", () => {
       );
     });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("APP_NAME", "dispatch");
-        vi.stubEnv("APP_BASE_PATH", "/dispatch");
-        vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
-        vi.stubEnv("SECRETS_ENCRYPTION_KEY", "test-mcp-cookie-key");
-      }),
-    )(
-      "relays legacy UUID MCP callbacks from the encrypted flow cookie",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("relays legacy UUID MCP callbacks from the encrypted flow cookie", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("APP_NAME", "dispatch");
+      vi.stubEnv("APP_BASE_PATH", "/dispatch");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+      vi.stubEnv("SECRETS_ENCRYPTION_KEY", "test-mcp-cookie-key");
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app);
+      const app = createMockApp();
+      await autoMountAuth(app);
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        const state = crypto.randomUUID();
-        const encrypted = encryptSecretValue(
-          JSON.stringify({
-            state,
-            redirectUri:
-              "https://localhost/3dot0-faq/_agent-native/mcp/servers/oauth/callback",
-          }),
-        );
-        const result = await guard(
+      const state = crypto.randomUUID();
+      const encrypted = encryptSecretValue(
+        JSON.stringify({
+          state,
+          redirectUri:
+            "https://localhost/3dot0-faq/_agent-native/mcp/servers/oauth/callback",
+        }),
+      );
+      const result = await guard(
+        createMockEvent({
+          path: "/_agent-native/google/callback",
+          query: { code: "abc", state },
+          headers: {
+            cookie: `an_mcp_oauth_flow=${encodeURIComponent(encrypted)}`,
+          },
+        }),
+      );
+
+      expect(result).toBeInstanceOf(Response);
+      expect((result as Response).status).toBe(302);
+      expect((result as Response).headers.get("location")).toBe(
+        `/3dot0-faq/_agent-native/mcp/servers/oauth/callback?code=abc&state=${state}`,
+      );
+    });
+
+    it("lets signed Builder connect URLs bypass the global auth guard", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("BETTER_AUTH_SECRET", "builder-connect-secret");
+      vi.stubEnv("APP_BASE_PATH", "/todays-priorities");
+      const { autoMountAuth } = await import("./auth.js");
+      const { BUILDER_CONNECT_PARAM, signBuilderConnectToken } =
+        await import("./builder-browser.js");
+
+      const app = createMockApp();
+      await autoMountAuth(app);
+
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
+
+      const token = signBuilderConnectToken("jameson@builder.io");
+
+      await expect(
+        guard(
           createMockEvent({
-            path: "/_agent-native/google/callback",
-            query: { code: "abc", state },
+            path: "/todays-priorities/_agent-native/builder/connect",
+            query: { [BUILDER_CONNECT_PARAM]: token },
+          }),
+        ),
+      ).resolves.toBeUndefined();
+
+      await expect(
+        guard(
+          createMockEvent({
+            path: "/todays-priorities/_agent-native/builder/connect",
+            query: { [BUILDER_CONNECT_PARAM]: `${token}.tampered` },
+          }),
+        ),
+      ).resolves.toEqual({ error: "Unauthorized" });
+    });
+
+    it("does not let Builder connect callbacks with owner cookies bypass the global auth guard", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("BETTER_AUTH_SECRET", "builder-connect-secret");
+      vi.stubEnv("APP_BASE_PATH", "/todays-priorities");
+      const { autoMountAuth } = await import("./auth.js");
+      const { BUILDER_CONNECT_OWNER_COOKIE, signBuilderConnectToken } =
+        await import("./builder-browser.js");
+
+      const app = createMockApp();
+      await autoMountAuth(app);
+
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
+
+      const token = signBuilderConnectToken("jameson@builder.io");
+
+      await expect(
+        guard(
+          createMockEvent({
+            path: "/todays-priorities/_agent-native/builder/callback",
             headers: {
-              cookie: `an_mcp_oauth_flow=${encodeURIComponent(encrypted)}`,
+              cookie: `${BUILDER_CONNECT_OWNER_COOKIE}=${token}`,
             },
           }),
-        );
+        ),
+      ).resolves.toEqual({ error: "Unauthorized" });
+    });
 
-        expect(result).toBeInstanceOf(Response);
-        expect((result as Response).status).toBe(302);
-        expect((result as Response).headers.get("location")).toBe(
-          `/3dot0-faq/_agent-native/mcp/servers/oauth/callback?code=abc&state=${state}`,
-        );
-      },
-    );
+    it("does not let Builder connect callbacks with legacy CLI state bypass the global auth guard", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("BETTER_AUTH_SECRET", "builder-connect-secret");
+      vi.stubEnv("APP_BASE_PATH", "/todays-priorities");
+      const { autoMountAuth } = await import("./auth.js");
+      const { BUILDER_STATE_PARAM, signBuilderCallbackState } =
+        await import("./builder-browser.js");
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("BETTER_AUTH_SECRET", "builder-connect-secret");
-        vi.stubEnv("APP_BASE_PATH", "/todays-priorities");
-      }),
-    )(
-      "lets signed Builder connect URLs bypass the global auth guard",
-      async () => {
-        const { autoMountAuth } = freshAuth();
-        const { BUILDER_CONNECT_PARAM, signBuilderConnectToken } =
-          await import("./builder-browser.js");
+      const app = createMockApp();
+      await autoMountAuth(app);
 
-        const app = createMockApp();
-        await autoMountAuth(app);
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const state = signBuilderCallbackState("jameson@builder.io");
 
-        const token = signBuilderConnectToken("jameson@builder.io");
+      await expect(
+        guard(
+          createMockEvent({
+            path: "/todays-priorities/_agent-native/builder/callback",
+            query: { [BUILDER_STATE_PARAM]: state },
+          }),
+        ),
+      ).resolves.toEqual({ error: "Unauthorized" });
+    });
 
-        await expect(
-          guard(
-            createMockEvent({
-              path: "/todays-priorities/_agent-native/builder/connect",
-              query: { [BUILDER_CONNECT_PARAM]: token },
-            }),
-          ),
-        ).resolves.toBeUndefined();
+    it("does not let legacy CLI callback state bypass when a stale session cookie is present", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("BETTER_AUTH_SECRET", "builder-connect-secret");
+      vi.stubEnv("APP_BASE_PATH", "/todays-priorities");
+      const { autoMountAuth } = await import("./auth.js");
+      const { BUILDER_STATE_PARAM, signBuilderCallbackState } =
+        await import("./builder-browser.js");
 
-        await expect(
-          guard(
-            createMockEvent({
-              path: "/todays-priorities/_agent-native/builder/connect",
-              query: { [BUILDER_CONNECT_PARAM]: `${token}.tampered` },
-            }),
-          ),
-        ).resolves.toEqual({ error: "Unauthorized" });
-      },
-    );
+      const app = createMockApp();
+      await autoMountAuth(app);
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("BETTER_AUTH_SECRET", "builder-connect-secret");
-        vi.stubEnv("APP_BASE_PATH", "/todays-priorities");
-      }),
-    )(
-      "does not let Builder connect callbacks with owner cookies bypass the global auth guard",
-      async () => {
-        const { autoMountAuth } = freshAuth();
-        const { BUILDER_CONNECT_OWNER_COOKIE, signBuilderConnectToken } =
-          await import("./builder-browser.js");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        const app = createMockApp();
-        await autoMountAuth(app);
+      const state = signBuilderCallbackState("jameson@builder.io");
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      await expect(
+        guard(
+          createMockEvent({
+            path: "/todays-priorities/_agent-native/builder/callback",
+            query: { [BUILDER_STATE_PARAM]: state },
+            headers: {
+              cookie: "an_session=stale-localhost-session",
+            },
+          }),
+        ),
+      ).resolves.toEqual({ error: "Unauthorized" });
+    });
 
-        const token = signBuilderConnectToken("jameson@builder.io");
+    it("lets signed integration processor routes bypass the global auth guard", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("APP_BASE_PATH", "/dispatch");
+      const { autoMountAuth } = await import("./auth.js");
 
-        await expect(
-          guard(
-            createMockEvent({
-              path: "/todays-priorities/_agent-native/builder/callback",
-              headers: {
-                cookie: `${BUILDER_CONNECT_OWNER_COOKIE}=${token}`,
-              },
-            }),
-          ),
-        ).resolves.toEqual({ error: "Unauthorized" });
-      },
-    );
+      const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+      const app = createMockApp();
+      await autoMountAuth(app);
+      logSpy.mockRestore();
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("BETTER_AUTH_SECRET", "builder-connect-secret");
-        vi.stubEnv("APP_BASE_PATH", "/todays-priorities");
-      }),
-    )(
-      "does not let Builder connect callbacks with legacy CLI state bypass the global auth guard",
-      async () => {
-        const { autoMountAuth } = freshAuth();
-        const { BUILDER_STATE_PARAM, signBuilderCallbackState } =
-          await import("./builder-browser.js");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        const app = createMockApp();
-        await autoMountAuth(app);
-
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
-
-        const state = signBuilderCallbackState("jameson@builder.io");
-
-        await expect(
-          guard(
-            createMockEvent({
-              path: "/todays-priorities/_agent-native/builder/callback",
-              query: { [BUILDER_STATE_PARAM]: state },
-            }),
-          ),
-        ).resolves.toEqual({ error: "Unauthorized" });
-      },
-    );
-
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("BETTER_AUTH_SECRET", "builder-connect-secret");
-        vi.stubEnv("APP_BASE_PATH", "/todays-priorities");
-      }),
-    )(
-      "does not let legacy CLI callback state bypass when a stale session cookie is present",
-      async () => {
-        const { autoMountAuth } = freshAuth();
-        const { BUILDER_STATE_PARAM, signBuilderCallbackState } =
-          await import("./builder-browser.js");
-
-        const app = createMockApp();
-        await autoMountAuth(app);
-
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
-
-        const state = signBuilderCallbackState("jameson@builder.io");
-
-        await expect(
-          guard(
-            createMockEvent({
-              path: "/todays-priorities/_agent-native/builder/callback",
-              query: { [BUILDER_STATE_PARAM]: state },
-              headers: {
-                cookie: "an_session=stale-localhost-session",
-              },
-            }),
-          ),
-        ).resolves.toEqual({ error: "Unauthorized" });
-      },
-    );
-
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("APP_BASE_PATH", "/dispatch");
-      }),
-    )(
-      "lets signed integration processor routes bypass the global auth guard",
-      async () => {
-        const { autoMountAuth } = freshAuth();
-
-        const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
-        const app = createMockApp();
-        await autoMountAuth(app);
-        logSpy.mockRestore();
-
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
-
-        for (const path of [
-          "/dispatch/_agent-native/integrations/process-task",
-          "/dispatch/_agent-native/integrations/retry-stuck-tasks",
-          "/dispatch/_agent-native/integrations/process-a2a-continuation",
-        ]) {
-          const event = createMockEvent({ path });
-          event.req.method = "POST";
-          event.node.req.method = "POST";
-
-          await expect(guard(event)).resolves.toBeUndefined();
-        }
-      },
-    );
-
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("APP_BASE_PATH", "/factory");
-      }),
-    )(
-      "lets the signed recurring-job sweep bypass the global auth guard",
-      async () => {
-        const { autoMountAuth } = freshAuth();
-
-        const app = createMockApp();
-        await autoMountAuth(app);
-
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
-
-        const event = createMockEvent({
-          path: "/factory/_agent-native/jobs/_process-sweep",
-        });
+      for (const path of [
+        "/dispatch/_agent-native/integrations/process-task",
+        "/dispatch/_agent-native/integrations/retry-stuck-tasks",
+        "/dispatch/_agent-native/integrations/process-a2a-continuation",
+      ]) {
+        const event = createMockEvent({ path });
         event.req.method = "POST";
         event.node.req.method = "POST";
 
         await expect(guard(event)).resolves.toBeUndefined();
-      },
-    );
+      }
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("APP_BASE_PATH", "/slides");
-      }),
-    )(
-      "lets signed Creative Context processors bypass the global auth guard",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("lets the signed recurring-job sweep bypass the global auth guard", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("APP_BASE_PATH", "/factory");
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app);
+      const app = createMockApp();
+      await autoMountAuth(app);
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        for (const path of [
-          "/slides/_agent-native/creative-context/process-import",
-          "/slides/_agent-native/creative-context/process-background",
-        ]) {
-          const event = createMockEvent({ path });
-          event.req.method = "POST";
-          event.node.req.method = "POST";
-          await expect(guard(event)).resolves.toBeUndefined();
-        }
-      },
-    );
+      const event = createMockEvent({
+        path: "/factory/_agent-native/jobs/_process-sweep",
+      });
+      event.req.method = "POST";
+      event.node.req.method = "POST";
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-      }),
-    )(
-      "lets the durable _process-run processor routes bypass the global auth guard",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+      await expect(guard(event)).resolves.toBeUndefined();
+    });
 
-        const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
-        const app = createMockApp();
-        await autoMountAuth(app);
-        logSpy.mockRestore();
+    it("lets signed Creative Context processors bypass the global auth guard", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("APP_BASE_PATH", "/slides");
+      const { autoMountAuth } = await import("./auth.js");
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const app = createMockApp();
+      await autoMountAuth(app);
 
-        for (const path of [
-          "/_agent-native/agent-teams/_process-run",
-          "/_agent-native/agent-chat/_process-run",
-        ]) {
-          const event = createMockEvent({ path });
-          event.req.method = "POST";
-          event.node.req.method = "POST";
-          await expect(guard(event)).resolves.toBeUndefined();
-        }
-      },
-    );
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-      }),
-    )(
-      "lets the MCP protocol endpoint bypass auth with or without trailing slash",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+      for (const path of [
+        "/slides/_agent-native/creative-context/process-import",
+        "/slides/_agent-native/creative-context/process-background",
+      ]) {
+        const event = createMockEvent({ path });
+        event.req.method = "POST";
+        event.node.req.method = "POST";
+        await expect(guard(event)).resolves.toBeUndefined();
+      }
+    });
 
-        const app = createMockApp();
-        await autoMountAuth(app);
+    it("lets the durable _process-run processor routes bypass the global auth guard", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      const { autoMountAuth } = await import("./auth.js");
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+      const app = createMockApp();
+      await autoMountAuth(app);
+      logSpy.mockRestore();
 
-        for (const path of [
-          "/_agent-native/mcp",
-          "/_agent-native/mcp/",
-          "/mcp",
-          "/mcp/",
-        ]) {
-          await expect(
-            guard(createMockEvent({ path })),
-          ).resolves.toBeUndefined();
-        }
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        const managementResult = await guard(
-          createMockEvent({ path: "/_agent-native/mcp/status" }),
-        );
-        expect(managementResult).not.toBeUndefined();
-      },
-    );
+      for (const path of [
+        "/_agent-native/agent-teams/_process-run",
+        "/_agent-native/agent-chat/_process-run",
+      ]) {
+        const event = createMockEvent({ path });
+        event.req.method = "POST";
+        event.node.req.method = "POST";
+        await expect(guard(event)).resolves.toBeUndefined();
+      }
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-      }),
-    )("lets the public speculation rules endpoint bypass auth", async () => {
-      const { autoMountAuth } = freshAuth();
+    it("lets the MCP protocol endpoint bypass auth with or without trailing slash", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      const { autoMountAuth } = await import("./auth.js");
+
+      const app = createMockApp();
+      await autoMountAuth(app);
+
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
+
+      for (const path of [
+        "/_agent-native/mcp",
+        "/_agent-native/mcp/",
+        "/mcp",
+        "/mcp/",
+      ]) {
+        await expect(guard(createMockEvent({ path }))).resolves.toBeUndefined();
+      }
+
+      const managementResult = await guard(
+        createMockEvent({ path: "/_agent-native/mcp/status" }),
+      );
+      expect(managementResult).not.toBeUndefined();
+    });
+
+    it("lets the public speculation rules endpoint bypass auth", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      const { autoMountAuth } = await import("./auth.js");
 
       const app = createMockApp();
       await autoMountAuth(app);
@@ -5210,47 +5002,38 @@ describe("server/auth", () => {
       ).resolves.toBeUndefined();
     });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("AUTH_DISABLED", "0");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-      }),
-    )(
-      "lets the OAuth popup waiting page bypass auth for reads only",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("lets the OAuth popup waiting page bypass auth for reads only", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("AUTH_DISABLED", "0");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app);
+      const app = createMockApp();
+      await autoMountAuth(app);
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        await expect(
-          guard(createMockEvent({ path: "/_agent-native/oauth/popup" })),
-        ).resolves.toBeUndefined();
+      await expect(
+        guard(createMockEvent({ path: "/_agent-native/oauth/popup" })),
+      ).resolves.toBeUndefined();
 
-        const writeEvent = createMockEvent({
-          path: "/_agent-native/oauth/popup",
-        });
-        writeEvent.req.method = "POST";
-        writeEvent.node.req.method = "POST";
-        await expect(guard(writeEvent)).resolves.toEqual({
-          error: "Unauthorized",
-        });
-      },
-    );
+      const writeEvent = createMockEvent({
+        path: "/_agent-native/oauth/popup",
+      });
+      writeEvent.req.method = "POST";
+      writeEvent.node.req.method = "POST";
+      await expect(guard(writeEvent)).resolves.toEqual({
+        error: "Unauthorized",
+      });
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-      }),
-    )("lets public liveness probes bypass auth", async () => {
-      const { autoMountAuth } = freshAuth();
+    it("lets public liveness probes bypass auth", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      const { autoMountAuth } = await import("./auth.js");
 
       const app = createMockApp();
       await autoMountAuth(app);
@@ -5265,460 +5048,397 @@ describe("server/auth", () => {
       }
     });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-      }),
-    )(
-      "lets public avatar reads bypass auth while keeping avatar writes protected",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("lets public avatar reads bypass auth while keeping avatar writes protected", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app);
+      const app = createMockApp();
+      await autoMountAuth(app);
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        await expect(
-          guard(
-            createMockEvent({
-              path: "/_agent-native/avatar/user%40example.com",
-            }),
-          ),
-        ).resolves.toBeUndefined();
+      await expect(
+        guard(
+          createMockEvent({
+            path: "/_agent-native/avatar/user%40example.com",
+          }),
+        ),
+      ).resolves.toBeUndefined();
 
-        const writeEvent = createMockEvent({ path: "/_agent-native/avatar" });
-        writeEvent.req.method = "PUT";
-        writeEvent.node.req.method = "PUT";
+      const writeEvent = createMockEvent({ path: "/_agent-native/avatar" });
+      writeEvent.req.method = "PUT";
+      writeEvent.node.req.method = "PUT";
 
-        await expect(guard(writeEvent)).resolves.toEqual({
+      await expect(guard(writeEvent)).resolves.toEqual({
+        error: "Unauthorized",
+      });
+    });
+
+    it("limits preview SSO bypass to trusted login and callback requests", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      delete process.env.AGENT_NATIVE_IDENTITY_HUB_URL;
+      const { autoMountAuth } = await import("./auth.js");
+
+      const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+      const app = createMockApp();
+      await autoMountAuth(app);
+      logSpy.mockRestore();
+
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
+
+      for (const path of [
+        "/_agent-native/identity/login",
+        "/_agent-native/identity/callback",
+      ]) {
+        await expect(guard(createMockEvent({ path }))).resolves.toEqual({
           error: "Unauthorized",
         });
-      },
-    );
+      }
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        delete process.env.AGENT_NATIVE_IDENTITY_HUB_URL;
-      }),
-    )(
-      "limits preview SSO bypass to trusted login and callback requests",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+      vi.stubEnv("SITE_NAME", "agent-native-mail");
+      const previewHeaders = {
+        host: "0123456789abcdef01234567--agent-native-mail.netlify.app",
+        "x-forwarded-proto": "https",
+      };
+      for (const path of [
+        "/_agent-native/identity/login",
+        "/_agent-native/identity/callback",
+      ]) {
+        await expect(
+          guard(createMockEvent({ path, headers: previewHeaders })),
+        ).resolves.toBeUndefined();
+      }
+      await expect(
+        guard(
+          createMockEvent({
+            path: "/_agent-native/identity/bootstrap",
+            headers: previewHeaders,
+          }),
+        ),
+      ).resolves.toEqual({ error: "Unauthorized" });
+      await expect(
+        guard(
+          createMockEvent({
+            path: "/_agent-native/identity/login",
+            headers: {
+              ...previewHeaders,
+              host: "deploy-preview-123--agent-native-mail.netlify.app",
+            },
+          }),
+        ),
+      ).resolves.toEqual({ error: "Unauthorized" });
 
-        const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
-        const app = createMockApp();
-        await autoMountAuth(app);
-        logSpy.mockRestore();
-
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
-
-        for (const path of [
-          "/_agent-native/identity/login",
-          "/_agent-native/identity/callback",
-        ]) {
-          await expect(guard(createMockEvent({ path }))).resolves.toEqual({
-            error: "Unauthorized",
-          });
-        }
-
-        vi.stubEnv("SITE_NAME", "agent-native-mail");
-        const previewHeaders = {
-          host: "0123456789abcdef01234567--agent-native-mail.netlify.app",
-          "x-forwarded-proto": "https",
-        };
-        for (const path of [
-          "/_agent-native/identity/login",
-          "/_agent-native/identity/callback",
-        ]) {
-          await expect(
-            guard(createMockEvent({ path, headers: previewHeaders })),
-          ).resolves.toBeUndefined();
-        }
+      vi.stubEnv("APP_URL", "https://mail.agent-native.com");
+      for (const path of [
+        "/_agent-native/identity/login",
+        "/_agent-native/identity/callback",
+      ]) {
         await expect(
           guard(
             createMockEvent({
-              path: "/_agent-native/identity/bootstrap",
-              headers: previewHeaders,
-            }),
-          ),
-        ).resolves.toEqual({ error: "Unauthorized" });
-        await expect(
-          guard(
-            createMockEvent({
-              path: "/_agent-native/identity/login",
+              path,
               headers: {
-                ...previewHeaders,
-                host: "deploy-preview-123--agent-native-mail.netlify.app",
-              },
-            }),
-          ),
-        ).resolves.toEqual({ error: "Unauthorized" });
-
-        vi.stubEnv("APP_URL", "https://mail.agent-native.com");
-        for (const path of [
-          "/_agent-native/identity/login",
-          "/_agent-native/identity/callback",
-        ]) {
-          await expect(
-            guard(
-              createMockEvent({
-                path,
-                headers: {
-                  host: "mail.agent-native.com",
-                  "x-forwarded-proto": "https",
-                  "user-agent": "Mozilla/5.0 AgentNativeDesktop/1.2.3",
-                },
-              }),
-            ),
-          ).resolves.toBeUndefined();
-        }
-
-        await expect(
-          guard(
-            createMockEvent({
-              path: "/_agent-native/identity/login",
-              headers: {
-                host: "untrusted.example",
+                host: "mail.agent-native.com",
                 "x-forwarded-proto": "https",
                 "user-agent": "Mozilla/5.0 AgentNativeDesktop/1.2.3",
               },
             }),
           ),
-        ).resolves.toEqual({ error: "Unauthorized" });
+        ).resolves.toBeUndefined();
+      }
 
-        await expect(
-          guard(
-            createMockEvent({
-              path: "/_agent-native/identity/desktop-complete",
-            }),
-          ),
-        ).resolves.toEqual({ error: "Unauthorized" });
-
-        vi.stubEnv(
-          "AGENT_NATIVE_IDENTITY_HUB_URL",
-          "https://dispatch.agent-native.com",
-        );
-        for (const path of [
-          "/_agent-native/identity/login",
-          "/_agent-native/identity/callback",
-        ]) {
-          await expect(
-            guard(createMockEvent({ path })),
-          ).resolves.toBeUndefined();
-        }
-      },
-    );
-
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("APP_BASE_PATH", "/dispatch");
-        delete process.env.ACCESS_TOKEN;
-        delete process.env.ACCESS_TOKENS;
-      }),
-    )(
-      "serves mounted login and signup pages from the framework guard",
-      async () => {
-        const { autoMountAuth } = freshAuth();
-
-        const app = createMockApp();
-        await autoMountAuth(app, {
-          getSession: async () => null,
-          loginHtml: "<!doctype html><title>QA login</title>",
-        });
-
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
-
-        for (const path of [
-          "/dispatch/login",
-          "/dispatch/signup",
-          "/dispatch/sign-in?c=clean-entry",
-          "/dispatch/_agent-native/sign-in?return=%2Fdispatch%2Foverview",
-        ]) {
-          const result = await guard(createMockEvent({ path }));
-
-          expect(result).toBeInstanceOf(Response);
-          expect((result as Response).status).toBe(200);
-          expect(await (result as Response).text()).toContain("QA login");
-        }
-      },
-    );
-
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("BETTER_AUTH_SECRET", "login-page-secret");
-        vi.stubEnv("AUTH_MAGIC_LINK", "0");
-        delete process.env.ACCESS_TOKEN;
-        delete process.env.ACCESS_TOKENS;
-      }),
-    )(
-      "uses the continuation query when SSR renders the login entry",
-      async () => {
-        const { autoMountAuth } = freshAuth();
-
-        const app = createMockApp();
-        await autoMountAuth(app, {
-          marketing: {
-            appName: "Slides",
-            tagline: "Build presentations alongside your agent.",
-          },
-        });
-
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
-
-        const result = await guard(
+      await expect(
+        guard(
           createMockEvent({
-            path: "/sign-in",
-            query: { c: "continuation" },
+            path: "/_agent-native/identity/login",
+            headers: {
+              host: "untrusted.example",
+              "x-forwarded-proto": "https",
+              "user-agent": "Mozilla/5.0 AgentNativeDesktop/1.2.3",
+            },
           }),
-        );
+        ),
+      ).resolves.toEqual({ error: "Unauthorized" });
+
+      await expect(
+        guard(
+          createMockEvent({
+            path: "/_agent-native/identity/desktop-complete",
+          }),
+        ),
+      ).resolves.toEqual({ error: "Unauthorized" });
+
+      vi.stubEnv(
+        "AGENT_NATIVE_IDENTITY_HUB_URL",
+        "https://dispatch.agent-native.com",
+      );
+      for (const path of [
+        "/_agent-native/identity/login",
+        "/_agent-native/identity/callback",
+      ]) {
+        await expect(guard(createMockEvent({ path }))).resolves.toBeUndefined();
+      }
+    });
+
+    it("serves mounted login and signup pages from the framework guard", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("APP_BASE_PATH", "/dispatch");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      const { autoMountAuth } = await import("./auth.js");
+
+      const app = createMockApp();
+      await autoMountAuth(app, {
+        getSession: async () => null,
+        loginHtml: "<!doctype html><title>QA login</title>",
+      });
+
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
+
+      for (const path of [
+        "/dispatch/login",
+        "/dispatch/signup",
+        "/dispatch/sign-in?c=clean-entry",
+        "/dispatch/_agent-native/sign-in?return=%2Fdispatch%2Foverview",
+      ]) {
+        const result = await guard(createMockEvent({ path }));
 
         expect(result).toBeInstanceOf(Response);
-        expect(
-          (result as Response).headers.get(SSR_QUERY_CACHE_KEY_HEADER),
-        ).toBe("query");
-        expect(
-          readAuthPageData(await (result as Response).text()).initialView,
-        ).toBe("login");
-      },
-    );
+        expect((result as Response).status).toBe(200);
+        expect(await (result as Response).text()).toContain("QA login");
+      }
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("APP_BASE_PATH", "/starter");
-        delete process.env.ACCESS_TOKEN;
-        delete process.env.ACCESS_TOKENS;
-        defineAppConfig({
-          app: { homePath: "/home" },
-          workspace: { isWorkspace: true, authMode: "shared" },
-        });
-      }),
-    )(
-      "delegates shared workspace roots to app loaders while protected reads stay unauthorized",
-      async () => {
-        const { autoMountAuth } = freshAuth();
-        const getSession = vi.fn(async () => null);
-        const app = createMockApp();
-        await autoMountAuth(app, {
-          getSession,
-          loginHtml: "<html><body>QA login</body></html>",
-        });
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        for (const path of ["/", "/starter//"])
-          await expect(
-            guard(createMockEvent({ path })),
-          ).resolves.toBeUndefined();
-        expect(getSession).not.toHaveBeenCalled();
-        const action = createMockEvent({
-          path: "/_agent-native/actions/list-private-items",
-        });
-        await expect(guard(action)).resolves.toMatchObject({
-          error: "Unauthorized",
-        });
-        expect(action.res.status).toBe(401);
-        expect(
-          await guard(createMockEvent({ path: "/sign-in" })),
-        ).toBeInstanceOf(Response);
-      },
-    );
+    it("uses the continuation query when SSR renders the login entry", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("BETTER_AUTH_SECRET", "login-page-secret");
+      vi.stubEnv("AUTH_MAGIC_LINK", "0");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      const { autoMountAuth } = await import("./auth.js");
 
-    for (const authMode of ["isolated", undefined] as const) {
-      it.extend(
-        authFixture(() => {
-          vi.stubEnv("NODE_ENV", "production");
-          delete process.env.ACCESS_TOKEN;
-          delete process.env.ACCESS_TOKENS;
-          defineAppConfig({
-            app: { homePath: "/home" },
-            workspace: { isWorkspace: true, authMode },
-          });
-        }),
-      )(
-        `keeps the independent root auth document for workspace mode ${authMode}`,
-        async () => {
-          const { autoMountAuth } = freshAuth();
-          const app = createMockApp();
-          await autoMountAuth(app, {
-            getSession: async () => null,
-            loginHtml: "<html><body>QA login</body></html>",
-          });
-          const guard = app.use.mock.calls
-            .map((call: unknown[]) => call[0])
-            .find((arg: unknown) => typeof arg === "function");
-          expect(await guard(createMockEvent({ path: "/" }))).toBeInstanceOf(
-            Response,
-          );
+      const app = createMockApp();
+      await autoMountAuth(app, {
+        marketing: {
+          appName: "Slides",
+          tagline: "Build presentations alongside your agent.",
         },
-      );
-    }
+      });
 
-    it.extend(
-      authFixture(() => {
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
+
+      const result = await guard(
+        createMockEvent({
+          path: "/sign-in",
+          query: { c: "continuation" },
+        }),
+      );
+
+      expect(result).toBeInstanceOf(Response);
+      expect((result as Response).headers.get(SSR_QUERY_CACHE_KEY_HEADER)).toBe(
+        "query",
+      );
+      expect(
+        readAuthPageData(await (result as Response).text()).initialView,
+      ).toBe("login");
+    });
+
+    it("delegates shared workspace roots to app loaders while protected reads stay unauthorized", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("APP_BASE_PATH", "/starter");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      defineAppConfig({
+        app: { homePath: "/home" },
+        workspace: { isWorkspace: true, authMode: "shared" },
+      });
+      const { autoMountAuth } = await import("./auth.js");
+      const getSession = vi.fn(async () => null);
+      const app = createMockApp();
+      await autoMountAuth(app, {
+        getSession,
+        loginHtml: "<html><body>QA login</body></html>",
+      });
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      for (const path of ["/", "/starter//"])
+        await expect(guard(createMockEvent({ path }))).resolves.toBeUndefined();
+      expect(getSession).not.toHaveBeenCalled();
+      const action = createMockEvent({
+        path: "/_agent-native/actions/list-private-items",
+      });
+      await expect(guard(action)).resolves.toMatchObject({
+        error: "Unauthorized",
+      });
+      expect(action.res.status).toBe(401);
+      expect(await guard(createMockEvent({ path: "/sign-in" }))).toBeInstanceOf(
+        Response,
+      );
+    });
+
+    it.each(["isolated", undefined])(
+      "keeps the independent root auth document for workspace mode %s",
+      async (authMode) => {
         vi.stubEnv("NODE_ENV", "production");
         delete process.env.ACCESS_TOKEN;
         delete process.env.ACCESS_TOKENS;
         defineAppConfig({
           app: { homePath: "/home" },
-          workspace: { isWorkspace: true, authMode: "shared" },
+          workspace: { isWorkspace: true, authMode },
         });
-      }),
-    )(
-      "keeps the explicit sign-in destination for a separate UI in a shared workspace",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+        const { autoMountAuth } = await import("./auth.js");
         const app = createMockApp();
         await autoMountAuth(app, {
           getSession: async () => null,
           loginHtml: "<html><body>QA login</body></html>",
         });
         const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
+          .map((call: any[]) => call[0])
           .find((arg: unknown) => typeof arg === "function");
-        expect(
-          await guard(createMockEvent({ path: "/sign-in" })),
-        ).toBeInstanceOf(Response);
-      },
-    );
-
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("APP_BASE_PATH", "/starter");
-        delete process.env.ACCESS_TOKEN;
-        delete process.env.ACCESS_TOKENS;
-        defineAppConfig({ app: { homePath: "/home" } });
-      }),
-    )(
-      "serves the public home with the same cached auth document and head handoff",
-      async () => {
-        const { autoMountAuth } = freshAuth();
-
-        const getSession = vi.fn(async () => null);
-        const app = createMockApp();
-        await autoMountAuth(app, {
-          getSession,
-          loginHtml:
-            "<!doctype html><html><head><title>QA login</title></head><body>QA login</body></html>",
-        });
-
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
-
-        for (const path of ["/", "/starter//"]) {
-          const result = await guard(createMockEvent({ path }));
-
-          expect(result).toBeInstanceOf(Response);
-          const response = result as Response;
-          expectLoginHtmlCacheHeaders(response);
-          const html = await response.text();
-          const handoff = html.indexOf("data-agent-native-auth-redirect");
-          expect(handoff).toBeGreaterThan(html.indexOf("<head>"));
-          expect(handoff).toBeLessThan(html.indexOf("</head>"));
-          expect(handoff).toBeLessThan(html.indexOf("<body>"));
-        }
-        expect(getSession).not.toHaveBeenCalled();
-      },
-    );
-
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        delete process.env.ACCESS_TOKEN;
-        delete process.env.ACCESS_TOKENS;
-        defineAppConfig({ app: { homePath: "/" } });
-      }),
-    )(
-      "does not serve the login document at / when homePath is the root",
-      async () => {
-        const { autoMountAuth } = freshAuth();
-
-        const app = createMockApp();
-        await autoMountAuth(app, {
-          getSession: async () => null,
-          loginHtml:
-            "<!doctype html><html><head><title>QA login</title></head><body>QA login</body></html>",
-        });
-
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
-
-        const result = await guard(createMockEvent({ path: "/" }));
-
-        expect(result).not.toBeInstanceOf(Response);
-      },
-    );
-
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        delete process.env.ACCESS_TOKEN;
-        delete process.env.ACCESS_TOKENS;
-        defineAppConfig({ app: { homePath: "/home" } });
-      }),
-    )(
-      "keeps the cached root auth document independent of request host",
-      async () => {
-        const { autoMountAuth } = freshAuth();
-
-        const app = createMockApp();
-        await autoMountAuth(app, {
-          getSession: async () => null,
-          loginHtml:
-            "<!doctype html><HTML><HEAD><title>QA login</title></HEAD><BODY>QA login</BODY></HTML>",
-        });
-
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
-
-        const first = await guard(
-          createMockEvent({
-            path: "/",
-            headers: { host: "first.example", "x-forwarded-proto": "https" },
-          }),
+        expect(await guard(createMockEvent({ path: "/" }))).toBeInstanceOf(
+          Response,
         );
-        const second = await guard(
-          createMockEvent({
-            path: "/",
-            headers: { host: "second.example", "x-forwarded-proto": "https" },
-          }),
-        );
-
-        const firstHtml = await (first as Response).text();
-        const secondHtml = await (second as Response).text();
-        expect(firstHtml).toBe(secondHtml);
-        const handoff = firstHtml.indexOf("data-agent-native-auth-redirect");
-        expect(handoff).toBeGreaterThan(firstHtml.indexOf("<HEAD>"));
-        expect(handoff).toBeLessThan(firstHtml.indexOf("</HEAD>"));
-        expect(firstHtml).not.toContain("first.example");
-        expect(firstHtml).not.toContain("second.example");
       },
     );
+
+    it("keeps the explicit sign-in destination for a separate UI in a shared workspace", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      defineAppConfig({
+        app: { homePath: "/home" },
+        workspace: { isWorkspace: true, authMode: "shared" },
+      });
+      const { autoMountAuth } = await import("./auth.js");
+      const app = createMockApp();
+      await autoMountAuth(app, {
+        getSession: async () => null,
+        loginHtml: "<html><body>QA login</body></html>",
+      });
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(await guard(createMockEvent({ path: "/sign-in" }))).toBeInstanceOf(
+        Response,
+      );
+    });
+
+    it("serves the public home with the same cached auth document and head handoff", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("APP_BASE_PATH", "/starter");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      defineAppConfig({ app: { homePath: "/home" } });
+      const { autoMountAuth } = await import("./auth.js");
+
+      const getSession = vi.fn(async () => null);
+      const app = createMockApp();
+      await autoMountAuth(app, {
+        getSession,
+        loginHtml:
+          "<!doctype html><html><head><title>QA login</title></head><body>QA login</body></html>",
+      });
+
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
+
+      for (const path of ["/", "/starter//"]) {
+        const result = await guard(createMockEvent({ path }));
+
+        expect(result).toBeInstanceOf(Response);
+        const response = result as Response;
+        expectLoginHtmlCacheHeaders(response);
+        const html = await response.text();
+        const handoff = html.indexOf("data-agent-native-auth-redirect");
+        expect(handoff).toBeGreaterThan(html.indexOf("<head>"));
+        expect(handoff).toBeLessThan(html.indexOf("</head>"));
+        expect(handoff).toBeLessThan(html.indexOf("<body>"));
+      }
+      expect(getSession).not.toHaveBeenCalled();
+    });
+
+    it("does not serve the login document at / when homePath is the root", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      defineAppConfig({ app: { homePath: "/" } });
+      const { autoMountAuth } = await import("./auth.js");
+
+      const app = createMockApp();
+      await autoMountAuth(app, {
+        getSession: async () => null,
+        loginHtml:
+          "<!doctype html><html><head><title>QA login</title></head><body>QA login</body></html>",
+      });
+
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
+
+      const result = await guard(createMockEvent({ path: "/" }));
+
+      expect(result).not.toBeInstanceOf(Response);
+    });
+
+    it("keeps the cached root auth document independent of request host", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      defineAppConfig({ app: { homePath: "/home" } });
+      const { autoMountAuth } = await import("./auth.js");
+
+      const app = createMockApp();
+      await autoMountAuth(app, {
+        getSession: async () => null,
+        loginHtml:
+          "<!doctype html><HTML><HEAD><title>QA login</title></HEAD><BODY>QA login</BODY></HTML>",
+      });
+
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
+
+      const first = await guard(
+        createMockEvent({
+          path: "/",
+          headers: { host: "first.example", "x-forwarded-proto": "https" },
+        }),
+      );
+      const second = await guard(
+        createMockEvent({
+          path: "/",
+          headers: { host: "second.example", "x-forwarded-proto": "https" },
+        }),
+      );
+
+      const firstHtml = await (first as Response).text();
+      const secondHtml = await (second as Response).text();
+      expect(firstHtml).toBe(secondHtml);
+      const handoff = firstHtml.indexOf("data-agent-native-auth-redirect");
+      expect(handoff).toBeGreaterThan(firstHtml.indexOf("<HEAD>"));
+      expect(handoff).toBeLessThan(firstHtml.indexOf("</HEAD>"));
+      expect(firstHtml).not.toContain("first.example");
+      expect(firstHtml).not.toContain("second.example");
+    });
 
     it("renders the preview SSO flag in the request-scoped root login document", async () => {
       vi.stubEnv("NODE_ENV", "production");
@@ -5814,129 +5534,106 @@ describe("server/auth", () => {
       expect(renderSignInPage).toHaveBeenCalledTimes(1);
     });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
-        vi.stubEnv(
-          "AGENT_NATIVE_WORKSPACE_APPS_JSON",
-          JSON.stringify([{ id: "plan" }, { id: "diagrams" }]),
-        );
-        delete process.env.ACCESS_TOKEN;
-        delete process.env.ACCESS_TOKENS;
-        defineAppConfig({ app: { homePath: "/home" } });
-      }),
-    )(
-      "keeps the cached login document independent of workspace mount",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("keeps the cached login document independent of workspace mount", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+      vi.stubEnv(
+        "AGENT_NATIVE_WORKSPACE_APPS_JSON",
+        JSON.stringify([{ id: "plan" }, { id: "diagrams" }]),
+      );
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      defineAppConfig({ app: { homePath: "/home" } });
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app, {
-          getSession: async () => null,
-          loginHtml:
-            "<!doctype html><html><head><title>QA login</title></head><body>QA login</body></html>",
-        });
+      const app = createMockApp();
+      await autoMountAuth(app, {
+        getSession: async () => null,
+        loginHtml:
+          "<!doctype html><html><head><title>QA login</title></head><body>QA login</body></html>",
+      });
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        const firstEvent = createMockEvent({ path: "/login" });
-        firstEvent.context._mountedPathname = "/plan/login";
-        const secondEvent = createMockEvent({ path: "/login" });
-        secondEvent.context._mountedPathname = "/diagrams/login";
-        const first = await guard(firstEvent);
-        const second = await guard(secondEvent);
+      const firstEvent = createMockEvent({ path: "/login" });
+      firstEvent.context._mountedPathname = "/plan/login";
+      const secondEvent = createMockEvent({ path: "/login" });
+      secondEvent.context._mountedPathname = "/diagrams/login";
+      const first = await guard(firstEvent);
+      const second = await guard(secondEvent);
 
-        const firstHtml = await (first as Response).text();
-        const secondHtml = await (second as Response).text();
-        expect(firstHtml).toBe(secondHtml);
-        expect(firstHtml).toContain(
-          '"workspaceAppMountPaths":["/plan","/diagrams"]',
-        );
-        expect(
-          firstHtml.indexOf("data-agent-native-app-origin-config"),
-        ).toBeLessThan(
-          firstHtml.indexOf('data-agent-native-beta-redirect="1"'),
-        );
-        expect(firstHtml).not.toContain("/plan/_agent-native/auth/session");
-        expect(firstHtml).not.toContain("/diagrams/_agent-native/auth/session");
-      },
-    );
+      const firstHtml = await (first as Response).text();
+      const secondHtml = await (second as Response).text();
+      expect(firstHtml).toBe(secondHtml);
+      expect(firstHtml).toContain(
+        '"workspaceAppMountPaths":["/plan","/diagrams"]',
+      );
+      expect(
+        firstHtml.indexOf("data-agent-native-app-origin-config"),
+      ).toBeLessThan(firstHtml.indexOf('data-agent-native-beta-redirect="1"'));
+      expect(firstHtml).not.toContain("/plan/_agent-native/auth/session");
+      expect(firstHtml).not.toContain("/diagrams/_agent-native/auth/session");
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
-        vi.stubEnv(
-          "AGENT_NATIVE_WORKSPACE_APPS_JSON",
-          JSON.stringify([{ id: "plan" }, { id: "diagrams" }]),
-        );
-        delete process.env.ACCESS_TOKEN;
-        delete process.env.ACCESS_TOKENS;
-      }),
-    )(
-      "includes workspace metadata before configured login redirects",
-      async () => {
-        const { autoMountAuth, getConfiguredLoginHtml } = freshAuth();
+    it("includes workspace metadata before configured login redirects", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+      vi.stubEnv(
+        "AGENT_NATIVE_WORKSPACE_APPS_JSON",
+        JSON.stringify([{ id: "plan" }, { id: "diagrams" }]),
+      );
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      const { autoMountAuth, getConfiguredLoginHtml } =
+        await import("./auth.js");
 
-        await autoMountAuth(createMockApp(), {
-          getSession: async () => null,
-          loginHtml:
-            "<!doctype html><html><head><title>QA login</title></head><body>QA login</body></html>",
-        });
+      await autoMountAuth(createMockApp(), {
+        getSession: async () => null,
+        loginHtml:
+          "<!doctype html><html><head><title>QA login</title></head><body>QA login</body></html>",
+      });
 
-        const event = createMockEvent({ path: "/plan/open" });
-        const html = getConfiguredLoginHtml(event)?.html;
+      const event = createMockEvent({ path: "/plan/open" });
+      const html = getConfiguredLoginHtml(event)?.html;
 
-        expect(html).toContain(
-          '"workspaceAppMountPaths":["/plan","/diagrams"]',
-        );
-        expect(html).toContain("/plan/_agent-native/auth/session");
-        if (html === undefined)
-          throw new Error("Expected configured login HTML");
-        expect(
-          html.indexOf("data-agent-native-app-origin-config"),
-        ).toBeLessThan(html.indexOf('data-agent-native-beta-redirect="1"'));
-      },
-    );
+      expect(html).toContain('"workspaceAppMountPaths":["/plan","/diagrams"]');
+      expect(html).toContain("/plan/_agent-native/auth/session");
+      expect(html!.indexOf("data-agent-native-app-origin-config")).toBeLessThan(
+        html!.indexOf('data-agent-native-beta-redirect="1"'),
+      );
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        delete process.env.ACCESS_TOKEN;
-        delete process.env.ACCESS_TOKENS;
-        defineAppConfig({ app: { homePath: "/home" } });
-      }),
-    )(
-      "normalizes fragment login HTML before adding the root handoff",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("normalizes fragment login HTML before adding the root handoff", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      defineAppConfig({ app: { homePath: "/home" } });
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app, {
-          getSession: async () => null,
-          loginHtml: '<form id="qa-login">QA login</form>',
-        });
+      const app = createMockApp();
+      await autoMountAuth(app, {
+        getSession: async () => null,
+        loginHtml: '<form id="qa-login">QA login</form>',
+      });
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        const result = await guard(createMockEvent({ path: "/" }));
+      const result = await guard(createMockEvent({ path: "/" }));
 
-        expect(result).toBeInstanceOf(Response);
-        const html = await (result as Response).text();
-        const handoff = html.indexOf("data-agent-native-auth-redirect");
-        expect(handoff).toBeGreaterThan(html.indexOf("<head>"));
-        expect(handoff).toBeLessThan(html.indexOf("</head>"));
-        expect(handoff).toBeLessThan(html.indexOf("<body>"));
-        expect(html).toContain('<form id="qa-login">QA login</form>');
-      },
-    );
+      expect(result).toBeInstanceOf(Response);
+      const html = await (result as Response).text();
+      const handoff = html.indexOf("data-agent-native-auth-redirect");
+      expect(handoff).toBeGreaterThan(html.indexOf("<head>"));
+      expect(handoff).toBeLessThan(html.indexOf("</head>"));
+      expect(handoff).toBeLessThan(html.indexOf("<body>"));
+      expect(html).toContain('<form id="qa-login">QA login</form>');
+    });
 
     it("promotes omitted verification for explicitly trusted BYOA providers", async () => {
       vi.stubEnv("NODE_ENV", "production");
@@ -5976,100 +5673,83 @@ describe("server/auth", () => {
       });
     });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        delete process.env.ACCESS_TOKEN;
-        delete process.env.ACCESS_TOKENS;
-      }),
-    )(
-      "preserves the beta opt-out in custom login HTML before authentication",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("preserves the beta opt-out in custom login HTML before authentication", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app, {
-          getSession: async () => null,
-          loginHtml:
-            "<!doctype html><html><head></head><body><form>QA login</form></body></html>",
-        });
+      const app = createMockApp();
+      await autoMountAuth(app, {
+        getSession: async () => null,
+        loginHtml:
+          "<!doctype html><html><head></head><body><form>QA login</form></body></html>",
+      });
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        const result = await guard(
-          createMockEvent({
-            path: "/sign-in?agentNativeBetaOptOut=4102444800000",
-          }),
-        );
+      const result = await guard(
+        createMockEvent({
+          path: "/sign-in?agentNativeBetaOptOut=4102444800000",
+        }),
+      );
 
-        expect(result).toBeInstanceOf(Response);
-        const html = await (result as Response).text();
-        expect(html).toContain(
-          "Persist the beta opt-out before authentication",
-        );
-        expect(html).toContain("agent-native:beta-opt-out-until");
-        expect(html).toContain('id="environment-switcher"');
-        expect(html).toContain('id="environment-production-link"');
-        expect(html).toContain("__anInitEnvironmentBadge");
-        expect(html.indexOf("data-agent-native-beta-opt-out")).toBeLessThan(
-          html.indexOf("</body>"),
-        );
-      },
-    );
+      expect(result).toBeInstanceOf(Response);
+      const html = await (result as Response).text();
+      expect(html).toContain("Persist the beta opt-out before authentication");
+      expect(html).toContain("agent-native:beta-opt-out-until");
+      expect(html).toContain('id="environment-switcher"');
+      expect(html).toContain('id="environment-production-link"');
+      expect(html).toContain("__anInitEnvironmentBadge");
+      expect(html.indexOf("data-agent-native-beta-opt-out")).toBeLessThan(
+        html.indexOf("</body>"),
+      );
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("BETTER_AUTH_SECRET", "login-page-secret");
-        vi.stubEnv("AUTH_MAGIC_LINK", "0");
-        delete process.env.ACCESS_TOKEN;
-        delete process.env.ACCESS_TOKENS;
-      }),
-    )(
-      "simplifies login HTML when the return path contains an initial prompt",
-      async () => {
-        const { autoMountAuth } = freshAuth();
-        const { encodeContinuation } =
-          await import("../shared/sign-in-journey.js");
+    it("simplifies login HTML when the return path contains an initial prompt", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("BETTER_AUTH_SECRET", "login-page-secret");
+      vi.stubEnv("AUTH_MAGIC_LINK", "0");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      const { autoMountAuth } = await import("./auth.js");
+      const { encodeContinuation } =
+        await import("../shared/sign-in-journey.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app, {
-          marketing: {
-            appName: "Slides",
-            tagline: "Build presentations alongside your agent.",
-          },
-        });
+      const app = createMockApp();
+      await autoMountAuth(app, {
+        marketing: {
+          appName: "Slides",
+          tagline: "Build presentations alongside your agent.",
+        },
+      });
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        const result = await guard(
-          createMockEvent({
-            path: `/sign-in?c=${encodeContinuation("/?initialPrompt=make%20a%20deck")}`,
-          }),
-        );
+      const result = await guard(
+        createMockEvent({
+          path: `/sign-in?c=${encodeContinuation("/?initialPrompt=make%20a%20deck")}`,
+        }),
+      );
 
-        expect(result).toBeInstanceOf(Response);
-        expect(await (result as Response).text()).toContain(
-          '<body class="simplified-auth">',
-        );
-      },
-    );
+      expect(result).toBeInstanceOf(Response);
+      expect(await (result as Response).text()).toContain(
+        '<body class="simplified-auth">',
+      );
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("GA_MEASUREMENT_ID", "G-UNITTEST123");
-        delete process.env.ACCESS_TOKEN;
-        delete process.env.ACCESS_TOKENS;
-      }),
-    )("includes analytics on the framework-owned signup page", async () => {
-      const { autoMountAuth } = freshAuth();
+    it("includes analytics on the framework-owned signup page", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("GA_MEASUREMENT_ID", "G-UNITTEST123");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      const { autoMountAuth } = await import("./auth.js");
 
       const app = createMockApp();
       await autoMountAuth(app, {
@@ -6129,90 +5809,78 @@ describe("server/auth", () => {
       expect(result).toBeUndefined();
     });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        delete process.env.ACCESS_TOKEN;
-        delete process.env.ACCESS_TOKENS;
-      }),
-    )(
-      "passes React Router page-data requests through as uniform SSR shell data",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("passes React Router page-data requests through as uniform SSR shell data", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app, {
-          getSession: async () => null,
-          loginHtml: "<!doctype html><title>QA login</title>",
-        });
+      const app = createMockApp();
+      await autoMountAuth(app, {
+        getSession: async () => null,
+        loginHtml: "<!doctype html><title>QA login</title>",
+      });
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        const event = createMockEvent({
-          path: "/inbox.data",
-          headers: { accept: "text/x-script" },
-        });
-        const result = await guard(event);
+      const event = createMockEvent({
+        path: "/inbox.data",
+        headers: { accept: "text/x-script" },
+      });
+      const result = await guard(event);
 
-        expect(result).toBeUndefined();
-        expect(event.res.status).toBe(200);
-      },
-    );
+      expect(result).toBeUndefined();
+      expect(event.res.status).toBe(200);
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("APP_BASE_PATH", "/dispatch");
-        delete process.env.ACCESS_TOKEN;
-        delete process.env.ACCESS_TOKENS;
-      }),
-    )(
-      "serves the same cached auth document when a session already exists",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("serves the same cached auth document when a session already exists", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("APP_BASE_PATH", "/dispatch");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app, {
-          getSession: async () => ({ email: "qa+local@example.com" }),
-          loginHtml: "<!doctype html><title>QA login</title>",
-        });
+      const app = createMockApp();
+      await autoMountAuth(app, {
+        getSession: async () => ({ email: "qa+local@example.com" }),
+        loginHtml: "<!doctype html><title>QA login</title>",
+      });
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        for (const path of ["/dispatch/login", "/dispatch/signup"]) {
-          const result = await guard(createMockEvent({ path }));
+      for (const path of ["/dispatch/login", "/dispatch/signup"]) {
+        const result = await guard(createMockEvent({ path }));
 
-          expect(result).toBeInstanceOf(Response);
-          expect((result as Response).status).toBe(200);
-          expectLoginHtmlCacheHeaders(result as Response);
-          expect(await (result as Response).text()).toContain("QA login");
-        }
+        expect(result).toBeInstanceOf(Response);
+        expect((result as Response).status).toBe(200);
+        expectLoginHtmlCacheHeaders(result as Response);
+        expect(await (result as Response).text()).toContain("QA login");
+      }
 
-        const recapResult = await guard(
-          createMockEvent({
-            path: "/dispatch/login?return=%2Fdispatch%2Frecaps%2Frecap_123",
-          }),
-        );
-        expect(recapResult).toBeInstanceOf(Response);
-        expect((recapResult as Response).status).toBe(200);
-        expect(await (recapResult as Response).text()).toContain("QA login");
+      const recapResult = await guard(
+        createMockEvent({
+          path: "/dispatch/login?return=%2Fdispatch%2Frecaps%2Frecap_123",
+        }),
+      );
+      expect(recapResult).toBeInstanceOf(Response);
+      expect((recapResult as Response).status).toBe(200);
+      expect(await (recapResult as Response).text()).toContain("QA login");
 
-        const unsafeResult = await guard(
-          createMockEvent({
-            path: "/dispatch/login?return=https%3A%2F%2Fevil.example%2Fx",
-          }),
-        );
-        expect(unsafeResult).toBeInstanceOf(Response);
-        expect((unsafeResult as Response).status).toBe(200);
-        expect(await (unsafeResult as Response).text()).toContain("QA login");
-      },
-    );
+      const unsafeResult = await guard(
+        createMockEvent({
+          path: "/dispatch/login?return=https%3A%2F%2Fevil.example%2Fx",
+        }),
+      );
+      expect(unsafeResult).toBeInstanceOf(Response);
+      expect((unsafeResult as Response).status).toBe(200);
+      expect(await (unsafeResult as Response).text()).toContain("QA login");
+    });
 
     it("quietly falls back when auto dev account signup loses a duplicate-user race", async () => {
       vi.stubEnv("NODE_ENV", "development");
@@ -6520,100 +6188,85 @@ describe("server/auth", () => {
       logSpy.mockRestore();
     });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("CORS_ALLOWED_ORIGINS", "http://localhost:1420");
-      }),
-    )(
-      "allows app-state request-source headers in CORS preflight responses",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("allows app-state request-source headers in CORS preflight responses", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("CORS_ALLOWED_ORIGINS", "http://localhost:1420");
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app);
+      const app = createMockApp();
+      await autoMountAuth(app);
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        const event = createMockEvent({
-          path: "/_agent-native/application-state/navigation",
-          headers: {
-            origin: "http://localhost:1420",
-            "access-control-request-method": "PUT",
-            "access-control-request-headers": "x-request-source,content-type",
-          },
-        });
-        event.req.method = "OPTIONS";
-        event.node.req.method = "OPTIONS";
+      const event = createMockEvent({
+        path: "/_agent-native/application-state/navigation",
+        headers: {
+          origin: "http://localhost:1420",
+          "access-control-request-method": "PUT",
+          "access-control-request-headers": "x-request-source,content-type",
+        },
+      });
+      event.req.method = "OPTIONS";
+      event.node.req.method = "OPTIONS";
 
-        const result = await guard(event);
+      const result = await guard(event);
 
-        expect(result).toBe("");
-        expect(event.res.status).toBe(204);
-        expect(event.res.headers.get("access-control-allow-methods")).toContain(
-          "HEAD",
-        );
-        expect(event.res.headers.get("access-control-allow-headers")).toContain(
-          "X-Request-Source",
-        );
-      },
-    );
+      expect(result).toBe("");
+      expect(event.res.status).toBe(204);
+      expect(event.res.headers.get("access-control-allow-methods")).toContain(
+        "HEAD",
+      );
+      expect(event.res.headers.get("access-control-allow-headers")).toContain(
+        "X-Request-Source",
+      );
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("CORS_ALLOWED_ORIGINS", "https://content-ui.example.test");
-      }),
-    )(
-      "allows Content recovery headers in configured frontend preflights before auth",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("allows Content recovery headers in configured frontend preflights before auth", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("CORS_ALLOWED_ORIGINS", "https://content-ui.example.test");
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app);
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const app = createMockApp();
+      await autoMountAuth(app);
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        const event = createMockEvent({
-          path: "/_agent-native/actions/update-document",
-          headers: {
-            origin: "https://content-ui.example.test",
-            "access-control-request-method": "POST",
-            "access-control-request-headers":
-              "content-type,x-content-save-origin",
-          },
-        });
-        event.req.method = "OPTIONS";
-        event.node.req.method = "OPTIONS";
+      const event = createMockEvent({
+        path: "/_agent-native/actions/update-document",
+        headers: {
+          origin: "https://content-ui.example.test",
+          "access-control-request-method": "POST",
+          "access-control-request-headers":
+            "content-type,x-content-save-origin",
+        },
+      });
+      event.req.method = "OPTIONS";
+      event.node.req.method = "OPTIONS";
 
-        expect(await guard(event)).toBe("");
-        expect(event.res.status).toBe(204);
-        expect(event.res.headers.get("access-control-allow-origin")).toBe(
-          "https://content-ui.example.test",
-        );
-        expect(event.res.headers.get("access-control-allow-credentials")).toBe(
-          "true",
-        );
-        expect(event.res.headers.get("access-control-allow-headers")).toContain(
-          "X-Content-Save-Origin",
-        );
-      },
-    );
+      expect(await guard(event)).toBe("");
+      expect(event.res.status).toBe(204);
+      expect(event.res.headers.get("access-control-allow-origin")).toBe(
+        "https://content-ui.example.test",
+      );
+      expect(event.res.headers.get("access-control-allow-credentials")).toBe(
+        "true",
+      );
+      expect(event.res.headers.get("access-control-allow-headers")).toContain(
+        "X-Content-Save-Origin",
+      );
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-      }),
-    )("rejects disallowed cross-origin preflight before auth", async () => {
-      const { autoMountAuth } = freshAuth();
+    it("rejects disallowed cross-origin preflight before auth", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      const { autoMountAuth } = await import("./auth.js");
 
       const app = createMockApp();
       await autoMountAuth(app);
@@ -6640,20 +6293,15 @@ describe("server/auth", () => {
       expect(event.res.headers.get("access-control-allow-origin")).toBeNull();
     });
 
-    it
-      .extend(
-        authFixture(() => {
-          vi.stubEnv("NODE_ENV", "production");
-          vi.stubEnv("ACCESS_TOKEN", "my-secret");
-          vi.stubEnv("CORS_ALLOWED_ORIGINS", "https://unlisted.example");
-        }),
-      )
-      .each([
-        "https://chatgpt.com",
-        "https://chat.openai.com",
-        "https://platform.openai.com",
-      ])("allows ChatGPT directory preflight from %s", async (origin) => {
-      const { autoMountAuth } = freshAuth();
+    it.each([
+      "https://chatgpt.com",
+      "https://chat.openai.com",
+      "https://platform.openai.com",
+    ])("allows ChatGPT directory preflight from %s", async (origin) => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("CORS_ALLOWED_ORIGINS", "https://unlisted.example");
+      const { autoMountAuth } = await import("./auth.js");
 
       const app = createMockApp();
       await autoMountAuth(app);
@@ -6689,20 +6337,15 @@ describe("server/auth", () => {
       expect(event.res.headers.get("vary")).toBe("Origin");
     });
 
-    it
-      .extend(
-        authFixture(() => {
-          vi.stubEnv("NODE_ENV", "production");
-          vi.stubEnv("ACCESS_TOKEN", "my-secret");
-          vi.stubEnv("CORS_ALLOWED_ORIGINS", "https://unlisted.example");
-        }),
-      )
-      .each([
-        "https://chatgpt.com",
-        "https://chat.openai.com",
-        "https://platform.openai.com",
-      ])("allows ChatGPT directory responses from %s", async (origin) => {
-      const { autoMountAuth } = freshAuth();
+    it.each([
+      "https://chatgpt.com",
+      "https://chat.openai.com",
+      "https://platform.openai.com",
+    ])("allows ChatGPT directory responses from %s", async (origin) => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("CORS_ALLOWED_ORIGINS", "https://unlisted.example");
+      const { autoMountAuth } = await import("./auth.js");
 
       const app = createMockApp();
       await autoMountAuth(app);
@@ -6725,187 +6368,164 @@ describe("server/auth", () => {
       expect(event.res.headers.get("vary")).toBe("Origin");
     });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("CORS_ALLOWED_ORIGINS", "https://unlisted.example");
-      }),
-    )(
-      "rejects other origins on the MCP directory and leaves /mcp unchanged",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("rejects other origins on the MCP directory and leaves /mcp unchanged", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("CORS_ALLOWED_ORIGINS", "https://unlisted.example");
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app);
+      const app = createMockApp();
+      await autoMountAuth(app);
 
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
 
-        const makePreflight = (path: string) => {
-          const event = createMockEvent({
-            path,
-            headers: {
-              origin: "https://unlisted.example",
-              "access-control-request-method": "POST",
-              "access-control-request-headers": "content-type",
-            },
-          });
-          event.req.method = "OPTIONS";
-          event.node.req.method = "OPTIONS";
-          return event;
-        };
-
-        const directoryEvent = makePreflight("/mcp/directory");
-        const directoryResult = await guard(directoryEvent);
-
-        expect(directoryResult).toBe("");
-        expect(directoryEvent.res.status).toBe(403);
-        expect(
-          directoryEvent.res.headers.get("access-control-allow-origin"),
-        ).toBeNull();
-
-        const publicMcpEvent = createMockEvent({
-          path: "/mcp",
-          headers: {
-            origin: "https://chatgpt.com",
-            "access-control-request-method": "POST",
-            "access-control-request-headers": "content-type",
-          },
-        });
-        publicMcpEvent.req.method = "OPTIONS";
-        publicMcpEvent.node.req.method = "OPTIONS";
-        const publicMcpResult = await guard(publicMcpEvent);
-
-        expect(publicMcpResult).toBe("");
-        expect(publicMcpEvent.res.status).toBe(403);
-        expect(
-          publicMcpEvent.res.headers.get("access-control-allow-origin"),
-        ).toBeNull();
-
-        const actualMcpRequest = createMockEvent({
-          path: "/mcp",
-          headers: { origin: "https://chatgpt.com" },
-        });
-        actualMcpRequest.req.method = "POST";
-        actualMcpRequest.node.req.method = "POST";
-        await guard(actualMcpRequest);
-        expect(
-          actualMcpRequest.res.headers.get("access-control-allow-origin"),
-        ).toBeNull();
-      },
-    );
-
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("CORS_ALLOWED_ORIGINS", "");
-      }),
-    )(
-      "allows explicitly configured public ingest preflights without credentials",
-      async () => {
-        const { autoMountAuth } = freshAuth();
-
-        const app = createMockApp();
-        await autoMountAuth(app, {
-          publicPaths: ["/api/public-ingest"],
-          publicCorsPaths: ["/api/public-ingest"],
-        });
-
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
-        expect(guard).toBeTypeOf("function");
-
+      const makePreflight = (path: string) => {
         const event = createMockEvent({
-          path: "/api/public-ingest",
+          path,
           headers: {
-            origin: "https://clips.agent-native.com",
+            origin: "https://unlisted.example",
             "access-control-request-method": "POST",
             "access-control-request-headers": "content-type",
           },
         });
         event.req.method = "OPTIONS";
         event.node.req.method = "OPTIONS";
+        return event;
+      };
 
-        const result = await guard(event);
+      const directoryEvent = makePreflight("/mcp/directory");
+      const directoryResult = await guard(directoryEvent);
 
-        expect(result).toBe("");
-        expect(event.res.status).toBe(204);
-        expect(event.res.headers.get("access-control-allow-origin")).toBe(
-          "https://clips.agent-native.com",
-        );
-        expect(event.res.headers.get("access-control-allow-credentials")).toBe(
-          null,
-        );
-      },
-    );
+      expect(directoryResult).toBe("");
+      expect(directoryEvent.res.status).toBe(403);
+      expect(
+        directoryEvent.res.headers.get("access-control-allow-origin"),
+      ).toBeNull();
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        vi.stubEnv("CORS_ALLOWED_ORIGINS", "https://app.example.com");
-      }),
-    )(
-      "lets an operator-listed UI origin send credentials to public CORS paths",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+      const publicMcpEvent = createMockEvent({
+        path: "/mcp",
+        headers: {
+          origin: "https://chatgpt.com",
+          "access-control-request-method": "POST",
+          "access-control-request-headers": "content-type",
+        },
+      });
+      publicMcpEvent.req.method = "OPTIONS";
+      publicMcpEvent.node.req.method = "OPTIONS";
+      const publicMcpResult = await guard(publicMcpEvent);
 
-        const app = createMockApp();
-        await autoMountAuth(app, {
-          publicPaths: ["/api/public-ingest"],
-          publicCorsPaths: ["/api/public-ingest"],
+      expect(publicMcpResult).toBe("");
+      expect(publicMcpEvent.res.status).toBe(403);
+      expect(
+        publicMcpEvent.res.headers.get("access-control-allow-origin"),
+      ).toBeNull();
+
+      const actualMcpRequest = createMockEvent({
+        path: "/mcp",
+        headers: { origin: "https://chatgpt.com" },
+      });
+      actualMcpRequest.req.method = "POST";
+      actualMcpRequest.node.req.method = "POST";
+      await guard(actualMcpRequest);
+      expect(
+        actualMcpRequest.res.headers.get("access-control-allow-origin"),
+      ).toBeNull();
+    });
+
+    it("allows explicitly configured public ingest preflights without credentials", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("CORS_ALLOWED_ORIGINS", "");
+      const { autoMountAuth } = await import("./auth.js");
+
+      const app = createMockApp();
+      await autoMountAuth(app, {
+        publicPaths: ["/api/public-ingest"],
+        publicCorsPaths: ["/api/public-ingest"],
+      });
+
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+      expect(guard).toBeTypeOf("function");
+
+      const event = createMockEvent({
+        path: "/api/public-ingest",
+        headers: {
+          origin: "https://clips.agent-native.com",
+          "access-control-request-method": "POST",
+          "access-control-request-headers": "content-type",
+        },
+      });
+      event.req.method = "OPTIONS";
+      event.node.req.method = "OPTIONS";
+
+      const result = await guard(event);
+
+      expect(result).toBe("");
+      expect(event.res.status).toBe(204);
+      expect(event.res.headers.get("access-control-allow-origin")).toBe(
+        "https://clips.agent-native.com",
+      );
+      expect(event.res.headers.get("access-control-allow-credentials")).toBe(
+        null,
+      );
+    });
+
+    it("lets an operator-listed UI origin send credentials to public CORS paths", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      vi.stubEnv("CORS_ALLOWED_ORIGINS", "https://app.example.com");
+      const { autoMountAuth } = await import("./auth.js");
+
+      const app = createMockApp();
+      await autoMountAuth(app, {
+        publicPaths: ["/api/public-ingest"],
+        publicCorsPaths: ["/api/public-ingest"],
+      });
+      const guard = app.use.mock.calls
+        .map((call: any[]) => call[0])
+        .find((arg: unknown) => typeof arg === "function");
+
+      const preflight = (origin: string) => {
+        const event = createMockEvent({
+          path: "/api/public-ingest",
+          headers: {
+            origin,
+            "access-control-request-method": "POST",
+            "access-control-request-headers": "content-type",
+          },
         });
-        const guard = app.use.mock.calls
-          .map((call: unknown[]) => call[0])
-          .find((arg: unknown) => typeof arg === "function");
+        event.req.method = "OPTIONS";
+        event.node.req.method = "OPTIONS";
+        return event;
+      };
 
-        const preflight = (origin: string) => {
-          const event = createMockEvent({
-            path: "/api/public-ingest",
-            headers: {
-              origin,
-              "access-control-request-method": "POST",
-              "access-control-request-headers": "content-type",
-            },
-          });
-          event.req.method = "OPTIONS";
-          event.node.req.method = "OPTIONS";
-          return event;
-        };
+      const listed = preflight("https://app.example.com");
+      await guard(listed);
+      expect(listed.res.headers.get("access-control-allow-credentials")).toBe(
+        "true",
+      );
 
-        const listed = preflight("https://app.example.com");
-        await guard(listed);
-        expect(listed.res.headers.get("access-control-allow-credentials")).toBe(
-          "true",
-        );
+      const other = preflight("https://clips.agent-native.com");
+      await guard(other);
+      expect(other.res.headers.get("access-control-allow-credentials")).toBe(
+        null,
+      );
+    });
 
-        const other = preflight("https://clips.agent-native.com");
-        await guard(other);
-        expect(other.res.headers.get("access-control-allow-credentials")).toBe(
-          null,
-        );
-      },
-    );
-
-    it
-      .extend(
-        authFixture(() => {
-          vi.stubEnv("NODE_ENV", "production");
-          vi.stubEnv("ACCESS_TOKEN", "my-secret");
-        }),
-      )
-      .each([
-        "https://520ba469ac5783c72c33d79bea940871.claudemcpcontent.com",
-        "https://shakira-professor-conscious-frederick-trycloudflare-com.web-sandbox.oaiusercontent.com",
-      ])(
+    it.each([
+      "https://520ba469ac5783c72c33d79bea940871.claudemcpcontent.com",
+      "https://shakira-professor-conscious-frederick-trycloudflare-com.web-sandbox.oaiusercontent.com",
+    ])(
       "allows MCP embed transplant preflights from %s before auth",
       async (origin) => {
-        const { autoMountAuth } = freshAuth();
+        vi.stubEnv("NODE_ENV", "production");
+        vi.stubEnv("ACCESS_TOKEN", "my-secret");
+        const { autoMountAuth } = await import("./auth.js");
 
         const app = createMockApp();
         await autoMountAuth(app);
@@ -6960,92 +6580,80 @@ describe("server/auth", () => {
       },
     );
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-      }),
-    )(
-      "handles Tauri auth preflights before route-specific auth handlers",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("handles Tauri auth preflights before route-specific auth handlers", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app);
+      const app = createMockApp();
+      await autoMountAuth(app);
 
-        const calls = app.use.mock.calls;
-        const corsIndex = calls.findIndex(
-          (call: unknown[]) => call[0] === "/_agent-native/auth",
-        );
-        const loginIndex = calls.findIndex(
-          (call: unknown[]) => call[0] === "/_agent-native/auth/login",
-        );
-        expect(corsIndex).toBeGreaterThanOrEqual(0);
-        expect(loginIndex).toBeGreaterThan(corsIndex);
+      const calls = app.use.mock.calls;
+      const corsIndex = calls.findIndex(
+        (call: any[]) => call[0] === "/_agent-native/auth",
+      );
+      const loginIndex = calls.findIndex(
+        (call: any[]) => call[0] === "/_agent-native/auth/login",
+      );
+      expect(corsIndex).toBeGreaterThanOrEqual(0);
+      expect(loginIndex).toBeGreaterThan(corsIndex);
 
-        const corsHandler = calls[corsIndex][1];
-        const event = createMockEvent({
-          path: "/_agent-native/auth/login",
-          headers: {
-            origin: "tauri://localhost",
-            "access-control-request-method": "POST",
-            "access-control-request-headers": "content-type",
-          },
-        });
-        event.req.method = "OPTIONS";
-        event.node.req.method = "OPTIONS";
+      const corsHandler = calls[corsIndex][1];
+      const event = createMockEvent({
+        path: "/_agent-native/auth/login",
+        headers: {
+          origin: "tauri://localhost",
+          "access-control-request-method": "POST",
+          "access-control-request-headers": "content-type",
+        },
+      });
+      event.req.method = "OPTIONS";
+      event.node.req.method = "OPTIONS";
 
-        const result = await corsHandler(event);
+      const result = await corsHandler(event);
 
-        expect(result).toBe("");
-        expect(event.res.status).toBe(204);
-        expect(event.res.headers.get("access-control-allow-origin")).toBe(
-          "tauri://localhost",
-        );
-        expect(event.res.headers.get("access-control-allow-methods")).toContain(
-          "POST",
-        );
-        expect(event.res.headers.get("access-control-allow-headers")).toContain(
-          "Content-Type",
-        );
-      },
-    );
+      expect(result).toBe("");
+      expect(event.res.status).toBe(204);
+      expect(event.res.headers.get("access-control-allow-origin")).toBe(
+        "tauri://localhost",
+      );
+      expect(event.res.headers.get("access-control-allow-methods")).toContain(
+        "POST",
+      );
+      expect(event.res.headers.get("access-control-allow-headers")).toContain(
+        "Content-Type",
+      );
+    });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("ACCESS_TOKEN", "my-secret");
-      }),
-    )(
-      "adds CORS headers to Tauri auth GETs while allowing the route to continue",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("adds CORS headers to Tauri auth GETs while allowing the route to continue", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("ACCESS_TOKEN", "my-secret");
+      const { autoMountAuth } = await import("./auth.js");
 
-        const app = createMockApp();
-        await autoMountAuth(app);
+      const app = createMockApp();
+      await autoMountAuth(app);
 
-        const corsHandler = app.use.mock.calls.find(
-          (call: unknown[]) => call[0] === "/_agent-native/auth",
-        )?.[1];
-        expect(corsHandler).toBeTypeOf("function");
+      const corsHandler = app.use.mock.calls.find(
+        (call: any[]) => call[0] === "/_agent-native/auth",
+      )?.[1];
+      expect(corsHandler).toBeTypeOf("function");
 
-        const event = createMockEvent({
-          path: "/_agent-native/auth/desktop-exchange",
-          headers: { origin: "tauri://localhost" },
-        });
-        delete event.node.req.headers.origin;
+      const event = createMockEvent({
+        path: "/_agent-native/auth/desktop-exchange",
+        headers: { origin: "tauri://localhost" },
+      });
+      delete event.node.req.headers.origin;
 
-        const result = await corsHandler(event);
+      const result = await corsHandler(event);
 
-        expect(result).toBeUndefined();
-        expect(event.res.headers.get("access-control-allow-origin")).toBe(
-          "tauri://localhost",
-        );
-        expect(event.res.headers.get("access-control-allow-credentials")).toBe(
-          "true",
-        );
-      },
-    );
+      expect(result).toBeUndefined();
+      expect(event.res.headers.get("access-control-allow-origin")).toBe(
+        "tauri://localhost",
+      );
+      expect(event.res.headers.get("access-control-allow-credentials")).toBe(
+        "true",
+      );
+    });
 
     it("returns a session token body for desktop email/password login", async () => {
       vi.stubEnv("NODE_ENV", "production");
@@ -7765,78 +7373,66 @@ describe("server/auth", () => {
       expect(result).toEqual({ error: "Not authenticated" });
     });
 
-    it.extend(
-      authFixture(() => {
-        defineAppConfig({
-          testIdentity: { emails: ["@qa.acme.co", "release-bot@acme.co"] },
+    it("marks configured test identities on the session without exposing the list", async () => {
+      defineAppConfig({
+        testIdentity: { emails: ["@qa.acme.co", "release-bot@acme.co"] },
+      });
+      let email = "lead@qa.acme.co";
+      const { autoMountAuth } = await import("./auth.js");
+      const app = createMockApp();
+      await autoMountAuth(app, { getSession: async () => ({ email }) });
+      const sessionHandler = app.use.mock.calls.find(
+        (call: any[]) => call[0] === "/_agent-native/auth/session",
+      )?.[1];
+
+      const flagged = await sessionHandler(
+        createMockEvent({ path: "/_agent-native/auth/session" }),
+      );
+      expect(flagged).toMatchObject({ email, testIdentity: true });
+      expect(JSON.stringify(flagged)).not.toContain("release-bot");
+
+      email = "person@acme.co";
+      const regular = await sessionHandler(
+        createMockEvent({ path: "/_agent-native/auth/session" }),
+      );
+      expect(regular).toMatchObject({ email, testIdentity: false });
+      expect(JSON.stringify(regular)).not.toContain("qa.acme.co");
+    });
+
+    it("returns identity SSO availability for the current app host", async () => {
+      vi.stubEnv("AGENT_NATIVE_IDENTITY_HUB_URL", "");
+      const { autoMountAuth } = await import("./auth.js");
+      const app = createMockApp();
+      await autoMountAuth(app, {
+        getSession: async () => ({ email: "person@example.test" }),
+      });
+      const sessionHandler = app.use.mock.calls.find(
+        (call: any[]) => call[0] === "/_agent-native/auth/session",
+      )?.[1];
+
+      const eventFor = (host: string) => {
+        const event = createMockEvent({
+          path: "/_agent-native/auth/session",
+          headers: { host },
         });
-      }),
-    )(
-      "marks configured test identities on the session without exposing the list",
-      async () => {
-        let email = "lead@qa.acme.co";
-        const { autoMountAuth } = freshAuth();
-        const app = createMockApp();
-        await autoMountAuth(app, { getSession: async () => ({ email }) });
-        const sessionHandler = app.use.mock.calls.find(
-          (call: unknown[]) => call[0] === "/_agent-native/auth/session",
-        )?.[1];
+        const requestUrl = `https://${host}/_agent-native/auth/session`;
+        event.req.url = requestUrl;
+        event.url = new URL(requestUrl);
+        event.node.req.url = "/_agent-native/auth/session";
+        return event;
+      };
 
-        const flagged = await sessionHandler(
-          createMockEvent({ path: "/_agent-native/auth/session" }),
-        );
-        expect(flagged).toMatchObject({ email, testIdentity: true });
-        expect(JSON.stringify(flagged)).not.toContain("release-bot");
-
-        email = "person@acme.co";
-        const regular = await sessionHandler(
-          createMockEvent({ path: "/_agent-native/auth/session" }),
-        );
-        expect(regular).toMatchObject({ email, testIdentity: false });
-        expect(JSON.stringify(regular)).not.toContain("qa.acme.co");
-      },
-    );
-
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("AGENT_NATIVE_IDENTITY_HUB_URL", "");
-      }),
-    )(
-      "returns identity SSO availability for the current app host",
-      async () => {
-        const { autoMountAuth } = freshAuth();
-        const app = createMockApp();
-        await autoMountAuth(app, {
-          getSession: async () => ({ email: "person@example.test" }),
-        });
-        const sessionHandler = app.use.mock.calls.find(
-          (call: unknown[]) => call[0] === "/_agent-native/auth/session",
-        )?.[1];
-
-        const eventFor = (host: string) => {
-          const event = createMockEvent({
-            path: "/_agent-native/auth/session",
-            headers: { host },
-          });
-          const requestUrl = `https://${host}/_agent-native/auth/session`;
-          event.req.url = requestUrl;
-          event.url = new URL(requestUrl);
-          event.node.req.url = "/_agent-native/auth/session";
-          return event;
-        };
-
-        await expect(
-          sessionHandler(eventFor("design.agent-native.com")),
-        ).resolves.toMatchObject({
-          identitySsoEnabled: true,
-        });
-        await expect(
-          sessionHandler(eventFor("app.example.test")),
-        ).resolves.toMatchObject({
-          identitySsoEnabled: false,
-        });
-      },
-    );
+      await expect(
+        sessionHandler(eventFor("design.agent-native.com")),
+      ).resolves.toMatchObject({
+        identitySsoEnabled: true,
+      });
+      await expect(
+        sessionHandler(eventFor("app.example.test")),
+      ).resolves.toMatchObject({
+        identitySsoEnabled: false,
+      });
+    });
 
     it("propagates an invalid forwarded origin when resolving identity SSO", async () => {
       const invalidOrigin = Object.assign(
@@ -7971,36 +7567,35 @@ describe("server/auth", () => {
       );
     });
 
-    it.extend(authFixture())(
-      "does not wait on a database failure that a retry cannot fix",
-      async () => {
-        const { sessionReadRetryDelayMs } = freshAuth();
-        expect(
-          sessionReadRetryDelayMs(
-            new Error(
-              "Database is refusing connection attempts; not attempting again for 9000ms. Last failure: x",
-            ),
+    it("does not wait on a database failure that a retry cannot fix", async () => {
+      const { sessionReadRetryDelayMs } = await import("./auth.js");
+      // A cooldown longer than the budget, or an unrelated error, must fail fast:
+      // a slow page is not better than a fast one for a broken database.
+      expect(
+        sessionReadRetryDelayMs(
+          new Error(
+            "Database is refusing connection attempts; not attempting again for 9000ms. Last failure: x",
           ),
-        ).toBeNull();
-        expect(
-          sessionReadRetryDelayMs(new Error("relation does not exist")),
-        ).toBeNull();
-        expect(
-          sessionReadRetryDelayMs(
-            new Error(
-              "DB connect timed out after 8000ms (connection terminated)",
-            ),
+        ),
+      ).toBeNull();
+      expect(
+        sessionReadRetryDelayMs(new Error("relation does not exist")),
+      ).toBeNull();
+      expect(
+        sessionReadRetryDelayMs(
+          new Error(
+            "DB connect timed out after 8000ms (connection terminated)",
           ),
-        ).toBe(250);
-        expect(
-          sessionReadRetryDelayMs(
-            new Error(
-              'NeonDbError: Server error (HTTP status 500): {"message":"server login has been failing, cached error: partial pkt in login phase (server_login_retry)","neon:retryable":true}',
-            ),
+        ),
+      ).toBe(250);
+      expect(
+        sessionReadRetryDelayMs(
+          new Error(
+            'NeonDbError: Server error (HTTP status 500): {"message":"server login has been failing, cached error: partial pkt in login phase (server_login_retry)","neon:retryable":true}',
           ),
-        ).toBe(250);
-      },
-    );
+        ),
+      ).toBe(250);
+    });
 
     it("answers an action 503 and reports the real cause once when no session could be resolved", async () => {
       vi.stubEnv("NODE_ENV", "production");
@@ -10386,48 +9981,38 @@ describe("server/auth", () => {
       logSpy.mockRestore();
     });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("DEBUG", "1");
-        delete process.env.ACCESS_TOKEN;
-        delete process.env.ACCESS_TOKENS;
-      }),
-    )(
-      "returns true when custom getSession is provided in production",
-      async () => {
-        const { autoMountAuth } = freshAuth();
+    it("returns true when custom getSession is provided in production", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("DEBUG", "1");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      const { autoMountAuth } = await import("./auth.js");
 
-        const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
-        const app = createMockApp();
-        const result = await autoMountAuth(app, {
-          getSession: async () => ({ email: "test@test.com" }),
-        });
+      const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+      const app = createMockApp();
+      const result = await autoMountAuth(app, {
+        getSession: async () => ({ email: "test@test.com" }),
+      });
 
-        expect(result).toBe(true);
-        expect(logSpy).toHaveBeenCalledWith(
-          expect.stringContaining("custom getSession"),
-        );
-        logSpy.mockRestore();
-      },
-    );
+      expect(result).toBe(true);
+      expect(logSpy).toHaveBeenCalledWith(
+        expect.stringContaining("custom getSession"),
+      );
+      logSpy.mockRestore();
+    });
   });
 
   describe("getBrowserCookieSession", () => {
     const cookieOwner = "cookie-owner@example.com";
     const credentialOwner = "credential-owner@example.com";
-    type BrowserSessionLookup = (input: { headers: Headers }) => Promise<{
-      user: { id: string; email: string; emailVerified?: boolean };
-      session: { token: string };
-    } | null>;
-    let getSessionApi: ReturnType<typeof vi.fn<BrowserSessionLookup>>;
+    let getSessionApi: ReturnType<typeof vi.fn>;
 
-    beforeEach<{ authSetup?: AuthSetup }>(async ({ authSetup }) => {
+    beforeEach(() => {
       vi.stubEnv("NODE_ENV", "production");
       delete process.env.AUTH_DISABLED;
       delete process.env.ACCESS_TOKEN;
       delete process.env.ACCESS_TOKENS;
-      getSessionApi = vi.fn<BrowserSessionLookup>(async ({ headers }) =>
+      getSessionApi = vi.fn(async ({ headers }: { headers: Headers }) =>
         headers.get("authorization") === "Bearer bearer-login"
           ? {
               user: { id: "bearer-user", email: credentialOwner },
@@ -10494,13 +10079,9 @@ describe("server/auth", () => {
             : null,
         ),
       }));
-      if (authSetup?.afterBrowserMocks) {
-        authSetup.setup();
-        loadedAuth = await import("./auth.js");
-      }
     });
 
-    it.extend(browserAuthFixture()).each([
+    it.each([
       {
         name: "bearer",
         headers: { authorization: "Bearer bearer-login" },
@@ -10520,7 +10101,8 @@ describe("server/auth", () => {
     ])(
       "does not reuse a general $name identity as a browser cookie session",
       async ({ headers, query }) => {
-        const { getSession, getBrowserCookieSession } = freshAuth();
+        const { getSession, getBrowserCookieSession } =
+          await import("./auth.js");
         const event = createMockEvent({
           headers: { ...headers, "sec-fetch-site": "same-origin" },
           query,
@@ -10533,121 +10115,105 @@ describe("server/auth", () => {
       },
     );
 
-    it.extend(browserAuthFixture())(
-      "does not resolve an identity from fetch metadata alone",
-      async () => {
-        const { getBrowserCookieSession } = freshAuth();
-        await expect(
-          getBrowserCookieSession(
-            createMockEvent({
-              headers: { "sec-fetch-site": "same-origin" },
-            }),
-          ),
-        ).resolves.toBeNull();
-      },
-    );
+    it("does not resolve an identity from fetch metadata alone", async () => {
+      const { getBrowserCookieSession } = await import("./auth.js");
+      await expect(
+        getBrowserCookieSession(
+          createMockEvent({
+            headers: { "sec-fetch-site": "same-origin" },
+          }),
+        ),
+      ).resolves.toBeNull();
+    });
 
-    it.extend(
-      browserAuthFixture(() => {
-        getSessionApi.mockImplementation(
-          async ({ headers }: { headers: Headers }) => {
-            if (headers.get("authorization")) {
-              return {
-                user: { id: "bearer-user", email: credentialOwner },
-                session: { token: "bearer-login" },
-              };
-            }
-            return headers
-              .get("cookie")
-              ?.includes("__Secure-an.session_token=cookie/login")
-              ? {
-                  user: {
-                    id: "cookie-user",
-                    email: cookieOwner,
-                    emailVerified: true,
-                  },
-                  session: { token: "cookie/login" },
-                }
-              : null;
-          },
-        );
-      }),
-    )(
-      "reads only the Better Auth cookie even when a bearer and embed identity are present",
-      async () => {
-        const { getSession, getBrowserCookieSession } = freshAuth();
-        const event = createMockEvent({
-          headers: {
-            cookie:
-              "__Secure-an.session_token=cookie%2Flogin; an_embed_session=embed-login",
-            authorization: "Bearer bearer-login",
-            "sec-fetch-site": "same-origin",
-          },
+    it("reads only the Better Auth cookie even when a bearer and embed identity are present", async () => {
+      getSessionApi.mockImplementation(
+        async ({ headers }: { headers: Headers }) => {
+          if (headers.get("authorization")) {
+            return {
+              user: { id: "bearer-user", email: credentialOwner },
+              session: { token: "bearer-login" },
+            };
+          }
+          return headers
+            .get("cookie")
+            ?.includes("__Secure-an.session_token=cookie/login")
+            ? {
+                user: {
+                  id: "cookie-user",
+                  email: cookieOwner,
+                  emailVerified: true,
+                },
+                session: { token: "cookie/login" },
+              }
+            : null;
+        },
+      );
+      const { getSession, getBrowserCookieSession } = await import("./auth.js");
+      const event = createMockEvent({
+        headers: {
+          cookie:
+            "__Secure-an.session_token=cookie%2Flogin; an_embed_session=embed-login",
+          authorization: "Bearer bearer-login",
+          "sec-fetch-site": "same-origin",
+        },
+      });
+      event.headers = new Headers();
+
+      await expect(getSession(event)).resolves.toMatchObject({
+        email: credentialOwner,
+      });
+      await expect(getBrowserCookieSession(event)).resolves.toMatchObject({
+        email: cookieOwner,
+        authUserId: "cookie-user",
+        token: "cookie/login",
+        emailVerified: true,
+        orgId: "org-cookie",
+      });
+    });
+
+    it("resolves a framework login cookie without using a bearer identity", async () => {
+      const { COOKIE_NAME, getBrowserCookieSession } =
+        await import("./auth.js");
+      await expect(
+        getBrowserCookieSession(
+          createMockEvent({
+            headers: {
+              cookie: `${COOKIE_NAME}=legacy-login`,
+              authorization: "Bearer bearer-login",
+            },
+          }),
+        ),
+      ).resolves.toMatchObject({
+        email: cookieOwner,
+        token: "legacy-login",
+        orgId: "org-cookie",
+      });
+    });
+
+    it.each([false, true])(
+      "does not trust a custom session resolver (AUTH_DISABLED=%s)",
+      async (authDisabled) => {
+        if (authDisabled) vi.stubEnv("AUTH_DISABLED", "1");
+        const {
+          autoMountAuth,
+          COOKIE_NAME,
+          getSession,
+          getBrowserCookieSession,
+        } = await import("./auth.js");
+        await autoMountAuth(createMockApp(), {
+          getSession: async () => ({ email: credentialOwner }),
         });
-        event.headers = new Headers();
+        const event = createMockEvent({
+          headers: { cookie: `${COOKIE_NAME}=legacy-login` },
+        });
 
         await expect(getSession(event)).resolves.toMatchObject({
           email: credentialOwner,
         });
-        await expect(getBrowserCookieSession(event)).resolves.toMatchObject({
-          email: cookieOwner,
-          authUserId: "cookie-user",
-          token: "cookie/login",
-          emailVerified: true,
-          orgId: "org-cookie",
-        });
+        await expect(getBrowserCookieSession(event)).resolves.toBeNull();
       },
     );
-
-    it.extend(browserAuthFixture())(
-      "resolves a framework login cookie without using a bearer identity",
-      async () => {
-        const { COOKIE_NAME, getBrowserCookieSession } = freshAuth();
-        await expect(
-          getBrowserCookieSession(
-            createMockEvent({
-              headers: {
-                cookie: `${COOKIE_NAME}=legacy-login`,
-                authorization: "Bearer bearer-login",
-              },
-            }),
-          ),
-        ).resolves.toMatchObject({
-          email: cookieOwner,
-          token: "legacy-login",
-          orgId: "org-cookie",
-        });
-      },
-    );
-
-    for (const authDisabled of [false, true]) {
-      it.extend(
-        browserAuthFixture(() => {
-          if (authDisabled) vi.stubEnv("AUTH_DISABLED", "1");
-        }),
-      )(
-        `does not trust a custom session resolver (AUTH_DISABLED=${authDisabled})`,
-        async () => {
-          const {
-            autoMountAuth,
-            COOKIE_NAME,
-            getSession,
-            getBrowserCookieSession,
-          } = freshAuth();
-          await autoMountAuth(createMockApp(), {
-            getSession: async () => ({ email: credentialOwner }),
-          });
-          const event = createMockEvent({
-            headers: { cookie: `${COOKIE_NAME}=legacy-login` },
-          });
-
-          await expect(getSession(event)).resolves.toMatchObject({
-            email: credentialOwner,
-          });
-          await expect(getBrowserCookieSession(event)).resolves.toBeNull();
-        },
-      );
-    }
 
     it("names the missing custom browser hook and warns only once", async () => {
       vi.doMock("./framework-request-handler.js", () => ({
@@ -10826,41 +10392,34 @@ describe("server/auth", () => {
       }
     });
 
-    for (const value of ["1", "true"]) {
-      it.extend(
-        browserAuthFixture(() => {
-          vi.stubEnv("AUTH_DISABLED", value);
-        }),
-      )(
-        `preserves AUTH_DISABLED=${value} and its browser logout opt-out`,
-        async () => {
-          const { COOKIE_NAME, getBrowserCookieSession } = freshAuth();
+    it.each(["1", "true"])(
+      "preserves AUTH_DISABLED=%s and its browser logout opt-out",
+      async (value) => {
+        vi.stubEnv("AUTH_DISABLED", value);
+        const { COOKIE_NAME, getBrowserCookieSession } =
+          await import("./auth.js");
 
-          await expect(
-            getBrowserCookieSession(createMockEvent()),
-          ).resolves.toMatchObject({ email: "dev@local.test" });
-          await expect(
-            getBrowserCookieSession(
-              createMockEvent({
-                headers: { cookie: `${COOKIE_NAME}_auth_disabled_opt_out=1` },
-              }),
-            ),
-          ).resolves.toBeNull();
-          await expect(
-            getBrowserCookieSession(
-              createMockEvent({
-                headers: {
-                  cookie: `${COOKIE_NAME}_auth_disabled_opt_out=1; ${COOKIE_NAME}=legacy-login`,
-                },
-              }),
-            ),
-          ).resolves.toMatchObject({
-            email: cookieOwner,
-            token: "legacy-login",
-          });
-        },
-      );
-    }
+        await expect(
+          getBrowserCookieSession(createMockEvent()),
+        ).resolves.toMatchObject({ email: "dev@local.test" });
+        await expect(
+          getBrowserCookieSession(
+            createMockEvent({
+              headers: { cookie: `${COOKIE_NAME}_auth_disabled_opt_out=1` },
+            }),
+          ),
+        ).resolves.toBeNull();
+        await expect(
+          getBrowserCookieSession(
+            createMockEvent({
+              headers: {
+                cookie: `${COOKIE_NAME}_auth_disabled_opt_out=1; ${COOKIE_NAME}=legacy-login`,
+              },
+            }),
+          ),
+        ).resolves.toMatchObject({ email: cookieOwner, token: "legacy-login" });
+      },
+    );
   });
 
   describe("deployment domain credential verification", () => {
@@ -11658,15 +11217,13 @@ describe("server/auth", () => {
       expect(getBetterAuth).toHaveBeenCalledOnce();
     });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("AUTH_DISABLED", "1");
-        delete process.env.ACCESS_TOKEN;
-        delete process.env.ACCESS_TOKENS;
-      }),
-    )("prefers custom getSession over AUTH_DISABLED", async () => {
-      const authModule = freshAuth();
+    it("prefers custom getSession over AUTH_DISABLED", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("AUTH_DISABLED", "1");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+
+      const authModule = await import("./auth.js");
       const app = createMockApp();
       await authModule.autoMountAuth(app, {
         getSession: async () => ({
@@ -12619,35 +12176,30 @@ describe("server/auth", () => {
       );
     });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        vi.stubEnv("URL", "https://beta.calendar.agent-native.com");
-        vi.stubEnv("APP_NAME", "calendar");
-        delete process.env.COOKIE_DOMAIN;
-      }),
-    )(
-      "clears embed identities from host-only and legacy first-party cookie scopes",
-      async () => {
-        const { clearFrameworkSessionCookies } = freshAuth();
-        const event = createMockEvent({
-          headers: { "x-forwarded-proto": "https" },
-        });
+    it("clears embed identities from host-only and legacy first-party cookie scopes", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("URL", "https://beta.calendar.agent-native.com");
+      vi.stubEnv("APP_NAME", "calendar");
+      delete process.env.COOKIE_DOMAIN;
 
-        clearFrameworkSessionCookies(event);
+      const { clearFrameworkSessionCookies } = await import("./auth.js");
+      const event = createMockEvent({
+        headers: { "x-forwarded-proto": "https" },
+      });
 
-        const setCookie = event.res.headers.get("set-cookie") ?? "";
-        expect(setCookie).toContain(
-          "an_embed_session=; Max-Age=0; Path=/; Secure; Partitioned; SameSite=None",
-        );
-        expect(setCookie).toContain(
-          "an_embed_session=; Max-Age=0; Domain=.agent-native.com; Path=/; Secure; Partitioned; SameSite=None",
-        );
-        expect(setCookie).toContain(
-          "an_session=; Max-Age=0; Domain=.agent-native.com; Path=/; Secure; Partitioned; SameSite=None",
-        );
-      },
-    );
+      clearFrameworkSessionCookies(event);
+
+      const setCookie = event.res.headers.get("set-cookie") ?? "";
+      expect(setCookie).toContain(
+        "an_embed_session=; Max-Age=0; Path=/; Secure; Partitioned; SameSite=None",
+      );
+      expect(setCookie).toContain(
+        "an_embed_session=; Max-Age=0; Domain=.agent-native.com; Path=/; Secure; Partitioned; SameSite=None",
+      );
+      expect(setCookie).toContain(
+        "an_session=; Max-Age=0; Domain=.agent-native.com; Path=/; Secure; Partitioned; SameSite=None",
+      );
+    });
 
     it("marks promoted cross-site session cookies secure on forwarded HTTPS requests", async () => {
       vi.stubEnv("NODE_ENV", "production");
@@ -12734,14 +12286,12 @@ describe("server/auth", () => {
       });
     });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "production");
-        delete process.env.ACCESS_TOKEN;
-        delete process.env.ACCESS_TOKENS;
-      }),
-    )("uses custom getSession result when it returns a session", async () => {
-      const authModule = freshAuth();
+    it("uses custom getSession result when it returns a session", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+
+      const authModule = await import("./auth.js");
 
       const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
       const app = createMockApp();
@@ -13114,25 +12664,22 @@ describe("server/auth", () => {
       expect(decoded.returnUrl).toBeUndefined();
     });
 
-    it.extend(authFixture())(
-      "decodes returnUrl as raw string — same-origin validation runs at the consumer",
-      async () => {
-        const { encodeOAuthState, decodeOAuthState } =
-          await import("./google-oauth.js");
-        const state = encodeOAuthState(
-          "http://x/cb",
-          undefined,
-          false,
-          false,
-          undefined,
-          "//evil.com/path",
-        );
-        const decoded = decodeOAuthState(state, "http://x/cb");
-        expect(decoded.returnUrl).toBe("//evil.com/path");
-        const { safeReturnPath } = freshAuth();
-        expect(safeReturnPath(decoded.returnUrl)).toBe("/");
-      },
-    );
+    it("decodes returnUrl as raw string — same-origin validation runs at the consumer", async () => {
+      const { encodeOAuthState, decodeOAuthState } =
+        await import("./google-oauth.js");
+      const state = encodeOAuthState(
+        "http://x/cb",
+        undefined,
+        false,
+        false,
+        undefined,
+        "//evil.com/path",
+      );
+      const decoded = decodeOAuthState(state, "http://x/cb");
+      expect(decoded.returnUrl).toBe("//evil.com/path");
+      const { safeReturnPath } = await import("./auth.js");
+      expect(safeReturnPath(decoded.returnUrl)).toBe("/");
+    });
   });
 
   describe("onboarding Google sign-in", () => {
@@ -14207,47 +13754,41 @@ describe("server/auth", () => {
   });
 
   describe("redirectWithStagedCookies", () => {
-    it.extend(authFixture())(
-      "copies staged cookies and the no-referrer policy onto the redirect response",
-      async () => {
-        const { redirectWithStagedCookies } = freshAuth();
-        const event = createMockEvent();
-        event.res.headers.append(
-          "set-cookie",
-          "an_session=example-session; Path=/; HttpOnly; SameSite=Lax",
-        );
-        event.res.headers.set("Referrer-Policy", "no-referrer");
+    it("copies staged cookies and the no-referrer policy onto the redirect response", async () => {
+      const { redirectWithStagedCookies } = await import("./auth.js");
+      const event = createMockEvent();
+      event.res.headers.append(
+        "set-cookie",
+        "an_session=example-session; Path=/; HttpOnly; SameSite=Lax",
+      );
+      event.res.headers.set("Referrer-Policy", "no-referrer");
 
-        const response = redirectWithStagedCookies(event, "/design/design_1");
+      const response = redirectWithStagedCookies(event, "/design/design_1");
 
-        expect(response.status).toBe(302);
-        expect(response.headers.get("Location")).toBe("/design/design_1");
-        expect(response.headers.get("set-cookie")).toContain(
-          "an_session=example-session",
-        );
-        expect(response.headers.get("Referrer-Policy")).toBe("no-referrer");
-      },
-    );
+      expect(response.status).toBe(302);
+      expect(response.headers.get("Location")).toBe("/design/design_1");
+      expect(response.headers.get("set-cookie")).toContain(
+        "an_session=example-session",
+      );
+      expect(response.headers.get("Referrer-Policy")).toBe("no-referrer");
+    });
 
     // Deep-link and embed routes rebuild this response from its status and
     // headers, so only callbacks that consumed a one-time query opt into the
     // HTML landing page.
-    it.extend(authFixture())(
-      "stays a redirect for a navigation that carries a query",
-      async () => {
-        const { redirectWithStagedCookies } = freshAuth();
-        const event = createMockEvent({
-          path: "/_agent-native/open",
-          query: { view: "inbox" },
-          headers: { "sec-fetch-mode": "navigate" },
-        });
+    it("stays a redirect for a navigation that carries a query", async () => {
+      const { redirectWithStagedCookies } = await import("./auth.js");
+      const event = createMockEvent({
+        path: "/_agent-native/open",
+        query: { view: "inbox" },
+        headers: { "sec-fetch-mode": "navigate" },
+      });
 
-        const response = redirectWithStagedCookies(event, "/inbox");
+      const response = redirectWithStagedCookies(event, "/inbox");
 
-        expect(response.status).toBe(302);
-        expect(response.headers.get("Location")).toBe("/inbox");
-      },
-    );
+      expect(response.status).toBe(302);
+      expect(response.headers.get("Location")).toBe("/inbox");
+    });
   });
 
   describe("getAppUrl", () => {
@@ -14893,84 +14434,70 @@ describe("server/auth", () => {
       await expect(signIn()).resolves.toEqual({ ok: true });
     });
 
-    it.extend(
-      authFixture(() => {
-        vi.stubEnv("NODE_ENV", "development");
-        delete process.env.AUTH_DISABLED;
-        delete process.env.AGENT_NATIVE_BUILD_DEPLOY_CONTEXT;
-        delete process.env.CONTEXT;
-        delete process.env.AGENT_NATIVE_DISABLE_AUTO_DEV_ACCOUNT;
-        delete process.env.AGENT_NATIVE_ALLOW_BUILDER_PREVIEW_LOCAL_DEV;
-      }),
-    )(
-      "keeps the endpoint out of custom auth and rejects production, previews, and remote peers",
-      async () => {
-        const authModule = freshAuth();
-        const localEvent = createMockEvent({
-          path: "/_agent-native/auth/local-dev",
-        });
-        const localSocket = { remoteAddress: "127.0.0.1" };
-        localEvent.req.context = { clientAddress: "127.0.0.1" };
-        localEvent.req.ip = "127.0.0.1";
-        localEvent.node.req.socket = localSocket;
-        localEvent.node.req.connection = localSocket;
+    it("keeps the endpoint out of custom auth and rejects production, previews, and remote peers", async () => {
+      vi.stubEnv("NODE_ENV", "development");
+      delete process.env.AUTH_DISABLED;
+      delete process.env.AGENT_NATIVE_BUILD_DEPLOY_CONTEXT;
+      delete process.env.CONTEXT;
+      delete process.env.AGENT_NATIVE_DISABLE_AUTO_DEV_ACCOUNT;
+      delete process.env.AGENT_NATIVE_ALLOW_BUILDER_PREVIEW_LOCAL_DEV;
+      const authModule = await import("./auth.js");
+      const localEvent = createMockEvent({
+        path: "/_agent-native/auth/local-dev",
+      });
+      const localSocket = { remoteAddress: "127.0.0.1" };
+      localEvent.req.context = { clientAddress: "127.0.0.1" };
+      localEvent.req.ip = "127.0.0.1";
+      localEvent.node.req.socket = localSocket;
+      localEvent.node.req.connection = localSocket;
 
-        expect(authModule.isLocalDevAuthAllowed(localEvent)).toBe(true);
+      expect(authModule.isLocalDevAuthAllowed(localEvent)).toBe(true);
 
-        vi.stubEnv("NODE_ENV", "production");
-        expect(authModule.isLocalDevAuthAllowed(localEvent)).toBe(false);
+      vi.stubEnv("NODE_ENV", "production");
+      expect(authModule.isLocalDevAuthAllowed(localEvent)).toBe(false);
 
-        vi.stubEnv("NODE_ENV", "development");
-        vi.stubEnv("AGENT_NATIVE_BUILD_DEPLOY_CONTEXT", "deploy-preview");
-        expect(authModule.isLocalDevAuthAllowed(localEvent)).toBe(false);
+      vi.stubEnv("NODE_ENV", "development");
+      vi.stubEnv("AGENT_NATIVE_BUILD_DEPLOY_CONTEXT", "deploy-preview");
+      expect(authModule.isLocalDevAuthAllowed(localEvent)).toBe(false);
 
-        delete process.env.AGENT_NATIVE_BUILD_DEPLOY_CONTEXT;
-        const remoteEvent = createMockEvent({
-          path: "/_agent-native/auth/local-dev",
-        });
-        remoteEvent.node.req.socket = { remoteAddress: "203.0.113.5" };
-        remoteEvent.node.req.connection = remoteEvent.node.req.socket;
-        expect(authModule.isLocalDevAuthAllowed(remoteEvent)).toBe(false);
+      delete process.env.AGENT_NATIVE_BUILD_DEPLOY_CONTEXT;
+      const remoteEvent = createMockEvent({
+        path: "/_agent-native/auth/local-dev",
+      });
+      remoteEvent.node.req.socket = { remoteAddress: "203.0.113.5" };
+      remoteEvent.node.req.connection = remoteEvent.node.req.socket;
+      expect(authModule.isLocalDevAuthAllowed(remoteEvent)).toBe(false);
 
-        const builderPreviewEvent = createMockEvent({
-          path: "/_agent-native/auth/local-dev",
-          headers: { host: "7ab4a09c60a34fdd93b2.projects.builder.my" },
-        });
-        const builderPreviewSocket = { remoteAddress: "203.0.113.5" };
-        builderPreviewEvent.node.req.socket = builderPreviewSocket;
-        builderPreviewEvent.node.req.connection = builderPreviewSocket;
-        expect(authModule.isLocalDevAuthAllowed(builderPreviewEvent)).toBe(
-          false,
-        );
+      const builderPreviewEvent = createMockEvent({
+        path: "/_agent-native/auth/local-dev",
+        headers: { host: "7ab4a09c60a34fdd93b2.projects.builder.my" },
+      });
+      const builderPreviewSocket = { remoteAddress: "203.0.113.5" };
+      builderPreviewEvent.node.req.socket = builderPreviewSocket;
+      builderPreviewEvent.node.req.connection = builderPreviewSocket;
+      expect(authModule.isLocalDevAuthAllowed(builderPreviewEvent)).toBe(false);
 
-        vi.stubEnv("AGENT_NATIVE_ALLOW_BUILDER_PREVIEW_LOCAL_DEV", "1");
-        expect(authModule.isLocalDevAuthAllowed(builderPreviewEvent)).toBe(
-          true,
-        );
+      vi.stubEnv("AGENT_NATIVE_ALLOW_BUILDER_PREVIEW_LOCAL_DEV", "1");
+      expect(authModule.isLocalDevAuthAllowed(builderPreviewEvent)).toBe(true);
 
-        vi.stubEnv("NODE_ENV", "production");
-        expect(authModule.isLocalDevAuthAllowed(builderPreviewEvent)).toBe(
-          false,
-        );
-        vi.stubEnv("NODE_ENV", "development");
-        vi.stubEnv("AGENT_NATIVE_BUILD_DEPLOY_CONTEXT", "deploy-preview");
-        expect(authModule.isLocalDevAuthAllowed(builderPreviewEvent)).toBe(
-          false,
-        );
-        delete process.env.AGENT_NATIVE_BUILD_DEPLOY_CONTEXT;
-        delete process.env.AGENT_NATIVE_ALLOW_BUILDER_PREVIEW_LOCAL_DEV;
+      vi.stubEnv("NODE_ENV", "production");
+      expect(authModule.isLocalDevAuthAllowed(builderPreviewEvent)).toBe(false);
+      vi.stubEnv("NODE_ENV", "development");
+      vi.stubEnv("AGENT_NATIVE_BUILD_DEPLOY_CONTEXT", "deploy-preview");
+      expect(authModule.isLocalDevAuthAllowed(builderPreviewEvent)).toBe(false);
+      delete process.env.AGENT_NATIVE_BUILD_DEPLOY_CONTEXT;
+      delete process.env.AGENT_NATIVE_ALLOW_BUILDER_PREVIEW_LOCAL_DEV;
 
-        const app = createMockApp();
-        await authModule.autoMountAuth(app, {
-          getSession: async () => null,
-        });
-        expect(
-          app.use.mock.calls.some(
-            (call: unknown[]) => call[0] === "/_agent-native/auth/local-dev",
-          ),
-        ).toBe(false);
-      },
-    );
+      const app = createMockApp();
+      await authModule.autoMountAuth(app, {
+        getSession: async () => null,
+      });
+      expect(
+        app.use.mock.calls.some(
+          (call: any[]) => call[0] === "/_agent-native/auth/local-dev",
+        ),
+      ).toBe(false);
+    });
 
     it("mounts the local-dev route in the fallback route set", async () => {
       vi.stubEnv("NODE_ENV", "development");
@@ -15012,68 +14539,59 @@ describe("server/auth", () => {
   });
 
   describe("isLoopbackAddress", () => {
-    it.extend(authFixture())(
-      "accepts loopback peers (IPv4, IPv6, IPv4-mapped, 127/8, zone id)",
-      async () => {
-        const { isLoopbackAddress } = freshAuth();
-        for (const ip of [
-          "127.0.0.1",
-          "127.5.6.7",
-          "::1",
-          "::1%lo0",
-          "::ffff:127.0.0.1",
-        ]) {
-          expect(isLoopbackAddress(ip)).toBe(true);
-        }
-      },
-    );
+    it("accepts loopback peers (IPv4, IPv6, IPv4-mapped, 127/8, zone id)", async () => {
+      const { isLoopbackAddress } = await import("./auth.js");
+      for (const ip of [
+        "127.0.0.1",
+        "127.5.6.7",
+        "::1",
+        "::1%lo0",
+        "::ffff:127.0.0.1",
+      ]) {
+        expect(isLoopbackAddress(ip)).toBe(true);
+      }
+    });
 
-    it.extend(authFixture())(
-      "rejects every non-loopback / unknown peer (the dev auto-account + desktop-SSO gate)",
-      async () => {
-        const { isLoopbackAddress } = freshAuth();
-        for (const ip of [
-          "203.0.113.5",
-          "192.168.4.70",
-          "10.0.0.2",
-          "169.254.1.1",
-          "0.0.0.0",
-          "::",
-          "::ffff:192.168.4.70",
-          "1.127.0.0",
-          "localhost",
-          "",
-          undefined,
-        ]) {
-          expect(isLoopbackAddress(ip)).toBe(false);
-        }
-      },
-    );
+    it("rejects every non-loopback / unknown peer (the dev auto-account + desktop-SSO gate)", async () => {
+      const { isLoopbackAddress } = await import("./auth.js");
+      for (const ip of [
+        "203.0.113.5",
+        "192.168.4.70",
+        "10.0.0.2",
+        "169.254.1.1",
+        "0.0.0.0",
+        "::",
+        "::ffff:192.168.4.70",
+        "1.127.0.0", // must NOT match the 127/8 prefix check
+        "localhost",
+        "",
+        undefined,
+      ]) {
+        expect(isLoopbackAddress(ip)).toBe(false);
+      }
+    });
   });
 
   describe("org selection on a new session", () => {
-    it.extend(authFixture())(
-      "starts every new session from a fresh org selection",
-      async () => {
-        const { setFrameworkSessionCookie } = freshAuth();
-        const selection = (event: ReturnType<typeof createMockEvent>) =>
-          event.res.headers
-            .getSetCookie()
-            .find((cookie: string) => cookie.startsWith("an_org_selection="));
+    it("starts every new session from a fresh org selection", async () => {
+      const { setFrameworkSessionCookie } = await import("./auth.js");
+      const selection = (event: any) =>
+        event.res.headers
+          .getSetCookie()
+          .find((cookie: string) => cookie.startsWith("an_org_selection="));
 
-        const first = createMockEvent();
-        setFrameworkSessionCookie(first, "session-token-1");
-        const second = createMockEvent();
-        setFrameworkSessionCookie(second, "session-token-2");
+      const first = createMockEvent();
+      setFrameworkSessionCookie(first, "session-token-1");
+      const second = createMockEvent();
+      setFrameworkSessionCookie(second, "session-token-2");
 
-        expect(selection(first)).toMatch(
-          /^an_org_selection=[\w-]{16,64}; Path=\/; HttpOnly/,
-        );
-        expect(selection(second)?.split(";")[0]).not.toBe(
-          selection(first)?.split(";")[0],
-        );
-      },
-    );
+      expect(selection(first)).toMatch(
+        /^an_org_selection=[\w-]{16,64}; Path=\/; HttpOnly/,
+      );
+      expect(selection(second)?.split(";")[0]).not.toBe(
+        selection(first)?.split(";")[0],
+      );
+    });
   });
 
   describe("legacy cookie session user reads", () => {
