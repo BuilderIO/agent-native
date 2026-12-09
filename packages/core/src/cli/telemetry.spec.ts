@@ -557,6 +557,37 @@ describe("CLI telemetry", () => {
       expect(payload).not.toContain(projectPath);
     });
 
+    it("forwards the drain timeout flag only when the report carries it", async () => {
+      const cli = await newRun();
+      const { buildStepFailureReport } =
+        await import("./build-failure-report.js");
+      const send = (outputDrainTimedOut: boolean) => {
+        const report = buildStepFailureReport({
+          label: "react-router-build",
+          exitCode: 1,
+          signal: null,
+          outputDrainTimedOut,
+        });
+        cli.captureException(report.error, {
+          handled: false,
+          tags: report.tags,
+          extra: report.extra,
+        });
+      };
+
+      send(false);
+      send(true);
+
+      const [normal, timedOut] = sentExceptions(fetchMock);
+      expect(normal.properties.exceptionExtra).not.toHaveProperty(
+        "outputDrainTimedOut",
+      );
+      expect(timedOut.properties.exceptionExtra).toMatchObject({
+        exitCode: 1,
+        outputDrainTimedOut: true,
+      });
+    });
+
     it.each([
       [
         "/home/ada/node_modules/.pnpm/@agent-native+core@1.0.0/node_modules/@agent-native/core/dist/cli/index.js",

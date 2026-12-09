@@ -6,6 +6,8 @@ export interface BuildStepFailureInput {
   label: string;
   exitCode: number;
   signal: string | null;
+  /** True when the step's output was still arriving at the drain deadline. */
+  outputDrainTimedOut?: boolean;
   template?: string;
   /** The last few kilobytes from each stream; read here, never sent. */
   output?: { stdout: string; stderr: string };
@@ -44,14 +46,20 @@ export function appendOutputTail(tail: string, chunk: Buffer | string): string {
  * `close` waits for every holder of the stdio pipes and a descendant that
  * inherited them can delay it forever. A failure then waits for `close` so
  * buffered output is complete, but no longer than `drainMs`. A spawn `error`
- * is final: Node follows it with `close`, which must not report again.
+ * before `exit` is final: Node follows it with `close`, which must not report
+ * again. An `error` after `exit` is not a spawn failure and must not mask the
+ * exit code, so it is ignored.
  */
 export function settleBuildStep(
   child: EventEmitter,
   handlers: {
     onError: (err: Error) => void;
     onSuccess: () => void;
-    onFailure: (exitCode: number, signal: string | null) => void;
+    onFailure: (
+      exitCode: number,
+      signal: string | null,
+      outputDrainTimedOut: boolean,
+    ) => void;
   },
   drainMs: number = OUTPUT_DRAIN_MS,
 ): void {
@@ -66,6 +74,7 @@ export function settleBuildStep(
   };
 
   child.on("error", (err: Error) => {
+    if (exited) return;
     if (settle()) handlers.onError(err);
   });
   child.on("exit", (code: number | null, signal: string | null) => {
@@ -76,11 +85,13 @@ export function settleBuildStep(
       if (settle()) handlers.onSuccess();
       return;
     }
-    const finish = () => {
-      if (settle()) handlers.onFailure(exitCode, signal ?? null);
+    const finish = (outputDrainTimedOut: boolean) => {
+      if (settle()) {
+        handlers.onFailure(exitCode, signal ?? null, outputDrainTimedOut);
+      }
     };
-    child.once("close", finish);
-    timer = setTimeout(finish, drainMs);
+    child.once("close", () => finish(false));
+    timer = setTimeout(() => finish(true), drainMs);
   });
 }
 
@@ -134,6 +145,7 @@ export function buildStepFailureReport(input: BuildStepFailureInput): {
     extra: {
       exitCode: input.exitCode,
       signal: input.signal,
+      ...(input.outputDrainTimedOut ? { outputDrainTimedOut: true } : {}),
       ...classifyBuildOutput(input.output),
     },
   };

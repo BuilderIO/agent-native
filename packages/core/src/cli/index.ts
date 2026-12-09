@@ -495,11 +495,12 @@ function runBuildStep(
         reportToSentryAndExit(1, err, { tags, extra: { stage: "spawn" } });
       },
       onSuccess: resolve,
-      onFailure: (exitCode, signal) => {
+      onFailure: (exitCode, signal, outputDrainTimedOut) => {
         const report = buildStepFailureReport({
           label: opts.label,
           exitCode,
           signal,
+          outputDrainTimedOut,
           template: inferFirstPartyTemplate(process.cwd()),
           output,
         });

@@ -125,6 +125,12 @@ describe("buildStepFailureReport", () => {
   });
 
   it("never carries the output's paths or secret values", () => {
+    // Unique markers, so a checkout path in the stack cannot collide with them.
+    const leaks = [
+      "/home/fx7q-user/fx7q-project/.fx7q-env",
+      "https://fx7q-host.invalid/hook?token=fx7q_token_1",
+      "fx7q-person@fx7q-mail.invalid",
+    ];
     const report = buildStepFailureReport({
       label: "deploy-build",
       exitCode: 1,
@@ -132,29 +138,62 @@ describe("buildStepFailureReport", () => {
       output: {
         stdout: "",
         stderr: [
-          "error: failed reading /home/ada/acme-secret/.env",
-          "https://acme.example.com/hook?token=sk_live_abc123 ada@acme.test",
+          `error: failed reading ${leaks[0]}`,
+          leaks[1],
+          leaks[2],
           "Error: ENOSPC",
         ].join("\n"),
       },
     });
 
     const sent = JSON.stringify({
-      ...report,
       error: {
         name: report.error.name,
         message: report.error.message,
         stack: report.error.stack,
       },
+      fingerprint: report.fingerprint,
+      tags: report.tags,
+      extra: report.extra,
     });
     expect(report.extra).toEqual({
       exitCode: 1,
       signal: null,
       outputClass: "disk-full",
     });
-    for (const leaked of ["/home/ada", "acme", "sk_live", "ada@", ".env"]) {
+    for (const leaked of [...leaks, "fx7q"]) {
       expect(sent).not.toContain(leaked);
     }
+  });
+
+  it("marks a drain timeout only when one happened", () => {
+    const normal = buildStepFailureReport({
+      label: "deploy-build",
+      exitCode: 1,
+      signal: null,
+      outputDrainTimedOut: false,
+    });
+    const unset = buildStepFailureReport({
+      label: "deploy-build",
+      exitCode: 1,
+      signal: null,
+    });
+    const timedOut = buildStepFailureReport({
+      label: "deploy-build",
+      exitCode: 1,
+      signal: null,
+      outputDrainTimedOut: true,
+    });
+
+    expect(normal.extra).not.toHaveProperty("outputDrainTimedOut");
+    expect(unset.extra).not.toHaveProperty("outputDrainTimedOut");
+    expect(timedOut.extra).toEqual({
+      exitCode: 1,
+      signal: null,
+      outputDrainTimedOut: true,
+    });
+    expect(timedOut.error.message).toBe(normal.error.message);
+    expect(timedOut.fingerprint).toEqual(normal.fingerprint);
   });
 
   it("keeps separate bounded output tails and extracts TS codes independently", () => {
@@ -214,10 +253,12 @@ describe("settleBuildStep", () => {
     child.emit("exit", 2, null);
     expect(handlers.onFailure).not.toHaveBeenCalled();
     child.emit("close", 2, null);
-    vi.advanceTimersByTime(5000);
 
     expect(handlers.onFailure).toHaveBeenCalledTimes(1);
-    expect(handlers.onFailure).toHaveBeenCalledWith(2, null);
+    expect(handlers.onFailure).toHaveBeenCalledWith(2, null, false);
+
+    vi.advanceTimersByTime(5000);
+    expect(handlers.onFailure).toHaveBeenCalledTimes(1);
   });
 
   it("reports a failure at the deadline when close never comes", () => {
@@ -230,7 +271,7 @@ describe("settleBuildStep", () => {
     child.emit("close", null, "SIGKILL");
 
     expect(handlers.onFailure).toHaveBeenCalledTimes(1);
-    expect(handlers.onFailure).toHaveBeenCalledWith(1, "SIGKILL");
+    expect(handlers.onFailure).toHaveBeenCalledWith(1, "SIGKILL", true);
   });
 
   it("reports a spawn error once and ignores the close that follows", () => {
@@ -250,11 +291,39 @@ describe("settleBuildStep", () => {
     expect(handlers.onSuccess).not.toHaveBeenCalled();
   });
 
-  it("does not report twice when an error arrives while draining", () => {
+  it("keeps the exit code when an error arrives after exit, on close", () => {
     const { child, handlers } = watch();
 
     child.emit("exit", 1, null);
     child.emit("error", new Error("late"));
+    expect(handlers.onFailure).not.toHaveBeenCalled();
+    child.emit("close", 1, null);
+    vi.advanceTimersByTime(5000);
+
+    expect(handlers.onError).not.toHaveBeenCalled();
+    expect(handlers.onFailure).toHaveBeenCalledTimes(1);
+    expect(handlers.onFailure).toHaveBeenCalledWith(1, null, false);
+  });
+
+  it("keeps the exit code when an error arrives after exit, at the deadline", () => {
+    const { child, handlers } = watch(1000);
+
+    child.emit("exit", 3, null);
+    child.emit("error", new Error("late"));
+    vi.advanceTimersByTime(1000);
+    child.emit("close", 3, null);
+
+    expect(handlers.onError).not.toHaveBeenCalled();
+    expect(handlers.onFailure).toHaveBeenCalledTimes(1);
+    expect(handlers.onFailure).toHaveBeenCalledWith(3, null, true);
+  });
+
+  it("reports an error before exit once, not the failed exit after it", () => {
+    const { child, handlers } = watch();
+
+    child.emit("error", new Error("early"));
+    child.emit("error", new Error("again"));
+    child.emit("exit", 1, null);
     child.emit("close", 1, null);
     vi.advanceTimersByTime(5000);
 

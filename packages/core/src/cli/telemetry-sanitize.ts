@@ -86,6 +86,7 @@ export const CLI_EXCEPTION_EXTRA: ReadonlySet<string> = new Set([
   "durationMs",
   "outputClass",
   "tsCode",
+  "outputDrainTimedOut",
 ]);
 
 const MAX_HINT_LENGTH = 20;
