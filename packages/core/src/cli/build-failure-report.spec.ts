@@ -93,6 +93,10 @@ describe("buildStepFailureReport", () => {
       { outputClass: "typescript-error", tsCode: "TS2322" },
     ],
     [
+      "\u001b[1;31merror\u001b[2K TS2307: nope",
+      { outputClass: "typescript-error", tsCode: "TS2307" },
+    ],
+    [
       "Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'x'",
       { outputClass: "module-not-found" },
     ],
@@ -205,7 +209,7 @@ describe("buildStepFailureReport", () => {
     expect(timedOut.fingerprint).toEqual(normal.fingerprint);
   });
 
-  it("keeps separate bounded output tails and extracts TS codes independently", () => {
+  it("bounds each stream's tail and classifies across both streams", () => {
     const output = {
       stdout: appendOutputTail("", `${"x".repeat(20000)} Reached heap limit`),
       stderr: appendOutputTail("", Buffer.from("error TS2307")),
@@ -285,6 +289,17 @@ describe("settleBuildStep", () => {
     expect(handlers.onFailure).toHaveBeenCalledWith(1, "SIGKILL", true);
   });
 
+  it("treats an exit with neither a code nor a signal as a failure", () => {
+    const { child, handlers } = watch();
+
+    child.emit("exit", null, null);
+    child.emit("close", null, null);
+
+    expect(handlers.onSuccess).not.toHaveBeenCalled();
+    expect(handlers.onFailure).toHaveBeenCalledTimes(1);
+    expect(handlers.onFailure).toHaveBeenCalledWith(1, null, false);
+  });
+
   it("reports a spawn error once and ignores the close that follows", () => {
     const { child, handlers } = watch();
     const err = Object.assign(new Error("spawn nope ENOENT"), {
@@ -343,6 +358,7 @@ describe("settleBuildStep", () => {
   });
 });
 
+// oracle-change: new POSIX-only test, because it relies on process groups that Windows lacks
 describe.skipIf(process.platform === "win32")(
   "settleBuildStep with a real process tree",
   () => {
@@ -370,9 +386,17 @@ describe.skipIf(process.platform === "win32")(
       });
       let grandchildPid: number | undefined;
       let closed = false;
+      let noPid: () => void = () => {};
+      // Settles undefined if the pipes close or the spawn fails without a pid,
+      // so a missing pid fails at once instead of waiting out the test timeout.
+      const pidGone = new Promise<undefined>((resolve) => {
+        noPid = () => resolve(undefined);
+      });
       child.once("close", () => {
         closed = true;
+        noPid();
       });
+      child.once("error", noPid);
 
       try {
         let stdout = "";
@@ -410,7 +434,11 @@ describe.skipIf(process.platform === "win32")(
           signal: null,
           outputDrainTimedOut: true,
         });
-        expect(await pidSeen).toBeGreaterThan(0);
+        const pid = await Promise.race([pidSeen, pidGone]);
+        if (pid === undefined) {
+          throw new Error("the parent never reported a grandchild pid");
+        }
+        expect(pid).toBeGreaterThan(0);
         // `close` waits for every holder of the pipes, so the grandchild is
         // what kept it from firing.
         expect(closed).toBe(false);

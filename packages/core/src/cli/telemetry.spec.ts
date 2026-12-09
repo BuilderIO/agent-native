@@ -569,6 +569,26 @@ describe("CLI telemetry", () => {
       }
     });
 
+    it.each([
+      ["outputClass", "customer-secret"],
+      ["outputClass", true],
+      ["tsCode", "TS2307 project-name"],
+      ["tsCode", "ts2307"],
+      ["tsCode", "TS123"],
+      ["tsCode", "TS123456"],
+    ])("omits %s when its value is %j", async (field, value) => {
+      const cli = await newRun();
+
+      cli.captureException(new Error("x"), {
+        handled: false,
+        extra: { exitCode: 1, [field]: value },
+      });
+
+      const extra = sentExceptions(fetchMock)[0].properties.exceptionExtra;
+      expect(extra).toMatchObject({ exitCode: 1 });
+      expect(extra).not.toHaveProperty(field);
+    });
+
     it("forwards the drain timeout flag only when the report carries it", async () => {
       const cli = await newRun();
       const { buildStepFailureReport } =

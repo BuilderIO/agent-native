@@ -1,6 +1,9 @@
 import type { EventEmitter } from "node:events";
 
-import { KnownCliError } from "./telemetry-sanitize.js";
+import {
+  KnownCliError,
+  type BuildOutputClassLabel,
+} from "./telemetry-sanitize.js";
 
 export interface BuildStepFailureInput {
   label: string;
@@ -18,10 +21,13 @@ export interface BuildStepFailureInput {
 
 const MAX_OUTPUT_TAIL = 8192;
 const OUTPUT_DRAIN_MS = 1000;
-const ANSI_RE = /\u001b\[[0-9;]*m/g;
+// Every CSI sequence, not just colours: an erase-line can sit inside "error TS".
+const ANSI_RE = /\u001b\[[0-?]*[ -/]*[@-~]/g;
 
 // First match wins. Labels are fixed text; nothing from the output is copied.
-const OUTPUT_CLASSES: ReadonlyArray<readonly [label: string, test: RegExp]> = [
+const OUTPUT_CLASSES: ReadonlyArray<
+  readonly [label: BuildOutputClassLabel, test: RegExp]
+> = [
   ["native-crash-message", /\b(?:Bus error|Segmentation fault)\b/],
   [
     "out-of-memory",
@@ -83,7 +89,8 @@ export function settleBuildStep(
   child.on("exit", (code: number | null, signal: string | null) => {
     if (settled || exited) return;
     exited = true;
-    const exitCode = code ?? (signal ? 1 : 0);
+    // Neither a code nor a signal is not a success.
+    const exitCode = code ?? 1;
     if (exitCode === 0) {
       if (settle()) handlers.onSuccess();
       return;
@@ -106,7 +113,7 @@ export function settleBuildStep(
 export function classifyBuildOutput(output: {
   stdout: string;
   stderr: string;
-}): { outputClass?: string; tsCode?: string } {
+}): { outputClass?: BuildOutputClassLabel; tsCode?: string } {
   const text = `${output.stderr}\n${output.stdout}`.replace(ANSI_RE, "");
   const match = OUTPUT_CLASSES.find(([, test]) => test.test(text));
   const tsCode = text.match(TS_CODE_RE);
