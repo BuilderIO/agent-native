@@ -19,16 +19,6 @@ import { bodyBlocksPropertyIds } from "./_body-block-fields.js";
 
 type ContentDb = ReturnType<typeof getDb>;
 
-/**
- * Moves the threads on a page body's images and audio clips from the ids
- * derived from their files onto the blocks' ids in the block table, as the body
- * is saved. `markdown` and `identity` are the body as it was before the save:
- * the page every tab drew those threads on, so each thread goes to the block it
- * showed on. The table id then stays with that block through this save and
- * later ones, when its file is replaced or a copy of it is added above, which
- * would have moved the derived id. Threads in other Blocks field tabs keep
- * their derived ids, since no editor reads those tabs' table ids.
- */
 export async function moveMediaCommentsOntoTableIds(args: {
   db: ContentDb;
   documentId: string;
@@ -53,14 +43,6 @@ export async function moveMediaCommentsOntoTableIds(args: {
   await moveBodyMediaComments(args.db, args.documentId, moves);
 }
 
-/**
- * Moves the threads on a page body's images and audio clips off the blocks'
- * table ids, back onto the ids derived from their files, before the body's
- * block table is deleted, as when the page leaves its collection or its space.
- * Nothing could find those blocks by a table id once the table is gone, while
- * a derived id still names the block it is on. `markdown` is the body as it
- * is, and `identity` the table about to be deleted.
- */
 export async function moveMediaCommentsOffTableIds(args: {
   db: ContentDb;
   documentId: string;
@@ -78,7 +60,6 @@ export async function moveMediaCommentsOffTableIds(args: {
   await moveBodyMediaComments(args.db, args.documentId, moves);
 }
 
-/** Moves each body image or audio thread on a key of `moves` onto its value. */
 async function moveBodyMediaComments(
   db: ContentDb,
   documentId: string,

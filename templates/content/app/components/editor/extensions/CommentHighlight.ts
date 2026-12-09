@@ -197,7 +197,8 @@ function mapBlock(
   const placed = commentAnchorBlockAt(doc, mapped);
   const block =
     placed?.blockId === blockId ? placed : commentAnchorBlockById(doc, blockId);
-  if (!block) return null;
+  const was = tr.before.nodeAt(from)?.type.name;
+  if (!block || (was && block.blockType !== was)) return null;
   return { from: block.pos, to: block.pos + block.nodeSize, blockId };
 }
 

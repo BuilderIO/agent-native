@@ -86,9 +86,6 @@ function findsNode(
   return found;
 }
 
-// The editor writes a block's id from the page's block table onto its node,
-// images and audio included, so a comment on the block finds it. That changes
-// no content and is never a suggestion, so it passes while suggesting.
 function setsOnlyBlockIdentityIds(transaction: Transaction): boolean {
   return (
     transaction.steps.length > 0 &&

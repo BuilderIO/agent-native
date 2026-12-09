@@ -253,6 +253,17 @@ describe("a thread on a whole image or audio clip", () => {
     });
   });
 
+  it("never puts an image's thread on a video that goes by the same id", () => {
+    const thread = onBlock("block_painting0001", "image");
+    const video = schema.node("video", {
+      src: "https://example.com/a.mp4",
+      blockId: "block_painting0001",
+    });
+    expect(threadCommentBlock(schema.node("doc", null, [video]), thread)).toBe(
+      null,
+    );
+  });
+
   it("finds the audio clip a thread on its table id is on", () => {
     const page = schema.node("doc", null, [
       schema.node("audio", {

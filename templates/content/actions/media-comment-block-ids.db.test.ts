@@ -99,7 +99,6 @@ function idAt(idsByPath: Record<string, string>, path: string) {
   return id;
 }
 
-/** A Collection row whose body is `markdown`, so it has a block table. */
 async function rowPage(markdown: string) {
   const created = await as(() =>
     createDatabase.run({ title: "Media comment fixture" }),
@@ -138,7 +137,6 @@ async function rowPage(markdown: string) {
   };
 }
 
-/** Saves `content` as the editor does, sending the ids its blocks carry. */
 function save(
   documentId: string,
   content: string,
@@ -155,11 +153,11 @@ function save(
 }
 
 async function storedBlockId(commentId: string) {
-  const [row] = await getDb()
+  const rows = await getDb()
     .select({ blockId: schema.documentComments.blockId })
     .from(schema.documentComments)
     .where(eq(schema.documentComments.id, commentId));
-  return row?.blockId;
+  return rows.at(0)?.blockId;
 }
 
 describe("an agent and a page's images and audio", () => {
@@ -208,6 +206,35 @@ describe("an agent and a page's images and audio", () => {
     for (const block of listed) expect(first.content).toContain(block.src);
   });
 
+  it("lists a file's copy only on the page that shows it", async () => {
+    const notes = Array.from(
+      { length: 200 },
+      (_, index) => `Note ${index}: ${"plates and frames ".repeat(8)}`,
+    );
+    const { documentId, idsByPath } = await rowPage(
+      L(`![Top](${PNG})`, ...notes, `![Bottom](${PNG})`),
+    );
+    const read = (offset?: number) =>
+      as(() =>
+        getDocument.run(
+          offset === undefined
+            ? { id: documentId }
+            : { id: documentId, offset },
+          { caller: "mcp", userEmail: OWNER, maxResultChars: 20_000 },
+        ),
+      );
+    let page = await read();
+    expect(page.mediaBlocks?.map((block) => block.blockId)).toEqual([
+      idAt(idsByPath, "0"),
+    ]);
+    while (page.contentPage?.nextOffset !== undefined) {
+      page = await read(page.contentPage.nextOffset);
+    }
+    expect(page.mediaBlocks?.map((block) => block.blockId)).toEqual([
+      idAt(idsByPath, "201"),
+    ]);
+  });
+
   it("starts an agent's thread on an image by its table id", async () => {
     const { documentId, idsByPath } = await rowPage(PAGE);
     const blockId = idAt(idsByPath, "2");
@@ -217,11 +244,11 @@ describe("an agent and a page's images and audio", () => {
       blockId,
     });
     expect(await storedBlockId(created.id)).toBe(blockId);
-    const [row] = await getDb()
+    const rows = await getDb()
       .select({ blockType: schema.documentComments.blockType })
       .from(schema.documentComments)
       .where(eq(schema.documentComments.id, created.id));
-    expect(row?.blockType).toBe("image");
+    expect(rows.at(0)?.blockType).toBe("image");
   });
 
   it("still tells an agent an id derived from the file isn't one to comment by", async () => {
@@ -270,8 +297,6 @@ describe("a thread on an image or audio clip as the page changes", () => {
       blockId: derivedCommentAnchorBlockId("image", PNG, 1),
     });
     const second = idAt(idsByPath, "2");
-    // The first copy goes, which would have handed the second copy's derived
-    // id to nothing and the first copy's to it.
     await save(
       documentId,
       L("Intro", `![Second](${PNG})`, `<audio src="${MP3}"></audio>`),
@@ -316,6 +341,27 @@ describe("a thread on an image or audio clip as the page changes", () => {
     expect(await byPerson(submission)).toMatchObject({
       id: created.id,
       replayed: true,
+    });
+  });
+
+  it("refuses a retry naming another copy's derived id after a save moved the thread", async () => {
+    const { documentId, idsByPath } = await rowPage(PAGE);
+    const submission = {
+      documentId,
+      content: "This copy",
+      blockId: derivedCommentAnchorBlockId("image", PNG, 1),
+      clientOperationId: randomUUID(),
+    };
+    await byPerson(submission);
+    await save(documentId, `${PAGE}\nMore`, idsByPath);
+    await expect(
+      byPerson({
+        ...submission,
+        blockId: derivedCommentAnchorBlockId("image", PNG, 0),
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 409,
+      errorCode: "comment_submission_conflict",
     });
   });
 

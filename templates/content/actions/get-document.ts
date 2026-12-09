@@ -218,19 +218,43 @@ function pageMediaLinks(
     : undefined;
 }
 
-/**
- * A paged read lists the images and audio clips its page shows, so a body
- * with many of them doesn't repeat them all on every page. One whose source the
- * body doesn't spell out as the block has it is listed on every page.
- */
+const SOURCE_EDGE = /[\s()<>"'=]/;
+
+function sourcePlaces(body: string, src: string): number[] {
+  const places: number[] = [];
+  for (let at = body.indexOf(src); at !== -1; at = body.indexOf(src, at + 1)) {
+    const end = at + src.length;
+    if (
+      (at === 0 || SOURCE_EDGE.test(body.charAt(at - 1))) &&
+      (end === body.length || SOURCE_EDGE.test(body.charAt(end)))
+    )
+      places.push(at);
+  }
+  return places;
+}
+
 function pageMediaBlocks(
   blocks: CommentMediaBlock[],
   body: string,
-  page: string,
+  start: number,
+  end: number,
 ): CommentMediaBlock[] {
-  return blocks.filter(
-    (block) => page.includes(block.src) || !body.includes(block.src),
+  const copies = new Map<string, number>();
+  for (const { src } of blocks) copies.set(src, (copies.get(src) ?? 0) + 1);
+  const places = new Map(
+    [...copies.keys()].map((src) => [src, sourcePlaces(body, src)]),
   );
+  const seen = new Map<string, number>();
+  const onPage = (src: string, at: number) =>
+    at >= start && at + src.length <= end;
+  return blocks.filter(({ src }) => {
+    const copy = seen.get(src) ?? 0;
+    seen.set(src, copy + 1);
+    const at = places.get(src) ?? [];
+    if (at.length === 0) return true;
+    if (at.length === copies.get(src)) return onPage(src, at[copy] ?? -1);
+    return at.every((place) => onPage(src, place));
+  });
 }
 
 type ResolvedDocument = NonNullable<
@@ -826,7 +850,12 @@ export default defineAction({
         ? result(
             read,
             pageMediaLinks(privateMediaLinks, inBody, read.content),
-            pageMediaBlocks(mediaBlocks, body, read.content),
+            pageMediaBlocks(
+              mediaBlocks,
+              body,
+              read.contentPage.offset,
+              read.contentPage.offset + read.content.length,
+            ),
           )
         : result(read, privateMediaLinks);
     return pageResult(

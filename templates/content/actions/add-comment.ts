@@ -38,7 +38,7 @@ import { t3AgentTags } from "../server/lib/t3-agent-tags.js";
 import { displayNameFromEmail } from "../shared/author-name.js";
 import {
   COMMENT_ANCHOR_BLOCK_TYPES,
-  COMMENT_TABLE_ID_BLOCK_TYPES,
+  derivedToTableCommentAnchorIds,
   nfmCommentAnchorBlocks,
   type CommentAnchorBlockType,
 } from "../shared/comment-block-anchor.js";
@@ -170,21 +170,16 @@ export function commentIdForIdempotency(
   return `${digest.slice(0, 8)}-${digest.slice(8, 12)}-4${digest.slice(13, 16)}-8${digest.slice(17, 20)}-${digest.slice(20)}`;
 }
 
-/**
- * Whether a saved thread is on the block a retry names: the same id, or the
- * derived id of an image or audio clip whose thread a later save moved onto
- * that block's table id.
- */
 function savedOnSameBlock(
-  saved: { blockId: string | null; blockType: string | null },
+  saved: { blockId: string | null },
   blockId: string,
+  target: PMNode | null,
 ) {
   if (saved.blockId === blockId) return true;
   return (
-    !!saved.blockType &&
-    COMMENT_TABLE_ID_BLOCK_TYPES.has(saved.blockType) &&
-    !!saved.blockId?.startsWith("block_") &&
-    new RegExp(`^${saved.blockType}-[0-9a-z]{8}$`).test(blockId)
+    !!target &&
+    !!saved.blockId &&
+    derivedToTableCommentAnchorIds(target).get(blockId) === saved.blockId
   );
 }
 
@@ -213,11 +208,7 @@ const READ_QUOTE_ANCHOR_KEYS = new Set([
   "anchorStartOffset",
 ]);
 
-/**
- * The saved text a new thread is on: the page body, whose images and audio
- * carry their block table ids, or another Blocks field's tab, whose images and
- * audio go by their derived ids, since no editor reads that tab's table ids.
- */
+/** The saved text a new thread is in: the page body, or a Blocks field tab's. */
 async function commentTargetDoc(
   document: Parameters<typeof listPropertiesForAllDocumentDatabases>[0],
   fieldId: string | null,
@@ -236,17 +227,6 @@ async function commentTargetDoc(
   return nfmToDoc(typeof field?.value === "string" ? field.value : "");
 }
 
-/**
- * The type of the block a new thread is on. An id more than one video goes
- * by names none of them, so no caller starts a thread on it. A caller without
- * a live editor names a block it read from the saved page, so a block that
- * isn't there is a mistake to report, as is a block known only by its derived
- * id, as an image or audio clip is outside the page body or before its block
- * table has an id for it: that id passes to another block when blocks with
- * its source are added or reordered outside an editor. A person's editor can
- * be ahead of the save, so their thread is kept as they started it, and shows
- * as unanchored if the block never arrives.
- */
 async function resolveCommentBlockType(args: {
   target: PMNode;
   blockId: string;
@@ -555,7 +535,7 @@ export async function addCommentWithGuard(
           strict,
         }).catch(async (error: unknown) => {
           const saved = await savedSubmission();
-          if (saved?.blockType && savedOnSameBlock(saved, blockId)) {
+          if (saved?.blockType && savedOnSameBlock(saved, blockId, target)) {
             return saved.blockType as CommentAnchorBlockType;
           }
           throw error;
@@ -623,7 +603,7 @@ export async function addCommentWithGuard(
           if (key === "blockId") {
             return !(value === null
               ? existing.blockId === null
-              : savedOnSameBlock(existing, value as string));
+              : savedOnSameBlock(existing, value as string, target));
           }
           if (key === "mentionsJson") {
             return (

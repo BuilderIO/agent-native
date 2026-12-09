@@ -130,7 +130,6 @@ function soleHolder(doc: ProseMirrorNode, id: string): BlockPlace | null {
 export function stampBlockIdentityIds(
   editor: Editor,
   ids: ReadBlockIds,
-  /** Only blocks of these kinds, when given. */
   kinds?: ReadonlySet<string>,
 ): "stamped" | "unchanged" | "stale" | "mismatch" {
   const hashes = savedContentHashes(editor);
@@ -184,10 +183,6 @@ export function useBlockIdentityStamps(args: {
   editor: Editor | null;
   documentId: string | null | undefined;
   enabled: boolean;
-  /**
-   * Only blocks of these kinds, when given: a tab that doesn't save, such as a
-   * read-only or suggesting one, needs only the ids comments name.
-   */
   kinds?: ReadonlySet<string> | undefined;
 }) {
   const { editor, documentId, enabled, kinds } = args;

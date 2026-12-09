@@ -18,12 +18,6 @@ function mediaNodes(root: PMNode): PMNode[] {
   return found;
 }
 
-/**
- * A page body parsed, with each image and audio clip carrying its id from the
- * body's block table, as the editor's blocks do, so a thread or an agent can
- * name one by that id. A page with no Blocks field, or whose table is behind
- * its body, carries none, and its images and audio go by their derived ids.
- */
 export async function bodyDocWithCommentTableIds(
   documentId: string,
   markdown: string,
@@ -46,20 +40,12 @@ export async function bodyDocWithCommentTableIds(
 }
 
 export interface CommentMediaBlock {
-  /** The id add-comment's blockId takes to start a thread on the block. */
   blockId: string;
   blockType: "image" | "audio";
-  /** The file, as the page's content writes it. */
   src: string;
-  /** The image's alt text or the clip's title, when it has one. */
   label?: string;
 }
 
-/**
- * Each image and audio clip in a page body that has an id in the block table,
- * in order, so an agent can start a thread on one, or tell which one a thread
- * names.
- */
 export async function commentMediaBlocks(
   documentId: string,
   markdown: string | null,

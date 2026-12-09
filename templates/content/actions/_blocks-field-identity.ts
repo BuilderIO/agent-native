@@ -1,5 +1,5 @@
 import { ActionContractError } from "@agent-native/core";
-import { and, asc, eq, inArray, isNotNull, isNull } from "drizzle-orm";
+import { and, asc, eq, inArray, isNull } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
@@ -492,8 +492,6 @@ export async function persistBlocksFieldIdentity(args: {
   for (const chunk of chunkBlockRows(rows)) {
     await args.db.insert(schema.documentBlocks).values(chunk);
   }
-  // Threads on an image or audio clip move onto its table id with the save,
-  // matched on the body before it, which is the page they showed on.
   await moveMediaCommentsOntoTableIds({
     db: args.db,
     documentId: args.documentId,
@@ -504,37 +502,43 @@ export async function persistBlocksFieldIdentity(args: {
   return next;
 }
 
-// Threads on a page body's images and audio name ids in its block table, so
-// before a table goes they move back onto the ids derived from the blocks'
-// files, which the page's tabs find the blocks by without a table.
 async function moveMediaCommentsOffDeletedTables(
   db: ContentDb,
   fields: { id: string; documentId: string }[],
 ) {
   const documentIds = [...new Set(fields.map((field) => field.documentId))];
-  // guard:allow-unscoped — reads threads on pages whose block tables this write deletes.
-  const anchored = await db
-    .selectDistinct({ documentId: schema.documentComments.documentId })
+  // guard:allow-unscoped — reads threads on blocks in tables this write deletes.
+  const named = await db
+    .selectDistinct({ fieldId: schema.documentBlocks.fieldId })
     .from(schema.documentComments)
+    .innerJoin(
+      schema.documentBlocks,
+      eq(schema.documentBlocks.id, schema.documentComments.blockId),
+    )
     .where(
       and(
         inArray(schema.documentComments.documentId, documentIds),
         isNull(schema.documentComments.fieldId),
         inArray(schema.documentComments.blockType, ["image", "audio"]),
-        isNotNull(schema.documentComments.blockId),
+        inArray(
+          schema.documentBlocks.fieldId,
+          fields.map((field) => field.id),
+        ),
       ),
     );
-  if (anchored.length === 0) return;
-  const pages = new Set(anchored.map((row) => row.documentId));
+  if (named.length === 0) return;
+  const tables = new Set(named.map((row) => row.fieldId));
   for (const field of fields) {
-    if (!pages.has(field.documentId)) continue;
+    if (!tables.has(field.id)) continue;
     const stored = await loadStoredIdentity(db, field.id);
     if (!stored) continue;
     // guard:allow-unscoped — the body of a page whose block table this write deletes.
-    const [page] = await db
-      .select({ content: schema.documents.content })
-      .from(schema.documents)
-      .where(eq(schema.documents.id, field.documentId));
+    const page = (
+      await db
+        .select({ content: schema.documents.content })
+        .from(schema.documents)
+        .where(eq(schema.documents.id, field.documentId))
+    ).at(0);
     const markdown = page?.content ?? "";
     await moveMediaCommentsOffTableIds({
       db,

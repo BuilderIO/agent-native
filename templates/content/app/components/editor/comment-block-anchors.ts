@@ -60,8 +60,6 @@ function anchorBlocks(doc: ProseMirrorNode): AnchorBlocks {
     if (type === "video") blocks.videos++;
     return false;
   });
-  // An image or audio clip with a table id goes by it, so a new thread names
-  // it, and is still found by its derived id, which older threads name.
   commentAnchorBlockNames(found).forEach(
     ({ block: placed, id, holders, tableId }) => {
       const blockId = tableId ?? id;
@@ -73,8 +71,6 @@ function anchorBlocks(doc: ProseMirrorNode): AnchorBlocks {
         nodeSize: placed.nodeSize,
       };
       blocks.list.push(block);
-      // An id two blocks claim, such as a video's saved id that is also an
-      // image's table id, names neither.
       const claim = (key: string) => {
         const held = blocks.byId.get(key);
         if (blocks.shared.has(key) || (held && held.pos !== block.pos)) {
@@ -145,7 +141,13 @@ export function threadCommentBlock(
     "block" | "quotedText" | "prefix" | "suffix" | "startOffset"
   >,
 ) {
-  if (thread.block) return commentAnchorBlockById(doc, thread.block.blockId);
+  if (thread.block) {
+    const { blockId, blockType } = thread.block;
+    const block = commentAnchorBlockById(doc, blockId);
+    return block && (!blockType || block.blockType === blockType)
+      ? block
+      : null;
+  }
   if (
     !LEGACY_VIDEO_COMMENT_QUOTES.has(thread.quotedText ?? "") ||
     thread.prefix != null ||

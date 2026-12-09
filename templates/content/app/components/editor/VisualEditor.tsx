@@ -4411,9 +4411,6 @@ export function VisualEditor({
         : undefined,
     [canCommentOnBlocks, savesVideoIds],
   );
-  // An image or audio clip goes by its id in the page's block table, or until
-  // the tab has read that, by an id derived from its file. Neither is written
-  // into the page, so any tab that comments can start a thread on one.
   const onMediaComment = useMemo<ContentImageOptions["onImageComment"]>(
     () =>
       canCommentOnBlocks
@@ -5367,12 +5364,6 @@ export function VisualEditor({
     return () => onPersistenceControllerChange?.(null);
   }, [editable, editor, onPersistenceControllerChange, persistEditorContent]);
 
-  // A tab that saves carries every block's id, as its saves send them. A
-  // read-only or suggesting tab carries only the ids threads on an image or
-  // audio clip name, so it shows those threads on their blocks. An editor
-  // that is read-only for a moment, such as while a suggestion is decided,
-  // still shares the page's Y.Doc, and it stamped its ids while editable, so
-  // it writes none into the shared document until it can edit again.
   const savesBlockIds = editable && !suggesting;
   useBlockIdentityStamps({
     editor,

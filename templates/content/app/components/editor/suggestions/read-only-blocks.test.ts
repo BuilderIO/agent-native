@@ -428,8 +428,6 @@ describe("text at a frame's edge while suggesting", () => {
 });
 
 describe("block table ids while suggesting", () => {
-  // The editor's own extension adds this attribute; the structural schema
-  // doesn't, so the fixture adds it to the media nodes.
   const withIds = (name: string) => {
     const spec = found(schema.spec.nodes.get(name));
     return { ...spec, attrs: { ...spec.attrs, identityId: { default: null } } };
