@@ -54,6 +54,41 @@ const childSource = `
       } catch (error) {
         fs.writeFileSync(marker("competitor-error"), error instanceof Error ? error.message : String(error));
       }
+    } else if (process.env.PGLITE_LOCK_MODE === "threads") {
+      const { Worker } = await import("node:worker_threads");
+      const threadSource = \`
+        const { parentPort, workerData } = require("node:worker_threads");
+        require("tsx/esm/api").register();
+        import(\${JSON.stringify(${JSON.stringify(clientModule)})}).then(async ({ getPgliteClient }) => {
+          try {
+            const client = await getPgliteClient(workerData);
+            if (process.env.PGLITE_LOCK_SEED) {
+              await client.exec("CREATE TABLE probe_rows (id integer primary key, who text not null)");
+              await client.exec("INSERT INTO probe_rows (id, who) VALUES (1, CHR(65))");
+            }
+            const result = await client.query("SELECT who FROM probe_rows");
+            parentPort.postMessage(result.rows[0].who);
+          } catch (error) {
+            parentPort.postMessage(error instanceof Error ? error.message : String(error));
+          }
+        });
+      \`;
+      const openInThread = (seed) => {
+        const worker = new Worker(threadSource, {
+          eval: true,
+          execArgv: [],
+          env: { ...process.env, PGLITE_LOCK_SEED: seed ? "1" : "" },
+          workerData: "pglite:" + path.join(dir, "db"),
+        });
+        return new Promise((resolve) => worker.once("message", (result) => resolve({ worker, result })));
+      };
+      const first = await openInThread(true);
+      const sibling = await openInThread(false);
+      await sibling.worker.terminate();
+      await first.worker.terminate();
+      const restarted = await openInThread(false);
+      await restarted.worker.terminate();
+      console.log(JSON.stringify([first.result, sibling.result, restarted.result]));
     } else if (process.env.PGLITE_LOCK_MODE === "listener-restarts") {
       const listenerCounts = [];
       for (let restart = 0; restart < 10; restart++) {
@@ -158,6 +193,24 @@ describe("PGlite persistent process ownership", () => {
       console.info(
         `PGlite exit listener counts across 10 restarts: ${counts.join(", ")}`,
       );
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  }, 90_000);
+
+  it("reclaims a lock left by a terminated worker thread but not a live one", async () => {
+    const dir = await mkdtemp(path.join(os.tmpdir(), "pglite-thread-lock-"));
+    const threads = spawnChild(dir, "threads", "pipe");
+    let output = "";
+    threads.child.stdout?.on("data", (chunk: Buffer) => {
+      output += chunk.toString();
+    });
+    try {
+      await threads.exited;
+      const [first, sibling, restarted] = JSON.parse(output.trim());
+      expect(first).toBe("A");
+      expect(sibling).toMatch(/already owned by process/);
+      expect(restarted).toBe("A");
     } finally {
       await rm(dir, { recursive: true, force: true });
     }
