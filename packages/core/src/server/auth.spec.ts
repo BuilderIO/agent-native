@@ -106,6 +106,7 @@ describe("server/auth", () => {
     vi.doUnmock("../org/auth-policy.js");
     vi.doUnmock("../org/workspace-app-access.js");
     vi.doUnmock("./embed-session.js");
+    vi.doUnmock("./desktop-sso.js");
     vi.doUnmock("./framework-request-handler.js");
     vi.doUnmock("@agent-native/core/action");
     vi.doUnmock("@agent-native/core/server");
@@ -2979,6 +2980,7 @@ describe("server/auth", () => {
     });
 
     it("returns marked Google sign-in to the initiating desktop session", async () => {
+      vi.doMock("./desktop-sso.js", () => ({ writeDesktopSso: vi.fn() }));
       vi.stubEnv("NODE_ENV", "production");
       vi.stubEnv("GOOGLE_CLIENT_ID", "google-client");
       vi.stubEnv("GOOGLE_CLIENT_SECRET", "google-secret");
