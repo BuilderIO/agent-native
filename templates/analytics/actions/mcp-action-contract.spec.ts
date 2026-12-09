@@ -48,6 +48,7 @@ const DIRECT_MCP_READS = [
   // Runs one saved panel as the caller, rows capped, for a copy kept in a
   // Content page. Direct A2A shares this catalog, so Content's call needs it.
   "capture-dashboard-panel",
+  "read-dashboard-panel-rows",
   "data-source-status",
   "estimate-dashboard-cost",
   "estimate-onboarding-journey-cost",

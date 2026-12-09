@@ -31,8 +31,10 @@ const {
   captureDashboardPanel,
   dashboardPanelStatus,
   fitCaptureToChars,
+  fitRowsToChars,
   PanelCaptureError,
   panelFingerprint,
+  readDashboardPanelRows,
   roundCaptureNumber,
 } = await import("./panel-capture");
 
@@ -731,6 +733,138 @@ describe("fitting a capture to the result limit", () => {
       CTX,
     );
     expect(() => fitCaptureToChars(capture, 100)).toThrow(PanelCaptureError);
+  });
+});
+
+describe("readDashboardPanelRows", () => {
+  const ARTICLES = {
+    id: "articles",
+    title: "Articles",
+    source: "bigquery",
+    chartType: "table",
+    width: 2,
+    sql: "SELECT href, title, pageviews FROM articles",
+    config: {
+      columns: [
+        { key: "href", label: "URL" },
+        { key: "pageviews", label: "Pageviews" },
+      ],
+    },
+  };
+  const ROWS = Array.from({ length: 120 }, (_, index) => ({
+    href: `/blog/post-${index}`,
+    title: `Post ${index}`,
+    pageviews: index * 10,
+  }));
+
+  beforeEach(() => {
+    mocks.getDashboard.mockResolvedValue(dashboard([ARTICLES]));
+    mocks.resolvePanel.mockResolvedValue(result(ROWS));
+  });
+
+  it("reads every row and column of a table in batches, past the fifty a chart keeps", async () => {
+    const first = await readDashboardPanelRows(
+      { dashboardId: "growth", panelId: "articles", limit: 100 },
+      CTX,
+    );
+    expect(first.columns).toEqual(["href", "title", "pageviews"]);
+    expect(first.labels).toEqual({ href: "URL", pageviews: "Pageviews" });
+    expect(first.rows).toHaveLength(100);
+    expect(first.rows[0]).toEqual(["/blog/post-0", "Post 0", 0]);
+    expect(first).toMatchObject({
+      offset: 0,
+      totalRows: 120,
+      nextOffset: 100,
+      truncated: false,
+      dashboard: { id: "growth", visibility: "org" },
+      panel: { id: "articles", type: "table" },
+      filters: {},
+      filterSummary: "Range: Last 30 days",
+    });
+
+    const last = await readDashboardPanelRows(
+      { dashboardId: "growth", panelId: "articles", offset: 100, limit: 100 },
+      CTX,
+    );
+    expect(last.rows).toHaveLength(20);
+    expect(last.rows[19]).toEqual(["/blog/post-119", "Post 119", 1190]);
+    expect(last).toMatchObject({ offset: 100, nextOffset: null });
+  });
+
+  it("runs the panel as the caller with the filters it was given", async () => {
+    const rows = await readDashboardPanelRows(
+      {
+        dashboardId: "growth",
+        panelId: "articles",
+        filters: { f_timeRange: "90d" },
+      },
+      CTX,
+    );
+    expect(mocks.getDashboard).toHaveBeenCalledWith("growth", {
+      email: "alice@example.com",
+      orgId: "org-1",
+    });
+    expect(mocks.resolvePanel.mock.lastCall?.[1]).toEqual({
+      userEmail: "alice@example.com",
+      orgId: "org-1",
+    });
+    expect(rows.filters).toEqual({ timeRange: "90d" });
+    expect(rows.filterSummary).toBe("Range: Last 90 days");
+  });
+
+  it("reads a chart panel's rows as its query returns them", async () => {
+    mocks.getDashboard.mockResolvedValue(dashboard());
+    mocks.resolvePanel.mockResolvedValue(
+      result([
+        { week: "2026-10-27", signups: 10 },
+        { week: "2026-11-03", signups: 12 },
+      ]),
+    );
+    const rows = await readDashboardPanelRows(
+      { dashboardId: "growth", panelId: "signups" },
+      CTX,
+    );
+    expect(rows.panel.type).toBe("line");
+    expect(rows.columns).toEqual(["week", "signups"]);
+    expect(rows.rows).toEqual([
+      ["2026-10-27", 10],
+      ["2026-11-03", 12],
+    ]);
+    expect(rows.nextOffset).toBeNull();
+  });
+
+  it("returns no rows for an empty panel rather than refusing it", async () => {
+    mocks.resolvePanel.mockResolvedValue(result([]));
+    const rows = await readDashboardPanelRows(
+      { dashboardId: "growth", panelId: "articles" },
+      CTX,
+    );
+    expect(rows).toMatchObject({
+      columns: [],
+      rows: [],
+      totalRows: 0,
+      nextOffset: null,
+    });
+  });
+
+  it("refuses a panel that is gone, as a kept chart does", async () => {
+    await expect(
+      readDashboardPanelRows({ dashboardId: "growth", panelId: "gone" }, CTX),
+    ).rejects.toMatchObject({ errorCode: "panel_not_found" });
+  });
+
+  it("ends a batch sooner when it would pass the result limit", async () => {
+    const full = await readDashboardPanelRows(
+      { dashboardId: "growth", panelId: "articles", limit: 100 },
+      CTX,
+    );
+    const limit = Math.floor(JSON.stringify(full, null, 2).length / 2);
+    const fitted = fitRowsToChars(full, limit);
+    expect(fitted.rows.length).toBeLessThan(100);
+    expect(fitted.rows.length).toBeGreaterThan(0);
+    expect(fitted.nextOffset).toBe(fitted.rows.length);
+    expect(JSON.stringify(fitted, null, 2).length).toBeLessThanOrEqual(limit);
+    expect(() => fitRowsToChars(full, 100)).toThrow(PanelCaptureError);
   });
 });
 

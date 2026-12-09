@@ -9,6 +9,12 @@ import type {
   ContentDatabaseSource,
   ContentDatabaseSourceStatusResponse,
 } from "../shared/api.js";
+import {
+  ANALYTICS_SOURCE_MAX_ROWS,
+  analyticsJoinColumnProblem,
+  analyticsPanelSourceName,
+  readAnalyticsPanelSource,
+} from "./_analytics-panel-source-adapter.js";
 import { getContentDatabaseSourceAdapter } from "./_content-database-source-adapters.js";
 import {
   claimBuilderCmsSourceRefresh,
@@ -55,6 +61,15 @@ export function sourceRefreshSummary(args: {
       ? `${snapshot.sourceName} refreshed read-only from Notion.`
       : `${snapshot.sourceName} refreshed read-only from Notion but stopped at ${args.notionStoppedAt} rows; more rows remain in Notion, and the next refresh reads on from there.`;
   }
+  if (snapshot.sourceType === "analytics-panel") {
+    const metadata: Record<string, unknown> = snapshot.metadata;
+    const { totalRows, fetchedRowCount } = metadata;
+    return typeof totalRows === "number" &&
+      typeof fetchedRowCount === "number" &&
+      fetchedRowCount < totalRows
+      ? `${snapshot.sourceName} refreshed from Analytics and kept the first ${fetchedRowCount} of ${totalRows} rows.`
+      : `${snapshot.sourceName} refreshed from Analytics.`;
+  }
   if (
     snapshot.sourceType === "builder-cms" &&
     (snapshot.metadata.sourceFetchState === "fetching" ||
@@ -71,6 +86,29 @@ function notionSweep(metadata: Record<string, unknown>) {
   return typeof startedAt === "string" && typeof from === "string"
     ? { startedAt, from }
     : null;
+}
+
+async function failReadOnlyRefresh(args: {
+  sourceId: string;
+  claimId: string;
+  databaseDocumentId: string;
+  error: unknown;
+  logLabel: string;
+}): Promise<never> {
+  await recordReadOnlySourceRefreshFailure({
+    sourceId: args.sourceId,
+    refreshClaimId: args.claimId,
+    message:
+      args.error instanceof Error ? args.error.message : String(args.error),
+    now: new Date().toISOString(),
+  }).catch((recordError: unknown) => {
+    console.warn(
+      `[${args.logLabel}] saving the refresh error failed:`,
+      recordError instanceof Error ? recordError.message : String(recordError),
+    );
+  });
+  announceSourceChange(args.databaseDocumentId);
+  throw args.error;
 }
 
 function announceSourceChange(databaseDocumentId: string) {
@@ -93,7 +131,7 @@ function announceSourceChange(databaseDocumentId: string) {
 
 export default defineAction({
   description:
-    "Refresh the local read-only source status envelope for a content collection. Mock-local, Builder CMS, and Notion database sources resync field mappings and row identity without provider writes; GitHub folders sync rows to the branch's latest commit, and GitHub pull request collections to GitHub. For paginated Builder CMS or Notion sources, set fullRefresh to true to read a bounded multi-page snapshot in one action call.",
+    "Refresh the local read-only source status envelope for a content collection. Mock-local, Builder CMS, Notion database, and Analytics panel sources resync field mappings and row identity without provider writes; GitHub folders sync rows to the branch's latest commit, and GitHub pull request collections to GitHub. For paginated Builder CMS or Notion sources, set fullRefresh to true to read a bounded multi-page snapshot in one action call.",
   schema: z.object({
     databaseId: z.string().optional().describe("Collection ID"),
     documentId: z.string().optional().describe("Collection document/page ID"),
@@ -314,21 +352,79 @@ export default defineAction({
           if (capped) notionStoppedAt = read.entries.length;
           sourceRefreshed = true;
         } catch (error) {
-          await recordReadOnlySourceRefreshFailure({
+          await failReadOnlyRefresh({
             sourceId: source.id,
-            refreshClaimId: claimId,
-            message: error instanceof Error ? error.message : String(error),
-            now: new Date().toISOString(),
-          }).catch((recordError: unknown) => {
-            console.warn(
-              "[notion-source] saving the refresh error failed:",
-              recordError instanceof Error
-                ? recordError.message
-                : String(recordError),
-            );
+            claimId,
+            databaseDocumentId: database.documentId,
+            error,
+            logLabel: "notion-source",
           });
-          announceSourceChange(database.documentId);
-          throw error;
+        }
+      }
+    } else if (source.sourceType === "analytics-panel") {
+      const claim = await claimReadOnlySourceRefresh({
+        sourceId: source.id,
+        now,
+      });
+      skippedOverlappingRefresh = !claim;
+      if (claim) {
+        const { claimId } = claim;
+        try {
+          const read = await readAnalyticsPanelSource({
+            sourceTable: source.sourceTable,
+            limit: ANALYTICS_SOURCE_MAX_ROWS,
+            offset: 0,
+            documentId: database.documentId,
+          });
+          const missingKey = analyticsJoinColumnProblem({
+            metadata: claim.metadata,
+            fields: read.fields,
+            panelTitle:
+              analyticsPanelSourceName(read.metadata) ?? source.sourceName,
+          });
+          if (missingKey) {
+            fail(missingKey, {
+              errorCode: "analytics_source_key_missing",
+              statusCode: 409,
+            });
+          }
+          await storeSecondarySourceRows({
+            sourceId: source.id,
+            ownerEmail: database.ownerEmail,
+            sourceType: "analytics-panel",
+            sourceTable: source.sourceTable,
+            entries: read.entries,
+            now,
+            keepRowsNotRead: false,
+            refreshClaimId: claimId,
+          });
+          await seedSecondarySourceFields({
+            sourceId: source.id,
+            ownerEmail: database.ownerEmail,
+            sourceType: "analytics-panel",
+            modelFields: read.fields,
+            sampleEntry: read.entries[0],
+            now,
+          });
+          await updateReadOnlySourceMetadata({
+            sourceId: source.id,
+            sourceType: "analytics-panel",
+            sourceTable: source.sourceTable,
+            fetchedAt: read.fetchedAt,
+            now,
+            message: read.message,
+            metadata: read.metadata,
+            refreshClaimId: claimId,
+          });
+          sourceRefreshed = true;
+        } catch (error) {
+          await failReadOnlyRefresh({
+            sourceId: source.id,
+            claimId,
+            databaseDocumentId: database.documentId,
+            error,
+            logLabel: "analytics-source",
+          });
         }
       }
     } else {

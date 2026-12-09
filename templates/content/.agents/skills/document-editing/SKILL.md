@@ -758,6 +758,32 @@ Who can open the page and who can open the dashboard can differ:
 - `analytics_chart_too_large` means the copy is too long to hand you as a tag.
   Ask the person to paste the panel's link into the page instead.
 
+### Analytics panels in collections
+
+A collection can keep an Analytics panel's rows as read-only details on the
+rows it already has, such as each article's pageviews next to the article.
+Call `suggest-source-join-key` with `candidateSourceType: "analytics-panel"`
+and the panel's copied link as `candidateSourceTable`, then
+`attach-content-database-source` with `sourceType: "analytics-panel"`, the
+same link as `sourceTable`, `relationshipMode: "details"` and the `join` it
+suggested (or one the person picks). Content reads up to 5,000 of the panel's
+rows as you and matches them to the collection's rows on that key. Choose the
+columns that show the same way as for any details source.
+
+`refresh-content-database-source` with the source's `sourceId` reads the
+panel again. The rows also refresh on their own: when someone who can edit the
+collection opens it, a panel whose rows are over an hour old is read again, at
+most once an hour, so refresh only when the person asks. A panel can't add
+rows of its own yet.
+
+A collection can't reach more people than the dashboards its panels come
+from. Adding or refreshing a panel is refused (`analytics_source_too_wide`)
+when more people can open the collection than the dashboard, and sharing the
+collection or one of its rows' pages more widely, or moving it into a space,
+is refused (`analytics_source_wider_than_dashboard`). Don't work around it;
+narrow the collection's sharing or ask the person to share the dashboard more
+widely in Analytics.
+
 Analytics refusals (`analytics_refused`, such as a dashboard the person can't
 open) come back with Analytics' own reason; pass it on.
 
@@ -871,6 +897,7 @@ failures stop the run.
 | "Import this Markdown file"  | `import-content --dryRun true`, report losses, then `--dryRun false`                          |
 | "Import my Notion export"    | Pass the zip's files with their paths; dry run, report losses and `databases`, then apply     |
 | "Add this Analytics chart"   | `capture-analytics-chart --documentId ... --link ...`, then `edit-document` with the tag       |
+| "Put a panel on these rows"  | `suggest-source-join-key`, then `attach-content-database-source --sourceType analytics-panel` |
 | "Pin this Design screen"     | `capture-design-screen --documentId ... --link ...`, then `edit-document` with the tag         |
 | "What links to this page?"   | `list-backlinks --documentId ...` lists the pages you can open that link to or mention it     |
 | "This note was also called…" | `set-page-names --id ... --names '["Old file name","Alias"]'` so `[[Old file name]]` links  |

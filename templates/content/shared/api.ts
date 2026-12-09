@@ -915,6 +915,7 @@ export type ContentDatabaseSourceType =
   | "builder-cms"
   | "local-table"
   | "notion-database"
+  | "analytics-panel"
   | "local-folder"
   | "github"
   | "github-pull-requests";

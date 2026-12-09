@@ -16,6 +16,10 @@ import type {
 } from "../shared/api.js";
 import { sanitizeNormalizationFormula } from "../shared/properties.js";
 import {
+  ANALYTICS_SOURCE_MAX_ROWS,
+  readAnalyticsPanelSource,
+} from "./_analytics-panel-source-adapter.js";
+import {
   readBuilderCmsContentEntries,
   readBuilderCmsModelFields,
 } from "./_builder-cms-read-client.js";
@@ -122,7 +126,8 @@ function sourceType(value: string): ContentDatabaseSourceType {
   if (
     value === "builder-cms" ||
     value === "local-table" ||
-    value === "notion-database"
+    value === "notion-database" ||
+    value === "analytics-panel"
   )
     return value;
   return "mock-local";
@@ -316,6 +321,7 @@ async function readSourceEntries(args: {
   source: SourceRecord;
   limit: number;
   offset: number;
+  documentId: string;
 }): Promise<{
   entries: BuilderCmsSourceEntry[];
   modelFields: BuilderCmsModelFieldSummary[];
@@ -347,6 +353,21 @@ async function readSourceEntries(args: {
       readState: null,
       fetchedAt: null,
       message: null,
+    };
+  }
+  if (args.sourceType === "analytics-panel") {
+    const read = await readAnalyticsPanelSource({
+      sourceTable: args.source.sourceTable,
+      limit: ANALYTICS_SOURCE_MAX_ROWS,
+      offset: 0,
+      documentId: args.documentId,
+    });
+    return {
+      entries: read.entries,
+      modelFields: read.fields,
+      readState: read.state,
+      fetchedAt: read.fetchedAt,
+      message: read.message,
     };
   }
   if (args.sourceType === "notion-database") {
@@ -428,6 +449,7 @@ export default defineAction({
         source,
         limit: args.limit ?? 100,
         offset: args.offset ?? 0,
+        documentId: database.documentId,
       });
       await removeRowsOwnedOnlyBySource({
         databaseId: database.id,

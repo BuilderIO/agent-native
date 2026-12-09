@@ -651,6 +651,7 @@ function normalizeSourceType(
     value === "builder-cms" ||
     value === "local-table" ||
     value === "notion-database" ||
+    value === "analytics-panel" ||
     value === "local-folder" ||
     value === "github" ||
     value === "github-pull-requests"
@@ -746,6 +747,7 @@ function sourceMetadataLabel(
   if (sourceType === "builder-cms") return `builder.cms.${sourceTable}`;
   if (sourceType === "local-table") return `local.table.${sourceTable}`;
   if (sourceType === "notion-database") return `notion.database.${sourceTable}`;
+  if (sourceType === "analytics-panel") return `analytics.panel.${sourceTable}`;
   if (sourceType === "local-folder") return `local.folder.${sourceTable}`;
   if (sourceType === "github") return `github.folder.${sourceTable}`;
   if (sourceType === "github-pull-requests") {
@@ -6726,6 +6728,20 @@ export function serializeSourceMetadataRecord(args: {
       label: sourceMetadataLabel(args.sourceType, args.sourceTable),
     });
   }
+  if (args.sourceType === "analytics-panel") {
+    return JSON.stringify({
+      primaryKey: "id",
+      titleField: "title",
+      naturalKeyField: null,
+      pushMode: "none",
+      pushModeLabel: "Read only",
+      pushModeDescription:
+        "Analytics panel sources are read-only: Content keeps a copy of the panel's rows.",
+      notes:
+        "Rows are read from the saved Analytics panel as the person who refreshes them; nothing is written back.",
+      label: sourceMetadataLabel(args.sourceType, args.sourceTable),
+    });
+  }
   return JSON.stringify({
     primaryKey: "id",
     titleField: "title",
@@ -6877,7 +6893,7 @@ export function sourceCapabilitiesForType(
       githubPullRequestsSourceCapabilities(),
     );
   }
-  if (sourceType === "notion-database") {
+  if (sourceType === "notion-database" || sourceType === "analytics-panel") {
     return serializeSourceCapabilitiesRecord({
       canRefresh: true,
       canCreateChangeSets: false,
@@ -9902,7 +9918,9 @@ export async function storeSecondarySourceRows(args: {
         provenance:
           args.sourceType === "notion-database"
             ? "Notion database read adapter"
-            : "secondary source row",
+            : args.sourceType === "analytics-panel"
+              ? "Analytics panel read adapter"
+              : "secondary source row",
         syncState: "linked" as const,
         freshness: "fresh" as const,
         lastSyncedAt: args.now,
@@ -9986,7 +10004,9 @@ export async function seedSecondarySourceFields(args: {
         provenance:
           args.sourceType === "notion-database"
             ? "Notion database read adapter"
-            : "secondary source field",
+            : args.sourceType === "analytics-panel"
+              ? "Analytics panel read adapter"
+              : "secondary source field",
         freshness: "fresh" as const,
         lastSyncedAt: args.now,
         createdAt: existing?.createdAt ?? args.now,

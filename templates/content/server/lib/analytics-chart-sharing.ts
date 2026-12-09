@@ -2,7 +2,10 @@ import { fail } from "@agent-native/core/action";
 import { getDbExec } from "@agent-native/core/db";
 import { isOrgMember } from "@agent-native/core/org";
 import { getRequestOrgId } from "@agent-native/core/server/request-context";
-import type { EmbedVisibility } from "@agent-native/core/shared";
+import {
+  checkEmbedAudience,
+  type EmbedVisibility,
+} from "@agent-native/core/shared";
 
 import { analyticsChartsWiderThan } from "../../shared/analytics-chart-block.js";
 import { analyticsChartsInBody } from "../../shared/analytics-charts-in-body.js";
@@ -35,6 +38,75 @@ export async function assertAnalyticsTablesFitAudience(
   fail(
     `This page has ${block.length === 1 ? "a table" : `${block.length} tables`} from ${titles.length === 1 ? `the ${titles[0]} dashboard` : `the ${titles.join(", ")} dashboards`}, which fewer people can open. A table can't reach more people than its dashboard. Remove it, or share the dashboard more widely in Analytics first.`,
     { errorCode: "analytics_table_wider_than_dashboard", statusCode: 409 },
+  );
+}
+
+function storedDashboard(metadataJson: unknown): {
+  title: string;
+  audience: EmbedVisibility | null;
+} {
+  let metadata: unknown = null;
+  try {
+    metadata =
+      typeof metadataJson === "string" ? JSON.parse(metadataJson) : null;
+    // coercion-ok: unreadable metadata names no dashboard, which counts as the narrowest audience
+  } catch {
+    metadata = null;
+  }
+  const record =
+    metadata && typeof metadata === "object"
+      ? (metadata as Record<string, unknown>)
+      : {};
+  const dashboard =
+    record.dashboard && typeof record.dashboard === "object"
+      ? (record.dashboard as Record<string, unknown>)
+      : {};
+  const audience = record.dashboardAudience;
+  return {
+    title:
+      typeof dashboard.title === "string" && dashboard.title.trim()
+        ? dashboard.title.trim()
+        : "Analytics",
+    audience:
+      audience === "private" || audience === "org" || audience === "public"
+        ? audience
+        : null,
+  };
+}
+
+export async function assertAnalyticsSourcesFitAudience(
+  documentId: unknown,
+  audience: EmbedVisibility | (() => Promise<EmbedVisibility>),
+): Promise<void> {
+  if (typeof documentId !== "string") return;
+  // guard:allow-unscoped — reads the Analytics sources of the collection whose sharing is changing, after that change's own access check.
+  const { rows } = await getDbExec().execute({
+    sql: "SELECT s.metadata_json FROM content_database_sources s JOIN content_databases d ON d.id = s.database_id WHERE s.source_type = 'analytics-panel' AND (d.document_id = $1 OR d.id IN (SELECT i.database_id FROM content_database_items i WHERE i.document_id = $2))",
+    args: [documentId, documentId],
+  });
+  if (rows.length === 0) return;
+  const visibility =
+    typeof audience === "function" ? await audience() : audience;
+  if (visibility === "private") return;
+  const tooWide = rows
+    .map((row) => storedDashboard(row.metadata_json))
+    .filter(
+      (dashboard) =>
+        checkEmbedAudience({
+          action: "widen",
+          page: visibility,
+          source: dashboard.audience,
+          strict: true,
+        }).verdict !== "ok",
+    );
+  if (tooWide.length === 0) return;
+  const titles = [...new Set(tooWide.map((dashboard) => dashboard.title))];
+  fail(
+    `This collection keeps rows from ${titles.length === 1 ? `the ${titles[0]} dashboard` : `the ${titles.join(", ")} dashboards`}, which fewer people can open. A collection can't reach more people than its Analytics dashboards. Remove the Analytics source, or share the dashboard more widely in Analytics first.`,
+    {
+      errorCode: "analytics_source_wider_than_dashboard",
+      statusCode: 409,
+    },
   );
 }
 
@@ -141,14 +213,19 @@ export async function assertAnalyticsTablesFitSharingChange({
       await savedBody(resource),
       change.visibility,
     );
+    await assertAnalyticsSourcesFitAudience(resource?.id, change.visibility);
     return;
   }
   // Before the write the new share isn't saved yet, so a grant counts as at
   // least the organization; after it, the saved shares say who it reached.
-  await assertAnalyticsTablesFitAudience(await savedBody(resource), async () =>
+  const grantAudience = async () =>
     widerAudience(
       resource?.visibility === "public" ? "public" : "org",
       await savedSharesAudience(resource),
-    ),
+    );
+  await assertAnalyticsTablesFitAudience(
+    await savedBody(resource),
+    grantAudience,
   );
+  await assertAnalyticsSourcesFitAudience(resource?.id, grantAudience);
 }

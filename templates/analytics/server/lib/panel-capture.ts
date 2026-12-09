@@ -10,7 +10,10 @@ import {
   ANALYTICS_CAPTURE_SOURCES,
   analyticsCaptureChartConfigSchema,
   analyticsCaptureRecords,
+  ANALYTICS_PANEL_ROWS_MAX_COLUMNS,
   analyticsPanelCaptureSchema,
+  analyticsPanelRowsRequestSchema,
+  analyticsPanelRowsSchema,
   analyticsPanelStatusSchema,
   type AnalyticsCaptureCell,
   type AnalyticsCaptureChartConfig,
@@ -19,6 +22,8 @@ import {
   type AnalyticsCaptureSource,
   type AnalyticsPanelCapture,
   type AnalyticsPanelCaptureRequest,
+  type AnalyticsPanelRows,
+  type AnalyticsPanelRowsRequest,
   type AnalyticsPanelStatus,
   type AnalyticsPanelStatusRequest,
   type EmbedVisibility,
@@ -259,6 +264,58 @@ export async function captureDashboardPanel(
     now?: number;
   },
 ): Promise<AnalyticsPanelCapture> {
+  const ran = await runPanelAsCaller(request, ctx);
+  const { dashboard, panel, vars } = ran;
+  const annotations = dashboard.config.annotations as
+    | DashboardAnnotations
+    | undefined;
+  const capturedAt = new Date(ctx.now ?? Date.now()).toISOString();
+  const outcome = capturePanelRows({
+    panel,
+    rows: ran.rows,
+    truncated: ran.truncated,
+    keyDates: keyDateEvents(
+      await listKeyDateSets(dashboard.annotationScope),
+      annotations,
+    ),
+    timeRange: timeRangeDays(vars.timeRange),
+    today: capturedAt.slice(0, 10),
+  });
+  if (outcome.status !== "captured") {
+    throw new PanelCaptureError(
+      outcome.message,
+      outcome.status === "unsupported" ? "panel_not_supported" : "panel_empty",
+      outcome.status === "unsupported" ? 400 : 422,
+    );
+  }
+
+  const { type, ...kept } = outcome.capture;
+  const capture = analyticsPanelCaptureSchema.parse({
+    ...capturedIdentity(ran, type),
+    ...kept,
+    capturedAt,
+  });
+  return fitCaptureToChars(capture, ctx.maxChars);
+}
+
+type PanelRunCtx = AccessCtx & {
+  signal?: AbortSignal;
+  timeoutMs: number;
+};
+
+type RanPanel = {
+  dashboard: OpenedSqlDashboard;
+  panel: SqlPanel;
+  filters: Record<string, string>;
+  vars: ReturnType<typeof resolveVerificationVars>;
+  rows: Array<Record<string, unknown>>;
+  truncated: boolean;
+};
+
+async function runPanelAsCaller(
+  request: AnalyticsPanelCaptureRequest,
+  ctx: PanelRunCtx,
+): Promise<RanPanel> {
   const dashboard = await openSqlDashboard(request.dashboardId, {
     email: ctx.email,
     orgId: ctx.orgId,
@@ -287,7 +344,6 @@ export async function captureDashboardPanel(
   let trafficEnvironment: TrafficEnvironment | undefined;
   try {
     query = buildPanelQuery(panel, vars);
-    // The page reads the dashboard's default traffic unless the link names one.
     trafficEnvironment =
       panel.source === "first-party"
         ? readTrafficFilterValue(
@@ -319,34 +375,22 @@ export async function captureDashboardPanel(
     );
   }
 
-  const annotations = dashboard.config.annotations as
-    | DashboardAnnotations
-    | undefined;
-  const capturedAt = new Date(ctx.now ?? Date.now()).toISOString();
-  const outcome = capturePanelRows({
+  return {
+    dashboard,
     panel,
+    filters,
+    vars,
     rows: data.rows,
     truncated: data.truncated === true,
-    keyDates: keyDateEvents(
-      await listKeyDateSets(dashboard.annotationScope),
-      annotations,
-    ),
-    timeRange: timeRangeDays(vars.timeRange),
-    today: capturedAt.slice(0, 10),
-  });
-  if (outcome.status !== "captured") {
-    throw new PanelCaptureError(
-      outcome.message,
-      outcome.status === "unsupported" ? "panel_not_supported" : "panel_empty",
-      outcome.status === "unsupported" ? 400 : 422,
-    );
-  }
+  };
+}
 
-  const { type, ...kept } = outcome.capture;
+function capturedIdentity(ran: RanPanel, panelType: AnalyticsCapturePanelType) {
+  const { dashboard, panel, filters } = ran;
   const source = captureSource(panel);
   const { dashboardUrl, panelUrl } = panelLink(dashboard.id, panel.id, filters);
   const summary = filterSummary(dashboard.config, filters);
-  const capture = analyticsPanelCaptureSchema.parse({
+  return {
     dashboard: {
       id: dashboard.id,
       title: dashboard.title,
@@ -356,17 +400,101 @@ export async function captureDashboardPanel(
     panel: {
       id: panel.id,
       title: (panel.title || panel.id).slice(0, 300),
-      type,
+      type: panelType,
       ...(source ? { source } : {}),
       fingerprint: panelFingerprint(panel, dashboard.config),
       url: panelUrl,
     },
     filters,
     ...(summary ? { filterSummary: summary } : {}),
-    ...kept,
-    capturedAt,
+  };
+}
+
+function columnLabels(
+  config: SqlPanelConfig | undefined,
+  columns: readonly string[],
+): Record<string, string> {
+  const named: Record<string, string> = {
+    ...config?.seriesLabels,
+    ...config?.valueLabels,
+  };
+  for (const column of config?.columns ?? []) {
+    if (column.key && column.label) named[column.key] = column.label;
+  }
+  const labels: Record<string, string> = {};
+  for (const column of columns) {
+    const label = named[column]?.trim();
+    if (label && label !== column) {
+      labels[column] = label.slice(0, CAPTURE_LABEL_CHARS);
+    }
+  }
+  return labels;
+}
+
+export async function readDashboardPanelRows(
+  request: AnalyticsPanelRowsRequest,
+  ctx: PanelRunCtx & {
+    maxChars: number;
+    now?: number;
+  },
+): Promise<AnalyticsPanelRows> {
+  const parsed = analyticsPanelRowsRequestSchema.parse(request);
+  const ran = await runPanelAsCaller(parsed, ctx);
+  const type = captureType(ran.panel.chartType);
+  if (!type) {
+    throw new PanelCaptureError(
+      `${ran.panel.chartType} panels have no rows to keep. Line, area, bar, combo, pie, funnel, metric and table panels do.`,
+      "panel_not_supported",
+      400,
+    );
+  }
+  const queryColumns = Object.keys(ran.rows[0] ?? {}).filter(
+    (column) => column.length <= CAPTURE_LABEL_CHARS,
+  );
+  const columns = queryColumns.slice(0, ANALYTICS_PANEL_ROWS_MAX_COLUMNS);
+  const end = Math.min(ran.rows.length, parsed.offset + parsed.limit);
+  const rows = ran.rows
+    .slice(parsed.offset, end)
+    .map((row) => columns.map((column) => captureCell(row[column])));
+  const labels = columnLabels(ran.panel.config, columns);
+  const batch = analyticsPanelRowsSchema.parse({
+    ...capturedIdentity(ran, type),
+    columns,
+    ...(Object.keys(labels).length > 0 ? { labels } : {}),
+    rows,
+    offset: parsed.offset,
+    totalRows: ran.rows.length,
+    nextOffset: end < ran.rows.length ? end : null,
+    truncated: ran.truncated || columns.length < queryColumns.length,
+    capturedAt: new Date(ctx.now ?? Date.now()).toISOString(),
   });
-  return fitCaptureToChars(capture, ctx.maxChars);
+  return fitRowsToChars(batch, ctx.maxChars);
+}
+
+export function fitRowsToChars(
+  batch: AnalyticsPanelRows,
+  maxChars: number,
+): AnalyticsPanelRows {
+  const size = (value: AnalyticsPanelRows) =>
+    JSON.stringify(value, null, 2).length;
+  if (size(batch) <= maxChars) return batch;
+  for (
+    let keep = Math.floor(batch.rows.length * 0.8);
+    keep >= 1;
+    keep = Math.floor(keep * 0.8)
+  ) {
+    const fitted: AnalyticsPanelRows = {
+      ...batch,
+      rows: batch.rows.slice(0, keep),
+      nextOffset: batch.offset + keep,
+    };
+    if (size(fitted) <= maxChars) return fitted;
+  }
+  throw new PanelCaptureError(
+    "One row of this panel is too long to read.",
+    "panel_too_large",
+    413,
+  );
 }
 
 const CAPTURE_LABEL_CHARS = 200;

@@ -341,6 +341,60 @@ export const analyticsPanelStatusSchema = z.object({
 });
 export type AnalyticsPanelStatus = z.infer<typeof analyticsPanelStatusSchema>;
 
+/** The most rows one read of a panel's rows returns; read on from `nextOffset`. */
+export const ANALYTICS_PANEL_ROWS_MAX_PAGE = 1000;
+/** The most columns a read of a panel's rows keeps, in the query's order. */
+export const ANALYTICS_PANEL_ROWS_MAX_COLUMNS = 50;
+/** How far into a panel's rows a read may start. */
+export const ANALYTICS_PANEL_ROWS_MAX_OFFSET = 100_000;
+
+export const analyticsPanelRowsRequestSchema =
+  analyticsPanelCaptureRequestSchema.extend({
+    offset: z
+      .number()
+      .int()
+      .min(0)
+      .max(ANALYTICS_PANEL_ROWS_MAX_OFFSET)
+      .default(0)
+      .describe("The first row to return: 0, then the last read's nextOffset."),
+    limit: z
+      .number()
+      .int()
+      .min(1)
+      .max(ANALYTICS_PANEL_ROWS_MAX_PAGE)
+      .default(500)
+      .describe("The most rows to return in this read."),
+  });
+export type AnalyticsPanelRowsRequest = z.input<
+  typeof analyticsPanelRowsRequestSchema
+>;
+
+/**
+ * A batch of every row a panel's query returns, not only the ones its chart
+ * draws, for another app to keep as records, such as a Content collection.
+ * Each batch runs the panel as the reader, so repeated batches are served
+ * from Analytics' saved result rather than starting new queries.
+ */
+export const analyticsPanelRowsSchema = z.object({
+  dashboard: analyticsPanelCaptureSchema.shape.dashboard,
+  panel: analyticsPanelCaptureSchema.shape.panel,
+  filters: filtersSchema,
+  filterSummary: z.string().max(500).optional(),
+  columns: z.array(columnKeySchema).max(ANALYTICS_PANEL_ROWS_MAX_COLUMNS),
+  labels: labelsSchema.optional(),
+  rows: z
+    .array(
+      z.array(analyticsCaptureCellSchema).max(ANALYTICS_PANEL_ROWS_MAX_COLUMNS),
+    )
+    .max(ANALYTICS_PANEL_ROWS_MAX_PAGE),
+  offset: z.number().int().min(0),
+  totalRows: z.number().int().min(0),
+  nextOffset: z.number().int().min(1).nullable(),
+  truncated: z.boolean(),
+  capturedAt: z.string().datetime(),
+});
+export type AnalyticsPanelRows = z.infer<typeof analyticsPanelRowsSchema>;
+
 const FILTER_PARAM_PREFIX = "f_";
 
 /**

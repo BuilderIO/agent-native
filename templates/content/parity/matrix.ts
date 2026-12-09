@@ -1524,6 +1524,7 @@ export const parityMatrix: ParityRow[] = [
     uiEntrypoints: [
       "app/components/editor/DocumentDatabase.tsx",
       "app/components/editor/DocumentProperties.tsx",
+      "app/components/editor/database/AnalyticsSourcePanels.tsx",
       "app/components/editor/database/DatabaseView.tsx",
       "app/components/editor/database/GitHubLinkDialog.tsx",
       "app/components/editor/database/GitHubSourcePanel.tsx",
@@ -1562,6 +1563,7 @@ export const parityMatrix: ParityRow[] = [
     testCoverage: "covered",
     followUpPR: null,
     coverageRefs: [
+      "actions/_analytics-panel-source-adapter.test.ts",
       "actions/bind-content-database-source-field.db.test.ts",
       "actions/content-database-source-actions.test.ts",
       "actions/github-pull-requests-source.db.test.ts",
