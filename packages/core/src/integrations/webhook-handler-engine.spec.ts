@@ -539,6 +539,43 @@ describe("integration webhook handler engine resolution", () => {
     },
   );
 
+  for (const { principalType, sharedAccount } of [
+    { principalType: "service" as const, sharedAccount: true },
+    { principalType: "user" as const, sharedAccount: false },
+  ]) {
+    it(`tells a ${principalType} run what it can reach`, async () => {
+      runAgentLoopMock.mockImplementationOnce(async ({ send }) => {
+        send({ type: "text", text: "done" });
+        return {
+          inputTokens: 1,
+          outputTokens: 1,
+          cacheReadTokens: 0,
+          cacheWriteTokens: 0,
+          model: "test-model",
+        };
+      });
+
+      await processIntegrationTask(pendingTask(), {
+        adapter: createAdapter(),
+        systemPrompt: "system",
+        actions: {},
+        apiKey: "test-key",
+        ownerEmail: "dispatch+qa@integration.local",
+        orgId: "org-qa",
+        principalType,
+      });
+
+      const systemPrompt = String(
+        runAgentLoopMock.mock.calls[0]?.[0]?.systemPrompt,
+      );
+      expect(systemPrompt).toContain("## What you can reach");
+      expect(systemPrompt).toContain("name the repositories you searched");
+      expect(systemPrompt.includes("shared integration account")).toBe(
+        sharedAccount,
+      );
+    });
+  }
+
   it(
     "records and settles usage carried by an incomplete agent run error",
     { timeout: 15_000 },
