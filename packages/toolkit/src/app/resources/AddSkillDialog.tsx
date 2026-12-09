@@ -38,6 +38,7 @@ import { requestSkillFromAgent } from "./ResourcesPanel.js";
 import {
   classifySkillText,
   formatSkillImportBytes,
+  keptSkillPick,
   pastedSkillName,
   pickedFromDrop,
   pickedFromInput,
@@ -101,7 +102,8 @@ function droppedText(transfer: DataTransfer): string {
 
 const SKIPPED_NAMES_SHOWN = 5;
 
-type AddSkillStepsProps = {
+type AddSkillDialogProps = {
+  open: boolean;
   onOpenChange: (open: boolean) => void;
   scope: "personal" | "shared";
   canAddForEveryone: boolean;
@@ -109,34 +111,38 @@ type AddSkillStepsProps = {
   onDescribe?: ((message: AgentChatMessage) => Promise<void>) | undefined;
 };
 
-export function AddSkillDialog({
-  open,
-  ...steps
-}: AddSkillStepsProps & { open: boolean }) {
+type AddSkillStepsProps = AddSkillDialogProps & {
+  importer: ReturnType<typeof useSkillImport>;
+};
+
+export function AddSkillDialog(props: AddSkillDialogProps) {
+  const importer = useSkillImport();
   return (
-    <Dialog open={open} onOpenChange={steps.onOpenChange}>
+    <Dialog open={props.open} onOpenChange={props.onOpenChange}>
       <DialogContent
         className="sm:max-w-xl [&>*]:min-w-0"
         data-add-skill-dialog
       >
-        <AddSkillSteps {...steps} />
+        <AddSkillSteps {...props} importer={importer} />
       </DialogContent>
     </Dialog>
   );
 }
 
 function AddSkillSteps({
+  open,
   onOpenChange,
   scope,
   canAddForEveryone,
   onAdded,
   onDescribe,
+  importer,
 }: AddSkillStepsProps) {
   const t = useT();
   const textId = useId();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const folderInputRef = useRef<HTMLInputElement>(null);
-  const { preview, add } = useSkillImport();
+  const { preview, add } = importer;
   const [text, setText] = useState("");
   const [source, setSource] = useState<{
     source: SkillImportSource;
@@ -155,7 +161,7 @@ function AddSkillSteps({
     () => () => {
       generation.current += 1;
     },
-    [],
+    [open],
   );
 
   const kind = classifySkillText(text);
@@ -165,6 +171,7 @@ function AddSkillSteps({
   const showPreview = async (
     next: SkillImportSource,
     label: string,
+    keep?: { found: SkillImportPreview; picked: ReadonlySet<string> },
   ): Promise<boolean> => {
     const run = generation.current;
     setError(null);
@@ -174,7 +181,11 @@ function AddSkillSteps({
       if (generation.current !== run) return false;
       setSource({ source: next, label });
       setFound(result);
-      setPicked(startingSkillPick(result.skills));
+      setPicked(
+        keep
+          ? keptSkillPick(keep.found.skills, keep.picked, result.skills)
+          : startingSkillPick(result.skills),
+      );
       return true;
     } catch (failure) {
       if (generation.current !== run) return false;
@@ -242,12 +253,13 @@ function AddSkillSteps({
         t("agentChat.settingsResources.skills.import.pastedText"),
       );
     } else if (kind === "description") {
+      const run = generation.current;
       setDescribing(true);
       try {
         await requestSkillFromAgent(trimmed, scope, onDescribe);
-        onOpenChange(false);
+        if (generation.current === run) onOpenChange(false);
       } catch (failure) {
-        setError(errorText(failure));
+        if (generation.current === run) setError(errorText(failure));
       } finally {
         setDescribing(false);
       }
@@ -282,10 +294,14 @@ function AddSkillSteps({
     } catch (failure) {
       if (generation.current !== run) return;
       if (changedSincePreview(failure)) {
-        const refreshed = await showPreview(source.source, source.label);
+        const refreshed = await showPreview(source.source, source.label, {
+          found,
+          picked,
+        });
         if (!refreshed || generation.current !== run) return;
       }
       setError(errorText(failure));
+      setGithubApp(githubConnectApp(failure));
     }
   };
 
@@ -328,7 +344,7 @@ function AddSkillSteps({
           picked={picked}
           onPickedChange={setPicked}
           error={errorAlert}
-          adding={add.isPending}
+          adding={add.isPending || preview.isPending}
           scope={scope}
           canAddForEveryone={canAddForEveryone}
           onBack={() => {

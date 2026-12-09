@@ -21,6 +21,21 @@ export function startingSkillPick(
   );
 }
 
+type PickableSkill = { slug: string; folder: string };
+
+export function keptSkillPick(
+  before: ReadonlyArray<PickableSkill>,
+  picked: ReadonlySet<string>,
+  after: ReadonlyArray<PickableSkill>,
+): Set<string> {
+  const folders = new Set(
+    before.filter((skill) => picked.has(skill.slug)).map((s) => s.folder),
+  );
+  return new Set(
+    after.filter((skill) => folders.has(skill.folder)).map((s) => s.slug),
+  );
+}
+
 export type SkillTextKind = "empty" | "github" | "skill" | "description";
 
 const GITHUB_LINK =

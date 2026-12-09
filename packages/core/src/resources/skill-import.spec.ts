@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
+import { parse as parseYaml } from "yaml";
 
+import { parseFrontmatter } from "./metadata.js";
 import {
   bundleSkillImport,
   flagSkillFile,
   normalizeSkillImportPath,
   SkillImportLimitError,
+  skillImportAddLimitError,
   skillImportSlug,
   type SkillImportFile,
 } from "./skill-import.js";
@@ -165,9 +168,76 @@ describe("bundleSkillImport", () => {
     );
     const main = must(skill.files[0]);
     expect(main.content).toBe(
-      `---\nname: desk-check\ndescription: When I ask for a desk check, list what is open.\n---\n\n${pasted}`,
+      `---\nname: 'desk-check'\ndescription: 'When I ask for a desk check, list what is open.'\n---\n\n${pasted}`,
     );
     expect(main.size).toBe(new TextEncoder().encode(main.content).byteLength);
+  });
+
+  it.each([
+    '"Draft" prepares the weekly notes.',
+    "- Check the list: every item.",
+    "Use #tags and {braces} [here].",
+    "Don't say it's done.",
+    `Don't call it "done" \\ yet.`,
+    "Tab\there, then a bell\u0007.",
+  ])("writes frontmatter that reads back as written: %s", (paragraph) => {
+    const skill = must(
+      bundleSkillImport([file("SKILL.md", `${paragraph}\n\nMore.\n`)], {
+        fallbackName: "Odd one",
+      }).skills[0],
+    );
+    const content = must(skill.files[0]).content;
+    const yaml = must(/^---\n([\s\S]*?)\n---\n/.exec(content)?.[1]);
+    expect(parseYaml(yaml)).toEqual({
+      name: "odd-one",
+      description: skill.description,
+    });
+    expect(
+      must(parseFrontmatter(content)).fields.find(
+        (field) => field.key === "description",
+      )?.value,
+    ).toBe(skill.description);
+    expect(skill.description).not.toMatch(/\p{Cc}/u);
+  });
+
+  it("cuts a long first paragraph at whole characters", () => {
+    const skill = must(
+      bundleSkillImport([file("SKILL.md", "🙂".repeat(2_000))], {
+        fallbackName: "Smiles",
+      }).skills[0],
+    );
+    expect(Array.from(skill.description)).toHaveLength(1_024);
+    expect(skill.description).toBe("🙂".repeat(1_024));
+  });
+
+  it("finds no skill in a repository with only a README when it needs SKILL.md", () => {
+    const files = [file("repo-main/README.md", "# Repo\n\nAbout it.")];
+    expect(bundleSkillImport(files).skills).toHaveLength(1);
+    const result = bundleSkillImport(files, { requireSkillFile: true });
+    expect(result.skills).toEqual([]);
+    expect(result.skipped).toContainEqual({
+      path: "repo-main/README.md",
+      reason: "outside-skill",
+    });
+  });
+
+  it("keeps only the linked skill when a skill holds another one", () => {
+    const result = bundleSkillImport(
+      [
+        file("parent/SKILL.md", skillMd("parent")),
+        file("parent/notes.md", "parent notes"),
+        file("parent/child/SKILL.md", skillMd("child")),
+        file("parent/child/more.md", "child notes"),
+      ],
+      { onlyRoot: "parent" },
+    );
+    expect(
+      result.skills.map((s) => [s.slug, s.files.map((f) => f.path)]),
+    ).toEqual([["parent", ["SKILL.md", "notes.md"]]]);
+    expect(result.skipped).toContainEqual({
+      path: "parent/child/more.md",
+      reason: "outside-skill",
+    });
   });
 
   it("leaves a skill's own frontmatter as written", () => {
@@ -259,6 +329,24 @@ describe("bundleSkillImport", () => {
       ),
     ).toThrow(/Too many skills: 2/);
   });
+
+  it("refuses to add a file bigger than one import takes", () => {
+    const listed = bundleSkillImport(
+      [file("a/SKILL.md", skillMd("a")), file("a/big.md", "x".repeat(2_000))],
+      { limits: { maxFileBytes: 5_000 } },
+    );
+    expect(
+      skillImportAddLimitError(listed.skills, {
+        maxSkills: 10,
+        maxFiles: 10,
+        maxFileBytes: 1_000,
+        maxTotalBytes: 10_000,
+      }),
+    ).toMatchObject({
+      limit: "maxFileBytes",
+      message: expect.stringContaining("big.md is 2 KB"),
+    });
+  });
 });
 
 describe("flagSkillFile", () => {
@@ -337,6 +425,13 @@ describe("flagSkillFile", () => {
         "import socket\ns = socket.socket()\n",
       )[0]?.line,
     ).toBe(2);
+    expect(
+      flagSkillFile("scripts/get.js", "https.get(url, done);\n")[0]?.kind,
+    ).toBe("network-script");
+    expect(
+      flagSkillFile("scripts/edit.py", "requests.patch(url, json=body)\n")[0]
+        ?.kind,
+    ).toBe("network-script");
   });
 
   it("flags a fetch call but not words that contain fetch", () => {

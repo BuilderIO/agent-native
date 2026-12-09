@@ -1,6 +1,6 @@
 import { parseSkillFrontmatter } from "../server/agent-chat/skill-frontmatter.js";
 import { assertNoInlineImageBytes } from "../shared/inline-bytes.js";
-import { parseFrontmatter, serializeFrontmatter } from "./metadata.js";
+import { parseFrontmatter } from "./metadata.js";
 
 export interface SkillImportFile {
   path: string;
@@ -127,6 +127,15 @@ export function skillImportAddLimitError(
   if (files.length > limits.maxFiles) {
     return new SkillImportLimitError("maxFiles", limits.maxFiles, files.length);
   }
+  const oversized = files.find((file) => file.size > limits.maxFileBytes);
+  if (oversized) {
+    return new SkillImportLimitError(
+      "maxFileBytes",
+      limits.maxFileBytes,
+      oversized.size,
+      oversized.path,
+    );
+  }
   const bytes = files.reduce((total, file) => total + file.size, 0);
   if (bytes > limits.maxTotalBytes) {
     return new SkillImportLimitError(
@@ -176,8 +185,20 @@ function firstParagraph(markdown: string): string | undefined {
     }
     block.push(line);
   }
-  const text = block.join(" ").replace(/\s+/g, " ").trim();
-  return text ? text.slice(0, DESCRIPTION_LIMIT) : undefined;
+  const text = block
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .replace(/\p{Cc}/gu, "")
+    .trim();
+  return text
+    ? Array.from(text).slice(0, DESCRIPTION_LIMIT).join("")
+    : undefined;
+}
+
+function yamlQuoted(value: string): string {
+  if (!value.includes("'")) return `'${value}'`;
+  if (!/["\\]/.test(value)) return `"${value}"`;
+  return `|-\n  ${value}`;
 }
 
 export function isIgnoredSkillImportPath(path: string): boolean {
@@ -246,7 +267,7 @@ const INSTRUCTION_OVERRIDES = [
 const SCRIPT_EXTENSIONS = /\.(sh|bash|zsh|py|js|mjs|cjs|ts|rb|ps1|pl|php)$/i;
 
 const NETWORK_CALLS =
-  /\b(?:curl|wget|nc|ncat|Invoke-WebRequest|Invoke-RestMethod|urllib\.request|urllib2|urlopen|requests\.(?:get|post|put|delete|request)|http\.client|httpx|aiohttp|axios|XMLHttpRequest|socket\.create_connection|net\.connect|https?\.request)\b|\bsocket\.socket\((?!\s*(?:socket\.)?AF_UNIX)|(?<!\b(?:def|function)\s+)\bfetch\s*\(/;
+  /\b(?:curl|wget|nc|ncat|Invoke-WebRequest|Invoke-RestMethod|urllib\.request|urllib2|urlopen|requests\.(?:get|post|put|patch|delete|head|request)|http\.client|httpx|aiohttp|axios|XMLHttpRequest|socket\.create_connection|net\.connect|https?\.(?:request|get))\b|\bsocket\.socket\((?!\s*(?:socket\.)?AF_UNIX)|(?<!\b(?:def|function)\s+)\bfetch\s*\(/;
 
 function lineOf(text: string, index: number): number {
   let line = 1;
@@ -332,10 +353,10 @@ function checkLimits(files: SkillImportFile[], limits: SkillImportLimits) {
   }
 }
 
-function skillRoots(paths: string[]): string[] {
+function skillRoots(paths: string[], requireSkillFile: boolean): string[] {
   const roots = new Set<string>();
   for (const path of paths) if (isSkillFile(path)) roots.add(dirname(path));
-  if (roots.size > 0) return [...roots];
+  if (roots.size > 0 || requireSkillFile) return [...roots];
   const markdown = paths.filter((path) => MARKDOWN.test(path));
   return markdown.length === 1 ? markdown.map(dirname) : [];
 }
@@ -363,7 +384,12 @@ function skillFileFor(files: DecodedFile[]): DecodedFile | undefined {
 
 export function bundleSkillImport(
   input: SkillImportFile[],
-  options: { limits?: Partial<SkillImportLimits>; fallbackName?: string } = {},
+  options: {
+    limits?: Partial<SkillImportLimits>;
+    fallbackName?: string;
+    requireSkillFile?: boolean;
+    onlyRoot?: string;
+  } = {},
 ): SkillImportResult {
   const limits = { ...DEFAULT_SKILL_IMPORT_LIMITS, ...options.limits };
   const skipped: SkillImportSkippedFile[] = [];
@@ -390,7 +416,13 @@ export function bundleSkillImport(
     decoded.push({ path: file.path, content, size: file.bytes.byteLength });
   }
 
-  const roots = skillRoots(decoded.map((file) => file.path));
+  const found = skillRoots(
+    decoded.map((file) => file.path),
+    options.requireSkillFile === true,
+  );
+  const { onlyRoot } = options;
+  const roots =
+    onlyRoot !== undefined && found.includes(onlyRoot) ? [onlyRoot] : found;
   if (roots.length > limits.maxSkills) {
     throw new SkillImportLimitError(
       "maxSkills",
@@ -402,8 +434,8 @@ export function bundleSkillImport(
     roots.map((root) => [root, []]),
   );
   for (const file of decoded) {
-    const root = rootFor(file.path, roots);
-    if (root === null) {
+    const root = rootFor(file.path, found);
+    if (root === null || !roots.includes(root)) {
       skipped.push({ path: file.path, reason: "outside-skill" });
       continue;
     }
@@ -445,10 +477,7 @@ export function bundleSkillImport(
       ? undefined
       : firstParagraph(main.content);
     const mainContent = summary
-      ? `${serializeFrontmatter([
-          { key: "name", value: slug },
-          { key: "description", value: summary },
-        ])}\n${main.content}`
+      ? `---\nname: ${yamlQuoted(slug)}\ndescription: ${yamlQuoted(summary)}\n---\n\n${main.content}`
       : main.content;
     const bundleFiles: SkillImportBundleFile[] = [
       {

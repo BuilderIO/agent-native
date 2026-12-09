@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { AgentConnectionRequiredError } from "../action.js";
 import {
   fetchGitHubSkillFiles,
+  githubLinkedSkillRoot,
   githubRefCandidates,
   githubSkillFolder,
   parseGitHubSkillLink,
@@ -218,6 +219,44 @@ function fakeRuntime(files: Record<string, string>) {
           content: files[args.path],
           contentBase64: Buffer.from(files[args.path] ?? "").toString("base64"),
         }) as never,
+    ),
+  };
+}
+
+function walkingRuntime(files: Record<string, string>) {
+  const base = fakeRuntime(files);
+  return {
+    ...base,
+    listGitHubRepositoryFiles: vi.fn(
+      async (args: { path?: string; recursive?: boolean }) => {
+        const folder = args.path ?? "";
+        if (args.recursive !== false) {
+          return {
+            path: folder,
+            entries: [],
+            totalCount: 0,
+            truncated: true,
+          } as never;
+        }
+        const prefix = folder ? `${folder}/` : "";
+        const children = new Map<string, "file" | "dir">();
+        for (const path of Object.keys(files)) {
+          if (!path.startsWith(prefix)) continue;
+          const [head, ...rest] = path.slice(prefix.length).split("/");
+          children.set(`${prefix}${head}`, rest.length > 0 ? "dir" : "file");
+        }
+        const entries = [...children].map(([path, type]) => ({
+          path,
+          type,
+          size: type === "file" ? (files[path]?.length ?? 0) : null,
+        }));
+        return {
+          path: folder,
+          entries,
+          totalCount: entries.length,
+          truncated: false,
+        } as never;
+      },
     ),
   };
 }
@@ -437,7 +476,7 @@ describe("fetchGitHubSkillFiles", () => {
     });
   });
 
-  it("stops reading an archive past the size cap", async () => {
+  it("says a repository is too big to download whole, past the archive cap", async () => {
     const fetchImpl = vi.fn(
       async () =>
         new Response(new Uint8Array(2_000), {
@@ -452,6 +491,119 @@ describe("fetchGitHubSkillFiles", () => {
         fetchImpl: fetchImpl as never,
         limits: { maxTotalBytes: 100 },
       }),
-    ).rejects.toMatchObject({ limit: "maxTotalBytes" });
+    ).rejects.toMatchObject({
+      reason: "too-large",
+      message: expect.stringContaining("acme/huge is too big to download"),
+    });
+  });
+
+  it("skips ignored folders before counting a listing's files", async () => {
+    const runtime = fakeRuntime({
+      "skills/pdf/SKILL.md": "# pdf",
+      "skills/pdf/node_modules/a/index.js": "a",
+      "skills/pdf/node_modules/b/index.js": "b",
+      "skills/pdf/node_modules/c/index.js": "c",
+    });
+    const link = must(
+      parseGitHubSkillLink(
+        "https://github.com/acme/skills/tree/main/skills/pdf",
+      ),
+    );
+    const result = await fetchGitHubSkillFiles(link, {
+      runtime,
+      limits: { maxFiles: 2 },
+    });
+    expect(paths(result.files)).toEqual(["pdf/SKILL.md"]);
+    expect(runtime.readGitHubRepositoryFile).toHaveBeenCalledTimes(1);
+  });
+
+  it("walks a folder one level at a time when the whole listing comes back cut off", async () => {
+    const runtime = walkingRuntime({
+      "skills/pdf/SKILL.md": "# pdf",
+      "skills/pdf/ref/a.md": "a",
+      "skills/pdf/node_modules/x/index.js": "x",
+    });
+    const link = must(
+      parseGitHubSkillLink(
+        "https://github.com/acme/skills/tree/main/skills/pdf",
+      ),
+    );
+    const result = await fetchGitHubSkillFiles(link, { runtime });
+    expect(result.via).toBe("connection");
+    expect(paths(result.files)).toEqual(["pdf/SKILL.md", "pdf/ref/a.md"]);
+    const listed = runtime.listGitHubRepositoryFiles.mock.calls.map(
+      ([args]) => args.path,
+    );
+    expect(listed).toEqual(["skills/pdf", "skills/pdf", "skills/pdf/ref"]);
+  });
+
+  it("reads a whole repository from the archive when the connection's listing comes back cut off", async () => {
+    const runtime = walkingRuntime({ "skills/pdf/SKILL.md": "# pdf" });
+    const archive = await zipOf({ "skills-main/skills/pdf/SKILL.md": "# pdf" });
+    const fetchImpl = vi.fn(async () => new Response(archive, { status: 200 }));
+    const link = must(parseGitHubSkillLink("https://github.com/acme/skills"));
+    const result = await fetchGitHubSkillFiles(link, {
+      runtime,
+      fetchImpl: fetchImpl as never,
+    });
+    expect(result.via).toBe("public");
+    expect(paths(result.files)).toEqual(["skills/pdf/SKILL.md"]);
+  });
+
+  it("asks for a folder link when a repository is too big to read whole", async () => {
+    const runtime = walkingRuntime({ "skills/pdf/SKILL.md": "# pdf" });
+    const fetchImpl = vi.fn(
+      async () =>
+        new Response(new Uint8Array(2_000), {
+          status: 200,
+          headers: { "content-length": "2000" },
+        }),
+    );
+    const link = must(parseGitHubSkillLink("https://github.com/acme/skills"));
+    await expect(
+      fetchGitHubSkillFiles(link, {
+        runtime,
+        fetchImpl: fetchImpl as never,
+        limits: { maxTotalBytes: 100 },
+      }),
+    ).rejects.toMatchObject({
+      reason: "too-large",
+      githubConnection: undefined,
+      message: expect.stringContaining("Link to the skill's folder"),
+    });
+  });
+
+  it("refuses a file GitHub sends back empty", async () => {
+    const runtime = {
+      ...fakeRuntime({ "skills/pdf/SKILL.md": "# pdf" }),
+      readGitHubRepositoryFile: vi.fn(
+        async () => ({ content: "", contentBase64: "" }) as never,
+      ),
+    };
+    const link = must(
+      parseGitHubSkillLink(
+        "https://github.com/acme/skills/tree/main/skills/pdf",
+      ),
+    );
+    await expect(fetchGitHubSkillFiles(link, { runtime })).rejects.toThrow(
+      /sent back nothing for skills\/pdf\/SKILL\.md/,
+    );
+  });
+});
+
+describe("githubLinkedSkillRoot", () => {
+  it("names the folder of a linked SKILL.md, and nothing for other links", () => {
+    const root = (url: string) =>
+      githubLinkedSkillRoot(must(parseGitHubSkillLink(url)));
+    expect(
+      root("https://github.com/acme/skills/blob/main/skills/pdf/SKILL.md"),
+    ).toBe("pdf");
+    expect(root("https://github.com/acme/skills/blob/main/SKILL.md")).toBe("");
+    expect(
+      root("https://github.com/acme/skills/tree/main/skills/pdf"),
+    ).toBeUndefined();
+    expect(
+      root("https://github.com/acme/skills/blob/main/notes/review.md"),
+    ).toBeUndefined();
   });
 });

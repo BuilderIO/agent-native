@@ -39,6 +39,7 @@ export class SkillImportSourceError extends Error {
     | "not-a-zip"
     | "not-found"
     | "empty-path"
+    | "too-large"
     | "unsupported-link";
   readonly githubConnection: GitHubConnectionNeed | undefined;
 
@@ -185,6 +186,14 @@ export function githubSkillFolder(link: GitHubSkillLink): string {
   return /(^|\/)skill\.md$/i.test(link.path) ? dirname(link.path) : link.path;
 }
 
+export function githubLinkedSkillRoot(
+  link: GitHubSkillLink,
+): string | undefined {
+  if (!link.isFile || !/(^|\/)skill\.md$/i.test(link.path)) return undefined;
+  const folder = githubSkillFolder(link);
+  return folder.slice(folder.lastIndexOf("/") + 1);
+}
+
 function relativeImportPath(
   base: string,
   path: string,
@@ -244,6 +253,80 @@ type GitHubReader = Pick<
   "listGitHubRepositoryFiles" | "readGitHubRepositoryFile"
 >;
 
+type ListedFile = { path: string; size: number | null };
+
+class GitHubListingCut extends Error {}
+
+async function walkGitHubFolder(
+  link: GitHubSkillLink,
+  runtime: GitHubReader,
+  folder: string,
+  limits: SkillImportLimits,
+): Promise<ListedFile[]> {
+  const files: ListedFile[] = [];
+  const pending = [folder];
+  for (let next = pending.shift(); next !== undefined; next = pending.shift()) {
+    const listed = await runtime.listGitHubRepositoryFiles({
+      owner: link.owner,
+      repo: link.repo,
+      ...(link.ref ? { ref: link.ref } : {}),
+      path: next,
+      recursive: false,
+      includeDirectories: true,
+      maxFiles: limits.maxFiles + 1,
+      maxBytes: GITHUB_MAX_RESPONSE_BYTES,
+      timeoutMs: GITHUB_TIMEOUT_MS,
+    });
+    for (const entry of listed.entries) {
+      if (isIgnoredSkillImportPath(entry.path)) continue;
+      if (entry.type === "dir") pending.push(entry.path);
+      if (entry.type === "file") {
+        files.push({ path: entry.path, size: entry.size });
+      }
+    }
+    if (files.length > limits.maxFiles) {
+      throw new SkillImportLimitError(
+        "maxFiles",
+        limits.maxFiles,
+        files.length,
+      );
+    }
+  }
+  return files;
+}
+
+async function listGitHubFiles(
+  link: GitHubSkillLink,
+  runtime: GitHubReader,
+  folder: string,
+  limits: SkillImportLimits,
+): Promise<ListedFile[]> {
+  const listed = await runtime.listGitHubRepositoryFiles({
+    owner: link.owner,
+    repo: link.repo,
+    ...(link.ref ? { ref: link.ref } : {}),
+    ...(folder ? { path: folder } : {}),
+    recursive: true,
+    maxFiles: limits.maxFiles + 1,
+    maxBytes: GITHUB_MAX_RESPONSE_BYTES,
+    timeoutMs: GITHUB_TIMEOUT_MS,
+  });
+  const files = listed.entries
+    .filter(
+      (entry) => entry.type === "file" && !isIgnoredSkillImportPath(entry.path),
+    )
+    .map((entry) => ({ path: entry.path, size: entry.size }));
+  const complete = !listed.truncated && listed.entries.length > 0;
+  if (complete && files.length <= limits.maxFiles) return files;
+  if (folder) return walkGitHubFolder(link, runtime, folder, limits);
+  if (!complete && listed.entries.length === 0) throw new GitHubListingCut();
+  throw new SkillImportLimitError(
+    "maxFiles",
+    limits.maxFiles,
+    Math.max(listed.totalCount, files.length),
+  );
+}
+
 async function viaConnection(
   link: GitHubSkillLink,
   runtime: GitHubReader,
@@ -252,32 +335,9 @@ async function viaConnection(
   const folder = githubSkillFolder(link);
   const wantsFile = link.isFile && folder === link.path;
   const ref = link.ref ?? undefined;
-  const paths: Array<{ path: string; size: number | null }> = [];
-  if (wantsFile) {
-    paths.push({ path: link.path, size: null });
-  } else {
-    const listed = await runtime.listGitHubRepositoryFiles({
-      owner: link.owner,
-      repo: link.repo,
-      ...(ref ? { ref } : {}),
-      ...(folder ? { path: folder } : {}),
-      recursive: true,
-      maxFiles: limits.maxFiles + 1,
-      maxBytes: GITHUB_MAX_RESPONSE_BYTES,
-      timeoutMs: GITHUB_TIMEOUT_MS,
-    });
-    for (const entry of listed.entries) {
-      if (entry.type === "file")
-        paths.push({ path: entry.path, size: entry.size });
-    }
-    if (listed.truncated || paths.length > limits.maxFiles) {
-      throw new SkillImportLimitError(
-        "maxFiles",
-        limits.maxFiles,
-        Math.max(listed.totalCount, paths.length),
-      );
-    }
-  }
+  const paths: ListedFile[] = wantsFile
+    ? [{ path: link.path, size: null }]
+    : await listGitHubFiles(link, runtime, folder, limits);
   for (const entry of paths) {
     if (entry.size !== null && entry.size > limits.maxFileBytes) {
       throw new SkillImportLimitError(
@@ -288,7 +348,7 @@ async function viaConnection(
       );
     }
   }
-  const readOne = async (path: string): Promise<Uint8Array> => {
+  const readOne = async ({ path, size }: ListedFile): Promise<Uint8Array> => {
     const read = await runtime.readGitHubRepositoryFile({
       owner: link.owner,
       repo: link.repo,
@@ -300,6 +360,9 @@ async function viaConnection(
     const bytes = read.contentBase64
       ? new Uint8Array(Buffer.from(read.contentBase64, "base64"))
       : new TextEncoder().encode(read.content ?? "");
+    if (bytes.byteLength === 0 && size !== null && size > 0) {
+      throw new Error(`GitHub sent back nothing for ${path}. Try again.`);
+    }
     if (bytes.byteLength > limits.maxFileBytes) {
       throw new SkillImportLimitError(
         "maxFileBytes",
@@ -315,7 +378,10 @@ async function viaConnection(
   for (let start = 0; start < paths.length; start += GITHUB_READS_AT_ONCE) {
     const batch = paths.slice(start, start + GITHUB_READS_AT_ONCE);
     const read = await Promise.all(
-      batch.map(async ({ path }) => ({ path, bytes: await readOne(path) })),
+      batch.map(async (entry) => ({
+        path: entry.path,
+        bytes: await readOne(entry),
+      })),
     );
     for (const { path, bytes } of read) {
       total += bytes.byteLength;
@@ -337,13 +403,15 @@ async function viaConnection(
   return checkLinkedFiles(link, files);
 }
 
+class GitHubArchiveTooBig extends Error {}
+
 async function readCapped(
   response: Response,
   maxBytes: number,
 ): Promise<Uint8Array> {
   const declared = Number(response.headers.get("content-length"));
   if (Number.isFinite(declared) && declared > maxBytes) {
-    throw new SkillImportLimitError("maxTotalBytes", maxBytes, declared);
+    throw new GitHubArchiveTooBig();
   }
   if (!response.body) return new Uint8Array(await response.arrayBuffer());
   const reader = response.body.getReader();
@@ -355,7 +423,7 @@ async function readCapped(
     total += value.byteLength;
     if (total > maxBytes) {
       await reader.cancel();
-      throw new SkillImportLimitError("maxTotalBytes", maxBytes, total);
+      throw new GitHubArchiveTooBig();
     }
     chunks.push(value);
   }
@@ -472,6 +540,7 @@ async function fetchGitHubSkillFilesAt(
       ? link.path.split("/").pop() || link.repo
       : link.repo;
   let connectionNeed: GitHubConnectionNeed | undefined;
+  let listingCut = false;
   if (options.runtime) {
     try {
       return {
@@ -483,6 +552,8 @@ async function fetchGitHubSkillFilesAt(
     } catch (error) {
       if (isAgentConnectionRequiredError(error)) {
         connectionNeed = error.reason;
+      } else if (error instanceof GitHubListingCut) {
+        listingCut = true;
       } else if (!isGitHubAccessError(error)) {
         throw error;
       }
@@ -496,6 +567,19 @@ async function fetchGitHubSkillFilesAt(
       link,
     };
   } catch (error) {
+    if (error instanceof GitHubArchiveTooBig) {
+      const repo = `${link.owner}/${link.repo}`;
+      throw listingCut
+        ? new SkillImportSourceError(
+            "too-large",
+            `${repo} is too big to read whole. Link to the skill's folder instead.`,
+          )
+        : new SkillImportSourceError(
+            "too-large",
+            `${repo} is too big to download whole. Download just the skill's folder and add it here.`,
+            connectionNeed,
+          );
+    }
     if (
       connectionNeed &&
       error instanceof SkillImportSourceError &&

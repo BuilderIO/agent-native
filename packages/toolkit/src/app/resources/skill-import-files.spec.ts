@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import {
   bytesToBase64,
   classifySkillText,
+  keptSkillPick,
   pastedSkillName,
   pickedFromInput,
   SKILL_IMPORT_MAX_BYTES,
@@ -151,6 +152,23 @@ describe("startingSkillPick", () => {
 
   it("always ticks a skill that's the only one found", () => {
     expect([...startingSkillPick([skill("a", 400)])]).toEqual(["a"]);
+  });
+});
+
+describe("keptSkillPick", () => {
+  it("keeps the ticked folders after a refresh and leaves new skills unticked", () => {
+    const before = [
+      { slug: "alpha", folder: "skills/a" },
+      { slug: "beta", folder: "skills/b" },
+    ];
+    const after = [
+      { slug: "alpha", folder: "skills/a" },
+      { slug: "beta-renamed", folder: "skills/b" },
+      { slug: "gamma", folder: "skills/c" },
+    ];
+    expect([...keptSkillPick(before, new Set(["beta"]), after)]).toEqual([
+      "beta-renamed",
+    ]);
   });
 });
 

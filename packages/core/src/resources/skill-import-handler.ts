@@ -18,6 +18,7 @@ import { OptionalPeerDependencyError } from "../shared/optional-peer.js";
 import { assertCanEditShared, resolveOwner } from "./handlers.js";
 import {
   fetchGitHubSkillFiles,
+  githubLinkedSkillRoot,
   parseGitHubSkillLink,
   readSkillZip,
   SkillImportSourceError,
@@ -151,10 +152,13 @@ export async function readSkillImportSource(
         limits: SKILL_IMPORT_LISTING_LIMITS,
         ...(options.github ?? { runtime: githubRuntime() }),
       });
+      const onlyRoot = githubLinkedSkillRoot(fetched.link);
       return {
         result: bundleSkillImport(fetched.files, {
           fallbackName: fetched.fallbackName,
           limits: SKILL_IMPORT_LISTING_LIMITS,
+          requireSkillFile: !fetched.link.isFile && fetched.link.path === "",
+          ...(onlyRoot === undefined ? {} : { onlyRoot }),
         }),
         via: fetched.via,
         github: fetched.link,
@@ -349,6 +353,19 @@ function sendMissingZipReader(
       };
 }
 
+function importErrorStatus(reason: SkillImportSourceError["reason"]): number {
+  switch (reason) {
+    case "not-found":
+    case "empty-path":
+      return 404;
+    case "too-large":
+      return 413;
+    case "not-a-zip":
+    case "unsupported-link":
+      return 400;
+  }
+}
+
 function sendImportError(
   event: H3Event,
   error: unknown,
@@ -363,10 +380,7 @@ function sendImportError(
     return { error: error.message, limit: error.limit };
   }
   if (error instanceof SkillImportSourceError) {
-    setResponseStatus(
-      event,
-      error.reason === "not-found" || error.reason === "empty-path" ? 404 : 400,
-    );
+    setResponseStatus(event, importErrorStatus(error.reason));
     const offer = canConnect ? error.githubConnection : undefined;
     return {
       error:

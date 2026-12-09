@@ -176,7 +176,7 @@ Don't create a skill when:
 
 Before anything is added, the box shows each skill it found with its files, and flags lines worth reading: hidden characters, text telling the agent to ignore its instructions, and scripts that reach the internet. Flags warn and never block. They stay on the skill in Settings, so admins can see them later. Then choose **Add for me**, or **Add for everyone** if you're an organization admin.
 
-Each skill keeps every file it came with under `skills/<name>/`, so the agent can read the files its `SKILL.md` points to. One import takes at most 300 files and 10 MB.
+Each skill keeps every text file it came with under `skills/<name>/`, so the agent can read the files its `SKILL.md` points to. Images, fonts and other binary files are skipped, and the box lists them. One import takes at most 300 files and 10 MB.
 
 ## Skill format {#skill-format}
 
