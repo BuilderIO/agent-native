@@ -18,7 +18,7 @@ const STYLE_KIND_RULES: Array<[RegExp, SingleStyleKind]> = [
   [/^((min-|max-)?(width|height)|aspect-ratio|scale)$/, "size"],
   [/^(background.*|color|fill|stroke.*|border(-[a-z]+)*-color)$/, "fill"],
   [
-    /^(font.*|line-height|letter-spacing|text-.*|white-space|word-.*)$/,
+    /^(font.*|line-height|letter-spacing|text-.*|white-space|word-.*|overflow-wrap)$/,
     "typography",
   ],
   [/^(padding.*|margin.*|gap|row-gap|column-gap)$/, "spacing"],

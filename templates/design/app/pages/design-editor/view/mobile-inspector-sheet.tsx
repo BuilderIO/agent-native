@@ -5,7 +5,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@agent-native/toolkit/ui/base-ui/drawer";
-import { IconAdjustmentsHorizontal } from "@tabler/icons-react";
+import { MixerHorizontalIcon } from "@radix-ui/react-icons";
 import type { ReactNode } from "react";
 
 import { EditPanel } from "@/components/design/EditPanel";
@@ -62,7 +62,7 @@ export function renderMobileInspectorSheet({
               />
             }
           >
-            <IconAdjustmentsHorizontal />
+            <MixerHorizontalIcon />
           </DrawerTrigger>
           <DrawerPopup
             aria-describedby={undefined}

@@ -10,29 +10,28 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/toolbar";
 import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import {
+  ArrowRightIcon,
+  ChatBubbleIcon,
+  CircleIcon,
+  CursorArrowIcon,
+  FrameIcon,
+  HandIcon,
+  ImageIcon,
   MagnifyingGlassIcon,
   Pencil1Icon,
   Pencil2Icon,
   PlayIcon,
+  SizeIcon,
+  SlashIcon,
+  SquareIcon,
+  StarIcon,
   TextIcon,
 } from "@radix-ui/react-icons";
 import {
-  IconArrowRight,
-  IconClick,
   IconDevices,
-  IconFrame,
-  IconHandStop,
   IconHexagon,
-  IconLine,
-  IconMessage,
-  IconOval,
-  IconPhoto,
-  IconPointer,
-  IconScale,
   IconScan,
-  IconSquare,
   IconSparkles,
-  IconStar,
 } from "@tabler/icons-react";
 import {
   useCallback,
@@ -544,11 +543,11 @@ export function DesignBottomToolbar({
       groupLabel,
       icon:
         armed.tool === "hand" ? (
-          <IconHandStop />
+          <HandIcon />
         ) : armed.tool === "scale" ? (
-          <IconScale />
+          <SizeIcon />
         ) : (
-          <IconPointer />
+          <CursorArrowIcon />
         ),
       primaryShortcut: armed.shortcut,
       description: t(`designEditor.toolHelp.${armed.tool}`),
@@ -562,7 +561,7 @@ export function DesignBottomToolbar({
         {
           key: "move",
           label: t("designEditor.tools.move"),
-          icon: <IconPointer />,
+          icon: <CursorArrowIcon />,
           shortcut: moveShortcut("move"),
           active: activeTool === "move" && mode === "edit",
           onSelect: onMove,
@@ -570,7 +569,7 @@ export function DesignBottomToolbar({
         {
           key: "hand",
           label: t("designEditor.tools.hand"),
-          icon: <IconHandStop />,
+          icon: <HandIcon />,
           shortcut: moveShortcut("hand"),
           active: activeTool === "hand",
           onSelect: onHand,
@@ -578,7 +577,7 @@ export function DesignBottomToolbar({
         {
           key: "scale",
           label: t("designEditor.tools.scale"),
-          icon: <IconScale />,
+          icon: <SizeIcon />,
           shortcut: moveShortcut("scale"),
           active: activeTool === "scale",
           onSelect: onScale,
@@ -613,7 +612,7 @@ export function DesignBottomToolbar({
       active: activeFrameTool !== null,
       label: t("designEditor.tools.frame"),
       groupLabel: t("designEditor.tools.frame"),
-      icon: <IconFrame />,
+      icon: <FrameIcon />,
       primaryShortcut: "F",
       description: t("designEditor.toolHelp.frame"),
       variantActive: activeShapeTool !== null,
@@ -622,7 +621,7 @@ export function DesignBottomToolbar({
         {
           key: "frame",
           label: t("designEditor.tools.frame"),
-          icon: <IconFrame />,
+          icon: <FrameIcon />,
           shortcut: shortcut("F"),
           active: activeFrameTool === "frame",
           onSelect: selectFrame,
@@ -634,12 +633,12 @@ export function DesignBottomToolbar({
           active: activeFrameTool === "screen",
           onSelect: selectScreen,
         },
-        shapeOption("rect", <IconSquare />, "r"),
-        shapeOption("ellipse", <IconOval />, "o"),
-        shapeOption("line", <IconLine />, "l"),
-        shapeOption("arrow", <IconArrowRight />, "shift+l"),
+        shapeOption("rect", <SquareIcon />, "r"),
+        shapeOption("ellipse", <CircleIcon />, "o"),
+        shapeOption("line", <SlashIcon />, "l"),
+        shapeOption("arrow", <ArrowRightIcon />, "shift+l"),
         shapeOption("polygon", <IconHexagon />),
-        shapeOption("star", <IconStar />),
+        shapeOption("star", <StarIcon />),
       ],
     };
   })();
@@ -679,7 +678,7 @@ export function DesignBottomToolbar({
     active: activeTool === "comment" && mode === "comment" && pinMode,
     label: t("designEditor.modes.comment"),
     groupLabel: t("designEditor.modes.comment"),
-    icon: <IconMessage />,
+    icon: <ChatBubbleIcon />,
     primaryShortcut: "C",
     description: t("designEditor.toolHelp.comment"),
     onClick: onCommentPin,
@@ -803,7 +802,7 @@ export function DesignBottomToolbar({
       ? toggleItem({
           id: "image",
           label: t("designEditor.imageBar.tool"),
-          icon: <IconPhoto />,
+          icon: <ImageIcon />,
           description: t("designEditor.imageBar.toolHelp"),
           active: imageActive,
           onSelect: onImage,
@@ -895,7 +894,7 @@ export function DesignBottomToolbar({
             ? toggleItem({
                 id: "select",
                 label: t("designEditor.responsiveInteract.selectToEdit"),
-                icon: <IconClick />,
+                icon: <CursorArrowIcon />,
                 binding: "V",
                 description: t(
                   "designEditor.responsiveInteract.selectToEditHint",
@@ -911,7 +910,7 @@ export function DesignBottomToolbar({
             ? toggleItem({
                 id: "comment",
                 label: t("designEditor.modes.comment"),
-                icon: <IconMessage />,
+                icon: <ChatBubbleIcon />,
                 binding: "C",
                 description: t("designEditor.toolHelp.comment"),
                 disabledReason: selectCaptureReason,

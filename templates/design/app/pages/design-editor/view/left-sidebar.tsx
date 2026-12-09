@@ -10,7 +10,7 @@ import {
   Tooltip,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconClipboard, IconSearch } from "@tabler/icons-react";
+import { ClipboardIcon, MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import { memo, type ReactElement } from "react";
 
 import {
@@ -261,7 +261,7 @@ export function renderLeftSidebar({
                       />
                     }
                   >
-                    <IconSearch />
+                    <MagnifyingGlassIcon />
                   </TooltipTrigger>
                   <ShortcutTooltipContent
                     label={t("designEditor.columnHead.search")}
@@ -426,7 +426,7 @@ export function renderLeftSidebar({
                   className="flex min-h-0 flex-1 flex-col items-center justify-center px-5 text-center"
                 >
                   <div className="mb-3 flex size-10 items-center justify-center rounded-control bg-fill-brand-subtle text-fg-brand">
-                    <IconClipboard className="size-5" />
+                    <ClipboardIcon className="size-5" />
                   </div>
                   <p className="type-label text-fg">
                     {t("designEditor.pendingVisualStyles.copyPrompt")}

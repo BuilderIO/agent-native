@@ -8,8 +8,8 @@ import {
   CalloutText,
 } from "@agent-native/toolkit/ui/base-ui/callout";
 import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
+import { ExclamationTriangleIcon, ReloadIcon } from "@radix-ui/react-icons";
 import { APP_STARTING_MESSAGE } from "@shared/full-app";
-import { IconAlertTriangle, IconRefresh } from "@tabler/icons-react";
 import { useCallback, useEffect, useRef } from "react";
 
 import { useAnStudioEnabled } from "../../lib/an-studio";
@@ -107,7 +107,7 @@ export function FusionAppBanner({
       <div className="pointer-events-auto absolute left-1/2 top-2 z-30 max-w-[calc(100%-2rem)] -translate-x-1/2">
         <Callout variant="surface" color="danger">
           <CalloutIcon>
-            <IconAlertTriangle />
+            <ExclamationTriangleIcon />
           </CalloutIcon>
           <CalloutText className="truncate">
             {checkError || statusMessage || t("fusionApp.banner.buildFailed")}
@@ -121,7 +121,7 @@ export function FusionAppBanner({
                 onClick={() => runSync(true)}
                 color="gray"
               >
-                <IconRefresh />
+                <ReloadIcon />
                 {t("fusionApp.banner.retry")}
               </Button>
             </CalloutActions>

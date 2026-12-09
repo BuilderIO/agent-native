@@ -24,8 +24,8 @@ import {
   MenuTrigger,
 } from "@agent-native/toolkit/ui/base-ui/menu";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { DotsHorizontalIcon } from "@radix-ui/react-icons";
 import { designTemplateRetryKey } from "@shared/design-template-retry";
-import { IconDots } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { nanoid } from "nanoid";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
@@ -255,7 +255,7 @@ function TemplateMenu({
             />
           }
         >
-          <IconDots aria-hidden />
+          <DotsHorizontalIcon aria-hidden />
         </MenuTrigger>
         <MenuPopup size="sm" align="end">
           <MenuItem onClick={() => shareRef.current?.open()}>

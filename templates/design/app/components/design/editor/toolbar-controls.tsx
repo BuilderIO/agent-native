@@ -25,7 +25,11 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconCheck, IconChevronDown, IconDots } from "@tabler/icons-react";
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  DotsHorizontalIcon,
+} from "@radix-ui/react-icons";
 import {
   cloneElement,
   createContext,
@@ -284,7 +288,7 @@ export function DesignToolbarTool({
             data-pressed={variantActive ? "" : undefined}
             render={<MenuTrigger />}
           >
-            <IconChevronDown />
+            <ChevronDownIcon />
           </ToolbarButton>
           <MenuPopup size="sm" side="top" align="center" sideOffset={12}>
             <DesignToolbarOptionRows options={options} />
@@ -311,7 +315,7 @@ export function DesignToolbarOverflowMenu({
               <ToolbarButton aria-label={label} render={<MenuTrigger />} />
             }
           >
-            <IconDots />
+            <DotsHorizontalIcon />
           </TooltipTrigger>
           <ShortcutTooltipContent side="top" label={label} />
         </Tooltip>
@@ -351,7 +355,7 @@ export function DesignToolbarOverflowMenu({
                         ) : null}
                         {entry.active ? (
                           <MenuTrailing>
-                            <IconCheck />
+                            <CheckIcon />
                           </MenuTrailing>
                         ) : null}
                       </>
