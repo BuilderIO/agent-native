@@ -866,6 +866,57 @@ describe("opening a page", () => {
     expectNoSave(opened);
   });
 
+  // A version restore on a live-copy page writes the restored body into the
+  // live document on the server. If this tab also wrote it, the server's
+  // update would add the restored paragraph a second time.
+  it.each(["before", "after"] as const)(
+    "shows a restore the live document already holds once, when the server's update arrives %s the editor hears of it",
+    async (order) => {
+      let history: VisualEditorHistoryController | null = null;
+      const opened = await open({
+        ...livePage("Alpha paragraph."),
+        onHistoryControllerChange: (controller) => {
+          history = controller;
+        },
+      });
+      const restored = "Alpha paragraph.\n\nRestored paragraph.";
+      const server = new Y.Doc();
+      Y.applyUpdate(server, Y.encodeStateAsUpdate(ydoc));
+      const serverBefore = Y.encodeStateVector(server);
+      writeLiveCopy(server, restored);
+      const serverRestore = Y.encodeStateAsUpdate(server, serverBefore);
+      server.destroy();
+      const deliver = () =>
+        act(() => Y.applyUpdate(ydoc, serverRestore, "remote"));
+      const tabWrites: unknown[] = [];
+      const onUpdate = (_update: Uint8Array, origin: unknown) => {
+        if (origin !== "remote") tabWrites.push(origin);
+      };
+      ydoc.on("update", onUpdate);
+
+      if (order === "before") deliver();
+      const snapshot = {
+        content: restored,
+        contentUpdatedAt: "2026-10-21T00:01:00.000Z",
+        contentRevision: "restored-2",
+        collabContentRevision: "restored-2",
+      };
+      act(() => {
+        expect(history!.replaceWithAuthoritativeContent(snapshot)).toBe(true);
+        opened.render(snapshot);
+      });
+      await settle();
+      if (order === "after") deliver();
+      await settle();
+      ydoc.off("update", onUpdate);
+
+      expect(opened.editor.state.doc.textContent).toBe(
+        "Alpha paragraph.Restored paragraph.",
+      );
+      expect(tabWrites).toEqual([]);
+    },
+  );
+
   it("does not save a change made before the seed check without a person's input", async () => {
     const opened = mount(livePage("Alpha paragraph."));
     act(() => {

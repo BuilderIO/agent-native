@@ -2122,6 +2122,8 @@ export interface VisualEditorHistoryController {
     content: string;
     contentUpdatedAt: string;
     contentRevision: string | null;
+    /** Equals `contentRevision` when the live document already holds it. */
+    collabContentRevision?: string | null;
   }) => boolean;
 }
 
@@ -4886,6 +4888,7 @@ export function VisualEditor({
     content: string;
     contentUpdatedAt: string;
     contentRevision: string | null;
+    collabContentRevision?: string | null;
   } | null>(null);
   const selectionSyncTimerRef = useRef<
     ReturnType<typeof setTimeout> | undefined
@@ -5497,12 +5500,24 @@ export function VisualEditor({
       undoMarker: () => editorUndoMarker(editor),
       currentUndoMarker: () => currentEditorUndoMarker(editor),
       replaceWithAuthoritativeContent: (snapshot) => {
-        const parsed = parseNfmForCollabReconcile(editor, snapshot.content);
-        if (!parsed) return false;
-        applyDocSurgically(editor, parsed);
-        let applied =
-          canonicalizeNfm(docToNfm(editor.getJSON() as any)) ===
-          canonicalizeNfm(snapshot.content);
+        // The server already wrote this body into the live document, whose
+        // update reaches this editor by itself. Writing it here as well
+        // would send the same text to the live document a second time, so
+        // the editor waits for that update instead.
+        const inLiveDocument = Boolean(
+          ydoc &&
+          snapshot.collabContentRevision &&
+          snapshot.collabContentRevision === snapshot.contentRevision,
+        );
+        let applied = inLiveDocument;
+        if (!inLiveDocument) {
+          const parsed = parseNfmForCollabReconcile(editor, snapshot.content);
+          if (!parsed) return false;
+          applyDocSurgically(editor, parsed);
+          applied =
+            canonicalizeNfm(docToNfm(editor.getJSON() as any)) ===
+            canonicalizeNfm(snapshot.content);
+        }
         if (!applied) {
           editor
             .chain()
@@ -5542,6 +5557,7 @@ export function VisualEditor({
     notifyHistoryStateChange,
     onHistoryControllerChange,
     onHistoryStateChange,
+    ydoc,
   ]);
 
   useEffect(() => {
@@ -5954,7 +5970,7 @@ export function VisualEditor({
     acknowledgedLocalSnapshot,
     mergedLocalSave,
     collabContentRevision: propsPredateAcknowledgedRestore
-      ? null
+      ? (acknowledgedRestore!.collabContentRevision ?? null)
       : collabContentRevision,
     requestCollabSync,
     onBaseAwareReconcile,

@@ -80,6 +80,19 @@ describe("document editor history", () => {
         contentRevision: restored.revision,
       },
     );
+    // A live-copy restore tells the editor its live document already has it.
+    applyHistoryToDocumentBody(false, controller, {
+      ...restored,
+      collabContentRevision: restored.revision,
+    });
+    expect(controller.replaceWithAuthoritativeContent).toHaveBeenLastCalledWith(
+      {
+        content: restored.content,
+        contentUpdatedAt: restored.updatedAt,
+        contentRevision: restored.revision,
+        collabContentRevision: restored.revision,
+      },
+    );
   });
 
   it("keeps the whole acknowledged document monotonic across stale query replays", () => {
