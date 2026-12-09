@@ -32,6 +32,7 @@ import { appStateKeyForBrowserTab } from "@shared/app-state-tabs";
 import type { EditorBlockIds } from "@shared/block-identity-ids";
 import { isContentClipUploadMimeType } from "@shared/clips-peer-contract";
 import { hasSemanticCollaborationContent } from "@shared/collab-seed";
+import { COMMENT_TABLE_ID_BLOCK_TYPES } from "@shared/comment-block-anchor";
 import { bodyHoldsChanges } from "@shared/document-intent-merge";
 import type { EditorMountMode } from "@shared/editor-mount-outcomes";
 import { CLIP_EMBED_FLAG } from "@shared/feature-flags";
@@ -4410,8 +4411,9 @@ export function VisualEditor({
         : undefined,
     [canCommentOnBlocks, savesVideoIds],
   );
-  // An image or audio clip goes by an id derived from its file, which nothing
-  // writes down, so any tab that comments can start a thread on one.
+  // An image or audio clip goes by its id in the page's block table, or until
+  // the tab has read that, by an id derived from its file. Neither is written
+  // into the page, so any tab that comments can start a thread on one.
   const onMediaComment = useMemo<ContentImageOptions["onImageComment"]>(
     () =>
       canCommentOnBlocks
@@ -5365,10 +5367,15 @@ export function VisualEditor({
     return () => onPersistenceControllerChange?.(null);
   }, [editable, editor, onPersistenceControllerChange, persistEditorContent]);
 
+  // A tab that saves carries every block's id, as its saves send them. A
+  // read-only or suggesting tab carries only the ids threads on an image or
+  // audio clip name, so it shows those threads on their blocks.
+  const savesBlockIds = editable && !suggesting;
   useBlockIdentityStamps({
     editor,
     documentId,
-    enabled: blockLinks && editable && !suggesting,
+    enabled: blockLinks,
+    kinds: savesBlockIds ? undefined : COMMENT_TABLE_ID_BLOCK_TYPES,
   });
   usePublicBlockIds(editor, publicInteractiveHtml?.blockIds);
   const linkDocumentId = blockLinks

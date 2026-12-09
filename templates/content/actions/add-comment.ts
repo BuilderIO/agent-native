@@ -54,6 +54,7 @@ import {
 import { commentPropertyTarget } from "../shared/comment-property-target.js";
 import { nfmQuoteAnchor } from "../shared/comment-quote-anchor.js";
 import { nfmToDoc, type PMNode } from "../shared/nfm.js";
+import { bodyDocWithCommentTableIds } from "./_comment-block-table-ids.js";
 import {
   enqueueCommentWebhooks,
   scheduleContentWebhookDelivery,
@@ -135,7 +136,7 @@ const commentSchema = z.object({
     .max(200)
     .optional()
     .describe(
-      "Block ID, to start a thread on a whole block, such as a video, instead of on text. A video's ID is the id attribute of its <video> tag in get-document's content; give a video without one an id with edit-document first. An image or audio clip has no id in the content, so only a person can start a thread on one. In a Blocks field tab, pass fieldId too. Not used with quotedText, the anchor fields, propertyId, or on replies.",
+      "Block ID, to start a thread on a whole block, such as a video, image or audio clip, instead of on text. A video's ID is the id attribute of its <video> tag in get-document's content; give a video without one an id with edit-document first. An image's or audio clip's ID is its blockId in get-document's mediaBlocks; one get-document doesn't list there can't take a thread from an agent. In a Blocks field tab, pass fieldId too. Not used with quotedText, the anchor fields, propertyId, or on replies.",
     ),
   blockType: z
     .enum(COMMENT_ANCHOR_BLOCK_TYPES)
@@ -194,21 +195,27 @@ const READ_QUOTE_ANCHOR_KEYS = new Set([
 ]);
 
 /** The saved text a new thread is in: the page body, or a Blocks field tab's. */
+/**
+ * The saved text a new thread is on: the page body, whose images and audio
+ * carry their block table ids, or another Blocks field's tab, whose images and
+ * audio go by their derived ids, since no editor reads that tab's table ids.
+ */
 async function commentTargetDoc(
   document: Parameters<typeof listPropertiesForAllDocumentDatabases>[0],
   fieldId: string | null,
 ) {
-  let markdown = document.content as string | null | undefined;
-  if (fieldId) {
-    const properties = await listPropertiesForAllDocumentDatabases(document, {
-      requireDatabaseAccess: false,
-    });
-    const field = properties.find(
-      (property) => property.definition.id === fieldId,
+  if (!fieldId)
+    return bodyDocWithCommentTableIds(
+      document.id,
+      (document.content as string | null | undefined) ?? "",
     );
-    markdown = typeof field?.value === "string" ? field.value : null;
-  }
-  return nfmToDoc(markdown ?? "");
+  const properties = await listPropertiesForAllDocumentDatabases(document, {
+    requireDatabaseAccess: false,
+  });
+  const field = properties.find(
+    (property) => property.definition.id === fieldId,
+  );
+  return nfmToDoc(typeof field?.value === "string" ? field.value : "");
 }
 
 /**
@@ -216,10 +223,11 @@ async function commentTargetDoc(
  * by names none of them, so no caller starts a thread on it. A caller without
  * a live editor names a block it read from the saved page, so a block that
  * isn't there is a mistake to report, as is a block known only by its derived
- * id, as every image and audio clip is: that id passes to another block when
- * blocks with its source are added or reordered outside an editor. A person's editor can be ahead of the save,
- * so their thread is kept as they started it, and shows as unanchored if the
- * block never arrives.
+ * id, as an image or audio clip is outside the page body or before its block
+ * table has an id for it: that id passes to another block when blocks with
+ * its source are added or reordered outside an editor. A person's editor can
+ * be ahead of the save, so their thread is kept as they started it, and shows
+ * as unanchored if the block never arrives.
  */
 async function resolveCommentBlockType(args: {
   target: PMNode;
@@ -240,7 +248,7 @@ async function resolveCommentBlockType(args: {
     fail(
       found.blockType === "video"
         ? "That video has no id saved in the page yet; give its <video> tag a new unique id with edit-document, then comment with that id"
-        : "An image or audio clip goes by an id derived from its file, which the page doesn't save, so only a person can start a thread on one; quote text beside it instead",
+        : "That id is derived from an image's or audio clip's file, so it can pass to another block; use the block's id from get-document's mediaBlocks instead, or quote text beside it if it has none",
       { statusCode: 400, errorCode: "comment_block_id_unsaved" },
     );
   }
@@ -761,7 +769,7 @@ export async function addCommentWithGuard(
 export default defineAction({
   searchHints: ["leave a comment", "comment on text", "annotate"],
   description:
-    "Add a comment to a document. Comment text supports inline Markdown for emphasis, inline code, links, and line breaks; headings are flattened. To reply, provide both threadId and parentId; omit both to start a thread. A new thread with no quotedText, propertyId, or blockId is a comment on the whole page; it shows in the page's Discussion. Pass blockId to start a thread on a whole video. Pass fieldId to start a thread in a Blocks field tab other than the page body.",
+    "Add a comment to a document. Comment text supports inline Markdown for emphasis, inline code, links, and line breaks; headings are flattened. To reply, provide both threadId and parentId; omit both to start a thread. A new thread with no quotedText, propertyId, or blockId is a comment on the whole page; it shows in the page's Discussion. Pass blockId to start a thread on a whole video, image or audio clip. Pass fieldId to start a thread in a Blocks field tab other than the page body.",
   deferLoading: false,
   mcpTool: true,
   schema: commentSchema,

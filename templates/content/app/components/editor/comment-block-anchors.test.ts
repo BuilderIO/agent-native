@@ -156,13 +156,22 @@ describe("a thread on a whole image or audio clip", () => {
         atom: true,
         attrs: { src: { default: null }, blockId: { default: null } },
       },
-      image: { group: "block", atom: true, attrs: { src: { default: null } } },
-      audio: { group: "block", atom: true, attrs: { src: { default: null } } },
+      image: {
+        group: "block",
+        atom: true,
+        attrs: { src: { default: null }, identityId: { default: null } },
+      },
+      audio: {
+        group: "block",
+        atom: true,
+        attrs: { src: { default: null }, identityId: { default: null } },
+      },
       text: {},
     },
   });
   const PNG = "https://example.com/a.png";
-  const image = (src = PNG) => schema.node("image", { src });
+  const image = (src = PNG, identityId: string | null = null) =>
+    schema.node("image", { src, identityId });
   const onBlock = (blockId: string, blockType: string) => ({
     block: { blockId, blockType },
     quotedText: null,
@@ -192,6 +201,68 @@ describe("a thread on a whole image or audio clip", () => {
     );
     const page = schema.node("doc", null, [image("https://example.com/b.png")]);
     expect(threadCommentBlock(page, thread)).toBeNull();
+  });
+
+  it("starts a thread on an image's table id once the tab has read it", () => {
+    const page = schema.node("doc", null, [image(PNG, "block_painting0001")]);
+    expect(commentAnchorBlockAt(page, 0)).toMatchObject({
+      blockId: "block_painting0001",
+      blockType: "image",
+    });
+    const before = schema.node("doc", null, [image()]);
+    expect(commentAnchorBlockAt(before, 0)?.blockId).toBe(
+      derivedCommentAnchorBlockId("image", PNG, 0),
+    );
+  });
+
+  it("keeps a thread on an image's table id when its file is replaced", () => {
+    const thread = onBlock("block_painting0001", "image");
+    const page = schema.node("doc", null, [
+      image("https://example.com/b.png", "block_painting0001"),
+    ]);
+    expect(threadCommentBlock(page, thread)?.pos).toBe(0);
+  });
+
+  it("keeps a thread on its own copy when a copy of the file is added above", () => {
+    const thread = onBlock("block_second0001", "image");
+    const page = schema.node("doc", null, [
+      image(PNG, "block_first00001"),
+      image(PNG, "block_second0001"),
+    ]);
+    expect(threadCommentBlock(page, thread)?.pos).toBe(1);
+    const added = schema.node("doc", null, [
+      image(),
+      image(PNG, "block_first00001"),
+      image(PNG, "block_second0001"),
+    ]);
+    expect(threadCommentBlock(added, thread)?.pos).toBe(2);
+  });
+
+  it("still finds an older thread by the id its file gave the image", () => {
+    const older = onBlock(
+      derivedCommentAnchorBlockId("image", PNG, 1),
+      "image",
+    );
+    const page = schema.node("doc", null, [
+      image(PNG, "block_first00001"),
+      image(PNG, "block_second0001"),
+    ]);
+    expect(threadCommentBlock(page, older)).toMatchObject({
+      blockId: "block_second0001",
+      pos: 1,
+    });
+  });
+
+  it("finds the audio clip a thread on its table id is on", () => {
+    const page = schema.node("doc", null, [
+      schema.node("audio", {
+        src: "https://example.com/a.mp3",
+        identityId: "block_memo000001",
+      }),
+    ]);
+    expect(
+      threadCommentBlock(page, onBlock("block_memo000001", "audio"))?.pos,
+    ).toBe(0);
   });
 
   it("finds the audio clip a thread is on", () => {

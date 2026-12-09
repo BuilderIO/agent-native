@@ -45,6 +45,10 @@ import {
   privateMediaPath,
 } from "../shared/private-media.js";
 import { isPrimaryBlocksField } from "../shared/properties.js";
+import {
+  commentMediaBlocks,
+  type CommentMediaBlock,
+} from "./_comment-block-table-ids.js";
 import { favoriteDocumentIds } from "./_content-favorites.js";
 import {
   contentOutputContract,
@@ -237,6 +241,7 @@ type GetDocumentResult = {
     Awaited<ReturnType<typeof privateMediaAgentLinks>>
   >;
   interactiveBlocks?: InteractiveHtmlBlockLink[];
+  mediaBlocks?: CommentMediaBlock[];
   description: string;
   icon: string | null;
   position: number;
@@ -277,7 +282,7 @@ type GetDocumentResult = {
 
 export default defineAction({
   description:
-    "Read one access-scoped document by its stable ID, including the Markdown body and description in MCP structuredContent; the text preview may be shortened. An agent gets a body too long for one result in pages that end at line breaks: contentPage then says which characters content holds and gives nextOffset to read on with offset, and the first page's headings lists the body's headings with the offset each starts at. Private images appear in the body as /api/private-media/<id>; privateMediaLinks gives each one a link that opens it without signing in for an hour. interactiveBlocks lists the body's interactive HTML blocks in order, each with its title, its block ID and the link that opens it full screen, so a link someone gives you names one of them. Fields leave out display settings, option colors and block maps, and the page body's own field says valueIsContent instead of repeating the body; detail: \"full\" returns them. Use list-documents or search-documents first when the ID is unknown.",
+    "Read one access-scoped document by its stable ID, including the Markdown body and description in MCP structuredContent; the text preview may be shortened. An agent gets a body too long for one result in pages that end at line breaks: contentPage then says which characters content holds and gives nextOffset to read on with offset, and the first page's headings lists the body's headings with the offset each starts at. Private images appear in the body as /api/private-media/<id>; privateMediaLinks gives each one a link that opens it without signing in for an hour. interactiveBlocks lists the body's interactive HTML blocks in order, each with its title, its block ID and the link that opens it full screen, so a link someone gives you names one of them. mediaBlocks lists the body's images and audio clips in order, each with the blockId add-comment takes to start a thread on it and that list-comments shows for its threads. Fields leave out display settings, option colors and block maps, and the page body's own field says valueIsContent instead of repeating the body; detail: \"full\" returns them. Use list-documents or search-documents first when the ID is unknown.",
   deferLoading: false,
   mcpTool: true,
   schema: z.object({
@@ -654,6 +659,9 @@ export default defineAction({
     const interactiveBlocks = agentCaller
       ? await interactiveHtmlBlockLinks(doc.id, doc.content)
       : [];
+    const mediaBlocks = agentCaller
+      ? await commentMediaBlocks(doc.id, doc.content)
+      : [];
     const agentRead = args.detail !== "full" && agentCaller;
     const readProperties = hasPropertyDatabaseAccess
       ? properties
@@ -701,6 +709,7 @@ export default defineAction({
       contentHash: documentContentHash(body),
       ...(mediaLinks ? { privateMediaLinks: mediaLinks } : {}),
       ...(interactiveBlocks.length > 0 ? { interactiveBlocks } : {}),
+      ...(mediaBlocks.length > 0 ? { mediaBlocks } : {}),
       description: doc.description,
       icon: doc.icon,
       position: doc.position,

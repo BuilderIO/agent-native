@@ -35,6 +35,25 @@ export function blockIdentityIdsByPath(doc: PMNode): Record<string, string> {
   return byPath;
 }
 
+/**
+ * Puts each id in `idsByPath` on the addressable block of `kinds` at that
+ * path in `doc`, in place, as the editor carries them, so code that reads a
+ * parsed page finds the blocks by the ids the editor knows.
+ */
+export function stampBlockIdentityIdsOnDoc(
+  doc: PMNode,
+  idsByPath: Readonly<Record<string, string>>,
+  kinds: ReadonlySet<string>,
+): PMNode {
+  visitBlocksFieldBlocks(doc, (node, { path }) => {
+    const id = idsByPath[path];
+    if (!id || !kinds.has(node.type)) return;
+    if (!isAddressableBlocksFieldKind(node.type)) return;
+    node.attrs = { ...node.attrs, [BLOCK_IDENTITY_ATTR]: id };
+  });
+  return doc;
+}
+
 export interface EditorBlockIds {
   shape: string;
   idsByPath: Record<string, string>;

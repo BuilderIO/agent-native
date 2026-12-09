@@ -1,15 +1,22 @@
+import { BLOCK_IDENTITY_ATTR } from "./block-identity-ids";
 import { docToNfm, nfmToDoc, type PMNode } from "./nfm";
 
 /**
  * Blocks a comment can point at as a whole, rather than at text in them. A
- * video saves its id in the page; an image or audio clip goes by an id derived
- * from its file, which nothing writes down. The readers that keep or match
- * saved ids (Notion matching, the one-video rule for older threads) read only
- * videos, so a new type needs its own rules there, not only a place here.
+ * video saves its id in the page. An image or audio clip goes by its id in
+ * the page's block table when it has one, and always also by an id derived
+ * from its file, which older threads name. The readers that keep or match
+ * saved video ids (Notion matching, the one-video rule for older threads)
+ * read only videos, so a new type needs its own rules there, not only a place
+ * here.
  */
 export const COMMENT_ANCHOR_BLOCK_TYPES = ["video", "image", "audio"] as const;
 export type CommentAnchorBlockType =
   (typeof COMMENT_ANCHOR_BLOCK_TYPES)[number];
+
+/** The blocks a thread names by their id in the page's block table. */
+export const COMMENT_TABLE_ID_BLOCK_TYPES: ReadonlySet<string> =
+  new Set<CommentAnchorBlockType>(["image", "audio"]);
 
 export function isCommentAnchorBlockType(
   type: string,
@@ -48,7 +55,9 @@ export function derivedVideoBlockId(src: string, occurrence: number) {
  * The id a block saved without one goes by: its type, its source and how many
  * blocks of that type with that source come before it. Images and audio always
  * go by it, so replacing the file, or adding or removing a copy of it above,
- * moves the id, and a thread follows the id, not the block.
+ * moves the id, and a thread on it follows the id, not the block. That is why
+ * a new thread on an image or audio clip names its table id instead, when it
+ * has one (see `commentAnchorBlockNames`).
  */
 export function derivedCommentAnchorBlockId(
   type: CommentAnchorBlockType,
@@ -67,6 +76,12 @@ export function derivedCommentAnchorBlockId(
  * derived id written down would. `holders` counts the blocks that go by an
  * id. An id more than one block goes by names none of them, since nothing says
  * which one a thread on it meant.
+ *
+ * An image or audio clip with an id in the page's block table (the
+ * `identityId` the editor carries, or the server reads by the block's path)
+ * also goes by that id, as `tableId`. That id stays with the block when its
+ * file is replaced or a copy of the file is added above it, so a new thread
+ * names it; the derived id stays the name of threads started before.
  */
 export function commentAnchorBlockNames<
   Block extends {
@@ -76,6 +91,10 @@ export function commentAnchorBlockNames<
 >(blocks: readonly Block[]) {
   const savedId = ({ type, attrs }: Block) =>
     type === "video" && typeof attrs?.blockId === "string" ? attrs.blockId : "";
+  const tableIdOf = ({ type, attrs }: Block) => {
+    const id = type === "video" ? null : attrs?.[BLOCK_IDENTITY_ATTR];
+    return typeof id === "string" && id ? id : null;
+  };
   const savedIds = new Set(blocks.map(savedId));
   const sources = new Map<string, number>();
   const names = blocks.map((block) => {
@@ -84,9 +103,14 @@ export function commentAnchorBlockNames<
     const occurrence = sources.get(source) ?? 0;
     sources.set(source, occurrence + 1);
     const saved = savedId(block);
-    if (saved) return { block, id: saved, saved: true };
+    if (saved) return { block, id: saved, saved: true, tableId: null };
     const derived = derivedCommentAnchorBlockId(block.type, src, occurrence);
-    return { block, id: savedIds.has(derived) ? "" : derived, saved: false };
+    return {
+      block,
+      id: savedIds.has(derived) ? "" : derived,
+      saved: false,
+      tableId: tableIdOf(block),
+    };
   });
   const holders = new Map<string, number>();
   for (const { id } of names) holders.set(id, (holders.get(id) ?? 0) + 1);
@@ -220,8 +244,9 @@ export function keepVideoBlockIds(
 
 /**
  * Each id anchorable blocks in a saved document go by, with the first block's
- * type, whether the page saves the id or it is derived, and whether more than
- * one block goes by it.
+ * type, whether the page keeps the id (a video's saved id, or an image's or
+ * audio clip's table id, when `root` carries those as `identityId`) or it is
+ * derived, and whether more than one block goes by it.
  */
 export function nfmCommentAnchorBlocks(root: PMNode) {
   const blocks = new Map<
@@ -229,15 +254,38 @@ export function nfmCommentAnchorBlocks(root: PMNode) {
     { blockType: CommentAnchorBlockType; saved: boolean; shared: boolean }
   >();
   const found = anchorBlocksIn(root);
-  commentAnchorBlockNames(found).forEach(({ block, id, saved, holders }) => {
-    if (id && !blocks.has(id))
-      blocks.set(id, {
-        blockType: block.type,
-        saved,
-        shared: holders > 1,
-      });
-  });
+  commentAnchorBlockNames(found).forEach(
+    ({ block, id, saved, holders, tableId }) => {
+      if (tableId && !blocks.has(tableId))
+        blocks.set(tableId, {
+          blockType: block.type,
+          saved: true,
+          shared: false,
+        });
+      if (id && !blocks.has(id))
+        blocks.set(id, {
+          blockType: block.type,
+          saved,
+          shared: holders > 1,
+        });
+    },
+  );
   return blocks;
+}
+
+/**
+ * Each image's and audio clip's table id, keyed by the id derived from its
+ * file, for the ones that have both. A thread started on the derived id is on
+ * that block, so it can move onto the table id, which outlasts the file.
+ */
+export function derivedToTableCommentAnchorIds(root: PMNode) {
+  const moves = new Map<string, string>();
+  commentAnchorBlockNames(anchorBlocksIn(root)).forEach(
+    ({ id, saved, holders, tableId }) => {
+      if (id && tableId && !saved && holders === 1) moves.set(id, tableId);
+    },
+  );
+  return moves;
 }
 
 /**

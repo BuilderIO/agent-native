@@ -18,6 +18,7 @@ import {
   type StoredBlocksFieldIdentity,
 } from "../shared/blocks-field-identity.js";
 import { lockDatabaseMemberships } from "./_database-membership-lock.js";
+import { moveMediaCommentsOntoTableIds } from "./_media-comment-table-ids.js";
 
 type ContentDb = ReturnType<typeof getDb>;
 
@@ -359,6 +360,7 @@ export async function persistBlocksFieldIdentity(args: {
   if (previous.contentHash !== blocksContentHash(args.previousMarkdown)) {
     previous = catchUpBlocksFieldIdentity(previous, args.previousMarkdown);
   }
+  const beforeSave = previous;
 
   for (const markdown of args.intermediateMarkdown ?? []) {
     previous = reconcileBlocksFieldIdentity({
@@ -487,6 +489,15 @@ export async function persistBlocksFieldIdentity(args: {
   for (const chunk of chunkBlockRows(rows)) {
     await args.db.insert(schema.documentBlocks).values(chunk);
   }
+  // Threads on an image or audio clip move onto its table id with the save,
+  // matched on the body before it, which is the page they showed on.
+  await moveMediaCommentsOntoTableIds({
+    db: args.db,
+    documentId: args.documentId,
+    propertyId: args.propertyId,
+    markdown: args.previousMarkdown,
+    identity: beforeSave,
+  });
   return next;
 }
 

@@ -60,19 +60,26 @@ function anchorBlocks(doc: ProseMirrorNode): AnchorBlocks {
     if (type === "video") blocks.videos++;
     return false;
   });
-  commentAnchorBlockNames(found).forEach(({ block: placed, id, holders }) => {
-    if (!id) return;
-    const block = {
-      blockId: id,
-      blockType: placed.type,
-      pos: placed.pos,
-      nodeSize: placed.nodeSize,
-    };
-    blocks.list.push(block);
-    if (holders > 1) return void blocks.shared.add(id);
-    blocks.byId.set(id, block);
-    blocks.byPos.set(block.pos, block);
-  });
+  // An image or audio clip with a table id goes by it, so a new thread names
+  // it, and is still found by its derived id, which older threads name.
+  commentAnchorBlockNames(found).forEach(
+    ({ block: placed, id, holders, tableId }) => {
+      const blockId = tableId ?? id;
+      if (!blockId) return;
+      const block = {
+        blockId,
+        blockType: placed.type,
+        pos: placed.pos,
+        nodeSize: placed.nodeSize,
+      };
+      blocks.list.push(block);
+      if (id && holders > 1) blocks.shared.add(id);
+      else if (id) blocks.byId.set(id, block);
+      if (!tableId && holders > 1) return;
+      if (tableId) blocks.byId.set(tableId, block);
+      blocks.byPos.set(block.pos, block);
+    },
+  );
   anchorBlocksByDoc.set(doc, blocks);
   return blocks;
 }

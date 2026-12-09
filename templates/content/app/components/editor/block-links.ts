@@ -88,9 +88,15 @@ export function editorDocBlockIds(doc: ProseMirrorNode): EditorBlockIds {
   return { shape: shapeOf(places), idsByPath };
 }
 
-function lacksIds(doc: ProseMirrorNode): boolean {
+function stamps(node: ProseMirrorNode, kinds?: ReadonlySet<string>) {
+  return (
+    ADDRESSABLE.has(node.type.name) && (!kinds || kinds.has(node.type.name))
+  );
+}
+
+function lacksIds(doc: ProseMirrorNode, kinds?: ReadonlySet<string>): boolean {
   return blockPlaces(doc).some(
-    ({ node }) => ADDRESSABLE.has(node.type.name) && !blockIdentityIdOf(node),
+    ({ node }) => stamps(node, kinds) && !blockIdentityIdOf(node),
   );
 }
 
@@ -124,6 +130,8 @@ function soleHolder(doc: ProseMirrorNode, id: string): BlockPlace | null {
 export function stampBlockIdentityIds(
   editor: Editor,
   ids: ReadBlockIds,
+  /** Only blocks of these kinds, when given. */
+  kinds?: ReadonlySet<string>,
 ): "stamped" | "unchanged" | "stale" | "mismatch" {
   const hashes = savedContentHashes(editor);
   const places = blockPlaces(editor.state.doc);
@@ -141,7 +149,7 @@ export function stampBlockIdentityIds(
     if (
       !id ||
       held.has(id) ||
-      !ADDRESSABLE.has(node.type.name) ||
+      !stamps(node, kinds) ||
       blockIdentityIdOf(node)
     ) {
       continue;
@@ -176,8 +184,13 @@ export function useBlockIdentityStamps(args: {
   editor: Editor | null;
   documentId: string | null | undefined;
   enabled: boolean;
+  /**
+   * Only blocks of these kinds, when given: a tab that doesn't save, such as a
+   * read-only or suggesting one, needs only the ids comments name.
+   */
+  kinds?: ReadonlySet<string> | undefined;
 }) {
-  const { editor, documentId, enabled } = args;
+  const { editor, documentId, enabled, kinds } = args;
   useEffect(() => {
     if (!editor || !documentId || !enabled) return;
     let cancelled = false;
@@ -191,7 +204,7 @@ export function useBlockIdentityStamps(args: {
     };
     const stopped = () => cancelled || editor.isDestroyed || noBlocksField;
     const run = async () => {
-      if (stopped() || !lacksIds(editor.state.doc)) return;
+      if (stopped() || !lacksIds(editor.state.doc, kinds)) return;
       if (reading) return schedule(STAMP_DELAY_MS);
       reading = true;
       try {
@@ -201,7 +214,7 @@ export function useBlockIdentityStamps(args: {
         const { ids } = read;
         if (stopped() || !ids) return;
         if (editor.state.doc !== doc) return schedule(STAMP_DELAY_MS);
-        const stamped = stampBlockIdentityIds(editor, ids);
+        const stamped = stampBlockIdentityIds(editor, ids, kinds);
         if (
           (stamped === "mismatch" || stamped === "stale") &&
           attempt < STAMP_RETRIES
@@ -227,7 +240,7 @@ export function useBlockIdentityStamps(args: {
       clearTimeout(timer);
       editor.off("update", onUpdate);
     };
-  }, [editor, documentId, enabled]);
+  }, [editor, documentId, enabled, kinds]);
 }
 
 function linkTarget(doc: ProseMirrorNode, block: BlockAt): number | null {
