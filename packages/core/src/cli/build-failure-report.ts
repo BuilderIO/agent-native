@@ -55,9 +55,9 @@ export function appendOutputTail(tail: string, chunk: Buffer | string): string {
  * `close` waits for every holder of the stdio pipes and a descendant that
  * inherited them can delay it forever. A failure then waits for `close` so
  * buffered output is complete, but no longer than `drainMs`. A spawn `error`
- * before `exit` is final: Node follows it with `close`, which must not report
- * again. An `error` after `exit` is not a spawn failure and must not mask the
- * exit code, so it is ignored.
+ * before `exit` settles the helper, so a later `exit` is ignored. An `error`
+ * after `exit` is not a spawn failure and must not mask the exit code, so it
+ * is ignored.
  */
 export function settleBuildStep(
   child: EventEmitter,

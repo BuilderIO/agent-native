@@ -258,4 +258,30 @@ describe("CLI Sentry telemetry", () => {
       tsCode: "TS2307",
     });
   });
+
+  it.each([["customer-secret"], [42], [false]])(
+    "drops outputDrainTimedOut when its value is %j",
+    async (value) => {
+      const { sanitizeSentryEvent } = await import("./sentry-telemetry.js");
+
+      const event = sanitizeSentryEvent({
+        type: undefined,
+        extra: { exitCode: 1, outputDrainTimedOut: value },
+      });
+
+      expect(event.extra).toMatchObject({ exitCode: 1 });
+      expect(event.extra).not.toHaveProperty("outputDrainTimedOut");
+    },
+  );
+
+  it("keeps outputDrainTimedOut when its value is true", async () => {
+    const { sanitizeSentryEvent } = await import("./sentry-telemetry.js");
+
+    const event = sanitizeSentryEvent({
+      type: undefined,
+      extra: { exitCode: 1, outputDrainTimedOut: true },
+    });
+
+    expect(event.extra).toEqual({ exitCode: 1, outputDrainTimedOut: true });
+  });
 });

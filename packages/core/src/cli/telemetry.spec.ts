@@ -576,6 +576,9 @@ describe("CLI telemetry", () => {
       ["tsCode", "ts2307"],
       ["tsCode", "TS123"],
       ["tsCode", "TS123456"],
+      ["outputDrainTimedOut", "customer-secret"],
+      ["outputDrainTimedOut", 42],
+      ["outputDrainTimedOut", false],
     ])("omits %s when its value is %j", async (field, value) => {
       const cli = await newRun();
 
@@ -587,6 +590,20 @@ describe("CLI telemetry", () => {
       const extra = sentExceptions(fetchMock)[0].properties.exceptionExtra;
       expect(extra).toMatchObject({ exitCode: 1 });
       expect(extra).not.toHaveProperty(field);
+    });
+
+    it("keeps outputDrainTimedOut when its value is true", async () => {
+      const cli = await newRun();
+
+      cli.captureException(new Error("x"), {
+        handled: false,
+        extra: { exitCode: 1, outputDrainTimedOut: true },
+      });
+
+      expect(sentExceptions(fetchMock)[0].properties.exceptionExtra).toEqual({
+        exitCode: 1,
+        outputDrainTimedOut: true,
+      });
     });
 
     it("forwards the drain timeout flag only when the report carries it", async () => {

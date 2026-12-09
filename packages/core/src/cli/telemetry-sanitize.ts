@@ -112,6 +112,7 @@ const FIELD_VALUE_CHECKS: Readonly<
 > = {
   outputClass: (value) => BUILD_OUTPUT_CLASS_SET.has(value),
   tsCode: (value) => typeof value === "string" && TS_CODE_VALUE_RE.test(value),
+  outputDrainTimedOut: (value) => value === true,
 };
 
 const MAX_HINT_LENGTH = 20;
