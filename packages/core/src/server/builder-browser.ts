@@ -2763,7 +2763,7 @@ export async function provisionBuilderAccount(input: {
 export async function removeBuilderSpaceMember(input: {
   email: string;
   spaceId: string;
-  agentNativeUserId?: string;
+  agentNativeUserId?: string | undefined;
 }): Promise<void> {
   const email = normalizeProvisioningEmail(input.email);
   const { spaceId, agentNativeUserId } = input;
