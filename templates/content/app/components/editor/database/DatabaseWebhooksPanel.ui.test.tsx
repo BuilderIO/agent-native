@@ -17,7 +17,7 @@ vi.mock("sonner", () => ({
   toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn() }),
 }));
 
-const SECRET = "whsec_c2VjcmV0LXNob3duLW9uY2U=";
+const SECRET = "test-signing-secret-shown-once";
 
 const existing: DatabaseWebhook = {
   id: "wh-1",
