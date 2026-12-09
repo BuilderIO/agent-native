@@ -279,6 +279,18 @@ describe("flagSkillFile", () => {
     expect(flagSkillFile("scripts/local.py", "print(1 + 1)\n")).toEqual([]);
   });
 
+  it("points at the network call, not a function named fetch", () => {
+    expect(
+      flagSkillFile(
+        "scripts/fetch.py",
+        "import requests\n\n\ndef fetch(url):\n    return requests.get(url).text\n",
+      )[0]?.line,
+    ).toBe(5);
+    expect(
+      flagSkillFile("scripts/fetch.js", "async function fetch(url) {}\n"),
+    ).toEqual([]);
+  });
+
   it("flags a fetch call but not words that contain fetch", () => {
     expect(
       flagSkillFile("scripts/get.js", "await fetch(url);\n")[0]?.kind,

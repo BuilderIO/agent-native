@@ -101,21 +101,37 @@ function droppedText(transfer: DataTransfer): string {
 
 const SKIPPED_NAMES_SHOWN = 5;
 
-export function AddSkillDialog({
-  open,
-  onOpenChange,
-  scope,
-  canAddForEveryone,
-  onAdded,
-  onDescribe,
-}: {
-  open: boolean;
+type AddSkillStepsProps = {
   onOpenChange: (open: boolean) => void;
   scope: "personal" | "shared";
   canAddForEveryone: boolean;
   onAdded: (resource: Pick<ResourceMeta, "id">) => void;
   onDescribe?: ((message: AgentChatMessage) => Promise<void>) | undefined;
-}) {
+};
+
+export function AddSkillDialog({
+  open,
+  ...steps
+}: AddSkillStepsProps & { open: boolean }) {
+  return (
+    <Dialog open={open} onOpenChange={steps.onOpenChange}>
+      <DialogContent
+        className="sm:max-w-xl [&>*]:min-w-0"
+        data-add-skill-dialog
+      >
+        <AddSkillSteps {...steps} />
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function AddSkillSteps({
+  onOpenChange,
+  scope,
+  canAddForEveryone,
+  onAdded,
+  onDescribe,
+}: AddSkillStepsProps) {
   const t = useT();
   const textId = useId();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -135,19 +151,12 @@ export function AddSkillDialog({
   const [githubApp, setGithubApp] = useState<string | null>(null);
   const generation = useRef(0);
 
-  useEffect(() => {
-    generation.current += 1;
-    if (!open) return;
-    setText("");
-    setSource(null);
-    setFound(null);
-    setPicked(new Set());
-    setError(null);
-    setReading(false);
-    setDragging(false);
-    setDescribing(false);
-    setGithubApp(null);
-  }, [open]);
+  useEffect(
+    () => () => {
+      generation.current += 1;
+    },
+    [],
+  );
 
   const kind = classifySkillText(text);
   const busy = reading || preview.isPending || add.isPending || describing;
@@ -311,183 +320,181 @@ export function AddSkillDialog({
   ) : null;
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-xl" data-add-skill-dialog>
-        {found && source ? (
-          <SkillImportPreviewStep
-            found={found}
-            sourceLabel={source.label}
-            picked={picked}
-            onPickedChange={setPicked}
-            error={errorAlert}
-            adding={add.isPending}
-            scope={scope}
-            canAddForEveryone={canAddForEveryone}
-            onBack={() => {
-              setFound(null);
-              setError(null);
-            }}
-            onAdd={(shared) => void addPicked(shared)}
-          />
-        ) : (
-          <>
-            <DialogHeader>
-              <DialogTitle>
-                {t("agentChat.settingsResources.skills.import.title")}
-              </DialogTitle>
-              <DialogDescription>
-                {t("agentChat.settingsResources.skills.import.intro")}
-              </DialogDescription>
-            </DialogHeader>
-            <div className="grid gap-1.5">
-              <Label htmlFor={textId} className="sr-only">
-                {t("agentChat.settingsResources.skills.import.boxLabel")}
-              </Label>
-              <Textarea
-                id={textId}
-                autoFocus
-                rows={3}
-                value={text}
-                disabled={busy}
-                className="max-h-48 min-h-[76px] resize-y"
-                placeholder={t(
-                  "agentChat.settingsResources.skills.import.boxPlaceholder",
-                )}
-                onChange={(event) => {
-                  setText(event.target.value);
-                  setError(null);
-                  setGithubApp(null);
-                }}
-                onKeyDown={(event) => {
-                  if (
-                    event.key === "Enter" &&
-                    (event.metaKey || event.ctrlKey) &&
-                    kind !== "empty" &&
-                    !busy
-                  ) {
-                    event.preventDefault();
-                    void submitText();
-                  }
-                }}
-              />
-              {kind !== "empty" ? (
-                <p
-                  className="text-xs text-muted-foreground"
-                  aria-live="polite"
-                  data-skill-text-kind={kind}
-                >
-                  {textHint(t, kind)}
-                </p>
-              ) : null}
-            </div>
-            <div
-              data-skill-drop-zone
-              className={cn(
-                "flex flex-col items-center gap-3 rounded-md border border-dashed border-border px-4 py-5 text-center transition-colors",
-                dragging && "border-primary bg-accent/50",
+    <>
+      {found && source ? (
+        <SkillImportPreviewStep
+          found={found}
+          sourceLabel={source.label}
+          picked={picked}
+          onPickedChange={setPicked}
+          error={errorAlert}
+          adding={add.isPending}
+          scope={scope}
+          canAddForEveryone={canAddForEveryone}
+          onBack={() => {
+            setFound(null);
+            setError(null);
+          }}
+          onAdd={(shared) => void addPicked(shared)}
+        />
+      ) : (
+        <>
+          <DialogHeader>
+            <DialogTitle>
+              {t("agentChat.settingsResources.skills.import.title")}
+            </DialogTitle>
+            <DialogDescription>
+              {t("agentChat.settingsResources.skills.import.intro")}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-1.5">
+            <Label htmlFor={textId} className="sr-only">
+              {t("agentChat.settingsResources.skills.import.boxLabel")}
+            </Label>
+            <Textarea
+              id={textId}
+              autoFocus
+              rows={3}
+              value={text}
+              disabled={busy}
+              className="max-h-48 min-h-[76px] resize-y"
+              placeholder={t(
+                "agentChat.settingsResources.skills.import.boxPlaceholder",
               )}
-              onDragOver={(event) => {
-                event.preventDefault();
-                if (!busy) setDragging(true);
+              onChange={(event) => {
+                setText(event.target.value);
+                setError(null);
+                setGithubApp(null);
               }}
-              onDragLeave={() => setDragging(false)}
-              onDrop={(event) => {
-                event.preventDefault();
-                setDragging(false);
-                if (busy) return;
-                const transfer = event.dataTransfer;
-                const dropped = droppedText(transfer);
-                if (dropped) {
-                  setText(dropped);
-                  setError(null);
-                  setGithubApp(null);
-                  return;
+              onKeyDown={(event) => {
+                if (
+                  event.key === "Enter" &&
+                  (event.metaKey || event.ctrlKey) &&
+                  kind !== "empty" &&
+                  !busy
+                ) {
+                  event.preventDefault();
+                  void submitText();
                 }
-                void takeFiles(() => pickedFromDrop(transfer));
               }}
-            >
-              {reading ? (
-                <Spinner size={20} />
-              ) : (
-                <IconUpload className="size-5 text-muted-foreground" />
-              )}
-              <p className="text-sm text-muted-foreground">
-                {t("agentChat.settingsResources.skills.import.dropHint")}
+            />
+            {kind !== "empty" ? (
+              <p
+                className="text-xs text-muted-foreground"
+                aria-live="polite"
+                data-skill-text-kind={kind}
+              >
+                {textHint(t, kind)}
               </p>
-              <div className="flex flex-wrap justify-center gap-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={busy}
-                  onClick={() => fileInputRef.current?.click()}
-                >
-                  <IconFile />
-                  {t("agentChat.settingsResources.skills.import.chooseFiles")}
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={busy}
-                  onClick={() => folderInputRef.current?.click()}
-                >
-                  <IconFolder />
-                  {t("agentChat.settingsResources.skills.import.chooseFolder")}
-                </Button>
-              </div>
-              <input
-                ref={fileInputRef}
-                type="file"
-                multiple
-                accept=".md,.markdown,.zip,.skill,text/markdown,application/zip"
-                className="hidden"
-                data-skill-files-input
-                onChange={(event) => {
-                  const files = Array.from(event.target.files ?? []);
-                  event.target.value = "";
-                  if (files.length > 0) {
-                    void takeFiles(async () => pickedFromInput(files));
-                  }
-                }}
-              />
-              <input
-                ref={folderInputRef}
-                type="file"
-                className="hidden"
-                data-skill-folder-input
-                {...FOLDER_INPUT_PROPS}
-                onChange={(event) => {
-                  const files = Array.from(event.target.files ?? []);
-                  event.target.value = "";
-                  if (files.length > 0) {
-                    void takeFiles(async () => pickedFromInput(files));
-                  }
-                }}
-              />
-            </div>
-            {errorAlert}
-            <DialogFooter className="gap-2 sm:gap-0">
+            ) : null}
+          </div>
+          <div
+            data-skill-drop-zone
+            className={cn(
+              "flex flex-col items-center gap-3 rounded-md border border-dashed border-border px-4 py-5 text-center transition-colors",
+              dragging && "border-primary bg-accent/50",
+            )}
+            onDragOver={(event) => {
+              event.preventDefault();
+              if (!busy) setDragging(true);
+            }}
+            onDragLeave={() => setDragging(false)}
+            onDrop={(event) => {
+              event.preventDefault();
+              setDragging(false);
+              if (busy) return;
+              const transfer = event.dataTransfer;
+              const dropped = droppedText(transfer);
+              if (dropped) {
+                setText(dropped);
+                setError(null);
+                setGithubApp(null);
+                return;
+              }
+              void takeFiles(() => pickedFromDrop(transfer));
+            }}
+          >
+            {reading ? (
+              <Spinner size={20} />
+            ) : (
+              <IconUpload className="size-5 text-muted-foreground" />
+            )}
+            <p className="text-sm text-muted-foreground">
+              {t("agentChat.settingsResources.skills.import.dropHint")}
+            </p>
+            <div className="flex flex-wrap justify-center gap-2">
               <Button
                 type="button"
                 variant="outline"
-                onClick={() => onOpenChange(false)}
+                size="sm"
+                disabled={busy}
+                onClick={() => fileInputRef.current?.click()}
               >
-                {t("agentChat.settingsResources.skills.import.cancel")}
+                <IconFile />
+                {t("agentChat.settingsResources.skills.import.chooseFiles")}
               </Button>
               <Button
                 type="button"
-                disabled={kind === "empty" || busy}
-                onClick={() => void submitText()}
+                variant="outline"
+                size="sm"
+                disabled={busy}
+                onClick={() => folderInputRef.current?.click()}
               >
-                {preview.isPending || describing ? <Spinner /> : null}
-                {primaryLabel(t, kind)}
+                <IconFolder />
+                {t("agentChat.settingsResources.skills.import.chooseFolder")}
               </Button>
-            </DialogFooter>
-          </>
-        )}
-      </DialogContent>
-    </Dialog>
+            </div>
+            <input
+              ref={fileInputRef}
+              type="file"
+              multiple
+              accept=".md,.markdown,.zip,.skill,text/markdown,application/zip"
+              className="hidden"
+              data-skill-files-input
+              onChange={(event) => {
+                const files = Array.from(event.target.files ?? []);
+                event.target.value = "";
+                if (files.length > 0) {
+                  void takeFiles(async () => pickedFromInput(files));
+                }
+              }}
+            />
+            <input
+              ref={folderInputRef}
+              type="file"
+              className="hidden"
+              data-skill-folder-input
+              {...FOLDER_INPUT_PROPS}
+              onChange={(event) => {
+                const files = Array.from(event.target.files ?? []);
+                event.target.value = "";
+                if (files.length > 0) {
+                  void takeFiles(async () => pickedFromInput(files));
+                }
+              }}
+            />
+          </div>
+          {errorAlert}
+          <DialogFooter className="gap-2 sm:gap-0">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => onOpenChange(false)}
+            >
+              {t("agentChat.settingsResources.skills.import.cancel")}
+            </Button>
+            <Button
+              type="button"
+              disabled={kind === "empty" || busy}
+              onClick={() => void submitText()}
+            >
+              {preview.isPending || describing ? <Spinner /> : null}
+              {primaryLabel(t, kind)}
+            </Button>
+          </DialogFooter>
+        </>
+      )}
+    </>
   );
 }
 

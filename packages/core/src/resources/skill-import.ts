@@ -223,7 +223,7 @@ const INSTRUCTION_OVERRIDES = [
 const SCRIPT_EXTENSIONS = /\.(sh|bash|zsh|py|js|mjs|cjs|ts|rb|ps1|pl|php)$/i;
 
 const NETWORK_CALLS =
-  /\b(?:curl|wget|nc|ncat|Invoke-WebRequest|Invoke-RestMethod|urllib|requests\.(?:get|post|put|delete|request)|http\.client|httpx|aiohttp|axios|XMLHttpRequest|socket\.(?:socket|connect)|net\.connect|https?\.request)\b|\bfetch\s*\(/;
+  /\b(?:curl|wget|nc|ncat|Invoke-WebRequest|Invoke-RestMethod|urllib|requests\.(?:get|post|put|delete|request)|http\.client|httpx|aiohttp|axios|XMLHttpRequest|socket\.(?:socket|connect)|net\.connect|https?\.request)\b|(?<!\b(?:def|function)\s+)\bfetch\s*\(/;
 
 function lineOf(text: string, index: number): number {
   let line = 1;
