@@ -14,7 +14,6 @@ import {
   LOAD_TIMEOUT_MS,
   SURFACES,
   baselineSection,
-  loadAppCatalogs,
   withCatalogClient,
   type AppCatalog,
   type SurfaceCatalog,
@@ -25,6 +24,7 @@ import {
   isFrameworkMcpTool,
   preferMcpAppActions,
 } from "./framework-tools.js";
+import { loadSharedAppCatalogs } from "./shared-app-catalogs.harness.js";
 
 // The guard and this spec read the baseline through the same function, so the
 // list the guard compares with the base branch is the list checked here.
@@ -345,7 +345,7 @@ describe("MCP framework runtime boundary", () => {
 });
 
 beforeAll(async () => {
-  apps = await loadAppCatalogs(catalogContractAppIdsFromEnv());
+  apps = await loadSharedAppCatalogs(catalogContractAppIdsFromEnv());
 }, LOAD_TIMEOUT_MS);
 
 type Hint = "readOnlyHint" | "destructiveHint" | "openWorldHint";

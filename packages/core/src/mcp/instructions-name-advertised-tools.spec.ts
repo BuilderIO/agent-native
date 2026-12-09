@@ -6,10 +6,10 @@ import { beforeAll, describe, expect, it } from "vitest";
 import {
   LOAD_TIMEOUT_MS,
   defaultProductionTools,
-  loadAppCatalogs,
   repoRoot,
   type AppCatalog,
 } from "./advertised-catalog.harness.js";
+import { loadSharedAppCatalogs } from "./shared-app-catalogs.harness.js";
 
 // Every token in static instructions that could be a tool name: anything in
 // backticks, plus hyphenated or underscored words. Nothing is excluded by
@@ -370,7 +370,7 @@ describe("static MCP instructions name only advertised tools", () => {
   let apps: AppCatalog[] = [];
 
   beforeAll(async () => {
-    apps = (await loadAppCatalogs(catalogContractAppIdsFromEnv())).filter(
+    apps = (await loadSharedAppCatalogs(catalogContractAppIdsFromEnv())).filter(
       (app) => app.instructions,
     );
   }, LOAD_TIMEOUT_MS);

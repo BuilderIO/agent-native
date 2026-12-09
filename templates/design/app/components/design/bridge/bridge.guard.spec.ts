@@ -9,11 +9,17 @@ import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { chromium, type Page } from "@playwright/test";
+import {
+  type Browser,
+  type BrowserContext,
+  type BrowserContextOptions,
+  chromium,
+  type Page,
+} from "@playwright/test";
 import { build } from "esbuild";
 import postcss from "postcss";
 import ts from "typescript";
-import { describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { handleDesignHotkey } from "@/hooks/useDesignHotkeys";
 import { runRecordPendingLiveStructureEdit } from "@/pages/design-editor/commands/record-pending-live-structure-edit";
@@ -77,6 +83,25 @@ function compileBridgeFunction<T extends (...args: any[]) => any>(
     ...Object.keys(globals),
     `${ts.transpile(source.slice(start, end), { target: ts.ScriptTarget.ES2020 })}; return ${name};`,
   )(...Object.values(globals)) as T;
+}
+
+let sharedBrowser: Browser;
+beforeAll(async () => {
+  sharedBrowser = await chromium.launch({ headless: true });
+});
+afterAll(async () => {
+  await sharedBrowser.close();
+});
+function isolatedBrowser() {
+  const contexts: BrowserContext[] = [];
+  return {
+    async newPage(options?: BrowserContextOptions) {
+      const context = await sharedBrowser.newContext(options);
+      contexts.push(context);
+      return context.newPage();
+    },
+    close: () => Promise.all(contexts.map((context) => context.close())),
+  };
 }
 
 describe("cross-screen grid source span resolution", () => {
@@ -966,7 +991,7 @@ describe("editor chrome shared gesture controller", () => {
     "does not preview or commit a selected-box click, then commits one real drag",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       const pageErrors: string[] = [];
 
       try {
@@ -1227,7 +1252,7 @@ it(
   "answers cross-screen modifier snapshot probes with the current S-key state",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage();
       await page.setContent(`<!doctype html>
@@ -1453,7 +1478,7 @@ it(
   "timestamps parent modifier transitions on the parent window's clock",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage();
       await page.setContent(
@@ -1633,7 +1658,7 @@ it(
   "embedded canvas gesture bridge preserves app input unless pan navigation is active",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -1826,7 +1851,7 @@ it(
   "embedded canvas gesture bridge recovers from host focus loss mid-pan",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
 
     try {
       const page = await browser.newPage({
@@ -1910,7 +1935,7 @@ it(
   "editor chrome bridge lets plain wheel scroll the underlying app shell",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -1987,7 +2012,7 @@ it(
   "editor chrome bridge coalesces selection-overlay refreshes across a scroll-event burst",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -2063,7 +2088,7 @@ it(
   "editor chrome bridge keeps marquee selection alive across host clear-selection replay",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -2128,7 +2153,7 @@ it(
   "editor chrome bridge cancels an active element drag on Escape",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -2235,7 +2260,7 @@ it(
   "editor chrome bridge keeps a free element free when dragged into a plain container (no strip, no auto-layout conversion)",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -2299,7 +2324,7 @@ it(
   "editor chrome bridge (live reflow) lifts and follows a dragged flow element, then restores it on drop",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -2392,7 +2417,7 @@ it(
   "editor chrome bridge (live reflow OFF) leaves a dragged flow element untransformed",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -2450,7 +2475,7 @@ it(
   "editor chrome bridge (live reflow) Ctrl-drag free-places a flow element at the exact release point",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -2518,7 +2543,7 @@ it(
   "editor chrome bridge (live reflow) honors Ctrl pressed only at release (free-place)",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -2573,7 +2598,7 @@ it(
   "editor chrome bridge (live reflow) clears drag transforms on pointercancel without committing",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -2651,7 +2676,7 @@ it(
   "editor chrome bridge (live reflow) parts siblings during a packed reorder, then restores them on drop",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -2730,7 +2755,7 @@ it(
   "editor chrome bridge keeps the previous primary outlined during shift-click multi-select",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -2811,7 +2836,7 @@ it(
   "editor chrome bridge reports each dragged SVG shape's pre-drag translate as its revert baseline",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -2938,7 +2963,7 @@ it.each([
   "editor chrome bridge refuses to drag $name",
   { timeout: 30_000 },
   async ({ selectorGroups, altKey, badge }) => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -3034,7 +3059,7 @@ it(
   "editor chrome bridge omits a move position badge and locks to the dominant axis while Shift is held during a move drag",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -3109,7 +3134,7 @@ it(
   "editor chrome bridge snaps a dragged element to a sibling's edge and shows a snap guide, bypassed while Cmd/Ctrl is held",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -3221,7 +3246,7 @@ it(
   "editor chrome bridge renders hover and selection outlines with the same weight",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -3289,7 +3314,7 @@ it(
   "keeps chrome theme tokens on its host and hands pointer ownership back in Interact",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -3450,7 +3475,7 @@ it(
   "editor chrome bridge keeps viewer selection inspectable without transform handles",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -3513,7 +3538,7 @@ it(
   "editor chrome bridge double-click on a non-text element selects the hit-tested child instead of doing nothing",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -3585,7 +3610,7 @@ it(
   "a plain click selects content inside a screen and its top-level layer on the board",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -3655,7 +3680,7 @@ it(
   "plain clicks keep a generated wrapper selected; modifier-click drills into text, then double-click edits it",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -3776,7 +3801,7 @@ it(
   "reports a paragraph with an inline span as a whole text style root",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 900, height: 700 },
@@ -3840,7 +3865,7 @@ it(
   "editor chrome bridge answers a plain click with the top-level group and a Cmd+click with the leaf",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -3973,7 +3998,7 @@ it(
   "editor chrome bridge K-scale tool proportionally scales border width and font size during resize; a normal resize leaves them untouched",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -4076,7 +4101,7 @@ it(
   "editor chrome bridge K-scale tool scales the type inside the resized element and returns each scaled node in one batch",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -4188,7 +4213,7 @@ it(
   "external K-scale only collects visual nodes, including hidden authored layers and SVG",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
 
     try {
       const page = await browser.newPage();
@@ -4282,7 +4307,7 @@ it(
   "cancels external K-scale preview before restoring its unchanged source",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
 
     try {
       const page = await browser.newPage();
@@ -4369,7 +4394,7 @@ it(
   "editor chrome bridge K scaling preserves computed fixed and em geometry, responsive percentages, and non-length values",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -4566,7 +4591,7 @@ it(
   "editor chrome bridge scales a multi-selection from the group bounds handle, with the K tool scaling stroke and type too",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -4722,7 +4747,7 @@ it(
   "editor chrome bridge group scale keeps a rotated member centred and restores an in-flow member on Escape",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -4856,7 +4881,7 @@ it(
   "editor chrome bridge resize seeds the origin from rendered pixels for every non-px CSS width/height unit (%, vw/vh, rem, em, calc)",
   { timeout: 60_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -4971,7 +4996,7 @@ it(
   "editor chrome bridge SE-corner resize of a width:100% element grows width from its rendered size, not from a shrunk parsed-percentage value",
   { timeout: 60_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -5041,7 +5066,7 @@ it(
   "editor chrome bridge resize commits only the axis the user actually dragged, leaving a percentage width untouched on a pure vertical drag",
   { timeout: 60_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -5100,7 +5125,7 @@ it(
   "editor chrome bridge renders gradient edit handles for gradient-edit-target and emits gradient-edit-change while dragging an endpoint",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -5230,7 +5255,7 @@ it(
   "editor chrome bridge keeps the gradient handle through drag and keyboard commits",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -5342,7 +5367,7 @@ it(
   "editor chrome bridge clears the gradient overlay on gradient-edit-clear and stays inert with zero hit-test interference when no target is set",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -5418,7 +5443,7 @@ it(
   "editor chrome bridge sets/clears data-an-state-preview on state-preview messages, activating the twin CSS rule",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -5500,7 +5525,7 @@ it(
   "editor chrome bridge moves the state-preview attribute off the previous node when a new state-preview message targets a different node",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -5567,7 +5592,7 @@ it(
   "editor chrome bridge previews localhost interaction states by selector and clears temporary styles without touching base inline styles",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -5673,7 +5698,7 @@ it(
   "editor chrome bridge padding handle: only the handle line drags padding, elsewhere in the padding band moves the element",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -5768,7 +5793,7 @@ it(
   "editor chrome bridge padding handle: hatch + value box show on hover and stay while dragging",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -5869,7 +5894,7 @@ it(
   "editor chrome bridge restores the drop-insertion line for in-screen flow reorder, scaled for zoomed-out overview",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -5964,7 +5989,7 @@ it(
   "editor chrome bridge clamps selection-handle inward hit reach on small elements at low zoom while keeping large-element hit zones constant on screen",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -6176,9 +6201,7 @@ describe("editor chrome bridge — text editing session", () => {
     await page.waitForSelector("[data-agent-native-text-editing]");
   }
 
-  async function launchTextEditPage(
-    browser: import("@playwright/test").Browser,
-  ) {
+  async function launchTextEditPage(browser: BrowserContext) {
     const pageErrors: string[] = [];
     const page = await browser.newPage({
       viewport: { width: 900, height: 700 },
@@ -6218,7 +6241,7 @@ describe("editor chrome bridge — text editing session", () => {
     "T2: Enter inserts a line break instead of committing; Escape commits",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const { page, pageErrors } = await launchTextEditPage(browser);
         await beginTextEditOnTarget(page);
@@ -6255,7 +6278,7 @@ describe("editor chrome bridge — text editing session", () => {
     "clears the native selection when a text edit blurs",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const { page, pageErrors } = await launchTextEditPage(browser);
         await beginTextEditOnTarget(page);
@@ -6299,7 +6322,7 @@ describe("editor chrome bridge — text editing session", () => {
     "blurs an active text edit when bridge reconfiguration disables text editing",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const { page, pageErrors } = await launchTextEditPage(browser);
         await beginTextEditOnTarget(page);
@@ -6343,7 +6366,7 @@ describe("editor chrome bridge — text editing session", () => {
     "keeps native text selection available when the host replays editable state",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const { page, pageErrors } = await launchTextEditPage(browser);
         await beginTextEditOnTarget(page);
@@ -6472,7 +6495,7 @@ describe("editor chrome bridge — text editing session", () => {
     "clears the native selection when the host deselects the text element",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const { page, pageErrors } = await launchTextEditPage(browser);
         await beginTextEditOnTarget(page);
@@ -6513,7 +6536,7 @@ describe("editor chrome bridge — text editing session", () => {
     "T26: truncated text expands only for the edit session and restores its layout",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const { page, pageErrors } = await launchTextEditPage(browser);
         const before = await page.evaluate(() => {
@@ -6588,7 +6611,7 @@ describe("editor chrome bridge — text editing session", () => {
     "T27: inspector Enter resumes the same selected text range",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const { page, pageErrors } = await launchTextEditPage(browser);
         await collectBridgeMessages(page);
@@ -6782,7 +6805,7 @@ describe("editor chrome bridge — text editing session", () => {
     "T3: composing keydown (IME) does not trigger Escape/Enter handling",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const { page, pageErrors } = await launchTextEditPage(browser);
         await beginTextEditOnTarget(page);
@@ -6842,7 +6865,7 @@ describe("editor chrome bridge — text editing session", () => {
     "T5: double-click on an <img> does not make it contenteditable",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const pageErrors: string[] = [];
         const page = await browser.newPage({
@@ -6889,7 +6912,7 @@ describe("editor chrome bridge — text editing session", () => {
     "T12: repeated range style application on the same range reuses one span (no nesting)",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const { page, pageErrors } = await launchTextEditPage(browser);
         await beginTextEditOnTarget(page);
@@ -6970,7 +6993,7 @@ describe("editor chrome bridge — text editing session", () => {
     "hands range-only live formatting to the host with its relative source operation",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const { page, pageErrors } = await launchTextEditPage(browser);
         await beginTextEditOnTarget(page);
@@ -7070,7 +7093,7 @@ describe("editor chrome bridge — text editing session", () => {
     "T19: refreshOverlays preserves the session's captured min-width/min-height",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const { page, pageErrors } = await launchTextEditPage(browser);
         await beginTextEditOnTarget(page);
@@ -7106,7 +7129,7 @@ describe("editor chrome bridge — text editing session", () => {
     "T21: Cmd/Ctrl+B and Cmd/Ctrl+I toggle bold/italic within the edit session",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const { page, pageErrors } = await launchTextEditPage(browser);
         await beginTextEditOnTarget(page);
@@ -7147,7 +7170,7 @@ describe("editor chrome bridge — text editing session", () => {
     "T4: a forced document replacement during an active edit commits it and removes the session's listeners (no leaked selectionchange)",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const { page, pageErrors } = await launchTextEditPage(browser);
         await beginTextEditOnTarget(page);
@@ -7202,7 +7225,7 @@ describe("editor chrome bridge — text editing session", () => {
     "T25: a forced document replacement cannot collapse to the selected subtree",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const { page, pageErrors } = await launchTextEditPage(browser);
         await beginTextEditOnTarget(page);
@@ -7238,7 +7261,7 @@ describe("editor chrome bridge — text editing session", () => {
     "T13: a runtime content update dropped during an active edit is applied once the edit ends",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const { page, pageErrors } = await launchTextEditPage(browser);
         await beginTextEditOnTarget(page);
@@ -7278,7 +7301,7 @@ describe("editor chrome bridge — text editing session", () => {
     "T11: a style-change targeting the re-anchored ancestor selector still applies as a range style to the active edit session",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const pageErrors: string[] = [];
         const page = await browser.newPage({
@@ -7433,7 +7456,7 @@ describe("editor chrome bridge — text editing session", () => {
     "T20: rapid keystrokes during an edit session coalesce chrome-update postMessages instead of firing one per event",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const { page, pageErrors } = await launchTextEditPage(browser);
         await beginTextEditOnTarget(page);
@@ -7484,7 +7507,7 @@ describe("editor chrome bridge — text editing session", () => {
     "T22: begin-text-edit for a node that lands in the DOM later still activates (bounded retry window)",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const { page, pageErrors } = await launchTextEditPage(browser);
 
@@ -7538,7 +7561,7 @@ describe("editor chrome bridge — text editing session", () => {
     "T23: Escape exits a STALE session (edited node detached by a patch) and restores the shield",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const { page, pageErrors } = await launchTextEditPage(browser);
         await page.evaluate(() => {
@@ -7585,7 +7608,7 @@ describe("editor chrome bridge — text editing session", () => {
     "T23: a pointerdown self-heals a stale session and the very next gesture can drag again",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const pageErrors: string[] = [];
         const page = await browser.newPage({
@@ -7678,7 +7701,7 @@ describe("editor chrome bridge — text editing session", () => {
     "T23: a runtime content update is not buffered forever behind a stale session",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const { page, pageErrors } = await launchTextEditPage(browser);
         await page.evaluate(() => {
@@ -7731,7 +7754,7 @@ describe("editor chrome bridge — text editing session", () => {
     "T24: lost text-edit focus refocuses for typing but forwards Delete to the host",
     { timeout: 30_000 },
     async () => {
-      const browser = await chromium.launch({ headless: true });
+      const browser = isolatedBrowser();
       try {
         const pageErrors: string[] = [];
         const page = await browser.newPage({
@@ -7851,7 +7874,7 @@ it(
   "editor chrome bridge rotation drag preserves computed transform from a class rule",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -7981,7 +8004,7 @@ it(
   "editor chrome bridge maps radius drags through rotated and independently scaled ancestors",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -8111,7 +8134,7 @@ it.each(["200px", "20000px"])(
   "positions oversized CSS radius handles at the rendered corner (%s)",
   { timeout: 30_000 },
   async (borderRadius) => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 700, height: 300 },
@@ -8201,7 +8224,7 @@ it(
   "keeps untouched normalized corners stable during an Alt radius drag",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 700, height: 300 },
@@ -8282,7 +8305,7 @@ it(
   "does not snap a lone oversized corner below its rendered radius during Alt drag",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 700, height: 300 },
@@ -8348,7 +8371,7 @@ it(
   "keeps the oversized ellipse under the pointer during an Alt drag",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 700, height: 300 },
@@ -8432,7 +8455,7 @@ it(
   "keeps the oversized ellipse under the pointer during a whole-shape drag",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 700, height: 300 },
@@ -8499,7 +8522,7 @@ it(
   "shows the radius handle when selection changes under a stationary pointer",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 900, height: 700 },
@@ -8546,7 +8569,7 @@ it(
   "refreshes radius-handle hover when the selected element resizes under a stationary pointer",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 900, height: 700 },
@@ -8624,7 +8647,7 @@ it(
   "clears radius-handle hover after exiting the selection overlay",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 900, height: 700 },
@@ -8680,7 +8703,7 @@ it.each(["rectangle", "polygon"] as const)(
   "clears %s radius-handle hover when a captured drag ends on the shield",
   { timeout: 30_000 },
   async (kind) => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const isRectangle = kind === "rectangle";
       const id = isRectangle ? "rectangle" : "polygon";
@@ -8754,7 +8777,7 @@ it.each(["rectangle", "polygon"] as const)(
   "restores %s radius-handle preview when pointer capture is canceled or lost",
   { timeout: 30_000 },
   async (kind) => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const isRectangle = kind === "rectangle";
       const id = isRectangle ? "rectangle" : "polygon";
@@ -8878,7 +8901,7 @@ it(
   "refreshes radius handles when a referenced sibling-SVG pattern changes",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -8951,7 +8974,7 @@ it(
   "shows radius handles for visible zero-length round and square pattern strokes",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 900, height: 700 },
@@ -8985,7 +9008,7 @@ it(
   "shows radius handles on supported shapes only when they have visible paint",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 900, height: 700 },
@@ -9467,7 +9490,7 @@ it(
   "maps a polygon radius handle through a letterboxed SVG viewport during drag",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const points = [
         [100, 0],
@@ -9572,7 +9595,7 @@ it.each(["polygon", "star"] as const)(
   "rounds %s geometry and moves its radius handle during the drag",
   { timeout: 30_000 },
   async (kind) => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const points =
         kind === "polygon"
@@ -9866,7 +9889,7 @@ it(
   "editor chrome bridge nests a dragged rectangle into a plain rectangle target as a free child (no auto-layout conversion)",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -9996,7 +10019,7 @@ it(
   "editor chrome bridge nests dragged text into a plain rectangle target the same way",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -10080,7 +10103,7 @@ it.each([
   "editor chrome bridge rebases left/top into the new parent's space on an absolute-container nest drop on the $surface",
   { timeout: 30_000 },
   async ({ board, release }) => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -10207,7 +10230,7 @@ it(
   "editor chrome bridge rebases left/top correctly through TWO levels of nested containing blocks under a non-zero board offset",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -10314,7 +10337,7 @@ it(
   "editor chrome bridge removes the finite board render offset when nesting into a frame",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -10405,7 +10428,7 @@ it(
   "editor chrome bridge respects the insertion index when dropping between existing children of a converted container",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -10494,7 +10517,7 @@ it(
   "editor chrome bridge does NOT nest a dragged element onto a leaf (image/text) target",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -10584,7 +10607,7 @@ it(
   "editor chrome bridge un-nests an absolute child dropped outside its clipped frame onto the screen",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -10687,7 +10710,7 @@ it(
   "editor chrome bridge moves every multi-selected member by the same delta and keeps the selection",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -10780,7 +10803,7 @@ it(
   "editor chrome bridge drops a multi-selected group consecutively into a container as free children (no auto-layout conversion)",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -10880,7 +10903,7 @@ it(
   "editor chrome bridge lifts SCROLLABLE clipping ancestors during a drag",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -10956,7 +10979,7 @@ it(
   "editor chrome bridge round-trips flow child through freeform root, flow, and absolute container",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -11086,7 +11109,7 @@ it(
   "editor chrome bridge honors Space retain-parent and Control Ignore-auto-layout modifiers",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -11187,7 +11210,7 @@ it(
   "editor chrome bridge still collapses the selection on a plain click (no drag) on a group member",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -11269,7 +11292,7 @@ it(
   "editor chrome bridge renders selection outline, handles, and the spacing badge at constant screen size across zoom levels",
   { timeout: 60_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const observed: Array<{
@@ -11368,7 +11391,7 @@ it(
   "editor chrome bridge adapts the board-default white text color to inherit when nesting into a light container",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -11463,7 +11486,7 @@ it(
   "editor chrome bridge shows a between-children insertion line when hovering a container gap and drops at that slot (B5-4)",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -11544,7 +11567,7 @@ it(
   "editor chrome bridge keeps the padding value box visible across a same-selection host replay (B5-15)",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -11621,7 +11644,7 @@ it(
   "editor chrome bridge reads React jsxDEV source provenance from the development Fiber stack",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -11734,7 +11757,7 @@ it(
   "publishes local layers immediately and captures shared HTML after the latest reservation",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage();
       await page.setContent(
@@ -12060,7 +12083,7 @@ it(
   "runtime layers qualify shared React shell identities by screen so hover and selection keep the correct route owner",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const screens = [
@@ -12178,7 +12201,7 @@ it(
   "runtime export snapshots preserve live stylesheet rules and responsive image sources",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage();
       await page.setContent(`<!doctype html>
@@ -12271,7 +12294,7 @@ it(
   "ordinary image events skip captured sources and refresh changed sources",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage();
       await page.setContent(`<!doctype html>
@@ -12402,7 +12425,7 @@ it(
   "runtime export resource inlining fails when its shared deadline aborts fetches",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage();
       await page.setContent("<!doctype html><html><body></body></html>");
@@ -12474,7 +12497,7 @@ it(
   "runtime export resource streams cancel when a resource exceeds its byte cap",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage();
       await page.setContent("<!doctype html><html><body></body></html>");
@@ -12524,7 +12547,7 @@ it(
   "runtime export resource streams enforce the shared byte cap",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage();
       await page.setContent("<!doctype html><html><body></body></html>");
@@ -12574,7 +12597,7 @@ it(
   "runtime layer snapshots reject serialized resource payloads above 5 MB",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage();
       await page.route("https://export.test/**", (route) => route.abort());
@@ -12628,7 +12651,7 @@ it(
   "CSS resource rewriting ignores comments and strings",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage();
       await page.setContent("<!doctype html><html><body></body></html>");
@@ -12681,7 +12704,7 @@ it(
   "deduplicates CSS resources and bounds concurrent fetches",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage();
       await page.setContent("<!doctype html><html><body></body></html>");
@@ -12749,7 +12772,7 @@ it(
   "preserves media qualifiers when inlining CSS imports",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage();
       await page.setContent("<!doctype html><html><body></body></html>");
@@ -12793,7 +12816,7 @@ it(
   "runtime export snapshots preserve live form state and reject uncapturable surfaces",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage();
@@ -12870,7 +12893,7 @@ it(
   "runtime Layers ignores animation churn but refreshes semantic layout and tree mutations",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -12991,7 +13014,7 @@ it(
   "editor chrome bridge mints a pendingNodeId for id-less nodes without changing selector resolution (B5-5 bridge side)",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -13059,7 +13082,7 @@ it(
   "editor chrome bridge rejects reordering an Alpine x-for template clone with visible feedback and no DOM mutation",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -13178,7 +13201,7 @@ it(
   "editor chrome bridge rejects text-editing an Alpine x-for template clone with visible feedback and no contenteditable mutation",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -13282,7 +13305,7 @@ it(
   "editor chrome bridge still reorders a normal (non-template) flow child normally, unaffected by the template-clone rejection",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -13926,7 +13949,7 @@ it(
   "editor chrome bridge keeps an exited frame available as an auto-layout insertion anchor",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -14057,7 +14080,7 @@ it(
   "editor chrome bridge keeps a deep unnest target at the board root instead of rewriting it inside the exited frame",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -14181,7 +14204,7 @@ it(
   "editor chrome bridge uses the exited frame for empty-area drops and preserves explicit sibling slots",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -14395,7 +14418,7 @@ it(
   "editor chrome bridge promotes a deeply nested absolute drop through clipped ancestors to the board root",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const page = await browser.newPage({
       viewport: { width: 900, height: 700 },
     });
@@ -14516,7 +14539,7 @@ it(
   "editor chrome bridge does not nest a dragged element onto a leaf-content flex button (drop-on-leaf), and still nests onto a real flex container",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -14652,7 +14675,7 @@ it(
   "editor chrome bridge strips leftover position/left/top when an absolute-positioned element flow-inserts into an auto-layout container (absolute-into-flow teleport fix)",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -14732,7 +14755,7 @@ it(
   "editor chrome bridge keeps position:absolute for an absolute-container drop (does not over-strip a genuinely absolute target)",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -14799,7 +14822,7 @@ it(
   "editor chrome bridge drags a framed element without restyling it: no fade, no drop-target highlight, and no z-order change inside its own frame",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -14863,7 +14886,7 @@ it(
   "editor chrome bridge keeps the dragged element at full opacity while it hovers a different frame as a drop target",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -14923,7 +14946,7 @@ it(
   "hit-test bridge exposes review anchor, rect, and focus messages for opaque preview frames",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -15101,7 +15124,7 @@ it(
   "editor chrome bridge prefers a unique node-id preview target over a shifted source-equivalent selector",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -15191,7 +15214,7 @@ it(
   "hit-test bridge mints a stable pendingNodeId for an anchor with no stable id, without spamming re-mints across repeated hovers",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -15278,7 +15301,7 @@ it(
   "hit-test bridge does not mint a pendingNodeId when the anchor already has a stable node id",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -15340,7 +15363,7 @@ it(
   "hit-test bridge keeps the document body as the root fallback without minting an anchor id",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -15402,7 +15425,7 @@ it(
   "hit-test bridge resolves a hover over the gap BETWEEN children to a before/after slot instead of inside-append",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -15479,7 +15502,7 @@ it(
   "hit-test bridge still resolves an empty auto-layout container to placement inside (no children to route to)",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -15540,7 +15563,7 @@ it(
   "resolves the reparent target to the hovered pristine flex row, not its outer ancestor",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -15629,7 +15652,7 @@ it(
   "rolls back parent, DOM position, and stripped inline styles when the host rejects the move",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -15745,7 +15768,7 @@ it(
   "applies host-driven runtime layer moves by unique source ids and rolls rejected moves back",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -15922,7 +15945,7 @@ it(
   "editor chrome bridge resolves a drop into a container whose ONLY children are x-for clones to a container-inside anchor, never a clone",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -16033,7 +16056,7 @@ it(
   "editor chrome bridge prefers the nearest NON-clone static sibling as anchor when a container mixes clone and static children",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -16112,7 +16135,7 @@ it(
   "hit-test bridge resolves a hover over a container whose ONLY children are x-for clones to a container-inside anchor, never a clone",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -16204,7 +16227,7 @@ it(
   "hit-test bridge recognizes a plain absolute frame as a container",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 900, height: 700 },
@@ -16253,7 +16276,7 @@ it(
   "hit-test bridge prefers the nearest NON-clone static sibling as anchor when a container mixes clone and static children",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -16333,7 +16356,7 @@ it.each(["row", "column"] as const)(
   "editor chrome bridge flow-inserts %s-flow grid children without freezing auto placement",
   { timeout: 30_000 },
   async (flow) => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -16427,7 +16450,7 @@ it(
   "editor chrome bridge shows an insertion line over an occupied explicit grid cell",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -16497,7 +16520,7 @@ it(
   "editor chrome bridge declines grid-cell targets occupied by in-flow generated items",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -16541,7 +16564,7 @@ it(
   "editor chrome bridge bounds RTL displaced guides to the occupied partial span",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -16595,7 +16618,7 @@ it(
   "editor chrome bridge posts element-hover only when the hovered element actually changes, not on every raw pointermove",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -16651,7 +16674,7 @@ it(
   "editor chrome bridge re-posts element-hover for the SAME element after a real pointerleave off the shield (regression: gate must re-arm on pointer-leaves-iframe, not just on hovering a different element)",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -16719,7 +16742,7 @@ it(
   "editor chrome bridge coalesces cross-screen-drag move-phase posts to one per frame, with the latest position",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -16870,7 +16893,7 @@ it(
   "editor chrome bridge posts the pre-lift source outerHTML on the cross-screen-drag start phase",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -16928,7 +16951,7 @@ it(
   "editor chrome bridge preserves an RTL source item's authored grid span on drag start",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -17003,7 +17026,7 @@ it(
   "editor chrome bridge preserves reversed explicit source grid spans on drag start",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -17083,7 +17106,7 @@ it.each([
   "omits unresolved $kind source grid lines when track geometry is unavailable",
   { timeout: 30_000 },
   async ({ columns, placement }) => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -17126,7 +17149,7 @@ it(
   "captures authored source grid spans through display:contents wrappers",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -17168,7 +17191,7 @@ it(
   "keeps a live drag source visible until the host acknowledges the destination insert",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -17248,7 +17271,7 @@ it(
   "editor chrome bridge keeps the selection overlay tracking an element through a transform transition, not just its start/end rect",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -17405,7 +17428,7 @@ it(
   "editor chrome bridge forwards every host-handled primary-modifier hotkey (data-driven audit against useDesignHotkeys.ts)",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -17482,7 +17505,7 @@ it(
   "editor chrome bridge forwards undo to the host immediately after a live iframe drag",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const page = await browser.newPage({
       viewport: { width: 900, height: 700 },
     });
@@ -17589,7 +17612,7 @@ it(
   "host undo reverts a live iframe reorder while focus remains in the cross-origin frame",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const page = await browser.newPage({
       viewport: { width: 900, height: 700 },
     });
@@ -17956,7 +17979,7 @@ it(
   "editor chrome bridge forwards every host-handled non-primary hotkey (Alt-only, Shift-only, and unmodified families)",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -18014,7 +18037,7 @@ it(
   "editor chrome bridge forwards Cmd+K so the host command menu opens from an iframe",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 900, height: 700 },
@@ -18054,7 +18077,7 @@ it(
   "editor chrome bridge forwards Cmd+\\ and Cmd+Shift+\\, but leaves Shift+\\ and other host chords alone",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -18183,7 +18206,7 @@ it(
   "editor chrome bridge reports and refreshes computed root Screen styles",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -18303,7 +18326,7 @@ it(
   "editor chrome bridge reports a measured normal line-height only for selected text",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -18374,7 +18397,7 @@ it(
   "editor chrome bridge refreshes selected text metadata when a local font finishes loading",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     let releaseFontResponse: (() => void) | undefined;
     try {
@@ -18764,7 +18787,7 @@ it(
   "editor chrome bridge measures normal line-height from a selected nested text range",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -19008,7 +19031,7 @@ it(
   "editor chrome bridge follows the caret text leaf and aggregates whole-text styles",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -19268,7 +19291,7 @@ it(
   "editor chrome bridge's element-select payload includes textDecorationLine and rowGap/columnGap alongside gap",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -19373,7 +19396,7 @@ it(
   "reports only explicitly authored border sides in the selection inline-style payload",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 900, height: 700 },
@@ -19453,7 +19476,7 @@ it(
   "editor chrome bridge posts the full element-select payload when the host drives selection via select-element (the same selection payload as pointer selection)",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -19579,7 +19602,7 @@ it(
   "snapshots authored paint from SVG geometry and Boolean result sources",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage();
       await page.setContent(`<!doctype html><html><body>
@@ -19642,7 +19665,7 @@ it(
   "modifier-click keeps the frontmost nested hit before cycling the stack across pauses",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -19723,7 +19746,7 @@ it(
   "editor chrome bridge posts an ordered selectable layer stack for contextmenu points",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -19805,7 +19828,7 @@ it(
   "flow-reorder of a card past a sibling text card reorders in the column, never nesting into it or converting it to flex (Phase 0.3)",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -19882,7 +19905,7 @@ it(
   "editor chrome bridge reads Fiber owner provenance even when a source plugin already stamped data-source-*",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -20017,7 +20040,7 @@ it(
   "editor chrome bridge leaves a plain drop target that already has children in normal flow",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -20071,7 +20094,7 @@ it(
   "editor chrome bridge converts an empty plain drop target to column auto layout",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
     try {
       const page = await browser.newPage({
@@ -20119,7 +20142,7 @@ it(
   "hit-test bridge treats an unmarked absolute group with children as a free-form container",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 900, height: 700 },
@@ -20167,7 +20190,7 @@ it(
   "hit-test bridge treats an unmarked absolute <section> with children as a free-form container",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 900, height: 700 },
@@ -20213,7 +20236,7 @@ it(
   "forced nested hit testing refuses a locked descendant subtree",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 900, height: 700 },
@@ -20293,7 +20316,7 @@ it(
   "carries an authored grid-auto-flow into the selection's inline-style payload",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage();
       await page.setContent(`<!doctype html><html><body>
@@ -20358,7 +20381,7 @@ it(
   "keeps stylesheet-authored flex/grid sizing distinct from auto defaults",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 800, height: 500 },
@@ -20451,7 +20474,7 @@ it(
   "reports each direct child's layout so Hug and Fill come from the rendered page",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 800, height: 500 },
@@ -20525,7 +20548,7 @@ it(
   "hit-test bridge keeps an absolute card with in-flow children on the flow path",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 900, height: 700 },
@@ -20574,7 +20597,7 @@ it(
   "editor chrome bridge relays video clipboard files to the host",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage();
       await page.setContent("<!doctype html><html><body></body></html>");
@@ -20628,7 +20651,7 @@ it(
   "relays SVG clipboard files through the sanitized SVG paste path",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage();
       await page.setContent("<!doctype html><html><body></body></html>");
@@ -20686,7 +20709,7 @@ it(
   "relays a Design layer copy pasted into a focused iframe whole, not as its lone SVG",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage();
       await page.setContent("<!doctype html><html><body></body></html>");
@@ -20737,7 +20760,7 @@ it(
   "omits screen binding when relaying SVG clipboard files from the board iframe",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage();
       await page.setContent("<!doctype html><html><body></body></html>");
@@ -20785,7 +20808,7 @@ it(
   "relays every SVG and mixed image/video file from one iframe clipboard paste",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage();
       await page.setContent("<!doctype html><html><body></body></html>");
@@ -20878,7 +20901,7 @@ it(
   "consumes oversized SVG clipboard files and reports the rejection",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage();
       await page.setContent("<!doctype html><html><body></body></html>");
@@ -20926,7 +20949,7 @@ it(
   "consumes unreadable SVG clipboard files and reports the read failure",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage();
       await page.setContent("<!doctype html><html><body></body></html>");
@@ -20997,7 +21020,7 @@ it.each([
   "editor chrome bridge tracks radius drags through independent $axis-axis rotation",
   { timeout: 30_000 },
   async ({ rotate, matrixAxis, dx, dy }) => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -21159,7 +21182,7 @@ it(
   "maps radius handles through a complete nested 3D transform chain",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     const pageErrors: string[] = [];
 
     try {
@@ -21326,7 +21349,7 @@ it.each([
   "maps corner radius handles through perspective with $name",
   { timeout: 30_000 },
   async ({ sceneStyle, parentStyle, targetStyle, expectedScale }) => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 900, height: 700 },
@@ -21445,7 +21468,7 @@ it.each([
   "maps corner radius handles through $name",
   { timeout: 30_000 },
   async ({ rootStyle, parentStyle, rootFlattens, parentFlattens }) => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 900, height: 700 },
@@ -21582,7 +21605,7 @@ it.each([
   "hides radius handles when %s makes the viewport mapping projective",
   { timeout: 30_000 },
   async ({ parentStyle, targetTransform }) => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 900, height: 700 },
@@ -21658,7 +21681,7 @@ it(
   "keeps radius handles when an ancestor perspective does not project the selected plane",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 900, height: 700 },
@@ -21690,7 +21713,7 @@ it(
   "hides radius handles and ignores radius drags through a singular transform",
   { timeout: 30_000 },
   async () => {
-    const browser = await chromium.launch({ headless: true });
+    const browser = isolatedBrowser();
     try {
       const page = await browser.newPage({
         viewport: { width: 900, height: 700 },
