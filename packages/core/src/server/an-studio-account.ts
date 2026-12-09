@@ -52,6 +52,7 @@ export type AnStudioAccountErrorCode =
   | "wrong_builder_account"
   | "account_linked"
   | "not_a_member"
+  | "missing_builder_access"
   | "setup_failed";
 
 export class AnStudioAccountError extends Error {
@@ -222,6 +223,13 @@ async function requestStudioKey(
       throw new AnStudioAccountError(
         "account_linked",
         "This Builder account belongs to a different Agent-Native user.",
+        { cause: error },
+      );
+    }
+    if (code === "insufficient_scope") {
+      throw new AnStudioAccountError(
+        "missing_builder_access",
+        "Allow Builder access to edit content and projects, then try again.",
         { cause: error },
       );
     }
