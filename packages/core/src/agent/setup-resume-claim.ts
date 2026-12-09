@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+
 import {
   deleteSettingIfValue,
   listSettingsByPrefix,
@@ -47,15 +49,24 @@ export async function claimSetupResume(opts: {
 }): Promise<SetupResumeClaim | null> {
   const threadPrefix = `${CLAIM_KEY_PREFIX}${opts.ownerEmail}:${opts.threadId}:`;
   const key = `${threadPrefix}${opts.refusedRunId}`;
+  const attemptId = randomUUID();
   let claimed = false;
   const held = await mutateSetting(key, (current) => {
     const heldBy = typeof current?.turnId === "string" ? current.turnId : null;
     const live =
       typeof current?.expiresAt === "number" && current.expiresAt > Date.now();
     claimed = !heldBy || !live || heldBy === opts.turnId;
-    return claimed
-      ? { turnId: opts.turnId, expiresAt: Date.now() + CLAIM_TTL_MS }
-      : (current ?? {});
+    if (!claimed) return current ?? {};
+    if (heldBy && live && current) {
+      // Claims written by older workers have no per-request owner.
+      if (!Array.isArray(current.attemptIds)) return current;
+      return { ...current, attemptIds: [...current.attemptIds, attemptId] };
+    }
+    return {
+      turnId: opts.turnId,
+      expiresAt: Date.now() + CLAIM_TTL_MS,
+      attemptIds: [attemptId],
+    };
   });
   if (!claimed) return null;
   try {
@@ -77,7 +88,28 @@ export async function claimSetupResume(opts: {
   }
   return {
     release: async () => {
-      await deleteSettingIfValue(key, held);
+      if (
+        !Array.isArray(held.attemptIds) ||
+        !held.attemptIds.includes(attemptId)
+      )
+        return;
+      let emptied = false;
+      const remaining = await mutateSetting(key, (current) => {
+        emptied = false;
+        if (!current) return {};
+        if (
+          !Array.isArray(current.attemptIds) ||
+          !current.attemptIds.includes(attemptId)
+        ) {
+          return current;
+        }
+        const attemptIds = current.attemptIds.filter((id) => id !== attemptId);
+        emptied = attemptIds.length === 0;
+        return { ...current, attemptIds, ...(emptied ? { expiresAt: 0 } : {}) };
+      });
+      if (emptied || !Object.keys(remaining).length) {
+        await deleteSettingIfValue(key, remaining);
+      }
     },
   };
 }

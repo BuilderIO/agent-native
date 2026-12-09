@@ -253,6 +253,9 @@ const mockGetSlotHoldingRunId = vi.hoisted(() =>
   vi.fn(async (): Promise<string | undefined> => undefined),
 );
 const mockInsertRun = vi.hoisted(() => vi.fn(async () => undefined));
+const mockPublishPreparedBackgroundRun = vi.hoisted(() =>
+  vi.fn(async (_runId: string, _payload: string | undefined) => true),
+);
 const completedTurnReplay = vi.hoisted(() => ({
   stream: null as ReadableStream<Uint8Array> | null,
 }));
@@ -347,6 +350,7 @@ vi.mock("./run-manager.js", async () => {
 vi.mock("./run-store.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./run-store.js")>()),
   insertRun: (...args: any[]) => mockInsertRun(...args),
+  publishPreparedBackgroundRun: mockPublishPreparedBackgroundRun,
 }));
 
 vi.mock("../server/self-dispatch.js", async (importOriginal) => ({
@@ -9800,17 +9804,13 @@ describe("createProductionAgentHandler", () => {
 
         expect(result).toBeInstanceOf(ReadableStream);
         expect(preUpload).toHaveBeenCalledOnce();
-        const dispatchPayload = (
-          mockTryClaimRunSlot.mock.calls[0] as unknown as [
-            unknown,
-            unknown,
-            unknown,
-            { dispatchPayload: string },
-          ]
-        )[3].dispatchPayload as string;
+        const slotOptions = (mockTryClaimRunSlot.mock.calls[0] as any)[3];
+        expect(slotOptions).not.toHaveProperty("dispatchPayload");
+        const [, dispatchPayload] =
+          mockPublishPreparedBackgroundRun.mock.calls.at(-1)!;
         expect(dispatchPayload).toBeTruthy();
         expect(dispatchPayload).not.toContain("INLINE_IMAGE_BYTES");
-        const stored = JSON.parse(dispatchPayload);
+        const stored = JSON.parse(dispatchPayload ?? "");
         expect(stored.submissionPayload).toEqual(submissionPayload);
         expect(onRunPrepared).toHaveBeenCalledWith(
           expect.objectContaining({ submissionPayload }),
@@ -10047,6 +10047,7 @@ describe("createProductionAgentHandler", () => {
       activeRunId: null,
     });
     mockInsertRun.mockClear();
+    mockPublishPreparedBackgroundRun.mockClear();
     mockFireInternalDispatch.mockClear();
     const handler = createProductionAgentHandler({
       systemPrompt: "Test",
@@ -10081,8 +10082,18 @@ describe("createProductionAgentHandler", () => {
       );
       expect(queuedMessage).not.toHaveProperty("promotionClaim");
       const slotOptions = (mockTryClaimRunSlot.mock.calls[0] as any)[3];
-      expect(slotOptions.dispatchMode).toBe("background");
-      const dispatchPayload = JSON.parse(slotOptions.dispatchPayload);
+      expect(slotOptions.dispatchMode).toBe("background-preparing");
+      expect(slotOptions).not.toHaveProperty("dispatchPayload");
+      expect(mockPublishPreparedBackgroundRun).toHaveBeenCalledOnce();
+      expect(onRunPrepared).toHaveBeenCalledBefore(
+        mockPublishPreparedBackgroundRun,
+      );
+      expect(mockPublishPreparedBackgroundRun).toHaveBeenCalledBefore(
+        mockFireInternalDispatch,
+      );
+      const [, publishedPayload] =
+        mockPublishPreparedBackgroundRun.mock.calls[0];
+      const dispatchPayload = JSON.parse(publishedPayload ?? "");
       expect(dispatchPayload.queuedMessageId).toBe("queued-background-replay");
       expect(dispatchPayload).not.toHaveProperty("queuedMessageClaimId");
       expect(mockInsertRun).not.toHaveBeenCalled();

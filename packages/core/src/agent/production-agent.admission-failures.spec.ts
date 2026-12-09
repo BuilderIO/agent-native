@@ -1,19 +1,129 @@
 import { randomUUID } from "node:crypto";
 
 import { mockEvent } from "h3";
-import { expect, it, vi } from "vitest";
+import { beforeAll, expect, it, vi } from "vitest";
 
 import {
   createThread,
+  ensureChatThreadTables,
   QueuedSubmissionAdmissionError,
 } from "../chat-threads/store.js";
 import { getDbExec } from "../db/client.js";
 import { runWithRequestContext } from "../server/request-context.js";
+import * as durableBackground from "./durable-background.js";
 import type { AgentEngine } from "./engine/types.js";
 import { createProductionAgentHandler } from "./production-agent.js";
+import * as runStore from "./run-store.js";
 import { updateRunTerminalStateIfRunning } from "./run-store.js";
+import { claimSetupResume } from "./setup-resume-claim.js";
 
 const ownerEmail = "owner@example.com";
+
+beforeAll(async () => {
+  await ensureChatThreadTables();
+  await runStore.ensureRunTables();
+});
+
+it("keeps a durable background row undispatchable while admission is pending", async () => {
+  const threadId = `thread-${randomUUID()}`;
+  const messageId = `message-${randomUUID()}`;
+  await createThread(ownerEmail, { id: threadId });
+  const enabled = vi
+    .spyOn(durableBackground, "isAgentChatDurableBackgroundEnabled")
+    .mockReturnValue(true);
+  const engine = testEngine();
+  let backgroundClaim: unknown;
+  let payload: unknown;
+  const handler = createProductionAgentHandler({
+    systemPrompt: "Test",
+    engine,
+    assertAiSetupReady: async () => {},
+    onRunPrepared: async ({ runId }) => {
+      payload = await runStore.readRunDispatchPayload(runId);
+      backgroundClaim = await runStore.claimBackgroundRun(runId);
+      throw new QueuedSubmissionAdmissionError(
+        "queued_message_id_conflict",
+        messageId,
+      );
+    },
+  });
+  try {
+    const event = request(threadId, messageId);
+    const result = await runWithRequestContext(
+      { userEmail: ownerEmail, run: {} },
+      () => handler(event),
+    );
+    expect(event.res.status).toBe(409);
+    expect(result).toMatchObject({
+      code: "queued_message_id_conflict",
+      retryable: false,
+    });
+    expect(payload).toBeNull();
+    expect(backgroundClaim).toBe(false);
+    expect(engine.stream).not.toHaveBeenCalled();
+  } finally {
+    enabled.mockRestore();
+  }
+});
+
+it.each([false, true])(
+  "reconciles a failed terminalization write and releases the resume claim (committed: %s)",
+  async (committed) => {
+    const threadId = `thread-${randomUUID()}`;
+    const messageId = `message-${randomUUID()}`;
+    const refusedRunId = `refused-${randomUUID()}`;
+    await createThread(ownerEmail, { id: threadId });
+    const original = runStore.updateRunTerminalStateIfRunning;
+    const write = vi
+      .spyOn(runStore, "updateRunTerminalStateIfRunning")
+      .mockImplementationOnce(async (...args) => {
+        if (committed) await original(...args);
+        throw new Error("Terminal write acknowledgement lost");
+      });
+    const engine = testEngine();
+    let runId = "";
+    const handler = createProductionAgentHandler({
+      systemPrompt: "Test",
+      engine,
+      assertAiSetupReady: async () => {},
+      onRunPrepared: async (prepared) => {
+        runId = prepared.runId;
+        throw new QueuedSubmissionAdmissionError(
+          "queued_message_id_terminal",
+          messageId,
+        );
+      },
+    });
+    const event = request(threadId, messageId, refusedRunId);
+    try {
+      const result = await runWithRequestContext(
+        { userEmail: ownerEmail, run: {} },
+        () => handler(event),
+      );
+      expect(event.res.status).toBe(409);
+      expect(result).toMatchObject({
+        code: "queued_message_id_terminal",
+        retryable: false,
+      });
+      expect(engine.stream).not.toHaveBeenCalled();
+      expect(await readRun(runId)).toMatchObject({
+        status: "errored",
+        terminal_reason: "error:queued_message_id_terminal",
+        error_code: "queued_message_id_terminal",
+      });
+      const next = await claimSetupResume({
+        ownerEmail,
+        threadId,
+        refusedRunId,
+        turnId: "next-turn",
+      });
+      expect(next).not.toBeNull();
+      await next?.release();
+    } finally {
+      write.mockRestore();
+    }
+  },
+);
 
 it.each([
   {
@@ -136,15 +246,25 @@ it("does not overwrite a run already terminal when preparation fails", async () 
   });
 });
 
-function request(threadId: string, messageId: string) {
+function request(threadId: string, messageId: string, refusedRunId?: string) {
   return mockEvent(
-    new Request("http://app.example.com/_agent-native/agent-chat", {
+    new Request("http://127.0.0.1/_agent-native/agent-chat", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
         message: "Run",
         threadId,
         agentKitMessageId: messageId,
+        ...(refusedRunId
+          ? {
+              metadata: {
+                custom: {
+                  agentNativeResumeAfterSetup: true,
+                  agentNativeRecoveryOfRunId: refusedRunId,
+                },
+              },
+            }
+          : {}),
       }),
     }),
   );

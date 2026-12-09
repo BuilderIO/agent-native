@@ -1947,6 +1947,23 @@ function earlierTurnProjectionPendingSql(): string {
   )`;
 }
 
+/** Makes an admitted run visible to the worker and the unclaimed-run sweep. */
+export async function publishPreparedBackgroundRun(
+  runId: string,
+  dispatchPayload: string | undefined,
+): Promise<boolean> {
+  if (dispatchPayload)
+    assertNoInlineImageBytes(dispatchPayload, "dispatch_payload");
+  await ensureRunTables();
+  const { rowsAffected } = await getDbExec().execute({
+    sql: `UPDATE agent_runs
+          SET dispatch_mode = 'background', dispatch_payload = ?, heartbeat_at = ?
+          WHERE id = ? AND status = 'running' AND dispatch_mode = 'background-preparing'`,
+    args: [dispatchPayload ?? null, Date.now(), runId],
+  });
+  return (rowsAffected ?? 0) > 0;
+}
+
 export async function claimBackgroundRun(runId: string): Promise<boolean> {
   if (getScopedDbExec() === undefined) await ensureRunTables();
   const client = getDbExec();
@@ -2331,7 +2348,11 @@ export async function tryClaimRunSlot(
   options?: {
     turnId?: string;
     replayCompletedTurn?: boolean;
-    dispatchMode?: "foreground" | "foreground-self-chain" | "background";
+    dispatchMode?:
+      | "foreground"
+      | "foreground-self-chain"
+      | "background"
+      | "background-preparing";
     dispatchPayload?: string;
     continuationOrder?: number;
     turnInitiator?: AgentTurnInitiator;

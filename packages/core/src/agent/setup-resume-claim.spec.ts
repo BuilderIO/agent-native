@@ -89,6 +89,26 @@ describe("claimSetupResume", () => {
     expect(results.filter(Boolean)).toHaveLength(1);
   });
 
+  it.each([0, 1])(
+    "keeps an in-flight same-turn claim when request %s releases its attempt",
+    async (loser) => {
+      const [first, second] = await Promise.all([
+        claimSetupResume({ ...refused, turnId: "same-turn" }),
+        claimSetupResume({ ...refused, turnId: "same-turn" }),
+      ]);
+      if (!first || !second) throw new Error("Expected both same-turn claims");
+      const attempts = [first, second];
+      await attempts[loser].release();
+      expect(
+        await claimSetupResume({ ...refused, turnId: "next-turn" }),
+      ).toBeNull();
+      await attempts[1 - loser].release();
+      expect(
+        await claimSetupResume({ ...refused, turnId: "next-turn" }),
+      ).not.toBeNull();
+    },
+  );
+
   it("gives the claim back so a later resend is not refused", async () => {
     const claim = await claimSetupResume({ ...refused, turnId: "tab-1" });
     await claim!.release();
