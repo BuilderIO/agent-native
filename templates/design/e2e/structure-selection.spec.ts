@@ -1468,7 +1468,7 @@ test.describe("groups", () => {
     ).toEqual([]);
   });
 
-  test("a Group shows Selection colors, no Fill or Stroke, and a disabled Corner radius", async ({
+  test("a Group shows Selection colors, no Fill or Border, and a disabled Corner radius", async ({
     app,
     page,
   }) => {
@@ -1481,7 +1481,7 @@ test.describe("groups", () => {
 
     await layerRow(page, "Fill A").click();
     await expect(heading("Fill")).toBeVisible();
-    await expect(heading("Stroke")).toBeVisible();
+    await expect(heading("Border")).toBeVisible();
     await expect(cornerRadius).toBeVisible();
 
     await multiSelect(page, ["Fill A", "Fill B", "Fill Text"]);
@@ -1490,7 +1490,7 @@ test.describe("groups", () => {
     await layerRow(page, "Group").click();
     await expect(heading("Selection colors")).toBeVisible();
     await expect(heading("Fill")).toHaveCount(0);
-    await expect(heading("Stroke")).toHaveCount(0);
+    await expect(heading("Border")).toHaveCount(0);
     // oracle-change: Appearance keeps Corner radius in place for a Group but disables it
     await expect(cornerRadius).toBeDisabled();
     // oracle-change: Opacity renders as a plain text field when no opacity tokens exist
