@@ -826,6 +826,7 @@ function emitRunTerminalTrackingEvent(args: {
     recordAgentRun({
       status: args.status,
       terminalReason: args.terminalReason,
+      errorCode: args.errorCode,
       requestModel: args.model,
       providerName: args.engineName,
       supportedModels: args.engineName

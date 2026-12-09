@@ -369,6 +369,8 @@ function boundedTerminalReason(reason: string): string {
 export interface AgentRunMetric {
   status: string;
   terminalReason: string;
+  /** The terminal error code of an errored run, bounded before it becomes `error.type`. */
+  errorCode?: string;
   requestModel?: string;
   providerName?: string;
   supportedModels?: readonly string[];
@@ -378,6 +380,9 @@ export function recordAgentRun(run: AgentRunMetric): void {
   instruments()?.agentRuns.add(1, {
     status: run.status,
     terminal_reason: boundedTerminalReason(run.terminalReason),
+    ...(run.status === "errored"
+      ? { "error.type": boundedGenAiErrorType(run.errorCode) }
+      : {}),
     ...(run.requestModel
       ? {
           "gen_ai.request.model": boundedModel(
