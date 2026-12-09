@@ -51,3 +51,36 @@ for (const mode of ["click", "drag"] as const) {
     expect(after.h).toBeGreaterThan(before.h);
   });
 }
+
+test("an empty dragged text box can be typed into and stays selectable", async ({
+  app,
+  page,
+}) => {
+  const id = await app.seed(BLANK);
+  await app.open(id);
+  await app.zoomToFit();
+  await app.settled();
+  await selectTool(page, "Text");
+  const a = await app.pagePoint(200, 200);
+  const b = await app.pagePoint(380, 240);
+  await page.mouse.move(a.x, a.y);
+  await page.mouse.down();
+  await page.mouse.move(b.x, b.y, { steps: 6 });
+  await page.mouse.up();
+  const editing = designFrame(page).locator(
+    '[data-an-primitive="text"][contenteditable="true"]',
+  );
+  await expect(editing).toHaveCount(1);
+  // Empty, the box is still tall enough to hold the caret.
+  expect(
+    await editing.evaluate((n) => (n as HTMLElement).offsetHeight),
+  ).toBeGreaterThan(0);
+  await page.keyboard.insertText("Hi");
+  await expect(editing).toHaveText("Hi");
+  await page.keyboard.press("Escape");
+  await app.settled();
+  const text = designFrame(page).locator('[data-an-primitive="text"]').first();
+  expect(
+    await text.evaluate((n) => (n as HTMLElement).offsetHeight),
+  ).toBeGreaterThan(0);
+});

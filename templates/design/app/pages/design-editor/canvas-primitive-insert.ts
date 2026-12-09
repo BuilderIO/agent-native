@@ -1354,11 +1354,10 @@ export function appendCanvasPrimitiveToHtml(
       element.style.width = "max-content";
       element.style.height = "auto";
     } else if (primitive.kind === "text") {
-      // The drawn height is a floor, not a fixed size: a fixed one stays
-      // behind when the font size grows and leaves glyphs outside the box.
+      // Only the drawn width is kept: a fixed height stays behind when the
+      // font size changes and leaves glyphs outside the box.
       element.style.width = `${width}px`;
       element.style.height = "auto";
-      element.style.minHeight = `${height}px`;
     } else {
       element.style.width = `${width}px`;
       element.style.height = `${height}px`;

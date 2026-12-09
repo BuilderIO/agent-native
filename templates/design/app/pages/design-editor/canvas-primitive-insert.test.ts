@@ -133,7 +133,7 @@ describe("appendCanvasPrimitiveToHtml on a URL-backed live screen", () => {
     expect(element?.style.height).toBe("auto");
   });
 
-  it("keeps a dragged text box's drawn size as a floor so its height can follow the content", () => {
+  it("keeps a dragged text box's drawn width and lets its height follow the content", () => {
     const html = appendCanvasPrimitiveToHtml(
       "<!doctype html><html><head></head><body></body></html>",
       {
@@ -149,7 +149,6 @@ describe("appendCanvasPrimitiveToHtml on a URL-backed live screen", () => {
 
     expect(element?.style.width).toBe("180px");
     expect(element?.style.height).toBe("auto");
-    expect(element?.style.minHeight).toBe("42px");
   });
 
   // oracle-change: drag-drawn text now hugs its content like click-created text
