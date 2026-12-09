@@ -179,6 +179,9 @@ export default {
   },
   chat: {
     emptyState: "Describe el diseño que quieres crear",
+    returningGreetingPickUp: "¿Por dónde seguimos?",
+    returningGreetingChange: "¿Qué te gustaría cambiar?",
+    returningGreetingIdea: "¿Tienes alguna idea para este diseño?",
     suggestionLandingPage: "Diseña una landing page para mi startup",
     suggestionBrandMatch: "Haz que coincida con nuestra marca",
     suggestionMobile: "Añade una versión móvil",

@@ -178,6 +178,9 @@ export default {
   },
   chat: {
     emptyState: "作成したいデザインを説明してください",
+    returningGreetingPickUp: "どこから続けましょうか？",
+    returningGreetingChange: "何を変更しますか？",
+    returningGreetingIdea: "このデザインについてアイデアはありますか？",
     suggestionLandingPage: "スタートアップ向けのランディングページをデザイン",
     suggestionBrandMatch: "これをブランドに合わせる",
     suggestionMobile: "モバイル版を追加",

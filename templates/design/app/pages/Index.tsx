@@ -127,6 +127,7 @@ import {
   DELETE_OLD_APP_CONTEXT,
   isAnStudioAppLimit,
 } from "@/lib/an-studio-limit";
+import { pickForToday } from "@/lib/daily-pick";
 import { openDesignPath } from "@/lib/design-editor-route";
 import {
   parseDesignFilter,
@@ -377,14 +378,9 @@ export default function Index() {
     compact: "true",
     includePreview: "false",
   });
-  const [returningPromptTitle] = useState(() => {
-    const utcDay = Math.floor(Date.now() / 86_400_000);
-    return (
-      RETURNING_DESIGN_PROMPT_TITLES[
-        utcDay % RETURNING_DESIGN_PROMPT_TITLES.length
-      ] ?? RETURNING_DESIGN_PROMPT_TITLES[0]
-    );
-  });
+  const [returningPromptTitle] = useState(() =>
+    pickForToday(RETURNING_DESIGN_PROMPT_TITLES),
+  );
   const homePromptTitle =
     ownedDesignsSummary.isSuccess && ownedDesignsSummary.data.totalCount === 0
       ? "home.designTodayPromptTitle"
