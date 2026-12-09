@@ -272,14 +272,12 @@ describe("a thread on an image or audio clip as the page changes", () => {
 
   it("leaves a thread on a page with no block table on its derived id", async () => {
     const documentId = "media-plain-page";
-    await getDb()
-      .insert(schema.documents)
-      .values({
-        id: documentId,
-        ownerEmail: OWNER,
-        title: "Plain",
-        content: PAGE,
-      });
+    await getDb().insert(schema.documents).values({
+      id: documentId,
+      ownerEmail: OWNER,
+      title: "Plain",
+      content: PAGE,
+    });
     const blockId = derivedCommentAnchorBlockId("image", PNG, 0);
     const created = await byPerson({ documentId, content: "Hm", blockId });
     await as(() =>
