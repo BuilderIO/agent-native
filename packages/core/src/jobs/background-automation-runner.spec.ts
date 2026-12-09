@@ -2979,11 +2979,14 @@ describe("runBackgroundAutomation — thread transcript", () => {
               type: "text",
               text: expect.stringMatching(
                 unknownWrite
-                  ? /Still working\.[\s\S]*An action may already have applied/
+                  ? /Still working\.[\s\S]*I stopped before running a write action again because an earlier attempt may have already saved changes and I could not confirm the result\. Check what was saved before retrying\./
                   : /Still working\.[\s\S]*timed out after 2 minutes/,
               ),
             }),
           ]),
+        );
+        expect(JSON.stringify(assistantContent())).not.toContain(
+          "PRIVATE_PROVIDER_RESPONSE",
         );
       } finally {
         setTimeoutSpy.mockRestore();
