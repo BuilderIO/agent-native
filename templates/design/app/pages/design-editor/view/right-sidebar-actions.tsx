@@ -112,7 +112,7 @@ export function renderRightSidebarActions({
     >
       <div
         data-design-chrome-region="right-toolbar-actions"
-        className="flex h-12 min-w-0 items-center gap-1 ps-2 pe-4"
+        className="flex h-12 min-w-0 items-center gap-1 ps-2 pe-2"
       >
         {hostEmbeddedEditor ? null : presenceControl}
 

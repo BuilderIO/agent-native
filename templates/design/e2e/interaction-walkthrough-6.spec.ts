@@ -459,7 +459,8 @@ test("the Rectangle tool draws a board rectangle outside the screen; radius 1 sa
     "height",
   );
 
-  const radius = page.getByRole("combobox", { name: "Corner radius" });
+  // oracle-change: Corner radius renders as a plain text field when no radius tokens exist
+  const radius = page.getByLabel("Corner radius", { exact: true });
   await radius.fill("1");
   await radius.press("Enter");
   await expect

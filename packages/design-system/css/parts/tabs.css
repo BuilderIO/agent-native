@@ -19,6 +19,9 @@
  * edges. Vertical tabs stack the list beside the panels with the line on
  * its inline end.
  *
+ * `data-variant="pill"` is the compact strip in a dialog or panel header: no
+ * hairline or underline, 24px triggers, the active one on the neutral fill.
+ *
  * Tab Nav draws with these rules: `.tab-nav-list` is a list and
  * `.tab-nav-link` a trigger, the current page's link (`aria-current="page"`)
  * the active one. Its own sheet, tab-nav.css, adds only what links need.
@@ -260,6 +263,29 @@
 }
 
 @layer components {
+  /* ---- pill: the compact strip in a dialog or panel header ----
+     The list may sit inside the header, not directly in the root. */
+
+  .tabs[data-variant="pill"] .tabs-list {
+    --_tabs-tab-height: var(--control-height-3);
+    --_tabs-tab-tint-height: var(--control-height-3);
+    --_tabs-tab-padding-x: var(--control-padding-x-2);
+    gap: var(--space-1);
+    box-shadow: none;
+  }
+
+  .tabs[data-variant="pill"] .tabs-list > .tabs-tab {
+    padding: 0 var(--_tabs-tab-padding-x);
+  }
+
+  .tabs[data-variant="pill"] .tabs-list > .tabs-tab::before {
+    inset: 0;
+  }
+
+  .tabs[data-variant="pill"] .tabs-list > .tabs-tab[data-active]::before {
+    background-color: var(--fill-neutral);
+  }
+
   .tabs[data-variant="framed"][data-orientation="horizontal"] {
     --_frame: var(
       --tabs-frame-surface,

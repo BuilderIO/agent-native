@@ -5,7 +5,6 @@ import {
   fireEvent,
   render,
   screen,
-  waitFor,
   within,
 } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
@@ -78,7 +77,7 @@ const optionIds = () =>
     .queryAllByRole("option")
     .map((o) => o.getAttribute("data-property-token-option"));
 
-it("opens on ArrowDown with headed groups and names the open list", () => {
+it("opens on ArrowDown with groups set apart by separators and names the open list", () => {
   field({});
   expect(input().getAttribute("aria-expanded")).toBe("false");
   expect(input().hasAttribute("aria-controls")).toBe(false);
@@ -86,11 +85,16 @@ it("opens on ArrowDown with headed groups and names the open list", () => {
   key("ArrowDown");
   expect(input().getAttribute("aria-expanded")).toBe("true");
   expect(optionIds()).toEqual(["space-1", "space-2", "tight"]);
+  // oracle-change: groups are named for assistive tech and separated, never titled on screen
   expect(
     within(screen.getByRole("listbox"))
-      .getAllByRole("presentation")
-      .map((h) => h.textContent),
+      .getAllByRole("group")
+      .map((group) => group.getAttribute("aria-label")),
   ).toEqual(["Spacing", "Presets"]);
+  expect(screen.queryByText("Spacing")).toBeNull();
+  expect(
+    screen.getByRole("listbox").querySelectorAll(".combobox-separator"),
+  ).toHaveLength(1);
   expect(
     document.getElementById(input().getAttribute("aria-controls") ?? "")?.role,
   ).toBe("listbox");
@@ -138,7 +142,8 @@ it("names a load, a failure and an empty list instead of showing nothing", () =>
   const { rerender } = field({ groups: [], status: "loading" });
   act(() => input().focus());
   typeText("a");
-  expect(screen.getByRole("dialog", { name: "Tokens" })).toBeDefined();
+  // oracle-change: the listbox is the combobox's popup, so there is no wrapping dialog
+  expect(screen.getByRole("listbox", { name: "Tokens" })).toBeDefined();
   expect(screen.getByRole("listbox").textContent).toBe("Loading");
   expect(
     screen
@@ -364,7 +369,8 @@ it("lists an equal token, then Use, and offers Create only when nothing equals t
   expect(optionIds()).toEqual(["use", "create", "space-1"]);
   expect(highlighted()).toEqual(["use"]);
   expect(
-    screen.getByRole("listbox").querySelectorAll(".autocomplete-separator"),
+    // oracle-change: the token list is a combobox list, so its separator is the combobox one
+    screen.getByRole("listbox").querySelectorAll(".combobox-separator"),
   ).toHaveLength(1);
 });
 
@@ -447,55 +453,30 @@ it("names the query in the no-matches message", () => {
   expect(screen.getByRole("listbox").textContent).toBe('None match "zzz"');
 });
 
-it("commits a value typed in the search field through the field", async () => {
-  const onEdit = vi.fn();
-  draftField(onEdit);
-  act(() => input().focus());
-  act(() => {
-    fireEvent.click(screen.getByRole("button", { name: "Tokens" }));
-  });
-  const search = screen.getByRole("combobox", { name: "Search tokens" });
-  act(() => {
-    fireEvent.change(search, { target: { value: "45" } });
-  });
-  act(() => {
-    fireEvent.keyDown(search, { key: "Enter" });
-  });
-  expect(onEdit).toHaveBeenLastCalledWith(
-    expect.objectContaining({ phase: "commit", value: 45 }),
-  );
-});
-
-it("opens from its button into the search field, filters there, and Escape returns to the field", async () => {
+// oracle-change: the list has no search field of its own; typing in the field filters it
+it("opens from the field with no search field, filters as the field is typed in, and Escape closes", () => {
   field({});
   act(() => input().focus());
   act(() => {
-    fireEvent.click(screen.getByRole("button", { name: "Tokens" }));
+    fireEvent.click(input());
   });
-  const search = screen.getByRole("combobox", { name: "Search tokens" });
-  await waitFor(() => expect(document.activeElement).toBe(search));
-  act(() => {
-    fireEvent.change(search, { target: { value: "space-2" } });
-  });
+  expect(input().getAttribute("aria-expanded")).toBe("true");
+  expect(document.activeElement).toBe(input());
+  expect(screen.queryByRole("combobox", { name: "Search tokens" })).toBeNull();
+  typeText("space-2");
   expect(optionIds()).toEqual(["space-2"]);
-  act(() => {
-    fireEvent.keyDown(search, { key: "Escape" });
-  });
+  key("Escape");
   expect(input().getAttribute("aria-expanded")).toBe("false");
   expect(document.activeElement).toBe(input());
 });
 
-it("gives headings their full text and shows a cut-off name in a tooltip", async () => {
+// oracle-change: groups have no on-screen headings left to truncate
+it("shows a cut-off name in a tooltip", async () => {
   vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockReturnValue(200);
   vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(80);
   field({});
   act(() => input().focus());
   key("ArrowDown");
-  expect(
-    within(screen.getByRole("listbox"))
-      .getAllByRole("presentation")
-      .map((h) => h.getAttribute("title")),
-  ).toEqual(["Spacing", "Presets"]);
   key("ArrowDown");
   const tooltip = await screen.findByRole("tooltip");
   expect(tooltip.textContent).toBe("space-14");

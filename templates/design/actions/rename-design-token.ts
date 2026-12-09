@@ -4,7 +4,6 @@ import { z } from "zod";
 
 import "../server/db/index.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
-import { findTokenReferences } from "../server/lib/design-token-references.js";
 import { isSafeCssVarName } from "../shared/resolve-tweaks.js";
 
 const cssVarName = z
@@ -16,6 +15,10 @@ function record(value: unknown): Record<string, unknown> {
   return value && typeof value === "object" && !Array.isArray(value)
     ? (value as Record<string, unknown>)
     : {};
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 function renamed<T>(
@@ -35,7 +38,7 @@ export default defineAction({
     openWorldHint: false,
   },
   description:
-    "Rename a design token (CSS custom property) in the design's token data. Refuses with errorCode token_in_use, naming the files, when a design file still uses or defines the old name, so no reference is ever orphaned. Refuses with name_taken when the new name exists. Requires editor access.",
+    "Rename a design token (CSS custom property): the design's token data and every design file that uses or defines the old name change together, so no reference is orphaned. Refuses with name_taken when the new name exists and not_found when the old one doesn't. Requires editor access.",
   schema: z.object({
     designId: z.string().min(1).max(256),
     from: cssVarName,
@@ -46,13 +49,7 @@ export default defineAction({
   run: async ({ designId, from, to }) => {
     await assertAccess("design", designId, "editor");
     if (from === to) return { from, to };
-    const references = await findTokenReferences(designId, from);
-    if (references.length > 0) {
-      fail(
-        `${from} is used in ${references.map((file) => file.filename).join(", ")}. Rename it there first.`,
-        { errorCode: "token_in_use", statusCode: 409 },
-      );
-    }
+    const reference = new RegExp(`${escapeRegExp(from)}(?![\\w-])`, "g");
     await mutateDesignData({
       designId,
       mutate: (prev, { updatedAt }) => {
@@ -96,6 +93,11 @@ export default defineAction({
           tweaksAppliedAt: updatedAt,
         };
       },
+      mutateFiles: (_current, _next, { files }) =>
+        files.flatMap((file) => {
+          const content = file.content.replace(reference, to);
+          return content === file.content ? [] : [{ fileId: file.id, content }];
+        }),
       isApplied: (data) => {
         const selections = record(data.tweakSelections);
         const tweaks = Array.isArray(data.tweaks)

@@ -163,10 +163,6 @@
     font-weight: var(--font-weight-strong);
     background: var(--brand-a3);
   }
-  .design-file-panel-page[aria-current]:not([aria-current="false"])
-    .design-file-panel-page-icon {
-    color: var(--fg-brand);
-  }
   .design-file-panel-page-icon {
     flex: none;
     display: grid;

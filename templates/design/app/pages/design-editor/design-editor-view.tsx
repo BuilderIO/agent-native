@@ -300,12 +300,8 @@ export function useDesignEditorView(editor: {
     tweakMutationsEnabled,
     handleTokensApplied,
   } = editorFilesAndSaving;
-  const {
-    activeFile,
-    activeScreenSnapshotOnly,
-    activeOverviewScreen,
-    activeCanvasSourceType,
-  } = editorActiveScreenAndGeometry;
+  const { activeFile, activeScreenSnapshotOnly, activeOverviewScreen } =
+    editorActiveScreenAndGeometry;
   const {
     currentUser,
     runtimeLayerSnapshotReadiness,
@@ -365,7 +361,6 @@ export function useDesignEditorView(editor: {
     handleStyleChange,
     handleStylesChange,
     commitStylesByTarget,
-    handleFontUploaded,
   } = editorSelectionAndStyles;
   const { breakpointContext } = editorScreenChangeHandlers;
   const {
@@ -1266,10 +1261,6 @@ export function useDesignEditorView(editor: {
     onComponentPropApplied: handleComponentPropApplied,
     onShaderSourceApplied: handleShaderSourceApplied,
     onShaderSourceEdit: handleShaderSourceEdit,
-    onFontUploaded:
-      canEditActiveVisualScreen && activeCanvasSourceType === "inline"
-        ? handleFontUploaded
-        : undefined,
     onStyleChange: handleStyleChange,
     onStylesChange: handleStylesChange,
     onStylesChangeByTarget: commitStylesByTarget,

@@ -239,7 +239,6 @@ function StrokeSettingsPopover({
       <InspectorControlPopoverContent
         title={label}
         onClose={() => setOpen(false)}
-        align="end"
       >
         {children}
       </InspectorControlPopoverContent>
@@ -784,8 +783,6 @@ export function BorderProperties({
   return (
     <PanelSection
       title={t("editPanel.sections.border")}
-      onEmptyTitleClick={addBorder}
-      emptyTitleActionLabel={t("editPanel.labels.addBorder")}
       actions={
         <SectionIconButton
           label={t("editPanel.labels.addBorder")}
@@ -868,8 +865,6 @@ export function OutlineProperties({
   return (
     <PanelSection
       title={t("editPanel.sections.outline")}
-      onEmptyTitleClick={addOutline}
-      emptyTitleActionLabel={t("editPanel.labels.addOutline")}
       actions={
         <SectionIconButton
           label={t("editPanel.labels.addOutline")}
@@ -979,8 +974,6 @@ function TextStrokeProperties({
   return (
     <PanelSection
       title={t("editPanel.sections.stroke")}
-      onEmptyTitleClick={addStroke}
-      emptyTitleActionLabel={t("editPanel.labels.addStroke")}
       actions={
         <SectionIconButton
           label={t("editPanel.labels.addStroke")}
@@ -1466,8 +1459,6 @@ function VectorStrokeProperties({
   return (
     <PanelSection
       title={t("editPanel.sections.stroke")}
-      onEmptyTitleClick={addStroke}
-      emptyTitleActionLabel={t("editPanel.labels.addStroke")}
       actions={
         <SectionIconButton
           label={t("editPanel.labels.addStroke")}

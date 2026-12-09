@@ -4,6 +4,8 @@ const mocks = vi.hoisted(() => ({
   assertAccess: vi.fn(),
   references: vi.fn(),
   data: {} as Record<string, unknown>,
+  files: [] as { id: string; content: string }[],
+  fileWrites: [] as { fileId: string; content: string }[],
   writes: 0,
 }));
 
@@ -17,13 +19,25 @@ vi.mock("../server/lib/design-token-references.js", () => ({
 vi.mock("../server/lib/design-data-mutation.js", () => ({
   mutateDesignData: async ({
     mutate,
+    mutateFiles,
   }: {
     mutate: (
       prev: Record<string, unknown>,
       meta: { updatedAt: string },
     ) => Record<string, unknown>;
+    mutateFiles?: (
+      prev: Record<string, unknown>,
+      next: Record<string, unknown>,
+      meta: { updatedAt: string; files: { id: string; content: string }[] },
+    ) => { fileId: string; content: string }[];
   }) => {
-    mocks.data = mutate(mocks.data, { updatedAt: "now" });
+    const next = mutate(mocks.data, { updatedAt: "now" });
+    mocks.fileWrites =
+      mutateFiles?.(mocks.data, next, {
+        updatedAt: "now",
+        files: mocks.files,
+      }) ?? [];
+    mocks.data = next;
     mocks.writes += 1;
     return { data: mocks.data };
   },
@@ -36,6 +50,8 @@ beforeEach(() => {
   mocks.assertAccess.mockReset().mockResolvedValue({});
   mocks.references.mockReset().mockResolvedValue([]);
   mocks.writes = 0;
+  mocks.files = [];
+  mocks.fileWrites = [];
   mocks.data = {
     tweakSelections: { "--a": "#fff", "--b": "#000" },
     tokenTypes: { "--a": "color" },
@@ -65,12 +81,25 @@ describe("rename-design-token", () => {
     });
   });
 
-  it("refuses to orphan a token a file still uses", async () => {
-    mocks.references.mockResolvedValue([{ id: "f", filename: "index.html" }]);
-    await expect(
-      renameToken.run({ designId: "d", from: "--a", to: "--c" }),
-    ).rejects.toThrow(/index\.html/);
-    expect(mocks.writes).toBe(0);
+  // oracle-change: renaming a used token now rewrites its references instead of refusing
+  it("rewrites every file that uses the token, leaving longer names alone", async () => {
+    mocks.files = [
+      {
+        id: "f",
+        content:
+          '<p style="color: var(--a); background: var(--ab)">x</p><style>:root{--a:#fff}</style>',
+      },
+      { id: "g", content: "<p>no tokens</p>" },
+    ];
+    await renameToken.run({ designId: "d", from: "--a", to: "--c" });
+    expect(mocks.fileWrites).toEqual([
+      {
+        fileId: "f",
+        content:
+          '<p style="color: var(--c); background: var(--ab)">x</p><style>:root{--c:#fff}</style>',
+      },
+    ]);
+    expect(mocks.data).toMatchObject({ tweakSelections: { "--c": "#fff" } });
   });
 
   it("fails on an unknown token", async () => {

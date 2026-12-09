@@ -1,6 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
-import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
 import {
   InspectorField,
   InspectorGrid,
@@ -17,18 +16,13 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { sizingStylePatch } from "@shared/layout-model";
-import {
-  IconLayoutGrid,
-  IconLink,
-  IconLinkOff,
-  IconMinus,
-  IconPlus,
-} from "@tabler/icons-react";
-import { useEffect, useRef, useState } from "react";
+import { IconLink, IconLinkOff } from "@tabler/icons-react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import {
   AutoLayoutMatrix,
   MarginProperties,
+  SizingConstraintRows,
   SizingField,
   type AutoLayoutFlow,
   type AutoLayoutGridTrackSizing,
@@ -40,9 +34,11 @@ import {
   type AutoLayoutSidesMixed,
   type AutoLayoutSizingAxis,
   type ScrubInputChangeMeta,
+  useOpenSizingConstraints,
 } from "../inspector";
 import { DEFAULT_AUTO_COLUMN_MIN_WIDTH } from "../inspector/AutoLayoutMatrix";
 import { IconLayoutSettings } from "../inspector/design-icons";
+import { useInspectorEdgeAnchor } from "../inspector/inspector-edge-anchor";
 import type { TokenFieldBinding } from "../inspector/TokenScrubInput";
 import type { ElementInfo } from "../types";
 import {
@@ -68,8 +64,6 @@ import {
   useAspectRatioLock,
 } from "./element-identity";
 import { FieldTrailer, ScrubStyleInput } from "./field-primitives";
-import { joinCssLayers, splitCssLayers } from "./fill-gradient-helpers";
-import { SectionIconButton } from "./inspector-controls";
 import { authoredStyleValue } from "./interaction-state-helpers";
 import { lineGeometryForElement, lineLengthSizes } from "./line-geometry";
 import {
@@ -78,7 +72,6 @@ import {
   PropSelect,
   SubsectionLabel,
 } from "./panel-primitives";
-import { compactCssValue } from "./position-helpers";
 import { isMixedValue } from "./selection-helpers";
 import type {
   BreakpointOverrideFieldContext,
@@ -102,7 +95,7 @@ function elementSizeTokenBinding(
 ): Omit<TokenFieldBinding, "extraGroups"> {
   const property = axis === "horizontal" ? "width" : "height";
   return {
-    accepts: axis === "horizontal" ? ["container", "spacing"] : ["spacing"],
+    accepts: ["container", "spacing"],
     authored: authoredStyleValue(element, property),
     onBind: (cssVar, resolved) => {
       const tokenPx = resolvedPxSize(resolved);
@@ -134,6 +127,24 @@ function elementSizeTokenBinding(
       }
       const px = resolvedPx ?? measured;
       if (px !== null) commitPx(px);
+    },
+  };
+}
+
+function constraintTokenBinding(
+  element: ElementInfo,
+  axis: AutoLayoutSizingAxis,
+  kind: "min" | "max",
+  onStyleChange: StyleChangeHandler,
+): Omit<TokenFieldBinding, "extraGroups"> {
+  const property = `${kind}${axis === "horizontal" ? "Width" : "Height"}`;
+  return {
+    accepts: ["container", "spacing"],
+    authored: authoredStyleValue(element, property),
+    onBind: (cssVar) => onStyleChange(property, `var(${cssVar})`),
+    onDetach: (resolved) => {
+      const px = resolved ? resolvedPxSize(resolved) : null;
+      if (px !== null) onStyleChange(property, `${px}px`);
     },
   };
 }
@@ -462,6 +473,7 @@ function marginInspectorLabels(
   t: ReturnType<typeof useT>,
 ): Partial<AutoLayoutMatrixLabels> {
   return {
+    padding: t("editPanel.labels.padding"),
     margin: t("editPanel.labels.margin"),
     linkMargin: t("editPanel.labels.linkMarginSides"),
     unlinkMargin: t("editPanel.labels.unlinkMarginSides"),
@@ -496,13 +508,17 @@ function FlexContainerControls({
   onStyleChange,
   onStylesChange,
   onDisableAutoLayout,
+  onAddAutoLayout,
   onApplyLayoutFlow,
+  sizeRows,
 }: {
   element: ElementInfo;
   onStyleChange: StyleChangeHandler;
   onStylesChange?: StylesChangeHandler;
   onDisableAutoLayout?: (nodeId: string) => void;
+  onAddAutoLayout?: () => void;
   onApplyLayoutFlow?: ApplyLayoutFlowHandler;
+  sizeRows?: ReactNode;
 }) {
   const t = useT();
   const styles = element.computedStyles;
@@ -643,10 +659,11 @@ function FlexContainerControls({
   };
 
   return (
-    <div className="space-y-2">
+    <div className="flex flex-col gap-2">
       <AutoLayoutMatrix
         value={autoLayoutValue}
         labels={marginLabels}
+        sizeRows={sizeRows}
         onFlowChange={(flow) => {
           const nodeId = element.sourceId ?? element.pendingNodeId;
           if (flow === "freeform" && onDisableAutoLayout && nodeId) {
@@ -655,6 +672,10 @@ function FlexContainerControls({
           }
           if (flow === "grid" && isGrid) return;
           if (flow === "flex" && isFlex && !isGrid) return;
+          if (flow === "flex" && !isFlex && !isGrid && onAddAutoLayout) {
+            onAddAutoLayout();
+            return;
+          }
           const patch = autoLayoutStylesForFlow(
             flow,
             { ...styles, ...element.inlineStyles },
@@ -935,6 +956,7 @@ export function LayoutAdvancedPopover({
   gridChild: boolean;
 }) {
   const t = useT();
+  const edge = useInspectorEdgeAnchor();
   const label = t(
     flexChild
       ? "editPanel.layoutContext.flexChild"
@@ -963,11 +985,13 @@ export function LayoutAdvancedPopover({
         <TooltipPopup>{label}</TooltipPopup>
       </Tooltip>
       <PopoverPopup
+        id={edge.id}
+        anchor={edge.anchor}
         side="left"
-        align="end"
-        sideOffset={8}
+        align="start"
+        sideOffset={0}
         data-design-chrome-region="right-panel"
-        className="w-72 space-y-3"
+        className="w-72 flex flex-col gap-3"
       >
         {flexChild ? (
           <FlexChildControls element={element} onStyleChange={onStyleChange} />
@@ -996,6 +1020,7 @@ export function LayoutSizeRows({
   const t = useT();
   const availableSizing = availableSizingForElement(element);
   const aspectLock = useAspectRatioLock(element);
+  const openConstraints = useOpenSizingConstraints(elementStableKey(element));
   const marginLabels = marginInspectorLabels(t);
   const marginProperties = marginValuesForStyles(
     element.computedStyles,
@@ -1070,7 +1095,7 @@ export function LayoutSizeRows({
   return (
     <>
       {line ? (
-        <InspectorGrid className="design-property-inspector-layout design-property-inspector-triplet items-start">
+        <InspectorGrid className="design-property-inspector-layout items-start">
           <div className="min-w-0">
             <div className="flex min-w-0 flex-col">
               <ScrubStyleInput
@@ -1094,7 +1119,7 @@ export function LayoutSizeRows({
           </div>
         </InspectorGrid>
       ) : (
-        <InspectorGrid className="design-property-inspector-layout design-property-inspector-triplet items-center">
+        <InspectorGrid className="design-property-inspector-layout items-center">
           <div className="group/field relative min-w-0">
             <InspectorField>
               <FieldTrailer
@@ -1123,9 +1148,7 @@ export function LayoutSizeRows({
                   )
                 }
                 onSizeChange={commitWidth}
-                onMinMaxChange={(axis, kind, val, meta) =>
-                  commitElementMinMax(axis, kind, val, onStyleChange, meta)
-                }
+                onAddConstraint={openConstraints.open}
                 tokenBinding={elementSizeTokenBinding(
                   element,
                   "horizontal",
@@ -1165,9 +1188,7 @@ export function LayoutSizeRows({
                   )
                 }
                 onSizeChange={commitHeight}
-                onMinMaxChange={(axis, kind, val, meta) =>
-                  commitElementMinMax(axis, kind, val, onStyleChange, meta)
-                }
+                onAddConstraint={openConstraints.open}
                 tokenBinding={elementSizeTokenBinding(
                   element,
                   "vertical",
@@ -1207,11 +1228,26 @@ export function LayoutSizeRows({
               </TooltipPopup>
             </Tooltip>
           </div>
+          <SizingConstraintRows
+            width={readElementMinMax(element, "horizontal")}
+            height={readElementMinMax(element, "vertical")}
+            currentSize={{
+              horizontal: resolvedWidth,
+              vertical: resolvedHeight,
+            }}
+            tokenBinding={(axis, kind) =>
+              constraintTokenBinding(element, axis, kind, onStyleChange)
+            }
+            openSlots={openConstraints.slots}
+            onClose={openConstraints.close}
+            onChange={(axis, kind, val, meta) =>
+              commitElementMinMax(axis, kind, val, onStyleChange, meta)
+            }
+          />
         </InspectorGrid>
       )}
       {marginApplies(element) ? (
         <MarginProperties
-          grid="triplet"
           key={elementStableKey(element)}
           value={marginProperties.value}
           mixed={marginProperties.mixed}
@@ -1243,134 +1279,35 @@ export function LayoutContextProperties({
   onStyleChange,
   onStylesChange,
   onDisableAutoLayout,
+  onAddAutoLayout,
   onApplyLayoutFlow,
-  onAutoLayoutRemoved,
+  actions,
+  sizeRows,
 }: {
   element: ElementInfo;
   onStyleChange: StyleChangeHandler;
   onStylesChange?: StylesChangeHandler | undefined;
   onDisableAutoLayout?: ((nodeId: string) => void) | undefined;
+  onAddAutoLayout?: (() => void) | undefined;
   onApplyLayoutFlow?: ApplyLayoutFlowHandler | undefined;
-  onAutoLayoutRemoved?: () => void;
+  actions?: ReactNode;
+  sizeRows?: ReactNode;
 }) {
   const t = useT();
   if (!isContainerElement(element)) return null;
 
-  const autoLayoutNodeId = element.sourceId ?? element.pendingNodeId;
-  const autoLayoutActive =
-    element.isFlexContainer ||
-    element.isGridContainer ||
-    /flex|grid/.test(element.computedStyles.display ?? "");
-  const removeAutoLayoutAction =
-    autoLayoutActive && onDisableAutoLayout && autoLayoutNodeId ? (
-      <SectionIconButton
-        label={t("canvasMenu.removeAutoLayout")}
-        onClick={() => {
-          onDisableAutoLayout(autoLayoutNodeId);
-          onAutoLayoutRemoved?.();
-        }}
-      >
-        <IconMinus />
-      </SectionIconButton>
-    ) : null;
-
   return (
-    <PanelSection
-      title={t("editPanel.sections.autoLayout")}
-      actions={removeAutoLayoutAction ?? undefined}
-    >
-      {/* Selection-stable key so per-selection UI state (paddingLinked, which
-          must not silently flip while the user is mid-scrub — see the
-          FlexContainerControls comment) resets on selection change instead of
-          leaking to the next element — same pattern as CornerRadiusControl /
-          ExportSettingsPanel. Deliberately `elementStableKey`, NOT
-          `elementIdentityKey`: the latter folds in the rounded bounding rect,
-          which changes on every resize. Resizing a frame on canvas is a very
-          common action while its Auto layout section is open, and remounting
-          on every such tick would silently reset paddingLinked back to
-          allPaddingEqual mid-session — the exact class of bug the comment
-          below (STEVE TEST BATCH 4 #4) already fixed for the *value*-driven
-          case, reintroduced here via the *key*. */}
+    <PanelSection title={t("editPanel.sections.layout")} actions={actions}>
       <FlexContainerControls
         key={elementStableKey(element)}
         element={element}
         onStyleChange={onStyleChange}
         onStylesChange={onStylesChange}
         onDisableAutoLayout={onDisableAutoLayout}
+        onAddAutoLayout={onAddAutoLayout}
         onApplyLayoutFlow={onApplyLayoutFlow}
+        sizeRows={sizeRows}
       />
-    </PanelSection>
-  );
-}
-
-const LAYOUT_GUIDE_MARKER = "/* an-layout-guide */";
-
-function hasLayoutGuide(styles: Record<string, string>): boolean {
-  return Boolean(styles.backgroundImage?.includes(LAYOUT_GUIDE_MARKER));
-}
-
-export function LayoutGuideProperties({
-  element,
-  onStyleChange,
-}: {
-  element: ElementInfo;
-  onStyleChange: StyleChangeHandler;
-}) {
-  const t = useT();
-  const styles = element.computedStyles;
-  const active = hasLayoutGuide(styles);
-
-  const addGuide = () => {
-    const guide = `repeating-linear-gradient(to right, color-mix(in srgb, var(--canvas-accent) 22%, transparent) 0 1px, transparent 1px calc(100% / 12)) ${LAYOUT_GUIDE_MARKER}`;
-    const existing = compactCssValue(styles.backgroundImage, "");
-    onStyleChange(
-      "backgroundImage",
-      existing ? `${guide}, ${existing}` : guide,
-    );
-  };
-
-  const removeGuide = () => {
-    const layers = splitCssLayers(styles.backgroundImage || "").filter(
-      (layer) => !layer.includes(LAYOUT_GUIDE_MARKER),
-    );
-    onStyleChange(
-      "backgroundImage",
-      layers.length ? joinCssLayers(layers) : "none",
-    );
-  };
-
-  return (
-    <PanelSection
-      title={t("editPanel.labels.layoutGuide")}
-      actions={
-        <SectionIconButton
-          label={
-            active
-              ? t("editPanel.labels.removeLayoutGuide")
-              : t("editPanel.labels.addLayoutGuide")
-          }
-          onClick={active ? removeGuide : addGuide}
-        >
-          {active ? <IconMinus /> : <IconPlus />}
-        </SectionIconButton>
-      }
-    >
-      {active ? (
-        <div className="grid grid-cols-[minmax(0,1fr)_var(--control-height-3)_var(--control-height-3)] items-center gap-1">
-          <div className="min-w-0">
-            <Input
-              readOnly
-              aria-label={t("editPanel.labels.layoutGuideColumns")}
-              value="12"
-            >
-              <InputSlot>
-                <IconLayoutGrid aria-hidden />
-                {t("editPanel.labels.layoutGuideColumns")}
-              </InputSlot>
-            </Input>
-          </div>
-        </div>
-      ) : null}
     </PanelSection>
   );
 }
