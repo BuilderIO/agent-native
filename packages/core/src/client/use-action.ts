@@ -1721,6 +1721,10 @@ function skipListQueryEpochSubscription(): () => void {
   return () => {};
 }
 
+function noListQueryEpoch(): undefined {
+  return undefined;
+}
+
 subscribeSessionScope(revokeListQueryPlaceholders);
 if (
   typeof window !== "undefined" &&
@@ -2103,13 +2107,6 @@ export function useActionQuery<
     !("placeholderData" in (queryDefaults ?? {})) &&
     !("placeholderData" in queryClient.getQueryDefaults(queryKey));
   const retainedScope = canRetainList ? listQueryScopeKey(queryKey) : undefined;
-  const listEpoch = useSyncExternalStore(
-    retainedScope === undefined
-      ? skipListQueryEpochSubscription
-      : subscribeListQueryEpoch,
-    currentListQueryEpoch,
-    currentListQueryEpoch,
-  );
   const canShowPrevious =
     retainedScope !== undefined &&
     canFetch &&
@@ -2119,6 +2116,11 @@ export function useActionQuery<
     currentPrivateActionScope() !== undefined &&
     !isEmbedAuthActive() &&
     (restOptions.refetchIntervalInBackground || !isSurfaceHidden());
+  const listEpoch = useSyncExternalStore(
+    canShowPrevious ? subscribeListQueryEpoch : skipListQueryEpochSubscription,
+    canShowPrevious ? currentListQueryEpoch : noListQueryEpoch,
+    noListQueryEpoch,
+  );
   const placeholderData = useMemo<UseQueryOptions<R>["placeholderData"]>(() => {
     if (!canShowPrevious) return undefined;
     return (previous, source) => {
