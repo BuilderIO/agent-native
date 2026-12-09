@@ -137,7 +137,13 @@ export const NarrowPanel: Story = {
         locale="de-DE"
         format={{ style: "unit", unit: "megabyte", unitDisplay: "long" }}
       >
-        <MeterLabel>ComponentLibraryStorage</MeterLabel>
+        <MeterLabel>
+          Component
+          <wbr />
+          Library
+          <wbr />
+          Storage
+        </MeterLabel>
         <MeterValue />
       </Meter>
     </div>

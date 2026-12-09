@@ -19,6 +19,25 @@ import {
 afterEach(cleanup);
 
 describe("Item part", () => {
+  it("writes its size, md by default", () => {
+    render(
+      <>
+        <Item data-testid="md">Row</Item>
+        <Item data-testid="sm" size="sm">
+          Row
+        </Item>
+        <Item data-testid="xs" size="xs">
+          Row
+        </Item>
+        <ItemGroup data-testid="group" size="xs" />
+      </>,
+    );
+    expect(screen.getByTestId("xs").dataset.size).toBe("xs");
+    expect(screen.getByTestId("group").dataset.size).toBe("xs");
+    expect(screen.getByTestId("md").dataset.size).toBe("md");
+    expect(screen.getByTestId("sm").dataset.size).toBe("sm");
+  });
+
   it("draws each piece with its class, ghost rows in a ghost group by default", () => {
     render(
       <section>

@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   DESIGN_SHORTCUT_CATEGORIES,
+  DESIGN_HELD_SHORTCUTS,
   DESIGN_SHORTCUTS,
 } from "@/components/design/keyboard-shortcuts";
 import { isApplePlatform } from "@/hooks/useDesignHotkeys";
@@ -81,7 +82,7 @@ describe("KeyboardShortcutsDialog", () => {
     await renderDialog();
     expect(dialog().getAttribute("role")).toBe("dialog");
     expect(dialog().textContent).toContain("Keyboard shortcuts");
-    expect(document.activeElement).toBe(search());
+    await vi.waitFor(() => expect(document.activeElement).toBe(search()));
     expect(search().getAttribute("aria-label")).toBe(
       "Search keyboard shortcuts",
     );
@@ -155,7 +156,12 @@ describe("KeyboardShortcutsDialog", () => {
       document.querySelectorAll<HTMLElement>("[data-shortcut-id]"),
     ).map((row) => row.dataset.shortcutId);
     expect(all.sort()).toEqual(
-      DESIGN_SHORTCUTS.filter((item) => isApplePlatform() || !item.appleOnly)
+      [
+        ...DESIGN_SHORTCUTS.filter(
+          (item) => isApplePlatform() || !item.appleOnly,
+        ),
+        ...DESIGN_HELD_SHORTCUTS,
+      ]
         .map((item) => item.id)
         .sort(),
     );
@@ -221,7 +227,7 @@ describe("KeyboardShortcutsDialog", () => {
     const { onClose } = await renderDialog();
     await act(async () =>
       document
-        .querySelector<HTMLElement>("[data-keyboard-shortcuts-close]")!
+        .querySelector<HTMLElement>('[aria-label="Close keyboard shortcuts"]')!
         .click(),
     );
     expect(onClose).toHaveBeenCalledTimes(1);

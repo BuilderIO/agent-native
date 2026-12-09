@@ -397,7 +397,16 @@ suggestions leave the Page unchanged and drop out of review. Call
 `baseRevision` as `observedBase`. An accept that fails with `suggestion_stale`
 didn't land because the text around it changed; the Page is unchanged and the
 suggestion stays pending, so tell the user which suggestion it was instead of
-counting it as accepted. Suggested edits are
+counting it as accepted. Suggestions in one proposal that share a
+`metadata.reviewUnit` are pieces of one edit, such as the halves of a reworded
+sentence: accept them together with one `decide-resource-suggestion-proposal`
+call listing every pending piece. Accepting a piece alone fails with
+`suggestion_partial_unit` and changes nothing, and once a piece is rejected or
+withdrawn, the rest can only be rejected. To undo an accept the user asks to take back, call
+`reopen-resource-suggestion` with a fresh idempotency key: it puts the old
+words back and makes the suggestion pending again, or fails with
+`suggestion_stale`, changing nothing, when those words were edited since.
+Suggested edits are
 unavailable for local-file, source-owned, externally linked, or trashed Pages,
 Collection Pages, Pages with inline databases, and collection-item Pages without
 an accessible primary Blocks field.
@@ -717,7 +726,11 @@ the page, has Analytics run the panel as you, and returns
 block, exactly as returned; never write or change an `AnalyticsChart` tag's
 data by hand. To refresh a chart, call it again with `purpose: "refresh"` and
 the chart's `id` from `get-document` as `blockId`, then replace the old tag
-with the new one.
+with the new one. Charts also refresh themselves: when someone who can edit
+the page opens it, each chart whose copy is over an hour old asks Analytics
+again, at most once an hour, and the page changes only when the numbers did
+or the copy's day moved on.
+So refresh a chart only when the person asks, not to keep it current.
 
 Saving the page records which dashboards its charts come from, so each
 dashboard's Cited in list in Analytics shows the page.

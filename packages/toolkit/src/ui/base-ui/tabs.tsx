@@ -4,6 +4,7 @@ import {
   type TabsListOwnProps,
   tabsListProps,
 } from "@agent-native/design-system";
+import { useDirection } from "@base-ui/react/direction-provider";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import * as React from "react";
 
@@ -13,8 +14,11 @@ import { splitProps } from "./props.js";
 const ShowIndicator = React.createContext(true);
 
 export interface TabsProps extends BaseTabs.Root.Props {
-  /** Join a horizontal tab strip to its content surface. */
-  variant?: "underline" | "framed";
+  /**
+   * `framed` joins a horizontal strip to its content surface; `pill` is the
+   * compact strip in a dialog or panel header, the active tab on a fill.
+   */
+  variant?: "underline" | "framed" | "pill";
 }
 
 /**
@@ -27,7 +31,10 @@ export interface TabsProps extends BaseTabs.Root.Props {
 const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
   ({ className, variant = "underline", ...props }, ref) => (
     <ShowIndicator.Provider
-      value={variant !== "framed" || props.orientation === "vertical"}
+      value={
+        variant === "underline" ||
+        (variant === "framed" && props.orientation === "vertical")
+      }
     >
       <BaseTabs.Root
         ref={ref}
@@ -51,6 +58,7 @@ export interface TabsListProps
 const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
   (props, ref) => {
     const showIndicator = React.useContext(ShowIndicator);
+    const direction = useDirection();
     const [attributes, { className, children, ...rest }] = splitProps(
       tabsListProps,
       props,
@@ -63,7 +71,9 @@ const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
         className={partClassName("tabs-list", className)}
       >
         {children}
-        {showIndicator && <BaseTabs.Indicator className="tabs-indicator" />}
+        {showIndicator && (
+          <BaseTabs.Indicator key={direction} className="tabs-indicator" />
+        )}
       </BaseTabs.List>
     );
   },

@@ -108,9 +108,7 @@ type Nodes = Map<string, SavedNode>;
 async function layerNames(page: Page): Promise<string[]> {
   return page
     .getByRole("tree", { name: "Layers" })
-    .locator(
-      '[role="treeitem"]:not([aria-level="1"]) [data-layer-row-button] span[title]',
-    )
+    .locator('[role="treeitem"]:not([aria-level="1"]) span[title]')
     .evaluateAll((nodes) =>
       nodes.map((node) => node.getAttribute("title") ?? ""),
     );
@@ -159,7 +157,7 @@ async function selectLayer(app: App, name: string) {
   await expandAllLayers(app.page);
   await app.page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name, exact: true })
+    .getByRole("treeitem", { name, exact: true })
     .first()
     .click();
   await expect.poll(() => app.selectedLayers()).toEqual([name]);
@@ -171,7 +169,7 @@ async function selectedRowsNamed(page: Page, name: string) {
     .getByRole("tree", { name: "Layers" })
     .locator('[role="treeitem"]')
     .filter({
-      has: page.locator(`[data-layer-row-button] span[title="${name}"]`),
+      has: page.locator(`span[title="${name}"]`),
     })
     .evaluateAll((rows) =>
       rows.flatMap((row, index) =>
@@ -206,7 +204,7 @@ function selectedScreenIds(page: Page) {
   return page
     .getByRole("tree", { name: "Layers" })
     .locator(
-      '[role="treeitem"][aria-level="1"][aria-selected="true"] [data-layer-row-button][data-layer-node-id]',
+      '[role="treeitem"][aria-level="1"][aria-selected="true"][data-layer-row-button][data-layer-node-id]',
     )
     .evaluateAll((buttons) =>
       buttons.map((button) => button.getAttribute("data-layer-node-id")),
@@ -217,7 +215,7 @@ function topLevelLayerIds(page: Page) {
   return page
     .getByRole("tree", { name: "Layers" })
     .locator(
-      '[role="treeitem"][aria-level="1"] [data-layer-row-button][data-layer-node-id]',
+      '[role="treeitem"][aria-level="1"][data-layer-row-button][data-layer-node-id]',
     )
     .evaluateAll((buttons) =>
       buttons.map((button) => button.getAttribute("data-layer-node-id")),
@@ -663,7 +661,7 @@ test.describe("clipboard + duplicate (overview / board objects, cross-screen)", 
       page
         .getByRole("tree", { name: "Layers" })
         .locator(
-          '[role="treeitem"][aria-level="1"][aria-selected="true"] [data-layer-row-button][data-layer-node-id]',
+          '[role="treeitem"][aria-level="1"][aria-selected="true"][data-layer-row-button][data-layer-node-id]',
         )
         .evaluateAll((buttons) =>
           buttons.map((button) => button.getAttribute("data-layer-node-id")),
@@ -732,8 +730,10 @@ test.describe("clipboard + duplicate (overview / board objects, cross-screen)", 
     await expect.poll(selectedScreenIds).toEqual([firstCopyId]);
 
     await page
-      .locator(`[data-frame-id="${originalId}"] [data-frame-label]`)
-      .click({ force: true });
+      .getByRole("tree", { name: "Layers" })
+      .locator(`[role="treeitem"][data-layer-node-id="${originalId}"]`)
+      .click();
+    await expect.poll(selectedScreenIds).toEqual([originalId]);
     await page.keyboard.press("ControlOrMeta+d");
 
     await expect

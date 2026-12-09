@@ -28,7 +28,7 @@ const TEXT_BORDER = "0 solid transparent";
 
 const FRAME_BORDER = `${DEFAULT_STROKE_WIDTH_PX}px dashed ${DEFAULT_STROKE}`;
 
-const FRAME_FILL = "hsl(var(--primary) / 0.05)";
+const FRAME_FILL = "color-mix(in srgb, var(--canvas-accent) 5%, transparent)";
 
 const RECT_RADIUS = "0px";
 

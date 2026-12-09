@@ -38,6 +38,22 @@ const databaseMessages = {
   failedToTurnOnSubItems: "Couldn’t turn on sub-items",
   searchForAParent: "Search for a parent",
   removeParent: "Remove parent",
+  dependencies: "Dependencies",
+  dependenciesBlockedByColumnName: "Blocked by",
+  dependenciesBlockingColumnName: "Blocking",
+  dependencyLoop:
+    "A row can't be blocked by itself, or by a row it already blocks directly or through other rows.",
+  dependencyRowNotEditable:
+    "You can’t edit one of those rows, so its Blocked by can’t change.",
+  dependencyChanged: "Those rows changed while this was saving. Try again.",
+  failedToTurnOnDependencies: "Couldn’t turn on Dependencies",
+  turnOffDependenciesQuestion: "Turn off Dependencies?",
+  turnOffDependenciesDescription:
+    "This deletes the Blocked by and Blocking columns and every link in them. It can’t be undone.",
+  turnOff: "Turn off",
+  failedToTurnOffDependencies: "Couldn’t turn off Dependencies",
+  searchForABlocker: "Search for a row that blocks these",
+  clearBlockedBy: "Clear Blocked by",
   githubLinkTitle: "Link a GitHub folder",
   githubNewCollectionTitle: "New collection from a GitHub folder",
   githubLinkDescription:
@@ -1709,6 +1725,9 @@ const enUS = {
     labSubItems: "Sub-items",
     labSubItemsDescription:
       "Nest a collection’s rows under a parent row in Table and List views, and list each row’s sub-items on its page.",
+    labDependencies: "Dependencies",
+    labDependenciesDescription:
+      "Give a collection Blocked by and Blocking columns, so a row can say which rows it waits on.",
     labSlashAdvancedCode: "Advanced code blocks",
     labSlashAdvancedCodeDescription:
       "Add structured code and code-tabs blocks to the slash menu.",
@@ -1772,6 +1791,11 @@ const enUS = {
     suggestionRejectFailed: "Couldn't reject this suggestion",
     proposalAcceptFailed: "Couldn't accept these suggestions",
     proposalRejectFailed: "Couldn't reject these suggestions",
+    suggestionUndoAcceptFailed: "Couldn't undo accepting this suggestion",
+    suggestionUndoAcceptEdited:
+      "Its words were edited after you accepted it, so it's still accepted. Edit the text back yourself.",
+    suggestionUndoAcceptDecidedAgain:
+      "It was reopened or accepted again since, so it's left as it is.",
     suggestionDecisionReverted:
       "It's back to pending. Anything you typed since is kept.",
     proposalDecisionReverted:
@@ -2432,6 +2456,13 @@ const enUS = {
     suggestionRemoveText: "Remove “{{text}}”",
     suggestionAddParagraph: "Add paragraph “{{text}}”",
     suggestionRemoveParagraph: "Remove paragraph “{{text}}”",
+    suggestionFormat: "Format “{{text}}”: {{formats}}",
+    suggestionRemoveFormat: "Remove formatting from “{{text}}”: {{formats}}",
+    suggestionAddLineBreak: "Add a line break after “{{text}}”",
+    suggestionRemoveLineBreak: "Remove the line break after “{{text}}”",
+    suggestionAddParagraphBreak: "Add a paragraph break after “{{text}}”",
+    suggestionRemoveParagraphBreak:
+      "Remove the paragraph break after “{{text}}”",
     suggestionDetails: "Suggestion details",
     moreActions: "More actions",
     addReaction: "Add reaction",

@@ -7,16 +7,16 @@
   align-items: center;
   gap: 8px;
   padding: 8px 10px;
-  border: 1px solid hsl(var(--destructive) / 0.24);
+  border: 1px solid color-mix(in srgb, var(--status-danger-fg) 24%, transparent);
   border-radius: var(--radius);
-  background: hsl(var(--destructive) / 0.08);
-  color: hsl(var(--foreground));
+  background: color-mix(in srgb, var(--status-danger-fg) 8%, transparent);
+  color: var(--fg-default);
   font-size: 12px;
 }
 
 .agent-conversation__error > svg {
   flex-shrink: 0;
-  color: hsl(var(--destructive));
+  color: var(--status-danger-fg);
 }
 
 .agent-conversation__empty {
@@ -25,12 +25,12 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  color: hsl(var(--muted-foreground));
+  color: var(--fg-muted);
   font-size: 12px;
 }
 
 .agent-conversation__empty span {
-  color: hsl(var(--muted-foreground));
+  color: var(--fg-muted);
 }
 
 .agent-conversation-message {
@@ -56,7 +56,7 @@
   max-width: min(78%, 720px);
   padding: 9px 11px;
   border-radius: calc(var(--radius) + 4px);
-  background: hsl(var(--muted));
+  background: var(--fill-neutral);
 }
 
 .agent-conversation-message--pending .agent-conversation-message__body {
@@ -74,14 +74,14 @@
 }
 
 .agent-conversation-markdown {
-  color: hsl(var(--foreground) / 0.82);
+  color: color-mix(in srgb, var(--fg-default) 82%, transparent);
   font-size: 13px;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 .agent-conversation-message--user .agent-conversation-markdown {
-  color: hsl(var(--foreground) / 0.92);
+  color: color-mix(in srgb, var(--fg-default) 92%, transparent);
 }
 
 .agent-conversation-markdown > :first-child {
@@ -131,7 +131,7 @@
 }
 
 .agent-conversation-markdown strong {
-  color: hsl(var(--foreground) / 0.92);
+  color: color-mix(in srgb, var(--fg-default) 92%, transparent);
   font-weight: 650;
 }
 
@@ -148,7 +148,7 @@
 
 .agent-conversation-markdown code {
   border-radius: 4px;
-  background: hsl(var(--muted));
+  background: var(--fill-neutral);
   padding: 1px 4px;
   font-size: 12px;
 }
@@ -158,7 +158,7 @@
   overflow: auto;
   padding: 10px;
   border-radius: var(--radius);
-  background: hsl(var(--muted) / 0.72);
+  background: color-mix(in srgb, var(--fill-neutral) 72%, transparent);
 }
 
 .agent-conversation-markdown pre code {
@@ -179,8 +179,11 @@
   margin: 0;
   padding: 10px 12px;
   overflow-x: auto;
-  background: var(--shiki-light-bg, hsl(var(--muted) / 0.72));
-  color: var(--shiki-light, hsl(var(--foreground)));
+  background: var(
+    --shiki-light-bg,
+    color-mix(in srgb, var(--fill-neutral) 72%, transparent)
+  );
+  color: var(--shiki-light, var(--fg-default));
 }
 
 .agent-conversation-shiki pre code {
@@ -197,8 +200,11 @@
 }
 
 .dark .agent-conversation-shiki pre {
-  background: var(--shiki-dark-bg, hsl(var(--muted) / 0.72));
-  color: var(--shiki-dark, hsl(var(--foreground)));
+  background: var(
+    --shiki-dark-bg,
+    color-mix(in srgb, var(--fill-neutral) 72%, transparent)
+  );
+  color: var(--shiki-dark, var(--fg-default));
 }
 
 .dark .agent-conversation-shiki pre span {
@@ -208,10 +214,10 @@
 
 .agent-conversation-tool {
   width: 100%;
-  border: 1px solid hsl(var(--border) / 0.9);
+  border: 1px solid color-mix(in srgb, var(--line-default) 90%, transparent);
   border-radius: var(--radius);
-  background: hsl(var(--card) / 0.58);
-  color: hsl(var(--muted-foreground));
+  background: color-mix(in srgb, var(--surface-raised) 58%, transparent);
+  color: var(--fg-muted);
   font-size: 12px;
   box-sizing: border-box;
 }
@@ -231,11 +237,11 @@
 
 .agent-conversation-tool__icon {
   display: inline-flex;
-  color: hsl(var(--foreground) / 0.7);
+  color: color-mix(in srgb, var(--fg-default) 70%, transparent);
 }
 
 .agent-conversation-tool__name {
-  color: hsl(var(--foreground) / 0.82);
+  color: color-mix(in srgb, var(--fg-default) 82%, transparent);
   font-weight: 500;
 }
 
@@ -264,8 +270,8 @@
   margin: 0;
   padding: 8px;
   border-radius: calc(var(--radius) - 2px);
-  background: hsl(var(--muted));
-  color: hsl(var(--foreground) / 0.72);
+  background: var(--fill-neutral);
+  color: color-mix(in srgb, var(--fg-default) 72%, transparent);
   font-size: 11px;
   line-height: 1.45;
   white-space: pre-wrap;
@@ -274,7 +280,7 @@
 .agent-conversation-tool__details strong {
   display: block;
   margin-bottom: 5px;
-  color: hsl(var(--foreground) / 0.86);
+  color: color-mix(in srgb, var(--fg-default) 86%, transparent);
   font-size: 10px;
 }
 
@@ -283,9 +289,9 @@
   overflow: hidden;
   width: 100%;
   min-height: 220px;
-  border: 1px solid hsl(var(--border) / 0.9);
+  border: 1px solid color-mix(in srgb, var(--line-default) 90%, transparent);
   border-radius: var(--radius);
-  background: hsl(var(--background));
+  background: var(--surface-canvas);
   box-sizing: border-box;
 }
 
@@ -312,8 +318,8 @@
   justify-content: center;
   gap: 8px;
   padding: 14px;
-  background: hsl(var(--background) / 0.92);
-  color: hsl(var(--muted-foreground));
+  background: color-mix(in srgb, var(--surface-canvas) 92%, transparent);
+  color: var(--fg-muted);
   font-size: 12px;
 }
 
@@ -329,11 +335,11 @@
   align-items: center;
   gap: 8px;
   padding: 12px 14px;
-  border: 1px solid hsl(var(--destructive) / 0.35);
+  border: 1px solid color-mix(in srgb, var(--status-danger-fg) 35%, transparent);
   border-radius: calc(var(--radius) - 2px);
-  background: hsl(var(--background) / 0.96);
+  background: color-mix(in srgb, var(--surface-canvas) 96%, transparent);
   box-shadow: var(--agent-kit-overlay-elevation);
-  color: hsl(var(--destructive));
+  color: var(--status-danger-fg);
   text-align: center;
   pointer-events: auto;
 }
@@ -345,10 +351,10 @@
 
 .agent-mcp-app__open {
   min-height: 28px;
-  border: 1px solid hsl(var(--foreground));
+  border: 1px solid var(--fg-default);
   border-radius: calc(var(--radius) - 2px);
-  background: hsl(var(--foreground));
-  color: hsl(var(--background));
+  background: var(--fg-default);
+  color: var(--surface-canvas);
   cursor: pointer;
   font: inherit;
   font-weight: 600;
@@ -361,7 +367,7 @@
 
 .agent-mcp-app__error,
 .agent-mcp-app--error {
-  color: hsl(var(--destructive));
+  color: var(--status-danger-fg);
 }
 
 .agent-mcp-app--error {
@@ -385,31 +391,31 @@
 }
 
 .agent-conversation-notice {
-  border: 1px solid hsl(var(--border));
-  background: hsl(var(--muted) / 0.55);
-  color: hsl(var(--foreground) / 0.78);
+  border: 1px solid var(--line-default);
+  background: color-mix(in srgb, var(--fill-neutral) 55%, transparent);
+  color: color-mix(in srgb, var(--fg-default) 78%, transparent);
 }
 
 .agent-conversation-notice--warning {
-  border-color: hsl(var(--agent-kit-warning) / 0.4);
-  background: hsl(var(--agent-kit-warning) / 0.1);
+  border-color: color-mix(in srgb, var(--status-warning-fg) 40%, transparent);
+  background: color-mix(in srgb, var(--status-warning-fg) 10%, transparent);
 }
 
 .agent-conversation-notice--error {
-  border-color: hsl(var(--destructive) / 0.24);
-  background: hsl(var(--destructive) / 0.08);
+  border-color: color-mix(in srgb, var(--status-danger-fg) 24%, transparent);
+  background: color-mix(in srgb, var(--status-danger-fg) 8%, transparent);
 }
 
 .agent-conversation-notice strong {
   display: block;
   margin-bottom: 2px;
-  color: hsl(var(--foreground) / 0.88);
+  color: color-mix(in srgb, var(--fg-default) 88%, transparent);
 }
 
 .agent-conversation-artifact {
-  border: 1px solid hsl(var(--border));
-  background: hsl(var(--card) / 0.58);
-  color: hsl(var(--muted-foreground));
+  border: 1px solid var(--line-default);
+  background: color-mix(in srgb, var(--surface-raised) 58%, transparent);
+  color: var(--fg-muted);
 }
 
 .agent-conversation-artifact code {
@@ -424,7 +430,7 @@
   align-items: center;
   gap: 5px;
   margin-inline-start: auto;
-  color: hsl(var(--muted-foreground));
+  color: var(--fg-muted);
   text-decoration: none;
 }
 
@@ -441,9 +447,9 @@
   gap: 6px;
   padding: 4px 8px;
   border-radius: calc(var(--radius) - 2px);
-  background: hsl(var(--muted));
+  background: var(--fill-neutral);
   font-size: 11px;
-  color: hsl(var(--muted-foreground));
+  color: var(--fg-muted);
   max-width: 220px;
   overflow: hidden;
 }
@@ -476,7 +482,7 @@
 
 .agent-conversation-attachment__size {
   flex-shrink: 0;
-  color: hsl(var(--muted-foreground) / 0.7);
+  color: color-mix(in srgb, var(--fg-muted) 70%, transparent);
 }
 
 .agent-conversation-spin {
@@ -496,39 +502,6 @@
   max-height: 8rem;
   mask-image: linear-gradient(to bottom, transparent, black 1.5rem);
   -webkit-mask-image: linear-gradient(to bottom, transparent, black 1.5rem);
-}
-
-.agent-chat-collapse {
-  display: grid;
-  grid-template-rows: 1fr;
-  opacity: 1;
-  transition:
-    grid-template-rows 200ms var(--ease-collapse),
-    opacity 150ms ease-out;
-}
-
-@starting-style {
-  .agent-chat-collapse[data-state="open"] {
-    grid-template-rows: 0fr;
-    opacity: 0;
-  }
-}
-
-.agent-chat-collapse[data-state="closed"] {
-  grid-template-rows: 0fr;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.agent-chat-collapse__content {
-  min-height: 0;
-  overflow: hidden;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .agent-chat-collapse {
-    transition-duration: 0.01ms;
-  }
 }
 
 .agent-markdown > :first-child {
@@ -598,19 +571,19 @@
   font-size: 0.875em;
   padding: 0.125rem 0.25rem;
   border-radius: 0.25em;
-  background: hsl(var(--muted, 0 0% 15%));
-  color: hsl(var(--foreground, 0 0% 90%));
-  border: 1px solid hsl(var(--border, 0 0% 80%));
+  background: var(--fill-neutral);
+  color: var(--fg-default);
+  border: 1px solid var(--line-default);
 }
 
 .agent-markdown pre {
   margin: 0.5rem 0;
   padding: 0.75rem 1rem;
   border-radius: 0.375em;
-  background: hsl(var(--muted, 0 0% 15%));
-  color: hsl(var(--foreground, 0 0% 90%));
+  background: var(--fill-neutral);
+  color: var(--fg-default);
   overflow-x: auto;
-  border: 1px solid hsl(var(--border, 0 0% 80%));
+  border: 1px solid var(--line-default);
 }
 
 /* A code span's own line, on a different font's baseline, would stretch its
@@ -629,7 +602,7 @@
 
 .agent-markdown hr {
   border: none;
-  border-top: 1px solid hsl(var(--border, 0 0% 20%));
+  border-top: 1px solid var(--line-default);
   margin: 0.75rem 0 1rem;
 }
 
@@ -643,7 +616,7 @@
 }
 
 .agent-markdown blockquote {
-  border-inline-start: 2px solid hsl(var(--border, 0 0% 20%));
+  border-inline-start: 2px solid var(--line-default);
   padding-inline-start: 0.75rem;
   margin: 0.5rem 0;
   opacity: 0.8;
@@ -681,15 +654,15 @@
 
 .agent-markdown th,
 .agent-markdown td {
-  border: 1px solid hsl(var(--border, 0 0% 20%));
+  border: 1px solid var(--line-default);
   padding: 0.25rem 0.5rem;
   text-align: start;
 }
 
 .agent-markdown th {
   font-weight: 600;
-  background: hsl(var(--muted, 0 0% 15%));
-  color: hsl(var(--foreground, 0 0% 90%));
+  background: var(--fill-neutral);
+  color: var(--fg-default);
 }
 
 .agent-markdown-shiki {

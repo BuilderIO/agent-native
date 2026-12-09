@@ -3,7 +3,13 @@ import { useT } from "@agent-native/core/client/i18n";
 import { useMcpConnectIdentity } from "@agent-native/core/client/mcp-connect-identity";
 import { buildConnectAgentPrompt } from "@agent-native/core/shared/mcp-connect-content";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
-import { DropdownMenuItem } from "@agent-native/toolkit/ui/dropdown-menu";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+} from "@agent-native/toolkit/ui/base-ui/avatar";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { MenuItem } from "@agent-native/toolkit/ui/base-ui/menu";
 import { cn } from "@agent-native/toolkit/utils";
 import { IconCheck, IconCopy, IconPlugConnected } from "@tabler/icons-react";
 import {
@@ -14,8 +20,8 @@ import {
   useRef,
   useState,
 } from "react";
-import { toast } from "sonner";
 
+import { toast } from "../agentkit/react/controls.js";
 import { McpHostMark } from "../resources/McpAccessSettings.js";
 import { useExternalAgentHost } from "./external-agent-host.js";
 
@@ -143,57 +149,42 @@ function ConnectToYourAgentPillInner({
     <div
       className={cn(
         "flex justify-center",
-        variant === "hero" ? "mt-3.5" : "mt-1",
+        variant === "hero" ? "mt-3" : "mt-1",
         className,
       )}
       data-connect-to-your-agent-pill={variant}
     >
-      <button
-        type="button"
+      <Button
+        variant="outline"
+        color="gray"
+        highContrast
+        size="lg"
+        className="gap-2 shadow-[inset_0_0_0_1px_var(--line-default)]"
+        radius="full"
         onClick={() => {
           void copyPrompt();
         }}
         aria-label={t("agentChat.connectAgent.pillAriaLabel")}
         data-copy-status={status}
-        className={cn(
-          "group inline-flex h-8 max-w-full cursor-pointer items-center gap-2 rounded-full border border-border/70 bg-card/70 ps-1.5 pe-3 text-xs font-medium text-foreground/90 shadow-xs backdrop-blur-sm transition-all duration-150",
-          "hover:border-border hover:bg-accent/60 hover:text-foreground",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-          "active:scale-[0.985]",
-        )}
       >
-        <span
-          className="flex shrink-0 items-center -space-x-1.5 rtl:space-x-reverse"
-          aria-hidden="true"
-        >
+        <AvatarGroup aria-hidden="true">
           {PILL_HOST_LOGOS.map((hostId) => (
-            <span
-              key={hostId}
-              className="flex size-5 items-center justify-center rounded-full border border-border/60 bg-background ring-1 ring-card"
-            >
-              <McpHostMark id={hostId} className="size-3" />
-            </span>
+            <Avatar key={hostId}>
+              <AvatarFallback>
+                <McpHostMark id={hostId} className="size-3" />
+              </AvatarFallback>
+            </Avatar>
           ))}
-        </span>
-        <span className="truncate tracking-[-0.01em]" aria-live="polite">
+        </AvatarGroup>
+        <span className="button-label" aria-live="polite">
           {label}
         </span>
         {status === "copied" ? (
-          <IconCheck
-            size={13}
-            stroke={2}
-            className="shrink-0 text-foreground"
-            aria-hidden="true"
-          />
+          <IconCheck aria-hidden="true" />
         ) : (
-          <IconCopy
-            size={13}
-            stroke={1.75}
-            className="shrink-0 text-muted-foreground transition-colors group-hover:text-foreground"
-            aria-hidden="true"
-          />
+          <IconCopy aria-hidden="true" />
         )}
-      </button>
+      </Button>
     </div>
   );
 }
@@ -235,20 +226,20 @@ function ConnectToYourAgentMenuItemInner() {
   if (!enabled) return null;
 
   return (
-    <DropdownMenuItem
+    <MenuItem
       data-connect-to-your-agent-menu-item=""
-      onSelect={() => {
+      onClick={() => {
         void copyPrompt();
       }}
     >
       <IconPlugConnected
         size={14}
         stroke={1.75}
-        className="shrink-0 text-muted-foreground"
+        className="shrink-0 text-fg-muted"
         aria-hidden="true"
       />
       <span>{t("agentChat.connectAgent.menuItem")}</span>
-    </DropdownMenuItem>
+    </MenuItem>
   );
 }
 

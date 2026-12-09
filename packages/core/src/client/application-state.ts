@@ -45,6 +45,7 @@ interface BeforeTurnContext {
   coreKeys: Set<string>;
   requiredKeys: Map<string, number>;
   flushers: Set<() => void | Promise<void>>;
+  gates: Set<() => boolean | Promise<boolean>>;
 }
 const beforeTurnContexts = new WeakMap<
   object,
@@ -228,6 +229,7 @@ function currentBeforeTurnContext(): BeforeTurnContext {
       coreKeys,
       requiredKeys: new Map(),
       flushers: new Set(),
+      gates: new Set(),
     };
     contexts.set(scope, context);
   }
@@ -264,6 +266,48 @@ export function registerBeforeAgentTurnFlush(
   return () => {
     context.flushers.delete(flush);
   };
+}
+
+/** Let a host hold a message before it is sent; return false to cancel it. */
+export function registerBeforeAgentTurnGate(
+  gate: () => boolean | Promise<boolean>,
+): () => void {
+  const context = currentBeforeTurnContext();
+  context.gates.add(gate);
+  notifyGateListeners();
+  return () => {
+    context.gates.delete(gate);
+    notifyGateListeners();
+  };
+}
+
+const gateListeners = new Set<() => void>();
+
+function notifyGateListeners() {
+  for (const listener of [...gateListeners]) listener();
+}
+
+export function subscribeBeforeAgentTurnGates(listener: () => void) {
+  gateListeners.add(listener);
+  return () => {
+    gateListeners.delete(listener);
+  };
+}
+
+/** Lets the composer skip its pre-submit path in apps that registered no gate. */
+export function hasBeforeAgentTurnGates(): boolean {
+  return currentBeforeTurnContext().gates.size > 0;
+}
+
+/**
+ * Kept apart from flushClientAppStateBeforeAgentTurn, whose 25 s timeout
+ * would cancel a gate that waits on a dialog the user left open.
+ */
+export async function runBeforeAgentTurnGates(): Promise<boolean> {
+  for (const gate of [...currentBeforeTurnContext().gates]) {
+    if (!(await gate())) return false;
+  }
+  return true;
 }
 
 /**

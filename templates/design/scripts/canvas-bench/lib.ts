@@ -57,6 +57,13 @@ export class SanityFailure extends Error {
   }
 }
 
+export class RendererCrash extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "RendererCrash";
+  }
+}
+
 export type ClearArea = {
   left: number;
   top: number;

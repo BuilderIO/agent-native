@@ -10,7 +10,7 @@ import {
 import { fileURLToPath } from "node:url";
 import { parseArgs, promisify } from "node:util";
 
-import { chromium, type Page } from "@playwright/test";
+import { chromium, type CDPSession, type Page } from "@playwright/test";
 
 import { pnpmCommand } from "../../../../scripts/lib/pnpm-command.ts";
 import { postUiAction } from "../ui-action.ts";
@@ -31,6 +31,7 @@ import {
   LONG_FRAME_MS,
   READY_STABLE_MS,
   READY_TIMEOUT_MS,
+  RendererCrash,
   SanityFailure,
   VIEWPORT,
   parseViewport,
@@ -895,6 +896,7 @@ type ActionFailure = {
   run: number;
   action: string;
   message: string;
+  crashed: boolean;
   screenshot: string | null;
 };
 
@@ -958,7 +960,15 @@ async function measureAction(
   const page = await context.newPage();
   let videoPath: string | null = null;
   const osFocus = osFocusMonitor(osFocusSetup);
+  const crashes: string[] = [];
+  page.on("crash", () => crashes.push("page renderer"));
+  let crashWatch: CDPSession | null = null;
   try {
+    crashWatch = await browser.newBrowserCDPSession();
+    crashWatch.on("Target.targetCrashed", (event) =>
+      crashes.push(`${event.status} (target ${event.targetId})`),
+    );
+    await crashWatch.send("Target.setDiscoverTargets", { discover: true });
     await page.addInitScript("globalThis.__name = (fn) => fn;");
     await page.addInitScript(initScript);
     if (injectedJank || breakInput) {
@@ -1263,6 +1273,11 @@ async function measureAction(
     console.log(
       `${label} timings: context+nav ${timings.contextNavigationMs}ms ready ${fmtMs(timings.waitReadyMs)} idle probe ${fmtMs(timings.idleProbeMs)} action ${timings.actionMs}ms (sampled ${timings.sampledMs}ms, checkpoints ${timings.checkpointMs}ms of which screenshots ${timings.screenshotMs}ms)`,
     );
+    if (crashes.length) {
+      throw new RendererCrash(
+        `renderer crashed [${crashes.join("; ")}] while the action still completed, so its numbers are not a completed run`,
+      );
+    }
     return result;
   } catch (error) {
     if (screenshotMode !== "never") {
@@ -1275,8 +1290,18 @@ async function measureAction(
         console.warn(`${label} no failure screenshot: ${shotError}`);
       }
     }
+    if (crashes.length && !(error instanceof RendererCrash)) {
+      const original =
+        error instanceof Error
+          ? `${error.name}: ${error.message}`
+          : String(error);
+      throw new RendererCrash(
+        `renderer crashed [${crashes.join("; ")}]: ${original}`,
+      );
+    }
     throw error;
   } finally {
+    await crashWatch?.detach().catch(() => {});
     await osFocus.stop();
     const recording = page.video();
     const closeStartedAt = Date.now();
@@ -1342,6 +1367,7 @@ try {
           run,
           action: action.name,
           message,
+          crashed: error instanceof RendererCrash,
           screenshot: failureScreenshots.get(`${run}:${action.name}`) ?? null,
         });
       }

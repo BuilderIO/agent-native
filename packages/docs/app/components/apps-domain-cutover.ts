@@ -5,11 +5,17 @@ import { isBetaDocsDeployment } from "./deployment-links";
 const ENV_OVERRIDE =
   import.meta.env.VITE_APPS_DOMAIN_CUTOVER?.trim().toLowerCase();
 
-const APP_ROUTES: Record<string, string> = {
-  slides: "decks",
-  clips: "meeting-notes",
-  dispatch: "slack",
-};
+const APP_ROUTES = new Map([
+  ["analytics", "analytics-2"],
+  ["calendar", "calendar-2"],
+  ["clips", "clips"],
+  ["content", "content-2"],
+  ["design", "design"],
+  ["dispatch", "dispatch"],
+  ["forms", "forms-2"],
+  ["mail", "mail-2"],
+  ["slides", "decks-2"],
+]);
 
 export const LEGACY_APP_SLUGS = [
   "design",
@@ -23,8 +29,6 @@ export const LEGACY_APP_SLUGS = [
   "assets",
   "calendar",
   "dispatch",
-  "chat",
-  "tasks",
 ] as const;
 
 export function isAppsDomainCutoverEnabled({
@@ -48,7 +52,7 @@ export function isAppsDomainCutoverEnabled({
 }
 
 export function useAppsDomainCutover() {
-  const [enabled, setEnabled] = useState(false);
+  const [enabled, setEnabled] = useState(ENV_OVERRIDE === "true");
 
   useEffect(() => {
     setEnabled(
@@ -63,9 +67,10 @@ export function useAppsDomainCutover() {
 }
 
 export function appsDomainUrl(slug: string) {
-  return `https://apps.agent-native.com/${APP_ROUTES[slug] ?? slug}`;
+  const route = APP_ROUTES.get(slug);
+  return route ? `https://apps.agent-native.com/${route}` : legacyAppUrl(slug);
 }
 
 export function legacyAppUrl(slug: string) {
-  return `https://${slug === "plan" ? "plan" : slug}.agent-native.com`;
+  return `https://${slug}.agent-native.com`;
 }

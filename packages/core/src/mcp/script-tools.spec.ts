@@ -693,9 +693,7 @@ describe("script types", () => {
       " ",
     );
     expect(declaration).toContain("n: 1 | 2;");
-    // zod's JSON Schema for a tuple sets neither `minItems` nor `items`, so
-    // the declaration says what that schema allows.
-    expect(declaration).toContain("pair: [string?, number?, ...unknown[]];");
+    expect(declaration).toContain("pair: [string, number];");
     expect(declaration).toContain('kind?: "a" | "b";');
   });
 

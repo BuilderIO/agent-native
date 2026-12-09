@@ -2,7 +2,7 @@
  * Part: button (and icon-button, which shares every rule here)
  *
  *   <button | a href class="button | icon-button"
- *           data-size="sm|md" data-variant="solid|soft|surface|outline|ghost"
+ *           data-size="sm|md|lg" data-variant="solid|soft|surface|outline|ghost"
  *           [data-color="accent|gray|danger|warning|success|info"]
  *           [data-high-contrast] [data-radius] [data-loading] [data-disabled]>
  *     Children stay mounted during loading; a decorative spinner overlays them.
@@ -10,7 +10,7 @@
  *     .button-spinner child can supply a custom indicator.
  *
  * Radix Themes' button on the system's scale: md is the 24px control
- * height and sm the 20px one, and like Radix the corner radius steps with the
+ * height, sm the 20px one and lg the 32px one for a page-level form, and like Radix the corner radius steps with the
  * size (--radius-3 and --radius-2) while the padding stays --space-2. The full radius preset still makes it a pill: its
  * --shape-control is --radius-full, which outweighs the step. A variant
  * decides how the color applies, and the color is whichever `data-color` is
@@ -23,10 +23,11 @@
   :is(.button, .icon-button) {
     --control-font-size: var(--control-font-size-3);
     --control-line-height: var(--control-line-height-3);
-    --_radius: var(--radius-2);
+    --_radius: var(--radius-3);
     position: relative;
     display: inline-flex;
     flex-shrink: 0;
+    max-inline-size: 100%;
     align-items: center;
     justify-content: center;
     gap: var(--space-1);
@@ -62,11 +63,19 @@
     height: var(--control-icon-size-3);
   }
 
+  /* The brand mark keeps its own proportions and full-strength color, centered in the control's box. */
+  :is(.button, .icon-button) svg[data-agent-native-icon] {
+    width: var(--size-2);
+    height: auto;
+    color: var(--fg-default);
+  }
+
   /* ---- sizes ---- */
 
   :is(.button, .icon-button)[data-size="sm"] {
     --control-font-size: var(--control-font-size-2);
     --control-line-height: var(--control-line-height-2);
+    --_radius: var(--radius-2);
     --_button-height: var(--control-height-2);
     padding-inline: var(--space-2);
   }
@@ -74,6 +83,19 @@
   :is(.button, .icon-button)[data-size="sm"] :is(svg, .spinner) {
     width: var(--control-icon-size-2);
     height: var(--control-icon-size-2);
+  }
+
+  :is(.button, .icon-button)[data-size="lg"] {
+    --control-font-size: var(--control-font-size-4);
+    --control-line-height: var(--control-line-height-4);
+    --_radius: var(--radius-4);
+    --_button-height: var(--control-height-4);
+    padding-inline: var(--control-padding-x-4);
+  }
+
+  :is(.button, .icon-button)[data-size="lg"] :is(svg, .spinner) {
+    width: var(--control-icon-size-4);
+    height: var(--control-icon-size-4);
   }
 
   :is(.dialog-footer, .alert-dialog-footer, .drawer-footer, .image-card-actions)
@@ -91,6 +113,10 @@
 
   :is(.button, .icon-button)[data-variant="solid"] {
     background-color: var(--accent-solid);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--accent-contrast) 16%, transparent),
+      inset 0 0 0 1px var(--accent-a5),
+      0 1px 2px var(--shadow-tint-a2);
     color: var(--accent-contrast);
   }
 
@@ -103,6 +129,15 @@
     background-color: var(--accent-surface);
     box-shadow: inset 0 0 0 1px var(--accent-a7);
     color: var(--accent-text);
+  }
+
+  .button[data-variant="surface"]:where(
+      [data-color="gray"][data-high-contrast]
+    ) {
+    background-color: var(--surface-raised);
+    box-shadow:
+      inset 0 0 0 1px var(--line-default),
+      0 1px 2px var(--shadow-tint-a2);
   }
 
   :is(.button, .icon-button)[data-variant="outline"] {
@@ -157,6 +192,13 @@
     background-color: var(--accent-a5);
   }
 
+  :is(.button, .icon-button)[data-variant="soft"]:where(
+      :active,
+      [data-popup-open]
+    ) {
+    color: var(--accent-12);
+  }
+
   :is(.button, .icon-button)[data-variant="surface"]:active,
   :is(.button, .icon-button)[data-variant="outline"]:active,
   :is(.button, .icon-button)[data-variant="surface"][data-popup-open],
@@ -184,6 +226,15 @@
     outline-offset: var(--focus-ring-offset);
   }
 
+  @media (forced-colors: active) {
+    :is(.button, .icon-button):focus-visible {
+      outline-color: Highlight;
+    }
+    :is(.button, .icon-button):not([data-variant="ghost"]) {
+      border: 1px solid ButtonText;
+    }
+  }
+
   /* ---- loading and disabled ---- */
 
   :is(.button, .icon-button):is(:disabled, [data-disabled]) {
@@ -198,6 +249,7 @@
       [data-variant="soft"]
     ) {
     background-color: var(--gray-a3);
+    box-shadow: none;
   }
 
   :is(.button, .icon-button):is(:disabled, [data-disabled]):is(
@@ -217,11 +269,19 @@
 
   /* Keep text in the accessibility tree, and every child in its original layout position. */
   :is(.button, .icon-button)[data-loading] {
+    color: var(--fg-muted);
     -webkit-text-fill-color: transparent;
     text-shadow: none;
   }
   .button-content {
     display: contents;
+  }
+  /* Text children, which Button, Toggle and the toolbar's buttons wrap so a label
+     wider than its button ellipsizes inside the padding. Icons keep their size. */
+  .button-label {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .button-spinner {
     position: absolute;
@@ -244,6 +304,10 @@
   }
   :is(.button, .icon-button)[data-loading]:has(> .button-spinner)::after {
     content: none;
+  }
+  :is(.button, .icon-button)[data-loading][data-size="lg"]::after {
+    inline-size: var(--control-icon-size-4);
+    block-size: var(--control-icon-size-4);
   }
   :is(.button, .icon-button)[data-loading][data-size="sm"]::after {
     inline-size: var(--control-icon-size-2);

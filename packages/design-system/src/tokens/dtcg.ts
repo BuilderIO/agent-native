@@ -49,6 +49,13 @@ export function flattenTokens(
   for (const [name, node] of Object.entries(group)) {
     if (name.startsWith("$")) continue;
     const tokenPath = prefix ? `${prefix}.${name}` : name;
+    if (!name || name.includes(".")) {
+      throw new TokenError(
+        file,
+        tokenPath,
+        "expected a non-empty name without dots",
+      );
+    }
     if (isToken(node)) tokens.set(tokenPath, node);
     else {
       for (const [key, token] of flattenTokens(node, file, tokenPath)) {
@@ -212,7 +219,12 @@ export function colorComponents(
     const [r, g, b] = color.components as [number, number, number];
     return [r, g, b];
   }
-  if (typeof color.hex === "string" && HEX.test(color.hex)) {
+  if (
+    color.colorSpace === undefined &&
+    color.components === undefined &&
+    typeof color.hex === "string" &&
+    HEX.test(color.hex)
+  ) {
     return hexToComponents(color.hex);
   }
   throw new TokenError(

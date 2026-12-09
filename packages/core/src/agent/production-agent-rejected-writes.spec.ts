@@ -37,6 +37,7 @@ import {
 import { createFetchToolEntry } from "../extensions/fetch-tool.js";
 import { MCP_ACTION_RESULT_MARKER } from "../mcp-client/app-result.js";
 import { attachmentFailureToError } from "../private-blob/attachment-errors.js";
+import { deployedAction } from "../server/lazy-actions.harness.js";
 import { approvalKeyWithArguments } from "./approval-key.js";
 import type {
   AgentEngine,
@@ -85,6 +86,31 @@ function scriptedEngine(
   };
 }
 
+let serve: (name: string, entry: ActionEntry) => ActionEntry = (_name, entry) =>
+  entry;
+
+function describeEachForm(name: string, body: () => void) {
+  for (const [form, served] of [
+    ["defined", (_name: string, entry: ActionEntry) => entry],
+    [
+      "deployed",
+      (actionName: string, entry: ActionEntry) => ({
+        ...deployedAction(actionName, entry),
+      }),
+    ],
+  ] as const) {
+    describe(`${name} (${form})`, () => {
+      beforeEach(() => {
+        serve = served;
+      });
+      afterEach(() => {
+        serve = (_name, entry) => entry;
+      });
+      body();
+    });
+  }
+}
+
 async function runCalls(
   actions: Record<string, ActionEntry>,
   calls: Array<{ name: string; input: Record<string, unknown> }>,
@@ -92,6 +118,9 @@ async function runCalls(
   approveCalls = false,
 ): Promise<AgentChatEvent[]> {
   const events: AgentChatEvent[] = [];
+  actions = Object.fromEntries(
+    Object.entries(actions).map(([name, entry]) => [name, serve(name, entry)]),
+  );
   await runAgentLoop({
     ...(resumed
       ? { threadId: resumed.threadId, internalContinuation: true }
@@ -239,7 +268,7 @@ describe("web-request write outcomes", () => {
   });
 });
 
-describe("a write rejected before it wrote", () => {
+describeEachForm("a write rejected before it wrote", () => {
   it("runs the corrected import after a file path that is not an upload reference", async () => {
     const imported: string[] = [];
     const importFile = defineAction({
@@ -417,7 +446,7 @@ describe("a write rejected before it wrote", () => {
   });
 });
 
-describe("a write that failed before it saved anything", () => {
+describeEachForm("a write that failed before it saved anything", () => {
   it("runs the corrected retry after a plain rejection, with no label on it", async () => {
     const created: string[] = [];
     const createFile = defineAction({
@@ -495,7 +524,7 @@ describe("a write that failed before it saved anything", () => {
   });
 });
 
-describe("a NoWriteError the framework cannot vouch for", () => {
+describeEachForm("a NoWriteError the framework cannot vouch for", () => {
   it("stays unknown when a nested write was seen first", async () => {
     const save = defineAction({
       description: "Save.",
@@ -561,7 +590,7 @@ describe("a NoWriteError the framework cannot vouch for", () => {
   });
 });
 
-describe("a write whose outcome is really unknown", () => {
+describeEachForm("a write whose outcome is really unknown", () => {
   function timingOutWrite(run: () => Promise<unknown>): ActionEntry {
     return {
       tool: {

@@ -16,10 +16,13 @@ import {
   syncPrivateIconReference,
   verifyPrivateIconAssignment,
 } from "../server/lib/private-icon-references.js";
-import { CONTENT_SUB_ITEMS } from "../shared/labs.js";
+import { CONTENT_DEPENDENCIES, CONTENT_SUB_ITEMS } from "../shared/labs.js";
 import {
   CREATABLE_DOCUMENT_PROPERTY_TYPES,
+  DEPENDENCY_ROLES,
   DOCUMENT_PROPERTY_TYPES,
+  dependencyColumnConflict,
+  dependencyRole,
   DOCUMENT_PROPERTY_VISIBILITIES,
   isBlocksPropertyType,
   isComputedPropertyType,
@@ -215,6 +218,7 @@ const legacyConfigureDocumentPropertySchema = z
           .object({
             databaseId: z.string().nullable().optional(),
             parent: z.boolean().optional(),
+            dependency: z.enum(DEPENDENCY_ROLES).optional(),
           })
           .strict()
           .optional(),
@@ -286,6 +290,13 @@ export default defineAction({
       ) {
         await assertLabEnabled(CONTENT_SUB_ITEMS, context);
       }
+      if (
+        args.operation === "create" &&
+        args.definition.type === "relation" &&
+        args.definition.dependency !== undefined
+      ) {
+        await assertLabEnabled(CONTENT_DEPENDENCIES, context);
+      }
       const result = await runConfigureDocumentProperty(args, context);
       await refreshAfterSetup(result.receipt);
       return result;
@@ -325,12 +336,32 @@ export default defineAction({
       type === "relation" &&
       args.options?.relation?.parent === true;
     if (createsParent) await assertLabEnabled(CONTENT_SUB_ITEMS, context);
-    let requestedRelationTarget = createsParent
-      ? (args.options?.relation?.databaseId ?? database.id)
-      : args.options?.relation?.databaseId;
+    const createsDependency =
+      !args.id && type === "relation"
+        ? (args.options?.relation?.dependency ?? null)
+        : null;
+    if (createsDependency) {
+      await assertLabEnabled(CONTENT_DEPENDENCIES, context);
+      if (createsParent) {
+        throw new ActionContractError(
+          "A Parent column can't also be a Dependencies column.",
+          { errorCode: "UNSUPPORTED_SCHEMA_CHANGE", statusCode: 400 },
+        );
+      }
+    }
+    let requestedRelationTarget =
+      createsParent || createsDependency
+        ? (args.options?.relation?.databaseId ?? database.id)
+        : args.options?.relation?.databaseId;
     if (createsParent && requestedRelationTarget !== database.id) {
       throw new ActionContractError(
         "A Parent column links rows of its own collection.",
+        { errorCode: "UNSUPPORTED_SCHEMA_CHANGE", statusCode: 400 },
+      );
+    }
+    if (createsDependency && requestedRelationTarget !== database.id) {
+      throw new ActionContractError(
+        "Blocked by and Blocking link rows of their own collection.",
         { errorCode: "UNSUPPORTED_SCHEMA_CHANGE", statusCode: 400 },
       );
     }
@@ -369,6 +400,7 @@ export default defineAction({
         relation: {
           databaseId: relationTarget.id,
           ...(createsParent ? { parent: true } : {}),
+          ...(createsDependency ? { dependency: createsDependency } : {}),
         },
       });
     }
@@ -477,6 +509,18 @@ export default defineAction({
         ) {
           optionsJson = serializePropertyOptions({
             relation: { databaseId: lockedRelationTarget, parent: true },
+          });
+        }
+        const lockedDependencyRole = dependencyRole({
+          type: lockedDefinition.type,
+          options: lockedOptions,
+        });
+        if (type === "relation" && lockedDependencyRole) {
+          optionsJson = serializePropertyOptions({
+            relation: {
+              databaseId: lockedRelationTarget,
+              dependency: lockedDependencyRole,
+            },
           });
         }
         if (
@@ -692,6 +736,29 @@ export default defineAction({
               database,
               relationTarget,
             );
+            if (createsDependency) {
+              const conflict = dependencyColumnConflict(
+                await tx
+                  .select({
+                    type: schema.documentPropertyDefinitions.type,
+                    optionsJson: schema.documentPropertyDefinitions.optionsJson,
+                  })
+                  .from(schema.documentPropertyDefinitions)
+                  .where(
+                    eq(
+                      schema.documentPropertyDefinitions.databaseId,
+                      database.id,
+                    ),
+                  ),
+                createsDependency,
+              );
+              if (conflict) {
+                throw new ActionContractError(conflict, {
+                  errorCode: "UNSUPPORTED_SCHEMA_CHANGE",
+                  statusCode: 400,
+                });
+              }
+            }
             if (createsParent) {
               const definitions = await tx
                 .select({

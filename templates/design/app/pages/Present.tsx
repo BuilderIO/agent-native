@@ -15,9 +15,28 @@ import {
   type ReviewThread,
 } from "@agent-native/toolkit/app/review";
 import { ReviewStatusBadge } from "@agent-native/toolkit/app/review";
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import {
+  Button,
+  ButtonLink,
+  IconButton,
+} from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Drawer,
+  DrawerDescription,
+  DrawerHeader,
+  DrawerPopup,
+  DrawerTitle,
+} from "@agent-native/toolkit/ui/base-ui/drawer";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import { isOverviewScreenFile } from "@shared/design-files";
 import { readDesignReviewSummary } from "@shared/review-summary";
-import { IconMessageCircle } from "@tabler/icons-react";
+import {
+  IconCircle,
+  IconCircleFilled,
+  IconMessageCircle,
+} from "@tabler/icons-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Link,
@@ -41,21 +60,13 @@ import {
 import { reviewThreadIdFromHash } from "@/components/design/review-link";
 import { ReviewCommentsPanel } from "@/components/design/ReviewCommentsPanel";
 import { useNativeShaderApprovals } from "@/components/design/use-native-shader-approvals";
-import { DesignAccessState } from "@/components/DesignAccessState";
+import { DesignAccessScreen } from "@/components/DesignAccessScreen";
 import { QueryErrorState } from "@/components/QueryErrorState";
-import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   ReviewCanvasPins,
   type ReviewFocusRequest,
 } from "@/components/visual-editor/ReviewCanvasPins";
+import { openDesignPath } from "@/lib/design-editor-route";
 import { prettyScreenName } from "@/lib/screen-names";
 
 import { withLocalRuntimes } from "../components/design/design-canvas/local-runtime";
@@ -281,7 +292,9 @@ export default function Present() {
           reviewEmbed,
         );
         if (action === "close-comments") setCommentsOpen(false);
-        if (action === "exit-presentation") void navigate(`/design/${id}`);
+        if (action === "exit-presentation") {
+          openDesignPath(navigate, `/design/${id}`);
+        }
         return;
       }
       if (shouldBlockPresentPageNavigation({ commentsOpen, commentMode }))
@@ -324,27 +337,31 @@ export default function Present() {
     return null;
   }
 
-  if (isLoading) {
-    return (
-      <div className="h-screen w-screen bg-black flex items-center justify-center p-10">
-        <Skeleton className="h-full w-full max-w-5xl rounded-xl bg-white/5" />
+  const loadingView = (
+    <div className="flex h-screen w-screen items-center justify-center bg-surface-inverse p-10">
+      <div className="h-full w-full max-w-5xl">
+        <Skeleton />
       </div>
-    );
-  }
+    </div>
+  );
+
+  if (isLoading) return loadingView;
 
   if (isError && (error as { status?: unknown } | null)?.status === 404) {
     return (
-      <DesignAccessState
-        signInHref={signInHref}
-        onRequestAccess={() => {}}
-        onRetryAccessCheck={() => void refetch()}
+      <DesignAccessScreen
+        designId={id}
+        reloading={isFetching}
+        onReload={() => void refetch()}
+        loading={loadingView}
+        landmark
       />
     );
   }
 
   if (isError) {
     return (
-      <div className="flex h-screen w-screen items-center justify-center bg-black p-10">
+      <div className="flex h-screen w-screen items-center justify-center bg-surface-inverse p-10">
         <QueryErrorState onRetry={() => void refetch()} retrying={isFetching} />
       </div>
     );
@@ -352,20 +369,19 @@ export default function Present() {
 
   if (!design || files.length === 0) {
     return (
-      <div className="h-screen w-screen bg-black flex flex-col items-center justify-center gap-4">
-        <p className="text-white/50 text-sm">{t("pages.presentEmpty")}</p>
-        <Link
-          to={`/design/${id}`}
-          className="text-sm text-white/40 hover:text-white/60 underline cursor-pointer"
-        >
+      <div className="flex h-screen w-screen flex-col items-center justify-center gap-4 bg-surface-inverse">
+        <Text as="p" className="text-fg-inverse">
+          {t("pages.presentEmpty")}
+        </Text>
+        <ButtonLink variant="outline" render={<Link to={`/design/${id}`} />}>
           {t("pages.presentBackToEditor")}
-        </Link>
+        </ButtonLink>
       </div>
     );
   }
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-black">
+    <div className="relative h-screen w-screen overflow-hidden bg-surface-inverse">
       <div className="present-review-canvas h-full w-full">
         <iframe
           key={nativePreviewSurfaceDocumentKey(nativePreview)}
@@ -411,34 +427,36 @@ export default function Present() {
             />
             <Button
               type="button"
-              variant="secondary"
+              variant="solid"
+              highContrast
               size="sm"
-              className="gap-1.5 rounded-full bg-foreground/75 text-background shadow-lg hover:bg-foreground"
+              radius="full"
               onClick={() => {
                 setCommentMode(false);
                 setCommentsOpen(true);
               }}
             >
-              <IconMessageCircle className="size-4" />
+              <IconMessageCircle />
               {t("review.presentComments")}
               {reviewCommentCount > 0 ? ` · ${reviewCommentCount}` : ""}
             </Button>
           </div>
 
-          <Sheet open={commentsOpen} onOpenChange={setCommentsOpen}>
-            <SheetContent
-              side="right"
-              className="flex w-[min(92vw,380px)] flex-col overflow-hidden p-0"
-            >
-              <SheetHeader className="border-b border-border px-4 py-3">
-                <SheetTitle className="flex items-center gap-2 text-sm">
-                  <IconMessageCircle className="size-4" />
+          <Drawer
+            side="right"
+            open={commentsOpen}
+            onOpenChange={setCommentsOpen}
+          >
+            <DrawerPopup className="flex flex-col overflow-hidden">
+              <DrawerHeader>
+                <DrawerTitle className="flex items-center gap-2">
+                  <IconMessageCircle />
                   {t("review.presentComments")}
-                </SheetTitle>
-                <SheetDescription className="sr-only">
+                </DrawerTitle>
+                <DrawerDescription className="sr-only">
                   {t("review.commentsTitle")}
-                </SheetDescription>
-              </SheetHeader>
+                </DrawerDescription>
+              </DrawerHeader>
               <ReviewCommentsPanel
                 designId={id}
                 canComment={canPost}
@@ -450,48 +468,54 @@ export default function Present() {
                 className="min-h-0 flex-1"
               />
               {canPost ? (
-                <div className="shrink-0 border-t border-border p-3">
+                <div className="shrink-0 p-3">
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="w-full gap-1.5"
+                    className="w-full"
                     onClick={() => {
                       setCommentsOpen(false);
                       setCommentMode(true);
                     }}
+                    color="gray"
                   >
-                    <IconMessageCircle className="size-3.5" />
+                    <IconMessageCircle />
                     {t("review.presentCommentMode")}
                   </Button>
                 </div>
               ) : null}
-            </SheetContent>
-          </Sheet>
+            </DrawerPopup>
+          </Drawer>
         </>
       ) : null}
 
       {files.length > 1 && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-black/80 rounded-full px-3 py-1.5">
+        <div className="fixed bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-control bg-surface-raised p-1">
           {reviewScreens.map((screen, i) => (
-            <button
+            <IconButton
               key={screen.id}
-              type="button"
+              size="sm"
+              variant="ghost"
+              color="gray"
               aria-label={screen.name}
               aria-current={i === currentPage ? "page" : undefined}
               onClick={() => setCurrentPage(i)}
-              className={`w-2 h-2 rounded-full cursor-pointer ${
-                i === currentPage ? "bg-white" : "bg-white/30"
-              }`}
-            />
+            >
+              {i === currentPage ? <IconCircleFilled /> : <IconCircle />}
+            </IconButton>
           ))}
         </div>
       )}
 
       {!reviewEmbed ? (
-        <div className="pointer-events-none fixed left-4 top-4 rounded-full bg-foreground/60 px-2.5 py-1 text-xs text-background">
+        <Badge
+          variant="solid"
+          color="gray"
+          className="pointer-events-none fixed left-4 top-4"
+        >
           {t("pages.presentExitHint")}
-        </div>
+        </Badge>
       ) : null}
     </div>
   );

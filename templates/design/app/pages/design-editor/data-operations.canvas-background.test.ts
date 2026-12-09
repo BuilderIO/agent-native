@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  DEFAULT_CANVAS_BACKGROUND,
   getDesignCanvasBackground,
   sanitizeCanvasBackground,
 } from "./data-operations";
@@ -73,5 +74,16 @@ describe("sanitizeCanvasBackground", () => {
     expect(sanitizeCanvasBackground("")).toBeNull();
     expect(sanitizeCanvasBackground(null)).toBeNull();
     expect(sanitizeCanvasBackground(42)).toBeNull();
+  });
+});
+
+describe("DEFAULT_CANVAS_BACKGROUND", () => {
+  it("is a valid #EEEEEE colour, applied to designs with no persisted value", () => {
+    expect(DEFAULT_CANVAS_BACKGROUND).toBe("#EEEEEE");
+    expect(sanitizeCanvasBackground(DEFAULT_CANVAS_BACKGROUND)).toBe("#EEEEEE");
+    expect(getDesignCanvasBackground({})).toBeNull();
+    expect(getDesignCanvasBackground({ canvasBackground: "#FFFFFF" })).toBe(
+      "#FFFFFF",
+    );
   });
 });

@@ -616,6 +616,7 @@ const jaJP = {
     eyebrow: "動く app から始め、agent に進化させます。",
     body: "すべてをカスタマイズできます。",
     firstPartyTitle: "Agent-Native が作成",
+    downloadDesktopApp: "デスクトップアプリをダウンロード",
     viewLegacyApps: "旧アプリを表示",
     community:
       "空のアプリから始めたい場合は、フレームワークガイドでゼロから始められます。",
@@ -2242,28 +2243,12 @@ const jaJP = {
     runFromSource: "自分で構築する",
     runFromSourceBody:
       "コマンドラインから Agent-Native アプリを作成し、macOS、Windows、Linux でローカルに実行します。",
+    comingSoon: "近日公開",
     platforms: {
       mac: {
         primary: "Apple Silicon 向けをダウンロード",
-        alternative: "Intel Mac 版",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Windows 向けをダウンロード",
-        alternative: "ARM64",
-        gridPrimary: "x64 インストーラー",
-        gridAlternative: "Arm64 インストーラー",
-        note: "Windows 10 以降。",
-      },
-      linux: {
-        primary: "Linux アーカイブをダウンロード",
-        appImage: "AppImage をダウンロード",
-        deb: ".deb をダウンロード",
-        gridPrimary: "x86_64",
-        gridAppImage: "汎用",
-        gridDeb: "Debian / Ubuntu",
-        note: "アーカイブは FUSE なしで動作します。一部のディストリビューションでは AppImage に FUSE 2 が必要な場合があります。",
       },
     },
   },
@@ -2659,6 +2644,7 @@ const jaJP = {
     databaseProviders: "データベースプロバイダー",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",

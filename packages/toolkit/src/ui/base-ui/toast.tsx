@@ -19,6 +19,10 @@ import {
 } from "@tabler/icons-react";
 import * as React from "react";
 
+import {
+  type BaseUiToastHandle,
+  registerBaseUiToast,
+} from "../../design-system/base-ui-toast-handle.js";
 import { Button, type ButtonProps, IconButton } from "./button.js";
 import { scopePortal } from "./overlay-scope.js";
 import { partClassName } from "./part-class.js";
@@ -33,6 +37,12 @@ type Clearable<T> = { [K in keyof T]?: T[K] | undefined };
 export interface ToastData extends Clearable<ToastOwnProps> {
   /** A button before the action, such as "Not now". It doesn't close the toast. */
   secondaryActionProps?: ToastObject<object>["actionProps"];
+  /**
+   * Your own content in place of the title, description and actions, for a
+   * notice with its own controls. The toast adds no close button: the
+   * content closes it with `toast.close(id)`.
+   */
+  content?: React.ReactNode;
 }
 
 const DATA_KEYS = [
@@ -40,6 +50,7 @@ const DATA_KEYS = [
   "color",
   "highContrast",
   "secondaryActionProps",
+  "content",
 ] as const satisfies readonly (keyof ToastData)[];
 
 export interface ToastOptions
@@ -297,6 +308,8 @@ const toast: ToastManager = {
     return promise;
   },
 };
+
+registerBaseUiToast(toast as unknown as BaseUiToastHandle);
 
 export interface UseToastReturnValue extends ToastManager {
   /** The toasts on screen, newest first. */
@@ -729,6 +742,18 @@ function ToastItem({
   const Icon = color === undefined ? undefined : STATUS_ICON[color];
   const { children: secondaryLabel, ...secondary } =
     data.secondaryActionProps ?? {};
+  if (data.content !== undefined) {
+    return (
+      <ToastRoot
+        toast={item}
+        {...(variant === undefined ? {} : { variant })}
+        {...(color === undefined ? {} : { color })}
+        highContrast={highContrast}
+      >
+        <ToastContent>{data.content}</ToastContent>
+      </ToastRoot>
+    );
+  }
   return (
     <ToastRoot
       toast={item}

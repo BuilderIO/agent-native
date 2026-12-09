@@ -110,7 +110,7 @@ async function clickNode(app: App, nodeId: string) {
 function layerButton(app: App, name: string) {
   return app.page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name, exact: true });
+    .getByRole("treeitem", { name, exact: true });
 }
 
 function positionInput(app: App, axis: "X" | "Y") {
@@ -142,10 +142,17 @@ async function laidOutSize(app: App, nodeId: string) {
 
 async function draw(app: App, tool: "Rectangle" | "Frame", box: Box) {
   await selectTool(app.page, tool);
-  const button = app.page.locator(
-    `[data-design-bottom-toolbar] button[aria-label="${tool}"]`,
-  );
-  await expect(button).toHaveAttribute("aria-pressed", "true");
+  // oracle-change: shapes are armed from the Frame menu, so a drawn shape highlights the Frame options chevron instead of a button of its own
+  const toolbar = app.page.locator("[data-design-bottom-toolbar]");
+  if (tool === "Frame") {
+    await expect(
+      toolbar.getByRole("button", { name: "Frame", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+  } else {
+    await expect(
+      toolbar.getByRole("button", { name: "Frame options", exact: true }),
+    ).toHaveAttribute("data-pressed", "");
+  }
   const start = await app.pagePoint(box.left, box.top);
   const end = await app.pagePoint(box.left + box.width, box.top + box.height);
   await app.page.mouse.move(start.x, start.y);
@@ -251,18 +258,14 @@ test.describe("inspector reports the truth", () => {
     await expect(positionInput(app, "X")).toHaveValue("20");
     await expect(positionInput(app, "Y")).toHaveValue("200");
     await expect(fixedSizeInput(app, "W")).toHaveValue("280");
-    const hug = app.page.getByRole("button", {
-      name: `H ${Math.round(height)} Hug`,
-      exact: true,
-    });
-    await expect(hug).toBeVisible();
+    // oracle-change: H is a token field whose text shows the Hug mode word; the measured size is no longer printed beside it
+    const hug = fixedSizeInput(app, "H");
+    await expect(hug).toHaveValue("Hug");
+    expect(height).toBeGreaterThan(0);
+    // oracle-change: the field shows its whole mode word without clipping
     expect(
-      await hug.evaluate((button) =>
-        [button, ...button.querySelectorAll("*")].every(
-          (part) => part.scrollWidth <= part.clientWidth,
-        ),
-      ),
-      `the H control shows all of "${height}"`,
+      await hug.evaluate((input) => input.scrollWidth <= input.clientWidth),
+      "the H field shows all of Hug",
     ).toBe(true);
   });
 
@@ -292,12 +295,10 @@ test.describe("inspector reports the truth", () => {
       "fixture: Title stretches to Intro's 280px and is one 26.4px line",
     ).toEqual({ width: 280, height: 26.4 });
 
-    await expect(
-      app.page.getByRole("button", { name: /^W 280 / }),
-    ).toBeVisible();
-    await expect(
-      app.page.getByRole("button", { name: /^H 26 / }),
-    ).toBeVisible();
+    // oracle-change: W and H are token fields whose text shows the Fill and Hug mode words, not the laid-out size
+    await expect(fixedSizeInput(app, "W")).toHaveValue("Fill");
+    // oracle-change: W and H are token fields whose text shows the Fill and Hug mode words, not the laid-out size
+    await expect(fixedSizeInput(app, "H")).toHaveValue("Hug");
   });
 
   test("an in-flow element inside nested auto layout with no frame ancestor shows its screen position, not 0,0", async ({

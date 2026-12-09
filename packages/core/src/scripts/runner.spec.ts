@@ -70,6 +70,14 @@ const tsxCommand = tsxIsBinShim ? tsxCli : process.execPath;
 const tsxLeadingArgs = tsxIsBinShim ? [] : [tsxCli];
 const spawnTimeoutMs = 30_000;
 
+beforeEach(() => {
+  vi.stubEnv("DATABASE_URL", "pglite:./data/pglite");
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
+
 describe("runScript CLI approval", () => {
   const originalArgv = process.argv;
   const stdinTty = Object.getOwnPropertyDescriptor(process.stdin, "isTTY");
@@ -110,7 +118,6 @@ describe("runScript CLI approval", () => {
     if (stdoutTty) Object.defineProperty(process.stdout, "isTTY", stdoutTty);
     else delete (process.stdout as any).isTTY;
     vi.restoreAllMocks();
-    vi.unstubAllEnvs();
   });
 
   async function invoke(

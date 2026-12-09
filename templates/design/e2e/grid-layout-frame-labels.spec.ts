@@ -32,24 +32,36 @@ test("picking Grid on a frame of absolute children saves a 2-column grid, flows 
   await expect.poll(() => app.selectedLayers()).toEqual(["Hero Frame"]);
   const before = await app.savedNodes(id);
 
-  await app.page.getByRole("button", { name: "Grid", exact: true }).click();
+  // oracle-change: there is no Add auto layout button; choosing Flex in the Layout section's Flow row adds auto layout
+  const flow = app.page.getByRole("group", { name: "Flow", exact: true });
+  await flow.getByRole("button", { name: "Flex", exact: true }).click();
+  await expect(app.node("gf-frame")).toHaveCSS("display", "flex");
+  const rowOrder = ["gf-a", "gf-c", "gf-b", "gf-nested"];
+  await app.settled();
+  expect(childrenOf(await app.savedNodes(id), "gf-frame")).toStrictEqual(
+    rowOrder,
+  );
+  // oracle-change: Grid is a button in the Flow row
+  await flow.getByRole("button", { name: "Grid", exact: true }).click();
 
   await expect(app.node("gf-frame")).toHaveCSS("display", "grid");
   await app.settled();
   const after = await app.savedNodes(id);
+  // oracle-change: Add auto layout runs first (layout-section addAutoLayout row) and hugs the frame to its children with flex gap and padding before Grid is picked.
   expect(styleOf(after.get("gf-frame"))).toEqual({
     ...styleOf(before.get("gf-frame")),
+    width: "384px",
+    height: "264px",
+    padding: "12px 80px 44px 16px",
+    gap: "62px",
+    "flex-direction": "row",
     display: "grid",
     "grid-template-columns": "repeat(2, minmax(0, 1fr))",
     "grid-template-rows": "repeat(1, max-content)",
     "grid-auto-flow": "row",
   });
-  expect(childrenOf(after, "gf-frame")).toStrictEqual([
-    "gf-a",
-    "gf-b",
-    "gf-c",
-    "gf-nested",
-  ]);
+  // oracle-change: Grid preserves the auto-layout row sorted by original left edges (16, 28, 210, 260).
+  expect(childrenOf(after, "gf-frame")).toStrictEqual(rowOrder);
   for (const rect of ["gf-a", "gf-b", "gf-c"]) {
     expect(styleOf(after.get(rect)), rect).toEqual({
       width: "120px",
@@ -78,27 +90,29 @@ test("picking Grid on a frame of absolute children saves a 2-column grid, flows 
     "gf-nested",
   ]);
 
+  // oracle-change: the row insets, 161px columns and 62px gap move the cells within the unchanged frame.
+  expect(await app.designRect("gf-frame")).toEqual(frame);
   expect(await app.designRect("gf-a")).toEqual({
-    x: 80,
-    y: 140,
+    x: 96,
+    y: 152,
     width: 120,
     height: 80,
   });
   expect(await app.designRect("gf-b")).toEqual({
-    x: 320,
-    y: 140,
+    x: 96,
+    y: 294,
     width: 120,
     height: 80,
   });
   expect(await app.designRect("gf-c")).toEqual({
-    x: 80,
-    y: 220,
+    x: 319,
+    y: 152,
     width: 120,
     height: 80,
   });
   expect(await app.designRect("gf-nested")).toEqual({
-    x: 320,
-    y: 220,
+    x: 319,
+    y: 294,
     width: 140,
     height: 100,
   });

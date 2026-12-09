@@ -3,7 +3,7 @@ import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { Link } from "react-router";
 
 import { sendAhrefsEvent } from "../lib/ahrefs-analytics";
-import { appsDomainUrl, useAppsDomainCutover } from "./apps-domain-cutover";
+import { appsDomainUrl } from "./apps-domain-cutover";
 import { sitePathForLocale } from "./docs-locale";
 import {
   getScreenshotTileScaleX,
@@ -148,10 +148,15 @@ export const featuredTemplates = [
   "plan",
 ].map((slug) => templates.find((template) => template.slug === slug)!);
 
-export function TemplateCard({ template }: { template: Template }) {
+export function TemplateCard({
+  template,
+  appsCutover,
+}: {
+  template: Template;
+  appsCutover: boolean;
+}) {
   const { locale } = useLocale();
   const t = useT();
-  const appsCutover = useAppsDomainCutover();
   const templatePath = sitePathForLocale(`/apps/${template.slug}`, locale);
   const heroCopy =
     template.slug === "clips"

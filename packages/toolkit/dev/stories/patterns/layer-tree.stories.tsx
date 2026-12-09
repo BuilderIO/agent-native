@@ -17,10 +17,17 @@ import {
   CollapsiblePanel,
 } from "../../../src/ui/base-ui/collapsible.js";
 import {
+  indexLayers,
+  resolveLayerMove,
+} from "../../../src/ui/base-ui/layer-tree-model.js";
+import { LayerTreeValue } from "../../../src/ui/base-ui/layer-tree-value.js";
+import {
   LayerTree,
   type LayerAction,
+  type LayerMoveIntent,
   type LayerRecord,
   type LayerRowCommands,
+  type LayerSelectEvent,
 } from "../../../src/ui/base-ui/layer-tree.js";
 import {
   Menu,
@@ -28,6 +35,7 @@ import {
   MenuPopup,
   MenuItem,
 } from "../../../src/ui/base-ui/menu.js";
+import { interactionHint } from "./interaction-hint.js";
 import { LargeDocumentPanel } from "./layer-tree-document.js";
 import guide from "./layer-tree.docs.md?raw";
 
@@ -201,6 +209,11 @@ const meta = {
 export default meta;
 export const DesignPanel: StoryObj = {};
 export const KeyboardEditing: StoryObj = {
+  decorators: [
+    interactionHint(
+      "Select a layer, then use the arrow keys to navigate its hierarchy.",
+    ),
+  ],
   play: async ({ canvas, userEvent }) => {
     const tree = canvas.getByRole("tree");
     const row = (name: string) => within(tree).getByRole("treeitem", { name });
@@ -343,6 +356,11 @@ export const RightToLeft: StoryObj = {
 };
 
 export const Typeahead: StoryObj = {
+  decorators: [
+    interactionHint(
+      "Focus the tree and type Logo to jump to the matching layer.",
+    ),
+  ],
   play: async ({ canvas, userEvent }) => {
     const row = (name: string) => canvas.getByRole("treeitem", { name });
     row("Home").focus();
@@ -365,6 +383,9 @@ export const Typeahead: StoryObj = {
   },
 };
 export const RowActions: StoryObj = {
+  decorators: [
+    interactionHint("Hover a layer to reveal visibility and lock actions."),
+  ],
   play: async ({ canvas, userEvent }) => {
     const row = canvas.getByRole("treeitem", { name: "Eyebrow" });
     await userEvent.click(row);
@@ -391,6 +412,9 @@ export const RowActions: StoryObj = {
 
 /** A caller-supplied, single-pointer alternative to dragging uses the same move operations. */
 export const ArrangeMenu: StoryObj = {
+  decorators: [
+    interactionHint("Select Logo, then open its Arrange menu to move it down."),
+  ],
   render: () => <Panel arrange />,
   play: async ({ canvas, userEvent }) => {
     const logo = canvas.getByRole("treeitem", { name: "Logo" });
@@ -407,6 +431,11 @@ export const ArrangeMenu: StoryObj = {
 
 export const LargeDocument: StoryObj = { render: () => <LargeDocumentPanel /> };
 export const ReorderExpandedSection: StoryObj = {
+  decorators: [
+    interactionHint(
+      "Select Section 1 and press Alt + ↓ to move the whole expanded section.",
+    ),
+  ],
   ...LargeDocument,
   play: async ({ canvas, userEvent }) => {
     const tree = canvas.getByRole("tree", { name: "Document layers" });
@@ -443,6 +472,11 @@ export const DeepHierarchy: StoryObj = {
   },
 };
 export const NavigateLargeDocument: StoryObj = {
+  decorators: [
+    interactionHint(
+      "Focus Section 1, then press Shift + Page Down to extend the selection.",
+    ),
+  ],
   render: () => <LargeDocumentPanel />,
   play: async ({ canvas, userEvent }) => {
     const tree = canvas.getByRole("tree", { name: "Document layers" });
@@ -521,6 +555,11 @@ export const NavigateLargeDocument: StoryObj = {
 
 /** A range starts at the focused group when its previous anchor is collapsed. */
 export const RangeAfterCollapse: StoryObj = {
+  decorators: [
+    interactionHint(
+      "Collapse Section 1 before extending the selection with Shift + ↓.",
+    ),
+  ],
   render: () => <LargeDocumentPanel />,
   play: async ({ canvas, userEvent }) => {
     const tree = within(canvas.getByRole("tree", { name: "Document layers" }));
@@ -540,5 +579,215 @@ export const RangeAfterCollapse: StoryObj = {
     await expect(tree.getAllByRole("treeitem", { selected: true })).toEqual([
       first,
     ]);
+  },
+};
+
+const hosted: DesignLayer[] = [
+  {
+    id: "page",
+    parentId: null,
+    name: "Page",
+    kind: "screen",
+    container: true,
+    fixed: true,
+  },
+  {
+    id: "card",
+    parentId: "page",
+    name: "Card",
+    kind: "frame",
+    container: true,
+  },
+  { id: "title", parentId: "card", name: "Title", kind: "text" },
+  { id: "body", parentId: "card", name: "Body", kind: "text" },
+  {
+    id: "lazy",
+    parentId: "page",
+    name: "Built when opened",
+    kind: "frame",
+    container: true,
+    childrenPending: true,
+  },
+  {
+    id: "code",
+    parentId: null,
+    name: "Code layers",
+    kind: "frame",
+    container: true,
+    selectable: false,
+    hideable: false,
+    lockable: false,
+  },
+  { id: "script", parentId: "code", name: "Script", kind: "frame" },
+];
+
+function HostManagedPanel() {
+  const [items, setItems] = useState(hosted);
+  const [selection, setSelection] = useState<readonly string[]>(["title"]);
+  const [expanded, setExpanded] = useState<readonly string[]>(["page", "card"]);
+  const [events, setEvents] = useState<string[]>([]);
+  const note = (text: string) =>
+    setEvents((list) => [text, ...list].slice(0, 4));
+  function select(event: LayerSelectEvent) {
+    note(
+      `${event.source} ${event.range ? "range" : event.additive ? "toggle" : "select"} ${event.id}`,
+    );
+    setSelection((current) =>
+      event.additive
+        ? current.includes(event.id)
+          ? current.filter((id) => id !== event.id)
+          : [...current, event.id]
+        : [event.id],
+    );
+  }
+  function move(intent: LayerMoveIntent) {
+    const next = resolveLayerMove(indexLayers(items), intent);
+    if (!next) throw new Error("Invalid layer destination");
+    setItems(next);
+    note(
+      `${intent.duplicate ? "duplicate" : "move"} ${intent.ids.join(", ")} ${intent.placement} ${intent.targetId}`,
+    );
+  }
+  function expand(ids: readonly string[]) {
+    setExpanded(ids);
+    if (ids.includes("lazy"))
+      setItems((list) =>
+        list.some((item) => item.parentId === "lazy")
+          ? list
+          : [
+              ...list.map((item) =>
+                item.id === "lazy" ? { ...item, childrenPending: false } : item,
+              ),
+              {
+                id: "late",
+                parentId: "lazy",
+                name: "Late layer",
+                kind: "text",
+              },
+            ],
+      );
+  }
+  return (
+    <div className="grid max-w-80 gap-2">
+      <LayerTree
+        aria-label="Host managed layers"
+        items={items}
+        selection={selection}
+        expanded={expanded}
+        onExpandedChange={expand}
+        onItemSelect={select}
+        onItemChange={(item, change) => {
+          note(`${item.name} ${JSON.stringify(change)}`);
+          setItems((list) =>
+            list.map((layer) =>
+              layer.id === item.id ? { ...layer, ...change } : layer,
+            ),
+          );
+        }}
+        onMove={move}
+        canMove={(intent) =>
+          !intent.duplicate &&
+          (!intent.ids.includes("card") || intent.targetId !== "title")
+        }
+        renderActions={(item, commands) =>
+          item.fixed || item.selectable === false ? null : (
+            <Arrange item={item} commands={commands} />
+          )
+        }
+        onItemHover={(item) => note("hover " + item.name)}
+        showEmptyDisclosure={false}
+        cascadeLocks={false}
+        persistSelectedActions
+        renderIcon={(item) => {
+          const Icon = icons[item.kind];
+          return <Icon />;
+        }}
+        getActionLabel={(action, item) => names[action] + " " + item.name}
+      />
+      <ul
+        aria-label="Host events"
+        className="type-body-small space-y-1 border-t border-line px-3 py-2 text-fg-muted"
+      >
+        {events.map((text, i) => (
+          <li key={i}>{text}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** The host decides selection, moves and edits; heading rows stay unselectable and children can be built on open. */
+export const HostManaged: StoryObj = {
+  render: () => <HostManagedPanel />,
+  play: async ({ canvas, userEvent }) => {
+    const tree = within(
+      canvas.getByRole("tree", { name: "Host managed layers" }),
+    );
+    const code = tree.getByRole("treeitem", { name: "Code layers" });
+    await expect(code).not.toHaveAttribute("aria-selected");
+    await userEvent.keyboard("{Shift>}");
+    await userEvent.click(tree.getByRole("treeitem", { name: "Body" }));
+    await userEvent.keyboard("{/Shift}");
+    await expect(
+      within(canvas.getByRole("list", { name: "Host events" })).getByText(
+        "pointer range body",
+      ),
+    ).toBeInTheDocument();
+    await userEvent.keyboard("{Alt>}{ArrowUp}{/Alt}");
+    const body = tree.getByRole("treeitem", { name: "Body" });
+    await expect(body).toHaveAttribute("aria-posinset", "1");
+    await expect(body).toHaveFocus();
+    await userEvent.click(
+      tree.getByRole("button", { name: "Expand Built when opened" }),
+    );
+    await expect(
+      await tree.findByRole("treeitem", { name: "Late layer" }),
+    ).toBeInTheDocument();
+  },
+};
+
+export const EditableValues: StoryObj = {
+  render: function EditableValuesExample() {
+    const [items, setItems] = useState([
+      { id: "group", parentId: null, name: "Radius", container: true },
+      { id: "radius-md", parentId: "group", name: "radius-md", value: "6px" },
+    ]);
+    return (
+      <LayerTree
+        aria-label="Tokens"
+        className="max-w-80 rounded-card border border-line py-1"
+        items={items}
+        defaultExpanded={["group"]}
+        getActionLabel={(action) => action}
+        renderActions={(item) =>
+          "value" in item ? (
+            <LayerTreeValue
+              label={`Value of ${item.name}`}
+              value={String(item.value)}
+              onCommit={(value) =>
+                setItems((current) =>
+                  current.map((entry) =>
+                    entry.id === item.id && entry.value !== undefined
+                      ? { ...entry, value }
+                      : entry,
+                  ),
+                )
+              }
+            />
+          ) : null
+        }
+      />
+    );
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Value of radius-md" }),
+    );
+    const field = canvas.getByRole("textbox", { name: "Value of radius-md" });
+    await userEvent.clear(field);
+    await userEvent.type(field, "8px{Enter}");
+    await expect(
+      canvas.getByRole("button", { name: "Value of radius-md" }),
+    ).toHaveTextContent("8px");
   },
 };
