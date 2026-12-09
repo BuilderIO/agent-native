@@ -3,10 +3,10 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 import {
   LOAD_TIMEOUT_MS,
   listAdvertised,
+  loadAppCatalogs,
   type AppCatalog,
 } from "./advertised-catalog.harness.js";
 import type { MCPConfig } from "./build-server.js";
-import { loadSharedAppCatalogs } from "./shared-app-catalogs.harness.js";
 
 // Cards an app declares that no chat host can open today. Outside a directory
 // listing a card without a widget target opens the full app, so only cards kept
@@ -56,7 +56,7 @@ describe("default template catalogs when organization tools opt in", () => {
   let apps: AppCatalog[];
 
   beforeAll(async () => {
-    apps = await loadSharedAppCatalogs();
+    apps = await loadAppCatalogs();
   }, LOAD_TIMEOUT_MS);
 
   it(

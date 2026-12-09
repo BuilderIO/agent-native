@@ -5,13 +5,13 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 import {
   LOAD_TIMEOUT_MS,
   listAdvertised,
+  loadAppCatalogs,
   type AppCatalog,
 } from "./advertised-catalog.harness.js";
 import {
   createMCPServerForRequest,
   validateMcpDirectoryProfile,
 } from "./build-server.js";
-import { loadSharedAppCatalogs } from "./shared-app-catalogs.harness.js";
 
 vi.mock("../server/better-auth-instance.js", async (importOriginal) => ({
   ...(await importOriginal<
@@ -38,7 +38,7 @@ const INLINE_ACTIONS: Record<string, string[]> = {
 
 let apps: AppCatalog[];
 beforeAll(async () => {
-  apps = await loadSharedAppCatalogs(Object.keys(INLINE_ACTIONS));
+  apps = await loadAppCatalogs(Object.keys(INLINE_ACTIONS));
 }, LOAD_TIMEOUT_MS);
 
 describe("explicit connector inline apps", () => {

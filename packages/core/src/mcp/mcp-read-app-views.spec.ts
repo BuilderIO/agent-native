@@ -8,10 +8,10 @@ import {
 } from "../../../../scripts/guard-no-new-read-app-views.js";
 import {
   LOAD_TIMEOUT_MS,
+  loadAppCatalogs,
   readActionsOpeningWholeApp,
   type AppCatalog,
 } from "./advertised-catalog.harness.js";
-import { loadSharedAppCatalogs } from "./shared-app-catalogs.harness.js";
 
 const VIEWS = readReadAppViews(
   fileURLToPath(new URL("../../../../", import.meta.url)),
@@ -31,7 +31,7 @@ function openingIds(): Set<string> {
 
 describe("read-only actions show a piece of the app or nothing", () => {
   beforeAll(async () => {
-    apps = await loadSharedAppCatalogs();
+    apps = await loadAppCatalogs();
   }, LOAD_TIMEOUT_MS);
 
   it("finds every app's catalog", () => {

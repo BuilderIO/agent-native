@@ -9,10 +9,10 @@ import {
 import {
   LOAD_TIMEOUT_MS,
   baselineSection,
+  loadAppCatalogs,
   undecidedMcpActions,
   type AppCatalog,
 } from "./advertised-catalog.harness.js";
-import { loadSharedAppCatalogs } from "./shared-app-catalogs.harness.js";
 
 // The guard and this spec read the baseline through the same function, so the
 // list the guard compares with the base branch is the list checked here.
@@ -38,7 +38,7 @@ function undecidedIds(): Set<string> {
 // baseline of actions that predate the check only shrink.
 describe("MCP parity with each app's own agent", () => {
   beforeAll(async () => {
-    apps = await loadSharedAppCatalogs();
+    apps = await loadAppCatalogs();
   }, LOAD_TIMEOUT_MS);
 
   it("has a section for every app, plus core, and nothing else", () => {
