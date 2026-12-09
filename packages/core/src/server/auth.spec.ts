@@ -3045,7 +3045,7 @@ describe("server/auth", () => {
         );
       vi.stubGlobal("fetch", providerFetch);
 
-      const { autoMountAuth } = await import("./auth.js");
+      const { autoMountAuth, COOKIE_NAME } = await import("./auth.js");
       const { decodeOAuthState } = await import("./google-oauth.js");
       const app = createMockApp();
       await autoMountAuth(app);
@@ -3060,7 +3060,7 @@ describe("server/auth", () => {
         (call: unknown[]) => call[0] === "/_agent-native/auth/desktop-exchange",
       )?.[1];
       const initiator = createJsonPostEvent(
-        "/_agent-native/google/auth-url?desktop=1&flow_id=bound-flow",
+        "/_agent-native/google/auth-url?desktop=1&flow_id=bound-flow&return=%2Fdispatch%2Fconnect-agent%3Fstep%3Dresume",
         {},
         {
           "x-agent-native-desktop-verifier": "v".repeat(32),
@@ -3100,7 +3100,13 @@ describe("server/auth", () => {
         const event = createMockEvent({
           path: callback.pathname,
           query: Object.fromEntries(callback.searchParams),
-          headers: { host: callback.host, ...(cookie ? { cookie } : {}) },
+          headers: {
+            host: callback.host,
+            "sec-fetch-mode": "navigate",
+            ...(cookie
+              ? { cookie, "user-agent": "AgentNativeDesktop/0.2.786" }
+              : {}),
+          },
         });
         event.url = callback;
         return event;
@@ -3116,7 +3122,15 @@ describe("server/auth", () => {
       const desktopCallback = await callbackHandler(
         callbackEvent(`an_desktop_oauth_binding=${bindingCookie}`),
       );
-      expect(desktopCallback.status).toBe(200);
+      expect(desktopCallback.status).toBe(302);
+      expect(desktopCallback.headers.get("location")).toBe(
+        "/dispatch/connect-agent?step=resume",
+      );
+      expect(desktopCallback.headers.getSetCookie()).toEqual(
+        expect.arrayContaining([
+          expect.stringMatching(new RegExp(`^${COOKIE_NAME}=[^;]+;.*HttpOnly`)),
+        ]),
+      );
       expect(providerFetch).toHaveBeenCalledTimes(2);
       const exchange = await exchangeHandler(
         createMockEvent({
