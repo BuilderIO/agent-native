@@ -1957,7 +1957,7 @@ export async function publishPreparedBackgroundRun(
           WHERE id = ? AND status = 'running' AND dispatch_mode = 'background-preparing'`,
     args: [Date.now(), runId],
   });
-  return (rowsAffected ?? 0) > 0;
+  return rowsAffected > 0;
 }
 
 export async function claimBackgroundRun(runId: string): Promise<boolean> {

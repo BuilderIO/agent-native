@@ -13,6 +13,21 @@ import type { AgentEngine } from "./engine/types.js";
 import { createProductionAgentHandler } from "./production-agent.js";
 import { updateRunTerminalStateIfRunning } from "./run-store.js";
 
+const terminalStateWrite = vi.hoisted(() => ({ update: vi.fn() }));
+
+vi.mock("./run-store.js", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("./run-store.js")>();
+  return {
+    ...actual,
+    updateRunTerminalStateIfRunning: vi.fn(
+      (...args: Parameters<typeof actual.updateRunTerminalStateIfRunning>) => {
+        terminalStateWrite.update(...args);
+        return actual.updateRunTerminalStateIfRunning(...args);
+      },
+    ),
+  };
+});
+
 const ownerEmail = "owner@example.com";
 
 it.each([
@@ -42,6 +57,7 @@ it.each([
         throw failure;
       },
     });
+    terminalStateWrite.update.mockClear();
     const event = request(threadId, messageId);
     const result = await runWithRequestContext(
       { userEmail: ownerEmail, run: {} },
@@ -49,6 +65,12 @@ it.each([
     );
 
     expect(event.res.status).toBe(409);
+    expect(terminalStateWrite.update).toHaveBeenCalledWith(runId, {
+      status: "errored",
+      terminalReason: `error:${code}`,
+      errorCode: code,
+      errorDetail: failure.message,
+    });
     expect(result).toEqual({ error: message, code, retryable: false });
     expect(engine.stream).not.toHaveBeenCalled();
     expect(await readRun(runId)).toEqual({

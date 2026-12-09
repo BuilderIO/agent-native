@@ -18401,7 +18401,6 @@ export function createProductionAgentHandler(
       }
 
       if (runRowState.foregroundInserted) {
-        // A successful publish can make a worker eligible even if its SQL response is lost.
         prepCleanup.dispatchMayOwnRun = true;
         if (!(await publishPreparedBackgroundRun(runId))) {
           prepCleanup.dispatchMayOwnRun = false;
