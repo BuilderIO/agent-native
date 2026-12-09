@@ -24,6 +24,7 @@ import {
 } from "./ci-test-lanes.ts";
 import {
   collectTimings,
+  mergeTimingFiles,
   loadTimings,
   WALL_RATIO_PREFIX,
 } from "./ci-test-timings.ts";
@@ -696,12 +697,12 @@ test("falls back to file count, and to the median for untimed files", (t) => {
 
 test("a file named inside another's name rides with it, and zero-second files keep a weight", () => {
   const timings = new Map([
-    ["pkg/x.spec.ts", 5],
-    ["pkg/x.spec.tsx", 3],
-    ["pkg/zero.spec.ts", 0],
+    ["packages/core/x.spec.ts", 5],
+    ["packages/core/x.spec.tsx", 3],
+    ["packages/core/zero.spec.ts", 0],
   ]);
   const tests = weighTests(
-    "pkg",
+    "packages/core",
     ["x.spec.ts", "x.spec.tsx", "zero.spec.ts"],
     timings,
   );
@@ -767,10 +768,28 @@ test("records each package's wall/sum ratio next to its file timings", () => {
       join(root, "pkg", "vitest-timings.json"),
       JSON.stringify({ testResults: [at("a.test.ts"), at("b.test.ts")] }),
     );
-    const timings = collectTimings(root);
-    assert.equal(timings["pkg/a.test.ts"], 10);
-    assert.equal(timings[`${WALL_RATIO_PREFIX}pkg`], 0.5);
+    const first = join(root, "lane-1.json");
+    const second = join(root, "lane-2.json");
+    const collected = collectTimings(root);
+    assert.equal(collected["pkg/a.test.ts"], 10);
+    writeFileSync(first, JSON.stringify({ "wall:pkg": 10, "sum:pkg": 20 }));
+    writeFileSync(second, JSON.stringify({ "wall:pkg": 30, "sum:pkg": 20 }));
+    assert.equal(
+      mergeTimingFiles([first, second]).get(`${WALL_RATIO_PREFIX}pkg`),
+      1,
+    );
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test("a zero or missing wall ratio falls back to the median of the others", () => {
+  const timings = new Map([
+    ["pkg/a.test.ts", 10],
+    [`${WALL_RATIO_PREFIX}pkg`, 0],
+    [`${WALL_RATIO_PREFIX}one`, 0.4],
+    [`${WALL_RATIO_PREFIX}two`, 0.6],
+    [`${WALL_RATIO_PREFIX}three`, 0.8],
+  ]);
+  assert.equal(weighTests("pkg", ["a.test.ts"], timings)[0]?.weight, 6);
 });

@@ -300,7 +300,21 @@ export function weighTests(
       timings?.get(`${dir}/${file}`) ?? fallback,
     ),
   }));
-  return mergeShadowedTests(weighed, dir === CORE_DIR);
+  const tests = dir === CORE_DIR ? mergeShadowedTests(weighed) : weighed;
+  const ratio = timings ? wallRatio(dir, timings) : 1;
+  return tests.map((test) => ({ ...test, weight: test.weight * ratio }));
+}
+
+function wallRatio(dir: string, timings: TestTimings): number {
+  const own = timings.get(`${WALL_RATIO_PREFIX}${dir}`);
+  if (own !== undefined && own > 0) return own;
+  const known = [...timings]
+    .filter(([name, ratio]) => name.startsWith(WALL_RATIO_PREFIX) && ratio > 0)
+    .map(([, ratio]) => ratio);
+  console.warn(
+    `::warning::No usable wall/sum ratio for ${dir}; using the median of the others.`,
+  );
+  return known.length ? median(known) : 1;
 }
 
 function fileSeconds(timings: TestTimings): number[] {
@@ -309,12 +323,8 @@ function fileSeconds(timings: TestTimings): number[] {
     .map(([, seconds]) => seconds);
 }
 
-function mergeShadowedTests(
-  tests: readonly TestFile[],
-  stripSrc: boolean,
-): TestFile[] {
-  const filter = (file: string) =>
-    stripSrc ? file.replace(/^src\//u, "") : file;
+function mergeShadowedTests(tests: readonly TestFile[]): TestFile[] {
+  const filter = (file: string) => file.replace(/^src\//u, "");
   const byLength = [...tests].sort((a, b) => a.file.length - b.file.length);
   const merged: TestFile[] = [];
   for (const test of byLength) {
@@ -330,15 +340,7 @@ function weighPackages(
   timings: TestTimings | null,
 ): WeightedPkg[] {
   return pkgs.map((pkg) => {
-    const ratio = timings?.get(`${WALL_RATIO_PREFIX}${pkg.dir}`);
-    if (timings && ratio === undefined) {
-      console.warn(
-        `::warning::No wall/sum ratio for ${pkg.name}; weighting it at 1.`,
-      );
-    }
-    const tests = weighTests(pkg.dir, listTestFiles(pkg.dir), timings).map(
-      (test) => ({ ...test, weight: test.weight * (ratio ?? 1) }),
-    );
+    const tests = weighTests(pkg.dir, listTestFiles(pkg.dir), timings);
     return {
       startup: timings ? PACKAGE_STARTUP_SECONDS : 0,
       name: pkg.name,

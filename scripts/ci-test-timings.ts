@@ -10,6 +10,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const WALL_RATIO_PREFIX = "wall-ratio:";
+const WALL_PREFIX = "wall:";
+const SUM_PREFIX = "sum:";
 
 export type TestTimings = ReadonlyMap<string, number>;
 
@@ -85,7 +87,8 @@ export function collectTimings(root: string): Record<string, number> {
     totals.set(dir, { wall: total.wall + wall, sum: total.sum + sum });
   }
   for (const [dir, { wall, sum }] of totals) {
-    merged.set(`${WALL_RATIO_PREFIX}${dir}`, wall / sum);
+    merged.set(`${WALL_PREFIX}${dir}`, wall);
+    merged.set(`${SUM_PREFIX}${dir}`, sum);
   }
   return Object.fromEntries(merged);
 }
@@ -104,8 +107,17 @@ export function mergeTimingFiles(files: readonly string[]): TestTimings {
         );
         continue;
       }
-      merged.set(name, seconds);
+      if (name.startsWith(WALL_RATIO_PREFIX)) continue;
+      const additive =
+        name.startsWith(WALL_PREFIX) || name.startsWith(SUM_PREFIX);
+      merged.set(name, additive ? (merged.get(name) ?? 0) + seconds : seconds);
     }
+  }
+  for (const [name, wall] of [...merged]) {
+    if (!name.startsWith(WALL_PREFIX)) continue;
+    const dir = name.slice(WALL_PREFIX.length);
+    const sum = merged.get(`${SUM_PREFIX}${dir}`);
+    if (sum) merged.set(`${WALL_RATIO_PREFIX}${dir}`, wall / sum);
   }
   return merged;
 }
