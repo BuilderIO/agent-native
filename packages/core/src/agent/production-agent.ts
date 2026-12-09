@@ -514,6 +514,7 @@ import {
   updateRunStatusIfRunning,
   updateRunTerminalStateIfRunning,
   setRunError,
+  setRunModel,
   setRunTerminalReason,
   claimBackgroundRun,
   publishPreparedBackgroundRun,
@@ -597,6 +598,7 @@ import {
   AgentChatRequest,
   AgentChatEvent,
   AgentFileMutationProof,
+  type AgentChatRunModelEvent,
   AgentChatReference,
   AgentChatStructuredContentPart,
   AgentChatStructuredMessage,
@@ -19022,6 +19024,16 @@ export function createProductionAgentHandler(
           send({ type: "auto_continue", reason: "run_timeout" });
           return;
         }
+
+        await setRunModel(runId, effectiveModel);
+        await rawSend({
+          type: "rich_event",
+          event: {
+            namespace: "agent-native",
+            name: "run-model",
+            data: { effectiveModel },
+          } satisfies AgentChatRunModelEvent,
+        });
 
         send({
           type: "activity",
