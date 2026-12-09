@@ -280,7 +280,9 @@ import {
   getOrigin,
   encodeOAuthState,
   decodeOAuthState,
+  DESKTOP_OAUTH_HANDOFF_HEADER,
   desktopOAuthHandoffPage,
+  desktopOAuthHandoffScheme,
   workspaceOAuthFlowCookieName,
   logOAuthStateDecodeFailure,
   createOAuthSession,
@@ -3740,12 +3742,24 @@ export function desktopOAuthHandoffResponse(
     new URLSearchParams(query).get("state") ?? undefined,
     "",
   );
-  if (
-    !state.ok ||
-    !state.handoffScheme ||
-    !state.flowId ||
-    !isWorkspaceGoogleOAuthProvider(state.provider) ||
-    getCookie(event, workspaceOAuthFlowCookieName(state.provider, state.flowId))
+  if (!state.ok || !state.handoffScheme || !state.flowId) return undefined;
+
+  if (isWorkspaceGoogleOAuthProvider(state.provider)) {
+    if (
+      getCookie(
+        event,
+        workspaceOAuthFlowCookieName(state.provider, state.flowId),
+      )
+    ) {
+      return undefined;
+    }
+  } else if (
+    state.provider !== undefined ||
+    !state.desktop ||
+    state.mobile ||
+    !isValidDesktopFlowVerifierHash(state.desktopVerifierHash) ||
+    !isValidDesktopFlowVerifierHash(state.desktopBrowserBindingHash) ||
+    matchesDesktopOAuthBrowserBinding(event, state.desktopBrowserBindingHash)
   ) {
     return undefined;
   }
@@ -6201,6 +6215,12 @@ async function mountBetterAuthRoutes(
           flowId: flowId ?? undefined,
           desktopVerifierHash,
           desktopBrowserBindingHash,
+          handoffScheme:
+            !mobile && desktopVerifierHash && desktopBrowserBindingHash
+              ? desktopOAuthHandoffScheme(
+                  getHeader(event, DESKTOP_OAUTH_HANDOFF_HEADER),
+                )
+              : undefined,
           builderSignupAttemptId:
             typeof q.builder_signup_attempt === "string" &&
             q.builder_signup_attempt.length <= 128

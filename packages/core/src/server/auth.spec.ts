@@ -2978,7 +2978,7 @@ describe("server/auth", () => {
       expect(navigatedWithHeader.res.status).toBe(400);
     });
 
-    it("binds desktop OAuth state to the initiating browser", async () => {
+    it("returns marked Google sign-in to the initiating desktop session", async () => {
       vi.stubEnv("NODE_ENV", "production");
       vi.stubEnv("GOOGLE_CLIENT_ID", "google-client");
       vi.stubEnv("GOOGLE_CLIENT_SECRET", "google-secret");
@@ -2986,11 +2986,34 @@ describe("server/auth", () => {
       delete process.env.ACCESS_TOKEN;
       delete process.env.ACCESS_TOKENS;
 
+      const sessions = new Map<string, string>();
+      const execute = vi.fn(
+        async (query: string | { sql: string; args?: unknown[] }) => {
+          const sql = typeof query === "string" ? query : query.sql;
+          const args = typeof query === "string" ? [] : (query.args ?? []);
+          const ledger = storeLedgerResult(sql);
+          if (ledger) return ledger;
+          const key = String(args[0]);
+          if (sql.includes("INSERT INTO sessions"))
+            sessions.set(key, String(args[1]));
+          const email = sessions.get(key);
+          if (sql.includes("SELECT email FROM sessions")) {
+            return { rows: email ? [{ email }] : [] };
+          }
+          if (
+            sql.includes("DELETE FROM sessions") &&
+            email &&
+            args[2] === email
+          ) {
+            sessions.delete(key);
+            return { rows: [{ email }] };
+          }
+          return { rows: [] };
+        },
+      );
       vi.doMock("../db/client.js", () => ({
         getEnclosingTransactionDbExec: () => undefined,
-        getDbExec: () => ({
-          execute: vi.fn(async () => ({ rows: [] })),
-        }),
+        getDbExec: () => ({ execute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
       }));
@@ -3005,10 +3028,24 @@ describe("server/auth", () => {
           },
         })),
         getBetterAuthSync: vi.fn(() => undefined),
+        ensureGoogleAuthIdentity: vi.fn(async () => false),
+        getAuthSecret: vi.fn(() => "qa-fixture-signing-secret"),
       }));
+      const providerFetch = vi
+        .fn()
+        .mockResolvedValueOnce(
+          Response.json({ access_token: "qa-fixture-token" }),
+        )
+        .mockResolvedValueOnce(
+          Response.json({
+            id: "qa-fixture-account",
+            email: "desktop-google-qa@example.test",
+            verified_email: true,
+          }),
+        );
+      vi.stubGlobal("fetch", providerFetch);
 
-      const { autoMountAuth, matchesDesktopOAuthBrowserBinding } =
-        await import("./auth.js");
+      const { autoMountAuth } = await import("./auth.js");
       const { decodeOAuthState } = await import("./google-oauth.js");
       const app = createMockApp();
       await autoMountAuth(app);
@@ -3016,20 +3053,41 @@ describe("server/auth", () => {
         (call: any[]) => call[0] === "/_agent-native/google/auth-url",
       )?.[1];
 
-      const initiator = createMockEvent({
-        path: "/_agent-native/google/auth-url",
-        query: { desktop: "1", flow_id: "bound-flow" },
-        headers: {
+      const callbackHandler = app.use.mock.calls.find(
+        (call: unknown[]) => call[0] === "/_agent-native/google/callback",
+      )?.[1];
+      const exchangeHandler = app.use.mock.calls.find(
+        (call: unknown[]) => call[0] === "/_agent-native/auth/desktop-exchange",
+      )?.[1];
+      const initiator = createJsonPostEvent(
+        "/_agent-native/google/auth-url?desktop=1&flow_id=bound-flow",
+        {},
+        {
           "x-agent-native-desktop-verifier": "v".repeat(32),
+          "x-agent-native-oauth-handoff": "agentnative-app",
+          host: "127.0.0.1",
         },
-      });
-      initiator.req.method = "POST";
-      initiator.node.req.method = "POST";
-      const result = await authUrlHandler(initiator);
-      const state = decodeOAuthState(
-        new URL(result.url).searchParams.get("state") ?? undefined,
-        "http://localhost/_agent-native/google/callback",
+        "https://127.0.0.1",
       );
+      const result = await authUrlHandler(initiator);
+      const consentUrl = new URL(result.url);
+      const stateValue = consentUrl.searchParams.get("state")!;
+      const state = decodeOAuthState(
+        stateValue,
+        "https://127.0.0.1/_agent-native/google/callback",
+      );
+      expect(state).toMatchObject({
+        ok: true,
+        handoffScheme: "agentnative-app",
+      });
+      const redirectUri = consentUrl.searchParams.get("redirect_uri")!;
+      const callback = new URL(redirectUri);
+      expect(callback.origin).toBe("https://127.0.0.1");
+      expect(callback.pathname).toBe("/_agent-native/google/callback");
+      callback.search = new URLSearchParams({
+        code: "qa-fixture-code",
+        state: stateValue,
+      }).toString();
 
       expect(state.desktopBrowserBindingHash).toMatch(/^[A-Za-z0-9_-]{43}$/);
       const setCookie = initiator.res.headers.get("set-cookie") ?? "";
@@ -3038,26 +3096,36 @@ describe("server/auth", () => {
       )?.[1];
       expect(bindingCookie).toMatch(/^[A-Za-z0-9_-]{43}$/);
 
-      const attackerNavigation = createMockEvent({
-        path: "/_agent-native/google/callback",
-      });
-      expect(
-        matchesDesktopOAuthBrowserBinding(
-          attackerNavigation,
-          state.desktopBrowserBindingHash!,
-        ),
-      ).toBe(false);
+      const callbackEvent = (cookie?: string) => {
+        const event = createMockEvent({
+          path: callback.pathname,
+          query: Object.fromEntries(callback.searchParams),
+          headers: { host: callback.host, ...(cookie ? { cookie } : {}) },
+        });
+        event.url = callback;
+        return event;
+      };
+      const handoff = await callbackHandler(callbackEvent());
+      expect(handoff.status).toBe(200);
+      expect(handoff.headers.get("cache-control")).toBe("no-store");
+      await expect(handoff.text()).resolves.toContain(
+        "agentnative-app://app/oauth-callback?",
+      );
+      expect(providerFetch).not.toHaveBeenCalled();
 
-      const initiatingCallback = createMockEvent({
-        path: "/_agent-native/google/callback",
-        headers: { cookie: `an_desktop_oauth_binding=${bindingCookie}` },
-      });
-      expect(
-        matchesDesktopOAuthBrowserBinding(
-          initiatingCallback,
-          state.desktopBrowserBindingHash!,
-        ),
-      ).toBe(true);
+      const desktopCallback = await callbackHandler(
+        callbackEvent(`an_desktop_oauth_binding=${bindingCookie}`),
+      );
+      expect(desktopCallback.status).toBe(200);
+      expect(providerFetch).toHaveBeenCalledTimes(2);
+      const exchange = await exchangeHandler(
+        createMockEvent({
+          path: "/_agent-native/auth/desktop-exchange",
+          query: { flow_id: "bound-flow" },
+          headers: { "x-agent-native-desktop-verifier": "v".repeat(32) },
+        }),
+      );
+      expect(exchange.email).toBe("desktop-google-qa@example.test");
 
       const httpsInitiator = createJsonPostEvent(
         "/_agent-native/google/auth-url?desktop=1&flow_id=bound-flow-https",
