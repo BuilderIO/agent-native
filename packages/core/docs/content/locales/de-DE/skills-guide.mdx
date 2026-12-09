@@ -141,6 +141,19 @@ Erstellen Sie keinen Skill, wenn:
 - Die Anleitung ist bereits in einem anderen Skill vorhanden – erweitern Sie sie stattdessen
 - Die Anleitung ist einmalig – legen Sie sie stattdessen in `AGENTS.md` oder im Agentenspeicher ab
 
+### Einen Skill in den Einstellungen hinzufügen {#adding-skills}
+
+**Skill hinzufügen** auf der Skills-Seite in den Einstellungen öffnet ein Feld, das alles annimmt, was du hast:
+
+- **Einen GitHub-Link** zu einem Repository, einem Ordner oder einer `SKILL.md`. Ein Repository mit mehreren Skills listet sie auf, und du wählst aus, welche hinzugefügt werden. Private Repositories werden über deine GitHub-Verbindung gelesen; ohne Verbindung bietet das Feld an, sie herzustellen.
+- **Eine ZIP-Datei, einen Ordner oder eine Datei:** eine Claude-`.skill`-Datei, einen Skill-Download aus ChatGPT, einen Skill-Ordner oder eine einzelne `SKILL.md`. Lege sie auf dem Feld ab oder wähle sie aus.
+- **Eingefügten Text:** eine `SKILL.md` mit Frontmatter oder Markdown mit einer Überschrift.
+- **Eine Beschreibung** dessen, was der Skill tun soll. Der Agent schreibt den Skill.
+
+Bevor etwas hinzugefügt wird, zeigt das Feld jeden gefundenen Skill mit seinen Dateien und markiert Zeilen, die du lesen solltest: versteckte Zeichen, Text, der den Agenten anweist, seine Anweisungen zu ignorieren, und Skripte, die auf das Internet zugreifen. Markierungen warnen und blockieren nie. Sie bleiben am Skill in den Einstellungen, damit Admins sie später sehen. Wähle dann **Für mich hinzufügen** oder, als Organisations-Admin, **Für alle hinzufügen**.
+
+Jeder Skill behält alle mitgebrachten Dateien unter `skills/<name>/`, sodass der Agent die Dateien lesen kann, auf die seine `SKILL.md` verweist. Ein Import umfasst höchstens 300 Dateien und 10 MB.
+
 ## Skill-Format {#skill-format}
 
 Jeder Skill ist eine Markdown-Datei mit YAML-Frontmatter:

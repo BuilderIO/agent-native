@@ -2993,10 +2993,6 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.emptyTitle": "スキルはまだありません",
   "settingsResources.skills.orgEmpty": "共有スキルはまだありません",
   "settingsResources.skills.add": "スキルを追加",
-  "settingsResources.skills.describe": "エージェントに説明する",
-  "settingsResources.skills.upload": "スキルファイルをアップロード",
-  "settingsResources.skills.describePlaceholder":
-    "プルリクエストのセキュリティ問題をレビューするスキル",
   "settingsResources.skills.personalHint": "あなただけが持っているスキルです。",
   "settingsResources.skills.orgHint":
     "{{org}} の全員と共有されています。スイッチの切り替えはあなたにだけ反映されます。",
@@ -3043,6 +3039,74 @@ const messages: ToolkitAgentChatTranslation = {
     "{{name}} の適用方法を変更できませんでした。",
   "settingsResources.skills.addForMe": "自分用に追加",
   "settingsResources.skills.addForEveryone": "全員用に追加",
+  "settingsResources.skills.import.title": "スキルを追加",
+  "settingsResources.skills.import.intro":
+    "GitHub のリンクやスキルのテキストを貼り付けるか、作りたいものを書くか、ファイルをドロップしてください。",
+  "settingsResources.skills.import.boxLabel":
+    "GitHub のリンク、スキルのテキスト、または説明",
+  "settingsResources.skills.import.boxPlaceholder":
+    "https://github.com/owner/repo、SKILL.md、またはスキルにさせたいこと",
+  "settingsResources.skills.import.hintGithub":
+    "このリンクにあるスキルを一覧にして選べるようにします。",
+  "settingsResources.skills.import.hintSkill":
+    "追加する前にスキルを表示します。",
+  "settingsResources.skills.import.hintDescription":
+    "この説明からエージェントがスキルを作成します。",
+  "settingsResources.skills.import.dropHint":
+    "フォルダー、ZIP、Claude の .skill ファイル、または SKILL.md をここにドロップ",
+  "settingsResources.skills.import.chooseFiles": "ファイルを選択",
+  "settingsResources.skills.import.chooseFolder": "フォルダーを選択",
+  "settingsResources.skills.import.cancel": "キャンセル",
+  "settingsResources.skills.import.findSkills": "スキルを探す",
+  "settingsResources.skills.import.preview": "プレビュー",
+  "settingsResources.skills.import.askAgent": "エージェントに作成してもらう",
+  "settingsResources.skills.import.yourFiles": "選択したファイル",
+  "settingsResources.skills.import.pastedText": "貼り付けたテキスト",
+  "settingsResources.skills.import.found_one":
+    "{{source}} に {{count}} 件のスキルが見つかりました。",
+  "settingsResources.skills.import.found_other":
+    "{{source}} に {{count}} 件のスキルが見つかりました。",
+  "settingsResources.skills.import.noneFound":
+    "{{source}} にスキルが見つかりませんでした。スキルは SKILL.md ファイルを含むフォルダーです。",
+  "settingsResources.skills.import.listLabel": "見つかったスキル",
+  "settingsResources.skills.import.files_one": "{{count}} 個のファイル",
+  "settingsResources.skills.import.files_other": "{{count}} 個のファイル",
+  "settingsResources.skills.import.flagsIntro":
+    "追加する前に、警告の付いた行を確認してください。問題がない場合もありますが、スキルにはあなたが書いていない指示が含まれていることがあります。",
+  "settingsResources.skills.import.flagHidden":
+    "{{path}} の {{line}} 行目に隠し文字があります",
+  "settingsResources.skills.import.flagOverride":
+    "{{path}} の {{line}} 行目に、エージェントに指示を無視させる文があります",
+  "settingsResources.skills.import.flagNetwork":
+    "インターネットにアクセスするスクリプト: {{path}}、{{line}} 行目",
+  "settingsResources.skills.import.skippedBinary_one":
+    "テキストではないファイルを {{count}} 個スキップしました。",
+  "settingsResources.skills.import.skippedBinary_other":
+    "テキストではないファイルを {{count}} 個スキップしました。",
+  "settingsResources.skills.import.skippedOutside_one":
+    "どのスキルにも含まれないファイルを {{count}} 個スキップしました。",
+  "settingsResources.skills.import.skippedOutside_other":
+    "どのスキルにも含まれないファイルを {{count}} 個スキップしました。",
+  "settingsResources.skills.import.back": "戻る",
+  "settingsResources.skills.import.added": "{{name}} を追加しました",
+  "settingsResources.skills.import.addedMany_one":
+    "{{count}} 件のスキルを追加しました",
+  "settingsResources.skills.import.addedMany_other":
+    "{{count}} 件のスキルを追加しました",
+  "settingsResources.skills.import.empty": "ファイルが見つかりませんでした。",
+  "settingsResources.skills.import.oneZip":
+    "ZIP または .skill ファイルは 1 つずつ追加してください。",
+  "settingsResources.skills.import.readFailed":
+    "{{name}} を読み込めませんでした。",
+  "settingsResources.skills.import.tooManyFiles":
+    "ファイルが {{files}} 個あり、上限の 300 個を超えています。",
+  "settingsResources.skills.import.tooLarge":
+    "ファイルの合計が {{size}} で、上限の 10 MB を超えています。",
+  "settingsResources.skills.import.connectGithub": "GitHub を接続",
+  "settingsResources.skills.flagged_one": "警告 {{count}} 件",
+  "settingsResources.skills.flagged_other": "警告 {{count}} 件",
+  "settingsResources.skills.flaggedHint":
+    "追加時に警告が付きました。このスキルを使う前に、これらの行を確認してください。",
   "settingsResources.skills.offFor_other": "{{count}} 人中 {{off}} 人がオフ",
   "settingsResources.skills.onFor_other": "{{count}} 人中 {{on}} 人がオン",
   "settingsResources.skills.ownVersions_other":

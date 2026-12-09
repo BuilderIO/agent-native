@@ -2994,10 +2994,6 @@ const messages = {
   "settingsResources.skills.emptyTitle": "No skills yet",
   "settingsResources.skills.orgEmpty": "No shared skills yet",
   "settingsResources.skills.add": "Add skill",
-  "settingsResources.skills.describe": "Describe it to the agent",
-  "settingsResources.skills.upload": "Upload a skill file",
-  "settingsResources.skills.describePlaceholder":
-    "A skill that reviews pull requests for security issues",
   "settingsResources.skills.personalHint": "Only you have these.",
   "settingsResources.skills.orgHint":
     "Shared with everyone at {{org}}. Your switches are just for you.",
@@ -3045,6 +3041,71 @@ const messages = {
     "Couldn't change how {{name}} starts for people.",
   "settingsResources.skills.addForMe": "Add for me",
   "settingsResources.skills.addForEveryone": "Add for everyone",
+  "settingsResources.skills.import.title": "Add a skill",
+  "settingsResources.skills.import.intro":
+    "Paste a GitHub link or a skill's text, say what you want, or drop its files.",
+  "settingsResources.skills.import.boxLabel":
+    "GitHub link, skill text or description",
+  "settingsResources.skills.import.boxPlaceholder":
+    "https://github.com/owner/repo, a SKILL.md, or what the skill should do",
+  "settingsResources.skills.import.hintGithub":
+    "Lists the skills at this link so you can pick.",
+  "settingsResources.skills.import.hintSkill":
+    "Shows the skill before it's added.",
+  "settingsResources.skills.import.hintDescription":
+    "The agent will write a skill from this description.",
+  "settingsResources.skills.import.dropHint":
+    "Drop a folder, ZIP, Claude .skill file or SKILL.md here",
+  "settingsResources.skills.import.chooseFiles": "Choose files",
+  "settingsResources.skills.import.chooseFolder": "Choose a folder",
+  "settingsResources.skills.import.cancel": "Cancel",
+  "settingsResources.skills.import.findSkills": "Find skills",
+  "settingsResources.skills.import.preview": "Preview",
+  "settingsResources.skills.import.askAgent": "Have the agent write it",
+  "settingsResources.skills.import.yourFiles": "your files",
+  "settingsResources.skills.import.pastedText": "the pasted text",
+  "settingsResources.skills.import.found_one":
+    "Found {{count}} skill in {{source}}.",
+  "settingsResources.skills.import.found_other":
+    "Found {{count}} skills in {{source}}.",
+  "settingsResources.skills.import.noneFound":
+    "No skill found in {{source}}. A skill is a folder with a SKILL.md file in it.",
+  "settingsResources.skills.import.listLabel": "Skills found",
+  "settingsResources.skills.import.files_one": "{{count}} file",
+  "settingsResources.skills.import.files_other": "{{count}} files",
+  "settingsResources.skills.import.flagsIntro":
+    "Read the flagged lines before you add. They can be harmless, but a skill can carry instructions you didn't write.",
+  "settingsResources.skills.import.flagHidden":
+    "Hidden characters in {{path}}, line {{line}}",
+  "settingsResources.skills.import.flagOverride":
+    "Text telling the agent to ignore its instructions in {{path}}, line {{line}}",
+  "settingsResources.skills.import.flagNetwork":
+    "A script that reaches the internet: {{path}}, line {{line}}",
+  "settingsResources.skills.import.skippedBinary_one":
+    "Skipped {{count}} file that isn't text.",
+  "settingsResources.skills.import.skippedBinary_other":
+    "Skipped {{count}} files that aren't text.",
+  "settingsResources.skills.import.skippedOutside_one":
+    "Skipped {{count}} file outside any skill.",
+  "settingsResources.skills.import.skippedOutside_other":
+    "Skipped {{count}} files outside any skill.",
+  "settingsResources.skills.import.back": "Back",
+  "settingsResources.skills.import.added": "Added {{name}}",
+  "settingsResources.skills.import.addedMany_one": "Added {{count}} skill",
+  "settingsResources.skills.import.addedMany_other": "Added {{count}} skills",
+  "settingsResources.skills.import.empty": "No files found there.",
+  "settingsResources.skills.import.oneZip":
+    "Add one ZIP or .skill file at a time.",
+  "settingsResources.skills.import.readFailed": "Couldn't read {{name}}.",
+  "settingsResources.skills.import.tooManyFiles":
+    "That's {{files}} files, over the 300-file limit.",
+  "settingsResources.skills.import.tooLarge":
+    "These files add up to {{size}}, over the 10 MB limit.",
+  "settingsResources.skills.import.connectGithub": "Connect GitHub",
+  "settingsResources.skills.flagged_one": "{{count}} flag",
+  "settingsResources.skills.flagged_other": "{{count}} flags",
+  "settingsResources.skills.flaggedHint":
+    "Flagged when it was added. Check these lines before relying on it.",
   "settingsResources.skills.offFor_one": "Off for {{off}} of {{count}} person",
   "settingsResources.skills.offFor_other":
     "Off for {{off}} of {{count}} people",

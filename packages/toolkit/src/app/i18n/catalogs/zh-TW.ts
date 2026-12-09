@@ -2734,10 +2734,6 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.emptyTitle": "還沒有技能",
   "settingsResources.skills.orgEmpty": "還沒有共用技能",
   "settingsResources.skills.add": "新增技能",
-  "settingsResources.skills.describe": "向代理程式描述",
-  "settingsResources.skills.upload": "上傳技能檔案",
-  "settingsResources.skills.describePlaceholder":
-    "檢查提取要求安全性問題的技能",
   "settingsResources.skills.personalHint": "只有您擁有這些技能。",
   "settingsResources.skills.orgHint":
     "與 {{org}} 的所有人共用。您的開關只對您生效。",
@@ -2779,6 +2775,68 @@ const messages: ToolkitAgentChatTranslation = {
     "無法變更 {{name}} 對其他人的預設狀態。",
   "settingsResources.skills.addForMe": "為我新增",
   "settingsResources.skills.addForEveryone": "為所有人新增",
+  "settingsResources.skills.import.title": "新增技能",
+  "settingsResources.skills.import.intro":
+    "貼上 GitHub 連結或技能文字，說明您想要什麼，或拖入它的檔案。",
+  "settingsResources.skills.import.boxLabel": "GitHub 連結、技能文字或說明",
+  "settingsResources.skills.import.boxPlaceholder":
+    "https://github.com/owner/repo、一個 SKILL.md，或技能要做的事",
+  "settingsResources.skills.import.hintGithub": "列出此連結中的技能供您選擇。",
+  "settingsResources.skills.import.hintSkill": "新增前先顯示技能內容。",
+  "settingsResources.skills.import.hintDescription":
+    "代理程式會根據這段說明撰寫技能。",
+  "settingsResources.skills.import.dropHint":
+    "將資料夾、ZIP、Claude .skill 檔案或 SKILL.md 拖到這裡",
+  "settingsResources.skills.import.chooseFiles": "選擇檔案",
+  "settingsResources.skills.import.chooseFolder": "選擇資料夾",
+  "settingsResources.skills.import.cancel": "取消",
+  "settingsResources.skills.import.findSkills": "尋找技能",
+  "settingsResources.skills.import.preview": "預覽",
+  "settingsResources.skills.import.askAgent": "讓代理程式撰寫",
+  "settingsResources.skills.import.yourFiles": "您的檔案",
+  "settingsResources.skills.import.pastedText": "貼上的文字",
+  "settingsResources.skills.import.found_one":
+    "在{{source}}中找到 {{count}} 個技能。",
+  "settingsResources.skills.import.found_other":
+    "在{{source}}中找到 {{count}} 個技能。",
+  "settingsResources.skills.import.noneFound":
+    "在{{source}}中沒有找到技能。技能是一個包含 SKILL.md 檔案的資料夾。",
+  "settingsResources.skills.import.listLabel": "找到的技能",
+  "settingsResources.skills.import.files_one": "{{count}} 個檔案",
+  "settingsResources.skills.import.files_other": "{{count}} 個檔案",
+  "settingsResources.skills.import.flagsIntro":
+    "新增前請閱讀被標記的行。它們可能無害，但技能中可能含有不是您寫的指示。",
+  "settingsResources.skills.import.flagHidden":
+    "{{path}} 第 {{line}} 行有隱藏字元",
+  "settingsResources.skills.import.flagOverride":
+    "{{path}} 第 {{line}} 行有要代理程式忽略其指示的文字",
+  "settingsResources.skills.import.flagNetwork":
+    "會連上網際網路的指令碼：{{path}}，第 {{line}} 行",
+  "settingsResources.skills.import.skippedBinary_one":
+    "已略過 {{count}} 個非文字檔案。",
+  "settingsResources.skills.import.skippedBinary_other":
+    "已略過 {{count}} 個非文字檔案。",
+  "settingsResources.skills.import.skippedOutside_one":
+    "已略過 {{count}} 個不屬於任何技能的檔案。",
+  "settingsResources.skills.import.skippedOutside_other":
+    "已略過 {{count}} 個不屬於任何技能的檔案。",
+  "settingsResources.skills.import.back": "返回",
+  "settingsResources.skills.import.added": "已新增 {{name}}",
+  "settingsResources.skills.import.addedMany_one": "已新增 {{count}} 個技能",
+  "settingsResources.skills.import.addedMany_other": "已新增 {{count}} 個技能",
+  "settingsResources.skills.import.empty": "那裡沒有找到檔案。",
+  "settingsResources.skills.import.oneZip":
+    "一次只能新增一個 ZIP 或 .skill 檔案。",
+  "settingsResources.skills.import.readFailed": "無法讀取 {{name}}。",
+  "settingsResources.skills.import.tooManyFiles":
+    "共有 {{files}} 個檔案，超過 300 個的上限。",
+  "settingsResources.skills.import.tooLarge":
+    "這些檔案共 {{size}}，超過 10 MB 的上限。",
+  "settingsResources.skills.import.connectGithub": "連結 GitHub",
+  "settingsResources.skills.flagged_one": "{{count}} 個標記",
+  "settingsResources.skills.flagged_other": "{{count}} 個標記",
+  "settingsResources.skills.flaggedHint":
+    "新增時被標記。依賴這個技能前，請檢查這些行。",
   "settingsResources.skills.offFor_other": "{{count}} 人中有 {{off}} 人關閉",
   "settingsResources.skills.onFor_other": "{{count}} 人中有 {{on}} 人開啟",
   "settingsResources.skills.ownVersions_other": "{{count}} 人有自己的版本",

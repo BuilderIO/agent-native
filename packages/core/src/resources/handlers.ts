@@ -1581,3 +1581,5 @@ export async function handleImportResourcePack(event: any) {
     return contractErrorResponse(event, err);
   }
 }
+
+export { assertCanEditShared, resolveOwner };

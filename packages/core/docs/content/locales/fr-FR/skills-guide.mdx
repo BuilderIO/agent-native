@@ -141,6 +141,19 @@ Ne créez pas de compétence lorsque :
 - Les conseils existent déjà dans une autre compétence – étendez-les à la place
 - Le guide est unique : placez-le plutôt dans `AGENTS.md` ou dans la mémoire de l'agent
 
+### Ajouter une compétence dans les paramètres {#adding-skills}
+
+**Ajouter une compétence**, sur la page Compétences des paramètres, ouvre un champ unique qui accepte ce que vous avez :
+
+- **Un lien GitHub** vers un dépôt, un dossier ou un `SKILL.md`. Un dépôt qui contient plusieurs compétences les liste, et vous choisissez lesquelles ajouter. Les dépôts privés sont lus via votre connexion GitHub ; sans connexion, le champ propose d'en créer une.
+- **Un ZIP, un dossier ou un fichier :** un fichier `.skill` de Claude, une compétence téléchargée depuis ChatGPT, un dossier de compétence ou un seul `SKILL.md`. Déposez-le sur le champ ou choisissez-le.
+- **Du texte collé :** un `SKILL.md` avec son frontmatter, ou du Markdown avec un titre.
+- **Une description** de ce que la compétence doit faire. L'agent rédige la compétence.
+
+Avant tout ajout, le champ affiche chaque compétence trouvée avec ses fichiers et signale les lignes à lire : caractères cachés, texte demandant à l'agent d'ignorer ses instructions, et scripts qui accèdent à Internet. Les signalements avertissent sans jamais bloquer. Ils restent sur la compétence dans les paramètres, pour que les administrateurs les voient plus tard. Choisissez ensuite **Ajouter pour moi**, ou **Ajouter pour tous** si vous administrez l'organisation.
+
+Chaque compétence garde tous ses fichiers d'origine sous `skills/<name>/`, pour que l'agent puisse lire les fichiers indiqués par son `SKILL.md`. Une importation compte au plus 300 fichiers et 10 Mo.
+
 ## Format de compétence {#skill-format}
 
 Chaque compétence est un fichier Markdown avec le thème principal YAML :

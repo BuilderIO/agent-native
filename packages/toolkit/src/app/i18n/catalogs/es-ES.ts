@@ -3160,10 +3160,6 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.emptyTitle": "Aún no hay habilidades",
   "settingsResources.skills.orgEmpty": "Aún no hay habilidades compartidas",
   "settingsResources.skills.add": "Añadir habilidad",
-  "settingsResources.skills.describe": "Descríbesela al agente",
-  "settingsResources.skills.upload": "Subir un archivo de habilidad",
-  "settingsResources.skills.describePlaceholder":
-    "Una habilidad que revisa pull requests en busca de problemas de seguridad",
   "settingsResources.skills.personalHint": "Solo tú las tienes.",
   "settingsResources.skills.orgHint":
     "Compartidas con todas las personas de {{org}}. Tus interruptores solo te afectan a ti.",
@@ -3211,6 +3207,73 @@ const messages: ToolkitAgentChatTranslation = {
     "No se pudo cambiar cómo empieza {{name}} para los demás.",
   "settingsResources.skills.addForMe": "Añadir para mí",
   "settingsResources.skills.addForEveryone": "Añadir para todos",
+  "settingsResources.skills.import.title": "Añadir una habilidad",
+  "settingsResources.skills.import.intro":
+    "Pega un enlace de GitHub o el texto de una habilidad, di lo que quieres o suelta sus archivos.",
+  "settingsResources.skills.import.boxLabel":
+    "Enlace de GitHub, texto de la habilidad o descripción",
+  "settingsResources.skills.import.boxPlaceholder":
+    "https://github.com/owner/repo, un SKILL.md o lo que debe hacer la habilidad",
+  "settingsResources.skills.import.hintGithub":
+    "Muestra las habilidades de este enlace para que elijas.",
+  "settingsResources.skills.import.hintSkill":
+    "Muestra la habilidad antes de añadirla.",
+  "settingsResources.skills.import.hintDescription":
+    "El agente escribirá una habilidad a partir de esta descripción.",
+  "settingsResources.skills.import.dropHint":
+    "Suelta aquí una carpeta, un ZIP, un archivo .skill de Claude o un SKILL.md",
+  "settingsResources.skills.import.chooseFiles": "Elegir archivos",
+  "settingsResources.skills.import.chooseFolder": "Elegir una carpeta",
+  "settingsResources.skills.import.cancel": "Cancelar",
+  "settingsResources.skills.import.findSkills": "Buscar habilidades",
+  "settingsResources.skills.import.preview": "Vista previa",
+  "settingsResources.skills.import.askAgent": "Que la escriba el agente",
+  "settingsResources.skills.import.yourFiles": "tus archivos",
+  "settingsResources.skills.import.pastedText": "el texto pegado",
+  "settingsResources.skills.import.found_one":
+    "Se encontró {{count}} habilidad en {{source}}.",
+  "settingsResources.skills.import.found_other":
+    "Se encontraron {{count}} habilidades en {{source}}.",
+  "settingsResources.skills.import.noneFound":
+    "No se encontró ninguna habilidad en {{source}}. Una habilidad es una carpeta con un archivo SKILL.md.",
+  "settingsResources.skills.import.listLabel": "Habilidades encontradas",
+  "settingsResources.skills.import.files_one": "{{count}} archivo",
+  "settingsResources.skills.import.files_other": "{{count}} archivos",
+  "settingsResources.skills.import.flagsIntro":
+    "Lee las líneas marcadas antes de añadirla. Pueden ser inofensivas, pero una habilidad puede llevar instrucciones que no escribiste.",
+  "settingsResources.skills.import.flagHidden":
+    "Caracteres ocultos en {{path}}, línea {{line}}",
+  "settingsResources.skills.import.flagOverride":
+    "Texto que pide al agente ignorar sus instrucciones en {{path}}, línea {{line}}",
+  "settingsResources.skills.import.flagNetwork":
+    "Un script que accede a internet: {{path}}, línea {{line}}",
+  "settingsResources.skills.import.skippedBinary_one":
+    "Se omitió {{count}} archivo que no es texto.",
+  "settingsResources.skills.import.skippedBinary_other":
+    "Se omitieron {{count}} archivos que no son texto.",
+  "settingsResources.skills.import.skippedOutside_one":
+    "Se omitió {{count}} archivo fuera de cualquier habilidad.",
+  "settingsResources.skills.import.skippedOutside_other":
+    "Se omitieron {{count}} archivos fuera de cualquier habilidad.",
+  "settingsResources.skills.import.back": "Atrás",
+  "settingsResources.skills.import.added": "Se añadió {{name}}",
+  "settingsResources.skills.import.addedMany_one":
+    "Se añadió {{count}} habilidad",
+  "settingsResources.skills.import.addedMany_other":
+    "Se añadieron {{count}} habilidades",
+  "settingsResources.skills.import.empty": "No se encontraron archivos ahí.",
+  "settingsResources.skills.import.oneZip":
+    "Añade un solo archivo ZIP o .skill cada vez.",
+  "settingsResources.skills.import.readFailed": "No se pudo leer {{name}}.",
+  "settingsResources.skills.import.tooManyFiles":
+    "Son {{files}} archivos, más del límite de 300.",
+  "settingsResources.skills.import.tooLarge":
+    "Estos archivos suman {{size}}, más del límite de 10 MB.",
+  "settingsResources.skills.import.connectGithub": "Conectar GitHub",
+  "settingsResources.skills.flagged_one": "{{count}} aviso",
+  "settingsResources.skills.flagged_other": "{{count}} avisos",
+  "settingsResources.skills.flaggedHint":
+    "Marcada al añadirla. Revisa estas líneas antes de confiar en ella.",
   "settingsResources.skills.offFor_one":
     "Desactivada para {{off}} de {{count}} persona",
   "settingsResources.skills.offFor_many":

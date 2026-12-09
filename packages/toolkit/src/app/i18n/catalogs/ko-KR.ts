@@ -2939,10 +2939,6 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.emptyTitle": "아직 스킬이 없습니다",
   "settingsResources.skills.orgEmpty": "아직 공유된 스킬이 없습니다",
   "settingsResources.skills.add": "스킬 추가",
-  "settingsResources.skills.describe": "에이전트에게 설명하기",
-  "settingsResources.skills.upload": "스킬 파일 업로드",
-  "settingsResources.skills.describePlaceholder":
-    "풀 리퀘스트의 보안 문제를 검토하는 스킬",
   "settingsResources.skills.personalHint": "나만 가진 스킬입니다.",
   "settingsResources.skills.orgHint":
     "{{org}}의 모든 사람과 공유됩니다. 스위치는 나에게만 적용됩니다.",
@@ -2990,6 +2986,74 @@ const messages: ToolkitAgentChatTranslation = {
     "{{name}}이(가) 사람들에게 시작되는 방식을 변경하지 못했습니다.",
   "settingsResources.skills.addForMe": "나에게 추가",
   "settingsResources.skills.addForEveryone": "모두에게 추가",
+  "settingsResources.skills.import.title": "스킬 추가",
+  "settingsResources.skills.import.intro":
+    "GitHub 링크나 스킬 텍스트를 붙여 넣거나, 원하는 내용을 적거나, 파일을 끌어다 놓으세요.",
+  "settingsResources.skills.import.boxLabel":
+    "GitHub 링크, 스킬 텍스트 또는 설명",
+  "settingsResources.skills.import.boxPlaceholder":
+    "https://github.com/owner/repo, SKILL.md 또는 스킬이 할 일",
+  "settingsResources.skills.import.hintGithub":
+    "이 링크에 있는 스킬을 나열해 고를 수 있게 합니다.",
+  "settingsResources.skills.import.hintSkill":
+    "추가하기 전에 스킬을 보여 줍니다.",
+  "settingsResources.skills.import.hintDescription":
+    "에이전트가 이 설명으로 스킬을 작성합니다.",
+  "settingsResources.skills.import.dropHint":
+    "폴더, ZIP, Claude .skill 파일 또는 SKILL.md를 여기에 끌어다 놓으세요",
+  "settingsResources.skills.import.chooseFiles": "파일 선택",
+  "settingsResources.skills.import.chooseFolder": "폴더 선택",
+  "settingsResources.skills.import.cancel": "취소",
+  "settingsResources.skills.import.findSkills": "스킬 찾기",
+  "settingsResources.skills.import.preview": "미리 보기",
+  "settingsResources.skills.import.askAgent": "에이전트에게 작성 맡기기",
+  "settingsResources.skills.import.yourFiles": "선택한 파일",
+  "settingsResources.skills.import.pastedText": "붙여 넣은 텍스트",
+  "settingsResources.skills.import.found_one":
+    "{{source}}에서 스킬 {{count}}개를 찾았습니다.",
+  "settingsResources.skills.import.found_other":
+    "{{source}}에서 스킬 {{count}}개를 찾았습니다.",
+  "settingsResources.skills.import.noneFound":
+    "{{source}}에서 스킬을 찾지 못했습니다. 스킬은 SKILL.md 파일이 들어 있는 폴더입니다.",
+  "settingsResources.skills.import.listLabel": "찾은 스킬",
+  "settingsResources.skills.import.files_one": "파일 {{count}}개",
+  "settingsResources.skills.import.files_other": "파일 {{count}}개",
+  "settingsResources.skills.import.flagsIntro":
+    "추가하기 전에 표시된 줄을 읽어 보세요. 문제가 없을 수도 있지만, 스킬에는 직접 쓰지 않은 지시가 들어 있을 수 있습니다.",
+  "settingsResources.skills.import.flagHidden":
+    "{{path}} {{line}}번째 줄에 숨겨진 문자가 있습니다",
+  "settingsResources.skills.import.flagOverride":
+    "{{path}} {{line}}번째 줄에 에이전트에게 지시를 무시하라는 문구가 있습니다",
+  "settingsResources.skills.import.flagNetwork":
+    "인터넷에 접속하는 스크립트: {{path}}, {{line}}번째 줄",
+  "settingsResources.skills.import.skippedBinary_one":
+    "텍스트가 아닌 파일 {{count}}개를 건너뛰었습니다.",
+  "settingsResources.skills.import.skippedBinary_other":
+    "텍스트가 아닌 파일 {{count}}개를 건너뛰었습니다.",
+  "settingsResources.skills.import.skippedOutside_one":
+    "어떤 스킬에도 속하지 않은 파일 {{count}}개를 건너뛰었습니다.",
+  "settingsResources.skills.import.skippedOutside_other":
+    "어떤 스킬에도 속하지 않은 파일 {{count}}개를 건너뛰었습니다.",
+  "settingsResources.skills.import.back": "뒤로",
+  "settingsResources.skills.import.added": "{{name}}을(를) 추가했습니다",
+  "settingsResources.skills.import.addedMany_one":
+    "스킬 {{count}}개를 추가했습니다",
+  "settingsResources.skills.import.addedMany_other":
+    "스킬 {{count}}개를 추가했습니다",
+  "settingsResources.skills.import.empty": "파일을 찾지 못했습니다.",
+  "settingsResources.skills.import.oneZip":
+    "ZIP 또는 .skill 파일은 한 번에 하나씩 추가하세요.",
+  "settingsResources.skills.import.readFailed":
+    "{{name}}을(를) 읽지 못했습니다.",
+  "settingsResources.skills.import.tooManyFiles":
+    "파일이 {{files}}개로, 최대 300개를 넘습니다.",
+  "settingsResources.skills.import.tooLarge":
+    "파일 크기 합계가 {{size}}로, 최대 10MB를 넘습니다.",
+  "settingsResources.skills.import.connectGithub": "GitHub 연결",
+  "settingsResources.skills.flagged_one": "경고 {{count}}개",
+  "settingsResources.skills.flagged_other": "경고 {{count}}개",
+  "settingsResources.skills.flaggedHint":
+    "추가할 때 경고가 표시되었습니다. 이 스킬을 쓰기 전에 이 줄들을 확인하세요.",
   "settingsResources.skills.offFor_other": "{{count}}명 중 {{off}}명이 끔",
   "settingsResources.skills.onFor_other": "{{count}}명 중 {{on}}명이 켬",
   "settingsResources.skills.ownVersions_other":

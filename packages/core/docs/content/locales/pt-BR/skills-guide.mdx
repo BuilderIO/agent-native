@@ -141,6 +141,19 @@ Não crie uma habilidade quando:
 - A orientação já existe em outra habilidade. Em vez disso, estenda-a
 - A orientação é única: coloque-a em `AGENTS.md` ou na memória do agente
 
+### Adicionar uma habilidade nas Configurações {#adding-skills}
+
+**Adicionar habilidade**, na página Habilidades das Configurações, abre uma única caixa que aceita o que você tiver:
+
+- **Um link do GitHub** para um repositório, uma pasta ou um `SKILL.md`. Um repositório com várias habilidades lista todas, e você escolhe quais adicionar. Repositórios privados são lidos pela sua conexão com o GitHub; sem ela, a caixa oferece conectar.
+- **Um ZIP, uma pasta ou um arquivo:** um arquivo `.skill` do Claude, uma habilidade baixada do ChatGPT, uma pasta de habilidade ou um único `SKILL.md`. Solte na caixa ou escolha.
+- **Texto colado:** um `SKILL.md` com o frontmatter, ou Markdown com um título.
+- **Uma descrição** do que a habilidade deve fazer. O agente escreve a habilidade.
+
+Antes de adicionar qualquer coisa, a caixa mostra cada habilidade encontrada com os arquivos dela e sinaliza linhas que vale ler: caracteres ocultos, texto mandando o agente ignorar suas instruções e scripts que acessam a internet. Os alertas avisam e nunca bloqueiam. Eles ficam na habilidade nas Configurações, para os administradores verem depois. Depois escolha **Adicionar para mim** ou, se você administra a organização, **Adicionar para todos**.
+
+Cada habilidade mantém todos os arquivos que trouxe em `skills/<name>/`, então o agente consegue ler os arquivos que o `SKILL.md` indica. Uma importação aceita no máximo 300 arquivos e 10 MB.
+
 ## Formato da habilidade {#skill-format}
 
 Cada habilidade é um arquivo Markdown com frontmatter YAML:

@@ -3138,10 +3138,6 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.emptyTitle": "Noch keine Skills",
   "settingsResources.skills.orgEmpty": "Noch keine geteilten Skills",
   "settingsResources.skills.add": "Skill hinzufügen",
-  "settingsResources.skills.describe": "Dem Agenten beschreiben",
-  "settingsResources.skills.upload": "Skill-Datei hochladen",
-  "settingsResources.skills.describePlaceholder":
-    "Ein Skill, der Pull Requests auf Sicherheitsprobleme prüft",
   "settingsResources.skills.personalHint": "Nur du hast diese.",
   "settingsResources.skills.orgHint":
     "Mit allen bei {{org}} geteilt. Deine Schalter gelten nur für dich.",
@@ -3190,6 +3186,75 @@ const messages: ToolkitAgentChatTranslation = {
     "Konnte nicht ändern, wie {{name}} für andere startet.",
   "settingsResources.skills.addForMe": "Für mich hinzufügen",
   "settingsResources.skills.addForEveryone": "Für alle hinzufügen",
+  "settingsResources.skills.import.title": "Skill hinzufügen",
+  "settingsResources.skills.import.intro":
+    "Füge einen GitHub-Link oder den Text eines Skills ein, beschreibe, was du brauchst, oder lege seine Dateien hier ab.",
+  "settingsResources.skills.import.boxLabel":
+    "GitHub-Link, Skill-Text oder Beschreibung",
+  "settingsResources.skills.import.boxPlaceholder":
+    "https://github.com/owner/repo, eine SKILL.md oder was der Skill tun soll",
+  "settingsResources.skills.import.hintGithub":
+    "Listet die Skills unter diesem Link zur Auswahl auf.",
+  "settingsResources.skills.import.hintSkill":
+    "Zeigt den Skill, bevor er hinzugefügt wird.",
+  "settingsResources.skills.import.hintDescription":
+    "Der Agent schreibt aus dieser Beschreibung einen Skill.",
+  "settingsResources.skills.import.dropHint":
+    "Ordner, ZIP, Claude-.skill-Datei oder SKILL.md hier ablegen",
+  "settingsResources.skills.import.chooseFiles": "Dateien auswählen",
+  "settingsResources.skills.import.chooseFolder": "Ordner auswählen",
+  "settingsResources.skills.import.cancel": "Abbrechen",
+  "settingsResources.skills.import.findSkills": "Skills finden",
+  "settingsResources.skills.import.preview": "Vorschau",
+  "settingsResources.skills.import.askAgent": "Vom Agenten schreiben lassen",
+  "settingsResources.skills.import.yourFiles": "deinen Dateien",
+  "settingsResources.skills.import.pastedText": "dem eingefügten Text",
+  "settingsResources.skills.import.found_one":
+    "{{count}} Skill in {{source}} gefunden.",
+  "settingsResources.skills.import.found_other":
+    "{{count}} Skills in {{source}} gefunden.",
+  "settingsResources.skills.import.noneFound":
+    "Kein Skill in {{source}} gefunden. Ein Skill ist ein Ordner mit einer SKILL.md-Datei.",
+  "settingsResources.skills.import.listLabel": "Gefundene Skills",
+  "settingsResources.skills.import.files_one": "{{count}} Datei",
+  "settingsResources.skills.import.files_other": "{{count}} Dateien",
+  "settingsResources.skills.import.flagsIntro":
+    "Lies die markierten Zeilen, bevor du hinzufügst. Sie können harmlos sein, aber ein Skill kann Anweisungen enthalten, die du nicht geschrieben hast.",
+  "settingsResources.skills.import.flagHidden":
+    "Versteckte Zeichen in {{path}}, Zeile {{line}}",
+  "settingsResources.skills.import.flagOverride":
+    "Text, der den Agenten anweist, seine Anweisungen zu ignorieren, in {{path}}, Zeile {{line}}",
+  "settingsResources.skills.import.flagNetwork":
+    "Ein Skript, das auf das Internet zugreift: {{path}}, Zeile {{line}}",
+  "settingsResources.skills.import.skippedBinary_one":
+    "{{count}} Datei übersprungen, die kein Text ist.",
+  "settingsResources.skills.import.skippedBinary_other":
+    "{{count}} Dateien übersprungen, die kein Text sind.",
+  "settingsResources.skills.import.skippedOutside_one":
+    "{{count}} Datei außerhalb eines Skills übersprungen.",
+  "settingsResources.skills.import.skippedOutside_other":
+    "{{count}} Dateien außerhalb eines Skills übersprungen.",
+  "settingsResources.skills.import.back": "Zurück",
+  "settingsResources.skills.import.added": "{{name}} hinzugefügt",
+  "settingsResources.skills.import.addedMany_one":
+    "{{count}} Skill hinzugefügt",
+  "settingsResources.skills.import.addedMany_other":
+    "{{count}} Skills hinzugefügt",
+  "settingsResources.skills.import.empty":
+    "Dort wurden keine Dateien gefunden.",
+  "settingsResources.skills.import.oneZip":
+    "Füge jeweils nur eine ZIP- oder .skill-Datei hinzu.",
+  "settingsResources.skills.import.readFailed":
+    "{{name}} konnte nicht gelesen werden.",
+  "settingsResources.skills.import.tooManyFiles":
+    "Das sind {{files}} Dateien, mehr als das Limit von 300.",
+  "settingsResources.skills.import.tooLarge":
+    "Diese Dateien sind zusammen {{size}} groß, mehr als das Limit von 10 MB.",
+  "settingsResources.skills.import.connectGithub": "GitHub verbinden",
+  "settingsResources.skills.flagged_one": "{{count}} Hinweis",
+  "settingsResources.skills.flagged_other": "{{count}} Hinweise",
+  "settingsResources.skills.flaggedHint":
+    "Beim Hinzufügen markiert. Prüfe diese Zeilen, bevor du dich auf den Skill verlässt.",
   "settingsResources.skills.offFor_one": "Aus für {{off}} von {{count}} Person",
   "settingsResources.skills.offFor_other":
     "Aus für {{off}} von {{count}} Personen",

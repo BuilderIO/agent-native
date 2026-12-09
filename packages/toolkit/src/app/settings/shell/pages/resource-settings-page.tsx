@@ -31,7 +31,6 @@ import {
   IconAlertCircle,
   IconApps,
   IconFilePlus,
-  IconMessage,
   IconPlus,
   IconUpload,
 } from "@tabler/icons-react";
@@ -45,16 +44,13 @@ import {
   type ComponentProps,
 } from "react";
 
-import { uploadedSkillSlug } from "../../../../skill-upload.js";
-import { PromptComposer } from "../../../chat/index.js";
+import { AddSkillDialog } from "../../../resources/AddSkillDialog.js";
 import type { ResourceSettingsGroupConfig } from "../../../resources/index.js";
 import {
   canEditOrganizationResources,
   normalizeResourceFileName,
-  requestSkillFromAgent,
   ResourcesPanel,
 } from "../../../resources/index.js";
-import { toast } from "../../../shared/toast.js";
 
 /** Filled by the panel with a function that opens a resource in its editor. */
 export type OpenResourceRef = { current: ((id: string) => void) | null };
@@ -208,7 +204,7 @@ export function useSeedResource(onCreated: (resource: ResourceMeta) => void) {
   return { seed, isPending: create.isPending };
 }
 
-/** Skills "Add skill": describe it to the agent, or upload a SKILL.md. */
+/** Skills "Add skill": opens the one Add box for links, files and text. */
 export function AddSkillMenu({
   scope,
   placement,
@@ -220,100 +216,28 @@ export function AddSkillMenu({
   placement: AddActionPlacement;
   /** Defaults to "Add skill". */
   label?: string | undefined;
-  onCreated: (resource: ResourceMeta) => void;
+  onCreated: (resource: Pick<ResourceMeta, "id">) => void;
   onDescribe?: ((message: AgentChatMessage) => Promise<void>) | undefined;
 }) {
   const t = useT();
-  const [describing, setDescribing] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const create = useCreateResource();
-
-  const uploadSkill = async (file: File) => {
-    let content: string;
-    try {
-      content = await file.text();
-    } catch {
-      toast.error(
-        t("agentChat.settingsResources.uploadFailed", { name: file.name }),
-      );
-      return;
-    }
-    const slug = uploadedSkillSlug(file.name, content);
-    create.mutate(
-      {
-        path: `skills/${slug}/SKILL.md`,
-        content,
-        mimeType: "text/markdown",
-        shared: scope === "shared",
-        uniqueSkillPath: true,
-      },
-      {
-        onSuccess: onCreated,
-        onError: (error) => {
-          reportWriteFailure(error, {
-            label: t("agentChat.settingsResources.uploadFailed", {
-              name: file.name,
-            }),
-          });
-        },
-      },
-    );
-  };
+  const [open, setOpen] = useState(false);
+  const { canEditOrg, hasOrg } = useOrganizationResourceAccess();
 
   return (
     <>
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept=".md,text/markdown"
-        className="hidden"
-        onChange={(event) => {
-          const file = event.target.files?.[0];
-          event.target.value = "";
-          if (file) void uploadSkill(file);
-        }}
+      <AddButton
+        label={label ?? t("agentChat.settingsResources.skills.add")}
+        placement={placement}
+        onClick={() => setOpen(true)}
       />
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <AddButton
-            label={label ?? t("agentChat.settingsResources.skills.add")}
-            placement={placement}
-            pending={create.isPending}
-            disabled={create.isPending}
-          />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem onSelect={() => setDescribing(true)}>
-            <IconMessage className="size-4" />
-            {t("agentChat.settingsResources.skills.describe")}
-          </DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => fileInputRef.current?.click()}>
-            <IconUpload className="size-4" />
-            {t("agentChat.settingsResources.skills.upload")}
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-      <Dialog open={describing} onOpenChange={setDescribing}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>
-              {t("agentChat.settingsResources.skills.describe")}
-            </DialogTitle>
-          </DialogHeader>
-          <PromptComposer
-            autoFocus
-            requireAgentEngine
-            placeholder={t(
-              "agentChat.settingsResources.skills.describePlaceholder",
-            )}
-            draftScope="settings:create-skill"
-            onSubmit={async (text) => {
-              await requestSkillFromAgent(text, scope, onDescribe);
-              setDescribing(false);
-            }}
-          />
-        </DialogContent>
-      </Dialog>
+      <AddSkillDialog
+        open={open}
+        onOpenChange={setOpen}
+        scope={scope}
+        canAddForEveryone={canEditOrg && hasOrg}
+        onAdded={onCreated}
+        onDescribe={onDescribe}
+      />
     </>
   );
 }

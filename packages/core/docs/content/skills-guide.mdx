@@ -165,6 +165,19 @@ Don't create a skill when:
 - The guidance already exists in another skill — extend it instead
 - The guidance is a one-off — put it in `AGENTS.md` or agent memory instead
 
+### Adding a skill in Settings {#adding-skills}
+
+**Add skill** on the Skills page in Settings opens one box that takes whatever you have:
+
+- **A GitHub link** to a repository, a folder or a `SKILL.md`. A repository with several skills lists them, and you pick which to add. Private repositories are read through your GitHub connection; without one, the box offers to connect.
+- **A ZIP, a folder or a file:** a Claude `.skill` file, a ChatGPT skill download, a skill folder or one `SKILL.md`. Drop it on the box or choose it.
+- **Pasted text:** a `SKILL.md` with its frontmatter, or Markdown with a heading.
+- **A description** of what the skill should do. The agent writes the skill.
+
+Before anything is added, the box shows each skill it found with its files, and flags lines worth reading: hidden characters, text telling the agent to ignore its instructions, and scripts that reach the internet. Flags warn and never block. They stay on the skill in Settings, so admins can see them later. Then choose **Add for me**, or **Add for everyone** if you're an organization admin.
+
+Each skill keeps every file it came with under `skills/<name>/`, so the agent can read the files its `SKILL.md` points to. One import takes at most 300 files and 10 MB.
+
 ## Skill format {#skill-format}
 
 Each skill is a Markdown file with YAML frontmatter:

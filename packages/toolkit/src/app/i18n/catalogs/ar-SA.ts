@@ -3113,10 +3113,6 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.emptyTitle": "لا توجد مهارات بعد",
   "settingsResources.skills.orgEmpty": "لا توجد مهارات مشتركة بعد",
   "settingsResources.skills.add": "إضافة مهارة",
-  "settingsResources.skills.describe": "صِفها للوكيل",
-  "settingsResources.skills.upload": "رفع ملف مهارة",
-  "settingsResources.skills.describePlaceholder":
-    "مهارة تراجع طلبات الدمج بحثًا عن مشكلات أمنية",
   "settingsResources.skills.personalHint": "أنت فقط من يملك هذه.",
   "settingsResources.skills.orgHint":
     "مشتركة مع الجميع في {{org}}. مفاتيحك تخصك وحدك.",
@@ -3159,6 +3155,71 @@ const messages: ToolkitAgentChatTranslation = {
     "تعذّر تغيير كيفية بدء {{name}} للآخرين.",
   "settingsResources.skills.addForMe": "إضافة لي",
   "settingsResources.skills.addForEveryone": "إضافة للجميع",
+  "settingsResources.skills.import.title": "إضافة مهارة",
+  "settingsResources.skills.import.intro":
+    "الصق رابط GitHub أو نص مهارة، أو صف ما تريد، أو أفلت ملفاتها هنا.",
+  "settingsResources.skills.import.boxLabel":
+    "رابط GitHub أو نص المهارة أو وصفها",
+  "settingsResources.skills.import.boxPlaceholder":
+    "https://github.com/owner/repo أو ملف SKILL.md أو ما يجب أن تفعله المهارة",
+  "settingsResources.skills.import.hintGithub":
+    "يعرض المهارات الموجودة في هذا الرابط لتختار منها.",
+  "settingsResources.skills.import.hintSkill": "يعرض المهارة قبل إضافتها.",
+  "settingsResources.skills.import.hintDescription":
+    "سيكتب الوكيل مهارة من هذا الوصف.",
+  "settingsResources.skills.import.dropHint":
+    "أفلت هنا مجلدًا أو ملف ZIP أو ملف .skill من Claude أو SKILL.md",
+  "settingsResources.skills.import.chooseFiles": "اختيار ملفات",
+  "settingsResources.skills.import.chooseFolder": "اختيار مجلد",
+  "settingsResources.skills.import.cancel": "إلغاء",
+  "settingsResources.skills.import.findSkills": "البحث عن المهارات",
+  "settingsResources.skills.import.preview": "معاينة",
+  "settingsResources.skills.import.askAgent": "اطلب من الوكيل كتابتها",
+  "settingsResources.skills.import.yourFiles": "ملفاتك",
+  "settingsResources.skills.import.pastedText": "النص الملصق",
+  "settingsResources.skills.import.found_one":
+    "عُثر على {{count}} مهارة في {{source}}.",
+  "settingsResources.skills.import.found_other":
+    "عُثر على {{count}} مهارات في {{source}}.",
+  "settingsResources.skills.import.noneFound":
+    "لم يُعثر على أي مهارة في {{source}}. المهارة مجلد يحتوي على ملف SKILL.md.",
+  "settingsResources.skills.import.listLabel": "المهارات التي عُثر عليها",
+  "settingsResources.skills.import.files_one": "{{count}} ملف",
+  "settingsResources.skills.import.files_other": "{{count}} ملفات",
+  "settingsResources.skills.import.flagsIntro":
+    "اقرأ الأسطر المعلَّمة قبل الإضافة. قد تكون غير ضارة، لكن المهارة قد تحمل تعليمات لم تكتبها أنت.",
+  "settingsResources.skills.import.flagHidden":
+    "أحرف مخفية في {{path}}، السطر {{line}}",
+  "settingsResources.skills.import.flagOverride":
+    "نص يطلب من الوكيل تجاهل تعليماته في {{path}}، السطر {{line}}",
+  "settingsResources.skills.import.flagNetwork":
+    "نص برمجي يتصل بالإنترنت: {{path}}، السطر {{line}}",
+  "settingsResources.skills.import.skippedBinary_one":
+    "تم تخطي {{count}} ملف ليس نصًا.",
+  "settingsResources.skills.import.skippedBinary_other":
+    "تم تخطي {{count}} ملفات ليست نصًا.",
+  "settingsResources.skills.import.skippedOutside_one":
+    "تم تخطي {{count}} ملف خارج أي مهارة.",
+  "settingsResources.skills.import.skippedOutside_other":
+    "تم تخطي {{count}} ملفات خارج أي مهارة.",
+  "settingsResources.skills.import.back": "رجوع",
+  "settingsResources.skills.import.added": "تمت إضافة {{name}}",
+  "settingsResources.skills.import.addedMany_one": "تمت إضافة {{count}} مهارة",
+  "settingsResources.skills.import.addedMany_other":
+    "تمت إضافة {{count}} مهارات",
+  "settingsResources.skills.import.empty": "لم يُعثر على ملفات هناك.",
+  "settingsResources.skills.import.oneZip":
+    "أضف ملف ZIP أو .skill واحدًا في كل مرة.",
+  "settingsResources.skills.import.readFailed": "تعذّرت قراءة {{name}}.",
+  "settingsResources.skills.import.tooManyFiles":
+    "هذه {{files}} ملفات، وهذا يتجاوز حد 300 ملف.",
+  "settingsResources.skills.import.tooLarge":
+    "يبلغ حجم هذه الملفات {{size}}، وهذا يتجاوز حد 10 ميغابايت.",
+  "settingsResources.skills.import.connectGithub": "ربط GitHub",
+  "settingsResources.skills.flagged_one": "{{count}} تنبيه",
+  "settingsResources.skills.flagged_other": "{{count}} تنبيهات",
+  "settingsResources.skills.flaggedHint":
+    "عُلِّمت عند إضافتها. راجع هذه الأسطر قبل الاعتماد عليها.",
   "settingsResources.skills.offFor_zero": "متوقفة لدى {{off}} من {{count}} شخص",
   "settingsResources.skills.offFor_one": "متوقفة لدى {{off}} من {{count}} شخص",
   "settingsResources.skills.offFor_two":

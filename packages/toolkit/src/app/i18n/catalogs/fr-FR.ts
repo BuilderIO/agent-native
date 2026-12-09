@@ -3191,10 +3191,6 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.orgEmpty":
     "Aucune compétence partagée pour l'instant",
   "settingsResources.skills.add": "Ajouter une compétence",
-  "settingsResources.skills.describe": "La décrire à l'agent",
-  "settingsResources.skills.upload": "Importer un fichier de compétence",
-  "settingsResources.skills.describePlaceholder":
-    "Une compétence qui vérifie les pull requests à la recherche de failles de sécurité",
   "settingsResources.skills.personalHint": "Vous seul les avez.",
   "settingsResources.skills.orgHint":
     "Partagées avec tout le monde chez {{org}}. Vos interrupteurs ne concernent que vous.",
@@ -3244,6 +3240,74 @@ const messages: ToolkitAgentChatTranslation = {
     "Impossible de changer comment {{name}} démarre pour les autres.",
   "settingsResources.skills.addForMe": "Ajouter pour moi",
   "settingsResources.skills.addForEveryone": "Ajouter pour tous",
+  "settingsResources.skills.import.title": "Ajouter une compétence",
+  "settingsResources.skills.import.intro":
+    "Collez un lien GitHub ou le texte d'une compétence, dites ce que vous voulez, ou déposez ses fichiers.",
+  "settingsResources.skills.import.boxLabel":
+    "Lien GitHub, texte de la compétence ou description",
+  "settingsResources.skills.import.boxPlaceholder":
+    "https://github.com/owner/repo, un SKILL.md, ou ce que la compétence doit faire",
+  "settingsResources.skills.import.hintGithub":
+    "Liste les compétences de ce lien pour que vous choisissiez.",
+  "settingsResources.skills.import.hintSkill":
+    "Affiche la compétence avant de l'ajouter.",
+  "settingsResources.skills.import.hintDescription":
+    "L'agent rédigera une compétence à partir de cette description.",
+  "settingsResources.skills.import.dropHint":
+    "Déposez ici un dossier, un ZIP, un fichier .skill de Claude ou un SKILL.md",
+  "settingsResources.skills.import.chooseFiles": "Choisir des fichiers",
+  "settingsResources.skills.import.chooseFolder": "Choisir un dossier",
+  "settingsResources.skills.import.cancel": "Annuler",
+  "settingsResources.skills.import.findSkills": "Trouver les compétences",
+  "settingsResources.skills.import.preview": "Aperçu",
+  "settingsResources.skills.import.askAgent": "La faire rédiger par l'agent",
+  "settingsResources.skills.import.yourFiles": "vos fichiers",
+  "settingsResources.skills.import.pastedText": "le texte collé",
+  "settingsResources.skills.import.found_one":
+    "{{count}} compétence trouvée dans {{source}}.",
+  "settingsResources.skills.import.found_other":
+    "{{count}} compétences trouvées dans {{source}}.",
+  "settingsResources.skills.import.noneFound":
+    "Aucune compétence trouvée dans {{source}}. Une compétence est un dossier qui contient un fichier SKILL.md.",
+  "settingsResources.skills.import.listLabel": "Compétences trouvées",
+  "settingsResources.skills.import.files_one": "{{count}} fichier",
+  "settingsResources.skills.import.files_other": "{{count}} fichiers",
+  "settingsResources.skills.import.flagsIntro":
+    "Lisez les lignes signalées avant d'ajouter. Elles peuvent être sans danger, mais une compétence peut contenir des instructions que vous n'avez pas écrites.",
+  "settingsResources.skills.import.flagHidden":
+    "Caractères cachés dans {{path}}, ligne {{line}}",
+  "settingsResources.skills.import.flagOverride":
+    "Texte demandant à l'agent d'ignorer ses instructions dans {{path}}, ligne {{line}}",
+  "settingsResources.skills.import.flagNetwork":
+    "Un script qui accède à Internet : {{path}}, ligne {{line}}",
+  "settingsResources.skills.import.skippedBinary_one":
+    "{{count}} fichier ignoré, car ce n'est pas du texte.",
+  "settingsResources.skills.import.skippedBinary_other":
+    "{{count}} fichiers ignorés, car ce n'est pas du texte.",
+  "settingsResources.skills.import.skippedOutside_one":
+    "{{count}} fichier ignoré, hors de toute compétence.",
+  "settingsResources.skills.import.skippedOutside_other":
+    "{{count}} fichiers ignorés, hors de toute compétence.",
+  "settingsResources.skills.import.back": "Retour",
+  "settingsResources.skills.import.added": "{{name}} ajoutée",
+  "settingsResources.skills.import.addedMany_one":
+    "{{count}} compétence ajoutée",
+  "settingsResources.skills.import.addedMany_other":
+    "{{count}} compétences ajoutées",
+  "settingsResources.skills.import.empty":
+    "Aucun fichier trouvé à cet endroit.",
+  "settingsResources.skills.import.oneZip":
+    "Ajoutez un seul fichier ZIP ou .skill à la fois.",
+  "settingsResources.skills.import.readFailed": "Impossible de lire {{name}}.",
+  "settingsResources.skills.import.tooManyFiles":
+    "Cela fait {{files}} fichiers, au-delà de la limite de 300.",
+  "settingsResources.skills.import.tooLarge":
+    "Ces fichiers totalisent {{size}}, au-delà de la limite de 10 Mo.",
+  "settingsResources.skills.import.connectGithub": "Connecter GitHub",
+  "settingsResources.skills.flagged_one": "{{count}} signalement",
+  "settingsResources.skills.flagged_other": "{{count}} signalements",
+  "settingsResources.skills.flaggedHint":
+    "Signalé lors de l'ajout. Vérifiez ces lignes avant de vous y fier.",
   "settingsResources.skills.offFor_one":
     "Désactivée pour {{off}} sur {{count}} personne",
   "settingsResources.skills.offFor_many":
