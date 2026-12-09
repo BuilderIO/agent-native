@@ -915,9 +915,10 @@ function writeEnable(
     arrangement.direction === "horizontal" ? "row" : "column";
   frame.gap = `${arrangement.gap}px`;
   if (width !== null && height !== null) {
-    // Room left over past the last child on an axis the frame does not hug
-    // is free space, not padding: writing it would shrink the content box to
-    // the children and leave nothing for alignment to move within.
+    // Room left over past the last child is free space unless it balances the
+    // leading side (a frame that wraps its content): writing it as padding
+    // would shrink the content box to the children and leave nothing for
+    // alignment to move within.
     const { top, left } = arrangement.padding;
     const right = arrangement.hugs.horizontal ? arrangement.padding.right : 0;
     const bottom = arrangement.hugs.vertical ? arrangement.padding.bottom : 0;

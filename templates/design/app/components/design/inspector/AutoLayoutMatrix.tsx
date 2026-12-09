@@ -1012,10 +1012,14 @@ function GapField({
 export function pairedSpacingText(
   first: number,
   second: number,
-  authored: string | undefined,
+  firstAuthored: string | undefined,
+  secondAuthored: string | undefined,
 ): string | undefined {
-  if (first === second) return authored;
-  return `${first}, ${second}`;
+  const show = (value: number, authored: string | undefined) =>
+    authored ?? String(Math.round(value * 10) / 10);
+  const a = show(first, firstAuthored);
+  const b = show(second, secondAuthored);
+  return a === b ? firstAuthored : `${a}, ${b}`;
 }
 
 interface FourSideSpacingPropertiesProps {
@@ -1071,11 +1075,13 @@ function FourSideSpacingProperties({
     value.left,
     value.right,
     textValues?.left,
+    textValues?.right,
   );
   const verticalText = pairedSpacingText(
     value.top,
     value.bottom,
     textValues?.top,
+    textValues?.bottom,
   );
 
   const update = (

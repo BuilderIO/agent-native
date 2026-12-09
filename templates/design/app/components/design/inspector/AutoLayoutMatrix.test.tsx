@@ -164,9 +164,13 @@ describe("AutoLayoutMatrix", () => {
   });
 
   it("pairs only differing values and keeps an authored keyword for equal ones", () => {
-    expect(pairedSpacingText(0, 122, undefined)).toBe("0, 122");
-    expect(pairedSpacingText(4, 4, undefined)).toBeUndefined();
-    expect(pairedSpacingText(0, 0, "auto")).toBe("auto");
+    expect(pairedSpacingText(0, 122, undefined, undefined)).toBe("0, 122");
+    expect(pairedSpacingText(4, 4, undefined, undefined)).toBeUndefined();
+    expect(pairedSpacingText(0, 0, "auto", "auto")).toBe("auto");
+    expect(pairedSpacingText(-4, 8.25, undefined, undefined)).toBe("-4, 8.3");
+    // An authored keyword on one side must stay visible beside a number.
+    expect(pairedSpacingText(0, 10, "auto", undefined)).toBe("auto, 10");
+    expect(pairedSpacingText(0, 0, "auto", undefined)).toBe("auto, 0");
   });
 
   it("does not tint the padding link button with the accent colour", () => {

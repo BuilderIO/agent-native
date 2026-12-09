@@ -1035,35 +1035,80 @@ describe("inferFlowArrangement", () => {
 });
 
 describe("enable-auto-layout padding", () => {
+  const enable = (
+    node: Partial<LayoutNodeInput>,
+    children: LayoutNodeInput[],
+  ) =>
+    ok(
+      writeLayoutChange(model(node, read(children)), {
+        kind: "enable-auto-layout",
+      }),
+    ).frame;
+  const block = (width: number, height: number) => ({
+    styles: { display: "block" },
+    declaredSize: { width: `${width}px`, height: `${height}px` },
+    resolvedSize: { horizontal: width, vertical: height },
+  });
+
   it("does not turn a fixed frame's leftover room into trailing padding", () => {
-    const write = ok(
-      writeLayoutChange(
-        model(
-          {
-            styles: { display: "block" },
-            resolvedSize: { horizontal: 578, vertical: 384 },
-          },
-          read([child("text", { x: 0, y: 0, width: 69, height: 24 })]),
-        ),
-        { kind: "enable-auto-layout" },
-      ),
-    );
-    expect(write.frame.padding).toBeUndefined();
+    const frame = enable(block(578, 384), [
+      child("text", { x: 0, y: 0, width: 69, height: 24 }),
+    ]);
+    expect(frame.padding).toBeUndefined();
   });
 
   it("keeps the leading offset of a child that sits inside a fixed frame", () => {
-    const write = ok(
-      writeLayoutChange(
-        model(
-          {
-            styles: { display: "block" },
-            resolvedSize: { horizontal: 578, vertical: 384 },
-          },
-          read([child("text", { x: 20, y: 30, width: 69, height: 24 })]),
-        ),
-        { kind: "enable-auto-layout" },
-      ),
+    const frame = enable(block(578, 384), [
+      child("text", { x: 20, y: 30, width: 69, height: 24 }),
+    ]);
+    expect(frame.padding).toBe("30px 0px 0px 20px");
+  });
+
+  it("keeps balanced padding on both sides of a centred child", () => {
+    const frame = enable(block(578, 384), [
+      child("text", { x: 254, y: 180, width: 70, height: 24 }),
+    ]);
+    expect(frame.padding).toBe("180px 254px 180px 254px");
+  });
+
+  it("never writes a negative or NaN side for a child that overflows the frame", () => {
+    const frame = enable(block(578, 384), [
+      child("text", { x: 550, y: 370, width: 100, height: 40 }),
+    ]);
+    expect(frame.padding).toBe("370px 0px 0px 550px");
+    expect(String(frame.padding)).not.toMatch(/NaN|-\d/);
+  });
+
+  it("leaves a content-box fixed frame's rendered size unchanged when only leading padding is written", () => {
+    const frame = enable(
+      {
+        styles: { display: "block", boxSizing: "content-box" },
+        declaredSize: { width: "578px", height: "384px" },
+        resolvedSize: { horizontal: 578, vertical: 384 },
+      },
+      [child("text", { x: 20, y: 30, width: 69, height: 24 })],
     );
-    expect(write.frame.padding).toBe("30px 0px 0px 20px");
+    expect(frame.padding).toBe("30px 0px 0px 20px");
+    expect(frame.width).toBe("558px");
+    expect(frame.height).toBe("354px");
+  });
+
+  it("writes no padding for children that start at the frame's origin in a row", () => {
+    const frame = enable(block(578, 384), [
+      child("a", { x: 0, y: 0, width: 69, height: 24 }),
+      child("b", { x: 79, y: 0, width: 69, height: 24 }),
+    ]);
+    expect(frame.flexDirection).toBe("row");
+    expect(frame.gap).toBe("10px");
+    expect(frame.padding).toBeUndefined();
+  });
+
+  it("falls back to a plain column when there are no children", () => {
+    const frame = enable(block(578, 384), []);
+    expect(frame).toEqual({
+      display: "flex",
+      flexDirection: "column",
+      gap: "10px",
+    });
   });
 });
