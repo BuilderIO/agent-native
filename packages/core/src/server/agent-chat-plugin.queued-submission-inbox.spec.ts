@@ -1690,6 +1690,7 @@ describe("queued submission inbox recurring sweep", () => {
 
   it.each([
     { olderOrder: 0, legacy: "none", olderApproval: false },
+    { olderOrder: 2, legacy: "none", olderApproval: false },
     { olderOrder: 0, legacy: "older", olderApproval: false },
     { olderOrder: 2, legacy: "both", olderApproval: false },
     { olderOrder: 2, legacy: "both", olderApproval: true },
