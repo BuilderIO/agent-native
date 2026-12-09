@@ -171,6 +171,7 @@ describe("Studio link", () => {
   it.each([
     ["email_mismatch", "wrong_builder_account"],
     ["account_linked", "account_linked"],
+    ["insufficient_scope", "missing_builder_access"],
   ])("reports a %s link refusal as %s", async (builderCode, code) => {
     mocks.provision.mockRejectedValue(
       new (BuilderAccountProvisioningError as unknown as new (
