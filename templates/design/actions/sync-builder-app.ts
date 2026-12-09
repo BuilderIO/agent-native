@@ -55,9 +55,10 @@ export default defineAction({
     openWorldHint: true,
   },
   description:
-    "Poll the fusion app's container status and refresh its URL-backed " +
-    "screens once ready. Call this after create-builder-app (or periodically " +
-    "while status is 'building') to pick up the live preview URL. When ready, " +
+    "Check the fusion app's container status and refresh its URL-backed " +
+    "screens once ready. While it reports 'building', the open canvas keeps " +
+    "checking and sends the first build prompt when it is up, so don't call " +
+    "it again in the same turn: tell the user and end the turn. When ready, " +
     "upserts screens for the given paths (or the design's existing fusion " +
     "screens, defaulting to '/') so the canvas iframes point at the live " +
     "container. Returns pendingEditCount so the caller knows whether queued " +
@@ -206,7 +207,7 @@ export default defineAction({
         });
       return {
         status: "building" as const,
-        message: statusMessage,
+        message: `${statusMessage}. The canvas keeps checking and shows the app once it is up; end the turn instead of calling this again.`,
       };
     }
 
