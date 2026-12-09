@@ -12,6 +12,15 @@ const authPaths = new Set([
   "/_agent-native/auth/email-link/landing",
 ]);
 
+const CONTENT_APP = "content-2";
+
+const contentOnboardingPaths = new Set([
+  "/_agent-native/actions/save-content-welcome-profile",
+  "/_agent-native/actions/set-content-workspace-purpose",
+  "/_agent-native/onboarding/first-run/complete",
+]);
+const contentBatchPath = "/_agent-native/actions/get-actions-batch";
+
 export function allowsReadOnlyQaRequest(
   method: string,
   url: string,
@@ -19,18 +28,62 @@ export function allowsReadOnlyQaRequest(
   origin: string,
   app: string,
   signingIn: boolean,
+  onboarding = false,
 ): boolean {
   const request = new URL(url);
   if (navigation && request.origin !== origin) return false;
   if (method === "GET" || method === "HEAD" || method === "OPTIONS")
     return true;
-  if (method !== "POST" || !signingIn || request.origin !== origin)
-    return false;
+  if (method !== "POST" || request.origin !== origin) return false;
   const prefix = "/" + app + "/";
   const path = request.pathname.startsWith(prefix)
     ? request.pathname.slice(prefix.length - 1)
     : request.pathname;
-  return authPaths.has(path);
+  if (app === CONTENT_APP && path === contentBatchPath) return true;
+  if (signingIn && authPaths.has(path)) return true;
+  return onboarding && app === CONTENT_APP && contentOnboardingPaths.has(path);
+}
+
+export type RoleVisibleStep = { expectRoleVisible: "button"; name: string };
+
+export async function verifyQaFirstRunSetup(
+  required: boolean,
+  isStillRequired: () => Promise<boolean>,
+): Promise<boolean> {
+  if (!required) return false;
+  if (await isStillRequired())
+    throw new Error("content-2 first-run setup is still required");
+  return true;
+}
+
+export async function runQaTargetAfterSetup(
+  setup: () => Promise<void>,
+  verifySetup: () => Promise<void>,
+  runTarget: () => Promise<void>,
+): Promise<void> {
+  await setup();
+  await verifySetup();
+  await runTarget();
+}
+
+// Content-2's Ask AI entry is icon-only with an aria-label, so the text locator
+// can never match; map exactly that expectation to the accessible button.
+export function correctReadOnlyQaStep<S extends object>(
+  target: { app: string; path?: string },
+  step: S,
+): { step: S | RoleVisibleStep; corrected: boolean } {
+  if (
+    target.app === CONTENT_APP &&
+    target.path === "/home" &&
+    "expectVisible" in step &&
+    step.expectVisible === 'text="Ask AI"'
+  ) {
+    return {
+      step: { expectRoleVisible: "button", name: "Ask AI" },
+      corrected: true,
+    };
+  }
+  return { step, corrected: false };
 }
 
 export function assertReadOnlyQaTarget(target: ReadOnlyTarget): void {
