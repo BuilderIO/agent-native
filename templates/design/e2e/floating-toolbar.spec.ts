@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { waitForEditorBoot } from "./editor-boot";
 import {
   appPath,
+  frameToolButton,
   gotoEditor,
   readSeedDesignId,
   resetPersistedCanvasState,
@@ -259,41 +260,45 @@ test.describe("floating toolbar", () => {
     await expect(text).toHaveAttribute("aria-pressed", "true");
   });
 
-  // oracle-change: shapes are items in the Frame options menu, so the Frame group's chevron shows a shape in use while its main button stays for Frame and Page.
-  test("the Frame options chevron shows a shape in use, and is unarmed when the pointer is back on Move", async ({
+  // oracle-change: the Frame group's main button shows the armed tool, shapes included, and keeps it once the pointer is back on Move.
+  test("the Frame group's main button shows the armed tool, and keeps the last one on Move", async ({
     page,
   }) => {
     await gotoEditor(page, await readSeedDesignId());
     const toolbar = page.locator(TOOLBAR);
-    const frameButton = toolbar
-      .locator('[data-design-toolbar-group="frame"] button')
-      .first();
-    const shapes = toolbar.getByRole("button", {
+    const createButton = frameToolButton(page);
+    const options = toolbar.getByRole("button", {
       name: "Frame options",
       exact: true,
     });
     const move = toolbar.getByRole("button", { name: "Move", exact: true });
-    await expect(shapes).not.toHaveAttribute("data-pressed");
-    await expect(frameButton).toHaveAttribute("aria-pressed", "false");
+    await expect(createButton).toHaveAttribute("aria-label", "Frame");
+    await expect(createButton).toHaveAttribute("aria-pressed", "false");
 
-    for (const key of ["r", "l", "o"]) {
+    for (const [key, name] of [
+      ["r", "Rectangle"],
+      ["l", "Line"],
+      ["o", "Ellipse"],
+    ] as const) {
       await page.keyboard.press(key);
-      await expect(shapes).toHaveAttribute("data-pressed");
-      await expect(frameButton).toHaveAttribute("aria-pressed", "false");
+      await expect(createButton).toHaveAttribute("aria-label", name);
+      await expect(createButton).toHaveAttribute("aria-pressed", "true");
       await expect(move).toHaveAttribute("aria-pressed", "false");
     }
 
     await page.keyboard.press("v");
     await expect(move).toHaveAttribute("aria-pressed", "true");
-    await expect(shapes).not.toHaveAttribute("data-pressed");
+    await expect(createButton).toHaveAttribute("aria-label", "Ellipse");
+    await expect(createButton).toHaveAttribute("aria-pressed", "false");
+    await expect(options).not.toHaveAttribute("data-pressed");
 
-    await selectTool(page, "Ellipse");
-    await expect(shapes).toHaveAttribute("data-pressed");
-    await expect(move).toHaveAttribute("aria-pressed", "false");
+    await createButton.click();
+    await expect(createButton).toHaveAttribute("aria-label", "Ellipse");
+    await expect(createButton).toHaveAttribute("aria-pressed", "true");
 
     await selectTool(page, "Page");
-    await expect(frameButton).toHaveAttribute("aria-pressed", "true");
-    await expect(shapes).not.toHaveAttribute("data-pressed");
+    await expect(createButton).toHaveAttribute("aria-label", "Page");
+    await expect(createButton).toHaveAttribute("aria-pressed", "true");
   });
 
   test("C pins comments and opens the Threads panel, and its rows are in the shortcuts dialog", async ({
