@@ -275,6 +275,22 @@ describe("block identity IDs in the editor", () => {
     ]);
   });
 
+  it("stamps only the kinds of block it's given, as a tab that doesn't save does", () => {
+    const target = open(
+      ["Apples ripen.", "![Pear](https://example.com/pear.png)"].join("\n"),
+    );
+    const { shape } = editorDocBlockIds(target.state.doc);
+    expect(
+      stampBlockIdentityIds(
+        target,
+        { shape, idsByPath: { "0": "block_a", "1": "block_pear" } },
+        new Set(["image", "audio"]),
+      ),
+    ).toBe("stamped");
+
+    expect(idsOf(target.state.doc)).toEqual([null, "block_pear"]);
+  });
+
   it("isn't undone by undo", () => {
     const target = open("Apples ripen.");
     target.view.dispatch(target.state.tr.insertText("!", textEnd(target, 0)));
