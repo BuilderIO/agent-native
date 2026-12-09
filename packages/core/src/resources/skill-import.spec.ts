@@ -291,6 +291,27 @@ describe("flagSkillFile", () => {
     ).toEqual([]);
   });
 
+  it("leaves URL parsing and local sockets alone", () => {
+    expect(
+      flagSkillFile(
+        "scripts/office/helpers.py",
+        "import urllib.parse\ns = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)\n",
+      ),
+    ).toEqual([]);
+    expect(
+      flagSkillFile(
+        "scripts/probe.py",
+        "from urllib.request import urlopen\n",
+      )[0]?.kind,
+    ).toBe("network-script");
+    expect(
+      flagSkillFile(
+        "scripts/ping.py",
+        "import socket\ns = socket.socket()\n",
+      )[0]?.line,
+    ).toBe(2);
+  });
+
   it("flags a fetch call but not words that contain fetch", () => {
     expect(
       flagSkillFile("scripts/get.js", "await fetch(url);\n")[0]?.kind,
