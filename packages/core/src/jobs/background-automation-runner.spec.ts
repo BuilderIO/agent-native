@@ -18,7 +18,7 @@ import {
   RUNTIME_PAUSE_AFTER,
 } from "./automation-outcome.js";
 
-const pglite = await createTestPglite();
+const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
 
 afterAll(async () => {
   await pglite.close();

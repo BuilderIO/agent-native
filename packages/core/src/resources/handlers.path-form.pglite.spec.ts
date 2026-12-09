@@ -67,7 +67,7 @@ let sharedClient: DbExec = {
 };
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   sharedClient = {
     async execute(input) {
       if (typeof input === "string") {
