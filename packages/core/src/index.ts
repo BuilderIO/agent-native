@@ -16,7 +16,6 @@ export {
   type AgentMessage,
   type AgentChatRequest,
   type AgentChatEvent,
-  type AgentChatRunModelEvent,
   type AgentChatAttachment,
   DEFAULT_MODEL,
   TripWire,
