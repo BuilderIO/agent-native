@@ -1,5 +1,10 @@
 import type { H3Event } from "h3";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+beforeAll(async () => {
+  await import("./auth.js");
+  vi.resetModules();
+}, 120_000);
 
 vi.mock("../db/ddl-guard.js", () => ({
   ensureColumnExists: vi.fn().mockResolvedValue(undefined),
@@ -66,9 +71,7 @@ function mockBetterAuth() {
 }
 
 describe("session lookup with cookies that do not decode to a header value", () => {
-  let auth: typeof import("./auth.js");
-
-  beforeEach(async () => {
+  beforeEach(() => {
     vi.resetModules();
     baGetSession.mockReset();
     baGetSession.mockImplementation(
@@ -82,8 +85,6 @@ describe("session lookup with cookies that do not decode to a header value", () 
           : null;
       },
     );
-    mockBetterAuth();
-    auth = await import("./auth.js");
   });
 
   it.each([
@@ -94,8 +95,9 @@ describe("session lookup with cookies that do not decode to a header value", () 
   ])(
     "resolves the session when a cookie holds %s",
     async (_label, unsafeCookie, rawValue) => {
+      mockBetterAuth();
       const errors = vi.spyOn(console, "error").mockImplementation(() => {});
-      const { autoMountAuth, getSession } = auth;
+      const { autoMountAuth, getSession } = await import("./auth.js");
       await autoMountAuth({ use: vi.fn() } as never, {});
 
       await expect(

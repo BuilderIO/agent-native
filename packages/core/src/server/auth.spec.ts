@@ -1,6 +1,14 @@
 import crypto from "node:crypto";
 
-import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from "vitest";
+import {
+  describe,
+  it,
+  expect,
+  vi,
+  beforeAll,
+  beforeEach,
+  afterEach,
+} from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
 import {

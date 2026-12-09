@@ -2,13 +2,20 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
 import {
-  actionsToEngineTools,
-  runAgentLoop,
-} from "../agent/production-agent.js";
-import { ensureTable as ensureAgentTeamRunQueue } from "./agent-teams-run-queue.js";
+  beforeAll,
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
+
+beforeAll(async () => {
+  await import("../agent/production-agent.js");
+  vi.resetModules();
+}, 120_000);
 
 const appState = vi.hoisted(() => new Map<string, Record<string, unknown>>());
 const tmpRoots: string[] = [];
@@ -66,8 +73,6 @@ const notify = vi.hoisted(() => vi.fn());
 vi.mock("./action-change.js", () => ({
   notifyActionChangeInBackground: notify,
 }));
-
-await ensureAgentTeamRunQueue();
 
 describe("agent teams message queue", () => {
   beforeEach(() => {
@@ -204,6 +209,8 @@ describe("agent teams message queue", () => {
     const { _agentTeamsQueueForTests } = await import("./agent-teams.js");
     const { defineAction } = await import("../action.js");
     const { z } = await import("zod");
+    const { actionsToEngineTools, runAgentLoop } =
+      await import("../agent/production-agent.js");
     const journalSeed =
       await import("../agent/engine/tool-call-journal-seed.js");
     const { classifyToolCallJournal } =

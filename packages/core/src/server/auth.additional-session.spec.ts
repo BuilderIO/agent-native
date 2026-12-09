@@ -1,4 +1,17 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  beforeAll,
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
+
+beforeAll(async () => {
+  await import("./auth.js");
+  vi.resetModules();
+}, 120_000);
 
 // A self-contained spec for the additional session provider, kept apart from
 // auth.spec.ts (which reaches into the Design template, so cannot run in the
@@ -58,12 +71,6 @@ describe("additional session provider", () => {
   const memberEmail = "member@example.com";
   const hostEmail = "host-user@example.com";
   let builtInSession: ReturnType<typeof vi.fn>;
-  let auth: typeof import("./auth.js");
-
-  beforeEach(async () => {
-    mockBuiltInAuth();
-    auth = await import("./auth.js");
-  });
 
   function mockBuiltInAuth() {
     builtInSession = vi.fn(async () => ({
@@ -113,7 +120,8 @@ describe("additional session provider", () => {
     createMockEvent({ headers: { cookie: "host-login=1" } });
 
   it("uses the provider's session when it recognizes the request", async () => {
-    const { autoMountAuth, getSession } = auth;
+    mockBuiltInAuth();
+    const { autoMountAuth, getSession } = await import("./auth.js");
     const getAdditionalSession = vi.fn(async () => ({ email: hostEmail }));
     await autoMountAuth(createMockApp(), { getAdditionalSession });
 
@@ -124,7 +132,8 @@ describe("additional session provider", () => {
   });
 
   it("does not let the cookie provider override an explicit bearer credential", async () => {
-    const { autoMountAuth, getSession } = auth;
+    mockBuiltInAuth();
+    const { autoMountAuth, getSession } = await import("./auth.js");
     const getAdditionalSession = vi.fn(async () => ({ email: hostEmail }));
     await autoMountAuth(createMockApp(), { getAdditionalSession });
 
@@ -138,7 +147,8 @@ describe("additional session provider", () => {
   });
 
   it("still uses the cookie provider when the authorization header is not a bearer credential", async () => {
-    const { autoMountAuth, getSession } = auth;
+    mockBuiltInAuth();
+    const { autoMountAuth, getSession } = await import("./auth.js");
     await autoMountAuth(createMockApp(), {
       getAdditionalSession: async () => ({ email: hostEmail }),
     });
@@ -153,7 +163,8 @@ describe("additional session provider", () => {
   });
 
   it("resolves the built-in session when the provider does not recognize the request", async () => {
-    const { autoMountAuth, getSession } = auth;
+    mockBuiltInAuth();
+    const { autoMountAuth, getSession } = await import("./auth.js");
     const getAdditionalSession = vi.fn(async () => null);
     await autoMountAuth(createMockApp(), { getAdditionalSession });
 
@@ -164,10 +175,11 @@ describe("additional session provider", () => {
   });
 
   it("refuses the request, rather than becoming another identity, when the provider cannot answer", async () => {
+    mockBuiltInAuth();
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
     try {
       const { autoMountAuth, getSession, isSessionResolutionUnavailable } =
-        auth;
+        await import("./auth.js");
       await autoMountAuth(createMockApp(), {
         getAdditionalSession: async () => {
           throw new Error("provider down");
@@ -186,7 +198,8 @@ describe("additional session provider", () => {
   });
 
   it("keeps the built-in sign-in routes instead of replacing them", async () => {
-    const { autoMountAuth } = auth;
+    mockBuiltInAuth();
+    const { autoMountAuth } = await import("./auth.js");
     const app = createMockApp();
     await autoMountAuth(app, { getAdditionalSession: async () => null });
 
@@ -194,14 +207,17 @@ describe("additional session provider", () => {
     expect(mounted).toContain("/_agent-native/auth/ba");
 
     const replaced = createMockApp();
-    await autoMountAuth(replaced, { getSession: async () => null });
+    await import("./auth.js").then(({ autoMountAuth: mount }) =>
+      mount(replaced, { getSession: async () => null }),
+    );
     expect(replaced.use.mock.calls.map((call: any[]) => call[0])).not.toContain(
       "/_agent-native/auth/ba",
     );
   });
 
   it("leaves getSession in charge when both are set", async () => {
-    const { autoMountAuth, getSession } = auth;
+    mockBuiltInAuth();
+    const { autoMountAuth, getSession } = await import("./auth.js");
     const getAdditionalSession = vi.fn(async () => ({ email: hostEmail }));
     await autoMountAuth(createMockApp(), {
       getSession: async () => ({ email: "custom@example.com" }),
@@ -217,7 +233,9 @@ describe("additional session provider", () => {
 
   describe("in browser-cookie checks", () => {
     it("uses the provider's cookie session when it recognizes the request", async () => {
-      const { autoMountAuth, getBrowserCookieSession } = auth;
+      mockBuiltInAuth();
+      const { autoMountAuth, getBrowserCookieSession } =
+        await import("./auth.js");
       await autoMountAuth(createMockApp(), {
         getAdditionalSession: async () => null,
         getAdditionalBrowserSession: async () => ({ email: hostEmail }),
@@ -230,7 +248,9 @@ describe("additional session provider", () => {
     });
 
     it("does not ask the provider about a request with no cookie", async () => {
-      const { autoMountAuth, getBrowserCookieSession } = auth;
+      mockBuiltInAuth();
+      const { autoMountAuth, getBrowserCookieSession } =
+        await import("./auth.js");
       const getAdditionalBrowserSession = vi.fn(async () => ({
         email: hostEmail,
       }));
@@ -246,13 +266,14 @@ describe("additional session provider", () => {
     });
 
     it("resolves the built-in cookie session when the provider returns null, and refuses when it cannot answer", async () => {
+      mockBuiltInAuth();
       const error = vi.spyOn(console, "error").mockImplementation(() => {});
       try {
         const {
           autoMountAuth,
           getBrowserCookieSession,
           isSessionResolutionUnavailable,
-        } = auth;
+        } = await import("./auth.js");
         let behavior: "null" | "throw" = "null";
         await autoMountAuth(createMockApp(), {
           getAdditionalSession: async () => null,
@@ -277,7 +298,8 @@ describe("additional session provider", () => {
 
   describe("when auth is mounted again on the same app", () => {
     it("adds a provider on the second mount", async () => {
-      const { autoMountAuth, getSession } = auth;
+      mockBuiltInAuth();
+      const { autoMountAuth, getSession } = await import("./auth.js");
       const app = createMockApp();
       await autoMountAuth(app);
       await autoMountAuth(app, {
@@ -293,7 +315,8 @@ describe("additional session provider", () => {
     });
 
     it("lets a later getSession take over from the provider", async () => {
-      const { autoMountAuth, getSession } = auth;
+      mockBuiltInAuth();
+      const { autoMountAuth, getSession } = await import("./auth.js");
       const app = createMockApp();
       const getAdditionalSession = vi.fn(async () => ({ email: hostEmail }));
       await autoMountAuth(app, { getAdditionalSession });
@@ -310,7 +333,8 @@ describe("additional session provider", () => {
 
   describe("on sign-out", () => {
     it("ends the provider's session too", async () => {
-      const { autoMountAuth, logout } = auth;
+      mockBuiltInAuth();
+      const { autoMountAuth, logout } = await import("./auth.js");
       const clearAdditionalSession = vi.fn(async () => {});
       await autoMountAuth(createMockApp(), {
         getAdditionalSession: async () => ({ email: hostEmail }),
@@ -322,7 +346,8 @@ describe("additional session provider", () => {
     });
 
     it("reports a failed sign-out when the provider's session could not be ended", async () => {
-      const { autoMountAuth, logout } = auth;
+      mockBuiltInAuth();
+      const { autoMountAuth, logout } = await import("./auth.js");
       await autoMountAuth(createMockApp(), {
         getAdditionalSession: async () => ({ email: hostEmail }),
         clearAdditionalSession: async () => {
@@ -338,7 +363,8 @@ describe("additional session provider", () => {
     });
 
     it("ends the provider's session on sign-out of all sessions too", async () => {
-      const { autoMountAuth } = auth;
+      mockBuiltInAuth();
+      const { autoMountAuth } = await import("./auth.js");
       const clearAdditionalSession = vi.fn(async () => {});
       const app = createMockApp();
       await autoMountAuth(app, {
@@ -356,7 +382,8 @@ describe("additional session provider", () => {
     });
 
     it("signs out normally when there is no additional provider", async () => {
-      const { autoMountAuth, logout } = auth;
+      mockBuiltInAuth();
+      const { autoMountAuth, logout } = await import("./auth.js");
       await autoMountAuth(createMockApp());
 
       await expect(logout(cookieEvent())).resolves.toEqual({ ok: true });
@@ -364,7 +391,8 @@ describe("additional session provider", () => {
   });
 
   it("marks the provider's sessions verified only when the host opts in", async () => {
-    const { autoMountAuth, getSession } = auth;
+    mockBuiltInAuth();
+    const { autoMountAuth, getSession } = await import("./auth.js");
     await autoMountAuth(createMockApp(), {
       getAdditionalSession: async () => ({ email: hostEmail }),
       trustCustomEmailVerification: true,
