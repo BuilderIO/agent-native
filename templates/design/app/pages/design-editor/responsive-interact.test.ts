@@ -10,10 +10,10 @@ import {
   computeInteractZoomToFit,
   DEFAULT_INTERACT_DEVICE_PRESET,
   DEFAULT_INTERACT_FORMAT,
-  findInteractDock,
+  findInteractToolbar,
   findSelectableInteractDevicePreset,
   INTERACT_CUSTOM_DEVICE_NAME,
-  mutationsTouchInteractDock,
+  mutationsTouchInteractToolbar,
   resolveInteractDeviceForScreen,
   resolveInteractFixedSize,
   resolveInteractPreviewSize,
@@ -38,34 +38,43 @@ describe("computeInteractBottomInset", () => {
   });
 });
 
-describe("Interact dock lookup", () => {
-  it("finds a mounted dock and treats absent or detached as none", () => {
+describe("Interact toolbar lookup", () => {
+  it("finds the toolbar inside the dock, not the Ask Agent bar", () => {
     const root = document.createElement("div");
     document.body.appendChild(root);
-    expect(findInteractDock(root)).toBeNull();
     const dock = document.createElement("div");
     dock.setAttribute("data-design-bottom-toolbar-dock", "");
+    const askAgentBar = document.createElement("div");
+    dock.appendChild(askAgentBar);
     root.appendChild(dock);
-    expect(findInteractDock(root)).toBe(dock);
+    expect(findInteractToolbar(root)).toBeNull();
+    const toolbar = document.createElement("div");
+    toolbar.setAttribute("data-design-bottom-toolbar", "");
+    dock.appendChild(toolbar);
+    expect(findInteractToolbar(root)).toBe(toolbar);
     root.remove();
-    expect(findInteractDock(root)).toBeNull();
+    expect(findInteractToolbar(root)).toBeNull();
   });
 
-  it("reacts only to mutations that add or remove the dock", () => {
-    const dock = document.createElement("div");
-    dock.setAttribute("data-design-bottom-toolbar-dock", "");
+  it("reacts only to mutations that add or remove the toolbar", () => {
+    const toolbar = document.createElement("div");
+    toolbar.setAttribute("data-design-bottom-toolbar", "");
     const wrapper = document.createElement("div");
-    wrapper.appendChild(dock);
-    const other = document.createElement("span");
+    wrapper.appendChild(toolbar);
+    const askAgentBar = document.createElement("span");
     const none: Node[] = [];
     expect(
-      mutationsTouchInteractDock([{ addedNodes: [other], removedNodes: none }]),
+      mutationsTouchInteractToolbar([
+        { addedNodes: [askAgentBar], removedNodes: none },
+      ]),
     ).toBe(false);
     expect(
-      mutationsTouchInteractDock([{ addedNodes: [dock], removedNodes: none }]),
+      mutationsTouchInteractToolbar([
+        { addedNodes: [toolbar], removedNodes: none },
+      ]),
     ).toBe(true);
     expect(
-      mutationsTouchInteractDock([
+      mutationsTouchInteractToolbar([
         { addedNodes: none, removedNodes: [wrapper] },
       ]),
     ).toBe(true);

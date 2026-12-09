@@ -64,8 +64,8 @@ import { cancelPrototypeNavigationTransition } from "../prototype-navigation-tra
 import {
   computeInteractBottomInset,
   computeInteractZoomToFit,
-  findInteractDock,
-  mutationsTouchInteractDock,
+  findInteractToolbar,
+  mutationsTouchInteractToolbar,
   resolveInteractPreviewSize,
 } from "../responsive-interact";
 import { hasSelectableCodeLayerParent } from "../selection-state";
@@ -828,10 +828,10 @@ export function useEditorModes({
     if (!container) return;
     const editorRoot = container.closest("[data-design-editor]") ?? document;
     const measureAvailableSize = () => {
-      const dock = findInteractDock(editorRoot);
+      const toolbar = findInteractToolbar(editorRoot);
       const inset = computeInteractBottomInset(
         container.getBoundingClientRect().bottom,
-        dock ? dock.getBoundingClientRect().top : null,
+        toolbar ? toolbar.getBoundingClientRect().top : null,
         container.clientHeight,
       );
       const width = Math.max(1, Math.round(container.clientWidth - 48));
@@ -853,18 +853,18 @@ export function useEditorModes({
         ? null
         : new ResizeObserver(measureAvailableSize);
     observer?.observe(container);
-    let observedDock = findInteractDock(editorRoot);
-    if (observedDock) observer?.observe(observedDock);
+    let observedToolbar = findInteractToolbar(editorRoot);
+    if (observedToolbar) observer?.observe(observedToolbar);
     const mutationObserver =
       typeof MutationObserver === "undefined"
         ? null
         : new MutationObserver((records) => {
-            if (!mutationsTouchInteractDock(records)) return;
-            const nextDock = findInteractDock(editorRoot);
-            if (nextDock !== observedDock) {
-              if (observedDock) observer?.unobserve(observedDock);
-              if (nextDock) observer?.observe(nextDock);
-              observedDock = nextDock;
+            if (!mutationsTouchInteractToolbar(records)) return;
+            const nextToolbar = findInteractToolbar(editorRoot);
+            if (nextToolbar !== observedToolbar) {
+              if (observedToolbar) observer?.unobserve(observedToolbar);
+              if (nextToolbar) observer?.observe(nextToolbar);
+              observedToolbar = nextToolbar;
             }
             measureAvailableSize();
           });

@@ -122,26 +122,26 @@ export function resolveInteractPreviewSize(params: {
   return { width: available.width, height: available.height };
 }
 
-export const INTERACT_DOCK_SELECTOR = "[data-design-bottom-toolbar-dock]";
+export const INTERACT_TOOLBAR_SELECTOR = "[data-design-bottom-toolbar]";
 
 export function computeInteractBottomInset(
   containerBottom: number,
-  dockTop: number | null,
+  toolbarTop: number | null,
   containerHeight = Number.POSITIVE_INFINITY,
 ): number {
-  if (dockTop === null) return 0;
+  if (toolbarTop === null) return 0;
   return Math.min(
     Math.max(0, containerHeight),
-    Math.max(0, Math.round(containerBottom - dockTop)),
+    Math.max(0, Math.round(containerBottom - toolbarTop)),
   );
 }
 
-export function findInteractDock(root: ParentNode): HTMLElement | null {
-  const dock = root.querySelector<HTMLElement>(INTERACT_DOCK_SELECTOR);
-  return dock?.isConnected ? dock : null;
+export function findInteractToolbar(root: ParentNode): HTMLElement | null {
+  const toolbar = root.querySelector<HTMLElement>(INTERACT_TOOLBAR_SELECTOR);
+  return toolbar?.isConnected ? toolbar : null;
 }
 
-export function mutationsTouchInteractDock(
+export function mutationsTouchInteractToolbar(
   records: ReadonlyArray<{
     addedNodes: ArrayLike<Node>;
     removedNodes: ArrayLike<Node>;
@@ -151,8 +151,8 @@ export function mutationsTouchInteractDock(
     Array.from(nodes).some(
       (node) =>
         node instanceof Element &&
-        (node.matches(INTERACT_DOCK_SELECTOR) ||
-          node.querySelector(INTERACT_DOCK_SELECTOR) !== null),
+        (node.matches(INTERACT_TOOLBAR_SELECTOR) ||
+          node.querySelector(INTERACT_TOOLBAR_SELECTOR) !== null),
     );
   return records.some(
     (record) => touches(record.addedNodes) || touches(record.removedNodes),
