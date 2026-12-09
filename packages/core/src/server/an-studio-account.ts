@@ -7,7 +7,7 @@ import {
   readAppSecretUncached,
   writeAppSecret,
 } from "../secrets/storage.js";
-import { putSetting } from "../settings/store.js";
+import { getSetting, putSetting } from "../settings/store.js";
 import { AN_USER_ID_HEADER } from "./an-studio-service-account.js";
 import {
   BuilderAccountProvisioningError,
@@ -252,12 +252,20 @@ async function provisionAnStudioKey(
     : `an-studio-space:${accountId}`;
   return withAdvisoryLock(lockKey, async () => {
     if (link?.orgId) {
+      const removed = await getSetting(anStudioRemovedKey(link.orgId, email), {
+        bypassCache: true,
+      });
       const { rows } = await getDbExec().execute({
         sql: `SELECT 1 FROM org_members
               WHERE org_id = ? AND LOWER(email) = ?
                 AND federation_removal_pending_at IS NULL
+                AND joined_at > ?
               LIMIT 1 FOR SHARE`,
-        args: [link.orgId, email],
+        args: [
+          link.orgId,
+          email,
+          typeof removed?.at === "number" ? removed.at : 0,
+        ],
       });
       if (rows.length === 0) {
         throw new AnStudioAccountError(
@@ -333,6 +341,10 @@ export async function getAnStudioKey(
   };
 }
 
+function anStudioRemovedKey(orgId: string, email: string): string {
+  return `an-studio-removed:${orgId}:${email}`;
+}
+
 export function anStudioLinkPendingKey(email: string): string {
   return `an-studio-link:${email.trim().toLowerCase()}`;
 }
@@ -396,10 +408,12 @@ export async function removeAnStudioMember(
   owner: AnStudioOwner,
 ): Promise<void> {
   const email = owner.email.trim().toLowerCase();
-  if (!owner.orgId) return;
-  const spaceId = await readSpaceId(owner.orgId);
-  if (!spaceId) return;
+  const orgId = owner.orgId;
+  if (!orgId) return;
   await withAdvisoryLock(memberLockKey(email), async () => {
+    await putSetting(anStudioRemovedKey(orgId, email), { at: Date.now() });
+    const spaceId = await readSpaceId(orgId);
+    if (!spaceId) return;
     try {
       await removeBuilderSpaceMember({
         email,

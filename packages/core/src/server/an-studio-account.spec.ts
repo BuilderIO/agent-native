@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
   writeSecret: vi.fn(),
   execute: vi.fn(),
   putSetting: vi.fn(),
+  getSetting: vi.fn(),
 }));
 
 vi.mock("../db/store-registry.js", () => ({
@@ -28,7 +29,10 @@ vi.mock("../secrets/storage.js", () => ({
   writeAppSecret: mocks.writeSecret,
   deleteAppSecret: vi.fn(),
 }));
-vi.mock("../settings/store.js", () => ({ putSetting: mocks.putSetting }));
+vi.mock("../settings/store.js", () => ({
+  getSetting: mocks.getSetting,
+  putSetting: mocks.putSetting,
+}));
 vi.mock("./builder-browser.js", () => ({
   BuilderAccountProvisioningError: class extends Error {
     constructor(readonly code: string) {
@@ -157,10 +161,12 @@ describe("Studio link", () => {
     }));
     mocks.readSecret.mockReset().mockResolvedValue(null);
     mocks.putSetting.mockReset();
+    mocks.getSetting.mockReset().mockResolvedValue(null);
     mocks.provision.mockReset();
   });
 
-  it("refuses to link someone who has left the organization", async () => {
+  it("refuses to link someone removed since they last joined", async () => {
+    mocks.getSetting.mockResolvedValue({ at: 500 });
     mocks.execute.mockImplementation(async ({ sql }) => ({
       rows: sql.includes('FROM "user"')
         ? [{ id: "an_owner", name: "Owner" }]
@@ -169,8 +175,12 @@ describe("Studio link", () => {
     await expect(linkAnStudioKey(owner, "fake-token")).rejects.toMatchObject({
       code: "not_a_member",
     });
+    expect(mocks.getSetting).toHaveBeenCalledWith(
+      "an-studio-removed:org1:owner@example.com",
+      { bypassCache: true },
+    );
     expect(mocks.execute).toHaveBeenCalledWith(
-      expect.objectContaining({ args: ["org1", "owner@example.com"] }),
+      expect.objectContaining({ args: ["org1", "owner@example.com", 500] }),
     );
     expect(mocks.provision).not.toHaveBeenCalled();
   });
@@ -234,6 +244,10 @@ describe("removeAnStudioMember", () => {
     await removeAnStudioMember(gone);
     expect(mocks.execute).toHaveBeenCalledWith(
       expect.objectContaining({ args: ["an-studio-key:gone@example.com"] }),
+    );
+    expect(mocks.putSetting).toHaveBeenCalledWith(
+      "an-studio-removed:org1:gone@example.com",
+      { at: expect.any(Number) },
     );
     expect(removeBuilderSpaceMember).toHaveBeenCalledWith({
       email: "gone@example.com",
