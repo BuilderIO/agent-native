@@ -52,12 +52,6 @@ export default function TemplatesPage() {
   const t = useT();
   const { locale } = useLocale();
   const appsCutover = useAppsDomainCutover();
-  const apps = appsCutover
-    ? [
-        ...featuredTemplates,
-        ...templates.filter((template) => template.slug === "chat"),
-      ]
-    : featuredTemplates;
   const { apps: seedApps } = useLoaderData<typeof loader>();
   const { data: communityCatalog } = useActionQuery(
     "list-community-apps",
@@ -136,7 +130,7 @@ export default function TemplatesPage() {
             {/* Breaks back out of the section's padding so cards fill the
                 content measure while keeping their gutters. */}
             <div className="-mx-4 grid min-w-0 gap-1 bg-[var(--b-bg-page)] p-0 sm:-mx-6 sm:grid-cols-2 lg:grid-cols-3">
-              {apps.map((template) => (
+              {featuredTemplates.map((template) => (
                 <TemplateCard
                   key={template.name}
                   template={template}

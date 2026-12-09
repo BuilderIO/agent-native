@@ -47,8 +47,13 @@ vi.mock("../components/CommunityAppSubmissionDialog", () => ({
 }));
 vi.mock("../components/TemplateCard", () => ({
   featuredTemplates: [],
-  templates: [{ slug: "dispatch", name: "Dispatch" }],
-  TemplateCard: () => null,
+  templates: [
+    { slug: "dispatch", name: "Dispatch" },
+    { slug: "chat", name: "Chat" },
+  ],
+  TemplateCard: ({ template }: { template: { name: string } }) => (
+    <span>{template.name}</span>
+  ),
 }));
 vi.mock("../components/website-redesign/ds/button", () => ({
   Button: ({ children, href }: { children: React.ReactNode; href?: string }) =>
@@ -139,6 +144,7 @@ describe("templates index", () => {
     expect(screen.getByText("Dispatch").getAttribute("href")).toBe(
       "https://dispatch.agent-native.com",
     );
+    expect(screen.queryByText("Chat")).toBeNull();
     window.history.replaceState({}, "", "/");
   });
 
