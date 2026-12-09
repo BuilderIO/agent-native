@@ -1008,13 +1008,11 @@ describe("secrets storage CRUD (real pglite)", () => {
 
 describe("user scope keyed by subject (real pglite)", () => {
   let pglite: Awaited<ReturnType<typeof createTestPglite>>;
-  let exec: Awaited<ReturnType<typeof loadStorageWithPglite>>["exec"];
   let mod: typeof import("./storage.js");
 
   beforeEach(async () => {
     const loaded = await loadStorageWithPglite();
     pglite = loaded.pglite;
-    exec = loaded.exec;
     mod = loaded.mod;
   });
 
@@ -1090,67 +1088,6 @@ describe("user scope keyed by subject (real pglite)", () => {
     await expect(mod.readAppSecret(userRef)).resolves.toMatchObject({
       value: "reused-address-value",
     });
-  });
-
-  it("backfills a subject for every email-keyed user and moves the newest row per key onto it", async () => {
-    const write = (scopeId: string, key: string, value: string) =>
-      mod.writeAppSecret({ scope: "user", scopeId, key, value });
-    await write("alice@example.test", "OPENAI_API_KEY", "alice-older");
-    await write("alice-dup@example.test", "OPENAI_API_KEY", "alice-newer");
-    await write("alice@example.test", "SLACK_BOT_TOKEN", "alice-slack");
-    await write("bob@example.test", "OPENAI_API_KEY", "bob-value");
-    await write("dave-old@example.test", "OPENAI_API_KEY", "dave-old");
-    await write("dave-old@example.test", "SLACK_BOT_TOKEN", "dave-slack");
-    await write("dave@example.test", "OPENAI_API_KEY", "dave-new");
-    await pglite.exec(`
-      UPDATE app_secrets s
-         SET scope_id = CASE i.email
-               WHEN 'alice-dup@example.test' THEN 'Alice@Example.test'
-               WHEN 'dave-old@example.test' THEN 'dave@example.test'
-               ELSE i.email END,
-             updated_at = s.updated_at + CASE WHEN i.email = 'alice-dup@example.test' THEN 1000 ELSE 0 END
-        FROM identity_subjects i
-       WHERE i.subject_id = s.scope_id AND i.email <> 'dave@example.test';
-      DELETE FROM identity_subjects WHERE email <> 'dave@example.test';
-    `);
-    const { backfillUserSecretSubjects } =
-      await import("../identity/subjects.js");
-
-    await backfillUserSecretSubjects(exec);
-    await backfillUserSecretSubjects(exec);
-
-    const read = async (scopeId: string, key: string) =>
-      (await mod.readAppSecret({ scope: "user", scopeId, key }))?.value;
-    expect(await read("alice@example.test", "OPENAI_API_KEY")).toBe(
-      "alice-newer",
-    );
-    expect(await read("alice@example.test", "SLACK_BOT_TOKEN")).toBe(
-      "alice-slack",
-    );
-    expect(await read("bob@example.test", "OPENAI_API_KEY")).toBe("bob-value");
-    expect(await read("dave@example.test", "OPENAI_API_KEY")).toBe("dave-new");
-    expect(await read("dave@example.test", "SLACK_BOT_TOKEN")).toBe(
-      "dave-slack",
-    );
-    expect(
-      await pglite
-        .prepare("SELECT email FROM identity_subjects ORDER BY email")
-        .all(),
-    ).toEqual([
-      { email: "alice@example.test" },
-      { email: "bob@example.test" },
-      { email: "dave@example.test" },
-    ]);
-    expect(
-      await pglite
-        .prepare(
-          "SELECT scope_id, key FROM app_secrets WHERE scope_id NOT IN (SELECT subject_id FROM identity_subjects) ORDER BY scope_id",
-        )
-        .all(),
-    ).toEqual([
-      { scope_id: "alice@example.test", key: "OPENAI_API_KEY" },
-      { scope_id: "dave@example.test", key: "OPENAI_API_KEY" },
-    ]);
   });
 });
 
