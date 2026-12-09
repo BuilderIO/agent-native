@@ -74,6 +74,7 @@ const hiIN = {
   header: {
     docs: "दस्तावेज़",
     templates: "ऐप्स",
+    download: "डाउनलोड",
     skills: "स्किल्स",
     searchAria: "दस्तावेज़ खोजें",
     searchPlaceholder: "दस्तावेज़ खोजें...",

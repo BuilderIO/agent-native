@@ -80,6 +80,7 @@ const esES = {
   header: {
     docs: "Documentos",
     templates: "Apps",
+    download: "Descargar",
     skills: "Habilidades",
     searchAria: "Buscar en la documentación",
     searchPlaceholder: "Buscar docs...",

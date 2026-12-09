@@ -69,6 +69,7 @@ const messages = {
   header: {
     docs: "檔案",
     templates: "應用程式",
+    download: "下載",
     skills: "技能",
     searchAria: "搜尋檔案",
     searchPlaceholder: "搜尋檔案...",

@@ -58,6 +58,33 @@ function renderHeader(starCount: number | null = 1234, path = "/") {
 }
 
 describe("SiteHeader search", () => {
+  it("keeps Download in the desktop and mobile header while cutover is enabled", () => {
+    renderHeader(1234, "/docs/?appsCutover=1");
+
+    expect(
+      screen.getByRole("link", { name: "Download" }).getAttribute("href"),
+    ).toBe("/download/?appsCutover=1");
+
+    const toggle = screen.getByRole("button", {
+      name: "Toggle navigation menu",
+    });
+    fireEvent.click(toggle);
+    const downloadLinks = screen.getAllByRole("link", { name: "Download" });
+    expect(downloadLinks.map((link) => link.getAttribute("href"))).toEqual([
+      "/download/?appsCutover=1",
+      "/download/?appsCutover=1",
+    ]);
+    fireEvent.click(downloadLinks[1]);
+    expect(screen.getByTestId("location").textContent).toBe("/download/");
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(screen.getByRole("link", { name: "Download" })).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("link", { name: "Docs" }));
+    fireEvent.click(toggle);
+    expect(screen.getByTestId("location").textContent).toBe("/docs/");
+    expect(screen.queryByRole("link", { name: "Download" })).toBeNull();
+  });
+
   it("keeps the mobile docs navigation in the sticky header stack", () => {
     const { container } = renderHeader(1234, "/docs/");
 

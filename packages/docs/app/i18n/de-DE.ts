@@ -79,6 +79,7 @@ const deDE = {
   header: {
     docs: "Dokumente",
     templates: "Apps",
+    download: "Herunterladen",
     skills: "Fähigkeiten",
     searchAria: "Dokumentation durchsuchen",
     searchPlaceholder: "Docs suchen...",

@@ -73,6 +73,7 @@ const jaJP = {
   header: {
     docs: "ドキュメント",
     templates: "アプリ",
+    download: "ダウンロード",
     skills: "スキル",
     searchAria: "ドキュメントを検索",
     searchPlaceholder: "ドキュメントを検索...",

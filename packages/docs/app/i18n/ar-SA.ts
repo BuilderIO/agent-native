@@ -83,6 +83,7 @@ const arSA = {
   header: {
     docs: "الوثائق",
     templates: "التطبيقات",
+    download: "تنزيل",
     skills: "المهارات",
     searchAria: "ابحث في الوثائق",
     searchPlaceholder: "ابحث في الوثائق...",

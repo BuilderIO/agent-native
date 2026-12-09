@@ -80,6 +80,7 @@ const frFR = {
   header: {
     docs: "Documents",
     templates: "Apps",
+    download: "Télécharger",
     skills: "Compétences",
     searchAria: "Rechercher dans la documentation",
     searchPlaceholder: "Rechercher...",

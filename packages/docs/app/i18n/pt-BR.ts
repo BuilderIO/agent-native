@@ -80,6 +80,7 @@ const ptBR = {
   header: {
     docs: "Documentos",
     templates: "Apps",
+    download: "Baixar",
     skills: "Habilidades",
     searchAria: "Pesquisar na documentação",
     searchPlaceholder: "Pesquisar docs...",

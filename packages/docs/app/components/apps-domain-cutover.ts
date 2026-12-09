@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router";
 
 import { isBetaDocsDeployment } from "./deployment-links";
 
@@ -47,18 +48,25 @@ export function isAppsDomainCutoverEnabled({
 }
 
 export function useAppsDomainCutover() {
-  const [enabled, setEnabled] = useState(ENV_OVERRIDE === "true");
+  const [hostname, setHostname] = useState<string>();
+  const [searchParams] = useSearchParams();
 
   useEffect(() => {
-    setEnabled(
-      isAppsDomainCutoverEnabled({
-        hostname: window.location.hostname,
-        search: window.location.search,
-      }),
-    );
+    setHostname(window.location.hostname);
   }, []);
 
-  return enabled;
+  return isAppsDomainCutoverEnabled({
+    hostname: hostname ?? "",
+    search: hostname === undefined ? "" : searchParams.toString(),
+  });
+}
+
+export function appsDomainCutoverPreviewQuery(searchParams: URLSearchParams) {
+  return ENV_OVERRIDE !== "true" &&
+    ENV_OVERRIDE !== "false" &&
+    searchParams.get("appsCutover") === "1"
+    ? "?appsCutover=1"
+    : "";
 }
 
 export function appsDomainUrl(slug: string) {

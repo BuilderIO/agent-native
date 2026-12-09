@@ -71,6 +71,7 @@ const zhCN = {
   header: {
     docs: "文档",
     templates: "应用",
+    download: "下载",
     skills: "技能",
     searchAria: "搜索文档",
     searchPlaceholder: "搜索文档...",

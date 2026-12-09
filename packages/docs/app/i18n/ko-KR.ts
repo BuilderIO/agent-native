@@ -71,6 +71,7 @@ const koKR = {
   header: {
     docs: "문서",
     templates: "앱",
+    download: "다운로드",
     skills: "스킬",
     searchAria: "문서 검색",
     searchPlaceholder: "문서 검색...",

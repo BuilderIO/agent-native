@@ -4,7 +4,7 @@ import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { useLoaderData, useMatch, useSearchParams } from "react-router";
 
 import {
-  isAppsDomainCutoverEnabled,
+  appsDomainCutoverPreviewQuery,
   LAUNCH_APP_SLUGS,
   useAppsDomainCutover,
 } from "../components/apps-domain-cutover";
@@ -75,12 +75,9 @@ export default function TemplatesPage() {
   const legacyView = Boolean(useMatch(legacyPath));
   const showLaunchApps = appsCutover && !legacyView;
   const appsPath = sitePathForLocale("/apps", locale);
-  const previewQuery =
-    appsCutover &&
-    !isAppsDomainCutoverEnabled({ hostname: "", search: "" }) &&
-    searchParams.get("appsCutover") === "1"
-      ? "?appsCutover=1"
-      : "";
+  const previewQuery = appsCutover
+    ? appsDomainCutoverPreviewQuery(searchParams)
+    : "";
   const submissionReceived =
     searchParams.get("community-submission") === "received";
 
