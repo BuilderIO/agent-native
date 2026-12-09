@@ -2507,6 +2507,7 @@ function DatabaseTable({
         setPreviewCommentIntent(intent);
         return;
       }
+      startDatabaseItemPreviewReads(queryClient, item, document.id);
       runPreviewTransition(() => {
         previewSessionRef.current = null;
         setPreviewCommentIntent(intent);
