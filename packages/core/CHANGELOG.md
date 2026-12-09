@@ -51,6 +51,21 @@
   - @agent-native/toolkit@0.18.0
   - @agent-native/recap-cli@0.5.21
 
+## 0.240.2
+
+### Patch Changes
+
+- a364b69: The chat Builder card offers Connect while an AN Studio link is pending.
+- 8381a40: A freshly created chat app passes typecheck again, the chat panel retries a failed model list before showing "Couldn't load models", and fresh installs no longer print a Vite warning about `style-to-js` on first start. The chat page now shows "Couldn't load models" with a retry instead of "Connect agent" when the model list can't be read, and a Builder.io connection made through the pop-up counts as connected. `/_agent-native/builder/status` reads each secret scope once instead of once per key, which cuts its database round trips from 36 to 16. The runtime config notice shows only in dev or to signed-in users, and the public `/ping` probe no longer reports weak secrets. With a custom `getSession`, the built-in login route returns 501 instead of a success that signs no one in. `create` run from npm now says to run `corepack enable` before `pnpm install`.
+- Release all public npm packages with a patch version bump.
+- b306e46: Use the monochrome Agent-Native mark in shared branding and application sidebars.
+- f07263f: `useAgentRouteState` no longer crashes with react-router 8.4 or later. It reads `navigation` and `revalidation` from `UNSAFE_DataRouterNavigationContext` when react-router exports it, and falls back to the data router state context on older versions.
+- a364b69: Stop naming a Builder user on AN Studio key calls so the Builder gateway accepts them.
+- Updated dependencies
+  - @agent-native/actions@0.1.9
+  - @agent-native/agentkit@0.240.2
+  - @agent-native/recap-cli@0.5.120
+
 ## 0.240.1
 
 ### Patch Changes
@@ -5021,15 +5036,5 @@
 - Updated dependencies [03711a6]
   - @agent-native/recap-cli@0.5.22
   - @agent-native/toolkit@0.19.0
-
-## 0.176.1
-
-### Patch Changes
-
-- 6621544: Emit `$ai_http_status` on `$ai_generation` events. A model call that streamed to completion reports 200; the call a run died in reports the provider status the engine named. A failure that carried no status omits the field rather than defaulting it, so a transport drop is never reported as a healthy call or an invented rejection.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/recap-cli@0.5.20
-  - @agent-native/toolkit@0.17.6
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).
