@@ -1,3 +1,4 @@
+import { spawn } from "node:child_process";
 import { EventEmitter } from "node:events";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -340,3 +341,87 @@ describe("settleBuildStep", () => {
     expect(handlers.onFailure).not.toHaveBeenCalled();
   });
 });
+
+describe.skipIf(process.platform === "win32")(
+  "settleBuildStep with a real process tree",
+  () => {
+    // The grandchild inherits the parent's stdout and stderr, so their pipes
+    // stay open after the parent exits. Its own timer is only a backstop in case
+    // this process dies before the cleanup below runs.
+    const PARENT_SCRIPT = `
+      const { spawn } = require("node:child_process");
+      const grandchild = spawn(
+        process.execPath,
+        ["-e", "setTimeout(() => {}, 60000)"],
+        { stdio: ["ignore", "inherit", "inherit"] },
+      );
+      grandchild.unref();
+      process.stdout.write("grandchild-pid:" + grandchild.pid + "\\n");
+      process.exitCode = 3;
+    `;
+
+    it("stops waiting for close while a grandchild holds the output pipes", async () => {
+      const child = spawn(process.execPath, ["-e", PARENT_SCRIPT], {
+        stdio: ["ignore", "pipe", "pipe"],
+      });
+      let grandchildPid: number | undefined;
+      let closed = false;
+      child.once("close", () => {
+        closed = true;
+      });
+
+      try {
+        let stdout = "";
+        const pidSeen = new Promise<number>((resolve) => {
+          child.stdout?.on("data", (chunk: Buffer) => {
+            stdout = appendOutputTail(stdout, chunk);
+            const match = stdout.match(/grandchild-pid:(\d+)/);
+            if (match && grandchildPid === undefined) {
+              grandchildPid = Number(match[1]);
+              resolve(grandchildPid);
+            }
+          });
+        });
+        child.stderr?.resume();
+
+        const failure = new Promise<{
+          exitCode: number;
+          signal: string | null;
+          outputDrainTimedOut: boolean;
+        }>((resolve, reject) => {
+          settleBuildStep(
+            child,
+            {
+              onError: reject,
+              onSuccess: () => reject(new Error("expected a failed exit")),
+              onFailure: (exitCode, signal, outputDrainTimedOut) =>
+                resolve({ exitCode, signal, outputDrainTimedOut }),
+            },
+            50,
+          );
+        });
+
+        expect(await failure).toEqual({
+          exitCode: 3,
+          signal: null,
+          outputDrainTimedOut: true,
+        });
+        expect(await pidSeen).toBeGreaterThan(0);
+        // `close` waits for every holder of the pipes, so the grandchild is
+        // what kept it from firing.
+        expect(closed).toBe(false);
+      } finally {
+        if (grandchildPid !== undefined) {
+          try {
+            process.kill(grandchildPid, "SIGKILL");
+          } catch {
+            // Already gone.
+          }
+        }
+        child.kill("SIGKILL");
+        child.stdout?.destroy();
+        child.stderr?.destroy();
+      }
+    }, 30_000);
+  },
+);

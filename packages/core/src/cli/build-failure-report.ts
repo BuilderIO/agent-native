@@ -6,7 +6,10 @@ export interface BuildStepFailureInput {
   label: string;
   exitCode: number;
   signal: string | null;
-  /** True when no `close` was observed within the drain window after exit. */
+  /**
+   * True when no `close` was observed within the drain window after exit, so
+   * `output` may be a partial tail.
+   */
   outputDrainTimedOut?: boolean;
   template?: string;
   /** The last 8,192 characters of each stream; read here, never sent. */
