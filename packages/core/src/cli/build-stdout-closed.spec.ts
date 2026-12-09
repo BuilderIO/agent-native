@@ -31,7 +31,7 @@ function buildProject(fakeVite: string): string {
 
 function runBuild(
   cwd: string,
-  opts: { closeStdoutAfterFirstChunk: boolean },
+  opts: { closeStdoutAfterBuildingMarker: boolean },
 ): Promise<{ status: number | null; stdout: string; stderr: string }> {
   const require = createRequire(import.meta.url);
   const cli = fileURLToPath(new URL("./index.ts", import.meta.url));
@@ -50,7 +50,11 @@ function runBuild(
     let closed = false;
     child.stdout.on("data", (chunk: Buffer) => {
       stdout += chunk.toString();
-      if (opts.closeStdoutAfterFirstChunk && !closed) {
+      if (
+        opts.closeStdoutAfterBuildingMarker &&
+        !closed &&
+        stdout.includes("Building...")
+      ) {
         closed = true;
         child.stdout.destroy();
       }
@@ -80,7 +84,9 @@ describe.skipIf(process.platform === "win32")("agent-native build", () => {
       }, 500);
     `);
 
-    const result = await runBuild(cwd, { closeStdoutAfterFirstChunk: true });
+    const result = await runBuild(cwd, {
+      closeStdoutAfterBuildingMarker: true,
+    });
 
     expect(result.stdout).toContain("Building...");
     expect(result.stderr).not.toContain("Unexpected error");
@@ -94,7 +100,9 @@ describe.skipIf(process.platform === "win32")("agent-native build", () => {
       process.exit(3);
     `);
 
-    const result = await runBuild(cwd, { closeStdoutAfterFirstChunk: false });
+    const result = await runBuild(cwd, {
+      closeStdoutAfterBuildingMarker: false,
+    });
 
     expect(result.stderr).toContain("fake vite exploded");
     expect(result.status).toBe(3);
