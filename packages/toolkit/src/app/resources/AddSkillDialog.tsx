@@ -355,7 +355,7 @@ export function AddSkillDialog({
               }}
             >
               {reading ? (
-                <Spinner className="size-5" />
+                <Spinner size={20} />
               ) : (
                 <IconUpload className="size-5 text-muted-foreground" />
               )}

@@ -160,6 +160,7 @@ function decodeText(bytes: Uint8Array): string | null {
   try {
     const text = textDecoder.decode(bytes);
     return text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+    // coercion-ok: bytes that aren't UTF-8 are a binary file, which null tells the caller to skip and list
   } catch {
     return null;
   }

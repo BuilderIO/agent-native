@@ -208,6 +208,7 @@ export function storedSkillFlags(metadata: string | null): SkillFlag[] {
   let parsed: unknown;
   try {
     parsed = JSON.parse(metadata);
+    // coercion-ok: metadata that isn't JSON holds no import flags, so the skill shows no flag badge
   } catch {
     return [];
   }

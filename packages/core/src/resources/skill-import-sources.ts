@@ -137,14 +137,11 @@ const GITHUB_NAME = /^[A-Za-z0-9._-]+$/;
 export function parseGitHubSkillLink(input: string): GitHubSkillLink | null {
   const trimmed = input.trim();
   if (!trimmed) return null;
-  let url: URL;
-  try {
-    url = new URL(
-      /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`,
-    );
-  } catch {
-    return null;
-  }
+  const candidate = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : `https://${trimmed}`;
+  if (!URL.canParse(candidate)) return null;
+  const url = new URL(candidate);
   const host = url.hostname.toLowerCase().replace(/^www\./, "");
   let parts: string[];
   try {
@@ -152,6 +149,7 @@ export function parseGitHubSkillLink(input: string): GitHubSkillLink | null {
       .split("/")
       .filter(Boolean)
       .map((part) => decodeURIComponent(part));
+    // coercion-ok: a path with a broken percent escape is not a GitHub link, and null is how callers learn that
   } catch {
     return null;
   }
