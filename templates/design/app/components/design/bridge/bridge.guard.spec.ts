@@ -6201,7 +6201,7 @@ describe("editor chrome bridge — text editing session", () => {
     await page.waitForSelector("[data-agent-native-text-editing]");
   }
 
-  async function launchTextEditPage(browser: BrowserContext) {
+  async function launchTextEditPage(browser: ReturnType<typeof isolatedBrowser>) {
     const pageErrors: string[] = [];
     const page = await browser.newPage({
       viewport: { width: 900, height: 700 },
