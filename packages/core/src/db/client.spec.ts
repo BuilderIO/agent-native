@@ -98,26 +98,44 @@ describe("PGlite dev reloads", () => {
     const liveThread = new BroadcastChannel(
       "agent-native-pglite-process-locks",
     );
+    const held = new Set(["live"]);
+    const writeLock = (token: string) =>
+      writeFileSync(lockPath, JSON.stringify({ pid: process.pid, token }));
+    const readLock = () => JSON.parse(readFileSync(lockPath, "utf8"));
+    let onHeld: (held: unknown) => void = () => {};
     liveThread.onmessage = (event) => {
-      const probe = (event as { data: { probe?: string } }).data.probe;
-      if (probe === "live") liveThread.postMessage({ held: probe });
+      const data = (event as { data: { probe?: string; held?: string } }).data;
+      if (data.held) onHeld(data.held);
+      if (data.probe === "taken-while-probing") {
+        writeLock("racer");
+        held.add("racer");
+      } else if (data.probe && held.has(data.probe)) {
+        liveThread.postMessage({ held: data.probe });
+      }
     };
     try {
-      writeFileSync(
-        lockPath,
-        JSON.stringify({ pid: process.pid, token: "live" }),
-      );
+      writeLock("live");
       await expect(getPgliteClient(`pglite:${dataDir}`)).rejects.toThrow(
         /already owned by process/,
       );
-      expect(JSON.parse(readFileSync(lockPath, "utf8")).token).toBe("live");
+      expect(readLock().token).toBe("live");
 
-      writeFileSync(
-        lockPath,
-        JSON.stringify({ pid: process.pid, token: "dead" }),
+      writeLock("taken-while-probing");
+      await expect(getPgliteClient(`pglite:${dataDir}`)).rejects.toThrow(
+        /already owned by process/,
       );
+      expect(readLock().token).toBe("racer");
+
+      writeLock("dead");
       await getPgliteClient(`pglite:${dataDir}`);
-      expect(JSON.parse(readFileSync(lockPath, "utf8")).token).not.toBe("dead");
+      const reclaimed = readLock();
+      expect(reclaimed.pid).toBe(process.pid);
+      expect(reclaimed.token).toMatch(new RegExp(`^${process.pid}:`));
+
+      const answer = new Promise((resolve) => (onHeld = resolve));
+      liveThread.postMessage({ probe: "not-held" });
+      liveThread.postMessage({ probe: reclaimed.token });
+      await expect(answer).resolves.toBe(reclaimed.token);
     } finally {
       liveThread.close();
     }
