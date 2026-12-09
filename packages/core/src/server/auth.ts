@@ -6542,6 +6542,9 @@ async function mountBetterAuthRoutes(
             });
           }
 
+          if (state.handoffScheme) {
+            return oauthCallbackResponse(event, email, { returnUrl });
+          }
           return oauthCallbackResponse(event, email, {
             sessionToken,
             desktop,
