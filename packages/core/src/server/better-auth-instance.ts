@@ -115,6 +115,7 @@ import {
   signupAttributionContextFromCookieHeader,
   signupAttributionContextFromHeaders,
 } from "./attribution.js";
+import { verificationEmailFailureLogFields } from "./auth-email-logging.js";
 import {
   requestConsentCategoryStateFromHeaders,
   type ConsentCategoryState,
@@ -128,11 +129,7 @@ import {
 import { getWorkspaceA2ADerivedSecret } from "./derived-secret.js";
 import { emailAuthLinkLandingUrl } from "./email-auth-links.js";
 import { resolveEmailPasswordAuthPolicy } from "./email-password-auth-policy.js";
-import {
-  EmailProviderError,
-  getDeploymentEmailReadiness,
-  sendEmail,
-} from "./email.js";
+import { getDeploymentEmailReadiness, sendEmail } from "./email.js";
 import {
   canonicalFrameworkPathname,
   publicFrameworkPath,
@@ -2457,20 +2454,10 @@ async function createBetterAuthInstance(
         timeoutMs: VERIFICATION_EMAIL_TIMEOUT_MS,
       });
     } catch (error) {
-      console.error("[auth] verification email send failed", {
-        readiness: emailReadiness.status,
-        recipientDomain: user.email.split("@")[1],
-        ...(error instanceof EmailProviderError
-          ? {
-              provider: error.provider,
-              status: error.responseStatus,
-              response: error.responseBody.replace(
-                /[^\s<>"'@]+@[^\s<>"',;]+/g,
-                "[email]",
-              ),
-            }
-          : { deploymentProvider: emailReadiness.provider, error }),
-      });
+      console.error(
+        "[auth] verification email send failed",
+        verificationEmailFailureLogFields(error, emailReadiness, user.email),
+      );
       throw error;
     }
   };
