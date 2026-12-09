@@ -461,6 +461,7 @@ describe("Skills page", () => {
               name: "review-feedback",
               description: "Answer review comments",
               folder: "",
+              fingerprint: "fp-1",
               files: [{ path: "SKILL.md", size: 40 }],
               flags: [],
             };
@@ -528,7 +529,7 @@ describe("Skills page", () => {
       );
       expect(imports[1]).toMatchObject({
         mode: "add",
-        pick: ["review-feedback"],
+        pick: [{ slug: "review-feedback", fingerprint: "fp-1" }],
         shared: scope === "shared",
       });
       expect(onCreated).toHaveBeenCalledWith({ id: "new-skill" });
@@ -595,6 +596,80 @@ describe("Skills page", () => {
     );
     expect(dialogButtons()).toContain("Add for me");
     expect(dialogButtons()).not.toContain("Add for everyone");
+  });
+
+  it("shows the new preview when a skill changed after it was previewed", async () => {
+    const modes: string[] = [];
+    let previews = 0;
+    const importFetch = vi.fn(
+      async (input: RequestInfo | URL, init?: RequestInit) => {
+        if (String(input) === "/_agent-native/resources/skills-import") {
+          const body = JSON.parse(String(init?.body)) as { mode: string };
+          modes.push(body.mode);
+          if (body.mode === "add") {
+            return Response.json(
+              {
+                error:
+                  "pdf changed since the preview. Look it over again before adding it.",
+                errorCode: "changed",
+              },
+              { status: 409 },
+            );
+          }
+          previews += 1;
+          return Response.json({
+            via: "public",
+            skills: [
+              {
+                slug: "pdf",
+                name: "pdf",
+                description: previews === 1 ? "First look" : "Second look",
+                folder: "pdf",
+                fingerprint: `fp-${previews}`,
+                files: [{ path: "SKILL.md", size: 10 }],
+                flags: [],
+              },
+            ],
+            skipped: [],
+          });
+        }
+        return fetchMock(input, init);
+      },
+    );
+    vi.stubGlobal("fetch", importFetch);
+    await renderPage(() => (
+      <AddSkillMenu scope="personal" placement="empty" onCreated={() => {}} />
+    ));
+    const add = addSkillButton();
+    await act(async () => add.click());
+    const box = required(
+      document.querySelector<HTMLTextAreaElement>(
+        "[data-add-skill-dialog] textarea",
+      ),
+      "skill text box",
+    );
+    await typeInto(box, "https://github.com/acme/skills/tree/main/pdf");
+    await act(async () => {
+      dialogButton("Find skills").click();
+    });
+    await vi.waitFor(() =>
+      expect(document.querySelector("[data-skill-preview]")).not.toBeNull(),
+    );
+    await act(async () => {
+      dialogButton("Add for me").click();
+    });
+
+    await vi.waitFor(() =>
+      expect(modes).toEqual(["preview", "add", "preview"]),
+    );
+    const dialog = required(
+      document.querySelector("[data-add-skill-dialog]"),
+      "dialog",
+    );
+    await vi.waitFor(() => expect(dialog.textContent).toContain("Second look"));
+    expect(dialog.textContent).toContain(
+      "pdf changed since the preview. Look it over again before adding it.",
+    );
   });
 
   it("says who each group is for and lists Dispatch skills", async () => {

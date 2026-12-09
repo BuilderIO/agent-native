@@ -33,7 +33,6 @@ import {
 } from "@tabler/icons-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
-import { resolveSettingsAppIdentity } from "../settings/shell/app-identity.js";
 import { toast } from "../shared/toast.js";
 import { requestSkillFromAgent } from "./ResourcesPanel.js";
 import {
@@ -70,6 +69,37 @@ function errorText(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
+interface RefusedImport {
+  status?: unknown;
+  errorCode?: unknown;
+  details?: { need?: unknown; appId?: unknown };
+}
+
+function githubConnectApp(failure: unknown): string | null {
+  const refused = failure as RefusedImport | null;
+  if (refused?.errorCode !== "connection_required") return null;
+  if (refused.details?.need === "admin_required") return null;
+  const appId = refused.details?.appId;
+  return typeof appId === "string" && appId ? appId : null;
+}
+
+function changedSincePreview(failure: unknown): boolean {
+  const refused = failure as RefusedImport | null;
+  return refused?.status === 409 && refused.errorCode === "changed";
+}
+
+function droppedText(transfer: DataTransfer): string {
+  const hasFiles = Array.from(transfer.items).some(
+    (item) => item.kind === "file",
+  );
+  if (hasFiles) return "";
+  return (
+    transfer.getData("text/plain") || transfer.getData("text/uri-list")
+  ).trim();
+}
+
+const SKIPPED_NAMES_SHOWN = 5;
+
 export function AddSkillDialog({
   open,
   onOpenChange,
@@ -101,9 +131,11 @@ export function AddSkillDialog({
   const [reading, setReading] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [describing, setDescribing] = useState(false);
-  const [needsGithub, setNeedsGithub] = useState(false);
+  const [githubApp, setGithubApp] = useState<string | null>(null);
+  const generation = useRef(0);
 
   useEffect(() => {
+    generation.current += 1;
     if (!open) return;
     setText("");
     setSource(null);
@@ -113,31 +145,32 @@ export function AddSkillDialog({
     setReading(false);
     setDragging(false);
     setDescribing(false);
-    setNeedsGithub(false);
+    setGithubApp(null);
   }, [open]);
 
   const kind = classifySkillText(text);
   const busy = reading || preview.isPending || add.isPending || describing;
   const filesLabel = t("agentChat.settingsResources.skills.import.yourFiles");
 
-  const showPreview = async (next: SkillImportSource, label: string) => {
+  const showPreview = async (
+    next: SkillImportSource,
+    label: string,
+  ): Promise<boolean> => {
+    const run = generation.current;
     setError(null);
-    setNeedsGithub(false);
+    setGithubApp(null);
     try {
       const result = await preview.mutateAsync(next);
+      if (generation.current !== run) return false;
       setSource({ source: next, label });
       setFound(result);
       setPicked(new Set(result.skills.map((skill) => skill.slug)));
+      return true;
     } catch (failure) {
+      if (generation.current !== run) return false;
       setError(errorText(failure));
-      const refused = failure as {
-        errorCode?: unknown;
-        details?: { need?: unknown };
-      };
-      setNeedsGithub(
-        refused.errorCode === "connection_required" &&
-          refused.details?.need !== "admin_required",
-      );
+      setGithubApp(githubConnectApp(failure));
+      return false;
     }
   };
 
@@ -165,16 +198,19 @@ export function AddSkillDialog({
   };
 
   const takeFiles = async (load: () => Promise<PickedSkillFile[]>) => {
+    const run = generation.current;
     setError(null);
     setReading(true);
     let next: SkillImportSource;
     try {
       next = await skillImportSourceForFiles(await load());
     } catch (failure) {
+      if (generation.current !== run) return;
       setError(filesProblem(failure));
       setReading(false);
       return;
     }
+    if (generation.current !== run) return;
     setReading(false);
     await showPreview(
       next,
@@ -209,14 +245,18 @@ export function AddSkillDialog({
   };
 
   const addPicked = async (shared: boolean) => {
-    if (!source || picked.size === 0) return;
+    if (!source || !found || picked.size === 0) return;
+    const run = generation.current;
     setError(null);
     try {
       const { added } = await add.mutateAsync({
         source: source.source,
-        pick: [...picked],
+        pick: found.skills
+          .filter((skill) => picked.has(skill.slug))
+          .map(({ slug, fingerprint }) => ({ slug, fingerprint })),
         shared,
       });
+      if (generation.current !== run) return;
       const only = added.length === 1 ? added.at(0) : undefined;
       toast.success(
         only
@@ -230,30 +270,34 @@ export function AddSkillDialog({
       onOpenChange(false);
       if (only) onAdded({ id: only.id });
     } catch (failure) {
+      if (generation.current !== run) return;
+      if (changedSincePreview(failure)) {
+        const refreshed = await showPreview(source.source, source.label);
+        if (!refreshed || generation.current !== run) return;
+      }
       setError(errorText(failure));
     }
   };
 
-  const appId = resolveSettingsAppIdentity({}).appId;
-  const connectGithub =
-    needsGithub && appId ? (
-      <Button
-        type="button"
-        size="sm"
-        variant="outline"
-        className="mt-2"
-        onClick={() =>
-          startWorkspaceProviderOAuth("github", {
-            appId,
-            scope: "user",
-            returnPath: `${window.location.pathname}${window.location.search}`,
-          })
-        }
-      >
-        <IconBrandGithub />
-        {t("agentChat.settingsResources.skills.import.connectGithub")}
-      </Button>
-    ) : null;
+  const appId = githubApp;
+  const connectGithub = appId ? (
+    <Button
+      type="button"
+      size="sm"
+      variant="outline"
+      className="mt-2"
+      onClick={() =>
+        startWorkspaceProviderOAuth("github", {
+          appId,
+          scope: "user",
+          returnPath: `${window.location.pathname}${window.location.search}`,
+        })
+      }
+    >
+      <IconBrandGithub />
+      {t("agentChat.settingsResources.skills.import.connectGithub")}
+    </Button>
+  ) : null;
 
   const errorAlert = error ? (
     <Alert variant="destructive">
@@ -311,7 +355,7 @@ export function AddSkillDialog({
                 onChange={(event) => {
                   setText(event.target.value);
                   setError(null);
-                  setNeedsGithub(false);
+                  setGithubApp(null);
                 }}
                 onKeyDown={(event) => {
                   if (
@@ -351,6 +395,13 @@ export function AddSkillDialog({
                 setDragging(false);
                 if (busy) return;
                 const transfer = event.dataTransfer;
+                const dropped = droppedText(transfer);
+                if (dropped) {
+                  setText(dropped);
+                  setError(null);
+                  setGithubApp(null);
+                  return;
+                }
                 void takeFiles(() => pickedFromDrop(transfer));
               }}
             >
@@ -568,11 +619,21 @@ function SkillImportPreviewStep({
       {binary.length > 0 || outside.length > 0 ? (
         <div className="space-y-0.5 text-xs text-muted-foreground">
           {binary.length > 0 ? (
-            <p>
-              {t("agentChat.settingsResources.skills.import.skippedBinary", {
-                count: binary.length,
-              })}
-            </p>
+            <>
+              <p>
+                {t("agentChat.settingsResources.skills.import.skippedBinary", {
+                  count: binary.length,
+                })}
+              </p>
+              <ul className="font-mono text-[11px]" data-skipped-binary>
+                {binary.slice(0, SKIPPED_NAMES_SHOWN).map((file) => (
+                  <li key={file.path} className="truncate">
+                    {file.path}
+                  </li>
+                ))}
+                {binary.length > SKIPPED_NAMES_SHOWN ? <li>…</li> : null}
+              </ul>
+            </>
           ) : null}
           {outside.length > 0 ? (
             <p>

@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { AgentConnectionRequiredError } from "../action.js";
 import {
   fetchGitHubSkillFiles,
+  githubRefCandidates,
   githubSkillFolder,
   parseGitHubSkillLink,
   readSkillZip,
@@ -81,6 +82,20 @@ describe("parseGitHubSkillLink", () => {
     });
   });
 
+  it("reads a raw link that spells out refs/heads", () => {
+    expect(
+      parseGitHubSkillLink(
+        "https://raw.githubusercontent.com/acme/skills/refs/heads/main/skills/pdf/SKILL.md",
+      ),
+    ).toMatchObject({ ref: "main", path: "skills/pdf/SKILL.md", isFile: true });
+  });
+
+  it("refuses a link with a broken escape", () => {
+    expect(
+      parseGitHubSkillLink("https://github.com/acme/skills/tree/main/%E0%A4%A"),
+    ).toBeNull();
+  });
+
   it("refuses links it can't import", () => {
     expect(parseGitHubSkillLink("https://gitlab.com/acme/skills")).toBeNull();
     expect(parseGitHubSkillLink("https://github.com/acme")).toBeNull();
@@ -88,6 +103,38 @@ describe("parseGitHubSkillLink", () => {
       parseGitHubSkillLink("https://github.com/acme/skills/issues/3"),
     ).toBeNull();
     expect(parseGitHubSkillLink("Write release notes for me")).toBeNull();
+  });
+});
+
+describe("githubRefCandidates", () => {
+  it("tries moving folders into a branch name that has slashes", () => {
+    const link = must(
+      parseGitHubSkillLink(
+        "https://github.com/acme/skills/tree/feature/x/skills/pdf",
+      ),
+    );
+    expect(
+      githubRefCandidates(link).map(({ ref, path }) => [ref, path]),
+    ).toEqual([
+      ["feature", "x/skills/pdf"],
+      ["feature/x", "skills/pdf"],
+      ["feature/x/skills", "pdf"],
+      ["feature/x/skills/pdf", ""],
+    ]);
+  });
+
+  it("keeps the file name in a file link's path", () => {
+    const link = must(
+      parseGitHubSkillLink(
+        "https://github.com/acme/skills/blob/feature/x/SKILL.md",
+      ),
+    );
+    expect(
+      githubRefCandidates(link).map(({ ref, path }) => [ref, path]),
+    ).toEqual([
+      ["feature", "x/SKILL.md"],
+      ["feature/x", "SKILL.md"],
+    ]);
   });
 });
 
@@ -100,6 +147,20 @@ describe("readSkillZip", () => {
     expect(
       decoder.decode(must(files.find((f) => f.path === "pdf/ref/a.md")).bytes),
     ).toBe("a");
+  });
+
+  it("counts only the files it keeps", async () => {
+    const archive = await zipOf({
+      "__MACOSX/._a.md": "x",
+      ".DS_Store": "x",
+      "a.md": "a",
+      "other/b.md": "b",
+    });
+    const files = await readSkillZip(archive, {
+      limits: { maxFiles: 1 },
+      include: (path) => !path.startsWith("other/"),
+    });
+    expect(paths(files)).toEqual(["a.md"]);
   });
 
   it("says when a file isn't a ZIP", async () => {
@@ -229,8 +290,81 @@ describe("fetchGitHubSkillFiles", () => {
     expect(paths(result.files)).toEqual(["pdf/SKILL.md", "pdf/ref/a.md"]);
     expect(fetchImpl).toHaveBeenCalledWith(
       "https://codeload.github.com/acme/skills/zip/main",
-      { redirect: "follow" },
+      expect.objectContaining({ redirect: "follow" }),
     );
+  });
+
+  it("falls back to the public archive when the connection can't see the repository", async () => {
+    const runtime = {
+      listGitHubRepositoryFiles: vi.fn(async () => {
+        throw new Error("GitHub list repository files failed with HTTP 403");
+      }),
+      readGitHubRepositoryFile: vi.fn(),
+    };
+    const archive = await zipOf({
+      "skills-main/skills/pdf/SKILL.md": "# pdf",
+    });
+    const fetchImpl = vi.fn(async () => new Response(archive, { status: 200 }));
+    const link = must(
+      parseGitHubSkillLink(
+        "https://github.com/acme/skills/tree/main/skills/pdf",
+      ),
+    );
+    const result = await fetchGitHubSkillFiles(link, {
+      runtime: runtime as never,
+      fetchImpl: fetchImpl as never,
+    });
+    expect(result.via).toBe("public");
+    expect(paths(result.files)).toEqual(["pdf/SKILL.md"]);
+  });
+
+  it("finds a branch whose name has a slash", async () => {
+    const base = fakeRuntime({ "skills/pdf/SKILL.md": "# pdf" });
+    const runtime = {
+      ...base,
+      listGitHubRepositoryFiles: vi.fn(
+        async (args: { path?: string; ref?: string }) => {
+          if (args.ref !== "feature/x") {
+            throw new Error(
+              "GitHub list repository files failed with HTTP 404",
+            );
+          }
+          return base.listGitHubRepositoryFiles(args);
+        },
+      ),
+    };
+    const fetchImpl = vi.fn(
+      async () => new Response("Not Found", { status: 404 }),
+    );
+    const link = must(
+      parseGitHubSkillLink(
+        "https://github.com/acme/skills/tree/feature/x/skills/pdf",
+      ),
+    );
+    const result = await fetchGitHubSkillFiles(link, {
+      runtime,
+      fetchImpl: fetchImpl as never,
+    });
+    expect(result.link).toMatchObject({ ref: "feature/x", path: "skills/pdf" });
+    expect(paths(result.files)).toEqual(["pdf/SKILL.md"]);
+  });
+
+  it("says when a linked SKILL.md isn't there", async () => {
+    const runtime = fakeRuntime({ "skills/pdf/README.md": "readme" });
+    const fetchImpl = vi.fn(
+      async () => new Response("Not Found", { status: 404 }),
+    );
+    const link = must(
+      parseGitHubSkillLink(
+        "https://github.com/acme/skills/blob/main/skills/pdf/SKILL.md",
+      ),
+    );
+    await expect(
+      fetchGitHubSkillFiles(link, {
+        runtime,
+        fetchImpl: fetchImpl as never,
+      }),
+    ).rejects.toMatchObject({ reason: "empty-path" });
   });
 
   it("says to connect GitHub when a repository isn't public", async () => {

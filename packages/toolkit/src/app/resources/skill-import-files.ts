@@ -9,13 +9,15 @@ const GITHUB_LINK =
   /^(?:https?:\/\/)?(?:www\.)?(?:github\.com|raw\.githubusercontent\.com)\/\S+$/i;
 const FRONTMATTER = /^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/;
 const HEADING = /^#{1,6}\s+(.+)$/m;
+const LEADING_HEADING = /^#{1,6}\s+\S/;
 
 export function classifySkillText(text: string): SkillTextKind {
   const trimmed = text.trim();
   if (!trimmed) return "empty";
   if (GITHUB_LINK.test(trimmed)) return "github";
   if (FRONTMATTER.test(trimmed)) return "skill";
-  if (HEADING.test(trimmed) && trimmed.split("\n").length > 2) return "skill";
+  const lines = trimmed.split(/\r?\n/).filter((line) => line.trim() !== "");
+  if (lines.length > 1 && LEADING_HEADING.test(trimmed)) return "skill";
   return "description";
 }
 
@@ -109,14 +111,21 @@ export async function pickedFromDrop(
   transfer: DataTransfer,
 ): Promise<PickedSkillFile[]> {
   const entries: FileSystemEntry[] = [];
+  const loose: File[] = [];
   for (const item of Array.from(transfer.items)) {
     if (item.kind !== "file") continue;
     const entry = item.webkitGetAsEntry();
-    if (!entry) return pickedFromInput(transfer.files);
-    entries.push(entry);
+    if (entry) {
+      entries.push(entry);
+      continue;
+    }
+    const file = item.getAsFile();
+    if (file) loose.push(file);
   }
-  if (entries.length === 0) return pickedFromInput(transfer.files);
-  const out: PickedSkillFile[] = [];
+  if (entries.length === 0 && loose.length === 0) {
+    return pickedFromInput(transfer.files);
+  }
+  const out: PickedSkillFile[] = pickedFromInput(loose);
   for (const entry of entries) await collectEntry(entry, out);
   return out;
 }
@@ -152,14 +161,16 @@ export async function skillImportSourceForFiles(
   if (bytes > SKILL_IMPORT_MAX_BYTES) {
     throw new SkillFilesError({ kind: "tooLarge", bytes });
   }
-  const zip = picked.find(({ path }) => isZipName(path));
-  if (zip) {
-    if (picked.length > 1) throw new SkillFilesError({ kind: "oneZip" });
+  const only = picked.length === 1 ? picked.at(0) : undefined;
+  if (only && isZipName(only.path)) {
     return {
       kind: "zip",
-      name: zip.file.name,
-      data: await readBase64(zip.file),
+      name: only.file.name,
+      data: await readBase64(only.file),
     };
+  }
+  if (picked.some(({ path }) => isZipName(path) && !path.includes("/"))) {
+    throw new SkillFilesError({ kind: "oneZip" });
   }
   const files: Array<{ path: string; data: string }> = [];
   for (const { path, file } of picked) {

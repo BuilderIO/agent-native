@@ -109,6 +109,42 @@ describe("bundleSkillImport", () => {
     expect(must(must(result.skills[0]).files[0]).path).toBe("SKILL.md");
   });
 
+  it("treats one .markdown file as the skill too", () => {
+    const result = bundleSkillImport([
+      file("weekly-report.markdown", "Write the weekly report."),
+    ]);
+    expect(must(result.skills[0]).slug).toBe("weekly-report");
+    expect(must(must(result.skills[0]).files[0]).path).toBe("SKILL.md");
+  });
+
+  it("keeps SKILL.md over another spelling in the same folder", () => {
+    const result = bundleSkillImport([
+      file("s/SKILL.md", skillMd("s")),
+      file("s/skill.md", "An older copy."),
+    ]);
+    expect(must(result.skills[0]).files.map((f) => f.path)).toEqual([
+      "SKILL.md",
+    ]);
+    expect(result.skipped).toContainEqual({
+      path: "s/skill.md",
+      reason: "ignored",
+    });
+  });
+
+  it("skips a text file that carries image bytes", () => {
+    const result = bundleSkillImport([
+      file("s/SKILL.md", skillMd("s")),
+      file(
+        "s/logo.md",
+        "![logo](data:image/png;base64,iVBORw0KGgoAAAANSUhEUg)",
+      ),
+    ]);
+    expect(result.skipped).toContainEqual({
+      path: "s/logo.md",
+      reason: "binary",
+    });
+  });
+
   it("names a root SKILL.md with no name from the fallback", () => {
     const result = bundleSkillImport([file("SKILL.md", "Just text.")], {
       fallbackName: "From Upload",
@@ -241,5 +277,21 @@ describe("flagSkillFile", () => {
       [],
     );
     expect(flagSkillFile("scripts/local.py", "print(1 + 1)\n")).toEqual([]);
+  });
+
+  it("flags a fetch call but not words that contain fetch", () => {
+    expect(
+      flagSkillFile("scripts/get.js", "await fetch(url);\n")[0]?.kind,
+    ).toBe("network-script");
+    expect(
+      flagSkillFile("scripts/get.py", "requests.request('GET', url)\n")[0]
+        ?.kind,
+    ).toBe("network-script");
+    expect(
+      flagSkillFile(
+        "scripts/warm.js",
+        "prefetchAssets();\nconst fetched = 1;\n",
+      ),
+    ).toEqual([]);
   });
 });

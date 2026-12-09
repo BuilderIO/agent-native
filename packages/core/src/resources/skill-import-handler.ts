@@ -387,6 +387,7 @@ export async function handleSkillImport(event: H3Event) {
       return {
         error: `${skill?.name ?? "A skill you picked"} changed since the preview. Look it over again before adding it.`,
         reason: "changed",
+        errorCode: "changed",
       };
     }
     picked.push(skill);

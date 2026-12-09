@@ -37,6 +37,18 @@ describe("classifySkillText", () => {
     expect(classifySkillText("https://example.com/skills")).toBe("description");
   });
 
+  it("counts text as a skill only when it starts with a heading", () => {
+    expect(classifySkillText("# Standup\nAsk each person for blockers.")).toBe(
+      "skill",
+    );
+    expect(classifySkillText("# Standup")).toBe("description");
+    expect(
+      classifySkillText(
+        "Make me a skill that\n# lists the blockers\nfor standup",
+      ),
+    ).toBe("description");
+  });
+
   it("names pasted text from its first heading", () => {
     expect(pastedSkillName("# Release notes\n\nSteps")).toBe("Release notes");
     expect(pastedSkillName("No heading")).toBeUndefined();
@@ -84,6 +96,19 @@ describe("skillImportSourceForFiles", () => {
         ]),
       ),
     ).rejects.toMatchObject({ problem: { kind: "oneZip" } });
+  });
+
+  it("sends a ZIP inside a picked folder as one of its files", async () => {
+    const source = await skillImportSourceForFiles(
+      pickedFromInput([
+        fileAt("pdf/SKILL.md", "a"),
+        fileAt("pdf/assets/sample.zip", "zip"),
+      ]),
+    );
+    expect(source).toMatchObject({ kind: "files" });
+    expect(
+      source.kind === "files" ? source.files.map((file) => file.path) : [],
+    ).toEqual(["pdf/SKILL.md", "pdf/assets/sample.zip"]);
   });
 
   it("stops before sending files over the size limit", async () => {
