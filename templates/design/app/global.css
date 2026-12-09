@@ -210,6 +210,9 @@ svg[data-design-icon] {
 @media (min-width: 64rem) {
   .agent-prompt-home-hero > h2 {
     @apply type-display;
+    font-size: var(--font-size-8);
+    line-height: var(--line-height-8);
+    letter-spacing: var(--letter-spacing-8);
   }
 }
 [data-design-home-composer] [data-agent-composer-slot="root"] {

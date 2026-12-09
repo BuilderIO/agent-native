@@ -2674,44 +2674,133 @@ function parseBuilderAccountProvisioningResponse(
 export async function provisionBuilderAccount(input: {
   /** Version 3 is rejected by older servers rather than connecting an existing account. */
   newAccountOnly?: boolean;
+  studio?: {
+    agentNativeUserId: string;
+    agentNativeOrgId: string;
+    spaceId?: string;
+    builderAccessToken?: string;
+  };
   email: string;
   name?: string;
   agentNativeApp?: string;
   agentNativeTemplate?: string;
 }): Promise<BuilderRelayCredentials> {
-  const email = input.email.trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320) {
-    throw new Error("Builder account provisioning requires a valid email.");
-  }
+  const email = normalizeProvisioningEmail(input.email);
   const name =
     input.name?.trim().slice(0, 120) || email.slice(0, email.indexOf("@"));
   const agentNativeApp = cleanTrackingParam(input.agentNativeApp);
   const agentNativeTemplate = cleanTrackingParam(input.agentNativeTemplate);
-  const version = input.newAccountOnly
-    ? "agent-native-account-v3"
-    : agentNativeApp || agentNativeTemplate
-      ? "agent-native-account-v2"
-      : "agent-native-account-v1";
+  const studio = input.studio;
+  const link = Boolean(studio?.builderAccessToken);
+  const version = link
+    ? "agent-native-account-v6"
+    : studio
+      ? "agent-native-account-v4"
+      : input.newAccountOnly
+        ? "agent-native-account-v3"
+        : agentNativeApp || agentNativeTemplate
+          ? "agent-native-account-v2"
+          : "agent-native-account-v1";
+  const { status, parsed, rawErrorBody, bodyReadErrorType } =
+    await postSignedAccountRequest(
+      link
+        ? "/api/v1/accounts/agent-native/link"
+        : "/api/v1/accounts/agent-native",
+      version,
+      [
+        email,
+        name,
+        ...(version !== "agent-native-account-v1"
+          ? [agentNativeApp ?? "", agentNativeTemplate ?? ""]
+          : []),
+        ...(input.newAccountOnly && !studio ? ["new-account-only"] : []),
+        ...(studio
+          ? [
+              "studio",
+              studio.spaceId ?? "",
+              studio.agentNativeUserId,
+              studio.agentNativeOrgId,
+              ...(link ? [studio.builderAccessToken ?? ""] : []),
+            ]
+          : []),
+      ],
+      {
+        email,
+        name,
+        ...(input.newAccountOnly && !studio ? { newAccountOnly: true } : {}),
+        ...(studio
+          ? {
+              studio: true,
+              agentNativeUserId: studio.agentNativeUserId,
+              agentNativeOrgId: studio.agentNativeOrgId,
+              ...(studio.spaceId ? { spaceId: studio.spaceId } : {}),
+              ...(link
+                ? { builderAccessToken: studio.builderAccessToken }
+                : {}),
+            }
+          : {}),
+        ...(agentNativeApp ? { agentNativeApp } : {}),
+        ...(agentNativeTemplate ? { agentNativeTemplate } : {}),
+      },
+    );
+  try {
+    return parseBuilderAccountProvisioningResponse(parsed);
+  } catch (error) {
+    throw new BuilderAccountProvisioningError(
+      error instanceof Error
+        ? error.message
+        : "Builder account provisioning failed",
+      undefined,
+      status,
+      builderProvisioningErrorBody(parsed, rawErrorBody),
+      bodyReadErrorType,
+      "invalid_response",
+    );
+  }
+}
+
+/** Removes a Studio member from one space and deactivates their keys for it. */
+export async function removeBuilderSpaceMember(input: {
+  email: string;
+  spaceId: string;
+}): Promise<void> {
+  const email = normalizeProvisioningEmail(input.email);
+  await postSignedAccountRequest(
+    "/api/v1/accounts/agent-native/remove-member",
+    "agent-native-account-v5",
+    [email, "", "", "", "remove-member", input.spaceId],
+    { email, spaceId: input.spaceId },
+  );
+}
+
+function normalizeProvisioningEmail(raw: string): string {
+  const email = raw.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320) {
+    throw new Error("Builder account provisioning requires a valid email.");
+  }
+  return email;
+}
+
+async function postSignedAccountRequest(
+  path: string,
+  version: string,
+  signedFields: string[],
+  body: Record<string, unknown>,
+): Promise<{
+  status: number;
+  parsed: Record<string, unknown>;
+  rawErrorBody: string | null;
+  bodyReadErrorType: string | null;
+}> {
   const timestamp = String(Date.now());
   const requestId = randomBytes(32).toString("base64url");
-  const signaturePayload = [
-    version,
-    timestamp,
-    requestId,
-    email,
-    name,
-    ...(version !== "agent-native-account-v1"
-      ? [agentNativeApp ?? "", agentNativeTemplate ?? ""]
-      : []),
-    ...(input.newAccountOnly ? ["new-account-only"] : []),
-  ].join("\n");
   const signature = createHmac("sha256", builderAccountProvisioningSecret())
-    .update(signaturePayload)
+    .update([version, timestamp, requestId, ...signedFields].join("\n"))
     .digest("base64url");
   let response: Response;
   try {
     response = await fetchBuilderApi(
-      new URL("/api/v1/accounts/agent-native", getBuilderApiHost()),
+      new URL(path, getBuilderApiHost()),
       {
         method: "POST",
         headers: {
@@ -2721,13 +2810,7 @@ export async function provisionBuilderAccount(input: {
           "x-agent-native-account-request-id": requestId,
           "x-agent-native-account-signature": signature,
         },
-        body: JSON.stringify({
-          email,
-          name,
-          ...(input.newAccountOnly ? { newAccountOnly: true } : {}),
-          ...(agentNativeApp ? { agentNativeApp } : {}),
-          ...(agentNativeTemplate ? { agentNativeTemplate } : {}),
-        }),
+        body: JSON.stringify(body),
       },
       "account provisioning",
     );
@@ -2797,20 +2880,7 @@ export async function provisionBuilderAccount(input: {
       bodyReadErrorType,
     );
   }
-  try {
-    return parseBuilderAccountProvisioningResponse(parsed);
-  } catch (error) {
-    throw new BuilderAccountProvisioningError(
-      error instanceof Error
-        ? error.message
-        : "Builder account provisioning failed",
-      undefined,
-      response.status,
-      builderProvisioningErrorBody(parsed, rawErrorBody),
-      bodyReadErrorType,
-      "invalid_response",
-    );
-  }
+  return { status: response.status, parsed, rawErrorBody, bodyReadErrorType };
 }
 
 /**

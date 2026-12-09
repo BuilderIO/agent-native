@@ -9,6 +9,7 @@ import {
   Plugin,
   PluginKey,
   type EditorState,
+  type Selection,
   type Transaction,
 } from "@tiptap/pm/state";
 import { Decoration, DecorationSet, type EditorView } from "@tiptap/pm/view";
@@ -190,6 +191,10 @@ const INPUT_EVENTS = [
 
 const INPUT_WINDOW_MS = 250;
 
+const SUGGESTING_READ_ONLY_ATTRIBUTE = "data-suggesting-read-only";
+
+const EDITING_KEYS = new Set(["Backspace", "Delete", "Enter"]);
+
 export function suggestingReadOnlyBlocksPlugin(
   isSuggesting: () => boolean,
   onRefused?: () => void,
@@ -197,6 +202,24 @@ export function suggestingReadOnlyBlocksPlugin(
   let cached: { doc: ProseMirrorNode; decorations: DecorationSet } | null =
     null;
   let input: { view: EditorView; at: number } | null = null;
+  let pointed: { view: EditorView; selection: Selection } | null = null;
+  const inputJustNow = (view: EditorView) =>
+    input?.view === view && performance.now() - input.at < INPUT_WINDOW_MS;
+  const refusesPointedInput = (view: EditorView) => {
+    if (
+      !isSuggesting() ||
+      pointed?.view !== view ||
+      !view.state.selection.eq(pointed.selection)
+    )
+      return false;
+    onRefused?.();
+    return true;
+  };
+  const refusesPointedEvent = (view: EditorView, event: Event) => {
+    if (!refusesPointedInput(view)) return false;
+    event.preventDefault();
+    return true;
+  };
   return new Plugin({
     key: readOnlyBlocksKey,
     isSuggesting,
@@ -209,12 +232,36 @@ export function suggestingReadOnlyBlocksPlugin(
         )
           input = { view: editorView, at: performance.now() };
       };
+      const notePointer = (event: Event) => {
+        const part =
+          event.target instanceof Element
+            ? event.target.closest(`[${SUGGESTING_READ_ONLY_ATTRIBUTE}]`)
+            : null;
+        pointed =
+          isSuggesting() && part && editorView.dom.contains(part)
+            ? { view: editorView, selection: editorView.state.selection }
+            : null;
+      };
+      const forgetPointer = () => {
+        if (pointed?.view === editorView) pointed = null;
+      };
       for (const type of INPUT_EVENTS)
         page.addEventListener(type, noteInput, true);
+      editorView.dom.addEventListener("mousedown", notePointer, true);
+      editorView.dom.addEventListener("focusout", forgetPointer);
       return {
+        update(view, previous) {
+          if (pointed?.view !== view) return;
+          if (view.state.doc !== previous.doc && !inputJustNow(view))
+            pointed = { view, selection: view.state.selection };
+          else if (!view.state.selection.eq(pointed.selection)) pointed = null;
+        },
         destroy() {
           for (const type of INPUT_EVENTS)
             page.removeEventListener(type, noteInput, true);
+          editorView.dom.removeEventListener("mousedown", notePointer, true);
+          editorView.dom.removeEventListener("focusout", forgetPointer);
+          forgetPointer();
         },
       };
     },
@@ -234,6 +281,14 @@ export function suggestingReadOnlyBlocksPlugin(
       return false;
     },
     props: {
+      handleDOMEvents: {
+        keydown: (view, event) =>
+          EDITING_KEYS.has(event.key) && refusesPointedEvent(view, event),
+        beforeinput: refusesPointedEvent,
+        paste: refusesPointedEvent,
+        cut: refusesPointedEvent,
+      },
+      handleKeyPress: (view) => refusesPointedInput(view),
       decorations(state) {
         if (!isSuggesting()) return null;
         if (cached?.doc !== state.doc) {
@@ -242,7 +297,10 @@ export function suggestingReadOnlyBlocksPlugin(
             decorations: DecorationSet.create(
               state.doc,
               frozenSuggestionRanges(state.doc).map(({ from, to }) =>
-                Decoration.node(from, to, { contenteditable: "false" }),
+                Decoration.node(from, to, {
+                  contenteditable: "false",
+                  [SUGGESTING_READ_ONLY_ATTRIBUTE]: "true",
+                }),
               ),
             ),
           };

@@ -5,6 +5,7 @@ import { expect, waitFor, within } from "storybook/test";
 import { DesignSelectionProperties } from "../../../src/ui/base-ui/design-property-inspector.js";
 import guide from "./design-property-inspector.docs.md?raw";
 import { EditorWorkspace } from "./editor-workspace.js";
+import { interactionHint } from "./interaction-hint.js";
 export default {
   title: "Patterns/Design Property Inspector",
   component: DesignSelectionProperties,
@@ -17,6 +18,11 @@ export default {
 } satisfies Meta;
 export const Nav: StoryObj = {};
 export const CustomGrid: StoryObj = {
+  decorators: [
+    interactionHint(
+      "The fields share a 24 px leading inset and 40 px action column. Turn on Auto layout to compare the grid.",
+    ),
+  ],
   render: () => (
     <div
       style={
@@ -88,6 +94,11 @@ export const CustomGrid: StoryObj = {
   },
 };
 export const AutoLayout: StoryObj = {
+  decorators: [
+    interactionHint(
+      "Turn on Auto layout next to Position to adjust alignment, spacing and flow.",
+    ),
+  ],
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Auto layout" }));
     await expect(
@@ -122,6 +133,11 @@ export const MultipleLayers: StoryObj = {
 };
 
 export const SharedFill: StoryObj = {
+  decorators: [
+    interactionHint(
+      "Use the first fill to replace the mixed fills across the selection.",
+    ),
+  ],
   ...MultipleLayers,
   play: async ({ canvas, userEvent, canvasElement }) => {
     await userEvent.click(
@@ -148,6 +164,9 @@ export const SharedFill: StoryObj = {
 };
 
 export const EditNav: StoryObj = {
+  decorators: [
+    interactionHint("Change the width of Nav and use Undo to restore it."),
+  ],
   play: async ({ canvas, userEvent, canvasElement }) => {
     const portal = within(canvasElement.ownerDocument.body);
     await userEvent.click(
@@ -180,6 +199,11 @@ export const EditNav: StoryObj = {
 };
 
 export const Constraints: StoryObj = {
+  decorators: [
+    interactionHint(
+      "Open the pin control beside X and Y to set horizontal and vertical constraints.",
+    ),
+  ],
   play: async ({ canvas, canvasElement, userEvent }) => {
     const trigger = canvas.getByRole("button", { name: "Constraints" });
     await userEvent.click(trigger);
@@ -197,6 +221,11 @@ export const Constraints: StoryObj = {
 };
 
 export const StrokeAndEffects: StoryObj = {
+  decorators: [
+    interactionHint(
+      "Add a stroke or effect to the selection using the section actions.",
+    ),
+  ],
   ...MultipleLayers,
   play: async ({ canvas, canvasElement, userEvent }) => {
     const page = within(canvasElement.ownerDocument.body);
@@ -228,6 +257,11 @@ export const StrokeAndEffects: StoryObj = {
 };
 
 export const RadiusBinding: StoryObj = {
+  decorators: [
+    interactionHint(
+      "Open the token picker in the corner radius field to bind a radius.",
+    ),
+  ],
   play: async ({ canvas, canvasElement, userEvent }) => {
     const picker = canvas.getByRole("combobox", {
       name: "Corner radius token",

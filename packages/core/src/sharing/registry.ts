@@ -194,7 +194,7 @@ export interface ShareableResourceRegistration {
    * owner and admins for access. Off by default, so an app only starts
    * emailing owners once its access screen offers the request.
    */
-  accessRequests?: boolean;
+  accessRequests?: boolean | ((resource: Record<string, unknown>) => boolean);
   /**
    * A context that can open the resource when the viewer's own can't, such
    * as the authority a Content space lends its members. Only a link's status

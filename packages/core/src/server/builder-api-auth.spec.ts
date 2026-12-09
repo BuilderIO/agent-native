@@ -82,6 +82,7 @@ vi.mock("../mcp-client/oauth-client.js", () => ({
   readMcpOAuthCredentials: readMcpOAuthCredentialsMock,
 }));
 vi.mock("./request-context.js", () => ({
+  getRequestContext: () => undefined,
   getRequestUserEmail: getRequestUserEmailMock,
   getRequestOrgId: getRequestOrgIdMock,
   getRequestBuilderStorageCredentialOrgId:

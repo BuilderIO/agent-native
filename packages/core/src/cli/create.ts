@@ -2385,6 +2385,7 @@ function postProcessStandalone(
       '"@assistant-ui/store"': '">=0.2.9 <0.2.14"',
       '"@assistant-ui/tap"': '"^0.5.14"',
       nf3: '"0.3.17"',
+      '"@react-router/fs-routes>minimatch"': '"10.2.6"',
     };
   }
   const localFrameworkOverrides = getLocalFrameworkPackageOverrides();

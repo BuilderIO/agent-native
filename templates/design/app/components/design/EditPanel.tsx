@@ -75,7 +75,6 @@ import {
   type ReactNode,
 } from "react";
 
-import type { UploadedFont } from "@/lib/font-upload";
 import { cn } from "@/lib/utils";
 import {
   PngCaptureError,
@@ -101,11 +100,11 @@ import {
   truncateOpeningTag,
   vscodeDeepLink,
 } from "./edit-panel/code-inspect-helpers";
+import { CodeSection, type CodeSectionProps } from "./edit-panel/code-section";
 import {
   ComponentSection,
   type RuntimeComponentDetails,
 } from "./edit-panel/component-section";
-import { DesignColorTokensProvider } from "./edit-panel/design-color-tokens";
 import {
   DesignSystemSection,
   type DesignSystemSectionProps,
@@ -155,6 +154,7 @@ import {
   InspectorSegment,
   SectionIconButton,
 } from "./edit-panel/inspector-controls";
+import { InspectorProviders } from "./edit-panel/inspector-edit-context";
 import {
   authoredStyleValue,
   elementWithInteractionStateStyles,
@@ -162,10 +162,8 @@ import {
 } from "./edit-panel/interaction-state-helpers";
 import { isInteractiveElement } from "./edit-panel/interactive-element";
 import { LayoutGridProperties } from "./edit-panel/layout-grid-properties";
-import {
-  LayoutContextProperties,
-  LayoutGuideProperties,
-} from "./edit-panel/layout-properties";
+import { LayoutGuideProperties } from "./edit-panel/layout-guide-properties";
+import { LayoutContextProperties } from "./edit-panel/layout-properties";
 import { LayoutSection } from "./edit-panel/layout-section";
 import {
   ColorInput,
@@ -197,7 +195,9 @@ import {
   type SelectionColorChangeHandler,
   type StyleChangeHandler,
   type StyleChangeMeta,
+  type StylesByTargetHandler,
   type StylesChangeHandler,
+  type TrackUndoableEdit,
 } from "./edit-panel/style-change-types";
 import type { TextContrastContext } from "./edit-panel/text-contrast";
 import {
@@ -220,6 +220,7 @@ import { TypographyProperties } from "./edit-panel/typography-properties";
 import {
   ExportSettingsPanel,
   DesignColorPicker,
+  SizingConstraintRows,
   SizingField,
   type ScrubInputChangeMeta,
   useExportRows,
@@ -227,6 +228,7 @@ import {
   type FrameSizePreset,
   InteractionStatePanel,
   type ActiveInteractionState,
+  useOpenSizingConstraints,
 } from "./inspector";
 import { colorSwatchPaintFor } from "./inspector/color-picker-swatch";
 import { readFillField, showsOpacity } from "./inspector/fill-field-reading";
@@ -347,6 +349,7 @@ const EMPTY_SCREEN_SIZE_CONSTRAINTS: ScreenSizeConstraints = {
 
 interface EditPanelProps {
   designSystem?: DesignSystemSectionProps | undefined;
+  codeSource?: CodeSectionProps | undefined;
   selectedElement: ElementInfo | null;
   selectedLayerName?: string;
   textEditingState?: TextEditingState;
@@ -415,7 +418,8 @@ interface EditPanelProps {
   readOnly?: boolean;
   onStyleChange: StyleChangeHandler;
   onStylesChange?: StylesChangeHandler;
-  onFontUploaded?: (font: UploadedFont) => void | Promise<void>;
+  onStylesChangeByTarget?: StylesByTargetHandler;
+  trackUndoableEdit?: TrackUndoableEdit;
   onExport?: (settings: ExportSettingsValue[]) => void;
   onRenderExportPreview?: () => Promise<Blob>;
   exporting?: boolean;
@@ -1024,6 +1028,7 @@ function ScreenGeometryProperties({
   onScreenUrlChange?: (screenId: string, url: string) => void;
   screenSourcePending?: boolean;
 }) {
+  const openConstraints = useOpenSizingConstraints(screen.id);
   const t = useT();
   const noop = useCallback(() => {}, []);
   const editable = Boolean(onGeometryChange);
@@ -1314,7 +1319,9 @@ function ScreenGeometryProperties({
                         })
                     : undefined
                 }
-                onMinMaxChange={onConstraintChange}
+                onAddConstraint={
+                  onConstraintChange ? openConstraints.open : undefined
+                }
               />
             </div>
             <div className="min-w-0">
@@ -1353,7 +1360,9 @@ function ScreenGeometryProperties({
                         })
                     : undefined
                 }
-                onMinMaxChange={onConstraintChange}
+                onAddConstraint={
+                  onConstraintChange ? openConstraints.open : undefined
+                }
               />
             </div>
             {editable ? (
@@ -1361,6 +1370,22 @@ function ScreenGeometryProperties({
                 onPick={(preset) =>
                   commit({ width: preset.width, height: preset.height })
                 }
+              />
+            ) : (
+              <div />
+            )}
+            {onConstraintChange ? (
+              <SizingConstraintRows
+                width={screen.sizeConstraints?.width}
+                height={screen.sizeConstraints?.height}
+                currentSize={{
+                  horizontal: screen.width,
+                  vertical: screen.height,
+                }}
+                openSlots={openConstraints.slots}
+                onClose={openConstraints.close}
+                disabled={!editable}
+                onChange={onConstraintChange}
               />
             ) : null}
           </InspectorGrid>
@@ -1468,7 +1493,6 @@ function PageProperties({
                 options={fontFamilyOptions}
                 labels={{
                   popup: t("editPanel.labels.font"),
-                  search: t("root.commandSearch"),
                   catalogUnavailable: t(
                     "editPanel.fontPicker.catalogUnavailable",
                   ),
@@ -1941,6 +1965,7 @@ export function SelectionColorsProperties({
 
 export const EditPanel = memo(function EditPanel({
   designSystem,
+  codeSource,
   selectedElement,
   selectedLayerName,
   textEditingState,
@@ -1984,6 +2009,9 @@ export const EditPanel = memo(function EditPanel({
   readOnly = false,
   onStyleChange: onStyleChangeProp,
   onStylesChange: onStylesChangeProp,
+  onStylesChangeByTarget,
+  trackUndoableEdit,
+  onTokensApplied,
   onExport,
   onRenderExportPreview,
   exporting = false,
@@ -1999,7 +2027,6 @@ export const EditPanel = memo(function EditPanel({
   onComponentPropApplied,
   onShaderSourceApplied,
   onShaderSourceEdit,
-  onFontUploaded,
   componentNodeId,
   componentRuntime,
   requestLocalhostWrite,
@@ -2070,6 +2097,21 @@ export const EditPanel = memo(function EditPanel({
         elementInfo: element,
       })),
     [effectiveSelectedElements],
+  );
+  const inspectorEdit = useMemo(
+    () => ({
+      targets: capturedStyleTargets,
+      commitByTarget: interactionState ? undefined : onStylesChangeByTarget,
+      trackUndoableEdit,
+      onTokensApplied,
+    }),
+    [
+      capturedStyleTargets,
+      interactionState,
+      onStylesChangeByTarget,
+      trackUndoableEdit,
+      onTokensApplied,
+    ],
   );
   const sharedSelectionRotation = useMemo(
     () =>
@@ -2498,7 +2540,7 @@ export const EditPanel = memo(function EditPanel({
     ) : null;
   return (
     <TooltipProvider delay={300} timeout={400}>
-      <DesignColorTokensProvider designId={designId}>
+      <InspectorProviders designId={designId} edit={inspectorEdit}>
         <div
           data-design-inspector-frame
           className={cn(
@@ -2704,6 +2746,10 @@ export const EditPanel = memo(function EditPanel({
 
                   {designSystem && selectedCount <= 1 ? (
                     <DesignSystemSection {...designSystem} />
+                  ) : null}
+
+                  {codeSource && inspectorElement && selectedCount <= 1 ? (
+                    <CodeSection {...codeSource} />
                   ) : null}
 
                   {aiActions ? (
@@ -3018,10 +3064,6 @@ export const EditPanel = memo(function EditPanel({
                           {...(onStylesChangeProp !== undefined
                             ? { onStylesChange }
                             : {})}
-                          {...(designId !== undefined ? { designId } : {})}
-                          {...(onFontUploaded !== undefined
-                            ? { onFontUploaded }
-                            : {})}
                         />
                       ) : null}
                       {selectionIsGroup || selectionIsLineOnly ? null : (
@@ -3106,7 +3148,14 @@ export const EditPanel = memo(function EditPanel({
                           element={
                             stateResolvedInspectorElement ?? inspectorElement
                           }
-                          onStyleChange={onStyleChange}
+                          onStylesChange={(patch, meta) =>
+                            commitStylePatch(
+                              patch,
+                              onStyleChange,
+                              onStylesChangeProp ? onStylesChange : undefined,
+                              meta,
+                            )
+                          }
                         />
                       ) : null}
                     </>
@@ -3167,7 +3216,7 @@ export const EditPanel = memo(function EditPanel({
             </>
           )}
         </div>
-      </DesignColorTokensProvider>
+      </InspectorProviders>
     </TooltipProvider>
   );
 });

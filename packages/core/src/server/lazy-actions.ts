@@ -1,9 +1,21 @@
+import {
+  ACTION_EXECUTION_KEY,
+  LAZY_ACTION_ENTRY,
+  LAZY_SCHEMA_TARGET,
+  LazyActionNotLoadedError,
+  type LazyActionLink,
+} from "../action-frame.js";
 import type { ActionEntry } from "../agent/production-agent.js";
+import {
+  inputSchemaVerdictData,
+  recordInputSchemaVerdictData,
+  type InputSchemaVerdictData,
+} from "../json-schema/unusable-schema.js";
 
 const LAZY_MODULE = Symbol.for("@agent-native/core.lazy-action-module");
-const LAZY_ENTRY = Symbol.for("@agent-native/core.lazy-action-entry");
 const FUNCTION_MARKER = "__agentNativeLazyFunction";
 const SCHEMA_MARKER = "__agentNativeLazySchema";
+const VERDICT_MARKER = "__agentNativeLazyInputSchemaVerdict";
 
 const ASYNC_FUNCTION_FIELDS = new Set([
   "run",
@@ -11,6 +23,8 @@ const ASYNC_FUNCTION_FIELDS = new Set([
   "mcpNeedsApproval",
   "approvalNotice",
   "agentDiscoveryAvailable",
+  "mcpScriptWrite.reconcile",
+  "mcpScriptWrite.fence",
 ]);
 
 type Path = readonly string[];
@@ -30,24 +44,18 @@ export interface LazyActionModule {
   readonly [LAZY_MODULE]: LazyActionModuleSource;
 }
 
-interface LazyActionState {
+interface LazyActionState extends LazyActionLink {
   readonly name: string;
   readonly load: () => Promise<unknown>;
   readonly normalize: NormalizeActionModule;
   entry: ActionEntry | undefined;
   loading: Promise<ActionEntry> | undefined;
+  loadFailure: unknown;
 }
 
 const unloadedActions = new Set<LazyActionState>();
 
-export class LazyActionNotLoadedError extends Error {
-  constructor(name: string, path: Path) {
-    super(
-      `Action "${name}" is not loaded yet, so its ${path.join(".")} cannot be read synchronously. Await ensureActionEntryLoaded(entry) or loadAllLazyActions() before using it.`,
-    );
-    this.name = "LazyActionNotLoadedError";
-  }
-}
+export { LazyActionNotLoadedError };
 
 export function lazyActionModule(
   name: string,
@@ -76,14 +84,18 @@ export function createLazyActionEntry(
     normalize,
     entry: undefined,
     loading: undefined,
+    loadFailure: undefined,
+    loadEntry: () => loadLazyAction(state),
   };
   unloadedActions.add(state);
   const entry = revive(manifest, [], state) as ActionEntry;
-  return Object.assign(entry, { [LAZY_ENTRY]: state });
+  return Object.assign(entry, { [LAZY_ACTION_ENTRY]: state });
 }
 
 function lazyState(entry: object): LazyActionState | undefined {
-  return (entry as { [LAZY_ENTRY]?: LazyActionState })[LAZY_ENTRY];
+  return (entry as { [LAZY_ACTION_ENTRY]?: LazyActionState })[
+    LAZY_ACTION_ENTRY
+  ];
 }
 
 async function loadLazyAction(state: LazyActionState): Promise<ActionEntry> {
@@ -96,6 +108,7 @@ async function loadLazyAction(state: LazyActionState): Promise<ActionEntry> {
       );
     }
     state.entry = entry;
+    state.loadFailure = undefined;
     unloadedActions.delete(state);
     return entry;
   });
@@ -103,6 +116,7 @@ async function loadLazyAction(state: LazyActionState): Promise<ActionEntry> {
     return await state.loading;
   } catch (error) {
     state.loading = undefined;
+    state.loadFailure = error;
     throw error;
   }
 }
@@ -114,9 +128,22 @@ export async function ensureActionEntryLoaded(
   if (state) await loadLazyAction(state);
 }
 
+/**
+ * Loads every pending action. An action whose module fails to import stays
+ * unloaded and is logged: its own calls fail with that error, and every other
+ * action keeps working. The next call retries the import.
+ */
 export async function loadAllLazyActions(): Promise<void> {
   if (unloadedActions.size === 0) return;
-  await Promise.all([...unloadedActions].map(loadLazyAction));
+  const pending = [...unloadedActions];
+  const results = await Promise.allSettled(pending.map(loadLazyAction));
+  results.forEach((result, index) => {
+    if (result.status === "fulfilled") return;
+    console.error(
+      `[actions] Action "${pending[index]?.name}" failed to load; its calls fail until it loads.`,
+      result.reason,
+    );
+  });
 }
 
 function valueAt(root: unknown, path: Path): unknown {
@@ -136,12 +163,20 @@ function revive(value: unknown, path: Path, state: LazyActionState): unknown {
   if (typeof value !== "object" || value === null) return value;
   if (FUNCTION_MARKER in value) return functionStub(state, path);
   if (SCHEMA_MARKER in value) return schemaStub(state, path);
-  return Object.fromEntries(
-    Object.entries(value).map(([key, item]) => [
+  const { [VERDICT_MARKER]: verdict, ...fields } = value as Record<
+    string,
+    unknown
+  >;
+  const revived = Object.fromEntries(
+    Object.entries(fields).map(([key, item]) => [
       key,
       revive(item, [...path, key], state),
     ]),
   );
+  if (verdict) {
+    recordInputSchemaVerdictData(revived, verdict as InputSchemaVerdictData);
+  }
+  return revived;
 }
 
 function callAt(
@@ -161,12 +196,14 @@ function callAt(
 }
 
 function functionStub(state: LazyActionState, path: Path) {
-  if (path.length === 1 && ASYNC_FUNCTION_FIELDS.has(path.join("."))) {
+  if (ASYNC_FUNCTION_FIELDS.has(path.join("."))) {
     return async (...args: unknown[]) =>
       callAt(state, await loadLazyAction(state), path, args);
   }
   return (...args: unknown[]) => {
-    if (!state.entry) throw new LazyActionNotLoadedError(state.name, path);
+    if (!state.entry) {
+      throw new LazyActionNotLoadedError(state.name, path, state.loadFailure);
+    }
     return callAt(state, state.entry, path, args);
   };
 }
@@ -179,9 +216,14 @@ function schemaStub(state: LazyActionState, path: Path): object {
     {
       get(_target, prop) {
         const schema = real();
+        if (prop === LAZY_SCHEMA_TARGET) return schema;
         if (schema) return Reflect.get(schema, prop, schema);
         if (prop === "then" || typeof prop === "symbol") return undefined;
-        throw new LazyActionNotLoadedError(state.name, [...path, prop]);
+        throw new LazyActionNotLoadedError(
+          state.name,
+          [...path, prop],
+          state.loadFailure,
+        );
       },
       has(_target, prop) {
         const schema = real();
@@ -219,7 +261,30 @@ function isStandardSchema(value: object): boolean {
  * on values JSON cannot carry, so the caller can keep that action eager.
  */
 export function serializeLazyActionManifest(entry: ActionEntry): unknown {
-  return serializeValue(entry, [], new Set());
+  const manifest = serializeValue(entry, [], new Set()) as {
+    tool: Record<string, unknown>;
+  };
+  const verdict = inputSchemaVerdictData(entry.tool);
+  if (verdict) manifest.tool[VERDICT_MARKER] = verdict;
+  return manifest;
+}
+
+const WELL_KNOWN_SYMBOLS = new Set(
+  Object.getOwnPropertyNames(Symbol)
+    .map((name) => (Symbol as unknown as Record<string, unknown>)[name])
+    .filter((value): value is symbol => typeof value === "symbol"),
+);
+
+function refuseDroppedSymbols(value: object, path: Path): void {
+  const dropped = Object.getOwnPropertySymbols(value).find(
+    (symbol) =>
+      symbol !== ACTION_EXECUTION_KEY && !WELL_KNOWN_SYMBOLS.has(symbol),
+  );
+  if (dropped) {
+    throw new Error(
+      `${path.join(".") || "the entry"} has a ${String(dropped)} property`,
+    );
+  }
 }
 
 function serializeValue(
@@ -227,7 +292,10 @@ function serializeValue(
   path: Path,
   seen: Set<object>,
 ): unknown {
-  if (typeof value === "function") return { [FUNCTION_MARKER]: true };
+  if (typeof value === "function") {
+    refuseDroppedSymbols(value, path);
+    return { [FUNCTION_MARKER]: true };
+  }
   if (value === undefined || value === null) return value;
   if (typeof value === "number" && !Number.isFinite(value)) {
     throw new Error(`${path.join(".")} is a non-finite number`);
@@ -239,6 +307,7 @@ function serializeValue(
     return value;
   }
   if (isStandardSchema(value)) return { [SCHEMA_MARKER]: true };
+  refuseDroppedSymbols(value, path);
   if (seen.has(value)) throw new Error(`${path.join(".")} is circular`);
   seen.add(value);
   try {

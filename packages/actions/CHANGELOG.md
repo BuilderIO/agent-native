@@ -1,5 +1,23 @@
 # @agent-native/actions
 
+## 0.1.7
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.6
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.5
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.1.4
 
 ### Patch Changes

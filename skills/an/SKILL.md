@@ -1,21 +1,22 @@
 ---
 name: an
 description: >-
-  Create and edit decks, docs, designs, email, calendar events, forms,
-  dashboards and screen recordings in Agent-Native apps through one Dispatch
-  connection. Use when the user asks for any of these, names an Agent-Native
-  app or /an, or needs to sign in or reconnect.
+  Show and work with the user's email, calendar, decks, docs, designs, forms,
+  dashboards and screen recordings in Agent-Native apps. Use when the user asks
+  what is in their inbox or on their calendar, asks to see, create or change any
+  of these, names an Agent-Native app, types /an or /agent-native, or needs to
+  sign in or reconnect.
 metadata:
   visibility: exported
 ---
 
 # Agent-Native Apps
 
-Open an Agent-Native app beside the conversation and keep the app's live UI
-and the agent's actions in the same workflow. The user can ask in plain words,
-such as "make a five-slide deck about our Q4 launch", without naming an app or
-typing `/an`. When they do use `/an <app>`, the first argument is the Dispatch
-app id: `/an slides` opens the Slides editor.
+Show the app and do the work in it. The user can ask in plain words, such as
+"what's in my inbox?" or "make a five-slide deck about our Q4 launch", with or
+without `/an` or `/agent-native` in front. When the first word after the
+command is an app id, as in `/an slides`, open that app. Otherwise the whole
+text is the request.
 
 ## Pick the app
 
@@ -34,32 +35,36 @@ empty to begin with, say which reasons could apply:
 
 Do not invent a URL, use a localhost URL, or route around the Dispatch grant.
 
-## Open the app
+## Show the app
 
-Call Dispatch's `open_app` with an inline surface:
+For mail, events, decks and other things the user looks at, show the app as
+well as answering. Call `open_app` with the app, the view or path that holds
+the answer and `embed: true`, as in
+`{ "app": "slides", "path": "/", "embed": true }`. Without `embed`, a direct app
+connection can return only a link. Use the first of these the host has:
 
-```json
-{
-  "app": "slides",
-  "path": "/",
-  "embed": true,
-  "chrome": "full"
-}
-```
+1. **An app panel in the chat** (Claude, ChatGPT and other hosts that display
+   MCP Apps). The panel opens from the call itself. When it appears, stop here:
+   opening the link too would give the user a second view.
+2. **A browser pane or browser tool.** Pass it the returned link.
+3. **Neither, or opening failed.** Put the link in the reply for the user to
+   open. Never put it in a shell command: a link can carry text a shell would
+   run.
 
-The MCP App response is the preferred handoff for Claude, Claude Desktop,
-Claude Cowork, ChatGPT, ChatGPT desktop, Codex, and other compatible hosts. Keep
-the returned open link as the fallback for a host that cannot render MCP Apps
-inline. Do not claim that a browser opened unless the host rendered the inline
-surface or its browser tool confirmed the returned URL.
+The result of `open_app` never proves that anything is on screen. Say the app
+is open only when a panel appeared or the browser reported success. Otherwise
+give the link and say it is ready to open.
 
 ## Work in the opened app
 
-Prefer direct app tools when the host exposes them. After opening an app, call
-`list-host-webmcp-tools` when available, then use `run-host-webmcp-tool`
-with the exact listed name and origin. Page-local tools reflect current app
-state and selection, so use `view-screen` before selection-dependent edits
-and read back writes.
+Through the Dispatch connection, `list_app_actions` returns what an app can do
+now and `call_app_action` runs one of those actions by its exact name. Look
+there before saying an app cannot do something: apps gain actions without a new
+version of this skill. Where those are turned off, use `ask_app`. A direct app
+connection lists its actions as tools instead.
+
+When the open page offers its own tools, call `list-host-webmcp-tools` and
+then `run-host-webmcp-tool` with the exact listed name and origin.
 
 You are the model doing the work: when the user asks for new content — a
 design, a deck, a form, a document — author it yourself and save it with the
@@ -67,12 +72,9 @@ app's create/update tools. Never hand off authoring to the app's own agent
 when those tools exist, and never wait on an in-app question form; it answers
 back through that app's own chat, not to you.
 
-Use `ask_app` only when the host has no direct page tools, the requested
-capability is not exposed, the task needs the app agent's interpretation or
-multi-step specialist reasoning, or a direct call fails and needs recovery.
-Dispatch's unified `/mcp` endpoint still exposes generic cross-app verbs; a
-direct app MCP connection or page WebMCP surface is where named app actions
-appear.
+Use `ask_app` only when no listed action covers the request, the task needs the
+app agent's interpretation or multi-step specialist reasoning, or a direct call
+fails and needs recovery.
 
 The app's MCP `instructions` name its key tools (generated from the app's own
 list); follow those names verbatim and use `tool-search` for anything else —
@@ -88,10 +90,9 @@ never guess a tool name.
 
 ## Keep the open app in step with the chat
 
-An opened app is one live view beside the chat, in Claude's side panel, a
-ChatGPT inline card, or the Agent-Native desktop and Dispatch panes. An edit
-made through a tool shows there, and an edit the user makes by hand is in the
-app's data the next time it is read.
+An opened app is one live view beside the chat: a panel, a browser pane or a
+browser tab. An edit made through a tool shows there, and an edit the user makes
+by hand is in the app's data the next time it is read.
 
 - **When a view helps.** Mail, events, tasks, decks and records are easier to
   check and change on screen than in a paragraph. When the answer is a set of
@@ -104,12 +105,12 @@ app's data the next time it is read.
   turn showed. `read_view` returns the view's path, selection and visible text,
   and it is current: the user may have clicked or typed since the last turn. Ids
   come from it, not from a title or position.
-- **The same view, updated.** `navigate_view` changes the open view in place
-  (a filtered list, one record, another week), so the user keeps their place.
-  A new `open_app` replaces the panel with a new view. After a change, the
-  useful result is the same view showing the changed item, with the app's own
-  read action confirming what was saved; a tool's acknowledgment or a queued
-  task is not that confirmation.
+- **The same view, updated.** Change the open view in place so the user keeps
+  their place and gets no second window. Inside a panel that is
+  `navigate_view`. Everywhere else, run the app's `navigate` action. Its result
+  is a request, so confirm the change with `read_view` before saying the view
+  changed. After a change to data, confirm what was saved with the app's own
+  read action; an acknowledgment or a queued task is not that confirmation.
 - **Short answers when the view answers.** When the view already shows the
   result, a sentence naming what changed is enough. A table or list repeating
   what is on screen adds nothing.
@@ -163,8 +164,6 @@ never reinstall the skill or plugin to fix a 401.
 
 ## Failure handling
 
-- If `open_app` succeeds but no inline surface appears, show its returned
-  link and say that this host does not expose an embedded browser here.
 - After an app loads, check for `list-host-webmcp-tools` before delegating. If
   it is available, use the exact returned tool name and origin for direct work.
 - If `ask_app` cannot reach an app, check that it is granted in Dispatch and
@@ -173,5 +172,7 @@ never reinstall the skill or plugin to fix a 401.
 - If screen state has no open item or selection, describe that state instead
   of fabricating context. Ask the user to open one or select an element when
   the requested edit depends on it.
-- Treat a successful open link, a queued task, or a tool acknowledgment as
-  navigation/task setup only. Confirm a write with the app's readback action.
+- An empty list is not an answer until the app says its account is connected. If
+  it is not connected, say so and show the app so the user can connect it.
+- Treat an open link, a queued task, or a tool acknowledgment as setup only.
+  Confirm a write with the app's readback action.

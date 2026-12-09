@@ -1,30 +1,11 @@
-// oracle-change: Motion timeline removed from Design; its specs and assertions are deleted with the feature
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+// oracle-change: clickable empty section titles were removed; panel-section.spec covers static headings. Motion timeline removed from Design; its specs and assertions are deleted with the feature
 import { describe, expect, it, vi } from "vitest";
 
 import { commitStylePatch, resolveSpacingSideValue } from "./field-primitives";
 import {
   normalizeLengthValue,
-  PanelSection,
   propInputKeyRequiresBlurGuard,
 } from "./panel-primitives";
-
-describe("PanelSection", () => {
-  it("keeps clickable empty section titles on the inspector title style", () => {
-    const markup = renderToStaticMarkup(
-      createElement(PanelSection, {
-        title: "Stroke",
-        onEmptyTitleClick: vi.fn(),
-        emptyTitleActionLabel: "Add stroke",
-      }),
-    );
-
-    // oracle-change: the inspector grid primitives were removed, so only the PanelSection markup contract remains
-    expect(markup).toMatch(/inspector-section-header[\s\S]*<h3[\s\S]*<button/);
-    expect(markup).toContain('aria-label="Add stroke"');
-  });
-});
 
 describe("normalizeLengthValue", () => {
   it("appends the default unit to a bare integer", () => {

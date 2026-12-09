@@ -280,7 +280,9 @@ import {
   getOrigin,
   encodeOAuthState,
   decodeOAuthState,
+  DESKTOP_OAUTH_HANDOFF_HEADER,
   desktopOAuthHandoffPage,
+  desktopOAuthHandoffScheme,
   workspaceOAuthFlowCookieName,
   logOAuthStateDecodeFailure,
   createOAuthSession,
@@ -1897,6 +1899,8 @@ async function resolveBetterAuthSessionToken(
   return null;
 }
 
+const UNSAFE_DECODED_COOKIE_VALUE = /[^\u0000-\u00ff]|[\0\r\n]/;
+
 function decodeCookieHeader(raw: string): string {
   return raw
     .split(";")
@@ -1905,8 +1909,9 @@ function decodeCookieHeader(raw: string): string {
       const eq = trimmed.indexOf("=");
       if (eq <= 0) return trimmed;
       const name = trimmed.slice(0, eq).trim();
-      const value = decodeSessionCookieValue(trimmed.slice(eq + 1).trim());
-      return `${name}=${value}`;
+      const raw = trimmed.slice(eq + 1).trim();
+      const value = decodeSessionCookieValue(raw);
+      return `${name}=${UNSAFE_DECODED_COOKIE_VALUE.test(value) ? raw : value}`;
     })
     .filter(Boolean)
     .join("; ");
@@ -3737,12 +3742,24 @@ export function desktopOAuthHandoffResponse(
     new URLSearchParams(query).get("state") ?? undefined,
     "",
   );
-  if (
-    !state.ok ||
-    !state.handoffScheme ||
-    !state.flowId ||
-    !isWorkspaceGoogleOAuthProvider(state.provider) ||
-    getCookie(event, workspaceOAuthFlowCookieName(state.provider, state.flowId))
+  if (!state.ok || !state.handoffScheme || !state.flowId) return undefined;
+
+  if (isWorkspaceGoogleOAuthProvider(state.provider)) {
+    if (
+      getCookie(
+        event,
+        workspaceOAuthFlowCookieName(state.provider, state.flowId),
+      )
+    ) {
+      return undefined;
+    }
+  } else if (
+    state.provider !== undefined ||
+    !state.desktop ||
+    state.mobile ||
+    !isValidDesktopFlowVerifierHash(state.desktopVerifierHash) ||
+    !isValidDesktopFlowVerifierHash(state.desktopBrowserBindingHash) ||
+    matchesDesktopOAuthBrowserBinding(event, state.desktopBrowserBindingHash)
   ) {
     return undefined;
   }
@@ -6198,6 +6215,12 @@ async function mountBetterAuthRoutes(
           flowId: flowId ?? undefined,
           desktopVerifierHash,
           desktopBrowserBindingHash,
+          handoffScheme:
+            !mobile && desktopVerifierHash && desktopBrowserBindingHash
+              ? desktopOAuthHandoffScheme(
+                  getHeader(event, DESKTOP_OAUTH_HANDOFF_HEADER),
+                )
+              : undefined,
           builderSignupAttemptId:
             typeof q.builder_signup_attempt === "string" &&
             q.builder_signup_attempt.length <= 128
@@ -6519,6 +6542,13 @@ async function mountBetterAuthRoutes(
             });
           }
 
+          if (state.handoffScheme) {
+            return oauthCallbackResponse(
+              event,
+              email,
+              returnUrl ? { returnUrl } : {},
+            );
+          }
           return oauthCallbackResponse(event, email, {
             sessionToken,
             desktop,

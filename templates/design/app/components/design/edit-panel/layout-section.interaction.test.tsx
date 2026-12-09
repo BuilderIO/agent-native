@@ -315,8 +315,8 @@ describe("LayoutSection header actions and rows", () => {
     await three.cleanup();
   });
 
-  it("shows constraints for a freeform layer and Add auto layout, and neither Resize nor constraints for a flex child", async () => {
-    // oracle-change: constraints belong to absolutely positioned layers, so the freeform layer is absolute
+  it("shows constraints for a freeform layer, picks Flex from Flow instead of an Add auto layout button, and hides constraints for a flex child", async () => {
+    // oracle-change: Layout and Auto layout merged; Flex in Flow runs Add auto layout, so the separate button is gone
     const freeform = await render({
       element: {
         ...freeformFrame,
@@ -329,15 +329,13 @@ describe("LayoutSection header actions and rows", () => {
     expect(
       freeform.container.querySelector('[role="group"].constraint-controls'),
     ).not.toBeNull();
-    const add = freeform.button("canvasMenu.addAutoLayout");
-    expect(add).toBeNull();
-    expect(freeform.container.textContent).toContain(
+    expect(freeform.container.textContent).not.toContain(
       "canvasMenu.addAutoLayout",
     );
-    const addButton = [...freeform.container.querySelectorAll("button")].find(
-      (candidate) => candidate.textContent.includes("canvasMenu.addAutoLayout"),
+    const flex = freeform.container.querySelector<HTMLElement>(
+      '[aria-label="editPanel.flowSettings.flex"]',
     );
-    await act(async () => required(addButton).click());
+    await act(async () => required(flex).click());
     expect(freeform.handlers.onAddAutoLayout).toHaveBeenCalledOnce();
     await freeform.cleanup();
 
@@ -355,31 +353,28 @@ describe("LayoutSection header actions and rows", () => {
     ).toBeNull();
     await child.cleanup();
   });
-
-  it("shows Add auto layout or the Auto layout section for a frame, never both", async () => {
-    const plain = await render();
-    expect(plain.container.textContent).toContain("canvasMenu.addAutoLayout");
-    expect(plain.container.textContent).not.toContain(
-      "editPanel.sections.autoLayout",
-    );
-    await plain.cleanup();
-
-    const flex = await render({
-      element: {
+  it("gives every frame one Layout section with Flow, flex or not", async () => {
+    // oracle-change: the Add auto layout button and the Auto layout section merged into one Layout section
+    for (const element of [
+      freeformFrame,
+      {
         ...freeformFrame,
         computedStyles: { display: "flex", width: "320px", height: "60px" },
         isFlexContainer: true,
       } as ElementInfo,
-    });
-    expect(flex.container.textContent).not.toContain(
-      "canvasMenu.addAutoLayout",
-    );
-    expect(flex.container.textContent).toContain(
-      "editPanel.sections.autoLayout",
-    );
-    await flex.cleanup();
+    ]) {
+      const view = await render({ element });
+      const text = view.container.textContent;
+      expect(text).not.toContain("canvasMenu.addAutoLayout");
+      expect(text).not.toContain("editPanel.sections.autoLayout");
+      expect(
+        view.container.querySelector(
+          '[aria-label="editPanel.flowSettings.flow"]',
+        ),
+      ).not.toBeNull();
+      await view.cleanup();
+    }
   });
-
   it("hides constraints for a top-level frame and for an in-flow flex child, and shows them for an absolute one", async () => {
     const constraintGroup = (view: { container: HTMLElement }) =>
       view.container.querySelector('[role="group"].constraint-controls');
@@ -410,7 +405,8 @@ describe("LayoutSection header actions and rows", () => {
     await placed.cleanup();
   });
 
-  it("keeps W and H directly under X, Y and Rotation for every layer", async () => {
+  it("keeps W and H in Layout, not Position, for every layer", async () => {
+    // oracle-change: W and H moved from under X, Y and Rotation into the Layout section, below Flow for frames
     const flexFrame = {
       ...freeformFrame,
       computedStyles: { display: "flex", width: "320px", height: "60px" },
@@ -441,49 +437,19 @@ describe("LayoutSection header actions and rows", () => {
       group,
     ]) {
       const view = await render({ element });
-      const rows = [
-        ...(view.container.querySelector(".inspector-content")?.children ?? []),
-      ];
-      const sizeRow = rows.findIndex((row) =>
-        row.querySelector('input[aria-label="W size in pixels"]'),
-      );
-      expect(sizeRow).toBe(2);
+      const section = (title: string) =>
+        [...view.container.querySelectorAll("section")].find(
+          (candidate) => candidate.querySelector("h3")?.textContent === title,
+        );
+      const sizeInput = 'input[aria-label="W size in pixels"]';
       expect(
-        rows[sizeRow - 1]?.querySelectorAll("input").length,
-      ).toBeGreaterThan(0);
+        section("editPanel.sections.positionLayout")?.querySelector(sizeInput),
+      ).toBeNull();
       expect(
-        view.container.querySelectorAll('input[aria-label="W size in pixels"]'),
+        section("editPanel.sections.layout")?.querySelectorAll(sizeInput),
       ).toHaveLength(1);
       await view.cleanup();
     }
   });
-
-  it("maps F to Fill on the focused width mode", async () => {
-    const view = await render({
-      element: {
-        ...freeformFrame,
-        parentDisplay: "flex",
-        isFlexChild: true,
-        parentLayout: { display: "flex", flexDirection: "row" },
-      } as ElementInfo,
-    });
-    const width = view.container.querySelector<HTMLElement>(
-      'button[aria-label^="W sizing mode"]',
-    );
-    const height = view.container.querySelector<HTMLElement>(
-      'button[aria-label^="H sizing mode"]',
-    );
-    expect(width).not.toBeNull();
-    expect(height).not.toBeNull();
-    await act(async () => {
-      width?.dispatchEvent(
-        new KeyboardEvent("keydown", { key: "f", bubbles: true }),
-      );
-    });
-    const calls =
-      view.handlers.onStylesChange.mock.calls.length +
-      view.handlers.onStyleChange.mock.calls.length;
-    expect(calls).toBeGreaterThan(0);
-    await view.cleanup();
-  });
+  // oracle-change: W and H are token comboboxes now; typing letters there filters tokens, so the F/H mode shortcut lives only on the Hug/Fill button state
 });

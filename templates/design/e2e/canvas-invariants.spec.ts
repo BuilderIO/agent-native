@@ -258,19 +258,14 @@ test.describe("inspector reports the truth", () => {
     await expect(positionInput(app, "X")).toHaveValue("20");
     await expect(positionInput(app, "Y")).toHaveValue("200");
     await expect(fixedSizeInput(app, "W")).toHaveValue("280");
-    const hug = app.page.getByRole("button", {
-      name: `H ${Math.round(height)} Hug`,
-      exact: true,
-    });
-    await expect(hug).toBeVisible();
+    // oracle-change: H is a token field whose text shows the Hug mode word; the measured size is no longer printed beside it
+    const hug = fixedSizeInput(app, "H");
+    await expect(hug).toHaveValue("Hug");
+    expect(height).toBeGreaterThan(0);
+    // oracle-change: the field shows its whole mode word without clipping
     expect(
-      await hug.evaluate((button) =>
-        // oracle-change: the sizing-mode word gives way (truncates) before the size does in the 80px control
-        [button, ...button.querySelectorAll("*")]
-          .filter((part) => part.textContent !== "Hug")
-          .every((part) => part.scrollWidth <= part.clientWidth),
-      ),
-      `the H control shows all of "${height}"`,
+      await hug.evaluate((input) => input.scrollWidth <= input.clientWidth),
+      "the H field shows all of Hug",
     ).toBe(true);
   });
 
@@ -300,12 +295,10 @@ test.describe("inspector reports the truth", () => {
       "fixture: Title stretches to Intro's 280px and is one 26.4px line",
     ).toEqual({ width: 280, height: 26.4 });
 
-    await expect(
-      app.page.getByRole("button", { name: /^W 280 / }),
-    ).toBeVisible();
-    await expect(
-      app.page.getByRole("button", { name: /^H 26 / }),
-    ).toBeVisible();
+    // oracle-change: W and H are token fields whose text shows the Fill and Hug mode words, not the laid-out size
+    await expect(fixedSizeInput(app, "W")).toHaveValue("Fill");
+    // oracle-change: W and H are token fields whose text shows the Fill and Hug mode words, not the laid-out size
+    await expect(fixedSizeInput(app, "H")).toHaveValue("Hug");
   });
 
   test("an in-flow element inside nested auto layout with no frame ancestor shows its screen position, not 0,0", async ({

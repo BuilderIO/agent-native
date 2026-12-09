@@ -1,5 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import { InspectorGrid } from "@agent-native/toolkit/ui/base-ui/inspector";
 import {
   Menu,
@@ -33,13 +33,7 @@ import {
   IconRotateClockwise,
   IconScanPosition,
 } from "@tabler/icons-react";
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { useCallback, type ReactNode } from "react";
 
 import { formatShortcutLabel } from "@/components/design/keyboard-shortcuts";
 import { useApplePlatform } from "@/hooks/use-shortcut-label";
@@ -266,23 +260,7 @@ export function LayoutSection({
   const alignmentDisabled = alignSelectionDisabled || !onAlignSelection;
   const distributeBlocked = alignmentDisabled || !onDistributeSelection;
   const facts = layoutSelectionFacts(element, selectionCount, selectedElements);
-  const [autoLayoutOpen, setAutoLayoutOpen] = useState(facts.hasAutoLayout);
-  const autoLayoutRef = useRef<HTMLDivElement>(null);
-  const focusAutoLayoutRef = useRef(false);
-  useEffect(() => {
-    if (!facts.hasAutoLayout) return;
-    setAutoLayoutOpen(true);
-    if (!focusAutoLayoutRef.current) return;
-    focusAutoLayoutRef.current = false;
-    autoLayoutRef.current
-      ?.querySelector<HTMLElement>(
-        "button:not(:disabled), input:not(:disabled)",
-      )
-      ?.focus({ preventScroll: true });
-  }, [facts.hasAutoLayout]);
   const availability = layoutAvailability(facts, {
-    canAddAutoLayout: onAddAutoLayout !== undefined,
-    autoLayoutOpen,
     canDistribute: !distributeBlocked,
     tidyUpApplies: tidyUpAvailable && onTidyUp !== undefined,
   });
@@ -332,42 +310,56 @@ export function LayoutSection({
       ? t("editPanel.labels.distributeNeedsThree")
       : alignSelectionDisabledReason;
 
+  const layoutActions = (
+    <>
+      {flexChild || gridChild ? (
+        <LayoutAdvancedPopover
+          element={element}
+          onStyleChange={onStyleChange}
+          flexChild={flexChild}
+          gridChild={gridChild}
+        />
+      ) : null}
+      {availability.header.resizeToFit ? (
+        <SectionIconButton
+          label={t("editPanel.labels.resizeToFit")}
+          onClick={() =>
+            commitElementSizingForAxes(
+              element,
+              { horizontal: "hug", vertical: "hug" },
+              onStyleChange,
+              onStylesChange,
+              onApplyLayoutFlow,
+            )
+          }
+        >
+          <IconArrowsMinimize />
+        </SectionIconButton>
+      ) : null}
+    </>
+  );
+  const sizeRows = (
+    <LayoutSizeRows
+      element={element}
+      onStyleChange={onStyleChange}
+      onStylesChange={onStylesChange}
+      onApplyLayoutFlow={onApplyLayoutFlow}
+      breakpointOverrideContext={breakpointOverrideContext}
+    />
+  );
+
   return (
     <>
       <PanelSection
-        title={t("editPanel.sections.layout")}
+        title={t("editPanel.sections.positionLayout")}
         actions={
           <>
-            {flexChild || gridChild ? (
-              <LayoutAdvancedPopover
-                element={element}
-                onStyleChange={onStyleChange}
-                flexChild={flexChild}
-                gridChild={gridChild}
-              />
-            ) : null}
             {availability.header.tidyUp ? (
               <SectionIconButton
                 label={t("designEditor.keyboardShortcuts.commands.tidy")}
                 onClick={onTidyUp}
               >
                 <IconLayoutGridAdd />
-              </SectionIconButton>
-            ) : null}
-            {availability.header.resizeToFit ? (
-              <SectionIconButton
-                label={t("editPanel.labels.resizeToFit")}
-                onClick={() =>
-                  commitElementSizingForAxes(
-                    element,
-                    { horizontal: "hug", vertical: "hug" },
-                    onStyleChange,
-                    onStylesChange,
-                    onApplyLayoutFlow,
-                  )
-                }
-              >
-                <IconArrowsMinimize />
               </SectionIconButton>
             ) : null}
             {availability.header.distribute !== "hidden" ? (
@@ -598,51 +590,32 @@ export function LayoutSection({
           </div>
         </InspectorGrid>
 
-        {availability.rows.size ? (
-          <LayoutSizeRows
-            element={element}
-            onStyleChange={onStyleChange}
-            onStylesChange={onStylesChange}
-            onApplyLayoutFlow={onApplyLayoutFlow}
-            breakpointOverrideContext={breakpointOverrideContext}
-          />
-        ) : null}
-
         {availability.rows.constraints ? (
           <ConstraintsWidget
             value={constraintsValue}
             onChange={handleConstraintsChange}
           />
         ) : null}
-
-        {availability.rows.addAutoLayout ? (
-          <Button
-            type="button"
-            variant="surface"
-            color="gray"
-            highContrast
-            className="w-full min-w-0"
-            onClick={() => {
-              focusAutoLayoutRef.current = true;
-              onAddAutoLayout?.();
-            }}
-          >
-            {t("canvasMenu.addAutoLayout")}
-          </Button>
-        ) : null}
       </PanelSection>
-      {availability.rows.autoLayoutSection ? (
-        <div ref={autoLayoutRef} className="contents">
-          <LayoutContextProperties
-            element={element}
-            onStyleChange={onStyleChange}
-            onStylesChange={onStylesChange}
-            onDisableAutoLayout={onDisableAutoLayout}
-            onApplyLayoutFlow={onApplyLayoutFlow}
-            onAutoLayoutRemoved={() => setAutoLayoutOpen(false)}
-          />
-        </div>
-      ) : null}
+      {availability.rows.flow ? (
+        <LayoutContextProperties
+          element={element}
+          onStyleChange={onStyleChange}
+          onStylesChange={onStylesChange}
+          onDisableAutoLayout={onDisableAutoLayout}
+          onAddAutoLayout={onAddAutoLayout}
+          onApplyLayoutFlow={onApplyLayoutFlow}
+          actions={layoutActions}
+          sizeRows={sizeRows}
+        />
+      ) : (
+        <PanelSection
+          title={t("editPanel.sections.layout")}
+          actions={layoutActions}
+        >
+          {sizeRows}
+        </PanelSection>
+      )}
     </>
   );
 }

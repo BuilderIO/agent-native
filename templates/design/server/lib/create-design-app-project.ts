@@ -1,7 +1,10 @@
 import { fail } from "@agent-native/core/action";
 import { resolveOrgIdForEmail } from "@agent-native/core/org";
 import { createFusionProject } from "@agent-native/core/server";
-import { getRequestUserEmail } from "@agent-native/core/server/request-context";
+import {
+  getRequestContext,
+  getRequestUserEmail,
+} from "@agent-native/core/server/request-context";
 
 import { resolveBuilderStatus } from "../../shared/builder-app.js";
 import {
@@ -11,7 +14,6 @@ import {
   type DesignFusionApp,
 } from "../../shared/full-app.js";
 import { releaseAnStudioApp, reserveAnStudioApp } from "./an-studio-limits.js";
-import { isAnStudioEnabled } from "./an-studio.js";
 import { runFusionAgent } from "./app-runs.js";
 import { mutateDesignData } from "./design-data-mutation.js";
 import {
@@ -35,10 +37,11 @@ export async function createDesignAppProject({
   title: string;
   prompt: string;
 }) {
-  const builderStatus = await withOwnerBuilderAccess(designId, () =>
-    resolveBuilderStatus(),
-  );
-  if (!builderStatus.connected && !(await isAnStudioEnabled(designId))) {
+  const access = await withOwnerBuilderAccess(designId, async () => ({
+    builderStatus: await resolveBuilderStatus(),
+    studio: Boolean(getRequestContext()?.anStudio),
+  }));
+  if (!access.builderStatus.connected && !access.studio) {
     return {
       status: "not-configured" as const,
       designId,
@@ -73,10 +76,12 @@ export async function createDesignAppProject({
     `below.\n\n## User request\n\n${prompt}`;
 
   let draft: Awaited<ReturnType<typeof createFusionProject>>;
+  let studio: boolean;
   try {
-    draft = await withOwnerBuilderAccess(designId, () =>
-      createFusionProject({ name: title }),
-    );
+    ({ draft, studio } = await withOwnerBuilderAccess(designId, async () => ({
+      draft: await createFusionProject({ name: title }),
+      studio: Boolean(getRequestContext()?.anStudio),
+    })));
   } catch (error) {
     await releaseAnStudioApp(designId);
     fail(failureMessage(error), {
@@ -95,6 +100,7 @@ export async function createDesignAppProject({
     status: "building" as const,
     statusMessage: APP_STARTING_MESSAGE,
     pendingPrompt: preamble,
+    ...(studio ? { studio: true as const } : {}),
     createdAt: now,
     updatedAt: now,
   };

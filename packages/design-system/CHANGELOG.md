@@ -1,5 +1,108 @@
 # @agent-native/design-system
 
+## 0.240.0
+
+### Minor Changes
+
+- cdd4309: Menu, select, combobox and autocomplete popups default to the solid accent highlight, and row highlights no longer fade. Token fields and the font picker are comboboxes: the whole field opens one list, typing in the field filters it, and the chevron is decoration. Token lists no longer have a search field of their own, and `searchLabel` and `search` labels are removed. `FontWeightPicker` is a select that lists weights, then tokens under a heading with Detach first; its `weights` and `close` labels are removed. `FontPicker` lists tokens under a heading instead of a tab and drops the unused `fonts`, `close`, `search`, `sources`, `allFonts`, `googleFonts` and `inThisDesign` labels and the `close`, `sources`, `addFont` and `search` icons. The tabbed `font-picker-shell` module is removed.
+
+### Patch Changes
+
+- cdd4309: Narrow inspector size fields keep the same label gap as the other fields.
+- Release all public npm packages with a patch version bump.
+
+## 0.239.0
+
+### Patch Changes
+
+- 4c80c18: Find editor controls by task or symbol with the optional discovery module. The installed manifest includes usage guidance and links to related modules, and the package ships a portable coding agent skill. Browse versioned Markdown guides and executable editor recipes. Use the optional an-design CLI and MCP server for setup, design references, validation and visual input checks.
+
+  Copy independently typechecked examples from every component guide. Updated editor demos show interaction states, and right-to-left controls keep their indicators aligned.
+
+- 9cddece: Adds `FontWeightPicker`, a Weights and Tokens picker that shares `FontPicker`'s header, and `FontPicker` lists Detach first on its Tokens tab when given `onDetach`.
+- Release all public npm packages with a patch version bump.
+- 9cddece: `PropertyTokenCombobox` opens with nothing highlighted, adds a search field, lists rows from the typed value (equal tokens, Use, and a create form), leading rows, a mixed-selection Detach row and tooltips on cut-off names, and `PropertyNumber`'s api gains `commitText`.
+
+## 0.238.0
+
+### Minor Changes
+
+- 91210e2: Add composable canvas selection surfaces, outlines, handles, and labels for objects, components, instances, and variants. Share gradient tracks, stops, and endpoints between paint inspectors and free-angle canvas editing.
+
+  Keep the highlighted Autocomplete item stable when results reorder. Support hiding Base UI popovers and tooltips when their anchors are clipped.
+
+- 156aafa: Add ColorArea, ColorSlider and ColorPicker parts with a color model for Hex, RGB, HSL, HSB, Display P3 and OKLCH.
+- 156aafa: Close the shared-control gaps the Design inspector was working around. `PropertyNumber` reads typed text as math (`10+5`, and `+10`, `-5`, `*2`, `/2` against the previous value) through a new `expressions` prop, shows a `null` value as its placeholder, hands relative edits on a mixed value to `onRelativeEdit`, and takes `textValue`, `onTextCommit`, `onDraftChange`, `onKeyDown`, `inputProps`, `apiRef`, `steppers` and `bare`; its edits report `source` and `altKey` when `expressions` is set. `NumberField` takes `inputValue`, and `cancelActiveNumberFieldScrubs` cancels every scrub in progress. `Input` gains an unframed `ghost` variant. `AlignmentPicker` takes `mixed` and selects no cell. `SegmentedControl` takes a `null` value, `allowReselect` and `clearable`. `PopoverPopup` takes `padding` and `width`. A new `FloatingPanel` part draws a bare raised panel for floating bars.
+- 4729740: Refine the standalone editor palette, field surfaces, layer selection and keyboard focus. Improve dark switch contrast and expand disclosure targets. Storybook opens on the standalone baseline and keeps the example document independent of the surrounding toolbar direction.
+- 156aafa: Add ImagePanel and ShaderCatalog parts. PaintGradientStops takes a selected stop and a stop editor slot, adds a stop on a click of the bar and removes one on double-click or Delete, and Paint gains radial, angular and diamond gradient kinds with a gradient type select.
+- 156aafa: Add `LayerTreeValue`: a layer row's trailing value that edits in place, in the tree's action slot, for lists such as design tokens.
+- 156aafa: Add PaintPickerPopup, PaintPickerImagePane and GradientPane: the chrome of a color, gradient, image or shader picker, with a fixed height per pane, and a controlled gradient pane (type select, settings, add stop, ramp, stop rows). The color model also moves to the toolkit (`color-spaces`, `color-picker-model`), and ShaderCatalog's search takes the control height.
+- 156aafa: Add `PopoverHeader` (icon, truncating title with accessory, trailing actions) and `PopoverBody` to Popover.
+- 4729740: Add scoped editor styles, portable token exchange and explicit missing-token states. FontPicker now searches locally by default. Set `googleFonts` to enable remote previews and the shared catalog.
+
+### Patch Changes
+
+- 521bee0: Use matching insets for both ends of an input, including icons, swatches and units. Keep one focus ring around the entire paint field while editing color or opacity. Match sidebar search to the navigation rows and flatten its shortcut badge.
+
+  Restore neutral grays and the original blue accent in the default palette and Design themes, with darker secondary text on light surfaces.
+
+  Give high-contrast gray surface buttons a raised background and subtle shadow in both themes.
+
+- 156aafa: Add `fill` to Alignment Picker and Grid Size Picker. The matrix stretches to its container's width with cells that keep the control height, so it fits a column of an inspector.
+- 156aafa: Avatar groups draw their cut-out ring inside the avatar box, so a 24px avatar stays 24px tall.
+- 6396072: Badge takes a `size` of `xs` (16px) beside the default `sm` (20px), and the environment badge uses it.
+- 156aafa: Make a Button, Toggle or Toolbar button whose label is wider than the control ellipsize the label inside the control's padding, instead of the text running into the border. Text children are wrapped in a `.button-label` element, the control stops growing past its container, and labels that fit render unchanged.
+- 156aafa: `CommentPeek` no longer positions itself. Its owner places it with the same box as the pin's thread card, so the thread opens where the peek was, and the open peek is a click target that opens the thread.
+- 156aafa: Add `CommentPeek`, a preview card that opens out of a comment pin to show the thread's first comment, with author, time and a two-line body.
+- 7109f51: A comment pin now grows into its preview on hover instead of opening a second card beside it. The pin's own frame gets bigger, up and to the right from its square bottom-left corner, with the avatars riding the top of the frame and the first comment and reply count uncovered below them. `CommentPin` takes `peeking`, which keeps the pin as an invisible hit target over its open preview so it can still be clicked and dragged. In a pin's avatar stack, the first author now sits on top.
+- 36f3c53: Add shared conversation and composer parts for AgentKit. Keep guided answers readable after submission, distinguish failed and skipped work, and wrap long structured answers on narrow screens.
+- 4729740: Align the Design editor’s light and dark themes with the shared neutral and indigo palettes, including higher-contrast focus rings.
+
+  Share splitter keyboard handling through `getSplitPaneKeyAction` so custom separators can respect keyboard shortcuts and input methods while preserving their own resize steps.
+
+- bb0799b: DesignFilePageList now supports drag reordering with an insertion line, highlighted page drop targets, and keyboard shortcuts for focused pages.
+- 156aafa: Align an empty design property section's button title with the heading column of a populated section, and give a color swatch inside an input slot the control radius instead of a circle.
+- 156aafa: Add `DialogSplit` (nav column plus scrolling pane under the dialog header) and `KbdList` (rows of an action and its shortcuts, with a muted "or" between alternatives).
+- 2a6115e: Give the Dispatch theme the MVP dark palette (`#222` background, `#2a2a2a` sidebar and surfaces, `#1a70eb` primary and ring) and add Dispatch-only tokens: `--dispatch-faint`, `--dispatch-side-icon`, `--dispatch-icon`, `--dispatch-icon-strong` and `--dispatch-working` in the token files, plus the translucent `--dispatch-hover` and `--dispatch-selected` fills, which follow the foreground in both appearances. Other themes reset the new names, so a nested theme starts clean.
+- 4729740: Use a single edit callback for paint previews, commits, and cancellation. Canceled paint previews no longer emit a commit. Layer trees now route keyboard and row moves through the host’s move policy. Selection inspectors accept localized labels and number formats and expose larger dimension preset targets.
+- 156aafa: Add a `FileCard` part set: a selectable grid of file cards with full-bleed media, a footer with title, subtitle and trailing avatars, click, range and keyboard selection, and a layout-matching skeleton.
+- 156aafa: Add `Table` `dividers="none"`, and `FileTable`, a selectable list view of files with the selection model of `FileCardGrid`, and the `TableFile` and `TableMedia` parts for a file's thumbnail-and-name cell.
+- 156aafa: Style the paint editor's gradient bar: a ramp that shows the gradient with a color pin for each stop, and add the `--paint-editor-gradient` and `--paint-editor-stop-color` inputs.
+- 156aafa: Add a `GridBackdrop` part: a static, decorative pattern of faint dots or grid lines that fades toward the center, with `--grid-backdrop-size` and `--grid-backdrop-mask` inputs.
+- 4729740: Separate numeric inspector errors from the field border while keeping an empty alert region compact.
+- 156aafa: Draw `LayerTree` visibility and lock toggles as 24px ghost icon buttons with the 16px glyph, and group a `DesignFileSection`'s actions in one right-aligned column so they share the row toggles' right edge.
+- 156aafa: Add the `--layer-tree-surface` CSS input so a layer tree can take the surface of the panel that hosts it.
+- 156aafa: Add a `LoadingScreen` part: the brand mark breathing over an optional progress bar for a document that is still opening. It stays invisible for its first 200ms so a quick open shows no interstitial.
+- Release all public npm packages with a patch version bump.
+- 156aafa: A compact `size="sm"` menu popup that scrolls now fades its clipped top and bottom edges and sets `data-overflow-start` and `data-overflow-end`. Its height ceiling can be raised with `--menu-compact-max-height`.
+- 156aafa: Add a compact `size="sm"` to menu, context menu and menubar popups. It shares one definition with the compact select popup: 24px rows, the same padding, type size, leading column and separators. The default stays 32px.
+- 156aafa: Add `density="compact"` to `PageHeader`: a 40px bar for panels, with its actions on the same right edge as a section header.
+- 156aafa: Add `padding="1"` (4px) to Popover, `size="xs"` to Item (a 12px row with its own inline padding for popovers with 4px of padding), and `size="xs"` to ItemGroup (a muted 12px caption label inside the group).
+- 4729740: Introduce independently installable React controls for creative editors, with explicit module exports and a machine-readable API manifest.
+- 72fa7bb: A `PropertyTokenCombobox` bound to a token marks its field with `data-bound` and shows the token's name in brand ink.
+- 4729740: Join adjacent selections in layer trees and align compact percentage menus with their dimension fields.
+- 156aafa: Measure a number field scrub by pointer travel when the browser's reported movement disagrees with it, and let pointer events pass through tooltip popups so they never cover a neighboring control.
+- 156aafa: Segmented control drops its item hairlines and slides one selected thumb between items on a spring; adds spring easing tokens.
+- 156aafa: Add `size="lg"` (32px) to Avatar and a compact `size="sm"` to Item, a 40px row with no inline padding for lists inside popovers and dialogs.
+- efac2b4: Use the shared Design System sign-in form, grid backdrop, and loading screen for hosted sign-in, with light and dark palettes and the existing sign-in methods and translations.
+- 156aafa: Sidebar pattern: brand-only header, a `SidebarAccount` row under it for the signed-in account, and an opt-in `leadingColumn="media"` that puts the brand logo, Avatar and link icons on one centre axis with labels on one left edge. The Patterns/Sidebar stories and guide show the composition.
+
+  NavigationMenu: add `NavigationMenuText`, a named place on a link's row that is not clickable, with its one control in the trailing slot. A Badge rendered as a link or button now shows a pointer and a focus ring.
+
+- 156aafa: Add `SidebarSearch`, a 32px file search for the sidebar's account group, and media rows for the Autocomplete popup (`layout="media"` with `AutocompleteItemMedia`, `AutocompleteItemText`, `AutocompleteItemTitle`, `AutocompleteItemSubtitle` and `AutocompleteItemSkeleton`). Autocomplete inputs accept `size="lg"`.
+- 156aafa: Add a `SignInForm` pattern (email field, primary button, divider, Google button, footer) and a `useInlineSignIn` hook that signs a visitor in from the page they opened through the sign-in page's own magic-link and Google routes.
+
+  Add an `lg` size (32px) to Button, IconButton, ButtonLink and Input for page-level forms and actions.
+
+- 156aafa: Add a `ThreadRow` part set: a comment thread row with overlapping avatars, a meta line, a two-line preview, a replies line and an unread dot, plus its list.
+
+  Make `IconButton` at `size="lg"` square (32px) instead of 24px wide.
+  Add `--input-background` to Input, a fill override for a surface field.
+
+- 156aafa: The tool hint bar pads its actions evenly and rounds its corners concentric with the buttons inside.
+- 156aafa: `ToolHint` takes a `tone` (`outline` for a question put to the viewer, `accent` for a state the viewer is in) and a `ToolHintLead` slot for an initial or the accent dot.
+- 156aafa: Add a `ToolHint` part: the one bar a canvas shows while a tool is armed, with the tool's name, one line of instruction, the keys that finish or leave it, and an optional action.
+
 ## 0.237.2
 
 ### Patch Changes

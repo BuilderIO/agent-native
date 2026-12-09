@@ -158,6 +158,7 @@ async function readPngDownloadPixels(
   }, base64);
 }
 
+// oracle-change: Interact now opens Responsive, so the menu export follows the live Interact width instead of the 300px Screen width
 test("selected Frame exports isolate ancestor backgrounds while Screen export preserves them", async ({
   app,
   page,
@@ -232,20 +233,26 @@ test("selected Frame exports isolate ancestor backgrounds while Screen export pr
   await expect(
     page.locator("[data-design-bottom-toolbar] [data-design-interact-route]"),
   ).toBeVisible();
+  const interactWidth = await page
+    .locator(
+      '[data-screen-interact-mode="true"] iframe[data-design-preview-iframe]',
+    )
+    .evaluate((frame) => (frame as HTMLIFrameElement).clientWidth);
   const responsiveMenuExport = await exportPngPixelsFromFileMenu(page);
   expect(responsiveMenuExport.corner).toEqual([18, 52, 86, 255]);
   expect
     .soft(
       {
-        scale: responsiveMenuExport.width / 300,
+        scale: responsiveMenuExport.width / interactWidth,
         height:
-          responsiveMenuExport.height / (responsiveMenuExport.width / 300),
+          responsiveMenuExport.height /
+          (responsiveMenuExport.width / interactWidth),
       },
-      "the whole 300x200 Screen at a whole-number scale",
+      "the 3:2 Screen frame at the live Interact width, at a whole-number scale",
     )
     .toEqual({
-      scale: Math.round(responsiveMenuExport.width / 300),
-      height: 200,
+      scale: Math.round(responsiveMenuExport.width / interactWidth),
+      height: (interactWidth * 200) / 300,
     });
 
   const frame = page

@@ -143,6 +143,87 @@ export function pastedSlice(slice: Slice, dragged: boolean): Slice {
   return dragged ? slice : withContent(slice, allWithoutIds(slice.content));
 }
 
+export function withHeldBlockIdentityIds(parsed: PMNode, live: PMNode): PMNode {
+  const held = new Map<string, Holder[]>();
+  for (const holder of holders(live)) {
+    const key = `${holder.node.type.name}\u0000${holder.node.textContent}`;
+    held.set(key, [...(held.get(key) ?? []), holder]);
+  }
+  if (held.size === 0) return parsed;
+  const used = new Set<string>();
+  const equalHolder = (node: PMNode): Holder | null => {
+    if (!ADDRESSABLE.has(node.type.name) || blockIdentityIdOf(node)) {
+      return null;
+    }
+    const match = held
+      .get(`${node.type.name}\u0000${node.textContent}`)
+      ?.find(
+        (holder) =>
+          !used.has(holder.id) &&
+          withoutId(holder.node, allWithoutIds(holder.node.content)).eq(node),
+      );
+    if (match) used.add(match.id);
+    return match ?? null;
+  };
+  const enclosingId = (
+    node: PMNode,
+    depth: number,
+    inside: readonly number[],
+  ): string | null => {
+    if (
+      !ADDRESSABLE.has(node.type.name) ||
+      node.inlineContent ||
+      blockIdentityIdOf(node)
+    ) {
+      return null;
+    }
+    const votes = new Map<string, number>();
+    for (const pos of inside) {
+      const $pos = live.resolve(pos);
+      if ($pos.depth < depth) continue;
+      const enclosing = $pos.node(depth);
+      const id =
+        enclosing.type === node.type ? blockIdentityIdOf(enclosing) : null;
+      if (id && !used.has(id)) votes.set(id, (votes.get(id) ?? 0) + 1);
+    }
+    let best: string | null = null;
+    for (const [id, count] of votes) {
+      if (!best || count > (votes.get(best) ?? 0)) best = id;
+    }
+    if (best) used.add(best);
+    return best;
+  };
+  const withIds = (
+    node: PMNode,
+    depth: number,
+  ): { node: PMNode; inside: number[] } => {
+    const holder = equalHolder(node);
+    const inside: number[] = [];
+    const content = mapChildren(node.content, (child) => {
+      const mapped = withIds(child, depth + 1);
+      inside.push(...mapped.inside);
+      return mapped.node;
+    });
+    const id = holder?.id ?? enclosingId(node, depth, inside);
+    if (holder) inside.push(holder.pos);
+    if (id) {
+      return {
+        node: node.type.create(
+          { ...node.attrs, [BLOCK_IDENTITY_ATTR]: id },
+          content,
+          node.marks,
+        ),
+        inside,
+      };
+    }
+    return {
+      node: content === node.content ? node : node.copy(content),
+      inside,
+    };
+  };
+  return withIds(parsed, 0).node;
+}
+
 export const BlockIdentityIds = Extension.create<BlockIdentityIdsOptions>({
   name: "blockIdentityIds",
 

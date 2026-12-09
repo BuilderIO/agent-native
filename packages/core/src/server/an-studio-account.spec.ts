@@ -1,0 +1,190 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+const mocks = vi.hoisted(() => ({
+  provision: vi.fn(),
+  readSecret: vi.fn(),
+  writeSecret: vi.fn(),
+  execute: vi.fn(),
+  putSetting: vi.fn(),
+}));
+
+vi.mock("../db/store-registry.js", () => ({
+  defineStore: () => ({ ready: async () => {} }),
+}));
+vi.mock("../db/ddl-guard.js", () => ({ ensureTableExists: vi.fn() }));
+vi.mock("../db/client.js", () => {
+  const db = {
+    execute: mocks.execute,
+    transaction: (fn: (tx: unknown) => unknown) => fn(db),
+  };
+  return {
+    getDbExec: () => db,
+    withDbExec: (_tx: unknown, fn: () => unknown) => fn(),
+  };
+});
+vi.mock("../secrets/storage.js", () => ({
+  readAppSecret: mocks.readSecret,
+  readAppSecretUncached: mocks.readSecret,
+  writeAppSecret: mocks.writeSecret,
+  deleteAppSecret: vi.fn(),
+}));
+vi.mock("../settings/store.js", () => ({ putSetting: mocks.putSetting }));
+vi.mock("./builder-browser.js", () => ({
+  BuilderAccountProvisioningError: class extends Error {
+    constructor(readonly code: string) {
+      super(code);
+    }
+  },
+  provisionBuilderAccount: mocks.provision,
+  removeBuilderSpaceMember: vi.fn(),
+}));
+
+import {
+  AnStudioAccountError,
+  anStudioLinkPendingKey,
+  fetchWithAnStudioKey,
+  getAnStudioKey,
+  linkAnStudioKey,
+} from "./an-studio-account.js";
+import { BuilderAccountProvisioningError } from "./builder-browser.js";
+import { runWithRequestContext } from "./request-context.js";
+
+const owner = { email: "owner@example.com", orgId: "org1" };
+
+function call(...responses: Response[]) {
+  const fetchSpy = vi.fn();
+  for (const response of responses) fetchSpy.mockResolvedValueOnce(response);
+  vi.stubGlobal("fetch", fetchSpy);
+  const anStudio = {
+    owner,
+    anUserId: "an_owner",
+    key: { privateKey: "old-key", spaceId: "space-1", builderUserId: "b1" },
+  };
+  const result = runWithRequestContext({ anStudio }, () =>
+    fetchWithAnStudioKey("https://builder.test/x", {
+      headers: { Authorization: "Bearer old-key" },
+    }),
+  ) as Promise<Response>;
+  return { result, fetchSpy, anStudio };
+}
+
+describe("fetchWithAnStudioKey", () => {
+  beforeEach(() => {
+    mocks.execute.mockReset().mockImplementation(async ({ sql }) => ({
+      rows: sql.includes('FROM "user"')
+        ? [{ id: "an_owner", name: "Owner" }]
+        : sql.includes("FROM an_studio_spaces")
+          ? [{ space_id: "space-1" }]
+          : [],
+    }));
+    mocks.readSecret.mockReset().mockResolvedValue({
+      value: JSON.stringify({ privateKey: "old-key", builderUserId: "b1" }),
+    });
+    mocks.writeSecret.mockReset();
+    mocks.provision.mockReset().mockResolvedValue({
+      privateKey: "new-key",
+      publicKey: "space-1",
+      userId: "b1",
+    });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("gets a fresh key once when Builder says the key is inactive", async () => {
+    const { result, fetchSpy, anStudio } = call(
+      new Response("Invalid or inactive personal access token", {
+        status: 401,
+      }),
+      new Response("ok"),
+    );
+    expect(await (await result).text()).toBe("ok");
+    expect(mocks.provision).toHaveBeenCalledWith(
+      expect.objectContaining({
+        studio: {
+          agentNativeUserId: "an_owner",
+          agentNativeOrgId: "org1",
+          spaceId: "space-1",
+        },
+      }),
+    );
+    const retry = fetchSpy.mock.calls[1]?.[1] as RequestInit;
+    expect(new Headers(retry.headers).get("Authorization")).toBe(
+      "Bearer new-key",
+    );
+    expect(anStudio.key.privateKey).toBe("new-key");
+  });
+
+  it("uses a key another request already replaced instead of asking again", async () => {
+    mocks.readSecret.mockResolvedValue({
+      value: JSON.stringify({ privateKey: "other-key", builderUserId: "b1" }),
+    });
+    const { result, fetchSpy } = call(
+      new Response("Invalid or inactive personal access token", {
+        status: 401,
+      }),
+      new Response("ok"),
+    );
+    await result;
+    expect(mocks.provision).not.toHaveBeenCalled();
+    const retry = fetchSpy.mock.calls[1]?.[1] as RequestInit;
+    expect(new Headers(retry.headers).get("Authorization")).toBe(
+      "Bearer other-key",
+    );
+  });
+
+  it("returns any other 401 as is", async () => {
+    const { result, fetchSpy } = call(
+      new Response("Forbidden space", { status: 401 }),
+    );
+    expect((await result).status).toBe(401);
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(mocks.provision).not.toHaveBeenCalled();
+  });
+});
+
+describe("Studio link", () => {
+  beforeEach(() => {
+    mocks.execute.mockReset().mockImplementation(async ({ sql }) => ({
+      rows: sql.includes('FROM "user"')
+        ? [{ id: "an_owner", name: "Owner" }]
+        : [],
+    }));
+    mocks.readSecret.mockReset().mockResolvedValue(null);
+    mocks.putSetting.mockReset();
+    mocks.provision.mockReset();
+  });
+
+  it("marks an existing Builder account so the next connect links it", async () => {
+    mocks.provision.mockRejectedValue(
+      new (BuilderAccountProvisioningError as unknown as new (
+        code: string,
+      ) => Error)("account_exists"),
+    );
+    await expect(getAnStudioKey(owner)).rejects.toMatchObject({
+      code: "account_exists",
+    });
+    expect(mocks.putSetting).toHaveBeenCalledWith(
+      "an-studio-link:owner@example.com",
+      expect.anything(),
+    );
+  });
+
+  it.each([
+    ["email_mismatch", "wrong_builder_account"],
+    ["account_linked", "account_linked"],
+  ])("reports a %s link refusal as %s", async (builderCode, code) => {
+    mocks.provision.mockRejectedValue(
+      new (BuilderAccountProvisioningError as unknown as new (
+        code: string,
+      ) => Error)(builderCode),
+    );
+    const error = await linkAnStudioKey(owner, "fake-token").catch((e) => e);
+    expect(error).toBeInstanceOf(AnStudioAccountError);
+    expect(error.code).toBe(code);
+    expect(mocks.provision).toHaveBeenCalledWith(
+      expect.objectContaining({
+        email: "owner@example.com",
+        studio: expect.objectContaining({ builderAccessToken: "fake-token" }),
+      }),
+    );
+  });
+});

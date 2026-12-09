@@ -146,7 +146,7 @@ export function MigrationStatusPage({ status }: { status: MigrationStatus }) {
   const selectedApp = status.apps.find((app) => app.id === selected?.app);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex min-w-0 max-w-full flex-col gap-6">
       <ul className="flex list-disc flex-col gap-1 pl-5 text-sm">
         <li>
           Each cell counts the files in an app that use a component, read from
@@ -165,9 +165,15 @@ export function MigrationStatusPage({ status }: { status: MigrationStatus }) {
         <li>Select a cell to see its files.</li>
       </ul>
 
-      <div className="overflow-x-auto rounded-md border border-line">
+      <div
+        role="region"
+        aria-label="Component adoption by app"
+        tabIndex={0}
+        className="relative min-w-0 max-w-full overflow-auto rounded-md border border-line"
+        style={{ contain: "inline-size", maxHeight: "70vh" }}
+      >
         <table className="w-max min-w-full border-collapse text-sm">
-          <thead>
+          <thead className="sticky top-0 z-20 bg-surface-canvas">
             <tr>
               <th
                 scope="col"

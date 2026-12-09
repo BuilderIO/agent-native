@@ -86,6 +86,7 @@ import {
   useRowDragReorder,
 } from "./inspector-controls";
 import { authoredStyleValue } from "./interaction-state-helpers";
+import { hideLayoutGuideFromFills } from "./layout-guide";
 import { ColorInput, PanelSection } from "./panel-primitives";
 import { colorHasVisibleAlpha, cssColorOrFallback } from "./position-helpers";
 import { isMixedValue, isVectorShapeSelection } from "./selection-helpers";
@@ -184,9 +185,9 @@ export function shouldUseTextFill(
 }
 
 export function FillProperties({
-  element,
-  onStyleChange,
-  onStylesChange,
+  element: selectedElement,
+  onStyleChange: commitStyle,
+  onStylesChange: commitStyles,
   shaderContext,
   onRemoveShaderFill,
   breakpointOverrideContext,
@@ -218,6 +219,10 @@ export function FillProperties({
   capturedStyleTargets?: CapturedStyleTarget[];
   uploadScopeKey?: string;
 }) {
+  const { element, onStyleChange, onStylesChange } = useMemo(
+    () => hideLayoutGuideFromFills(selectedElement, commitStyle, commitStyles),
+    [selectedElement, commitStyle, commitStyles],
+  );
   const t = useT();
   const tokenSource = useDesignColorTokenSource();
   const commitImageFillPatch = (
@@ -707,12 +712,6 @@ export function FillProperties({
   return (
     <PanelSection
       title={t("editPanel.sections.fill")}
-      onEmptyTitleClick={
-        !hideAddFill && (onAddFill || !isTextFillElement || fillIsMixed)
-          ? addFill
-          : undefined
-      }
-      emptyTitleActionLabel={t("editPanel.labels.addFill")}
       actions={
         <>
           {!hideAddFill && (onAddFill || !isTextFillElement || fillIsMixed) ? (
@@ -740,7 +739,7 @@ export function FillProperties({
           }
         </Text>
       ) : hasVisibleFill ? (
-        <div className="space-y-2">
+        <div className="flex flex-col gap-2">
           {nativeFillRows.map((instance, index) => {
             const definition = nativeFill.definitions.find(
               (item) =>

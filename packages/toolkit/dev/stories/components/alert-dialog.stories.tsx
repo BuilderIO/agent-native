@@ -79,7 +79,7 @@ export const Playground: Story = {
 export const Interactive: Story = {
   render: (args) => (
     <div className="p-4">
-      <AlertDialog>
+      <AlertDialog defaultOpen>
         <AlertDialogTrigger render={<Button variant="surface" color="gray" />}>
           Delete project
         </AlertDialogTrigger>

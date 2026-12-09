@@ -11,7 +11,6 @@ import {
 import * as React from "react";
 
 import { isComposingKey } from "../is-composing-key.js";
-import { Badge } from "./badge.js";
 import { Button, IconButton } from "./button.js";
 import { Heading } from "./heading.js";
 import { indexedItem, requireItem } from "./indexed-item.js";
@@ -53,6 +52,7 @@ import {
   SelectValue,
 } from "./select.js";
 import { Slider, SliderControl, SliderTrack, SliderThumb } from "./slider.js";
+import { TokenChip } from "./token-chip.js";
 
 export { equalPaintStacks, createPaintStackEdit } from "./paint-model.js";
 export {
@@ -900,14 +900,7 @@ export function PaintEditor({
                     />
                     {paint.kind === "solid" &&
                     paint.color.token !== undefined ? (
-                      <Badge
-                        className="property-token-badge"
-                        variant="surface"
-                        color="gray"
-                        title={display}
-                      >
-                        <span>{display}</span>
-                      </Badge>
+                      <TokenChip title={display}>{display}</TokenChip>
                     ) : (
                       display
                     )}

@@ -1,39 +1,19 @@
 import { fail } from "@agent-native/core/action";
 import {
-  canAuthorizeBuilderApiRequest,
   isAnStudioFlagEnabled,
+  type AnStudioOwner,
 } from "@agent-native/core/server";
 import {
   getRequestOrgId,
   getRequestUserEmail,
 } from "@agent-native/core/server/request-context";
 import { getUserSetting, putUserSetting } from "@agent-native/core/settings";
-import { and, eq, like } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 
+import { readFusionApp } from "../../shared/full-app.js";
 import { getDb, schema } from "../db/index.js";
 
 const NEW_USER_KEY = "an-studio-new-user";
-const BUILDER_RUN_SCOPE = "builder:agents:run";
-
-async function isRecordedNewUser(email: string): Promise<boolean> {
-  const stored = await getUserSetting(email, NEW_USER_KEY);
-  if (stored) return stored.isNew === true;
-  const ownsApp = await getDb()
-    .select({ id: schema.designs.id })
-    .from(schema.designs)
-    .where(
-      and(
-        eq(schema.designs.ownerEmail, email),
-        like(schema.designs.data, '%"fusionApp"%'), // guard:allow-blob-predicate — runs once per user, on their first visit
-      ),
-    )
-    .limit(1);
-  const isNew =
-    ownsApp.length === 0 &&
-    !(await canAuthorizeBuilderApiRequest(BUILDER_RUN_SCOPE));
-  await putUserSetting(email, NEW_USER_KEY, { isNew });
-  return isNew;
-}
 
 async function isOwnerRecordedNew(email: string): Promise<boolean> {
   const stored = await getUserSetting(email, NEW_USER_KEY);
@@ -42,26 +22,45 @@ async function isOwnerRecordedNew(email: string): Promise<boolean> {
 
 export async function isAnStudioEnabled(designId?: string): Promise<boolean> {
   if (!designId) {
-    const userEmail = getRequestUserEmail();
-    const flagOn = await isAnStudioFlagEnabled({
-      userEmail,
+    return isAnStudioFlagEnabled({
+      userEmail: getRequestUserEmail(),
       orgId: getRequestOrgId(),
     });
-    return flagOn && (!userEmail || (await isRecordedNewUser(userEmail)));
   }
+  return (await getAnStudioOwner(designId)) !== null;
+}
+
+export async function getAnStudioOwner(
+  designId: string,
+): Promise<AnStudioOwner | null> {
   const rows = await getDb()
     .select({
-      userEmail: schema.designs.ownerEmail,
+      email: schema.designs.ownerEmail,
       orgId: schema.designs.orgId,
+      data: schema.designs.data,
     })
     .from(schema.designs)
     .where(eq(schema.designs.id, designId))
     .limit(1);
-  const owner = rows.pop();
-  return owner
-    ? (await isAnStudioFlagEnabled(owner)) &&
-        (await isOwnerRecordedNew(owner.userEmail))
-    : false;
+  const row = rows.pop();
+  if (!row) return null;
+  const owner = { email: row.email, orgId: row.orgId };
+  if (
+    !(await isAnStudioFlagEnabled({
+      userEmail: owner.email,
+      orgId: owner.orgId,
+    }))
+  ) {
+    return null;
+  }
+  const app = readFusionApp(row.data);
+  const studio =
+    !app || app.studio === true || (await isOwnerRecordedNew(owner.email));
+  return studio ? owner : null;
+}
+
+export async function markAnStudioOwnerNew(email: string): Promise<void> {
+  await putUserSetting(email, NEW_USER_KEY, { isNew: true });
 }
 
 export async function requireAnStudio(designId?: string): Promise<void> {

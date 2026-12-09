@@ -15,13 +15,17 @@ import {
   ConversationActivityTarget,
 } from "@agent-native/toolkit/ui/base-ui/conversation";
 
-<ConversationActivity
-  icon={<IconFileText />}
-  label="Reading"
-  target={
-    <ConversationActivityTarget>Release notes.pdf</ConversationActivityTarget>
-  }
-  status="running"
-  statusLabel="In progress"
-/>;
+export function ReadingFile() {
+  return (
+    <ConversationActivity
+      icon={<IconFileText />}
+      label="Reading"
+      target={
+        <ConversationActivityTarget>QA notes.pdf</ConversationActivityTarget>
+      }
+      status="running"
+      statusLabel="In progress"
+    />
+  );
+}
 ```

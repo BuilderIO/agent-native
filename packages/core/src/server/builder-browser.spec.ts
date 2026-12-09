@@ -267,6 +267,103 @@ describe("Builder account provisioning", () => {
     });
   });
 
+  it("signs a Studio request with the space and the AN user id", async () => {
+    const secret = "test-builder-sso-secret-with-at-least-32-chars";
+    vi.stubEnv(BUILDER_ACCOUNT_PROVISIONING_SECRET_ENV, secret);
+    const fetchSpy = vi.fn(
+      async () =>
+        new Response(JSON.stringify({ message: "no" }), { status: 401 }),
+    );
+    vi.stubGlobal("fetch", fetchSpy);
+    await expect(
+      provisionBuilderAccount({
+        email: "new@example.com",
+        name: "New",
+        studio: {
+          agentNativeUserId: "an_user_1",
+          agentNativeOrgId: "org1",
+          spaceId: "space-1",
+        },
+      }),
+    ).rejects.toThrow();
+    const init = fetchSpy.mock.calls[0]?.[1] as RequestInit;
+    const headers = init.headers as Record<string, string>;
+    expect(headers["x-agent-native-account-signature"]).toBe(
+      createHmac("sha256", secret)
+        .update(
+          [
+            "agent-native-account-v4",
+            headers["x-agent-native-account-timestamp"],
+            headers["x-agent-native-account-request-id"],
+            "new@example.com",
+            "New",
+            "",
+            "",
+            "studio",
+            "space-1",
+            "an_user_1",
+            "org1",
+          ].join("\n"),
+        )
+        .digest("base64url"),
+    );
+    expect(JSON.parse(String(init.body))).toEqual({
+      email: "new@example.com",
+      name: "New",
+      studio: true,
+      agentNativeUserId: "an_user_1",
+      agentNativeOrgId: "org1",
+      spaceId: "space-1",
+    });
+  });
+
+  it("sends a Studio link to the link endpoint with the Builder token signed last", async () => {
+    const secret = "test-builder-sso-secret-with-at-least-32-chars";
+    vi.stubEnv(BUILDER_ACCOUNT_PROVISIONING_SECRET_ENV, secret);
+    const fetchSpy = vi.fn(
+      async () =>
+        new Response(JSON.stringify({ message: "no" }), { status: 401 }),
+    );
+    vi.stubGlobal("fetch", fetchSpy);
+    await expect(
+      provisionBuilderAccount({
+        email: "old@example.com",
+        name: "Old",
+        studio: {
+          agentNativeUserId: "an_user_1",
+          agentNativeOrgId: "org1",
+          builderAccessToken: "fake-builder-token",
+        },
+      }),
+    ).rejects.toThrow();
+    const [url, init] = fetchSpy.mock.calls[0] as unknown as [URL, RequestInit];
+    expect(String(url)).toMatch(/\/api\/v1\/accounts\/agent-native\/link$/);
+    const headers = init.headers as Record<string, string>;
+    expect(headers["x-agent-native-account-signature"]).toBe(
+      createHmac("sha256", secret)
+        .update(
+          [
+            "agent-native-account-v6",
+            headers["x-agent-native-account-timestamp"],
+            headers["x-agent-native-account-request-id"],
+            "old@example.com",
+            "Old",
+            "",
+            "",
+            "studio",
+            "",
+            "an_user_1",
+            "org1",
+            "fake-builder-token",
+          ].join("\n"),
+        )
+        .digest("base64url"),
+    );
+    expect(JSON.parse(String(init.body))).toMatchObject({
+      builderAccessToken: "fake-builder-token",
+    });
+  });
+
   it("only advertises account provisioning for a valid deploy secret", () => {
     expect(isBuilderAccountProvisioningEnabled()).toBe(false);
 

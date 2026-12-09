@@ -1,8 +1,9 @@
 import { z } from "zod";
 
+import { STARTER_TOKENS_FILENAME } from "./design-token-types.js";
 import starterTokensDocument from "./starter-tokens.dtcg.json";
 
-export const STARTER_TOKENS_FILENAME = "starter-tokens.dtcg.json";
+export { STARTER_TOKENS_FILENAME };
 
 const dimension = z.object({ value: z.number(), unit: z.string().min(1) });
 const tokenValue = z.union([

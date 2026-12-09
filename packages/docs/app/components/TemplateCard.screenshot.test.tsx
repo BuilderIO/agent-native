@@ -13,7 +13,7 @@ afterEach(() => {
   cleanup();
 });
 
-function renderCard(slug: string) {
+function renderCard(slug: string, appsCutover = false) {
   const template = templates.find((entry) => entry.slug === slug);
   if (!template) {
     throw new Error(`No template fixture for slug "${slug}"`);
@@ -27,7 +27,7 @@ function renderCard(slug: string) {
         initialPreference="en-US"
         persistPreference={false}
       >
-        <TemplateCard template={template} />
+        <TemplateCard template={template} appsCutover={appsCutover} />
       </AgentNativeI18nProvider>
     </MemoryRouter>,
   );
@@ -65,4 +65,22 @@ describe("TemplateCard copy", () => {
     expect(paragraphs[0]?.textContent).toContain(clipsCopy.s008);
     expect(container.textContent).not.toContain(clipsCopy.s007Secondary);
   });
+});
+
+describe("TemplateCard cutover", () => {
+  it.each([
+    // oracle-change: routed apps open on the Apps host at cutover, and every app but Clips and Design reads Alpha.
+    ["mail", "https://apps.agent-native.com/mail-2", "Mailalpha"],
+    ["clips", "https://apps.agent-native.com/clips", "Clips"],
+    ["design", "https://apps.agent-native.com/design", "Design"],
+    ["slides", "https://apps.agent-native.com/decks-2", "Slidesalpha"],
+    ["assets", "https://assets.agent-native.com", "Assetsalpha"],
+  ])(
+    "uses the cutover destination and status for %s",
+    (slug, href, heading) => {
+      const { getByRole } = renderCard(slug, true);
+      expect(getByRole("link").getAttribute("href")).toBe(href);
+      expect(getByRole("heading").textContent).toBe(heading);
+    },
+  );
 });

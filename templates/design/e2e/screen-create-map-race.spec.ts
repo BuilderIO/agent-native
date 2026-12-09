@@ -154,8 +154,9 @@ test("a delayed Screen create preserves concurrent geometry edits", async ({
     .getByRole("tree", { name: "Layers" })
     .getByRole("treeitem", { name: /Screen 2/ });
   await screenTwoRow.click();
-  const widthInput = page.getByRole("textbox", {
-    name: /^W(?: size in pixels)?$/,
+  // oracle-change: W/H are token fields with a mode list, so they are comboboxes
+  const widthInput = page.getByRole("combobox", {
+    name: "W size in pixels",
   });
   await expect(widthInput).toHaveValue("640");
   await widthInput.fill("720");
@@ -240,8 +241,9 @@ test("a delayed Screen create preserves concurrent geometry edits", async ({
     .getByRole("tree", { name: "Layers" })
     .getByRole("treeitem", { name: /Screen 2/ })
     .click();
-  const reloadedWidth = page.getByRole("textbox", {
-    name: /^W(?: size in pixels)?$/,
+  // oracle-change: W/H are token fields with a mode list, so they are comboboxes
+  const reloadedWidth = page.getByRole("combobox", {
+    name: "W size in pixels",
   });
   await expect(reloadedWidth).toHaveValue("720");
   const afterReload = designData(await readDesign(page, designId));

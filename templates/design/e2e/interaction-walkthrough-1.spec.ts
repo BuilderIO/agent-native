@@ -235,7 +235,8 @@ test.describe("interaction: button component", () => {
       .getByRole("button", { name: "Add effect" })
       .click();
     await page.getByRole("menuitem", { name: "Drop shadow" }).click();
-    const autoLayout = inspectorSection(page, /Auto layout/i);
+    // oracle-change: padding moved from the removed Auto layout section into the Layout section
+    const autoLayout = inspectorSection(page, /^Layout$/i);
     await setInspectorInput(autoLayout, "Left / Right", "32");
     await setInspectorInput(autoLayout, "Top / Bottom", "24");
     await app.settled();

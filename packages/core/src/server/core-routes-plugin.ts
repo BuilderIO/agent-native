@@ -197,7 +197,12 @@ import {
   readBrowserSessionIdHeader,
   readBrowserTabIdHeader,
 } from "./agent-run-context.js";
-import { getAnStudioServiceAccountEmail } from "./an-studio-service-account.js";
+import {
+  AnStudioAccountError,
+  anStudioLinkPendingKey,
+  linkAnStudioKey,
+} from "./an-studio-account.js";
+import { isAnStudioFlagEnabled } from "./an-studio-service-account.js";
 import { isAnonymousWaitlistSessionEmail } from "./anonymous-identity.js";
 import { getConfiguredAppBasePath, stripAppBasePath } from "./app-base-path.js";
 import { readAnalyticsSessionId } from "./attribution.js";
@@ -270,7 +275,6 @@ import {
   deleteBuilderOAuthSession,
   exchangeBuilderOAuthAuthorization,
   getBuilderOAuthGrants,
-  AN_STUDIO_SERVICE_ACCOUNT_SCOPES,
   getBuilderOAuthStoredScope,
   hasUsableBuilderOAuthSessionForReadiness,
   hasStoredBuilderOAuthGrant,
@@ -2410,6 +2414,10 @@ export function getBuilderConnectErrorKey(
     : `builder-connect-error:${ownerEmail}`;
 }
 
+function getAnStudioLinkedKey(ownerEmail: string, connectAttemptId: string) {
+  return `an-studio-linked:${ownerEmail}:${connectAttemptId}`;
+}
+
 function getBuilderConnectErrorCleanupKeys(
   ownerEmail: string,
   connectAttemptId: string | null,
@@ -4498,6 +4506,19 @@ export function createCoreRoutesPlugin(
               branchProjectId: projectId || undefined,
             };
 
+            if (
+              userEmail &&
+              connectAttemptId &&
+              (await getSetting(
+                getAnStudioLinkedKey(userEmail, connectAttemptId),
+              ))
+            ) {
+              return withConnectToken({
+                ...requestStatus,
+                anStudioLinked: true,
+              });
+            }
+
             // Surface a recent OAuth callback failure before reporting a
             // deployment fallback as "connected"; otherwise a failed personal
             // connect attempt on a deploy that also has BUILDER_PRIVATE_KEY set
@@ -5073,6 +5094,13 @@ export function createCoreRoutesPlugin(
               "org_authorization_required",
             );
           }
+          const anStudioLink =
+            !requestedConnectionScope &&
+            Boolean(await getSetting(anStudioLinkPendingKey(ownerEmail))) &&
+            (await isAnStudioFlagEnabled({
+              userEmail: ownerEmail,
+              orgId: connectOrgId,
+            }));
           // The standard OAuth client discovers Builder's protected-resource
           // metadata, dynamically registers, and creates its S256 verifier.
           // Persist that opaque protocol state encrypted and consume it once.
@@ -5083,10 +5111,6 @@ export function createCoreRoutesPlugin(
               ownerEmail,
               redirectUri: callbackUrl,
               state,
-              ...(ownerEmail.toLowerCase() ===
-              getAnStudioServiceAccountEmail()?.toLowerCase()
-                ? { scopes: AN_STUDIO_SERVICE_ACCOUNT_SCOPES }
-                : {}),
             });
             oauthFlow = started.pending;
             authorizationUrl = withBuilderConnectTrackingParams(
@@ -5105,6 +5129,7 @@ export function createCoreRoutesPlugin(
               expiresAt: Date.now() + BUILDER_CONNECT_PENDING_TTL_MS,
               tracking: connectTracking,
               ...(connectAttemptId ? { attemptId: connectAttemptId } : {}),
+              ...(anStudioLink ? { purpose: "an-studio-link" } : {}),
             });
             await purgeExpiredBuilderConnectPendingStates().catch(() => 0); // coercion-ok: connect already persisted the new pending row; purge of abandoned rows must not fail OAuth start
             setCookie(
@@ -5813,6 +5838,76 @@ export function createCoreRoutesPlugin(
           }
           const pendingOrgId =
             typeof pending.orgId === "string" ? pending.orgId : null;
+          if (
+            pending.purpose === "an-studio-link" &&
+            (await isAnStudioFlagEnabled({
+              userEmail: ownerEmail,
+              orgId: pendingOrgId,
+            }))
+          ) {
+            if (!(await consumeBuilderConnectPendingState(state))) {
+              return fail(
+                403,
+                "No active Builder.io setup was found. Start it again from Settings.",
+                ownerEmail,
+                "callback_verification_failed",
+                tracking,
+              );
+            }
+            dropConnectStateCookie(state);
+            await deleteSetting(anStudioLinkPendingKey(ownerEmail));
+            try {
+              await linkAnStudioKey(
+                { email: ownerEmail, orgId: pendingOrgId },
+                credentials.tokens.access_token,
+              );
+            } catch (error) {
+              if (!(error instanceof AnStudioAccountError)) throw error;
+              return fail(
+                error.code === "setup_failed"
+                  ? BUILDER_UPSTREAM_FAILURE_STATUS
+                  : 403,
+                error.message,
+                ownerEmail,
+                `an_studio_${error.code}`,
+                tracking,
+              );
+            }
+            await Promise.all(
+              getBuilderConnectErrorCleanupKeys(
+                ownerEmail,
+                callbackAttemptId,
+              ).map((key) => deleteSetting(key)),
+            );
+            if (callbackAttemptId) {
+              await putSetting(
+                getAnStudioLinkedKey(ownerEmail, callbackAttemptId),
+                { at: Date.now() },
+              );
+            }
+            await trackBuilderLifecycle(
+              event,
+              "builder connect succeeded",
+              ownerEmail,
+              {
+                ...builderConnectTrackingProperties(tracking),
+                stage: "callback",
+                purpose: "an-studio-link",
+              },
+            );
+            setResponseHeader(
+              event,
+              "Content-Type",
+              "text/html; charset=utf-8",
+            );
+            return createBuilderBrowserCallbackPage(
+              `${parentOrigin}${getAppBasePath() || "/"}`,
+              {
+                parentOrigin,
+                ...(callbackAttemptId ? { attemptId: callbackAttemptId } : {}),
+              },
+            );
+          }
           // Authority is read again after the external OAuth round trip, in
           // the organization the flow started in (see resolveBuilderCallbackWrite).
           const currentRole = pendingOrgId
@@ -6317,9 +6412,7 @@ export function createCoreRoutesPlugin(
             const statusStartedAt = Date.now();
             const { userEmail, orgId, orgScope } =
               await resolveAgentEngineStatusIdentity(event);
-            const authUserId = getAnStudioServiceAccountEmail()
-              ? (await getSession(event))?.authUserId
-              : undefined;
+            const authUserId = (await getSession(event))?.authUserId;
             const directLoopbackRequest = isDirectLoopbackRequest(event);
             const requestOrigin = directLoopbackRequest
               ? `http://${getHeader(event, "host")}`

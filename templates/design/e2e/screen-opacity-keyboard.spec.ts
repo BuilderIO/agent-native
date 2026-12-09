@@ -15,10 +15,11 @@ test("Screen opacity number keys use the inspector's persisted body styles", asy
   const seeded = await app.savedNodes(designId);
   const body = app.node("page");
   const screenTitle = page.locator("[data-frame-title]").first();
+  // oracle-change: Opacity renders as a plain text field when no opacity tokens exist
   const opacity = page
     .getByRole("heading", { name: "Appearance", exact: true })
     .locator("xpath=ancestor::section")
-    .getByRole("combobox", { name: "Opacity", exact: true });
+    .getByLabel("Opacity", { exact: true });
 
   await screenTitle.click();
   await expect(opacity).toHaveValue("100%");

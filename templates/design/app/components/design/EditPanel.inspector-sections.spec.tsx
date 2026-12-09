@@ -234,36 +234,42 @@ describe("sections that apply to the layer", () => {
     ).toBeTruthy();
   });
 
-  it("hides Corner radius on text without a box", () => {
+  it("disables Corner radius on text without a box", () => {
     renderLayer(TEXT);
-    expect(input("editPanel.labels.cornerRadius")).toBeNull();
+    // oracle-change: a layer without a box keeps Corner radius in its grid, disabled
+    expect(input("editPanel.labels.cornerRadius")?.disabled).toBe(true);
     expect(input("editPanel.labels.opacity")).not.toBeNull();
   });
 
-  it("shows a line's Length and Rotation, with no Fill or Corner radius", () => {
+  it("shows a line's Length and Rotation, with no Fill and a disabled Corner radius", () => {
     renderLayer(LINE);
     expect(sectionTitles()).not.toContain("editPanel.sections.fill");
-    expect(input("editPanel.labels.cornerRadius")).toBeNull();
+    // oracle-change: a layer without a box keeps Corner radius in its grid, disabled
+    expect(input("editPanel.labels.cornerRadius")?.disabled).toBe(true);
     expect(input("W size in pixels")).toBeNull();
     expect(input("editPanel.labels.length")?.value).toBe("303");
     expect(input("editPanel.labels.rotation")?.value).toBe("7.6°");
   });
 
-  it("gives a group no Fill, Stroke, or Corner radius", () => {
+  it("gives a group no Fill or Stroke, and a disabled Corner radius", () => {
     renderLayer(GROUP);
     expect(headerTitle()).toContain("Group");
     expect(sectionTitles()).not.toContain("editPanel.sections.fill");
     expect(sectionTitles()).not.toContain("editPanel.sections.stroke");
-    expect(input("editPanel.labels.cornerRadius")).toBeNull();
+    expect(sectionTitles()).not.toContain("editPanel.sections.border");
+    expect(sectionTitles()).not.toContain("editPanel.sections.outline");
+    // oracle-change: a layer without a box keeps Corner radius in its grid, disabled
+    expect(input("editPanel.labels.cornerRadius")?.disabled).toBe(true);
     expect(input("editPanel.labels.opacity")).not.toBeNull();
   });
 
-  it("keeps Stroke and Corner radius for several selected boxes", () => {
+  it("keeps Border, Outline and Corner radius for several selected boxes", () => {
     renderLayer(RECT, [
       RECT,
       layer({ primitiveKind: "rectangle", sourceId: "layer-2" }),
     ]);
-    expect(sectionTitles()).toContain("editPanel.sections.stroke");
+    expect(sectionTitles()).toContain("editPanel.sections.border");
+    expect(sectionTitles()).toContain("editPanel.sections.outline");
     expect(input("editPanel.labels.cornerRadius")).not.toBeNull();
   });
 });

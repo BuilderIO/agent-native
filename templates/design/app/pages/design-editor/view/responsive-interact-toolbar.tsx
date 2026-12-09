@@ -24,6 +24,7 @@ export function renderInteractBrowserControls({
     interactFormat,
     setInteractFormat,
     handleInteractDeviceChange,
+    handleInteractRotate,
     handleInteractFixedSizeChange,
   } = editorActiveScreenAndGeometry;
   const {
@@ -57,11 +58,12 @@ export function renderInteractBrowserControls({
         height={interactPreviewSize.height}
         onDeviceChange={handleInteractDeviceChange}
         onFormatChange={setInteractFormat}
+        onRotate={handleInteractRotate}
         onFixedSizeChange={handleInteractFixedSizeChange}
         theme={
           interactPreviewTheme.pickerVisible
             ? {
-                mode: interactPreviewTheme.displayMode,
+                scheme: interactPreviewTheme.shownScheme,
                 darkAvailable: interactPreviewTheme.darkAvailable,
                 onChange: handleInteractThemeChange,
               }

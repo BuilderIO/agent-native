@@ -117,7 +117,7 @@ export const xTermSchema = z.string().trim().min(2).max(50);
 
 export const X_MONTHLY_CAP_USD = 25;
 
-const bigQueryTableSchema = z
+export const bigQueryTableSchema = z
   .string()
   .trim()
   .regex(
@@ -140,6 +140,7 @@ export const signupsConfigSchema = z.object({
   signupEventsTable: bigQueryTableSchema.nullable().default(null),
   /** One row per visitor's first pageview: `url`, `visitor_id`, `is_bot`, `created_date`. */
   firstPageviewsTable: bigQueryTableSchema.nullable().default(null),
+  blogPageviewsTable: bigQueryTableSchema.nullable().default(null),
   signupSource: signupSourceSchema.nullable().default(null),
   /** Earliest signup counted, as YYYY-MM-DD; it bounds the events scan. */
   signupsSince: z.iso.date().nullable().default(null),
@@ -160,6 +161,7 @@ export const signupsSettingsUpdateSchema = z.object({
   enabled: z.boolean().optional(),
   signupEventsTable: bigQueryTableSchema.nullable().optional(),
   firstPageviewsTable: bigQueryTableSchema.nullable().optional(),
+  blogPageviewsTable: bigQueryTableSchema.nullable().optional(),
   signupSource: signupSourceSchema.nullable().optional(),
   signupsSince: z.iso.date().nullable().optional(),
   maxBytesBilled: z
@@ -208,6 +210,7 @@ export const contentCollectionConfigSchema = z.object({
     enabled: false,
     signupEventsTable: null,
     firstPageviewsTable: null,
+    blogPageviewsTable: null,
     signupSource: null,
     signupsSince: null,
     maxBytesBilled: null,
