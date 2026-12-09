@@ -872,11 +872,13 @@ function wholeWordReplacements(
   beforeMarked: MarkedSourceRanges,
   afterMarked: MarkedSourceRanges,
 ): MarkdownSuggestionOperation[] {
-  const groups: Array<{
+  type Group = {
     from: number;
     to: number;
+    reach: { from: number; to: number };
     members: MarkdownSuggestionOperation[];
-  }> = [];
+  };
+  const groups: Group[] = [];
   for (const operation of operations) {
     const { from, to } = operation.anchor;
     const removed = operation.before.changedText;
@@ -886,28 +888,47 @@ function wholeWordReplacements(
     // sits beside the neighboring block's word without splitting it.
     const lineEdge = (edge: (text: string) => boolean) =>
       edge(removed) && (!inserted || edge(inserted));
-    const widensBefore =
-      isWordBefore(before, from) && !lineEdge((text) => text.startsWith("\n"));
-    const widensAfter =
-      isWordAt(before, to) && !lineEdge((text) => text.endsWith("\n"));
-    let group = { from, to, members: [operation] };
-    if (
+    const reaches =
       lexicalChange &&
       !/<br\/?\s*>/u.test(removed + inserted) &&
-      (removed || !/\s/u.test(inserted)) &&
-      (widensBefore || widensAfter)
-    ) {
-      while (widensBefore && isWordBefore(before, group.from))
-        group.from -= characterBefore(before, group.from).length;
-      while (widensAfter && isWordAt(before, group.to))
-        group.to += characterAt(before, group.to).length;
-    }
+      (removed || !/\s/u.test(inserted));
+    const reachesBefore =
+      reaches &&
+      isWordBefore(before, from) &&
+      !lineEdge((text) => text.startsWith("\n"));
+    const reachesAfter =
+      reaches &&
+      isWordAt(before, to) &&
+      !lineEdge((text) => text.endsWith("\n"));
+    let group: Group = { from, to, reach: { from, to }, members: [operation] };
+    while (reachesBefore && isWordBefore(before, group.reach.from))
+      group.reach.from -= characterBefore(before, group.reach.from).length;
+    while (reachesAfter && isWordAt(before, group.reach.to))
+      group.reach.to += characterAt(before, group.reach.to).length;
+    if (isWordAt(removed, 0) || isWordAt(inserted, 0))
+      group.from = group.reach.from;
+    if (
+      isWordBefore(removed, removed.length) ||
+      isWordBefore(inserted, inserted.length)
+    )
+      group.to = group.reach.to;
     // Two edits inside one word are one review decision.
-    while (groups.length && group.from < groups[groups.length - 1]!.to) {
-      const previous = groups.pop()!;
+    for (
+      let previous = groups.pop();
+      previous !== undefined;
+      previous = groups.pop()
+    ) {
+      if (group.reach.from >= previous.reach.to) {
+        groups.push(previous);
+        break;
+      }
       group = {
         from: Math.min(previous.from, group.from),
         to: Math.max(previous.to, group.to),
+        reach: {
+          from: Math.min(previous.reach.from, group.reach.from),
+          to: Math.max(previous.reach.to, group.reach.to),
+        },
         members: [...previous.members, ...group.members],
       };
     }
