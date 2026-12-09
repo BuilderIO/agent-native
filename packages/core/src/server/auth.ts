@@ -1996,6 +1996,8 @@ const AUTH_EMAIL_NOT_VERIFIED_MESSAGE =
 const AUTH_ACCOUNT_EXISTS_MESSAGE =
   "An account with this email already exists. Sign in instead or reset your password.";
 const AUTH_PASSWORD_REQUIRED_MESSAGE = "Enter a password.";
+const CUSTOM_AUTH_LOGIN_UNSUPPORTED_MESSAGE =
+  "This app uses a custom auth provider. Sign in through that provider instead of the built-in email and password login.";
 const AUTH_LOGIN_FALLBACK =
   "We couldn't sign you in right now. Please try again.";
 const AUTH_MAGIC_LINK_FALLBACK =
@@ -8555,7 +8557,10 @@ export async function autoMountAuth(
     app.use(UI_RETURN_PATH, uiReturnHandler);
     app.use(
       "/_agent-native/auth/login",
-      defineEventHandler(() => ({ ok: true })),
+      defineEventHandler((event) => {
+        setResponseStatus(event, 501);
+        return { error: CUSTOM_AUTH_LOGIN_UNSUPPORTED_MESSAGE };
+      }),
     );
     app.use(
       "/_agent-native/auth/logout",
