@@ -2374,6 +2374,15 @@ jobs:
           src/cli/create-e2e.spec.ts
           -t "pnpm install, pnpm typecheck, and pnpm action hello all succeed"
 
+      - name: Chat onboarding — local core install + typecheck
+        if: needs.change-scope.outputs.scaffold_cli == 'true'
+        env:
+          AGENT_NATIVE_CREATE_USE_LOCAL_CORE: "1"
+        run: >-
+          pnpm --filter @agent-native/core exec vitest run
+          src/cli/create-e2e.spec.ts
+          -t "a freshly created chat app passes pnpm typecheck"
+
       - name: Builder Code starter — materialize + pnpm install + typecheck
         if: needs.change-scope.outputs.builder_code_starter_scaffold == 'true'
         env:

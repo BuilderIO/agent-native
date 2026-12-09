@@ -68,6 +68,16 @@ vi.mock("./builder-oauth.js", () => ({
     mockGetBuilderOAuthSession(
       ...(args as [string, string | null | undefined, string | undefined]),
     ),
+  resolveBuilderOAuthRequestAccess: (input: {
+    ownerEmail: string;
+    requiredScope: string;
+    orgId?: string | null;
+  }) =>
+    mockGetBuilderOAuthSession(
+      input.ownerEmail,
+      input.orgId,
+      input.requiredScope,
+    ),
 }));
 vi.mock("./request-context.js", () => ({
   getRequestContext: () => mockGetRequestContext(),
@@ -1523,6 +1533,39 @@ describe("resolveBuilderCredential", () => {
     );
 
     await expect(resolveHasCompleteBuilderConnection()).resolves.toBe(true);
+  });
+
+  it("reports an OAuth-only Builder connection as complete", async () => {
+    mockGetRequestUserEmail.mockReturnValue("member@b.com");
+    mockGetRequestOrgId.mockReturnValue("builder_io");
+    mockReadAppSecret.mockResolvedValue(null);
+    mockHasBuilderOAuthSession.mockResolvedValue(true);
+    mockGetBuilderOAuthSession.mockResolvedValue({
+      accessToken: "oauth-access-token",
+      scopes: ["builder:ai:invoke"],
+      scope: "user",
+    });
+
+    await expect(resolveHasCompleteBuilderConnection()).resolves.toBe(true);
+    expect(mockGetBuilderOAuthSession).toHaveBeenCalledWith(
+      "member@b.com",
+      "builder_io",
+      "builder:ai:invoke",
+    );
+  });
+
+  it("does not report an unusable OAuth grant as a complete Builder connection", async () => {
+    mockGetRequestUserEmail.mockReturnValue("member@b.com");
+    mockGetRequestOrgId.mockReturnValue("builder_io");
+    mockReadAppSecret.mockImplementation(async ({ key }) =>
+      key === "BUILDER_PRIVATE_KEY" || key === "BUILDER_PUBLIC_KEY"
+        ? { value: `user-${key}`, last4: "-key", updatedAt: 1 }
+        : null,
+    );
+    mockHasBuilderOAuthSession.mockResolvedValue(true);
+    mockGetBuilderOAuthSession.mockResolvedValue(null);
+
+    await expect(resolveHasCompleteBuilderConnection()).resolves.toBe(false);
   });
 });
 

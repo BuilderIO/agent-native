@@ -2552,6 +2552,33 @@ describe("server/auth", () => {
       );
     });
 
+    it("refuses built-in password login when the app supplies getSession", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      const getSession = vi.fn(async () => null);
+
+      const { autoMountAuth } = await import("./auth.js");
+      const app = createMockApp();
+      await autoMountAuth(app, { getSession });
+
+      const loginHandler = app.use.mock.calls.find(
+        (call: unknown[]) => call[0] === "/_agent-native/auth/login",
+      )?.[1];
+      expect(loginHandler).toBeTypeOf("function");
+      const event = createJsonPostEvent("/_agent-native/auth/login", {
+        email: "someone@example.com",
+        password: "placeholder-password",
+      });
+
+      expect(await loginHandler(event)).toEqual({
+        error: expect.stringContaining("custom auth provider"),
+      });
+      expect(event.res.status).toBe(501);
+      expect(event.res.headers.get("set-cookie")).toBeNull();
+      expect(getSession).not.toHaveBeenCalled();
+    });
+
     it("reports an unavailable Better Auth instance during logout", async () => {
       vi.stubEnv("NODE_ENV", "production");
       delete process.env.ACCESS_TOKEN;

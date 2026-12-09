@@ -851,7 +851,7 @@ async function builderOAuthLaneUsable(
   }
 }
 
-async function hasUsableBuilderConnection(
+export async function hasUsableBuilderConnection(
   identity?: BuilderCredentialLookupIdentity,
 ): Promise<boolean> {
   const oauthLane = await builderOAuthLaneUsable(identity);
