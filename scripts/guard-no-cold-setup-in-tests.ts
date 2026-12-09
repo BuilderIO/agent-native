@@ -133,7 +133,7 @@ function heavyCoreModule(file: string, specifier: string): string | null {
 }
 
 function heavyCoreImport(file: string, call: ts.CallExpression): string | null {
-  const target = call.arguments[0];
+  const target = call.arguments.at(0);
   return call.expression.kind === ts.SyntaxKind.ImportKeyword &&
     target !== undefined &&
     ts.isStringLiteralLike(target)
