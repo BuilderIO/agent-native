@@ -154,7 +154,7 @@ function AddSkillSteps({
     source: SkillImportSource;
     label: string;
   } | null>(null);
-  const [found, setFound] = useState<SkillImportPreview | null>(null);
+  const [found, setFound] = useState<SkillImportPreview>();
   const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
   const [error, setError] = useState<string | null>(null);
   const [reading, setReading] = useState(false);
@@ -354,7 +354,7 @@ function AddSkillSteps({
           scope={scope}
           canAddForEveryone={canAddForEveryone}
           onBack={() => {
-            setFound(null);
+            setFound(undefined);
             setError(null);
           }}
           onAdd={(shared) => void addPicked(shared)}
