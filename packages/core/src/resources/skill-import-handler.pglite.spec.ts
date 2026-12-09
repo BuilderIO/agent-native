@@ -71,6 +71,20 @@ vi.mock("./skill-import-sources.js", async (importOriginal) => {
   };
 });
 
+const zipReader = vi.hoisted(() => ({ missing: false }));
+
+vi.mock("../shared/optional-peer.js", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("../shared/optional-peer.js")>();
+  return {
+    ...actual,
+    loadOptionalPeer: <T>(name: string, load: () => Promise<T>) =>
+      zipReader.missing && name === "jszip"
+        ? Promise.reject(new actual.OptionalPeerDependencyError(name))
+        : actual.loadOptionalPeer(name, load),
+  };
+});
+
 let status = 200;
 
 vi.mock("h3", async (importOriginal) => ({
@@ -112,6 +126,7 @@ beforeEach(async () => {
   session.orgId = null;
   session.role = "owner";
   github.fetch = null;
+  zipReader.missing = false;
   status = 200;
   await pglite.exec(`DELETE FROM resources`);
 });
@@ -399,6 +414,43 @@ describe("handleSkillImport", () => {
     });
     expect(result.status).toBe(400);
     expect(result.body.reason).toBe("unsupported-link");
+  });
+
+  it("says plainly when the app can't open ZIP files", async () => {
+    zipReader.missing = true;
+    const zip = new JSZip();
+    zip.file("SKILL.md", "Say hello.\n");
+    const data = Buffer.from(
+      await zip.generateAsync({ type: "uint8array" }),
+    ).toString("base64");
+    const result = await send({
+      mode: "preview",
+      source: { kind: "zip", data, name: "greeter.zip" },
+    });
+    expect(result.status).toBe(501);
+    expect(result.body).toEqual({
+      error: "This app can't open ZIP files yet. Unzip it and add the folder.",
+      reason: "no-zip-reader",
+    });
+  });
+
+  it("says plainly when the app can't read a public GitHub link", async () => {
+    zipReader.missing = true;
+    github.fetch = async () => {
+      const { loadOptionalPeer } = await import("../shared/optional-peer.js");
+      return loadOptionalPeer("jszip", async () => {
+        throw new Error("unreachable");
+      });
+    };
+    const result = await send({
+      mode: "preview",
+      source: { kind: "github", link: "https://github.com/acme/skills" },
+    });
+    expect(result.status).toBe(501);
+    expect(result.body.error).toBe(
+      "This app can't read public GitHub links yet. Download the skill's folder and add it here.",
+    );
+    expect(result.body.errorCode).toBeUndefined();
   });
 
   it("refuses a ZIP that isn't one", async () => {

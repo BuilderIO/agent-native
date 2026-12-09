@@ -14,6 +14,7 @@ import {
   getCredentialContext,
   runWithRequestContext,
 } from "../server/request-context.js";
+import { OptionalPeerDependencyError } from "../shared/optional-peer.js";
 import { assertCanEditShared, resolveOwner } from "./handlers.js";
 import {
   fetchGitHubSkillFiles,
@@ -311,7 +312,48 @@ export function importedSkillMetadata(
   return Object.keys(metadata).length > 0 ? metadata : undefined;
 }
 
-function sendImportError(event: H3Event, error: unknown, canConnect: boolean) {
+function connectGitHubOffer(need: string) {
+  return {
+    errorCode: "connection_required",
+    details: { provider: "github", need, appId: githubAppId() },
+  };
+}
+
+function sendMissingZipReader(
+  event: H3Event,
+  kind: unknown,
+  canConnect: boolean,
+) {
+  setResponseStatus(event, 501);
+  if (kind !== "github") {
+    return {
+      error: "This app can't open ZIP files yet. Unzip it and add the folder.",
+      reason: "no-zip-reader",
+    };
+  }
+  return canConnect
+    ? {
+        error:
+          "This app reads GitHub only through a GitHub connection. Connect GitHub and try the link again.",
+        reason: "no-zip-reader",
+        ...connectGitHubOffer("connect"),
+      }
+    : {
+        error:
+          "This app can't read public GitHub links yet. Download the skill's folder and add it here.",
+        reason: "no-zip-reader",
+      };
+}
+
+function sendImportError(
+  event: H3Event,
+  error: unknown,
+  canConnect: boolean,
+  kind: unknown,
+) {
+  if (error instanceof OptionalPeerDependencyError) {
+    return sendMissingZipReader(event, kind, canConnect);
+  }
   if (error instanceof SkillImportLimitError) {
     setResponseStatus(event, 413);
     return { error: error.message, limit: error.limit };
@@ -331,12 +373,7 @@ function sendImportError(event: H3Event, error: unknown, canConnect: boolean) {
             )
           : error.message,
       reason: error.reason,
-      ...(offer
-        ? {
-            errorCode: "connection_required",
-            details: { provider: "github", need: offer, appId: githubAppId() },
-          }
-        : {}),
+      ...(offer ? connectGitHubOffer(offer) : {}),
     };
   }
   throw error;
@@ -366,7 +403,12 @@ export async function handleSkillImport(event: H3Event) {
       () => readSkillImportSource(body.source),
     );
   } catch (error) {
-    return sendImportError(event, error, Boolean(orgContext.orgId));
+    return sendImportError(
+      event,
+      error,
+      Boolean(orgContext.orgId),
+      body.source?.kind,
+    );
   }
 
   if (body.mode === "preview") return skillImportPreview(read);
