@@ -2203,10 +2203,6 @@ describe("controlled composer context", () => {
         expect(statuses[0]?.textContent).toContain(
           "agentChat.setup.providerStatusUnavailable",
         );
-        const modelSettingsLink = statuses[0]?.querySelector<HTMLAnchorElement>(
-          'a[href="/settings/model"]',
-        );
-        expect(modelSettingsLink?.textContent).toBe("Model");
         const retryButtons = [...container.querySelectorAll("button")].filter(
           (button) => button.textContent?.trim() === "agentChat.common.retry",
         );
@@ -2218,6 +2214,14 @@ describe("controlled composer context", () => {
         );
         dispatch.mockRestore();
       }
+
+      expect(
+        [
+          ...container.querySelectorAll<HTMLAnchorElement>(
+            '[data-notice="provider-status-unavailable"] a[href="/settings/model"]',
+          ),
+        ].map((link) => link.textContent),
+      ).toEqual(resultingState === "unavailable" ? ["Model"] : []);
     },
   );
 
