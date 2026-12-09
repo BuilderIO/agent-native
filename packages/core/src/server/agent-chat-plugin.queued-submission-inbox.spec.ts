@@ -2384,7 +2384,7 @@ describe("queued submission inbox recurring sweep", () => {
       claimed.promise,
       winner.then(async (response) => {
         throw new Error(
-          `First POST returned ${response.status}: ${await response.text()}`,
+          `First POST returned ${response.status}: ${await response.clone().text()}`,
         );
       }),
     ]);

@@ -203,7 +203,7 @@ it("preserves an admitted resume claim when the same queued request loses the sl
     inPreparation.promise,
     first.then(async (response) => {
       throw new Error(
-        `First POST returned ${response.status}: ${await response.text()}`,
+        `First POST returned ${response.status}: ${await response.clone().text()}`,
       );
     }),
   ]);
