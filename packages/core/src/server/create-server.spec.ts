@@ -348,6 +348,23 @@ describe("createServer", () => {
     expect(JSON.stringify(body)).not.toContain("secret-notion-value");
   });
 
+  it("keeps secret strength out of the public configuration probe", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("DATABASE_URL", "postgres://deploy.example/db");
+    vi.stubEnv("BETTER_AUTH_SECRET", "short");
+    vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+    vi.stubEnv("A2A_SECRET", "also-short");
+    const { app } = createServer();
+
+    const res = await app.request(
+      "http://localhost/_agent-native/ping?configuration=1",
+    );
+
+    const { configuration } = await res.json();
+    expect(configuration.issues).toEqual([]);
+    expect(JSON.stringify(configuration)).not.toContain("too short");
+  });
+
   describe("missing-settings line of the configuration probe", () => {
     // Cleared explicitly so ambient deploy markers and secrets in the shell or
     // a leaked stub cannot decide the answer.

@@ -3603,6 +3603,7 @@ export function createCoreRoutesPlugin(
                 phase: "runtime",
                 appName: getAppConfig().app.name,
                 missingDeploySettings: getMissingDeploySettings(),
+                includeSecretStrength: false,
               }),
             };
           }),
