@@ -525,47 +525,13 @@ const messages = {
     passwordProtected: "このクリップはパスワードで保護されています",
     linkExpired: "リンクの有効期限が切れました",
     linkExpiredMessage: "作成者はこの共有リンクに有効期限を設定しました。",
-    privateClip: "非公開クリップ",
-    privateClipMessage:
-      "このクリップは非公開です。アクセスをリクエストすると、所有者に通知されます。",
-    privateClipSignedOutMessage:
-      "このクリップは非公開です。サインインするか、メールアドレスを入力してアクセスをリクエストしてください。",
-    requestAccess: "アクセスをリクエスト",
-    requestAccessDialogTitle: "アクセスをリクエスト",
-    requestAccessDialogDescription:
-      "このクリップを共有するときに、所有者があなたを確認する方法を選択してください。",
-    requestAccessSignIn: "サインインまたは登録",
-    requestAccessOr: "または",
-    requestAccessEmailLabel: "メールアドレス",
-    requestAccessEmailPlaceholder: "you@example.com",
-    requestAccessEmailHint:
-      "アクセスが許可されたら、このメールアドレスでサインインしてクリップを表示します。",
-    requestAccessWithEmail: "メールでリクエスト",
-    requestAccessEmailRequired: "有効なメールアドレスを入力してください。",
-    requestingAccess: "アクセスをリクエスト中...",
-    accessRequested: "アクセスをリクエストしました",
-    accessRequestSent: "クリップの所有者に通知しました。",
-    accessRequestSentWithEmail:
-      "所有者に、このクリップを {{email}} と共有するよう依頼しました。",
-    accessRequestFailed:
-      "アクセスをリクエストできませんでした。もう一度お試しください。",
-    accessApprovalTitle: "アクセスを許可しました",
-    accessApprovalAlreadyTitle: "アクセスはすでに許可されています",
-    accessApprovalMessage:
-      "{{email}} はこのクリップを閲覧できるようになりました。",
-    accessApprovalAlreadyMessage:
-      "{{email}} はすでにこのクリップにアクセスできます。",
-    accessApprovalErrorTitle: "アクセスを許可できませんでした",
-    accessApprovalInvalid: "このアクセスリクエストは無効か、期限切れです。",
-    accessApprovalSignInTitle: "アクセスを許可するにはサインインしてください",
-    accessApprovalSignInMessage:
-      "このリクエストを承認するには、クリップの所有者または管理者としてサインインしてください。",
-    accessApprovalOpenClip: "クリップを開く",
-    accessApprovalSignIn: "サインイン",
-    accessApprovalLoading: "アクセスを許可しています...",
     clipUnavailable: "クリップが使用できません",
-    clipUnavailableMessage:
-      "この録音は公開されていないか、リンクが無効です。自分のクリップの場合は、サインインしてアクセスを確認してください。",
+    clipUnavailableMessage: "このクリップは現在表示できません。",
+    clipNoAccess: "このクリップへのアクセス権がありません",
+    clipMissing: "このクリップは存在しません",
+    clipInTrash: "このクリップはゴミ箱にあります",
+    clipInTrashAskOwner: "オーナーに復元を依頼してください。",
+    goToLibrary: "マイライブラリへ",
     signIn: "ログイン",
     somethingWentWrong: "何か問題が発生しました",
     pleaseTryAgain: "もう一度試してください。",
