@@ -76,7 +76,7 @@ export function getLaunchDarklyClient(): Promise<LaunchDarklyClient | null> {
     const client = init(sdkKey) as unknown as LaunchDarklyClient;
     state[CLIENT_KEY] = client;
 
-    withTimeout(client.waitForInitialization(), INIT_TIMEOUT_MS).catch(
+    await withTimeout(client.waitForInitialization(), INIT_TIMEOUT_MS).catch(
       (error: unknown) => {
         console.warn(
           `[launchdarkly] client did not confirm initialization within ${INIT_TIMEOUT_MS}ms; evaluating against callers' defaults until it connects.`,

@@ -66,18 +66,32 @@ describe("getLaunchDarklyClient", () => {
     expect(initMock).toHaveBeenCalledTimes(1);
   });
 
-  it("returns the client immediately without waiting for initialization to settle", async () => {
+  it("waits for initialization before handing out the client", async () => {
     getAppConfigMock.mockReturnValue({ launchDarkly: { sdkKey: "sdk-key" } });
+    let ready!: () => void;
     const client = {
-      waitForInitialization: vi.fn(() => new Promise(() => {})),
+      waitForInitialization: vi.fn(
+        () => new Promise<void>((resolve) => (ready = resolve)),
+      ),
       close: vi.fn(),
     };
     initMock.mockReturnValue(client);
 
-    await expect(getLaunchDarklyClient()).resolves.toBe(client);
+    let resolved = false;
+    const pending = getLaunchDarklyClient().then((c) => {
+      resolved = true;
+      return c;
+    });
+    await vi.waitFor(() =>
+      expect(client.waitForInitialization).toHaveBeenCalled(),
+    );
+    expect(resolved).toBe(false);
+
+    ready();
+    await expect(pending).resolves.toBe(client);
   });
 
-  it("logs a warning when the background connection never settles, without affecting resolution", async () => {
+  it("hands out the client with a warning when initialization never settles", async () => {
     vi.useFakeTimers();
     getAppConfigMock.mockReturnValue({ launchDarkly: { sdkKey: "sdk-key" } });
     const client = {
@@ -86,9 +100,10 @@ describe("getLaunchDarklyClient", () => {
     };
     initMock.mockReturnValue(client);
 
-    await getLaunchDarklyClient();
+    const pending = getLaunchDarklyClient();
     await vi.advanceTimersByTimeAsync(6_000);
 
+    await expect(pending).resolves.toBe(client);
     expect(console.warn).toHaveBeenCalled();
     vi.useRealTimers();
   });
