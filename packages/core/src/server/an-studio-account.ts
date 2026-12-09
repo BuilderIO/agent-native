@@ -205,7 +205,6 @@ async function requestStudioKey(
     const code =
       error instanceof BuilderAccountProvisioningError ? error.code : null;
     if (code === "account_exists") {
-      await putSetting(anStudioLinkPendingKey(email), { at: Date.now() });
       throw new AnStudioAccountError(
         "account_exists",
         "This email already has a Builder account. Connect Builder to continue.",
@@ -326,6 +325,15 @@ async function provisionAnStudioKey(
       builderUserId: credentials.userId,
       spaceId: issuedSpaceId,
     };
+  }).catch(async (error: unknown) => {
+    // Written after the lock's transaction, whose rollback would discard it.
+    if (
+      error instanceof AnStudioAccountError &&
+      error.code === "account_exists"
+    ) {
+      await putSetting(anStudioLinkPendingKey(email), { at: Date.now() });
+    }
+    throw error;
   });
 }
 
