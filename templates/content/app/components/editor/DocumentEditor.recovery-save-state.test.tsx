@@ -1633,11 +1633,9 @@ it("answers the page's immediate body save with whether the server kept it", asy
 });
 
 it("reports refusal and retains the body when an immediate save conflicts after a stale query", async () => {
+  const page = mounted(fixture.page);
   fixture.cachedDocument = true;
-  queryClient.setQueryData(
-    ["action", "get-document", { id: fixture.page!.id }],
-    fixture.page,
-  );
+  queryClient.setQueryData(["action", "get-document", { id: page.id }], page);
   acknowledgeCurrentSaves();
   await act(async () => renderEditor());
   let kept: unknown;
