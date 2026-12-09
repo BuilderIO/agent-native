@@ -73,10 +73,19 @@ function anchorBlocks(doc: ProseMirrorNode): AnchorBlocks {
         nodeSize: placed.nodeSize,
       };
       blocks.list.push(block);
+      // An id two blocks claim, such as a video's saved id that is also an
+      // image's table id, names neither.
+      const claim = (key: string) => {
+        const held = blocks.byId.get(key);
+        if (blocks.shared.has(key) || (held && held.pos !== block.pos)) {
+          blocks.byId.delete(key);
+          blocks.shared.add(key);
+        } else blocks.byId.set(key, block);
+      };
       if (id && holders > 1) blocks.shared.add(id);
-      else if (id) blocks.byId.set(id, block);
+      else if (id) claim(id);
       if (!tableId && holders > 1) return;
-      if (tableId) blocks.byId.set(tableId, block);
+      if (tableId) claim(tableId);
       blocks.byPos.set(block.pos, block);
     },
   );

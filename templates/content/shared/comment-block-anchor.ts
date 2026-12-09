@@ -254,16 +254,34 @@ export function nfmCommentAnchorBlocks(root: PMNode) {
     { blockType: CommentAnchorBlockType; saved: boolean; shared: boolean }
   >();
   const found = anchorBlocksIn(root);
+  const claimedBy = new Map<string, unknown>();
+  // An id two blocks claim, such as a video's saved id that is also an
+  // image's table id, is shared, so it names neither.
+  const claim = (
+    key: string,
+    block: unknown,
+    entry: {
+      blockType: CommentAnchorBlockType;
+      saved: boolean;
+      shared: boolean;
+    },
+  ) => {
+    const held = blocks.get(key);
+    if (!held) {
+      blocks.set(key, entry);
+      claimedBy.set(key, block);
+    } else if (claimedBy.get(key) !== block) held.shared = true;
+  };
   commentAnchorBlockNames(found).forEach(
     ({ block, id, saved, holders, tableId }) => {
-      if (tableId && !blocks.has(tableId))
-        blocks.set(tableId, {
+      if (tableId)
+        claim(tableId, block, {
           blockType: block.type,
           saved: true,
           shared: false,
         });
-      if (id && !blocks.has(id))
-        blocks.set(id, {
+      if (id)
+        claim(id, block, {
           blockType: block.type,
           saved,
           shared: holders > 1,
@@ -284,6 +302,19 @@ export function derivedToTableCommentAnchorIds(root: PMNode) {
     ({ id, saved, holders, tableId }) => {
       if (id && tableId && !saved && holders === 1) moves.set(id, tableId);
     },
+  );
+  return moves;
+}
+
+/**
+ * The same pairs the other way: each image's or audio clip's table id, paired
+ * with the id derived from its file, for the ones that have both. A thread on
+ * the table id moves back onto the derived id when the table is deleted.
+ */
+export function tableToDerivedCommentAnchorIds(root: PMNode) {
+  const moves = new Map<string, string>();
+  derivedToTableCommentAnchorIds(root).forEach((tableId, derived) =>
+    moves.set(tableId, derived),
   );
   return moves;
 }

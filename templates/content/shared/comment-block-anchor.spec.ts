@@ -335,6 +335,24 @@ describe("comment anchor ids from the block table", () => {
     });
   });
 
+  it("marks an image's table id a video also saves as its id as shared", () => {
+    const clash = stampBlockIdentityIdsOnDoc(
+      nfmToDoc(
+        L(
+          `![Second](${PNG})`,
+          '<video src="https://example.com/a.mp4" id="block_second0001"></video>',
+        ),
+      ),
+      { "0": "block_second0001" },
+      COMMENT_TABLE_ID_BLOCK_TYPES,
+    );
+    expect(nfmCommentAnchorBlocks(clash).get("block_second0001")).toEqual({
+      blockType: "image",
+      saved: true,
+      shared: true,
+    });
+  });
+
   it("maps each derived id to the table id of the block that goes by it", () => {
     expect(derivedToTableCommentAnchorIds(withIds(ids))).toEqual(
       new Map([

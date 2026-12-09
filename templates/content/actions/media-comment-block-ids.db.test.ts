@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -46,6 +47,9 @@ let updateDocument: typeof import("./update-document.js").default;
 let getDocument: typeof import("./get-document.js").default;
 let getBodyBlockIds: typeof import("./get-body-block-ids.js").default;
 let addComment: typeof import("./add-comment.js").default;
+let removeRows: typeof import("./remove-database-items.js").default;
+let deleteBlocksFieldIdentity: typeof import("./_blocks-field-identity.js").deleteBlocksFieldIdentity;
+let bodyBlocksPropertyIds: typeof import("./_body-block-fields.js").bodyBlocksPropertyIds;
 let getDb: typeof import("../server/db/index.js").getDb;
 let schema: typeof import("../server/db/schema.js");
 
@@ -59,6 +63,9 @@ beforeAll(async () => {
   getDocument = (await import("./get-document.js")).default;
   getBodyBlockIds = (await import("./get-body-block-ids.js")).default;
   addComment = (await import("./add-comment.js")).default;
+  removeRows = (await import("./remove-database-items.js")).default;
+  ({ deleteBlocksFieldIdentity } = await import("./_blocks-field-identity.js"));
+  ({ bodyBlocksPropertyIds } = await import("./_body-block-fields.js"));
   const dbModule = await import("../server/db/index.js");
   getDb = dbModule.getDb;
   schema = dbModule.schema;
@@ -123,7 +130,12 @@ async function rowPage(markdown: string) {
       expectedBlocksFieldRevision: 0,
     }),
   );
-  return { documentId, idsByPath: await readIds(documentId) };
+  return {
+    databaseId,
+    itemId: row.receipt.row.itemId,
+    documentId,
+    idsByPath: await readIds(documentId),
+  };
 }
 
 /** Saves `content` as the editor does, sending the ids its blocks carry. */
@@ -175,6 +187,25 @@ describe("an agent and a page's images and audio", () => {
       getDocument.run({ id: documentId }, { caller: "frontend" }),
     );
     expect(editor.mediaBlocks).toBeUndefined();
+  });
+
+  it("lists on each page of a long body only the images that page shows", async () => {
+    const lines = Array.from({ length: 200 }, (_, index) => [
+      `![Plate ${index}](https://example.com/plate-${index}.png)`,
+      "A line of notes about this plate. ".repeat(4),
+    ]).flat();
+    const { documentId } = await rowPage(L(...lines));
+    const first = await as(() =>
+      getDocument.run(
+        { id: documentId },
+        { caller: "mcp", userEmail: OWNER, maxResultChars: 20_000 },
+      ),
+    );
+    expect(first.contentPage?.nextOffset).toBeGreaterThan(0);
+    const listed = first.mediaBlocks ?? [];
+    expect(listed.length).toBeGreaterThan(0);
+    expect(listed.length).toBeLessThan(200);
+    for (const block of listed) expect(first.content).toContain(block.src);
   });
 
   it("starts an agent's thread on an image by its table id", async () => {
@@ -268,6 +299,51 @@ describe("a thread on an image or audio clip as the page changes", () => {
       idsByPath,
     );
     expect(await storedBlockId(created.id)).toBe(idAt(idsByPath, "3"));
+    expect(idAt(await readIds(documentId), "3")).toBe(idAt(idsByPath, "3"));
+  });
+
+  it("replays a person's retried thread after a save moved it onto the table id", async () => {
+    const { documentId, idsByPath } = await rowPage(PAGE);
+    const submission = {
+      documentId,
+      content: "Brighter, please",
+      blockId: derivedCommentAnchorBlockId("image", PNG, 1),
+      clientOperationId: randomUUID(),
+    };
+    const created = await byPerson(submission);
+    await save(documentId, `${PAGE}\nMore`, idsByPath);
+    expect(await storedBlockId(created.id)).toBe(idAt(idsByPath, "2"));
+    expect(await byPerson(submission)).toMatchObject({
+      id: created.id,
+      replayed: true,
+    });
+  });
+
+  it("moves a thread back onto its derived id when the body's block table is deleted", async () => {
+    const { documentId, idsByPath } = await rowPage(PAGE);
+    const created = await byAgent({
+      documentId,
+      content: "Is this the final crop?",
+      blockId: idAt(idsByPath, "2"),
+    });
+    const [propertyId] = await bodyBlocksPropertyIds(documentId);
+    if (!propertyId) throw new Error("Expected the page to have a body field.");
+    await deleteBlocksFieldIdentity({ db: getDb(), documentId, propertyId });
+    expect(await storedBlockId(created.id)).toBe(
+      derivedCommentAnchorBlockId("image", PNG, 1),
+    );
+  });
+
+  it("keeps a thread on its table id when the page leaves a collection its body isn't in", async () => {
+    const { databaseId, itemId, documentId, idsByPath } = await rowPage(PAGE);
+    const blockId = idAt(idsByPath, "2");
+    const created = await byAgent({
+      documentId,
+      content: "Is this the final crop?",
+      blockId,
+    });
+    await as(() => removeRows.run({ databaseId, itemIds: [itemId] }));
+    expect(await storedBlockId(created.id)).toBe(blockId);
   });
 
   it("leaves a thread on a page with no block table on its derived id", async () => {

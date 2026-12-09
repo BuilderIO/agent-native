@@ -218,6 +218,21 @@ function pageMediaLinks(
     : undefined;
 }
 
+/**
+ * A paged read lists the images and audio clips its page shows, so a body
+ * with many of them doesn't repeat them all on every page. One whose source the
+ * body doesn't spell out as the block has it is listed on every page.
+ */
+function pageMediaBlocks(
+  blocks: CommentMediaBlock[],
+  body: string,
+  page: string,
+): CommentMediaBlock[] {
+  return blocks.filter(
+    (block) => page.includes(block.src) || !body.includes(block.src),
+  );
+}
+
 type ResolvedDocument = NonNullable<
   Awaited<ReturnType<typeof resolveDocumentAccess>>
 >;
@@ -282,7 +297,7 @@ type GetDocumentResult = {
 
 export default defineAction({
   description:
-    "Read one access-scoped document by its stable ID, including the Markdown body and description in MCP structuredContent; the text preview may be shortened. An agent gets a body too long for one result in pages that end at line breaks: contentPage then says which characters content holds and gives nextOffset to read on with offset, and the first page's headings lists the body's headings with the offset each starts at. Private images appear in the body as /api/private-media/<id>; privateMediaLinks gives each one a link that opens it without signing in for an hour. interactiveBlocks lists the body's interactive HTML blocks in order, each with its title, its block ID and the link that opens it full screen, so a link someone gives you names one of them. mediaBlocks lists the body's images and audio clips in order, each with the blockId add-comment takes to start a thread on it and that list-comments shows for its threads. Fields leave out display settings, option colors and block maps, and the page body's own field says valueIsContent instead of repeating the body; detail: \"full\" returns them. Use list-documents or search-documents first when the ID is unknown.",
+    "Read one access-scoped document by its stable ID, including the Markdown body and description in MCP structuredContent; the text preview may be shortened. An agent gets a body too long for one result in pages that end at line breaks: contentPage then says which characters content holds and gives nextOffset to read on with offset, and the first page's headings lists the body's headings with the offset each starts at. Private images appear in the body as /api/private-media/<id>; privateMediaLinks gives each one a link that opens it without signing in for an hour. interactiveBlocks lists the body's interactive HTML blocks in order, each with its title, its block ID and the link that opens it full screen, so a link someone gives you names one of them. mediaBlocks lists the body's images and audio clips in order (a page of the body lists those it shows), each with the blockId add-comment takes to start a thread on it and that list-comments shows for its threads. Fields leave out display settings, option colors and block maps, and the page body's own field says valueIsContent instead of repeating the body; detail: \"full\" returns them. Use list-documents or search-documents first when the ID is unknown.",
   deferLoading: false,
   mcpTool: true,
   schema: z.object({
@@ -686,6 +701,7 @@ export default defineAction({
     const result = (
       read: DocumentBodyRead,
       mediaLinks: typeof privateMediaLinks,
+      media: CommentMediaBlock[] = mediaBlocks,
     ): GetDocumentResult => ({
       id: doc.id,
       spaceId: doc.spaceId,
@@ -709,7 +725,7 @@ export default defineAction({
       contentHash: documentContentHash(body),
       ...(mediaLinks ? { privateMediaLinks: mediaLinks } : {}),
       ...(interactiveBlocks.length > 0 ? { interactiveBlocks } : {}),
-      ...(mediaBlocks.length > 0 ? { mediaBlocks } : {}),
+      ...(media.length > 0 ? { mediaBlocks: media } : {}),
       description: doc.description,
       icon: doc.icon,
       position: doc.position,
@@ -806,12 +822,13 @@ export default defineAction({
     }
     const inBody = privateMediaLinks ? mediaPaths(body) : new Set<string>();
     const pageResult = (read: DocumentBodyRead) =>
-      result(
-        read,
-        read.contentPage
-          ? pageMediaLinks(privateMediaLinks, inBody, read.content)
-          : privateMediaLinks,
-      );
+      read.contentPage
+        ? result(
+            read,
+            pageMediaLinks(privateMediaLinks, inBody, read.content),
+            pageMediaBlocks(mediaBlocks, body, read.content),
+          )
+        : result(read, privateMediaLinks);
     return pageResult(
       pageDocumentBody({
         documentId: doc.id,

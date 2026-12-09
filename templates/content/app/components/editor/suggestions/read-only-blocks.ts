@@ -1,4 +1,5 @@
 import { RICH_MARKDOWN_PROGRAMMATIC_TRANSACTION } from "@agent-native/toolkit/editor";
+import { BLOCK_IDENTITY_ATTR } from "@shared/block-identity-ids";
 import { Extension } from "@tiptap/core";
 import type {
   Fragment,
@@ -12,6 +13,7 @@ import {
   type Selection,
   type Transaction,
 } from "@tiptap/pm/state";
+import { AttrStep } from "@tiptap/pm/transform";
 import { Decoration, DecorationSet, type EditorView } from "@tiptap/pm/view";
 
 import {
@@ -84,6 +86,18 @@ function findsNode(
   return found;
 }
 
+// The editor writes a block's id from the page's block table onto its node,
+// images and audio included, so a comment on the block finds it. That changes
+// no content and is never a suggestion, so it passes while suggesting.
+function setsOnlyBlockIdentityIds(transaction: Transaction): boolean {
+  return (
+    transaction.steps.length > 0 &&
+    transaction.steps.every(
+      (step) => step instanceof AttrStep && step.attr === BLOCK_IDENTITY_ATTR,
+    )
+  );
+}
+
 const frames = new WeakMap<ProseMirrorNode, string>();
 
 function frameSignature(doc: ProseMirrorNode): string {
@@ -116,6 +130,7 @@ export function editsUnsupportedSuggestionNode(
   transaction: Transaction,
 ): boolean {
   if (transaction.getMeta(RICH_MARKDOWN_PROGRAMMATIC_TRANSACTION)) return false;
+  if (setsOnlyBlockIdentityIds(transaction)) return false;
   const loadsBody = transaction.getMeta("addToHistory") === false;
   let base = transaction.before;
   let reachesFrame = false;

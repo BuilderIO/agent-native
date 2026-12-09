@@ -7,7 +7,7 @@ import {
   lift,
   liftEmptyBlock,
 } from "@tiptap/pm/commands";
-import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
+import { type Node as ProseMirrorNode, Schema } from "@tiptap/pm/model";
 import {
   type Command,
   EditorState,
@@ -424,5 +424,70 @@ describe("text at a frame's edge while suggesting", () => {
       .insert(state.doc.content.size, intro)
       .delete($intro.before(), $intro.after());
     expect(applies(state, transaction)).toBe(true);
+  });
+});
+
+describe("block table ids while suggesting", () => {
+  // The editor's own extension adds this attribute; the structural schema
+  // doesn't, so the fixture adds it to the media nodes.
+  const withIds = (name: string) => {
+    const spec = found(schema.spec.nodes.get(name));
+    return { ...spec, attrs: { ...spec.attrs, identityId: { default: null } } };
+  };
+  const idSchema = new Schema({
+    nodes: schema.spec.nodes
+      .update("image", withIds("image"))
+      .update("audio", withIds("audio")),
+    marks: schema.spec.marks,
+  });
+  const MEDIA = [
+    "Intro paragraph.",
+    "",
+    "![Diagram](https://example.com/diagram.png)",
+    "",
+    '<audio src="https://example.com/memo.mp3"></audio>',
+  ].join("\n");
+  const state = EditorState.create({
+    doc: idSchema.nodeFromJSON(nfmToDoc(MEDIA)),
+    plugins: [suggestingReadOnlyBlocksPlugin(() => true)],
+  });
+  const at = (type: string) => {
+    let pos = -1;
+    state.doc.descendants((node, offset) => {
+      if (pos < 0 && node.type.name === type) pos = offset;
+      return pos < 0;
+    });
+    if (pos < 0) throw new Error(`The document has no ${type}`);
+    return pos;
+  };
+
+  it("lets the editor write table ids onto an image and an audio clip", () => {
+    const transaction = state.tr
+      .setNodeAttribute(at("image"), "identityId", "block_image0000001")
+      .setNodeAttribute(at("audio"), "identityId", "block_audio0000001")
+      .setMeta("addToHistory", false);
+    const next = state.apply(transaction);
+    expect(next.doc.nodeAt(at("image"))?.attrs.identityId).toBe(
+      "block_image0000001",
+    );
+    expect(next.doc.nodeAt(at("audio"))?.attrs.identityId).toBe(
+      "block_audio0000001",
+    );
+  });
+
+  it("still refuses any other change to an image's attributes", () => {
+    const transaction = state.tr.setNodeAttribute(
+      at("image"),
+      "src",
+      "https://example.com/other.png",
+    );
+    expect(applies(state, transaction)).toBe(false);
+  });
+
+  it("refuses an id written together with another change to the image", () => {
+    const transaction = state.tr
+      .setNodeAttribute(at("image"), "identityId", "block_image0000001")
+      .setNodeAttribute(at("image"), "src", "https://example.com/other.png");
+    expect(applies(state, transaction)).toBe(false);
   });
 });

@@ -1,5 +1,5 @@
 import { ActionContractError } from "@agent-native/core";
-import { and, asc, eq, inArray } from "drizzle-orm";
+import { and, asc, eq, inArray, isNotNull, isNull } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
@@ -18,7 +18,10 @@ import {
   type StoredBlocksFieldIdentity,
 } from "../shared/blocks-field-identity.js";
 import { lockDatabaseMemberships } from "./_database-membership-lock.js";
-import { moveMediaCommentsOntoTableIds } from "./_media-comment-table-ids.js";
+import {
+  moveMediaCommentsOffTableIds,
+  moveMediaCommentsOntoTableIds,
+} from "./_media-comment-table-ids.js";
 
 type ContentDb = ReturnType<typeof getDb>;
 
@@ -501,6 +504,47 @@ export async function persistBlocksFieldIdentity(args: {
   return next;
 }
 
+// Threads on a page body's images and audio name ids in its block table, so
+// before a table goes they move back onto the ids derived from the blocks'
+// files, which the page's tabs find the blocks by without a table.
+async function moveMediaCommentsOffDeletedTables(
+  db: ContentDb,
+  fields: { id: string; documentId: string }[],
+) {
+  const documentIds = [...new Set(fields.map((field) => field.documentId))];
+  // guard:allow-unscoped — reads threads on pages whose block tables this write deletes.
+  const anchored = await db
+    .selectDistinct({ documentId: schema.documentComments.documentId })
+    .from(schema.documentComments)
+    .where(
+      and(
+        inArray(schema.documentComments.documentId, documentIds),
+        isNull(schema.documentComments.fieldId),
+        inArray(schema.documentComments.blockType, ["image", "audio"]),
+        isNotNull(schema.documentComments.blockId),
+      ),
+    );
+  if (anchored.length === 0) return;
+  const pages = new Set(anchored.map((row) => row.documentId));
+  for (const field of fields) {
+    if (!pages.has(field.documentId)) continue;
+    const stored = await loadStoredIdentity(db, field.id);
+    if (!stored) continue;
+    // guard:allow-unscoped — the body of a page whose block table this write deletes.
+    const [page] = await db
+      .select({ content: schema.documents.content })
+      .from(schema.documents)
+      .where(eq(schema.documents.id, field.documentId));
+    const markdown = page?.content ?? "";
+    await moveMediaCommentsOffTableIds({
+      db,
+      documentId: field.documentId,
+      markdown,
+      identity: exposeBlocksFieldIdentity(stored, markdown),
+    });
+  }
+}
+
 export async function deleteBlocksFieldIdentity(args: {
   db: ContentDb;
   documentId?: string;
@@ -534,10 +578,14 @@ export async function deleteBlocksFieldIdentity(args: {
     );
   }
   const fields = await args.db
-    .select({ id: schema.documentBlockFields.id })
+    .select({
+      id: schema.documentBlockFields.id,
+      documentId: schema.documentBlockFields.documentId,
+    })
     .from(schema.documentBlockFields)
     .where(clauses.length === 1 ? clauses[0] : and(...clauses));
   if (fields.length === 0) return;
+  await moveMediaCommentsOffDeletedTables(args.db, fields);
   await args.db.delete(schema.documentBlocks).where(
     inArray(
       schema.documentBlocks.fieldId,

@@ -5369,12 +5369,15 @@ export function VisualEditor({
 
   // A tab that saves carries every block's id, as its saves send them. A
   // read-only or suggesting tab carries only the ids threads on an image or
-  // audio clip name, so it shows those threads on their blocks.
+  // audio clip name, so it shows those threads on their blocks. An editor
+  // that is read-only for a moment, such as while a suggestion is decided,
+  // still shares the page's Y.Doc, and it stamped its ids while editable, so
+  // it writes none into the shared document until it can edit again.
   const savesBlockIds = editable && !suggesting;
   useBlockIdentityStamps({
     editor,
     documentId,
-    enabled: blockLinks,
+    enabled: blockLinks && (savesBlockIds || !ydoc),
     kinds: savesBlockIds ? undefined : COMMENT_TABLE_ID_BLOCK_TYPES,
   });
   usePublicBlockIds(editor, publicInteractiveHtml?.blockIds);

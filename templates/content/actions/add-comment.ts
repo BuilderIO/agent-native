@@ -38,6 +38,7 @@ import { t3AgentTags } from "../server/lib/t3-agent-tags.js";
 import { displayNameFromEmail } from "../shared/author-name.js";
 import {
   COMMENT_ANCHOR_BLOCK_TYPES,
+  COMMENT_TABLE_ID_BLOCK_TYPES,
   nfmCommentAnchorBlocks,
   type CommentAnchorBlockType,
 } from "../shared/comment-block-anchor.js";
@@ -170,6 +171,24 @@ export function commentIdForIdempotency(
 }
 
 /**
+ * Whether a saved thread is on the block a retry names: the same id, or the
+ * derived id of an image or audio clip whose thread a later save moved onto
+ * that block's table id.
+ */
+function savedOnSameBlock(
+  saved: { blockId: string | null; blockType: string | null },
+  blockId: string,
+) {
+  if (saved.blockId === blockId) return true;
+  return (
+    !!saved.blockType &&
+    COMMENT_TABLE_ID_BLOCK_TYPES.has(saved.blockType) &&
+    !!saved.blockId?.startsWith("block_") &&
+    new RegExp(`^${saved.blockType}-[0-9a-z]{8}$`).test(blockId)
+  );
+}
+
+/**
  * A retried submission may arrive from another run, or after its Property
  * changed; these may differ.
  */
@@ -194,7 +213,6 @@ const READ_QUOTE_ANCHOR_KEYS = new Set([
   "anchorStartOffset",
 ]);
 
-/** The saved text a new thread is in: the page body, or a Blocks field tab's. */
 /**
  * The saved text a new thread is on: the page body, whose images and audio
  * carry their block table ids, or another Blocks field's tab, whose images and
@@ -537,7 +555,7 @@ export async function addCommentWithGuard(
           strict,
         }).catch(async (error: unknown) => {
           const saved = await savedSubmission();
-          if (saved?.blockId === blockId && saved.blockType) {
+          if (saved?.blockType && savedOnSameBlock(saved, blockId)) {
             return saved.blockType as CommentAnchorBlockType;
           }
           throw error;
@@ -602,6 +620,11 @@ export async function addCommentWithGuard(
             (readsQuoteAnchor && READ_QUOTE_ANCHOR_KEYS.has(key))
           )
             return false;
+          if (key === "blockId") {
+            return !(value === null
+              ? existing.blockId === null
+              : savedOnSameBlock(existing, value as string));
+          }
           if (key === "mentionsJson") {
             return (
               serializeStoredCommentMentions(
