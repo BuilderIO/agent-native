@@ -4562,8 +4562,10 @@ export async function createMCPServerForRequest(
             };
             if (directoryCatalog) {
               delete annotations["agent-native/producesOpenLink"];
-            } else if (hasLink) {
-              annotations["agent-native/producesOpenLink"] = true;
+            } else {
+              annotations["agent-native/declaresApproval"] =
+                entry.needsApproval !== undefined;
+              if (hasLink) annotations["agent-native/producesOpenLink"] = true;
             }
             const outputSchema = directoryCatalog
               ? mcpAppResource
