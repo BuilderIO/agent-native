@@ -363,6 +363,9 @@ describe.skipIf(process.platform === "win32")(
     it("stops waiting for close while a grandchild holds the output pipes", async () => {
       const child = spawn(process.execPath, ["-e", PARENT_SCRIPT], {
         stdio: ["ignore", "pipe", "pipe"],
+        // Own session and process group, so cleanup can kill the whole tree
+        // even if the grandchild pid was never parsed.
+        detached: true,
       });
       let grandchildPid: number | undefined;
       let closed = false;
@@ -411,6 +414,19 @@ describe.skipIf(process.platform === "win32")(
         // what kept it from firing.
         expect(closed).toBe(false);
       } finally {
+        // A detached child leads its own group (pgid === pid). Never signal a
+        // group unless the pid is a real, distinct child pid.
+        if (
+          child.pid !== undefined &&
+          child.pid > 1 &&
+          child.pid !== process.pid
+        ) {
+          try {
+            process.kill(-child.pid, "SIGKILL");
+          } catch {
+            // Group already gone.
+          }
+        }
         if (grandchildPid !== undefined) {
           try {
             process.kill(grandchildPid, "SIGKILL");
