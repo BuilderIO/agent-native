@@ -242,7 +242,8 @@ test("the Font and Weight pickers bind tokens from their lists", async ({
     styleOf((await app.savedNodes(designId)).get("copy"))["font-weight"],
   ).toBe("var(--font-weight-bold)");
   // oracle-change: the weight trigger is a combobox
-  await expect(weight).toHaveText("font-weight-bold");
+  // oracle-change: a bound weight shows a chip with the weight it resolves to
+  await expect(weight).toHaveText("Bold");
 
   await weight.click();
   await expect(
