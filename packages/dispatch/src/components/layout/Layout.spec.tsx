@@ -3246,7 +3246,7 @@ describe("Dispatch NavContent", () => {
     const sidebarLogo = container.querySelector(
       'a[href="/overview"] svg[data-agent-native-icon], [data-sidebar-header] svg[data-agent-native-icon]',
     );
-    expect(sidebarLogo?.className).toContain("text-primary");
+    expect(sidebarLogo?.className).toContain("text-foreground");
     expect(sidebarLogo?.className).toContain("h-3.5");
     expect(sidebarLogo?.className).toContain("w-6");
     expect(container.textContent).not.toContain("Workspace control plane");
