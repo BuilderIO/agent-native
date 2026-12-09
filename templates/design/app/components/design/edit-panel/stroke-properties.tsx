@@ -108,6 +108,7 @@ import type {
   StylesChangeHandler,
 } from "./style-change-types";
 import { STROKE_POSITION_OPTIONS } from "./style-options";
+import { VectorEndpointIcon } from "./vector-endpoint-icons";
 import { vectorEndpointInspectorIdentity } from "./vector-endpoint-inspector";
 
 const SOLID_ONLY_PAINT_TYPES: DesignPaintType[] = ["solid"];
@@ -1150,69 +1151,76 @@ function VectorEndpointControls({
     }
   };
 
-  const select = (side: "start" | "end", value: VectorEndpointStyle) => (
-    <Select
-      value={value}
-      items={VECTOR_ENDPOINT_STYLES.map((option) => ({
-        value: option,
-        label: endpointLabels[option],
-      }))}
-      onValueChange={(next) =>
-        next &&
-        updateEndpoint(
-          side === "start"
-            ? VECTOR_START_ENDPOINT_PROPERTY
-            : VECTOR_END_ENDPOINT_PROPERTY,
-          next,
-        )
-      }
-      aria-label={
-        side === "start"
-          ? t("designEditor.vectorEndpoints.startPoint")
-          : t("designEditor.vectorEndpoints.endPoint")
-      }
-    >
-      <SelectTrigger className="min-w-0 flex-1">
-        <SelectValue />
-      </SelectTrigger>
-      <InspectorSelectPopup>
-        {VECTOR_ENDPOINT_STYLES.map((option) => (
-          <SelectItem key={option} value={option}>
-            {endpointLabels[option]}
-          </SelectItem>
-        ))}
-      </InspectorSelectPopup>
-    </Select>
-  );
+  const select = (side: "start" | "end", value: VectorEndpointStyle) => {
+    const label =
+      side === "start"
+        ? t("designEditor.vectorEndpoints.startPoint")
+        : t("designEditor.vectorEndpoints.endPoint");
+    return (
+      <Select
+        value={value}
+        items={VECTOR_ENDPOINT_STYLES.map((option) => ({
+          value: option,
+          label: endpointLabels[option],
+        }))}
+        onValueChange={(next) =>
+          next &&
+          updateEndpoint(
+            side === "start"
+              ? VECTOR_START_ENDPOINT_PROPERTY
+              : VECTOR_END_ENDPOINT_PROPERTY,
+            next,
+          )
+        }
+        aria-label={label}
+      >
+        <Tooltip>
+          <TooltipTrigger render={<SelectTrigger className="w-full min-w-0" />}>
+            <SelectValue>
+              <span className="flex min-w-0 items-center gap-1">
+                <VectorEndpointIcon style={value} side={side} />
+                <span className="truncate">{endpointLabels[value]}</span>
+              </span>
+            </SelectValue>
+          </TooltipTrigger>
+          <TooltipPopup>{label}</TooltipPopup>
+        </Tooltip>
+        <InspectorSelectPopup>
+          {VECTOR_ENDPOINT_STYLES.map((option) => (
+            <SelectItem key={option} value={option}>
+              <span className="flex min-w-0 items-center gap-1">
+                <VectorEndpointIcon style={option} side={side} />
+                {endpointLabels[option]}
+              </span>
+            </SelectItem>
+          ))}
+        </InspectorSelectPopup>
+      </Select>
+    );
+  };
 
   return (
-    <>
-      <InspectorControlField
-        label={t("designEditor.vectorEndpoints.startPoint")}
-      >
-        {select("start", currentEndpoints.startPoint)}
+    <div className={STROKE_ROW_CLASS}>
+      {select("start", currentEndpoints.startPoint)}
+      {select("end", currentEndpoints.endPoint)}
+      <div className="flex items-center justify-end gap-1">
         <SectionIconButton
           label={t("designEditor.vectorEndpoints.swap")}
           onClick={swapEndpoints}
         >
           <IconArrowsLeftRight />
         </SectionIconButton>
-      </InspectorControlField>
-      <InspectorControlField label={t("designEditor.vectorEndpoints.endPoint")}>
-        {select("end", currentEndpoints.endPoint)}
-      </InspectorControlField>
-    </>
+      </div>
+    </div>
   );
 }
 
 function VectorStrokeSettings({
   styles,
   onStyleChange,
-  endpoints,
 }: {
   styles: Record<string, string>;
   onStyleChange: StyleChangeHandler;
-  endpoints?: ReactNode;
 }) {
   const t = useT();
   const pattern = readDashPattern(styles.strokeDasharray);
@@ -1295,7 +1303,6 @@ function VectorStrokeSettings({
   );
   return (
     <>
-      {endpoints}
       <StrokeSettingsRow label={t("editPanel.labels.style")}>
         <Select
           value={pattern ? "dashed" : "solid"}
@@ -1580,20 +1587,18 @@ function VectorStrokeProperties({
                 <VectorStrokeSettings
                   styles={styles}
                   onStyleChange={onStyleChange}
-                  endpoints={
-                    supportsEndpointControls ? (
-                      <VectorEndpointControls
-                        element={element}
-                        styles={styles}
-                        onStyleChange={onStyleChange}
-                        onStylesChange={onStylesChange}
-                      />
-                    ) : null
-                  }
                 />
               </StrokeSettingsPopover>
             </div>
           </div>
+          {supportsEndpointControls ? (
+            <VectorEndpointControls
+              element={element}
+              styles={styles}
+              onStyleChange={onStyleChange}
+              onStylesChange={onStylesChange}
+            />
+          ) : null}
         </>
       ) : null}
     </PanelSection>

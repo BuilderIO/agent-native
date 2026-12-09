@@ -59,22 +59,6 @@ function strokeSection(page: Page) {
     .first();
 }
 
-async function openStrokeSettings(page: Page) {
-  const start = page.getByRole("combobox", { name: "Start point" });
-  if (await start.isVisible().catch(() => false)) return;
-  await strokeSection(page)
-    .getByRole("button", { name: "Stroke settings" })
-    .click();
-  await expect(start).toBeVisible();
-}
-
-async function closeStrokeSettings(page: Page) {
-  const start = page.getByRole("combobox", { name: "Start point" });
-  if (!(await start.isVisible().catch(() => false))) return;
-  await page.keyboard.press("Escape");
-  await expect(start).toBeHidden();
-}
-
 async function selectVector(page: Page, nodeId: string) {
   const vector = designFrame(page).locator(
     `svg[data-agent-native-node-id="${nodeId}"]`,
@@ -95,8 +79,9 @@ async function chooseEndpoint(
   side: "Start" | "End",
   label: EndpointLabel,
 ) {
-  await openStrokeSettings(page);
-  const trigger = page.getByRole("combobox", { name: `${side} point` });
+  const trigger = strokeSection(page).getByRole("combobox", {
+    name: `${side} point`,
+  });
   await expect(trigger).toBeVisible();
   await trigger.click();
   const listbox = page.getByRole("listbox").last();
@@ -161,15 +146,16 @@ test("vector endpoint controls cover all styles, swap, paint inheritance, histor
   const before = await app.savedNodes(designId);
   const vector = await selectVector(page, "endpoint-line");
 
-  await openStrokeSettings(page);
-  await expect(page.getByRole("combobox", { name: "Start point" })).toHaveText(
-    "None",
-  );
-  await expect(page.getByRole("combobox", { name: "End point" })).toHaveText(
-    "None",
-  );
   await expect(
-    page.getByRole("button", { name: "Swap start and end points" }),
+    strokeSection(page).getByRole("combobox", { name: "Start point" }),
+  ).toHaveText("None");
+  await expect(
+    strokeSection(page).getByRole("combobox", { name: "End point" }),
+  ).toHaveText("None");
+  await expect(
+    strokeSection(page).getByRole("button", {
+      name: "Swap start and end points",
+    }),
   ).toBeVisible();
 
   const combinations: Array<[EndpointLabel, EndpointLabel]> = [
@@ -270,9 +256,9 @@ test("vector endpoint controls cover all styles, swap, paint inheritance, histor
       intervals: [250, 500, 1_000],
     })
     .toMatch(/--an-vector-start-point:\s*diamond/);
-  await openStrokeSettings(page);
-  await page.getByRole("button", { name: "Swap start and end points" }).click();
-  await closeStrokeSettings(page);
+  await strokeSection(page)
+    .getByRole("button", { name: "Swap start and end points" })
+    .click();
   await expect
     .poll(async () => liveEndpoints(page, "endpoint-line"))
     .toMatchObject({

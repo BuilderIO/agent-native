@@ -595,12 +595,8 @@ describe("vector stroke gradient inspector", () => {
           }),
         );
       });
-      const trigger = host.querySelector<HTMLButtonElement>(
-        'button[aria-label="editPanel.strokeSettings.settings"]',
-      );
-      await act(async () => trigger?.click());
       const found =
-        document.querySelectorAll(
+        host.querySelectorAll(
           '[role="combobox"][aria-label="designEditor.vectorEndpoints.startPoint"]',
         ).length > 0;
       await act(async () => root.unmount());
