@@ -65,9 +65,10 @@ describe("Clips root toaster", () => {
 
     container = document.createElement("div");
     document.body.appendChild(container);
-    reactRoot = createRoot(container);
+    const root = createRoot(container);
+    reactRoot = root;
     await act(async () => {
-      reactRoot.render(<RouterProvider router={router} />);
+      root.render(<RouterProvider router={router} />);
     });
 
     await act(async () => {
