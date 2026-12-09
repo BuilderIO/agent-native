@@ -87,3 +87,51 @@ await test("read-only QA permits only same-origin email-link POSTs during sign-i
     );
   }
 });
+
+const mailOrigin = "https://labs.agent-native.com";
+const mailActionPath = "/mail-2/_agent-native/actions/";
+
+function allowsMailPost(path: string, app = "mail-2", signingIn = false) {
+  return allowsReadOnlyQaRequest(
+    "POST",
+    new URL(path, mailOrigin).href,
+    false,
+    mailOrigin,
+    app,
+    signingIn,
+  );
+}
+
+await test("read-only Mail QA allows inbox and thread POSTs after sign-in", () => {
+  for (const action of [
+    "sync-mail-cache",
+    "prefetch-mail-thread",
+    "list-inbox-threads",
+    "get-gmail-thread",
+    "get-mail-account-signatures",
+  ]) {
+    assert.equal(allowsMailPost(`${mailActionPath}${action}`), true, action);
+  }
+});
+
+await test("read-only Mail QA blocks other POSTs and scopes read actions to the target app and origin", () => {
+  for (const action of [
+    "send-gmail-message",
+    "manage-gmail-thread",
+    "delete-gmail-label",
+    "get-unlisted",
+    "sync-mail-cache/extra",
+  ]) {
+    assert.equal(allowsMailPost(`${mailActionPath}${action}`), false, action);
+  }
+
+  const readPath = `${mailActionPath}sync-mail-cache`;
+  assert.equal(allowsMailPost(readPath, "calendar-2"), false);
+  assert.equal(
+    allowsMailPost("/calendar-2/_agent-native/actions/sync-mail-cache"),
+    false,
+  );
+  assert.equal(allowsMailPost("/_agent-native/actions/sync-mail-cache"), false);
+  assert.equal(allowsMailPost(`https://outside.invalid${readPath}`), false);
+  assert.equal(allowsMailPost(readPath, "mail-2", true), false);
+});
