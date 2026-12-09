@@ -512,6 +512,7 @@ import {
   setRunError,
   setRunTerminalReason,
   claimBackgroundRun,
+  publishPreparedBackgroundRun,
   readBackgroundRunClaim,
   recordRunDiagnostic,
   countRunsForTurn,
@@ -17893,6 +17894,7 @@ export function createProductionAgentHandler(
               threadId,
               refusedRunId: setupResumeOfRunId,
               turnId: effectiveTurnId,
+              allowSameTurnReentry: false,
             })
           : undefined;
       prepCleanup.setupResumeClaim = setupResumeClaim;
@@ -17928,7 +17930,7 @@ export function createProductionAgentHandler(
             Boolean(requestTurnId.trim()) &&
             !approvedToolCallsForExecution,
           dispatchMode: dispatchToBackground
-            ? "background"
+            ? "background-preparing"
             : foregroundSelfChainEligible
               ? "foreground-self-chain"
               : "foreground",
@@ -18396,6 +18398,18 @@ export function createProductionAgentHandler(
       ) {
         await markRunAborted(runId, "user");
         return { earlyResponse: { ok: true, stopped: true } };
+      }
+
+      if (runRowState.foregroundInserted) {
+        // A successful publish can make a worker eligible even if its SQL response is lost.
+        prepCleanup.dispatchMayOwnRun = true;
+        if (!(await publishPreparedBackgroundRun(runId))) {
+          prepCleanup.dispatchMayOwnRun = false;
+          if (await isTurnAborted(effectiveThreadId, effectiveTurnId)) {
+            return { earlyResponse: { ok: true, stopped: true } };
+          }
+          throw new Error("Prepared background run no longer holds its slot");
+        }
       }
 
       let dispatched = false;
@@ -19776,13 +19790,15 @@ export function createProductionAgentHandler(
           );
         }
       }
-      try {
-        await prepCleanup.setupResumeClaim?.release();
-      } catch (releaseErr) {
-        console.warn(
-          "[agent-chat] failed to release setup resume claim:",
-          releaseErr,
-        );
+      if (!prepCleanup.runStarted && !prepCleanup.dispatchMayOwnRun) {
+        try {
+          await prepCleanup.setupResumeClaim?.release();
+        } catch (releaseErr) {
+          console.warn(
+            "[agent-chat] failed to release setup resume claim:",
+            releaseErr,
+          );
+        }
       }
       throw error;
     }

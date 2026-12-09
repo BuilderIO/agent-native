@@ -44,6 +44,8 @@ export async function claimSetupResume(opts: {
   threadId: string;
   refusedRunId: string;
   turnId: string;
+  /** A request reserving a slot must own its claim independently of its turn. */
+  allowSameTurnReentry?: boolean;
 }): Promise<SetupResumeClaim | null> {
   const threadPrefix = `${CLAIM_KEY_PREFIX}${opts.ownerEmail}:${opts.threadId}:`;
   const key = `${threadPrefix}${opts.refusedRunId}`;
@@ -52,7 +54,10 @@ export async function claimSetupResume(opts: {
     const heldBy = typeof current?.turnId === "string" ? current.turnId : null;
     const live =
       typeof current?.expiresAt === "number" && current.expiresAt > Date.now();
-    claimed = !heldBy || !live || heldBy === opts.turnId;
+    claimed =
+      !heldBy ||
+      !live ||
+      (opts.allowSameTurnReentry !== false && heldBy === opts.turnId);
     return claimed
       ? { turnId: opts.turnId, expiresAt: Date.now() + CLAIM_TTL_MS }
       : (current ?? {});
