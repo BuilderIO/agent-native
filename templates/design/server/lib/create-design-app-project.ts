@@ -45,7 +45,6 @@ export async function createDesignAppProject({
       studioLinkPending,
     }),
   );
-  // A new app must not land in the owner's old Builder space; connecting runs the Studio link.
   if (
     access.studioLinkPending ||
     (!access.builderStatus.connected && !access.studio)
