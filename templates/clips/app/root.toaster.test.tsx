@@ -33,8 +33,8 @@ vi.mock("@agent-native/core/client/use-session", () => ({
 ).IS_REACT_ACT_ENVIRONMENT = true;
 
 describe("Clips root toaster", () => {
-  let container: HTMLDivElement;
-  let reactRoot: ReactRoot;
+  let container: HTMLDivElement | undefined;
+  let reactRoot: ReactRoot | undefined;
 
   afterEach(() => {
     act(() => {
