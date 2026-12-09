@@ -132,6 +132,7 @@ import {
   prefixAssetPath,
 } from "./immutable-assets.js";
 import {
+  assertLazyActionRegistryUsed,
   buildLazyActionRegistry,
   lazyActionRegistryPlugin,
 } from "./lazy-action-registry.js";
@@ -6796,6 +6797,7 @@ export default bundle;
     cwd,
     pathAliases,
   );
+  let lazyActionRegistrySwapped = false;
 
   const providedPluginsNitroPlugin = await writeProvidedPluginsNitroPlugin();
   const awsLambdaStreaming = isAwsLambdaStreamingBuild(
@@ -6883,7 +6885,11 @@ export default bundle;
         : {}),
       plugins: [
         ...(lazyActionRegistryPath
-          ? [lazyActionRegistryPlugin(cwd, lazyActionRegistryPath)]
+          ? [
+              lazyActionRegistryPlugin(cwd, lazyActionRegistryPath, () => {
+                lazyActionRegistrySwapped = true;
+              }),
+            ]
           : []),
         ...(preset.startsWith("cloudflare")
           ? [createCloudflareModuleStubPlugin()]
@@ -6930,6 +6936,10 @@ export default bundle;
     cwd,
     includeImmutableAssetRouteRules: !isCloudflareModulePreset(preset),
   });
+  assertLazyActionRegistryUsed(
+    lazyActionRegistryPath,
+    lazyActionRegistrySwapped,
+  );
 
   const drizzleMigrationFiles = copyDrizzleMigrationAssets(
     cwd,
