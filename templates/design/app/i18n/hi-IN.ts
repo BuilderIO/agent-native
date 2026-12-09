@@ -177,6 +177,9 @@ export default {
   },
   chat: {
     emptyState: "बनाने के लिए design का वर्णन करें",
+    returningGreetingPickUp: "हम कहाँ से आगे बढ़ें?",
+    returningGreetingChange: "आप क्या बदलना चाहेंगे?",
+    returningGreetingIdea: "इस design के लिए कोई विचार है?",
     suggestionLandingPage: "मेरे startup के लिए landing page design करें",
     suggestionBrandMatch: "इसे हमारे brand से match करें",
     suggestionMobile: "इसका mobile version जोड़ें",

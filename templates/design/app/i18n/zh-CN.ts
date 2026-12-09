@@ -170,6 +170,9 @@ export default {
   },
   chat: {
     emptyState: "描述要创建的设计",
+    returningGreetingPickUp: "我们从哪里继续？",
+    returningGreetingChange: "你想修改什么？",
+    returningGreetingIdea: "对这个设计有什么想法？",
     suggestionLandingPage: "为我的初创公司设计落地页",
     suggestionBrandMatch: "让它匹配我们的品牌",
     suggestionMobile: "添加移动端版本",

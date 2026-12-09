@@ -193,6 +193,7 @@ export function renderLeftSidebar({
   const { layersPanelRef } = editorExportAndHandoff;
   const {
     designIsEmpty,
+    returningChatGreetingKey,
     chatMessageCount,
     overviewLayerPanelFiles,
     singleBlankScreenLayerPanelFiles,
@@ -209,6 +210,10 @@ export function renderLeftSidebar({
   const { applyingTemplateId, handleFirstRunTemplate } = editorSourceAndSync;
 
   const showFirstRunStart = designIsEmpty && chatMessageCount === 0;
+  const chatGreetingKey =
+    designDataReady && designIsEmpty
+      ? "chat.emptyState"
+      : returningChatGreetingKey;
 
   const disabledPanels = initialGenerationChromeLimited
     ? INITIAL_GENERATION_DISABLED_LEFT_PANELS
@@ -379,7 +384,7 @@ export function renderLeftSidebar({
                   chatOnly={true}
                   onCollapse={collapseLeftPanel}
                   storageKey={DESIGN_CHAT_STORAGE_KEY}
-                  emptyStateText={t("chat.emptyState")}
+                  emptyStateText={t(chatGreetingKey)}
                   suggestions={designAgentSuggestions}
                   dynamicSuggestions={designAgentSuggestionConfig}
                   scope={designChatScope}
