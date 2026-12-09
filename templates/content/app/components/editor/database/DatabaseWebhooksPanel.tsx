@@ -294,6 +294,7 @@ export function DatabaseWebhooksPanel({
             setAdding(false);
           }}
           onCreated={async (newSecret) => {
+            await refresh();
             if (mounted.current) {
               const shown = unacknowledgedSecret.current;
               if (shown) showSecretToast(shown, t);
@@ -303,7 +304,6 @@ export function DatabaseWebhooksPanel({
             } else {
               showSecretToast(newSecret, t);
             }
-            await refresh();
           }}
         />
       ) : (

@@ -189,11 +189,10 @@ describe("DatabaseWebhooksPanel", () => {
     expect(
       document.querySelector("[data-webhook-secret] code")?.textContent,
     ).toBe(SECRET);
-    await vi.waitFor(() =>
-      expect(
-        document.querySelector("[data-database-webhook='wh-new']"),
-      ).not.toBeNull(),
-    );
+    expect(
+      document.querySelector("[data-database-webhook='wh-new']"),
+    ).not.toBeNull();
+    expect(document.body.textContent).not.toContain("No webhooks yet.");
 
     await click(byText("Done"));
     expect(document.querySelector("[data-webhook-secret]")).toBeNull();
