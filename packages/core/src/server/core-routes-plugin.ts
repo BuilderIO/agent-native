@@ -5052,8 +5052,6 @@ export function createCoreRoutesPlugin(
           }
 
           const state = createBuilderConnectState();
-          // The relay keys its stored result by the OAuth state parameter, so
-          // its redirect URI carries no state of its own.
           const callbackUrl =
             relayEndpoints?.callbackUrl ??
             resolveBuilderConnectCallbackUrl(event, state);
@@ -5126,8 +5124,6 @@ export function createCoreRoutesPlugin(
               ...(connectAttemptId ? { attemptId: connectAttemptId } : {}),
             });
             await purgeExpiredBuilderConnectPendingStates().catch(() => 0); // coercion-ok: connect already persisted the new pending row; purge of abandoned rows must not fail OAuth start
-            // The cookie recovers a state Builder drops from a GET callback;
-            // a relay redeem always carries its state in the POST body.
             if (!relayEndpoints) {
               setCookie(
                 event,
@@ -5474,8 +5470,6 @@ export function createCoreRoutesPlugin(
             setResponseStatus(event, 405);
             return { error: "Method not allowed" };
           }
-          // POST is the OAuth relay redeem: a framed app hands over the result
-          // the relay collected. It runs every check the GET callback runs.
           const relayRedeem = method === "POST";
           const relayEndpoints = relayRedeem ? getOAuthRelayEndpoints() : null;
           if (relayRedeem) {
@@ -5786,9 +5780,6 @@ export function createCoreRoutesPlugin(
             callbackOriginOverride = storedCallbackOrigin;
             parentOrigin = storedCallbackOrigin;
           }
-          // A relay flow was started with the relay callback as its redirect
-          // URI; only the relay redeem may finish it, and the token exchange
-          // must send that same URI.
           const expectedRedirectUri = relayEndpoints
             ? relayEndpoints.callbackUrl
             : resolveBuilderConnectCallbackUrl(

@@ -1720,8 +1720,6 @@ export function useBuilderConnectFlow(
           })();
         }
       } else if (shouldUseOAuthRelay()) {
-        // The framed app's own origin can't take the redirect, so Builder
-        // returns to the relay and this frame redeems the code itself.
         const relay = getOAuthRelayEndpoints();
         const opened = relay
           ? openConnectWindow({
@@ -1764,7 +1762,9 @@ export function useBuilderConnectFlow(
               return fetchOAuthRelayStart(
                 withBuilderConnectTrackingParams(startUrl, {
                   source: clickTrackingSource,
-                  flow: clickTrackingFlow,
+                  ...(clickTrackingFlow !== undefined
+                    ? { flow: clickTrackingFlow }
+                    : {}),
                 }),
               );
             },
@@ -1773,8 +1773,6 @@ export function useBuilderConnectFlow(
               origin,
             ).href,
           });
-          // A redeemed connection is observed by the status poll, which owns
-          // the success path for every launch mode.
           if (
             !isCurrentRelayAttempt() ||
             result.status === "connected" ||
@@ -1785,7 +1783,7 @@ export function useBuilderConnectFlow(
           connectStartedAtRef.current = null;
           setConnecting(false);
           restoreExistingAccount();
-          trackEvent("builder connect failed", {
+          trackEvent("builder_connect_failed", {
             feature: "builder",
             stage: "client",
             reason: `oauth_relay_${result.status === "failed" ? result.stage : result.status}`,

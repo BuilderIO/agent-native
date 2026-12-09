@@ -463,8 +463,6 @@ async function handleMcpOAuthStart(
       },
     );
   }
-  // A pre-registered client's redirect URI is fixed, so only a dynamically
-  // registered client can register the relay callback instead.
   if (relayEndpoints && (useRootGoogleCallback || clientInformation)) {
     return refuse(
       event,
@@ -568,8 +566,6 @@ async function handleMcpOAuthStart(
       expiresAt: Date.now() + FLOW_TTL_SECONDS * 1_000,
     };
     if (relayEndpoints) {
-      // The relay redeem is a fetch from a cross-site frame, which only
-      // carries a SameSite=None cookie in the frame's partition.
       setMcpOAuthFlowCookie(event, flow, true, { crossSite: true });
       setResponseHeader(event, "Cache-Control", "no-store");
       return {
@@ -758,10 +754,10 @@ export async function resolveManagedMcpOAuthClient(
 }
 
 interface McpOAuthCallbackResult {
-  code?: string;
-  state?: string;
-  iss?: string;
-  error?: string;
+  code: string | undefined;
+  state: string | undefined;
+  iss: string | undefined;
+  error: string | undefined;
 }
 
 async function handleMcpOAuthCallback(
@@ -792,16 +788,17 @@ async function handleMcpOAuthRelayRedeem(
     event,
     options,
     "code" in body
-      ? { state: body.state, code: body.code, iss: body.iss }
-      : { state: body.state, error: body.error },
+      ? { state: body.state, code: body.code, iss: body.iss, error: undefined }
+      : {
+          state: body.state,
+          code: undefined,
+          iss: undefined,
+          error: body.error,
+        },
     relay.callbackUrl,
   );
 }
 
-/**
- * `relayCallbackUrl` is set only for the relay redeem, which must finish a
- * flow started with the relay as its redirect URI and nothing else.
- */
 async function finishMcpOAuthCallback(
   event: H3Event,
   options: McpOAuthRoutesOptions,
@@ -971,7 +968,6 @@ export function clearMcpOAuthFlowCookies(
   event: H3Event,
   { crossSite = false }: { crossSite?: boolean } = {},
 ): void {
-  // A partitioned cookie is only removed by a delete that is partitioned too.
   const attrs = crossSite
     ? {
         path: "/",

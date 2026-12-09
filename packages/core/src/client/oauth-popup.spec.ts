@@ -78,7 +78,7 @@ const STATE = "relay-state-0123456789abcdefghijklmnop";
 function relayAnswers(...bodies: Array<Record<string, unknown> | number>) {
   const queue = [...bodies];
   return vi.fn(async () => {
-    const next = queue.length > 1 ? queue.shift()! : queue[0]!;
+    const next = (queue.length > 1 ? queue.shift() : queue[0]) ?? 500;
     return typeof next === "number"
       ? new Response("{}", { status: next })
       : Response.json(next);

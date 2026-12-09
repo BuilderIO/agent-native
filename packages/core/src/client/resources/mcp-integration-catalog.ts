@@ -1048,11 +1048,6 @@ export function navigateToMcpOAuthStart(url: string): boolean {
   }
 }
 
-/**
- * A framed app can't take the provider's redirect on its own origin, so the
- * provider returns to the relay and this frame redeems the code. Must run
- * inside the click handler: the popup opens before any await.
- */
 function startMcpOAuthRelay(startUrl: string): boolean {
   const relay = getOAuthRelayEndpoints();
   const popup = relay ? openOAuthRelayPopup("width=640,height=760") : null;

@@ -1,14 +1,6 @@
-/**
- * Contract with an OAuth relay host (`AGENT_NATIVE_OAUTH_RELAY_URL`). The
- * authorization server redirects to `{base}/callback`; the framed app collects
- * the stored result from `{base}/result` with its `state`, then redeems the
- * code against its own callback route from inside the frame.
- */
-
 /** Query flag a start route reads to answer JSON with a relay redirect URI. */
 export const OAUTH_RELAY_START_PARAM = "oauthRelay";
 
-// The relay keys results by state, so it refuses short or unusual ones.
 export const OAUTH_RELAY_STATE_PATTERN = /^[A-Za-z0-9._~-]{32,512}$/;
 
 export interface OAuthRelayEndpoints {

@@ -108,8 +108,7 @@ function isWindowClosed(popup: Window | null): boolean {
   try {
     return popup.closed === true;
   } catch {
-    // coercion-ok: `.closed` is readable cross-origin; a throw leaves the
-    // timeout as the bound.
+    // coercion-ok: an unreadable `.closed` leaves the timeout as the bound
     return false;
   }
 }
@@ -149,19 +148,19 @@ export async function collectOAuthRelayResult({
         cache: "no-store",
       });
     } catch {
-      // coercion-ok: a network failure is retried until the deadline, which
-      // reports it as a timeout.
+      // coercion-ok: network failures are retried until the deadline reports a timeout
       response = null;
     }
     if (isCancelled()) return { status: "cancelled" };
     if (response?.ok) {
+      // coercion-ok: an unparsable body is retried like a transient relay failure
       const body = (await response.json().catch(() => null)) as {
         status?: unknown;
         code?: unknown;
         iss?: unknown;
         error?: unknown;
         errorDescription?: unknown;
-      } | null; // coercion-ok: an unparsable body is treated as a transient relay failure below
+      } | null;
       if (body?.status === "complete" && typeof body.code === "string") {
         return {
           status: "complete",
@@ -219,9 +218,10 @@ export interface RunOAuthRelayFlowOptions extends Omit<
 async function responseErrorMessage(
   response: Response,
 ): Promise<string | null> {
+  // coercion-ok: a non-JSON error answer reports no server message, which callers see as null
   const body = (await response.json().catch(() => null)) as {
     error?: unknown;
-  } | null; // coercion-ok: a non-JSON error answer reports no server message
+  } | null;
   return typeof body?.error === "string" ? body.error : null;
 }
 
@@ -319,8 +319,7 @@ export async function runOAuthRelayFlow({
     try {
       popup.close();
     } catch {
-      // coercion-ok: the outcome is already decided; a popup the browser
-      // will not close is left for the user.
+      // coercion-ok: the outcome is decided; an unclosable popup is left for the user
     }
   }
 }

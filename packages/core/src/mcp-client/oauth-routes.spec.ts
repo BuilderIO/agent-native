@@ -1287,9 +1287,8 @@ describe("MCP OAuth relay for framed apps", () => {
       },
     });
     mountMcpOAuthRoutes({}, { reconfigure });
-    const handler = routes[0];
-    if (!handler) throw new Error("Missing OAuth test route");
-    return handler;
+    expect(routes).toHaveLength(1);
+    return routes[0];
   }
 
   function flowCookie(flow: McpOAuthFlow, crossSite: boolean): string {
