@@ -789,7 +789,7 @@ export function TokensPanel({ designId, onTokensApplied }: TokensPanelProps) {
       ...copies.map((copy) => ({
         ...copy,
         name: friendlyTokenName(copy.cssVar),
-        source: "Tweaks",
+        source: "Current design",
       })),
     ]);
     applyTokenEdits(copies, (error) => {
@@ -839,7 +839,7 @@ export function TokensPanel({ designId, onTokensApplied }: TokensPanelProps) {
         cssVar,
         value,
         type,
-        source: "Tweaks",
+        source: "Current design",
       },
     ]);
     setRenamingId(cssVar);

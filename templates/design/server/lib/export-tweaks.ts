@@ -1,4 +1,9 @@
 import {
+  readTokenStore,
+  tokenCssVars,
+  withoutTokenKeys,
+} from "../../shared/design-token-store.js";
+import {
   renderResolvedRootBlock,
   resolveTweaksToCssVars,
 } from "../../shared/resolve-tweaks.js";
@@ -7,7 +12,7 @@ export function savedTweakCssVars(
   designData: string | null | undefined,
 ): Record<string, string> {
   if (!designData) return {};
-  let data: { tweaks?: unknown; tweakSelections?: unknown };
+  let data: Record<string, unknown>;
   try {
     data = JSON.parse(designData) ?? {};
   } catch (error) {
@@ -15,12 +20,17 @@ export function savedTweakCssVars(
       `The design's saved tweaks could not be read, so the export would not match the canvas: ${String(error)}`,
     );
   }
-  return resolveTweaksToCssVars(
-    Array.isArray(data.tweaks) ? data.tweaks : [],
-    data.tweakSelections && typeof data.tweakSelections === "object"
-      ? (data.tweakSelections as Record<string, string | number | boolean>)
-      : {},
-  );
+  return {
+    ...resolveTweaksToCssVars(
+      Array.isArray(data.tweaks) ? data.tweaks : [],
+      data.tweakSelections && typeof data.tweakSelections === "object"
+        ? withoutTokenKeys(
+            data.tweakSelections as Record<string, string | number | boolean>,
+          )
+        : {},
+    ),
+    ...tokenCssVars(readTokenStore(data)),
+  };
 }
 
 export function injectSavedTweakStyle(

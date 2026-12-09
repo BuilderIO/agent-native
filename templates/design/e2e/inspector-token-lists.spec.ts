@@ -189,11 +189,13 @@ test("Create files the token in the chosen library, binds it, and Undo removes i
     styleOf((await app.savedNodes(designId)).get("copy"))["font-size"],
   ).toBe("var(--font-size-45)");
   const saved = (await app.savedRecord(designId)).data as {
-    tweakSelections: Record<string, string>;
-    tokenImportSources: Record<string, string>;
+    tokens: { items: Record<string, { value: string; source?: string }> };
   };
-  expect(saved.tweakSelections["--font-size-45"]).toBe("45px");
-  expect(saved.tokenImportSources["--font-size-45"]).toBe("brand.tokens.json");
+  // oracle-change: value and library are one token entry now, checked together in one assertion
+  expect(saved.tokens.items["--font-size-45"]).toMatchObject({
+    value: "45px",
+    source: "brand.tokens.json",
+  });
   await expect(page.getByText("Created font-size-45")).toBeVisible();
   await expect(page.getByText("In brand, applied to Size.")).toBeVisible();
 
@@ -208,9 +210,9 @@ test("Create files the token in the chosen library, binds it, and Undo removes i
   await expect
     .poll(async () => {
       const data = (await app.savedRecord(designId)).data as {
-        tweakSelections: Record<string, string>;
+        tokens?: { items: Record<string, unknown> };
       };
-      return "--font-size-45" in data.tweakSelections;
+      return "--font-size-45" in (data.tokens?.items ?? {});
     })
     .toBe(false);
 });

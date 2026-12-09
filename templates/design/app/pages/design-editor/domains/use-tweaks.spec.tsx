@@ -176,6 +176,68 @@ describe("useTweaks save scheduling", () => {
     expect(result.current.pendingTweakChanges).toEqual([]);
   });
 
+  it("hands off a board's own tweaks but not design tokens when no app is running", () => {
+    const { result } = mountTweaks({
+      data: JSON.stringify({
+        ...JSON.parse(DESIGN.data),
+        tweakSelections: { speed: 3 },
+        tweakSourceBaseline: { speed: 0 },
+        tokens: { items: { "--color-gray-950": { value: "#202020" } } },
+      }),
+    });
+    expect(result.current.pendingTweakChanges).toMatchObject([
+      { id: "speed", oldValue: 0, newValue: 3 },
+    ]);
+  });
+
+  it("hands a running app's unconfirmed token values to source", () => {
+    const { result } = mountTweaks({
+      data: JSON.stringify({
+        ...JSON.parse(DESIGN.data),
+        sourceType: "localhost",
+        tokens: {
+          items: {
+            "--color-gray-950": { value: "#202020" },
+            "--space-4": { value: "16px" },
+          },
+          baseline: { "--space-4": "16px" },
+        },
+      }),
+    });
+    expect(result.current.pendingTweakChanges).toMatchObject([
+      {
+        id: "--color-gray-950",
+        oldValue: "(source default)",
+        newValue: "#202020",
+      },
+    ]);
+  });
+
+  it("gives the canvas token variables from the token record next to tweak variables", () => {
+    const { result } = mountTweaks({
+      data: JSON.stringify({
+        ...JSON.parse(DESIGN.data),
+        tokens: { items: { "--color-gray-950": { value: "#202020" } } },
+      }),
+    });
+    expect(result.current.cssVarValues).toMatchObject({
+      "--color-gray-950": "#202020",
+    });
+    expect(result.current.tweakSelections).not.toHaveProperty(
+      "--color-gray-950",
+    );
+  });
+
+  it("still renders tokens an older design kept as selection keys", () => {
+    const { result } = mountTweaks({
+      data: JSON.stringify({
+        ...JSON.parse(DESIGN.data),
+        tweakSelections: { "--color-gray-950": "#202020" },
+      }),
+    });
+    expect(result.current.cssVarValues["--color-gray-950"]).toBe("#202020");
+  });
+
   it("keeps pending changes unknown and warns when the baseline data is malformed", async () => {
     const { result, saves } = mountTweaks({ data: "{" });
     await flushMicrotasks();
