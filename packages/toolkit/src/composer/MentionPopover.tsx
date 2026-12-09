@@ -469,7 +469,6 @@ export const MentionPopover = forwardRef<
 
   if (!position) return null;
 
-  // Names both the popup and its list, so the popup is not an unnamed dialog.
   const listLabel =
     type === "@"
       ? t("agentChat.composer.addContext", { defaultValue: "Add context" })

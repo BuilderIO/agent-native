@@ -7,8 +7,6 @@ import guide from "./mention-menu.docs.md?raw";
 
 import "../../../src/styles.css";
 
-// The rows Content's comment box shows: people with their email under the
-// name, and agents with what they run on.
 const items: MentionItem[] = [
   {
     id: "member:alice",
@@ -114,7 +112,7 @@ export const Stacked: Story = {
         await expect(text.top).toBeGreaterThanOrEqual(box.top);
         await expect(text.bottom).toBeLessThanOrEqual(box.bottom);
       }
-      const next = rows[index + 1];
+      const next = rows.at(index + 1);
       if (next && next.parentElement === row.parentElement) {
         await expect(box.bottom).toBeLessThanOrEqual(
           next.getBoundingClientRect().top,
