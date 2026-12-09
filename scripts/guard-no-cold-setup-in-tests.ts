@@ -31,6 +31,7 @@ const TEST_MODIFIERS = new Set([
   "sequential",
   "todo",
   "each",
+  "extend",
   "for",
   "runIf",
   "skipIf",
@@ -63,6 +64,7 @@ export type FindingKind =
   | "browser launched inside a test"
   | "jiti loader created inside a test"
   | "Vite server started inside a test"
+  | "heavy Core module imported inside a test without vi.doMock"
   | "lease expiry that leaves updated_at unset";
 
 export interface ColdSetupFinding {
@@ -74,6 +76,12 @@ export interface ColdSetupFinding {
 }
 
 function isTestCall(call: ts.CallExpression): boolean {
+  if (
+    ts.isPropertyAccessExpression(call.expression) &&
+    call.expression.name.text === "extend"
+  ) {
+    return false;
+  }
   let callee: ts.Expression = call.expression;
   for (;;) {
     if (ts.isIdentifier(callee)) return TEST_CALLEES.has(callee.text);
@@ -110,6 +118,35 @@ function viteCreateServerNames(sourceFile: ts.SourceFile): Set<string> {
     }
   }
   return names;
+}
+
+const HEAVY_CORE_MODULES = new Set([
+  "packages/core/src/agent/production-agent.js",
+  "packages/core/src/server/auth.js",
+]);
+
+function isHeavyCoreImport(file: string, call: ts.CallExpression): boolean {
+  const target = call.arguments[0];
+  return (
+    call.expression.kind === ts.SyntaxKind.ImportKeyword &&
+    call.arguments.length > 0 &&
+    ts.isStringLiteralLike(target) &&
+    HEAVY_CORE_MODULES.has(
+      path.posix.normalize(
+        path.posix.join(path.posix.dirname(file), target.text),
+      ),
+    )
+  );
+}
+
+function isDoMock(call: ts.CallExpression): boolean {
+  const callee = call.expression;
+  return (
+    ts.isPropertyAccessExpression(callee) &&
+    ts.isIdentifier(callee.expression) &&
+    callee.expression.text === "vi" &&
+    callee.name.text === "doMock"
+  );
 }
 
 function coldSetupKind(
@@ -177,7 +214,7 @@ export function findColdSetupInTests(
   addedLines: Set<number> | null,
 ): ColdSetupFinding[] {
   if (
-    !/\b(?:launch|launchPersistentContext|launchServer|createJiti|createServer)\b|lease_expires_at/.test(
+    !/\b(?:launch|launchPersistentContext|launchServer|createJiti|createServer)\b|lease_expires_at|production-agent\.js|auth\.js/.test(
       source,
     )
   ) {
@@ -214,16 +251,32 @@ export function findColdSetupInTests(
     });
   };
 
-  const visit = (node: ts.Node, inTest: boolean): void => {
+  type TestScope = { body: ts.Node; hasDoMock: boolean };
+
+  const visit = (node: ts.Node, test: TestScope | null): void => {
     if (ts.isCallExpression(node)) {
-      if (inTest) {
+      if (test) {
         const kind = coldSetupKind(node, viteServers);
         if (kind) report(node, kind);
+        if (!test.hasDoMock && isHeavyCoreImport(file, node)) {
+          report(
+            node,
+            "heavy Core module imported inside a test without vi.doMock",
+          );
+        }
+        if (isDoMock(node)) {
+          let parent = node.parent;
+          while (!ts.isSourceFile(parent) && !ts.isFunctionLike(parent))
+            parent = parent.parent;
+          if (parent === test.body) test.hasDoMock = true;
+        }
       }
       if (isTestCall(node)) {
         const body = testBody(node);
-        for (const child of node.arguments) visit(child, child === body);
-        visit(node.expression, inTest);
+        for (const child of node.arguments) {
+          visit(child, child === body ? { body, hasDoMock: false } : null);
+        }
+        visit(node.expression, test);
         return;
       }
     }
@@ -232,9 +285,9 @@ export function findColdSetupInTests(
       report(node, "lease expiry that leaves updated_at unset");
       return;
     }
-    ts.forEachChild(node, (child) => visit(child, inTest));
+    ts.forEachChild(node, (child) => visit(child, test));
   };
-  visit(sourceFile, false);
+  visit(sourceFile, null);
 
   return findings.sort((a, b) => a.line - b.line);
 }

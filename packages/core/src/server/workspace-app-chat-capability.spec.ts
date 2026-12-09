@@ -30,13 +30,19 @@ import {
   verifyEmbedSessionToken,
 } from "./embed-session.js";
 
+let auth: typeof import("./auth.js");
+let authLoaded = false;
 const env = { ...process.env };
 const scope = "capability:workspace-app-chat";
-beforeEach(() => {
+beforeEach(async () => {
   process.env.OAUTH_STATE_SECRET = "chat-capability-test-secret";
   process.env.APP_BASE_PATH = "/test-app";
   delete process.env.VITE_APP_BASE_PATH;
   Object.assign(state, { member: true, unavailable: false, revoked: false });
+  if (!authLoaded) {
+    auth = await import("./auth.js");
+    authLoaded = true;
+  }
 });
 afterEach(() => {
   process.env = { ...env };
@@ -134,7 +140,7 @@ it("checks current membership and fails closed on lookup errors", async () => {
 });
 
 it("retains personal authority through getSession and run scope without org backfill", async () => {
-  const { getSession } = await import("./auth.js");
+  const { getSession } = auth;
   const { resolveAgentRunOrgScope } = await import("./agent-run-context.js");
   const credential = token({ orgId: undefined });
   const event = new H3Event(
@@ -156,7 +162,7 @@ it("retains personal authority through getSession and run scope without org back
   ).toEqual({ orgScope: "personal" });
 });
 it("does not fall back to an ambient custom session after rejecting chat authority", async () => {
-  const { getSession, autoMountAuth } = await import("./auth.js");
+  const { getSession, autoMountAuth } = auth;
   const app = { use() {} } as any;
   await autoMountAuth(app, {
     getSession: async () => ({
@@ -180,7 +186,7 @@ it("does not fall back to an ambient custom session after rejecting chat authori
 });
 
 it("rejects a tampered chat envelope without using an ambient custom identity", async () => {
-  const { getSession, autoMountAuth } = await import("./auth.js");
+  const { getSession, autoMountAuth } = auth;
   await autoMountAuth({ use() {} } as any, {
     getSession: async () => ({
       email: "other@example.com",
