@@ -8,6 +8,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 ### Fixed
 
 - The Continue with Google button now shows a loading spinner on the sign-in page instead of going blank.
+- Adding auto layout no longer turns a layer's spare room into padding, so the alignment buttons move it. Text you drag out now grows with its font size, and the padding field shows both values (for example 0, 122) when the sides differ.
 
 ## 2026-12-08
 
@@ -2193,23 +2194,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 ### Changed
 
 - Advanced Design editor panels are hidden by default while they are refined.
-
-## 2026-08-13
-
-### Added
-
-- The design audit now catches a screen that renders behind a full-frame Alpine overlay — the failure a screenshot cannot show, because the capture waits for Alpine to settle and the overlay is gone by then.
-- The design audit now reports when a screen uses none of its linked design system's fonts, colors, or token names.
-
-### Improved
-
-- Attach a UI screenshot and the design is reproduced from it instead of being reinterpreted as three alternative directions.
-- The design system preview now shows how many named tokens were captured, so a large imported system no longer looks like a handful of colors.
-
-### Fixed
-
-- A screen whose Alpine overlay would cover it on load — `x-cloak` without its hiding rule, or a broken Alpine script URL — is now caught when it is saved instead of shipping as a blank or covered design.
-- Linking a design system means you never get generic direction cards: exploring variants without real HTML is now refused for that design rather than rendering placeholder screens that ignore your tokens.
-- Your design system, original prompt, and reference screenshots now reach the turn that actually generates the design, instead of being spent on the questions step.
 
 For the full list of updates, see the [changelog folder](./changelog/).

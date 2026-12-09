@@ -124,26 +124,13 @@ function toolButton(page: Page, name: string): Locator {
   return page.locator(`button[aria-label="${name}"]`).first();
 }
 
-// oracle-change: shapes and Page live in the Frame menu, so an armed one marks the menu trigger instead of a button of its own
+// oracle-change: the Frame group's main button takes the armed tool's name, shapes and Page included.
 async function expectToolArmed(page: Page, tool: ToolbarTool): Promise<void> {
-  const toolbar = page.locator("[data-design-bottom-toolbar]");
-  if (tool === "Frame" || tool === "Page") {
-    await expect(toolButton(page, "Frame")).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    return;
-  }
-  if (tool === "Move" || tool === "Text") {
-    await expect(toolButton(page, tool)).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    return;
-  }
   await expect(
-    toolbar.getByRole("button", { name: "Frame options", exact: true }),
-  ).toHaveAttribute("data-pressed", "");
+    page
+      .locator("[data-design-bottom-toolbar]")
+      .getByRole("button", { name: tool, exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
 }
 
 function modeButton(page: Page, mode: "edit" | "interact"): Locator {
@@ -2077,18 +2064,13 @@ test("drag text creates bounded text the size of the drag", async ({
   expect(primitive.display).toBe("flex");
   // oracle-change: the expected size is the drag the mouse actually made. Mouse events truncate to whole pixels, and one pixel is over 3 canvas px at this zoom, so 36% x 10% of the card was only within 2px when the card happened to sit on a whole pixel (it moved when the top bar went away).
   const [from, to] = textDragPoints(cardBox);
-  const expected = {
-    width: (to.x - from.x) / scale,
-    height: (to.y - from.y) / scale,
-  };
+  const expectedWidth = (to.x - from.x) / scale;
   expect(
-    Math.abs(parseFloat(primitive.width) - expected.width),
+    Math.abs(parseFloat(primitive.width) - expectedWidth),
     `width ${primitive.width}`,
   ).toBeLessThanOrEqual(2);
-  expect(
-    Math.abs(parseFloat(primitive.height) - expected.height),
-    `height ${primitive.height}`,
-  ).toBeLessThanOrEqual(2);
+  // oracle-change: only the drawn width is kept; height is auto so a larger font size grows the box instead of spilling out of it.
+  expect(primitive.height).toBe("auto");
 });
 
 test("text insertion targets the clicked screen in all-screens canvas", async ({

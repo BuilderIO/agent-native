@@ -382,6 +382,7 @@ jobs:
           restore-dist-cache: "true"
 
       - name: Restore Playwright browser cache
+        if: matrix.browser
         id: pw_cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -390,12 +391,13 @@ jobs:
           restore-keys: playwright-unit-v2-${{ runner.os }}-
 
       - name: Install Playwright Chromium for browser-backed unit tests
-        if: steps.pw_cache.outputs.cache-hit != 'true'
+        if: matrix.browser && steps.pw_cache.outputs.cache-hit != 'true'
         run: |
           pnpm exec playwright install --only-shell chromium
           pnpm --filter @agent-native/creative-context exec playwright install --only-shell chromium
 
       - name: Allow the downloaded Chromium sandbox
+        if: matrix.browser
         uses: ./.github/actions/allow-playwright-sandbox
 
       - name: Run core fast-test shard
@@ -472,8 +474,16 @@ jobs:
           for i in $(seq 0 $(($(jq length <<<"$PACKAGE_SHARDS") - 1))); do
             name="$(jq -r ".[$i].name" <<<"$PACKAGE_SHARDS")"
             shard="$(jq -r ".[$i].shard" <<<"$PACKAGE_SHARDS")"
+            mapfile -t shard_files < <(
+              jq -r ".[$i].tests // [] | .[]" <<<"$PACKAGE_SHARDS" | sed "s|^|$GITHUB_WORKSPACE/|"
+            )
+            if ((${#shard_files[@]} == 0)); then
+              echo "::error::Planner emitted $name ($shard) with no test files"
+              status=1
+              continue
+            fi
             echo "::group::$name ($shard)"
-            pnpm --filter "$name" run test --shard="$shard" "${excludes[@]}" || status=1
+            pnpm --filter "$name" run test "${shard_files[@]}" "${excludes[@]}" || status=1
             echo "::endgroup::"
           done
           exit "$status"
@@ -510,6 +520,7 @@ jobs:
           restore-dist-cache: "true"
 
       - name: Restore Playwright browser cache
+        if: matrix.browser
         id: pw_cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -518,12 +529,13 @@ jobs:
           restore-keys: playwright-unit-v2-${{ runner.os }}-
 
       - name: Install Playwright Chromium for browser-backed unit tests
-        if: steps.pw_cache.outputs.cache-hit != 'true'
+        if: matrix.browser && steps.pw_cache.outputs.cache-hit != 'true'
         run: |
           pnpm exec playwright install --only-shell chromium
           pnpm --filter @agent-native/creative-context exec playwright install --only-shell chromium
 
       - name: Allow the downloaded Chromium sandbox
+        if: matrix.browser
         uses: ./.github/actions/allow-playwright-sandbox
 
       - name: Run core fast-test shard
@@ -604,8 +616,16 @@ jobs:
           for i in $(seq 0 $(($(jq length <<<"$PACKAGE_SHARDS") - 1))); do
             name="$(jq -r ".[$i].name" <<<"$PACKAGE_SHARDS")"
             shard="$(jq -r ".[$i].shard" <<<"$PACKAGE_SHARDS")"
+            mapfile -t shard_files < <(
+              jq -r ".[$i].tests // [] | .[]" <<<"$PACKAGE_SHARDS" | sed "s|^|$GITHUB_WORKSPACE/|"
+            )
+            if ((${#shard_files[@]} == 0)); then
+              echo "::error::Planner emitted $name ($shard) with no test files"
+              status=1
+              continue
+            fi
             echo "::group::$name ($shard)"
-            pnpm --filter "$name" run test --shard="$shard" "${excludes[@]}" || status=1
+            pnpm --filter "$name" run test "${shard_files[@]}" "${excludes[@]}" || status=1
             echo "::endgroup::"
           done
           exit "$status"
@@ -2353,6 +2373,15 @@ jobs:
           pnpm --filter @agent-native/core exec vitest run
           src/cli/create-e2e.spec.ts
           -t "pnpm install, pnpm typecheck, and pnpm action hello all succeed"
+
+      - name: Chat onboarding — local core install + typecheck
+        if: needs.change-scope.outputs.scaffold_cli == 'true'
+        env:
+          AGENT_NATIVE_CREATE_USE_LOCAL_CORE: "1"
+        run: >-
+          pnpm --filter @agent-native/core exec vitest run
+          src/cli/create-e2e.spec.ts
+          -t "a freshly created chat app passes pnpm typecheck"
 
       - name: Builder Code starter — materialize + pnpm install + typecheck
         if: needs.change-scope.outputs.builder_code_starter_scaffold == 'true'

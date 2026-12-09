@@ -2,8 +2,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   flag: vi.fn(),
-  getSetting: vi.fn(),
-  putSetting: vi.fn(),
   rows: vi.fn(),
 }));
 
@@ -13,10 +11,6 @@ vi.mock("@agent-native/core/server", () => ({
 vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestUserEmail: () => "user@example.com",
   getRequestOrgId: () => null,
-}));
-vi.mock("@agent-native/core/settings", () => ({
-  getUserSetting: mocks.getSetting,
-  putUserSetting: mocks.putSetting,
 }));
 vi.mock("../db/index.js", () => {
   const chain = {
@@ -36,12 +30,10 @@ const { isAnStudioEnabled, requireAnStudio } = await import("./an-studio.js");
 
 beforeEach(() => {
   mocks.flag.mockReset().mockResolvedValue(true);
-  mocks.getSetting.mockReset().mockResolvedValue(null);
-  mocks.putSetting.mockReset();
   mocks.rows.mockReset().mockReturnValue([]);
 });
 
-// oracle-change: the gate now reads the design's Fusion app instead of marking owners existing
+// oracle-change: an existing app's studio marker alone decides, with no recorded-new override
 const app = (studio?: true) =>
   JSON.stringify({
     fusionApp: {
@@ -56,7 +48,6 @@ describe("isAnStudioEnabled", () => {
     await expect(isAnStudioEnabled()).resolves.toBe(true);
     mocks.flag.mockResolvedValue(false);
     await expect(isAnStudioEnabled()).resolves.toBe(false);
-    expect(mocks.getSetting).not.toHaveBeenCalled();
   });
 
   it("asks about the design's owner, not the viewer", async () => {
@@ -70,16 +61,12 @@ describe("isAnStudioEnabled", () => {
     });
   });
 
-  it("keeps an app made before Studio on Builder unless the owner is new", async () => {
+  it("keeps an app made before Studio on Builder", async () => {
     const owner = { email: "owner@example.com", orgId: null };
     mocks.rows.mockImplementation(() => [{ ...owner, data: app() }]);
     await expect(isAnStudioEnabled("design-1")).resolves.toBe(false);
-    mocks.getSetting.mockResolvedValue({ isNew: true });
-    await expect(isAnStudioEnabled("design-1")).resolves.toBe(true);
-    mocks.getSetting.mockResolvedValue(null);
     mocks.rows.mockImplementation(() => [{ ...owner, data: app(true) }]);
     await expect(isAnStudioEnabled("design-1")).resolves.toBe(true);
-    expect(mocks.putSetting).not.toHaveBeenCalled();
   });
 
   it("is off for a missing design and refuses with an_studio_disabled", async () => {

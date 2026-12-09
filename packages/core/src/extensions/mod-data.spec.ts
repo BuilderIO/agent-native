@@ -26,7 +26,7 @@ vi.mock("./store.js", () => ({
 }));
 
 it("keeps private mod data within its app, mod, user and organization and limits shared writes to admins", async () => {
-  const db = await createTestPglite();
+  const db = await createTestPglite({ reuseEmptyBootstrap: true });
   try {
     await db.exec(`CREATE TABLE org_members (
       org_id TEXT, email TEXT, role TEXT, federation_removal_pending_at TEXT

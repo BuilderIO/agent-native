@@ -30,6 +30,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 
 import { ACTION_BATCH_ACTION_NAME } from "../shared/action-batch.js";
@@ -117,6 +118,8 @@ import {
   currentPrivateActionScope,
   currentSessionScope,
   onSessionIdentityPublished,
+  subscribeSessionIdentityPublished,
+  subscribeSessionInvalidation,
   subscribeSessionScope,
 } from "./session-identity.js";
 import { retainFallbackToolDoneRefresh } from "./tool-done-refresh.js";
@@ -1695,6 +1698,49 @@ const actionQueryCacheRevokers = new WeakMap<QueryClient, () => void>();
 const actionQueryCacheBindingRevokers = new WeakMap<object, () => void>();
 let actionQueryCacheBindingToken: object | undefined;
 
+const listQueryReadEpochs = new WeakMap<object, object>();
+const listQueryEpochListeners = new Set<() => void>();
+let listQueryEpoch = {};
+let listQuerySessionInvalidated = false;
+
+function revokeListQueryPlaceholders(): void {
+  listQueryEpoch = {};
+  for (const listener of listQueryEpochListeners) listener();
+}
+
+function subscribeListQueryEpoch(listener: () => void): () => void {
+  listQueryEpochListeners.add(listener);
+  return () => listQueryEpochListeners.delete(listener);
+}
+
+function currentListQueryEpoch(): object {
+  return listQueryEpoch;
+}
+
+function skipListQueryEpochSubscription(): () => void {
+  return () => {};
+}
+
+function noListQueryEpoch(): undefined {
+  return undefined;
+}
+
+subscribeSessionScope(revokeListQueryPlaceholders);
+if (
+  typeof window !== "undefined" &&
+  typeof window.addEventListener === "function"
+) {
+  subscribeSessionInvalidation(() => {
+    listQuerySessionInvalidated = true;
+    revokeListQueryPlaceholders();
+  });
+  subscribeSessionIdentityPublished(() => {
+    if (!listQuerySessionInvalidated) return;
+    listQuerySessionInvalidated = false;
+    revokeListQueryPlaceholders();
+  });
+}
+
 export function registerActionQueryCacheRevoker(
   client: QueryClient,
   revoke: () => void,
@@ -1718,7 +1764,9 @@ function revokeActionQueryCacheForClient(
 export function setActionQueryCacheBindingToken(
   token: object | undefined,
 ): void {
+  if (token === actionQueryCacheBindingToken) return;
   actionQueryCacheBindingToken = token;
+  revokeListQueryPlaceholders();
 }
 
 const accessDeniedActionQueryBindings = new WeakMap<Query, object>();
@@ -1839,6 +1887,11 @@ export function useActionQueryCanFetch(queryKey?: QueryKey): boolean {
   );
 }
 
+function isActionQueryAccessDenied(error: unknown): boolean {
+  const status = actionErrorStatus(error);
+  return status === 401 || status === 403 || status === 404;
+}
+
 /**
  * Runs one read of an `["action", …]` query with `useActionQuery`'s handling
  * of refused reads and saved results; whether it may start is
@@ -1856,6 +1909,7 @@ export async function runActionQueryRead<R>(
 ): Promise<R> {
   const query = client.getQueryCache().find({ queryKey, exact: true });
   const bindingTokenAtFetch = actionQueryCacheBindingToken;
+  const sessionScopeAtFetch = currentSessionScope();
   let lastResponse: Response | undefined;
   let result: R;
   try {
@@ -1863,11 +1917,13 @@ export async function runActionQueryRead<R>(
       lastResponse = response;
     });
   } catch (error) {
-    const status = actionErrorStatus(error);
-    if (
-      !signal?.aborted &&
-      (status === 401 || status === 403 || status === 404)
-    ) {
+    if (!signal?.aborted && isActionQueryAccessDenied(error)) {
+      if (
+        bindingTokenAtFetch === actionQueryCacheBindingToken &&
+        sessionScopeAtFetch === currentSessionScope()
+      ) {
+        revokeListQueryPlaceholders();
+      }
       if (query) {
         setAccessDeniedActionQueryBinding(query, bindingTokenAtFetch);
         revokeBrowserPersistableActionQuery(query);
@@ -1878,6 +1934,7 @@ export async function runActionQueryRead<R>(
     throw error;
   }
   if (query && !signal?.aborted) {
+    listQueryReadEpochs.delete(query);
     clearAccessDeniedActionQueryBinding(query);
     recordActionQueryBrowserPersist(query, lastResponse, bindingTokenAtFetch);
   }
@@ -1885,6 +1942,42 @@ export async function runActionQueryRead<R>(
 }
 
 const UNBATCHED_REFETCHES_META_KEY = "actionUnbatchedRefetches";
+
+const LIST_NAVIGATION_PARAMS = new Set([
+  "cursor",
+  "limit",
+  "offset",
+  "page",
+  "pageSize",
+  "pageToken",
+  "sort",
+  "sortBy",
+  "sortOrder",
+  "tab",
+]);
+
+function listQueryScopeKey(queryKey: QueryKey): string | undefined {
+  const [prefix, name, params, ...scope] = queryKey;
+  if (
+    params !== undefined &&
+    (typeof params !== "object" ||
+      params === null ||
+      Object.getPrototypeOf(params) !== Object.prototype)
+  )
+    return undefined;
+
+  const entries = Object.entries(params ?? {});
+  const scopeParams = Object.fromEntries(
+    entries.filter(
+      ([key, value]) =>
+        !LIST_NAVIGATION_PARAMS.has(key) ||
+        (value != null &&
+          typeof value !== "number" &&
+          typeof value !== "string"),
+    ),
+  );
+  return hashKey([prefix, name, scopeParams, ...scope]);
+}
 
 /**
  * A first fetch is what the page is waiting on, so it goes alone. On
@@ -1996,10 +2089,58 @@ export function useActionQuery<
   )?.i18n;
   useEffect(() => retainFallbackToolDoneRefresh(queryClient), [queryClient]);
   const canFetch = useActionQueryCanFetch(queryKey);
+  const bindingPending = useContext(
+    trustedActionQueryCacheBindingPendingContext,
+  );
   const circuitKey = () => hashKey(queryKey);
   const surfaceOptions = useRef({ restOptions, callerEnabled, canFetch });
   surfaceOptions.current = { restOptions, callerEnabled, canFetch };
   const queryHash = hashKey(queryKey);
+  const queryDefaults = queryClient.getDefaultOptions().queries;
+  const canRetainList =
+    method === "GET" &&
+    actionName.startsWith("list-") &&
+    !uiOnly &&
+    !beforeSend &&
+    typeof callerEnabled !== "function" &&
+    !("placeholderData" in restOptions) &&
+    !("placeholderData" in (queryDefaults ?? {})) &&
+    !("placeholderData" in queryClient.getQueryDefaults(queryKey));
+  const retainedScope = canRetainList ? listQueryScopeKey(queryKey) : undefined;
+  const canShowPrevious =
+    retainedScope !== undefined &&
+    canFetch &&
+    !bindingPending &&
+    !listQuerySessionInvalidated &&
+    callerEnabled !== false &&
+    currentPrivateActionScope() !== undefined &&
+    !isEmbedAuthActive() &&
+    (restOptions.refetchIntervalInBackground || !isSurfaceHidden());
+  const listEpoch = useSyncExternalStore(
+    canShowPrevious ? subscribeListQueryEpoch : skipListQueryEpochSubscription,
+    canShowPrevious ? currentListQueryEpoch : noListQueryEpoch,
+    noListQueryEpoch,
+  );
+  const placeholderData = useMemo<UseQueryOptions<R>["placeholderData"]>(() => {
+    if (!canShowPrevious) return undefined;
+    return (previous, source) => {
+      const cache = queryClient.getQueryCache();
+      const target = cache.get(queryHash);
+      if (
+        source &&
+        source.queryHash !== queryHash &&
+        currentListQueryEpoch() === listEpoch &&
+        listQueryReadEpochs.get(source) === listEpoch &&
+        source.state.status === "success" &&
+        cache.get(source.queryHash) === source &&
+        target?.state.error == null &&
+        !isActionQueryAccessDenied(target?.state.fetchFailureReason) &&
+        listQueryScopeKey(source.queryKey) === retainedScope
+      )
+        return previous;
+      return undefined;
+    };
+  }, [canShowPrevious, listEpoch, queryClient, queryHash, retainedScope]);
   useEffect(() => {
     if (typeof window === "undefined") return;
     return observeActionQuerySurface(
@@ -2091,6 +2232,15 @@ export function useActionQuery<
       }
       resetActionFailureCircuit(key);
       if (!signal.aborted) {
+        if (
+          query &&
+          canShowPrevious &&
+          listEpoch === currentListQueryEpoch() &&
+          lastResponse?.headers.get(ACTION_BROWSER_PERSIST_HEADER) ===
+            ACTION_BROWSER_PERSIST_ALLOW
+        ) {
+          listQueryReadEpochs.set(query, listEpoch);
+        }
         try {
           onServerResult?.(result, {
             requestContext,
@@ -2122,6 +2272,7 @@ export function useActionQuery<
       return again;
     },
     retryDelay: defaultActionQueryRetryDelay,
+    ...(placeholderData === undefined ? {} : { placeholderData }),
     ...restOptions,
     enabled: (query) => {
       if (

@@ -112,7 +112,8 @@ export async function runFusionAgent(
   },
   args: SendArgs,
 ): Promise<SendFusionMessageResult> {
-  if (!(await isAnStudioEnabled())) return sendFusionBranchMessage(args);
+  if (!(await isAnStudioEnabled(run.designId)))
+    return sendFusionBranchMessage(args);
   const owner = await readDesignOwner(run.designId);
   return withOwnerBuilderAccess(run.designId, async (requestedBy) => {
     if (!requestedBy) {

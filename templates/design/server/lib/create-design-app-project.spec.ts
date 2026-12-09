@@ -3,15 +3,25 @@ import { describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   data: {} as Record<string, unknown>,
   run: vi.fn(),
+  linkPending: false,
 }));
 
 vi.mock("@agent-native/core/action", () => ({ fail: vi.fn() }));
 vi.mock("@agent-native/core/org", () => ({}));
 vi.mock("@agent-native/core/server", () => ({}));
-vi.mock("@agent-native/core/server/request-context", () => ({}));
-vi.mock("../../shared/builder-app.js", () => ({}));
+vi.mock("@agent-native/core/server/request-context", () => ({
+  getRequestContext: () => undefined,
+}));
+vi.mock("../../shared/builder-app.js", () => ({
+  resolveBuilderStatus: async () => ({ connected: true }),
+}));
 vi.mock("./an-studio-limits.js", () => ({}));
-vi.mock("./owner-access.js", () => ({}));
+vi.mock("./owner-access.js", () => ({
+  withOwnerBuilderAccess: (
+    _designId: string,
+    fn: (caller: string, studioLinkPending: boolean) => unknown,
+  ) => fn("owner@example.com", mocks.linkPending),
+}));
 vi.mock("./app-runs.js", () => ({ runFusionAgent: mocks.run }));
 vi.mock("./design-data-mutation.js", () => ({
   mutateDesignData: async (options: {
@@ -23,7 +33,10 @@ vi.mock("./design-data-mutation.js", () => ({
 }));
 
 import { readFusionApp, writeFusionApp } from "../../shared/full-app.js";
-import { sendPendingFirstPrompt } from "./create-design-app-project.js";
+import {
+  createDesignAppProject,
+  sendPendingFirstPrompt,
+} from "./create-design-app-project.js";
 
 const app = {
   projectId: "p1",
@@ -54,5 +67,20 @@ describe("sendPendingFirstPrompt", () => {
     expect(await sendPendingFirstPrompt("d1", app)).toBeNull();
     expect(mocks.run).toHaveBeenCalledTimes(2);
     expect(readFusionApp(mocks.data)?.pendingPrompt).toBeUndefined();
+  });
+});
+
+describe("createDesignAppProject", () => {
+  it("asks a connected owner to link Studio instead of using their old space", async () => {
+    mocks.linkPending = true;
+    const result = await createDesignAppProject({
+      designId: "d1",
+      title: "App",
+      prompt: "Build it",
+    });
+    expect(result).toMatchObject({
+      status: "not-configured",
+      cta: { kind: "connect-builder" },
+    });
   });
 });

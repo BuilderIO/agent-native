@@ -362,6 +362,7 @@ type PgliteProcessLock = {
   fs: typeof import("fs");
   path: string;
   contents: string;
+  token: string;
 };
 type PgliteProcessLockRegistry = Map<string, PgliteProcessLock>;
 type PgliteClientOperationDrain = {
@@ -375,6 +376,7 @@ const pgliteProcess = process as NodeJS.Process & {
   __agentNativePgliteProcessLocks?: PgliteProcessLockRegistry;
   __agentNativePgliteClientOperationDrain?: PgliteClientOperationDrain;
   __agentNativePgliteProcessExitCleanupRegistered?: boolean;
+  __agentNativePgliteLockProbeAnswerer?: boolean;
   __agentNativePgliteClientShutdownRequested?: boolean;
   __agentNativePgliteClientGeneration?: number;
   __agentNativePgliteExtensions?: Record<string, unknown>;
@@ -644,6 +646,46 @@ function registerPgliteProcessExitCleanup(): void {
   });
 }
 
+const PGLITE_LOCK_PROBE_CHANNEL = "agent-native-pglite-process-locks";
+const PGLITE_LOCK_PROBE_TIMEOUT_MS = 1_000;
+
+async function answerPgliteLockProbes(): Promise<void> {
+  if (pgliteProcess.__agentNativePgliteLockProbeAnswerer) return;
+  pgliteProcess.__agentNativePgliteLockProbeAnswerer = true;
+  const { BroadcastChannel } = await import("node:worker_threads");
+  const channel = new BroadcastChannel(PGLITE_LOCK_PROBE_CHANNEL);
+  channel.unref();
+  channel.onmessage = (event) => {
+    const probe = (event as { data?: { probe?: unknown } }).data?.probe;
+    for (const lock of _pgliteProcessLocks.values()) {
+      if (lock.token === probe) channel.postMessage({ held: probe });
+    }
+  };
+}
+
+async function isPgliteLockHeldByLiveThread(token: string): Promise<boolean> {
+  const { BroadcastChannel } = await import("node:worker_threads");
+  const channel = new BroadcastChannel(PGLITE_LOCK_PROBE_CHANNEL);
+  try {
+    return await new Promise<boolean>((resolve) => {
+      const timer = setTimeout(
+        () => resolve(false),
+        PGLITE_LOCK_PROBE_TIMEOUT_MS,
+      );
+      channel.onmessage = (event) => {
+        if ((event as { data?: { held?: unknown } }).data?.held !== token) {
+          return;
+        }
+        clearTimeout(timer);
+        resolve(true);
+      };
+      channel.postMessage({ probe: token });
+    });
+  } finally {
+    channel.close();
+  }
+}
+
 async function acquirePgliteProcessLock(
   dataDir: string,
 ): Promise<PgliteProcessLock | undefined> {
@@ -664,17 +706,16 @@ async function acquirePgliteProcessLock(
   if (existing) return existing;
 
   const lockPath = pgliteProcessLockPath(dataDir);
-  const contents = JSON.stringify({
-    pid: process.pid,
-    token: `${process.pid}:${Date.now()}:${Math.random()}`,
-  });
+  const token = `${process.pid}:${Date.now()}:${Math.random()}`;
+  const contents = JSON.stringify({ pid: process.pid, token });
 
+  await answerPgliteLockProbes();
   for (let attempt = 0; attempt < 2; attempt++) {
     let fd: number | undefined;
     try {
       fd = fs.openSync(lockPath, "wx", 0o600);
       fs.writeFileSync(fd, contents, "utf8");
-      const lock = { fd, fs, path: lockPath, contents };
+      const lock = { fd, fs, path: lockPath, contents, token };
       _pgliteProcessLocks.set(clientKey, lock);
       registerPgliteProcessExitCleanup();
       return lock;
@@ -703,11 +744,28 @@ async function acquirePgliteProcessLock(
       }
 
       const owner = readPgliteProcessLockOwner(fs, lockPath, dataDir);
-      if (isProcessAlive(owner.pid)) {
+      if (
+        owner.pid === process.pid
+          ? await isPgliteLockHeldByLiveThread(owner.token)
+          : isProcessAlive(owner.pid)
+      ) {
         throw new Error(
           `PGlite database directory "${dataDir}" is already owned by process ${owner.pid}. ` +
             "Stop that local process before opening this directory from another process.",
         );
+      }
+      if (owner.pid === process.pid) {
+        try {
+          if (
+            readPgliteProcessLockOwner(fs, lockPath, dataDir).token !==
+            owner.token
+          ) {
+            continue;
+          }
+        } catch (error) {
+          if (!fs.existsSync(lockPath)) continue;
+          throw error;
+        }
       }
       fs.unlinkSync(lockPath);
     }

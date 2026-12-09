@@ -97,6 +97,7 @@ import {
   stageTaskDeliveryPayload,
   type PendingTask,
 } from "./pending-tasks-store.js";
+import { buildIntegrationReachPrompt } from "./reach-prompt.js";
 import {
   integrationRequestContext,
   resolveIntegrationRequestScope,
@@ -635,7 +636,14 @@ async function processIncomingMessage(
   });
   const orgId = requestScope.orgId;
   const requestContext = integrationRequestContext(requestScope);
-  let effectiveSystemPrompt = systemPrompt + buildRuntimeContextPrompt();
+  let effectiveSystemPrompt =
+    systemPrompt +
+    buildRuntimeContextPrompt() +
+    buildIntegrationReachPrompt({
+      principalType: opts.principalType ?? "user",
+      platform: incoming.platform,
+      conversationType: incoming.conversationType,
+    });
   const deliveryOptions = {
     placeholderRef: opts.placeholderRef,
     ...(opts.taskId

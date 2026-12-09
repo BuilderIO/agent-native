@@ -553,10 +553,12 @@ test("board target: undo before the board canvas mounts leaves no node and swall
   await page.keyboard.press(`${MOD}+z`);
   await page.keyboard.press("r");
 
-  // oracle-change: Rectangle is a Frame-group menu item now; an armed shape marks the group's options button data-pressed.
+  // oracle-change: an armed shape takes over the Frame group's main button again.
   await expect(
-    page.locator('button[aria-label="Frame options"]').first(),
-  ).toHaveAttribute("data-pressed", "");
+    page
+      .locator("[data-design-bottom-toolbar]")
+      .getByRole("button", { name: "Rectangle", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
 
   await outlastPendingCreation(app);
   const boardHtml = await fileContent(page, designId, "__board__.html");

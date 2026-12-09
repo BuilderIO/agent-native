@@ -7,7 +7,7 @@ import {
   readAppSecretUncached,
   writeAppSecret,
 } from "../secrets/storage.js";
-import { putSetting } from "../settings/store.js";
+import { getSetting, putSetting } from "../settings/store.js";
 import { AN_USER_ID_HEADER } from "./an-studio-service-account.js";
 import {
   BuilderAccountProvisioningError,
@@ -51,6 +51,8 @@ export type AnStudioAccountErrorCode =
   | "account_unavailable"
   | "wrong_builder_account"
   | "account_linked"
+  | "not_a_member"
+  | "missing_builder_access"
   | "setup_failed";
 
 export class AnStudioAccountError extends Error {
@@ -69,12 +71,21 @@ interface AnUser {
   name: string | null;
 }
 
-async function readAnUser(email: string): Promise<AnUser> {
+async function readAnUserRow(email: string) {
   const { rows } = await getDbExec().execute({
     sql: `SELECT id, name FROM "user" WHERE LOWER(email) = ? LIMIT 1`,
     args: [email],
   });
-  const row = rows[0];
+  return rows[0];
+}
+
+async function readAnUserId(email: string): Promise<string | undefined> {
+  const row = await readAnUserRow(email);
+  return typeof row?.id === "string" ? row.id : undefined;
+}
+
+async function readAnUser(email: string): Promise<AnUser> {
+  const row = await readAnUserRow(email);
   if (!row || typeof row.id !== "string") {
     throw new AnStudioAccountError(
       "setup_failed",
@@ -132,6 +143,10 @@ async function readStoredKey(
     builderUserId: stored.builderUserId,
     spaceId,
   };
+}
+
+function memberLockKey(email: string): string {
+  return `an-studio-key:${email}`;
 }
 
 async function withAdvisoryLock<T>(
@@ -211,6 +226,13 @@ async function requestStudioKey(
         { cause: error },
       );
     }
+    if (code === "insufficient_scope") {
+      throw new AnStudioAccountError(
+        "missing_builder_access",
+        "Allow Builder access to edit content and projects, then try again.",
+        { cause: error },
+      );
+    }
     if (code === "account_disabled") {
       throw new AnStudioAccountError(
         "account_unavailable",
@@ -231,12 +253,35 @@ async function provisionAnStudioKey(
   user: AnUser,
   accountId: string,
   failingKey?: string,
-  builderAccessToken?: string,
+  link?: { builderAccessToken: string; orgId: string | null },
 ): Promise<AnStudioKey> {
   const lockKey = (await readSpaceId(accountId))
-    ? `an-studio-key:${email}`
+    ? memberLockKey(email)
     : `an-studio-space:${accountId}`;
   return withAdvisoryLock(lockKey, async () => {
+    if (link?.orgId) {
+      const removed = await getSetting(anStudioRemovedKey(link.orgId, email), {
+        bypassCache: true,
+      });
+      const { rows } = await getDbExec().execute({
+        sql: `SELECT 1 FROM org_members
+              WHERE org_id = ? AND LOWER(email) = ?
+                AND federation_removal_pending_at IS NULL
+                AND joined_at > ?
+              LIMIT 1 FOR SHARE`,
+        args: [
+          link.orgId,
+          email,
+          typeof removed?.at === "number" ? removed.at : 0,
+        ],
+      });
+      if (rows.length === 0) {
+        throw new AnStudioAccountError(
+          "not_a_member",
+          "You're no longer a member of this workspace.",
+        );
+      }
+    }
     const spaceId = await readSpaceId(accountId);
     if (spaceId) {
       const stored = await readStoredKey(email, spaceId, readAppSecretUncached);
@@ -247,7 +292,7 @@ async function provisionAnStudioKey(
       user,
       accountId,
       spaceId,
-      builderAccessToken,
+      link?.builderAccessToken,
     );
     const issuedSpaceId = credentials.publicKey;
     if (
@@ -304,6 +349,10 @@ export async function getAnStudioKey(
   };
 }
 
+function anStudioRemovedKey(orgId: string, email: string): string {
+  return `an-studio-removed:${orgId}:${email}`;
+}
+
 export function anStudioLinkPendingKey(email: string): string {
   return `an-studio-link:${email.trim().toLowerCase()}`;
 }
@@ -323,7 +372,7 @@ export async function linkAnStudioKey(
     user,
     accountIdFor(owner, user),
     undefined,
-    builderAccessToken,
+    { builderAccessToken, orgId: owner.orgId },
   );
 }
 
@@ -367,21 +416,29 @@ export async function removeAnStudioMember(
   owner: AnStudioOwner,
 ): Promise<void> {
   const email = owner.email.trim().toLowerCase();
-  if (!owner.orgId) return;
-  const spaceId = await readSpaceId(owner.orgId);
-  if (!spaceId) return;
-  try {
-    await removeBuilderSpaceMember({ email, spaceId });
-  } catch (error) {
-    const code =
-      error instanceof BuilderAccountProvisioningError ? error.code : null;
-    if (code !== "member_not_found" && code !== "owner_cannot_be_removed") {
-      throw error;
+  const orgId = owner.orgId;
+  if (!orgId) return;
+  await withAdvisoryLock(memberLockKey(email), async () => {
+    await putSetting(anStudioRemovedKey(orgId, email), { at: Date.now() });
+    const spaceId = await readSpaceId(orgId);
+    if (!spaceId) return;
+    try {
+      await removeBuilderSpaceMember({
+        email,
+        spaceId,
+        agentNativeUserId: await readAnUserId(email),
+      });
+    } catch (error) {
+      const code =
+        error instanceof BuilderAccountProvisioningError ? error.code : null;
+      if (code !== "member_not_found" && code !== "owner_cannot_be_removed") {
+        throw error;
+      }
     }
-  }
-  await deleteAppSecret({
-    key: keyName(spaceId),
-    scope: "user",
-    scopeId: email,
+    await deleteAppSecret({
+      key: keyName(spaceId),
+      scope: "user",
+      scopeId: email,
+    });
   });
 }
