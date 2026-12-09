@@ -130,8 +130,8 @@ export async function createDesignAppProject({
     branchName: draft.branchName,
     message:
       `Started building "${title}" as a full app on branch ` +
-      `"${draft.branchName}". Call sync-builder-app to poll for the ` +
-      `preview URL once the container finishes booting.`,
+      `"${draft.branchName}". The canvas shows the app once it boots; ` +
+      `tell the user and end the turn instead of polling.`,
   };
 }
 
