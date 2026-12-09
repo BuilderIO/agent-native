@@ -2,7 +2,7 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { getDbExec } from "@agent-native/core/db";
+import { getDbExec, type DrizzleDb } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq, inArray } from "drizzle-orm";
 import {
@@ -15,8 +15,12 @@ import {
   vi,
 } from "vitest";
 
+type SourceRowTransaction = Parameters<
+  Parameters<ReturnType<DrizzleDb>["transaction"]>[0]
+>[0];
+
 const sourceRowLock = vi.hoisted(() => ({
-  beforeNextLock: null as null | ((tx: any) => Promise<void>),
+  beforeNextLock: null as null | ((tx: SourceRowTransaction) => Promise<void>),
 }));
 
 vi.mock("./_database-membership-lock.js", async (importOriginal) => {
@@ -901,10 +905,8 @@ describe("add-content-database-source-field-property Builder refresh", () => {
       "data.topics": ["Agent-Native"],
     };
     const originalTransaction = db.transaction.bind(db);
-    vi.spyOn(db, "transaction").mockImplementation(async (run) => {
-      try {
-        return await originalTransaction(run);
-      } catch (error) {
+    vi.spyOn(db, "transaction").mockImplementation((run) =>
+      originalTransaction(run).catch(async (error) => {
         if (
           !(error instanceof Error) ||
           error.name !== "BuilderSourceRowConflictError"
@@ -929,8 +931,8 @@ describe("add-content-database-source-field-property Builder refresh", () => {
           })
           .where(eq(schema.contentDatabaseSourceRows.id, row.id));
         throw error;
-      }
-    });
+      }),
+    );
     sourceRowLock.beforeNextLock = async (tx) => {
       await tx
         .update(schema.contentDatabaseSourceRows)
