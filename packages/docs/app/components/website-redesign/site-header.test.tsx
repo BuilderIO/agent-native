@@ -74,7 +74,7 @@ describe("SiteHeader search", () => {
       "/download/?appsCutover=1",
       "/download/?appsCutover=1",
     ]);
-    const menuDownload = downloadLinks[1];
+    const menuDownload = downloadLinks.at(1);
     if (!menuDownload) throw new Error("menu Download link missing");
     fireEvent.click(menuDownload);
     expect(screen.getByTestId("location").textContent).toBe("/download/");
