@@ -1289,6 +1289,7 @@ export function installDesktopVoiceDictation(
     label: string,
     isLive: () => boolean,
     start: (useSelectedMic: boolean) => Promise<T>,
+    prepareRetry?: () => Promise<unknown>,
   ): Promise<T> => {
     try {
       return await start(true);
@@ -1304,6 +1305,8 @@ export function installDesktopVoiceDictation(
         `[voice-dictation] ${label}: selected microphone is unavailable; retrying with the macOS default input:`,
         err,
       );
+      await prepareRetry?.();
+      if (!isLive()) throw err;
       return start(false);
     }
   };
@@ -1524,7 +1527,7 @@ export function installDesktopVoiceDictation(
       stream?.getTracks().forEach((track) => track.stop());
       releaseStart(runId);
       if (session?.runId === runId) session = null;
-      if (!lifecycle.isActive(runId)) return;
+      if (disposed || !lifecycle.isActive(runId)) return;
       setHandsFreeActive(false);
       failRun(runId, microphoneFailure(err));
     }
@@ -1586,17 +1589,15 @@ export function installDesktopVoiceDictation(
         await withSelectedMicFallback(
           "native speech",
           () => isRunActive(next),
-          async (useSelectedMic) => {
-            if (!useSelectedMic) {
-              await invoke("native_speech_set_vocabulary", {
-                strings: contextualStrings,
-              }).catch(() => {});
-            }
-            await invoke(
+          (useSelectedMic) =>
+            invoke(
               "native_speech_start",
               nativeSpeechArgs(runId, useSelectedMic),
-            );
-          },
+            ),
+          () =>
+            invoke("native_speech_set_vocabulary", {
+              strings: contextualStrings,
+            }).catch(() => {}),
         );
         if (!isRunActive(next)) {
           await invoke("native_speech_cancel", {

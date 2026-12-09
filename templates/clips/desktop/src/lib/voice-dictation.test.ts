@@ -998,6 +998,59 @@ describe("desktop voice dictation runs", () => {
       expect(FakeRecorder.instances).toHaveLength(0);
     });
 
+    it("starts no native retry when cancelled while resending vocabulary", async () => {
+      let finishVocabulary: (() => void) | undefined;
+      tauri.invoke.mockImplementation((command, args) => {
+        if (
+          command === "native_speech_start" &&
+          (args as { micDeviceId?: unknown }).micDeviceId === savedMic
+        ) {
+          return Promise.reject(unplugged());
+        }
+        if (
+          command === "native_speech_set_vocabulary" &&
+          startCalls("native").length > 0
+        ) {
+          return new Promise<undefined>((resolve) => {
+            finishVocabulary = () => resolve(undefined);
+          });
+        }
+        return Promise.resolve(undefined);
+      });
+      const started = await startDictation("native", "off", {
+        micDeviceId: savedMic,
+      });
+      dispose = started.dispose;
+      expect(finishVocabulary).toEqual(expect.any(Function));
+      await dispatch("voice:cancel");
+      finishVocabulary?.();
+      await settle();
+
+      expect(startCalls("native")).toHaveLength(1);
+    });
+
+    it("shows no error when disposed while finding the built-in mic", async () => {
+      let listDevices!: (devices: MediaDeviceInfo[]) => void;
+      vi.mocked(navigator.mediaDevices.enumerateDevices).mockImplementation(
+        () =>
+          new Promise<MediaDeviceInfo[]>((resolve) => {
+            listDevices = resolve;
+          }),
+      );
+      getUserMediaMock().mockRejectedValue(deviceNotFound());
+      const started = await startDictation("server", "off", {
+        micDeviceId: savedMic,
+      });
+      started.dispose();
+      listDevices([]);
+      await settle();
+
+      expect(getUserMediaMock()).toHaveBeenCalledTimes(1);
+      expect(stateChanges().filter((state) => state.state === "error")).toEqual(
+        [],
+      );
+    });
+
     it("starts no server retry when cancelled while finding the built-in mic", async () => {
       let listDevices!: (devices: MediaDeviceInfo[]) => void;
       vi.mocked(navigator.mediaDevices.enumerateDevices).mockImplementation(
