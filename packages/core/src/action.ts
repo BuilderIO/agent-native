@@ -115,6 +115,12 @@ export function throwIfActionAborted(
   context?.signal?.throwIfAborted();
   throwIfCurrentActionAborted();
 }
+
+export function runActionCleanup<T>(cleanup: () => T): Promise<Awaited<T>> {
+  return runOutsideActionInvocation(async (): Promise<Awaited<T>> => {
+    return await cleanup();
+  });
+}
 export {
   ACTION_RECEIPT_SCHEMA_VERSION,
   DOMAIN_EVENT_CONTENT_TYPE,

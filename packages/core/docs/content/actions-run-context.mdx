@@ -178,7 +178,7 @@ run: async (args, ctx) => {
 };
 ```
 
-Use the checkpoint after an awaited operation before starting another side effect; database statements do not need manual checks after each call. An operation already accepted by its driver may continue, and cancellation does not guarantee rollback of committed work. See [Database cancellation](/docs/server-database#cancellation) for queue, statement, and transaction behavior.
+Use the checkpoint after an awaited operation before starting another side effect; database statements do not need manual checks after each call. HTTP action routes use the request signal as the action signal, so a disconnected request is treated as cancellation. In a `finally` block, await `runActionCleanup(async () => { ... })` from `@agent-native/core/action` for compensating cleanup that must still run after cancellation. Await the cleanup work inside its callback, and use this helper only for cleanup, not the action's intended writes. An operation already accepted by its driver may continue, and cancellation does not guarantee rollback of committed work. See [Database cancellation](/docs/server-database#cancellation) for queue, statement, and transaction behavior.
 
 ### The `caller` union {#caller}
 

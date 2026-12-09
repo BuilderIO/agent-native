@@ -46,6 +46,7 @@ import {
   recordInvalidActionCall,
   runPreparedActionCall,
   throwIfActionAborted,
+  runActionCleanup,
   semanticInputSchema,
   validateActionArgs,
 } from "./action.js";
@@ -155,6 +156,28 @@ describe("throwIfActionAborted", () => {
         throwIfActionAborted(),
       ),
     ).toThrow(/aborted/i);
+  });
+
+  it("lets compensating cleanup run outside an aborted action frame", async () => {
+    const { actionExecutionStorage } = await import("./action-frame.js");
+    if (!actionExecutionStorage) throw new Error("No AsyncLocalStorage.");
+    const controller = new AbortController();
+    const frame = {
+      key: {},
+      run: async () => undefined,
+      context: { caller: "tool" as const, signal: controller.signal },
+      handlerEntered: true,
+      writeEntered: false,
+      changeEntered: false,
+      writeObserved: false,
+    };
+    controller.abort();
+
+    await expect(
+      actionExecutionStorage.run({ frame, failures: new WeakMap() }, () =>
+        runActionCleanup(() => throwIfActionAborted()),
+      ),
+    ).resolves.toBeUndefined();
   });
 
   it("lets a custom action checkpoint its context after an awaited operation", async () => {

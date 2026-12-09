@@ -1,7 +1,10 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { createHash } from "node:crypto";
 
-import { withoutWriteObservation } from "../action-frame.js";
+import {
+  runOutsideActionInvocation,
+  withoutWriteObservation,
+} from "../action-frame.js";
 import { ActionContractError } from "../action.js";
 import { getDbExec } from "../db/client.js";
 import { defineStore } from "../db/store-registry.js";
@@ -449,7 +452,7 @@ export function releaseProviderBudgetReservation(
   if (charge.dispatched) return Promise.resolve();
 
   charge.released = true;
-  charge.releasePromise = (async () => {
+  charge.releasePromise = runOutsideActionInvocation(async () => {
     try {
       await providerWorkStore.ready();
       await withoutWriteObservation(() =>
@@ -470,7 +473,7 @@ export function releaseProviderBudgetReservation(
       countOutcome("provider_budget_counts", { outcome: "refund_failed" });
       throw new ProviderBudgetUnavailableError({ cause: error });
     }
-  })();
+  });
   return charge.releasePromise;
 }
 
