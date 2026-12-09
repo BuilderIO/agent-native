@@ -3,6 +3,10 @@ import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
+import {
+  readTokenStore,
+  writeTokenStore,
+} from "../shared/design-token-store.js";
 import indexDesignTokens from "./index-design-tokens.js";
 
 export default defineAction({
@@ -37,11 +41,15 @@ export default defineAction({
     }
     await mutateDesignData({
       designId,
-      mutate: (data) => ({ ...data, tokenOrder: cssVars }),
-      isApplied: (data) =>
-        Array.isArray(data.tokenOrder) &&
-        data.tokenOrder.length === cssVars.length &&
-        data.tokenOrder.every((name, i) => name === cssVars[i]),
+      mutate: (data) =>
+        writeTokenStore(data, { ...readTokenStore(data), order: cssVars }),
+      isApplied: (data) => {
+        const { order } = readTokenStore(data);
+        return (
+          order.length === cssVars.length &&
+          order.every((name, i) => name === cssVars[i])
+        );
+      },
     });
     return { cssVars };
   },

@@ -4,18 +4,16 @@ import { z } from "zod";
 
 import "../server/db/index.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
+import {
+  readTokenStore,
+  writeTokenStore,
+} from "../shared/design-token-store.js";
 import { isSafeCssVarName } from "../shared/resolve-tweaks.js";
 
 const cssVarName = z
   .string()
   .startsWith("--")
   .refine(isSafeCssVarName, "Not a valid CSS custom property name.");
-
-function record(value: unknown): Record<string, unknown> {
-  return value && typeof value === "object" && !Array.isArray(value)
-    ? (value as Record<string, unknown>)
-    : {};
-}
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -38,7 +36,7 @@ export default defineAction({
     openWorldHint: false,
   },
   description:
-    "Rename a design token (CSS custom property): the design's token data and every design file that uses or defines the old name change together, so no reference is orphaned. Refuses with name_taken when the new name exists and not_found when the old one doesn't. Requires editor access.",
+    "Rename a design token (CSS custom property): the design's token record and every design file that uses or defines the old name change together, so no reference is orphaned. Refuses with name_taken when the new name exists and not_found when the old one doesn't. Requires editor access.",
   schema: z.object({
     designId: z.string().min(1).max(256),
     from: cssVarName,
@@ -53,45 +51,40 @@ export default defineAction({
     await mutateDesignData({
       designId,
       mutate: (prev, { updatedAt }) => {
-        const selections = record(prev.tweakSelections);
         const tweaks = Array.isArray(prev.tweaks)
           ? (prev.tweaks as Record<string, unknown>[])
           : [];
         const tweak = tweaks.find((entry) => entry.cssVar === from);
-        const selectionKey = tweak ? String(tweak.id) : from;
-        if (!(selectionKey in selections)) {
+        const store = readTokenStore(prev);
+        if (!tweak && !(from in store.items)) {
           fail(`Token ${from} not found`, {
             errorCode: "not_found",
             statusCode: 404,
           });
         }
-        const taken =
-          to in selections || tweaks.some((entry) => entry.cssVar === to);
-        if (taken) {
+        if (to in store.items || tweaks.some((entry) => entry.cssVar === to)) {
           fail(`Token ${to} already exists`, {
             errorCode: "name_taken",
             statusCode: 409,
           });
         }
-        return {
-          ...prev,
-          tweaks: tweak
-            ? tweaks.map((entry) =>
-                entry === tweak ? { ...entry, cssVar: to } : entry,
-              )
-            : prev.tweaks,
-          tweakSelections: tweak ? selections : renamed(selections, from, to),
-          tokenOrder: Array.isArray(prev.tokenOrder)
-            ? prev.tokenOrder.map((name) => (name === from ? to : name))
-            : prev.tokenOrder,
-          tokenTypes: renamed(record(prev.tokenTypes), from, to),
-          tokenImportSources: renamed(
-            record(prev.tokenImportSources),
-            from,
-            to,
-          ),
-          tweaksAppliedAt: updatedAt,
-        };
+        return writeTokenStore(
+          {
+            ...prev,
+            tweaks: tweak
+              ? tweaks.map((entry) =>
+                  entry === tweak ? { ...entry, cssVar: to } : entry,
+                )
+              : prev.tweaks,
+            tweaksAppliedAt: updatedAt,
+          },
+          {
+            ...store,
+            items: renamed(store.items, from, to),
+            order: store.order.map((name) => (name === from ? to : name)),
+            baseline: renamed(store.baseline, from, to),
+          },
+        );
       },
       mutateFiles: (_current, _next, { files }) =>
         files.flatMap((file) => {
@@ -99,11 +92,13 @@ export default defineAction({
           return content === file.content ? [] : [{ fileId: file.id, content }];
         }),
       isApplied: (data) => {
-        const selections = record(data.tweakSelections);
         const tweaks = Array.isArray(data.tweaks)
           ? (data.tweaks as Record<string, unknown>[])
           : [];
-        return to in selections || tweaks.some((entry) => entry.cssVar === to);
+        return (
+          to in readTokenStore(data).items ||
+          tweaks.some((entry) => entry.cssVar === to)
+        );
       },
     });
     return { from, to };

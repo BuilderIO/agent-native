@@ -64,11 +64,16 @@ describe("rename-design-token", () => {
   it("moves the value, type and source to the new name", async () => {
     await renameToken.run({ designId: "d", from: "--a", to: "--c" });
     expect(mocks.data).toMatchObject({
-      tweakSelections: { "--c": "#fff", "--b": "#000" },
-      tokenTypes: { "--c": "color" },
-      tokenOrder: ["--b", "--c"],
-      tokenImportSources: { "--c": "starter" },
+      tweakSelections: {},
+      tokens: {
+        items: {
+          "--c": { value: "#fff", type: "color", source: "starter" },
+          "--b": { value: "#000" },
+        },
+        order: ["--b", "--c"],
+      },
     });
+    expect(mocks.data).not.toHaveProperty("tokenTypes");
     expect(mocks.assertAccess).toHaveBeenCalledWith("design", "d", "editor");
   });
 
@@ -78,6 +83,7 @@ describe("rename-design-token", () => {
     ).rejects.toThrow();
     expect(mocks.data).toMatchObject({
       tweakSelections: { "--a": "#fff", "--b": "#000" },
+      tokenOrder: ["--b", "--a"],
     });
   });
 
@@ -99,7 +105,9 @@ describe("rename-design-token", () => {
           '<p style="color: var(--c); background: var(--ab)">x</p><style>:root{--c:#fff}</style>',
       },
     ]);
-    expect(mocks.data).toMatchObject({ tweakSelections: { "--c": "#fff" } });
+    expect(mocks.data).toMatchObject({
+      tokens: { items: { "--c": { value: "#fff" } } },
+    });
   });
 
   it("fails on an unknown token", async () => {
@@ -113,11 +121,12 @@ describe("delete-design-token", () => {
   it("removes the token everywhere it is stored", async () => {
     await deleteToken.run({ designId: "d", cssVar: "--a" });
     expect(mocks.data).toMatchObject({
-      tweakSelections: { "--b": "#000" },
-      tokenTypes: {},
-      tokenOrder: ["--b"],
-      tokenImportSources: {},
+      tweakSelections: {},
+      tokens: { items: { "--b": { value: "#000" } }, order: ["--b"] },
     });
+    expect(
+      (mocks.data as { tokens: { items: object } }).tokens.items,
+    ).not.toHaveProperty("--a");
   });
 
   it("asks before deleting a used token, and deletes it when forced", async () => {
