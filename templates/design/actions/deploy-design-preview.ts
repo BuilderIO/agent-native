@@ -120,7 +120,10 @@ export default defineAction({
         : false;
     const caps =
       sourceType === "fusion"
-        ? resolveFusionCapabilities(builderEnabled, await isAnStudioEnabled(designId))
+        ? resolveFusionCapabilities(
+            builderEnabled,
+            await isAnStudioEnabled(designId),
+          )
         : resolveSourceCapabilities(sourceType);
 
     if (!hasCapability(caps, "deployPreview")) {
