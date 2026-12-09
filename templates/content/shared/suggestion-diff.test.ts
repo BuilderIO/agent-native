@@ -782,6 +782,20 @@ describe("suggestion decomposition", () => {
     expectIntactOperations(before, after, operations);
   });
 
+  it.each([
+    ["**Note:** cooperate.", "**Note:** co-re-operate.", "cooperate"],
+    ["**Note:** abcdefghi.", "**Note:** ab-cdef(new)ghi.", "abcdefghi"],
+  ])("keeps text added inside a word whole in %j", (before, after, word) => {
+    const operations = markdownSuggestionOperations(before, after);
+    expect(
+      operations.map((item) => [
+        item.before.changedText,
+        item.after.changedText,
+      ]),
+    ).toEqual([[word, after.slice(before.indexOf(word), -1)]]);
+    expectIntactOperations(before, after, operations);
+  });
+
   it("keeps deleted words with the word edit they lead into", () => {
     const before = "**Plan:** We should probably think about moving it.";
     const after = "**Plan:** We should move it.";

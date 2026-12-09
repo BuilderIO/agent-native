@@ -905,11 +905,13 @@ function wholeWordReplacements(
       group.reach.from -= characterBefore(before, group.reach.from).length;
     while (reachesAfter && isWordAt(before, group.reach.to))
       group.reach.to += characterAt(before, group.reach.to).length;
-    if (isWordAt(removed, 0) || isWordAt(inserted, 0))
+    const sides = [removed, inserted];
+    if (sides.some((side) => (side ? isWordAt(side, 0) : isWordAt(before, to))))
       group.from = group.reach.from;
     if (
-      isWordBefore(removed, removed.length) ||
-      isWordBefore(inserted, inserted.length)
+      sides.some((side) =>
+        side ? isWordBefore(side, side.length) : isWordBefore(before, from),
+      )
     )
       group.to = group.reach.to;
     // Two edits inside one word are one review decision.
