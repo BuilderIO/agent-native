@@ -6684,6 +6684,47 @@ describe("handleMcpRequest — web-standard runtime fallback (no Node req/res)",
     }
   });
 
+  it("marks which tools declare an approval rule, whatever their destructiveHint says", async () => {
+    const run = vi.fn(async () => ({ ok: true }));
+    const out = await callWeb(
+      { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
+      {
+        headers: await mcpAppsFullCatalogHeaders(),
+        config: {
+          ...config,
+          actions: {
+            gated: { tool: { description: "Gated" }, needsApproval: true, run },
+            optedOut: {
+              tool: { description: "Opted out" },
+              needsApproval: false,
+              run,
+            },
+            undeclared: {
+              tool: { description: "Undeclared" },
+              mcpAnnotations: {
+                readOnlyHint: false,
+                destructiveHint: true,
+                openWorldHint: false,
+              },
+              run,
+            },
+          },
+        },
+      },
+    );
+    const declared = Object.fromEntries(
+      out.result.tools.map((t: any) => [
+        t.name,
+        t.annotations?.["agent-native/declaresApproval"],
+      ]),
+    );
+    expect(declared).toMatchObject({
+      gated: true,
+      optedOut: true,
+      undeclared: false,
+    });
+  });
+
   it("runs a false approval predicate normally and fails closed when it throws", async () => {
     const ordinaryRun = vi.fn(async () => ({ ok: true }));
     const throwingRun = vi.fn(async () => ({ ok: true }));
