@@ -614,6 +614,32 @@ const enUS = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: {
+        name: "Mail",
+        description: "Read, organize, and reply to email.",
+      },
+      calendar: {
+        name: "Calendar",
+        description: "Plan your week and schedule meetings.",
+      },
+      content: {
+        name: "Docs",
+        description: "Write and organize shared documents.",
+      },
+      "team-chat": {
+        name: "Team Chat",
+        description: "Keep team conversations in channels and threads.",
+      },
+      design: {
+        name: "Design",
+        description: "Turn an idea into an interactive prototype.",
+      },
+      clips: {
+        name: "Clips",
+        description: "Record your screen and share the walkthrough.",
+      },
+    },
     title: "Open-source agentic apps you own",
     eyebrow: "Start from a working app and let the agent evolve it.",
     body: "You can customize everything.",

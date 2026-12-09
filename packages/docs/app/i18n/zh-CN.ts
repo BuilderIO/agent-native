@@ -600,6 +600,17 @@ const zhCN = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: { name: "邮件", description: "阅读、整理和回复邮件。" },
+      calendar: { name: "日历", description: "规划一周的日程并安排会议。" },
+      content: { name: "文档", description: "编写和整理共享文档。" },
+      "team-chat": {
+        name: "团队聊天",
+        description: "在频道和话题中与团队交流。",
+      },
+      design: { name: "设计", description: "将创意变成交互式原型。" },
+      clips: { name: "录屏", description: "录制屏幕并分享操作演示。" },
+    },
     title: "您拥有的开源、代理本机应用程序",
     eyebrow: "从一个可运行的 app 开始，让 agent 继续改进它。",
     body: "你可以自定义一切。",

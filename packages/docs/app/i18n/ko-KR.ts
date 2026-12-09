@@ -611,6 +611,29 @@ const koKR = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: { name: "메일", description: "이메일을 읽고 정리하고 답장하세요." },
+      calendar: {
+        name: "캘린더",
+        description: "한 주를 계획하고 회의 일정을 잡으세요.",
+      },
+      content: {
+        name: "문서",
+        description: "공유 문서를 작성하고 정리하세요.",
+      },
+      "team-chat": {
+        name: "팀 채팅",
+        description: "채널과 스레드에서 팀 대화를 이어가세요.",
+      },
+      design: {
+        name: "디자인",
+        description: "아이디어를 인터랙티브 프로토타입으로 만들어 보세요.",
+      },
+      clips: {
+        name: "클립",
+        description: "화면을 녹화하고 사용 방법을 공유하세요.",
+      },
+    },
     title: "귀하가 소유한 오픈 소스 에이전트 기반 앱",
     eyebrow: "작동하는 app에서 시작하고 agent가 발전시키게 하세요.",
     body: "모든 것을 맞춤 설정할 수 있습니다.",

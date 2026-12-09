@@ -621,6 +621,33 @@ const frFR = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: {
+        name: "Messagerie",
+        description: "Lisez, classez et traitez vos e-mails.",
+      },
+      calendar: {
+        name: "Agenda",
+        description: "Planifiez votre semaine et vos réunions.",
+      },
+      content: {
+        name: "Documents",
+        description: "Rédigez et organisez des documents partagés.",
+      },
+      "team-chat": {
+        name: "Chat d’équipe",
+        description:
+          "Échangez en équipe dans des canaux et des fils de discussion.",
+      },
+      design: {
+        name: "Design",
+        description: "Transformez une idée en prototype interactif.",
+      },
+      clips: {
+        name: "Clips",
+        description: "Enregistrez votre écran et partagez la démonstration.",
+      },
+    },
     title: "Applications open source natives pour agents que vous possédez",
     eyebrow:
       "Partez d'une app fonctionnelle et laissez l'agent la faire évoluer.",

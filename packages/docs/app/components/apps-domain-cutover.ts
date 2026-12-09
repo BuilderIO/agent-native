@@ -9,23 +9,24 @@ const ENV_OVERRIDE =
 const APP_ROUTES = new Map([
   ["analytics", "analytics-2"],
   ["calendar", "calendar-2"],
-  ["chat", "chat"],
-  ["clips", "clips"],
   ["content", "content-2"],
-  ["design", "design"],
   ["dispatch", "dispatch"],
   ["forms", "forms-2"],
   ["mail", "mail-2"],
   ["slides", "decks-2"],
+  ["team-chat", "chat"],
 ]);
 
 export const LAUNCH_APP_SLUGS = [
   "mail",
   "calendar",
   "content",
-  "chat",
-  "dispatch",
+  "team-chat",
+  "design",
+  "clips",
 ] as const;
+
+export type LaunchAppSlug = (typeof LAUNCH_APP_SLUGS)[number];
 
 export function isAppsDomainCutoverEnabled({
   hostname,

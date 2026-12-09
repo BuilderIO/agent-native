@@ -621,6 +621,33 @@ const esES = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: {
+        name: "Correo",
+        description: "Lee, organiza y responde a tus correos.",
+      },
+      calendar: {
+        name: "Calendario",
+        description: "Planifica tu semana y programa reuniones.",
+      },
+      content: {
+        name: "Documentos",
+        description: "Escribe y organiza documentos compartidos.",
+      },
+      "team-chat": {
+        name: "Chat de equipo",
+        description:
+          "Organiza las conversaciones del equipo en canales e hilos.",
+      },
+      design: {
+        name: "Diseño",
+        description: "Convierte una idea en un prototipo interactivo.",
+      },
+      clips: {
+        name: "Clips",
+        description: "Graba tu pantalla y comparte la explicación.",
+      },
+    },
     title: "Aplicaciones nativas del agente de código abierto de su propiedad",
     eyebrow:
       "Empieza con una app funcional y deja que el agente la evolucione.",

@@ -47,14 +47,6 @@ export const FOOTER_APPS: ReadonlyArray<{ slug: string; name: string }> = [
   { slug: "chat", name: "Chat" },
 ];
 
-const launchApps = LAUNCH_APP_SLUGS.map((slug) => {
-  const app = FOOTER_APPS.find((entry) => entry.slug === slug);
-  if (!app) {
-    throw new Error(`Missing footer entry for launch app "${slug}"`);
-  }
-  return { slug, name: slug === "content" ? "Docs" : app.name };
-});
-
 function footerColumns(
   t: (key: string) => string,
   localizedPath: (path: string) => string,
@@ -90,12 +82,15 @@ function footerColumns(
           label: t("siteContent.useCases"),
           href: localizedPath(USE_CASES_BASE),
         },
-        ...(showLaunchApps ? launchApps : FOOTER_APPS).map((app) => ({
-          label: app.name,
-          href: showLaunchApps
-            ? appsDomainUrl(app.slug)
-            : localizedPath(`/apps/${app.slug}`),
-        })),
+        ...(showLaunchApps
+          ? LAUNCH_APP_SLUGS.map((slug) => ({
+              label: t(`templatesPage.launchApps.${slug}.name`),
+              href: appsDomainUrl(slug),
+            }))
+          : FOOTER_APPS.map(({ slug, name }) => ({
+              label: name,
+              href: localizedPath(`/apps/${slug}`),
+            }))),
       ],
     },
     {

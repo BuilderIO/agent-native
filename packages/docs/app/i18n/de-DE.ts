@@ -621,6 +621,32 @@ const deDE = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: {
+        name: "Mail",
+        description: "E-Mails lesen, organisieren und beantworten.",
+      },
+      calendar: {
+        name: "Kalender",
+        description: "Die Woche planen und Termine vereinbaren.",
+      },
+      content: {
+        name: "Dokumente",
+        description: "Gemeinsame Dokumente schreiben und organisieren.",
+      },
+      "team-chat": {
+        name: "Teamchat",
+        description: "Teamgespräche in Kanälen und Threads führen.",
+      },
+      design: {
+        name: "Design",
+        description: "Aus einer Idee einen interaktiven Prototyp erstellen.",
+      },
+      clips: {
+        name: "Clips",
+        description: "Den Bildschirm aufnehmen und die Anleitung teilen.",
+      },
+    },
     title: "Open-Source-Agent-Native Apps, die Sie besitzen",
     eyebrow:
       "Starte mit einer funktionierenden App und lass sie vom Agenten weiterentwickeln.",

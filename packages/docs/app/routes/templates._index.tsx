@@ -1,7 +1,7 @@
 import { trackEvent } from "@agent-native/core/client/analytics";
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import { useLocale, useT } from "@agent-native/core/client/i18n";
-import { useLoaderData, useMatch, useSearchParams } from "react-router";
+import { Link, useLoaderData, useMatch, useSearchParams } from "react-router";
 
 import {
   appsDomainCutoverPreviewQuery,
@@ -17,11 +17,7 @@ import {
 import { CommunityAppCard } from "../components/CommunityAppCard";
 import { CommunityAppSubmissionDialog } from "../components/CommunityAppSubmissionDialog";
 import { sitePathForLocale } from "../components/docs-locale";
-import {
-  featuredTemplates,
-  TemplateCard,
-  templates,
-} from "../components/TemplateCard";
+import { featuredTemplates, TemplateCard } from "../components/TemplateCard";
 import { Button } from "../components/website-redesign/ds/button";
 import {
   GridInner,
@@ -29,14 +25,6 @@ import {
 } from "../components/website-redesign/page-grid";
 import enUS from "../i18n/en-US";
 import { withDefaultSocialImage } from "../seo";
-
-const launchTemplates = LAUNCH_APP_SLUGS.map((slug) => {
-  const template = templates.find((entry) => entry.slug === slug);
-  if (!template) {
-    throw new Error(`Missing template for launch app "${slug}"`);
-  }
-  return template;
-});
 
 const DESKTOP_PLATFORM_NAME = "macOS";
 
@@ -145,32 +133,31 @@ export default function TemplatesPage() {
                     : "templatesPage.firstPartyTitle",
                 )}
               </h2>
-              {appsCutover || legacyView ? (
-                <Button
-                  variant="secondary"
-                  href={(legacyView ? appsPath : legacyPath) + previewQuery}
-                >
-                  {t(
-                    legacyView
-                      ? "homepage.footer.apps"
-                      : "templatesPage.legacyApps",
-                  )}
+              {legacyView ? (
+                <Button variant="secondary" href={appsPath + previewQuery}>
+                  {t("homepage.footer.apps")}
                 </Button>
               ) : null}
             </div>
             {/* Breaks back out of the section's padding so cards fill the
                 content measure while keeping their gutters. */}
             <div className="-mx-4 grid min-w-0 gap-1 bg-[var(--b-bg-page)] p-0 sm:-mx-6 sm:grid-cols-2 lg:grid-cols-3">
-              {(showLaunchApps ? launchTemplates : featuredTemplates).map(
-                (template) => (
-                  <TemplateCard
-                    key={template.name}
-                    template={template}
-                    appsCutover={showLaunchApps}
-                  />
-                ),
-              )}
+              {showLaunchApps
+                ? LAUNCH_APP_SLUGS.map((slug) => (
+                    <TemplateCard key={slug} launchApp={slug} />
+                  ))
+                : featuredTemplates.map((template) => (
+                    <TemplateCard key={template.slug} template={template} />
+                  ))}
             </div>
+            {showLaunchApps ? (
+              <Link
+                to={legacyPath + previewQuery}
+                className="mt-6 inline-block text-sm text-[var(--b-text-secondary)] underline underline-offset-2 hover:text-[var(--b-text-primary)]"
+              >
+                {t("templatesPage.legacyApps")}
+              </Link>
+            ) : null}
           </section>
 
           {/* Its own band under the card grid rather than a cell inside it,

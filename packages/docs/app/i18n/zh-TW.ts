@@ -599,6 +599,17 @@ const messages = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: { name: "郵件", description: "閱讀、整理及回覆郵件。" },
+      calendar: { name: "行事曆", description: "規劃一週行程並安排會議。" },
+      content: { name: "文件", description: "撰寫及整理共享文件。" },
+      "team-chat": {
+        name: "團隊聊天",
+        description: "在頻道和討論串中與團隊交流。",
+      },
+      design: { name: "設計", description: "將點子做成互動式原型。" },
+      clips: { name: "螢幕錄影", description: "錄製螢幕並分享操作示範。" },
+    },
     title: "您擁有的開放原始碼、Agent-Native 應用程式",
     eyebrow: "從一個可執行的 app 開始，讓 agent 繼續改進它。",
     body: "你可以自訂一切。",
