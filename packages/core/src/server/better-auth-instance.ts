@@ -2458,16 +2458,18 @@ async function createBetterAuthInstance(
       });
     } catch (error) {
       console.error("[auth] verification email send failed", {
-        provider: emailReadiness.provider,
         readiness: emailReadiness.status,
         recipientDomain: user.email.split("@")[1],
         ...(error instanceof EmailProviderError
           ? {
-              from: error.from,
+              provider: error.provider,
               status: error.responseStatus,
-              response: error.responseBody,
+              response: error.responseBody.replace(
+                /[^\s<>"'@]+@[^\s<>"',;]+/g,
+                "[email]",
+              ),
             }
-          : { error }),
+          : { deploymentProvider: emailReadiness.provider, error }),
       });
       throw error;
     }
