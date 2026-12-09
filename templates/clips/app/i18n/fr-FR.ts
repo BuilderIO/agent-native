@@ -253,7 +253,7 @@ const messages = {
     noSpaces: "Réunissez les Clips de votre équipe au même endroit",
     noSpacesAdminCta:
       "Demandez à un administrateur de l’organisation de créer le premier espace.",
-    desktopCta: "Obtenir l’app de bureau",
+    desktopCta: "Application de bureau Agent-Native",
     desktopTitle: "Obtenez l’app de bureau Clips.",
     desktopBody:
       "Enregistrez depuis la barre de menus, utilisez un raccourci global et profitez des mises à jour automatiques.",
@@ -1005,35 +1005,10 @@ const messages = {
     saved: "Enregistré",
   },
   downloadRoute: {
-    pageTitle: "Télécharger Clips Desktop",
-    description:
-      "Enregistrez votre écran depuis la barre d’état système. Application de bureau à mise à jour automatique pour macOS, Windows et Linux.",
-    macSublabel: "Universel (Apple Silicon + Intel)",
-    windowsSublabel: "Programme d'installation de MSI 64 bits",
+    pageTitle: "Télécharger Agent-Native pour ordinateur",
     downloadFor: "Télécharger pour {{platform}}",
-    downloadStarted: "Téléchargement lancé",
-    downloadAgain: "Cela n’a pas fonctionné ? Réessayez de télécharger",
-    alsoFor: "Également disponible pour {{platform}}",
     backToLibrary: "Retour à la bibliothèque",
-    clipsDesktop: "Télécharger Clips",
-    stable: "Stable",
-    nightly: "Nightly",
-    allPlatforms: "Toutes les plateformes",
-    releaseChannel: "Canal de publication",
-    switchToNightly: "Passer aux versions Nightly",
-    switchToStable: "Passer aux versions stables",
-    retry: "Réessayer",
-    mountError:
-      "Clips n’a pas pu trouver son chemin dans cet espace de travail. Demandez à l’administrateur de vérifier la configuration du chemin de l’application.",
-    heroDescription:
-      "Un enregistreur de barre de menus pour l’écran, la caméra et écran + caméra. Démarrage en un clic, bulle caméra déplaçable et lien de partage instantané à l’arrêt.",
-    versionReleased: "Version {{version}} — publiée {{date}}",
-    version: "Traduit: Version {{version}}",
-    manifestError: "Impossible de charger le manifeste de version. Réessayez.",
-    loadingRelease: "Chargement de la dernière version…",
     chromeTitle: "Extension Chrome pour les journaux du navigateur",
-    chromeDescription:
-      "Utilisez l'extension lorsque vous souhaitez un enregistrement plus une console expurgée et récupérez les diagnostics/XHR à partir de l'onglet à partir duquel vous lancez. L'application de bureau reste l'enregistreur quotidien le plus fluide.",
     installChrome: "Installer l'extension Chrome",
     chromePending: "Chrome Web Store URL en attente",
   },
@@ -1866,9 +1841,7 @@ const messages = {
       "Capturez les onglets du navigateur avec l’extension Chrome.",
     chromePendingDescription:
       "Browser logs option is ready, pending the Chrome Web Store URL. (Localisé)",
-    desktopTitle: "Desktop app (Localisé)",
-    desktopDescription:
-      "Enregistrez avec des raccourcis globaux et l’audio du système.",
+    desktopTitle: "Application de bureau Agent-Native",
     openDesktopApp: "Open desktop app (Localisé)",
   },
   editableTitle: {

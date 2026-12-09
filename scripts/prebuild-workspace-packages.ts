@@ -305,11 +305,27 @@ function clearStaleBuildInfo(
 }
 
 const mode = readMode();
-const selectedTargets = modeTargets[mode].map((id) => {
+const modeSelection = modeTargets[mode].map((id) => {
   const target = targets.find((candidate) => candidate.id === id);
   if (!target) throw new Error(`Unknown prebuild target: ${id}`);
   return target;
 });
+const isInstalled = (target: PackageTarget) =>
+  existsSync(path.join(target.dir, "node_modules"));
+const selectedTargets =
+  mode === "postinstall" ? modeSelection.filter(isInstalled) : modeSelection;
+const skippedTargets = modeSelection.filter(
+  (target) => !selectedTargets.includes(target),
+);
+
+if (skippedTargets.length > 0) {
+  console.log(
+    `[prebuild-workspace-packages] Skipping packages this install left out: ${skippedTargets
+      .map((target) => target.name)
+      .join(", ")}`,
+  );
+}
+if (selectedTargets.length === 0) process.exit(0);
 
 for (const target of selectedTargets) {
   clearStaleBuildInfo(target, { force: mode === "agentkit-acceptance" });

@@ -59,18 +59,9 @@ const AUTH_PUBLIC_PATHS_REGISTRY_KEY = Symbol.for(
   "@agent-native/core/auth.publicPaths",
 );
 
-const READY_EMAIL_READINESS = { status: "ready", provider: "resend" } as const;
 const MISSING_EMAIL_READINESS = {
   status: "not-configured",
   provider: "dev",
-} as const;
-const MISCONFIGURED_EMAIL_READINESS = {
-  status: "misconfigured",
-  provider: "sendgrid",
-} as const;
-const UNAVAILABLE_EMAIL_READINESS = {
-  status: "unavailable",
-  provider: "unknown",
 } as const;
 
 vi.mock("../db/ddl-guard.js", () => ({
@@ -126,198 +117,7 @@ describe("server/auth", () => {
     vi.resetModules();
   });
 
-  describe("shouldSkipEmailVerification", () => {
-    it("is enabled by default in development and test", async () => {
-      vi.stubEnv("NODE_ENV", "development");
-      const { shouldSkipEmailVerification } =
-        await import("./better-auth-instance.js");
-
-      expect(shouldSkipEmailVerification()).toBe(true);
-
-      vi.stubEnv("NODE_ENV", "test");
-      expect(shouldSkipEmailVerification()).toBe(true);
-    }, 15_000);
-
-    it("is disabled by default in production", async () => {
-      vi.stubEnv("NODE_ENV", "production");
-      const { shouldSkipEmailVerification } =
-        await import("./better-auth-instance.js");
-
-      expect(shouldSkipEmailVerification()).toBe(false);
-    }, 15_000);
-
-    it("does not control hosted deploy-preview signup policy", async () => {
-      vi.stubEnv("NODE_ENV", "production");
-      vi.stubEnv("AGENT_NATIVE_BUILD_DEPLOY_CONTEXT", "deploy-preview");
-      vi.stubEnv("AUTH_SKIP_EMAIL_VERIFICATION", "1");
-      const { resolveEmailPasswordAuthPolicy, shouldSkipEmailVerification } =
-        await import("./better-auth-instance.js");
-
-      expect(shouldSkipEmailVerification()).toBe(true);
-      expect(resolveEmailPasswordAuthPolicy(READY_EMAIL_READINESS)).toEqual({
-        requireEmailVerification: true,
-        disableSignUp: false,
-      });
-      expect(resolveEmailPasswordAuthPolicy(MISSING_EMAIL_READINESS)).toEqual({
-        requireEmailVerification: false,
-        disableSignUp: false,
-      });
-    }, 15_000);
-
-    it("requires verification in hosted production despite the skip flag", async () => {
-      vi.stubEnv("NODE_ENV", "production");
-      vi.stubEnv("AUTH_SKIP_EMAIL_VERIFICATION", "1");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
-
-      expect(resolveEmailPasswordAuthPolicy(READY_EMAIL_READINESS)).toEqual({
-        requireEmailVerification: true,
-        disableSignUp: false,
-      });
-      expect(resolveEmailPasswordAuthPolicy(MISSING_EMAIL_READINESS)).toEqual({
-        requireEmailVerification: false,
-        disableSignUp: false,
-      });
-    }, 15_000);
-
-    it("is enabled by AUTH_SKIP_EMAIL_VERIFICATION=1", async () => {
-      vi.stubEnv("AUTH_SKIP_EMAIL_VERIFICATION", "1");
-      const { shouldSkipEmailVerification } =
-        await import("./better-auth-instance.js");
-
-      expect(shouldSkipEmailVerification()).toBe(true);
-    }, 15_000);
-
-    it("treats blank, false, and 0 as disabled", async () => {
-      const { shouldSkipEmailVerification } =
-        await import("./better-auth-instance.js");
-
-      vi.stubEnv("AUTH_SKIP_EMAIL_VERIFICATION", "");
-      expect(shouldSkipEmailVerification()).toBe(false);
-
-      vi.stubEnv("AUTH_SKIP_EMAIL_VERIFICATION", "false");
-      expect(shouldSkipEmailVerification()).toBe(false);
-
-      vi.stubEnv("AUTH_SKIP_EMAIL_VERIFICATION", "0");
-      expect(shouldSkipEmailVerification()).toBe(false);
-    }, 15_000);
-  });
-
-  describe("auth.requireEmailVerification", () => {
-    afterEach(async () => {
-      const { resetAppConfigForTests } = await import("../app-config/index.js");
-      resetAppConfigForTests();
-    });
-
-    it("turns verification off in hosted production when declared false", async () => {
-      vi.stubEnv("NODE_ENV", "production");
-      vi.stubEnv("AUTH_REQUIRE_EMAIL_VERIFICATION", "0");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
-
-      expect(resolveEmailPasswordAuthPolicy(READY_EMAIL_READINESS)).toEqual({
-        requireEmailVerification: false,
-        disableSignUp: false,
-      });
-    }, 15_000);
-
-    it("also lifts the hosted no-email signup lock, since it is the same decision", async () => {
-      vi.stubEnv("NODE_ENV", "production");
-      vi.stubEnv("AUTH_REQUIRE_EMAIL_VERIFICATION", "0");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
-
-      expect(resolveEmailPasswordAuthPolicy(MISSING_EMAIL_READINESS)).toEqual({
-        requireEmailVerification: false,
-        disableSignUp: false,
-      });
-    }, 15_000);
-
-    it("outranks AUTH_SKIP_EMAIL_VERIFICATION in local development", async () => {
-      vi.stubEnv("NODE_ENV", "development");
-      vi.stubEnv("AUTH_SKIP_EMAIL_VERIFICATION", "1");
-      vi.stubEnv("AUTH_REQUIRE_EMAIL_VERIFICATION", "1");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
-
-      expect(resolveEmailPasswordAuthPolicy(READY_EMAIL_READINESS)).toEqual({
-        requireEmailVerification: true,
-        disableSignUp: false,
-      });
-    }, 15_000);
-
-    it("refuses signup when it requires a verification no provider can deliver", async () => {
-      vi.stubEnv("NODE_ENV", "development");
-      vi.stubEnv("AUTH_REQUIRE_EMAIL_VERIFICATION", "1");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
-
-      expect(resolveEmailPasswordAuthPolicy(MISSING_EMAIL_READINESS)).toEqual({
-        requireEmailVerification: false,
-        disableSignUp: true,
-      });
-    }, 15_000);
-
-    it("is settable from defineAppConfig, which beats the env alias", async () => {
-      vi.stubEnv("NODE_ENV", "production");
-      vi.stubEnv("AUTH_REQUIRE_EMAIL_VERIFICATION", "1");
-      const { defineAppConfig } = await import("../app-config/index.js");
-      defineAppConfig({ auth: { requireEmailVerification: false } });
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
-
-      expect(resolveEmailPasswordAuthPolicy(READY_EMAIL_READINESS)).toEqual({
-        requireEmailVerification: false,
-        disableSignUp: false,
-      });
-    }, 15_000);
-
-    it("keeps password signup available when no provider is configured", async () => {
-      vi.stubEnv("NODE_ENV", "production");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
-
-      expect(resolveEmailPasswordAuthPolicy(READY_EMAIL_READINESS)).toEqual({
-        requireEmailVerification: true,
-        disableSignUp: false,
-      });
-      expect(resolveEmailPasswordAuthPolicy(MISSING_EMAIL_READINESS)).toEqual({
-        requireEmailVerification: false,
-        disableSignUp: false,
-      });
-    }, 15_000);
-
-    it("fails closed for misconfigured or unavailable email transport", async () => {
-      vi.stubEnv("NODE_ENV", "production");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
-
-      for (const emailReadiness of [
-        MISCONFIGURED_EMAIL_READINESS,
-        UNAVAILABLE_EMAIL_READINESS,
-      ]) {
-        expect(resolveEmailPasswordAuthPolicy(emailReadiness)).toEqual({
-          requireEmailVerification: false,
-          disableSignUp: true,
-        });
-      }
-    }, 15_000);
-
-    it("keeps the signup lock when an explicit opt-out meets an unreadable transport", async () => {
-      vi.stubEnv("NODE_ENV", "production");
-      vi.stubEnv("AUTH_REQUIRE_EMAIL_VERIFICATION", "0");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
-
-      expect(
-        resolveEmailPasswordAuthPolicy(MISCONFIGURED_EMAIL_READINESS),
-      ).toEqual({
-        requireEmailVerification: false,
-        disableSignUp: true,
-      });
-    }, 15_000);
-  });
-
+  // oracle-change: The 21 email verification assertions moved to email-password-auth-policy.spec.ts.
   describe("password recovery without an email provider", () => {
     it("refuses the reset request honestly instead of claiming a link was sent", async () => {
       vi.stubEnv("NODE_ENV", "production");
@@ -1272,6 +1072,7 @@ describe("server/auth", () => {
       ).resolves.toEqual({
         token: "magic-session-token",
         email: "owner@example.com",
+        expiresAt: expect.any(Number),
       });
       expect(mockExecute).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -7887,15 +7688,20 @@ describe("server/auth", () => {
           poll(event()),
           poll(event()),
         ]);
-        const expected =
+        const numericExpiry = expect.any(Number);
+        const expectedCompletion =
           completion === "token"
-            ? { token: "qa-test-session", email: "qa-test@example.test" }
+            ? {
+                token: "qa-test-session",
+                email: "qa-test@example.test",
+                expiresAt: numericExpiry,
+              }
             : {
                 error: "QA test denied",
                 message: "QA test denied",
                 code: "qa_test_denied",
               };
-        expect([first, second]).toContainEqual(expected);
+        expect([first, second]).toContainEqual(expectedCompletion);
         expect([first, second]).toContainEqual({
           pending: true,
           flow: flowId.slice(-10),
@@ -7953,7 +7759,8 @@ describe("server/auth", () => {
 
       const { autoMountAuth, SESSION_HINT_COOKIE } = await import("./auth.js");
       const app = createMockApp();
-      await autoMountAuth(app);
+      const sessionMaxAge = 7 * 24 * 60 * 60;
+      await autoMountAuth(app, { maxAge: sessionMaxAge });
 
       const exchangeHandler = app.use.mock.calls.find(
         (call: any[]) => call[0] === "/_agent-native/auth/desktop-exchange",
@@ -7976,12 +7783,18 @@ describe("server/auth", () => {
         query: { flow_id: "flow-1" },
         headers: { "x-agent-native-desktop-verifier": verifier },
       });
-      const result = await exchangeHandler(event);
-
-      expect(result).toEqual({
-        token: "session-token-abc",
-        email: "user@gmail.com",
-      });
+      const now = Date.UTC(2026, 0, 15, 12);
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.setSystemTime(now);
+      try {
+        await expect(exchangeHandler(event)).resolves.toEqual({
+          token: "session-token-abc",
+          email: "user@gmail.com",
+          expiresAt: now + sessionMaxAge * 1000,
+        });
+      } finally {
+        vi.useRealTimers();
+      }
       expect(event.res.headers.get("set-cookie")).toContain(
         "session-token-abc",
       );
@@ -8094,6 +7907,7 @@ describe("server/auth", () => {
       ).resolves.toEqual({
         token: "session-token-persisted",
         email: "user@gmail.com",
+        expiresAt: expect.any(Number),
       });
       await expect(
         exchangeHandler(
@@ -8175,16 +7989,16 @@ describe("server/auth", () => {
         exchangeHandler(makeEvent()),
       ]);
       expect(results).toHaveLength(2);
-      expect(
-        results.filter(
-          (result: unknown) =>
-            JSON.stringify(result) ===
-            JSON.stringify({
-              token: "session-token-concurrent",
-              email: "user@gmail.com",
-            }),
-        ),
-      ).toHaveLength(1);
+      const tokenResults = results.filter(
+        (result: unknown) =>
+          typeof result === "object" && result !== null && "token" in result,
+      );
+      expect(tokenResults).toHaveLength(1);
+      expect(tokenResults[0]).toEqual({
+        token: "session-token-concurrent",
+        email: "user@gmail.com",
+        expiresAt: expect.any(Number),
+      });
       expect(
         results.filter(
           (result: unknown) =>

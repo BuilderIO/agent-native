@@ -3,6 +3,9 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "他のユーザーを招待できるのは管理者だけです。招待について管理者に相談するか、あなたも管理者にしてもらってください。",
+  "settingsOrg.onlyAdminsCanInvite": "管理者のみがメンバーを招待できる",
+  "settingsOrg.invitationPolicyInvalid":
+    "保存されている招待設定が無効なため、管理者のみ招待できます。設定を選択して修復してください。",
   "settingsApiKeys.approvedOrigins": "承認済みオリジン",
   "settingsApiKeys.originsHint":
     "HTTPS オリジンを1行に1つ入力します。空欄では転送できません。ローカル HTTP は許可されます。",
@@ -275,6 +278,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Builder.io（無料）を使用するか、ご自身の S3 互換オブジェクトストレージを設定してください。",
   "onboarding.fileStorage.reconnectBuilder": "Builder.io を使用",
   "onboarding.fileStorage.custom": "カスタムキーを使用",
+  "onboarding.fileStorage.setUp": "ストレージを設定",
   "onboarding.fileStorage.customDescription":
     "安定した公開URLを持つS3互換バケットを設定します。",
   "onboarding.capability.voiceInput.label": "音声入力",
@@ -319,6 +323,14 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "エージェント",
   "common.you": "あなた",
   "agentPanel.mode": "モード",
+  "agentPanel.hostChatFailed":
+    "チャットに送信できませんでした。もう一度お試しください。",
+  "agentPanel.hostChatDraft":
+    "このチャットは下書きを保持できません。チャットにリクエストを入力してください。",
+  "agentPanel.hostChatAttachments":
+    "このチャットはこれらの添付ファイルを受け取れません。",
+  "agentPanel.hostChatTextOnly":
+    "テキストのみ送信しました。このチャットは添付ファイルを受け取れません。",
   "agentPanel.uiMode": "UI",
   "agentPanel.keyScope": "キーの範囲",
   "agentPanel.personalKeyScope": "個人",
@@ -646,6 +658,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "接続済みエージェント",
   "mentions.sections.files": "ファイル",
   "mentions.sections.other": "その他",
+  "mentions.keyHintClose": "esc 閉じる",
+  "mentions.keyHintMove": "↑↓ 移動",
+  "mentions.keyHintPick": "↵ タグ付け",
   "mentions.skills": "スキル",
   "mentions.typeToSearch": "入力して検索...",
   "pastedText.characters": "{{formattedCount}} 文字",
@@ -1341,6 +1356,11 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "分岐中...",
   "recovery.newChatHint":
     "再試行しても同じエラーが発生する場合は、新しいチャットセッションを開始し、すでに加えられた変更から続行してください。",
+  "recovery.peerEndpointBlocked":
+    "他のエージェントへの接続がブロックされました",
+  "recovery.peerEndpointBlockedHint":
+    "ネットワークポリシーによって、他のエージェントに設定されたアドレスがブロックされました。ワークスペースの管理者が接続を確認できます。",
+  "recovery.timeoutHistory": "タイムアウト履歴",
   "recovery.backgroundTimeout":
     "前回のバックグラウンドエージェント実行は、完了前に制限時間に達しました。途中の作業は保持されています。ここから続行するか、再試行してください。",
   "recovery.noProgress":
@@ -3615,6 +3635,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "前の {{count}} 行を表示",
   "toolCells.showMoreLines": "さらに {{count}} 行を表示",
   "toolCells.partial": "一部",
+  "toolCells.callPeer": "{{agent}} を呼び出す",
+  "toolCells.notRun": "未実行",
   "toolCells.timedOut": "タイムアウトしました",
   "toolCells.exitCode": "終了コード {{code}}",
   "toolCells.copyOutput": "出力をコピー",

@@ -3,6 +3,10 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "Somente administradores podem convidar outras pessoas. Peça ajuda ao seu administrador para convidá-las ou peça que ele também torne você administrador.",
+  "settingsOrg.onlyAdminsCanInvite":
+    "Somente administradores podem convidar membros",
+  "settingsOrg.invitationPolicyInvalid":
+    "A configuração de convites salva é inválida, então só administradores podem convidar. Escolha uma opção para repará-la.",
   "settingsApiKeys.approvedOrigins": "Origens aprovadas",
   "settingsApiKeys.originsHint":
     "Uma origem HTTPS exata por linha. Vazio bloqueia o encaminhamento. HTTP local é permitido.",
@@ -276,6 +280,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Use o Builder.io (gratuito) ou configure seu próprio armazenamento de objetos compatível com S3.",
   "onboarding.fileStorage.reconnectBuilder": "Usar Builder.io",
   "onboarding.fileStorage.custom": "Usar chaves personalizadas",
+  "onboarding.fileStorage.setUp": "Configurar armazenamento",
   "onboarding.fileStorage.customDescription":
     "Configure um bucket compatível com S3 com uma URL pública estável.",
   "onboarding.capability.voiceInput.label": "Entrada de voz",
@@ -321,6 +326,13 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "Agente",
   "common.you": "Você",
   "agentPanel.mode": "Modo",
+  "agentPanel.hostChatFailed":
+    "Não foi possível enviar para o chat. Tente novamente.",
+  "agentPanel.hostChatDraft":
+    "Este chat não aceita rascunhos. Digite sua solicitação no chat.",
+  "agentPanel.hostChatAttachments": "Este chat não pode receber estes anexos.",
+  "agentPanel.hostChatTextOnly":
+    "Somente o texto foi enviado. Este chat não pode receber anexos.",
   "agentPanel.uiMode": "Interface",
   "agentPanel.keyScope": "Escopo da chave",
   "agentPanel.personalKeyScope": "Pessoal",
@@ -983,6 +995,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "Bifurcando...",
   "recovery.newChatHint":
     "Se a nova tentativa resultar no mesmo erro, inicie uma nova sessão de chat e continue a partir das alterações já realizadas.",
+  "recovery.peerEndpointBlocked": "Conexão com o outro agente bloqueada",
+  "recovery.peerEndpointBlockedHint":
+    "A política de rede bloqueou o endereço configurado do outro agente. Um administrador do espaço de trabalho pode verificar a conexão.",
+  "recovery.timeoutHistory": "Histórico de tempo limite excedido",
   "recovery.backgroundTimeout":
     "A execução anterior do agente em segundo plano atingiu o limite de tempo antes de terminar. O trabalho parcial foi preservado; continue ou tente novamente a partir daqui.",
   "recovery.noProgress":
@@ -1342,6 +1358,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "Agentes Conectados",
   "mentions.sections.files": "Arquivos",
   "mentions.sections.other": "Outro",
+  "mentions.keyHintClose": "esc fechar",
+  "mentions.keyHintMove": "↑↓ mover",
+  "mentions.keyHintPick": "↵ marcar",
   "mentions.skills": "Habilidades",
   "mentions.typeToSearch": "Digite para pesquisar...",
   "pastedText.characters": "{{formattedCount}} caracteres",
@@ -3827,6 +3846,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "Mostrar {{count}} linhas anteriores",
   "toolCells.showMoreLines": "Mostrar mais {{count}} linhas",
   "toolCells.partial": "Parcial",
+  "toolCells.callPeer": "Chamar {{agent}}",
+  "toolCells.notRun": "Não executado",
   "toolCells.timedOut": "Tempo esgotado",
   "toolCells.exitCode": "Código de saída {{code}}",
   "toolCells.copyOutput": "Copiar saída",

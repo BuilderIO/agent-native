@@ -8,14 +8,17 @@ import { and, count, eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
-import { mutateDesignData } from "../server/lib/design-data-mutation.js";
+import { trackAppRunning } from "../server/lib/app-events.js";
+import { sendPendingFirstPrompt } from "../server/lib/create-design-app-project.js";
 import "../server/db/index.js";
+import { mutateDesignData } from "../server/lib/design-data-mutation.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import {
   DEFAULT_FUSION_SCREEN_HEIGHT,
   DEFAULT_FUSION_SCREEN_WIDTH,
   upsertFusionScreens,
 } from "../server/lib/fusion-screens.js";
+import { withOwnerBuilderAccess } from "../server/lib/owner-access.js";
 import {
   parseDesignDataBlob,
   readFusionApp,
@@ -68,9 +71,15 @@ export default defineAction({
         "Route paths to place/refresh as screens (e.g. ['/', '/settings']). " +
           "Defaults to the design's existing fusion screen paths, or ['/'] if none exist.",
       ),
+    wake: z
+      .boolean()
+      .default(true)
+      .describe(
+        "Set false for background polls: returns the saved state without waking a stopped container.",
+      ),
   }),
   mcpTool: "search",
-  run: async ({ designId, paths }, ctx) => {
+  run: async ({ designId, paths, wake }, ctx) => {
     if (!(await isFullAppBuildingEnabled(ctx))) {
       fail("Full app building is not enabled", {
         errorCode: "full_app_building_disabled",
@@ -90,7 +99,7 @@ export default defineAction({
     }
 
     // A local session's app runs on the user's machine, not in a container.
-    if (fusionApp.projectId === "local") {
+    if (fusionApp.projectId === "local" || !wake) {
       return {
         status: fusionApp.status,
         ...(fusionApp.previewUrl ? { previewUrl: fusionApp.previewUrl } : {}),
@@ -99,11 +108,13 @@ export default defineAction({
     }
 
     const ensureStartedAt = Date.now();
-    const container = await ensureFusionContainer({
-      projectId: fusionApp.projectId,
-      branchName: fusionApp.branchName,
-      timeoutMs: 20_000,
-    }).catch((err: unknown) => ({
+    const container = await withOwnerBuilderAccess(designId, () =>
+      ensureFusionContainer({
+        projectId: fusionApp.projectId,
+        branchName: fusionApp.branchName,
+        timeoutMs: 20_000,
+      }),
+    ).catch((err: unknown) => ({
       // Reaching Builder failed (e.g. this caller has no Builder
       // credentials): a failed check, not a failed app.
       status: "error" as const,
@@ -203,6 +214,7 @@ export default defineAction({
     if (!previewUrl) {
       throw new Error("Container reported ready but returned no preview URL");
     }
+    if (fusionApp.status !== "ready") void trackAppRunning(designId);
 
     const existingScreenMetadata = isRecord(data.screenMetadata)
       ? (data.screenMetadata as Record<string, unknown>)
@@ -255,6 +267,14 @@ export default defineAction({
           );
         },
       });
+
+    if (fusionApp.pendingPrompt) {
+      const sendError = await sendPendingFirstPrompt(designId, {
+        ...fusionApp,
+        pendingPrompt: fusionApp.pendingPrompt,
+      });
+      if (sendError) return { status: "error" as const, message: sendError };
+    }
 
     const pendingEditCount = await countPendingEdits(design);
 

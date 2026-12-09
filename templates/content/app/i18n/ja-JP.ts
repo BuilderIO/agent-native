@@ -18,6 +18,23 @@ const database = {
   failedToTurnOnSubItems: "サブアイテムをオンにできませんでした",
   searchForAParent: "親アイテムを検索",
   removeParent: "親アイテムを外す",
+  dependencies: "依存関係",
+  dependenciesBlockedByColumnName: "ブロック元",
+  dependenciesBlockingColumnName: "ブロック先",
+  dependencyLoop:
+    "行をそれ自体や、直接または他の行を介してすでにブロックしている行でブロックすることはできません。",
+  dependencyRowNotEditable:
+    "これらの行のいずれかを編集できないため、その「ブロック元」は変更できません。",
+  dependencyChanged:
+    "保存中にこれらの行が変更されました。もう一度お試しください。",
+  failedToTurnOnDependencies: "依存関係をオンにできませんでした",
+  turnOffDependenciesQuestion: "依存関係をオフにしますか？",
+  turnOffDependenciesDescription:
+    "「ブロック元」と「ブロック先」の列と、その中のすべてのリンクが削除されます。この操作は元に戻せません。",
+  turnOff: "オフにする",
+  failedToTurnOffDependencies: "依存関係をオフにできませんでした",
+  searchForABlocker: "これらをブロックする行を検索",
+  clearBlockedBy: "「ブロック元」をクリア",
   fitToWidth: "幅に合わせる",
   githubLinkTitle: "GitHub フォルダーをリンク",
   githubNewCollectionTitle: "GitHub フォルダーから新しいコレクションを作成",
@@ -1604,6 +1621,12 @@ const comments = {
   suggestionRemoveText: "「{{text}}」を削除",
   suggestionAddParagraph: "段落「{{text}}」を追加",
   suggestionRemoveParagraph: "段落「{{text}}」を削除",
+  suggestionFormat: "「{{text}}」の書式を設定: {{formats}}",
+  suggestionRemoveFormat: "「{{text}}」の書式を解除: {{formats}}",
+  suggestionAddLineBreak: "「{{text}}」の後に改行を追加",
+  suggestionRemoveLineBreak: "「{{text}}」の後の改行を削除",
+  suggestionAddParagraphBreak: "「{{text}}」の後で段落を分割",
+  suggestionRemoveParagraphBreak: "「{{text}}」と次の段落を結合",
   suggestionDetails: "提案の詳細",
   proposalEditCount_other: "{{count}} 件の編集",
   acceptRemaining: "残りを承認",
@@ -1714,6 +1737,11 @@ const exactEnglish = {
     suggestionRejectFailed: "提案を却下できませんでした",
     proposalAcceptFailed: "これらの提案を承認できませんでした",
     proposalRejectFailed: "これらの提案を却下できませんでした",
+    suggestionUndoAcceptFailed: "この提案の承認を元に戻せませんでした",
+    suggestionUndoAcceptEdited:
+      "承認後にその文章が編集されたため、承認されたままです。文章はご自身で元に戻してください。",
+    suggestionUndoAcceptDecidedAgain:
+      "その後、再度開かれたか承認されたため、現在の状態のままです。",
     suggestionDecisionReverted:
       "保留中に戻りました。その後に入力した内容は保持されています。",
     proposalDecisionReverted:
@@ -2087,6 +2115,9 @@ const overrides = {
     labSubItems: "サブアイテム",
     labSubItemsDescription:
       "テーブルビューとリストビューでコレクションの行を親の行の下に入れ子にし、各行のページにサブアイテムを一覧表示します。",
+    labDependencies: "依存関係",
+    labDependenciesDescription:
+      "コレクションに「ブロック元」と「ブロック先」の列を追加し、各行がどの行を待っているかを示せるようにします。",
     labSlashAdvancedCode: "高度なコードブロック",
     labSlashAdvancedCodeDescription:
       "スラッシュメニューにコードとコードタブのブロックを追加します。",

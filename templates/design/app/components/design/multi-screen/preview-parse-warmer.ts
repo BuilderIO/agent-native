@@ -9,7 +9,6 @@ import type {
 // Building a static preview's srcdoc parses its whole screen, which stalls the
 // page on large screens; workers parse ahead of mount, nearest screens first.
 const MAX_PREVIEW_PARSE_WORKERS = 3;
-type ColorCountsResolve = (counts: Map<string, number> | null) => void;
 let workers: Worker[] | null | undefined;
 // One job per worker: a posted message cannot be withdrawn, so a fast pan
 // would bury the screens now in view behind ones that scrolled away.
@@ -20,11 +19,6 @@ const requestCounts = new Map<string, number>();
 let wantedPreviews: string[] = [];
 let queuedPreviews = new Set<string>();
 const inFlightPreviews = new Map<number, string>();
-const queuedColorCounts = new Map<
-  string,
-  { content: string; resolve: ColorCountsResolve }
->();
-const inFlightColorCounts = new Map<number, ColorCountsResolve>();
 const listeners = new Set<() => void>();
 
 function notify() {
@@ -53,10 +47,6 @@ function stopWorkers() {
   wantedPreviews = [];
   queuedPreviews = new Set();
   inFlightPreviews.clear();
-  queuedColorCounts.forEach(({ resolve }) => resolve(null));
-  queuedColorCounts.clear();
-  inFlightColorCounts.forEach((resolve) => resolve(null));
-  inFlightColorCounts.clear();
   notify();
 }
 
@@ -68,12 +58,7 @@ function nextJob(): PreviewParseRequest | null {
     inFlightPreviews.set(id, content);
     return { kind: "preview", id, content };
   }
-  const [fileId, job] = queuedColorCounts.entries().next().value ?? [];
-  if (!fileId || !job) return null;
-  queuedColorCounts.delete(fileId);
-  const id = nextRequestId++;
-  inFlightColorCounts.set(id, job.resolve);
-  return { kind: "colors", id, fileId, content: job.content };
+  return null;
 }
 
 function dispatch() {
@@ -88,21 +73,15 @@ function dispatch() {
 function receive(worker: Worker, event: MessageEvent<PreviewParseResponse>) {
   const response = event.data;
   idleWorkers.push(worker);
-  if (response.kind === "colors") {
-    const resolve = inFlightColorCounts.get(response.id);
-    inFlightColorCounts.delete(response.id);
-    resolve?.(new Map(response.counts));
-  } else {
-    const content = inFlightPreviews.get(response.id);
-    inFlightPreviews.delete(response.id);
-    if (content !== undefined) {
-      createSourceDocumentProvenance.prime(content, response.provenance);
-      runtimeSrcSpans.prime(content, response.runtimeSpans);
-      requestCounts.delete(content);
-    }
+  const content = inFlightPreviews.get(response.id);
+  inFlightPreviews.delete(response.id);
+  if (content !== undefined) {
+    createSourceDocumentProvenance.prime(content, response.provenance);
+    runtimeSrcSpans.prime(content, response.runtimeSpans);
+    requestCounts.delete(content);
   }
   dispatch();
-  if (response.kind === "preview") notify();
+  notify();
 }
 
 function previewParseWorkers(): Worker[] | null {
@@ -180,28 +159,6 @@ export function wantPreviewParses(contents: readonly string[]): void {
       !requestedPreviews.includes(content),
   );
   dispatch();
-}
-
-/**
- * Each content's document color counts, or null where no worker answered. A
- * newer request for the same screen answers a still-queued older one with null.
- */
-export function requestDocumentColorCounts(
-  files: readonly { id: string; content: string }[],
-): Promise<(Map<string, number> | null)[]> {
-  if (!previewParseWorkers()) return Promise.resolve(files.map(() => null));
-  const counted = Promise.all(
-    files.map(
-      (file) =>
-        new Promise<Map<string, number> | null>((resolve) => {
-          queuedColorCounts.get(file.id)?.resolve(null);
-          queuedColorCounts.delete(file.id);
-          queuedColorCounts.set(file.id, { content: file.content, resolve });
-        }),
-    ),
-  );
-  dispatch();
-  return counted;
 }
 
 export function isPreviewParseAwaited(content: string): boolean {

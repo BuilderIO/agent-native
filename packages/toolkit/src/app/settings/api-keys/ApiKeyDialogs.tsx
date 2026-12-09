@@ -45,13 +45,13 @@ import {
 } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useRef, useState } from "react";
-import { toast } from "sonner";
 
 import {
   SENTENCE_LINK_TOKEN,
   SentenceWithLink,
   SettingsPageLink,
 } from "../../integrations/index.js";
+import { toast } from "../../shared/toast.js";
 import { effectText } from "../model/RemoveProviderDialog.js";
 import { normalizeKeyName } from "../NewKeyMenu.js";
 import {

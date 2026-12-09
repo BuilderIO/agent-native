@@ -42,23 +42,15 @@ const appLayoutState = vi.hoisted(() => ({
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string, values?: { name?: string }) =>
     ({
-      "dispatch.nav.apps": "Apps",
-      "dispatch.pages.allApps": "All apps",
-      "dispatch.pages.openApp": "Open",
-      "dispatch.pages.chatFirstOpenApp": "Open {{name}}",
-      "dispatch.pages.chatFirstOpenInNewTab": "Open in new tab",
       "dispatch.pages.chatFirstDefaultDescriptionCalendar":
         "Localized Calendar description",
-      "extensions.optionsFor": "Options for {{name}}",
-      "dispatch.pages.searchApps": "Search apps",
-      "dispatch.pages.searchAppsPlaceholder": "Search apps",
-      "dispatch.pages.hostedApps": "Hosted apps",
-      "dispatch.pages.pinApp": "Pin {{name}}",
-      "dispatch.pages.unpinApp": "Unpin {{name}}",
-      "dispatch.pages.pinnedApps": "Pinned apps",
-      "dispatch.pages.workspaceApps": "Workspace apps",
-      "dispatch.pages.viewAllApps": "View all",
-      "dispatch.pages.newApp": "New app",
+      "mvpHome.appsHeading": "Apps",
+      "mvpHome.groupPinned": "Pinned",
+      "mvpHome.groupWorkspace": "Workspace",
+      "mvpHome.groupHosted": "Agent-Native",
+      "mvpHome.manageApps": "Manage apps",
+      "mvpHome.pinApp": "Pin {{name}}",
+      "mvpHome.unpinApp": "Unpin {{name}}",
     })[key]?.replace("{{name}}", values?.name ?? "") ?? key,
 }));
 
@@ -89,16 +81,29 @@ vi.mock("../lib/workspace-app-layout", async (importOriginal) => {
 });
 
 import { DispatchChatHomeApps } from "./chat-home-apps";
-import { TooltipProvider } from "./ui/tooltip";
 
 function renderChatHome(root: Root) {
   root.render(
     <MemoryRouter initialEntries={["/chat"]}>
-      <TooltipProvider>
-        <DispatchChatHomeApps />
-      </TooltipProvider>
+      <DispatchChatHomeApps />
     </MemoryRouter>,
   );
+}
+
+function groupByLabel(container: HTMLElement, label: string) {
+  return [...container.querySelectorAll<HTMLElement>("[role='group']")].find(
+    (node) =>
+      container.querySelector(`#${node.getAttribute("aria-labelledby")}`)
+        ?.textContent === label,
+  );
+}
+
+function groupNames(container: HTMLElement, label: string) {
+  return [
+    ...(groupByLabel(container, label)?.querySelectorAll(
+      ".dispatch-home-app__name",
+    ) ?? []),
+  ].map((node) => node.textContent);
 }
 
 describe("DispatchChatHomeApps", () => {
@@ -142,71 +147,49 @@ describe("DispatchChatHomeApps", () => {
     vi.unstubAllGlobals();
   });
 
-  it("renders the searchable Electron-style app directory and open actions", async () => {
+  // oracle-change: the home grid dropped search, New app and Open buttons; tiles open the app.
+  it("draws the Apps heading, group labels and one tile per app", async () => {
     await act(async () => {
       renderChatHome(root);
     });
 
-    const section = container.querySelector(
-      "section[aria-label='Workspace apps']",
-    );
-    const grid = section?.querySelector(".grid.grid-cols-1");
-    expect(grid?.className.split(" ")).toContain("sm:grid-cols-2");
-    expect(section?.querySelectorAll("article")).toHaveLength(1);
-    expect(section?.textContent).toContain("Plan");
     expect(
-      container.querySelector("section[aria-label='Pinned apps']")?.textContent,
-    ).toContain("Mail");
+      container.querySelector("#dispatch-home-apps-heading")?.textContent,
+    ).toBe("Apps");
+    expect(groupNames(container, "Pinned")).toEqual(["Mail"]);
+    expect(groupNames(container, "Workspace")).toEqual(["Plan"]);
     expect(container.textContent).toContain("Structured project plans");
     expect(
-      container.querySelector("button[aria-label='Options for Mail']"),
-    ).not.toBeNull();
-    expect(
-      container.querySelector("button[aria-label='Options for Plan']"),
-    ).not.toBeNull();
-    expect(container.querySelector("button[aria-label='Open Plan']")).not.toBe(
-      null,
-    );
-    expect(
-      container.querySelector<HTMLElement>(
-        "article [aria-hidden='true'][style*='--dispatch-app-icon-color-rgb']",
-      ),
-    ).not.toBeNull();
+      container.querySelectorAll(".dispatch-app-mark[data-size='lg']"),
+    ).toHaveLength(2);
+    expect(container.querySelector("input")).toBeNull();
+    expect(container.textContent).not.toContain("New app");
 
-    const allAppsLink =
-      container.querySelector<HTMLAnchorElement>("a[href='/apps']");
-    expect(allAppsLink?.textContent?.trim()).toBe("View all");
-    // View all sits in the header cluster, not below the list.
-    expect(allAppsLink?.closest("section[aria-label]")).not.toBeNull();
+    const pinnedGroup = groupByLabel(container, "Pinned");
+    const workspaceGroup = groupByLabel(container, "Workspace");
+    expect(
+      pinnedGroup?.querySelector("a[aria-label='Manage apps']"),
+    ).toBeNull();
+    expect(
+      workspaceGroup
+        ?.querySelector<HTMLAnchorElement>("a[aria-label='Manage apps']")
+        ?.getAttribute("href"),
+    ).toBe("/apps");
   });
 
-  it("filters app descriptions and opens the selected app", async () => {
+  it("opens the app when its tile is chosen", async () => {
     await act(async () => {
       renderChatHome(root);
     });
 
-    const search = container.querySelector<HTMLInputElement>(
-      "input[placeholder='Search apps']",
-    );
-    expect(search).not.toBeNull();
-    await act(async () => {
-      Object.getOwnPropertyDescriptor(
-        HTMLInputElement.prototype,
-        "value",
-      )?.set?.call(search, "inbox");
-      search!.dispatchEvent(new Event("input", { bubbles: true }));
-    });
-
-    expect(container.querySelectorAll("article")).toHaveLength(1);
-    expect(container.textContent).toContain("Mail");
-    expect(container.textContent).not.toContain("Plan");
-    await act(async () => {
-      container
-        .querySelector<HTMLButtonElement>("button[aria-label='Open Mail']")
-        ?.click();
-    });
+    const tile = [
+      ...container.querySelectorAll<HTMLButtonElement>(
+        ".dispatch-home-app__open",
+      ),
+    ].find((button) => button.textContent.includes("Mail"));
+    await act(async () => tile?.click());
     expect(launcherState.value.openApp).toHaveBeenCalledWith(
-      expect.objectContaining({ id: "mail" }),
+      expect.objectContaining({ id: "mail", name: "Mail" }),
     );
   });
 
@@ -230,7 +213,7 @@ describe("DispatchChatHomeApps", () => {
     expect(container.textContent).not.toContain("Default English text");
   });
 
-  it("tiers pinned, workspace and hosted apps with a pin button on each row", async () => {
+  it("groups pinned, workspace and hosted apps with a pin on each tile", async () => {
     launcherState.value.workspaceApps = [
       { id: "zeta", name: "Zeta", path: "/zeta" },
       { id: "mail", name: "Mail", source: "builtin", url: "https://m.test" },
@@ -242,19 +225,9 @@ describe("DispatchChatHomeApps", () => {
 
     await act(async () => renderChatHome(root));
 
-    const names = (label: string) =>
-      [
-        ...container.querySelectorAll(
-          `section[aria-label='${label}'] article .font-semibold`,
-        ),
-      ].map((node) => node.textContent);
-    expect(names("Pinned apps")).toEqual(["Plan", "Mail"]);
-    expect(names("Workspace apps")).toEqual(["Alpha", "Zeta"]);
-    expect(names("Hosted apps")).toEqual(["Clips"]);
-    expect(
-      container.querySelector("section[aria-label='Hosted apps'] a")
-        ?.textContent,
-    ).toBe("dispatch.pages.manageHostedApps");
+    expect(groupNames(container, "Pinned")).toEqual(["Plan", "Mail"]);
+    expect(groupNames(container, "Workspace")).toEqual(["Alpha", "Zeta"]);
+    expect(groupNames(container, "Agent-Native")).toEqual(["Clips"]);
 
     const unpinMail = container.querySelector<HTMLButtonElement>(
       "button[aria-label='Unpin Mail']",
@@ -269,40 +242,20 @@ describe("DispatchChatHomeApps", () => {
     expect(launcherState.value.openApp).not.toHaveBeenCalled();
   });
 
-  it("opens hosted apps in place with no external-link arrow on the Open button", async () => {
+  it("says why a group is empty", async () => {
     launcherState.value.workspaceApps = [
       { id: "mail", name: "Mail", source: "builtin", url: "https://m.test" },
     ] as typeof launcherState.value.workspaceApps;
-    appLayoutState.value = { pinnedIds: [], orderedIds: [] };
+    appLayoutState.value = { pinnedIds: ["mail"], orderedIds: [] };
 
     await act(async () => renderChatHome(root));
 
-    const open = container.querySelector<HTMLButtonElement>(
-      "button[aria-label='Open Mail']",
+    expect(groupByLabel(container, "Workspace")?.textContent).toContain(
+      "mvpHome.emptyNoApps",
     );
-    expect(open).not.toBeNull();
-    expect(open?.querySelector("svg")).toBeNull();
-    await act(async () => open?.click());
-    expect(launcherState.value.openApp).toHaveBeenCalledWith(
-      expect.objectContaining({ id: "mail" }),
+    expect(groupByLabel(container, "Agent-Native")?.textContent).toContain(
+      "mvpHome.emptyAllPinned",
     );
-  });
-
-  it("says the workspace has no apps under Apps when only hosted apps exist", async () => {
-    launcherState.value.workspaceApps = [
-      { id: "mail", name: "Mail", source: "builtin", url: "https://m.test" },
-    ] as typeof launcherState.value.workspaceApps;
-    appLayoutState.value = { pinnedIds: [], orderedIds: [] };
-
-    await act(async () => renderChatHome(root));
-
-    expect(
-      container.querySelector("section[aria-label='Workspace apps']")
-        ?.textContent,
-    ).toContain("dispatch.pages.chatFirstNoWorkspaceApps");
-    expect(
-      container.querySelectorAll("section[aria-label='Hosted apps'] article"),
-    ).toHaveLength(1);
   });
 
   it("does not claim there are no apps while workspace apps load", async () => {
@@ -311,23 +264,8 @@ describe("DispatchChatHomeApps", () => {
 
     await act(async () => renderChatHome(root));
 
-    expect(container.textContent).not.toContain(
-      "dispatch.pages.chatFirstNoWorkspaceApps",
-    );
-  });
-
-  it("keeps the Apps header and New app trigger with no apps at all", async () => {
-    launcherState.value.workspaceApps = [];
-
-    await act(async () => renderChatHome(root));
-
-    const apps = container.querySelector(
-      "section[aria-label='Workspace apps']",
-    );
-    expect(apps?.textContent).toContain("New");
-    expect(apps?.textContent).toContain(
-      "dispatch.pages.chatFirstNoWorkspaceApps",
-    );
+    expect(container.textContent).not.toContain("mvpHome.emptyNoApps");
+    expect(container.querySelector(".dispatch-home-apps__grid")).not.toBeNull();
   });
 
   it.each([

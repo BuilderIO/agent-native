@@ -10,12 +10,15 @@ import {
   actionArgumentsHash,
   UnsupportedActionArgumentError,
 } from "./action-arguments-identity.js";
+import { LAZY_ACTION_ENTRY, LazyActionNotLoadedError } from "./action-frame.js";
 import {
   actionCallIntent,
   ActionInputValidationError,
   defineAction,
+  defineActionErrors,
   fail,
   failedCallEmitsChange,
+  isAuthoredActionError,
   telemetryInvalidPaths,
   ActionContractError,
   ActionOutputContractError,
@@ -37,9 +40,12 @@ import {
   isActionExposedToExternalAgents,
   isActionHiddenFromEveryAgentSurface,
   isMcpToolServed,
+  preparedCallApprovalLabel,
   preparedCallArguments,
+  preparedCallIsFor,
   recordInvalidActionCall,
   runPreparedActionCall,
+  semanticInputSchema,
   validateActionArgs,
 } from "./action.js";
 import * as publicAction from "./action.js";
@@ -70,6 +76,8 @@ import {
 import { loadActionsFromStaticRegistry } from "./server/action-discovery.js";
 import { createUrlTools } from "./server/agent-chat/context-tools.js";
 import { filesystemActionEntry } from "./server/filesystem-action-entry.js";
+import { deployedAction } from "./server/lazy-actions.harness.js";
+import { ensureActionEntryLoaded } from "./server/lazy-actions.js";
 
 /** Runs `entry` as a dispatcher does: what it observed, and what it threw. */
 async function dispatch(
@@ -3476,7 +3484,10 @@ describe("defineAction — authorize", () => {
       const effects: string[] = [];
       const run = async (_args: unknown, ctx?: ActionRunContext) => {
         effects.push("sent");
-        return question.run({ question: "Which range?", options: "[]" }, ctx);
+        return question.run(
+          { question: "Which range?", options: "[]", allowFreeText: "false" },
+          ctx,
+        );
       };
       const parent =
         kind === "defined"
@@ -3485,7 +3496,9 @@ describe("defineAction — authorize", () => {
       const outcome = { refused: false };
       await expect(
         runActionWithExecutionOutcome(parent, {}, { caller: "tool" }, outcome),
-      ).rejects.toThrow("non-empty JSON array");
+      ).rejects.toThrow(
+        "An empty options array asks for a written answer. Enable free text and disable multiple selection.",
+      );
       expect(effects).toEqual(["sent"]);
       expect(outcome.refused).toBe(false);
     },
@@ -4244,6 +4257,26 @@ describe("invocationEffect — writes the framework observed", () => {
     expect((await failedEffect(parent)).effect).toBe("unknown");
   });
 
+  it("preserves authorship when a nested no-write error loses its no-write claim", async () => {
+    const errors = defineActionErrors("name_taken");
+    const rejected = write(async () =>
+      errors.noWrite("That name is taken.", "name_taken"),
+    );
+    const sibling = write(async () => {
+      noteExternalWrite("test");
+      return "saved";
+    });
+    const parent = write(async (_args, ctx) => {
+      await sibling.run({}, ctx);
+      return rejected.run({}, ctx);
+    });
+
+    const { error } = await dispatch(parent, {}, tool);
+    expect(error).toBeInstanceOf(ActionContractError);
+    expect(error).not.toBeInstanceOf(NoWriteError);
+    expect(isAuthoredActionError(error)).toBe(true);
+  });
+
   it("lets retrySafe make a write that was seen safe to run again", async () => {
     const saved = write(
       async () => {
@@ -4750,5 +4783,62 @@ describe("defineAction — action_kind", () => {
     });
     expect(events[0]).toMatchObject({ output_id: "clip-1" });
     expect(events[1]).not.toHaveProperty("output_id");
+  });
+});
+
+describe("preparedCallIsFor", () => {
+  const define = (description: string) =>
+    defineAction({
+      description,
+      schema: z.object({ id: z.string() }),
+      run: async () => "ok",
+    });
+
+  it("matches a lazy entry by the action it loaded", async () => {
+    const save = define("Save");
+    const remove = define("Remove");
+    const prepared = await actionCallIntent(save, { id: "a" });
+    if (!prepared.valid) throw new Error("expected a valid call");
+
+    expect(
+      preparedCallIsFor(prepared, { [LAZY_ACTION_ENTRY]: { entry: save } }),
+    ).toBe(true);
+    expect(
+      preparedCallIsFor(prepared, { [LAZY_ACTION_ENTRY]: { entry: remove } }),
+    ).toBe(false);
+  });
+});
+
+describe("schema and label readers on an action a deploy build has not loaded", () => {
+  const module = {
+    default: defineAction({
+      description: "Save a note",
+      schema: z.object({ title: z.string() }),
+      approvalLabel: (args: { title: string }) => `Save ${args.title}?`,
+      run: async () => ({ ok: true }),
+    }),
+  };
+
+  it("throw instead of falling back", async () => {
+    const loaded = deployedAction("save-note", module);
+    await ensureActionEntryLoaded(loaded);
+    const prepared = await actionCallIntent(loaded, { title: "Plan" });
+    if (!prepared.valid) throw prepared.error;
+    const unloaded = deployedAction("save-note", module);
+
+    expect(() => semanticInputSchema(unloaded.schema)).toThrow(
+      LazyActionNotLoadedError,
+    );
+    expect(() =>
+      preparedCallApprovalLabel(unloaded, prepared, { caller: "tool" }),
+    ).toThrow(LazyActionNotLoadedError);
+
+    await ensureActionEntryLoaded(unloaded);
+    expect(semanticInputSchema(unloaded.schema)).toMatchObject({
+      type: "object",
+    });
+    expect(
+      preparedCallApprovalLabel(unloaded, prepared, { caller: "tool" }),
+    ).toBe("Save Plan?");
   });
 });

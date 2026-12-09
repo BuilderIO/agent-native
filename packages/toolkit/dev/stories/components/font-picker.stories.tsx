@@ -61,12 +61,25 @@ function Live(props: FontPickerProps) {
         documentFonts={["Playfair Display", "Inter"]}
         onUpload={() => setUploads((count) => count + 1)}
       />
-      <code className="text-xs text-fg-muted">
-        font-family: {value}; uploads {uploads}×
-      </code>
+      <code className="text-xs text-fg-muted">font-family: {value}</code>
+      {uploads > 0 && (
+        <output className="text-xs text-fg-muted">Uploads: {uploads}</output>
+      )}
     </div>
   );
 }
+
+const settled = (canvasElement: HTMLElement) =>
+  waitFor(
+    async () => {
+      const doc = canvasElement.ownerDocument;
+      await expect(
+        doc.querySelector('[data-font-preview="pending"]'),
+      ).toBeNull();
+      await expect(doc.getAnimations()).toHaveLength(0);
+    },
+    { timeout: 8000 },
+  );
 
 /** The picker with the props from the controls. */
 export const Playground: Story = {
@@ -75,17 +88,24 @@ export const Playground: Story = {
 
 /** Open on Fonts: search, the sources menu, Add font, and the list. */
 export const Open: Story = {
+  parameters: {
+    docs: { story: { inline: false, autoplay: true, height: "640px" } },
+  },
   render: (args) => <Live {...args} />,
   play: async ({ canvas, canvasElement, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Font" }));
     const page = within(canvasElement.ownerDocument.body);
     const search = await page.findByRole("combobox", { name: "Search" });
     await waitFor(() => expect(search).toHaveFocus());
+    await settled(canvasElement);
   },
 };
 
 /** A token value opens on Tokens with its token checked. */
 export const Tokens: Story = {
+  parameters: {
+    docs: { story: { inline: false, autoplay: true, height: "640px" } },
+  },
   args: { value: "var(--font-heading)" },
   render: (args) => <Live {...args} />,
   play: async ({ canvas, canvasElement, userEvent }) => {
@@ -93,6 +113,7 @@ export const Tokens: Story = {
     const page = within(canvasElement.ownerDocument.body);
     const selected = await page.findByRole("option", { selected: true });
     await expect(selected).toHaveTextContent("Heading");
+    await settled(canvasElement);
   },
 };
 
@@ -100,12 +121,15 @@ export const Tokens: Story = {
 export const TokenStates: Story = {
   render: (args) => (
     <div className="flex w-60 flex-col gap-2">
+      <span className="text-xs text-fg-muted">Loading tokens</span>
       <FontPicker
         {...args}
         aria-label="Loading"
         tokens={{ status: "loading" }}
       />
+      <span className="mt-2 text-xs text-fg-muted">Token request failed</span>
       <FontPicker {...args} aria-label="Error" tokens={{ status: "error" }} />
+      <span className="mt-2 text-xs text-fg-muted">No tokens defined</span>
       <FontPicker
         {...args}
         aria-label="Empty"

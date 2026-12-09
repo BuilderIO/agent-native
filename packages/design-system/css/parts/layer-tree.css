@@ -2,7 +2,7 @@
   .layer-tree {
     min-inline-size: 0;
     color: var(--fg-default);
-    background: var(--surface-raised);
+    background: var(--layer-tree-surface, var(--surface-raised));
   }
   .layer-tree[data-windowed] {
     position: relative;
@@ -22,6 +22,7 @@
   }
   .layer-tree-row {
     position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
     min-inline-size: 0;
@@ -39,14 +40,37 @@
     user-select: none;
     outline-offset: calc(-1 * var(--focus-ring-width));
   }
-  .layer-tree-row[data-in-selection] {
-    background: var(--brand-a2);
-  }
-  .layer-tree-row:hover {
+  /* Inset the paint only. Virtual rows and drop zones keep their full bounds. */
+  .layer-tree-row:is(:hover, [aria-selected="true"])::before {
+    content: "";
+    position: absolute;
+    inset: 1px var(--space-1);
+    z-index: -1;
+    pointer-events: none;
+    border-radius: var(--radius-3);
     background: var(--fill-hover);
   }
-  .layer-tree-row[aria-selected="true"] {
+  .layer-tree-row[data-in-selection]:not([aria-selected="true"]) {
+    background: var(--brand-a2);
+  }
+  .layer-tree-row[aria-selected="true"]::before {
     background: var(--brand-a4);
+  }
+  .layer-tree-row[data-joined-start]::before {
+    inset-block-start: 0;
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+  }
+  .layer-tree-row[data-joined-end]::before {
+    inset-block-end: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .layer-tree-row[aria-selected="true"]:hover::before {
+    background: var(--brand-a5);
+  }
+  .layer-tree-row[aria-selected="true"] .layer-tree-icon {
+    color: var(--fg-brand);
   }
   .layer-tree-row:focus-visible {
     outline: var(--focus-ring-width) solid var(--line-focus);
@@ -78,6 +102,7 @@
     color: var(--fg-muted);
   }
   .layer-tree-disclosure button {
+    position: relative;
     display: grid;
     place-items: center;
     width: 100%;
@@ -87,6 +112,26 @@
     padding: 0;
     color: inherit;
     cursor: pointer;
+    outline: none;
+  }
+  .layer-tree-disclosure button::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline: min(0px, calc((100% - var(--control-height-3)) / 2));
+  }
+  .layer-tree-disclosure button:focus-visible {
+    outline: var(--focus-ring-width) solid var(--line-focus);
+    border-radius: var(--radius-1);
+  }
+  .layer-tree-disclosure button:is(:hover, :active, :focus) {
+    background: transparent;
+    box-shadow: none;
+  }
+  @media (hover: hover) {
+    .layer-tree-disclosure button:hover {
+      color: var(--fg-default);
+    }
   }
   .layer-tree-disclosure svg {
     width: var(--control-icon-size-2);
@@ -118,7 +163,26 @@
     text-decoration: line-through;
   }
   .layer-tree-row[aria-selected="true"] .layer-tree-label {
+    font-weight: var(--font-weight-strong);
     color: var(--fg-default);
+  }
+  .layer-tree-value {
+    flex: none;
+    inline-size: calc(var(--size-6) * 2.5);
+    min-inline-size: 0;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--fg-muted);
+    font: inherit;
+    text-align: end;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: text;
+  }
+  .layer-tree-value:focus-visible {
+    outline: var(--focus-ring-width) solid var(--line-focus);
   }
   .layer-tree-actions {
     display: flex;
@@ -128,7 +192,7 @@
   @media (hover: hover) {
     .layer-tree-row:not(:hover, :focus-within)
       .layer-tree-actions
-      > :not([data-persistent]) {
+      > :not([data-persistent], :has([data-persistent])) {
       display: none;
     }
   }
@@ -140,6 +204,9 @@
     text-align: var(--_inline-start-align, left);
   }
   @media (forced-colors: active) {
+    .layer-tree-row::before {
+      display: none;
+    }
     .layer-tree-row[aria-selected="true"] {
       forced-color-adjust: none;
       background: Highlight;

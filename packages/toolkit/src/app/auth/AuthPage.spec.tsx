@@ -338,6 +338,57 @@ describe("AuthPage", () => {
     expect(html).toContain('id="use-password-link"');
   });
 
+  it("renders every selector the live QA harness drives to sign in", async () => {
+    const { QA_SIGN_IN_PATH, QA_SIGN_IN_SELECTORS } =
+      await import("../../../../../e2e/labs/qa-sign-in-selectors.ts");
+    const props = propsFromHtml(getOnboardingHtml({ authMode: "magic-link" }));
+    const html = renderToString(<AuthPage {...props} />);
+
+    expect(QA_SIGN_IN_PATH).toBe("/sign-in");
+    for (const selector of Object.values(QA_SIGN_IN_SELECTORS)) {
+      expect(selector).toMatch(/^#[\w-]+$/);
+      expect(html).toContain(`id="${selector.slice(1)}"`);
+    }
+    expect(html).toMatch(
+      new RegExp(`<input[^>]*id="${QA_SIGN_IN_SELECTORS.email.slice(1)}"`),
+    );
+    expect(html).toMatch(
+      new RegExp(`<button[^>]*id="${QA_SIGN_IN_SELECTORS.submit.slice(1)}"`),
+    );
+  });
+
+  it("renders every sign-in form and tab disabled until the page hydrates", () => {
+    for (const authMode of ["magic-link", "password"] as const) {
+      const props = propsFromHtml(getOnboardingHtml({ authMode }));
+      const html = renderToString(<AuthPage {...props} />);
+      const disabledFieldset = '<fieldset[^>]*\\sdisabled=""[^>]*>';
+      const forms = [
+        ...html.matchAll(
+          new RegExp(
+            `(${disabledFieldset})?<form\\b[^>]*>(${disabledFieldset})?`,
+            "g",
+          ),
+        ),
+      ];
+
+      expect(forms.length).toBeGreaterThan(0);
+      for (const [, before, inside] of forms) {
+        expect(before || inside).toBeTruthy();
+      }
+    }
+
+    const html = renderToString(
+      <AuthPage
+        {...propsFromHtml(getOnboardingHtml({ authMode: "password" }))}
+      />,
+    );
+    for (const id of ["auth-signup-tab", "auth-login-tab"]) {
+      expect(html).toMatch(
+        new RegExp(`<button[^>]*id="${id}"[^>]*\\sdisabled=""`),
+      );
+    }
+  });
+
   it("keeps the magic-link entry subtitle honest about the controls it renders", () => {
     const props = propsFromHtml(getOnboardingHtml({ authMode: "magic-link" }));
     const html = renderToString(<AuthPage {...props} />);

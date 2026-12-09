@@ -41,6 +41,7 @@ import { readDeployCredentialEnv } from "../server/credential-provider.js";
 import { getH3App } from "../server/framework-request-handler.js";
 import { publicFrameworkPath } from "../server/framework-route-prefix.js";
 import { readBody } from "../server/h3-helpers.js";
+import { loadAllLazyActions } from "../server/lazy-actions.js";
 import { hasSameOriginBrowserEvidence } from "../server/request-origin.js";
 import type { AgentProfileMetadata } from "../shared/agent-profile.js";
 import { generateAgentCard } from "./agent-card.js";
@@ -839,6 +840,7 @@ export function mountA2A(
   getH3App(nitroApp).use(
     `${routePrefix}/a2a/approvals`,
     defineEventHandler(async (event) => {
+      await loadAllLazyActions();
       const approvalId = (event.path || "")
         .split("?")[0]
         .replace(/^\//, "")
@@ -1021,6 +1023,7 @@ export function mountA2A(
   getH3App(nitroApp).use(
     `${routePrefix}/a2a/_process-task`,
     defineEventHandler(async (event) => {
+      await loadAllLazyActions();
       if (getMethod(event) !== "POST") {
         setResponseStatus(event, 405);
         return { error: "Method not allowed" };
@@ -1070,6 +1073,7 @@ export function mountA2A(
   getH3App(nitroApp).use(
     `${routePrefix}/a2a`,
     defineEventHandler(async (event) => {
+      await loadAllLazyActions();
       if (getMethod(event) !== "POST") {
         setResponseStatus(event, 405);
         return { error: "Method not allowed" };

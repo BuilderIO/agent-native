@@ -3,6 +3,9 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "只有管理員可以邀請其他人。請向管理員尋求邀請協助，或請管理員也將你設為管理員。",
+  "settingsOrg.onlyAdminsCanInvite": "僅管理員可以邀請成員",
+  "settingsOrg.invitationPolicyInvalid":
+    "已儲存的邀請設定無效，因此只有管理員可以邀請。請選擇一個設定來修復。",
   "settingsApiKeys.approvedOrigins": "已核准的來源",
   "settingsApiKeys.originsHint":
     "每行填寫一個確切的 HTTPS 來源。留空會封鎖轉送。允許本機 HTTP。",
@@ -254,6 +257,7 @@ const messages: ToolkitAgentChatTranslation = {
     "使用 Builder.io（免費）或設定自己的相容 S3 物件儲存空間。",
   "onboarding.fileStorage.reconnectBuilder": "使用 Builder.io",
   "onboarding.fileStorage.custom": "使用自訂金鑰",
+  "onboarding.fileStorage.setUp": "設定儲存空間",
   "onboarding.fileStorage.customDescription":
     "設定具有穩定公開 URL 的相容 S3 儲存桶。",
   "onboarding.capability.voiceInput.label": "語音輸入",
@@ -297,6 +301,10 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "代理",
   "common.you": "你",
   "agentPanel.mode": "模式",
+  "agentPanel.hostChatFailed": "無法傳送到聊天。請再試一次。",
+  "agentPanel.hostChatDraft": "此聊天無法保留草稿。請在聊天中輸入你的請求。",
+  "agentPanel.hostChatAttachments": "此聊天無法接收這些附件。",
+  "agentPanel.hostChatTextOnly": "僅傳送了文字。此聊天無法接收附件。",
   "agentPanel.uiMode": "介面",
   "agentPanel.keyScope": "金鑰範圍",
   "agentPanel.personalKeyScope": "個人",
@@ -595,6 +603,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "已連線的代理",
   "mentions.sections.files": "檔案",
   "mentions.sections.other": "其他",
+  "mentions.keyHintClose": "esc 關閉",
+  "mentions.keyHintMove": "↑↓ 移動",
+  "mentions.keyHintPick": "↵ 標記",
   "mentions.skills": "技能",
   "mentions.typeToSearch": "輸入以搜尋...",
   "pastedText.characters": "{{formattedCount}} 個字元",
@@ -1242,6 +1253,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "正在建立分支...",
   "recovery.newChatHint":
     "如果重試後仍出現相同錯誤，請開始新的聊天工作階段，並從已完成的變更繼續。",
+  "recovery.peerEndpointBlocked": "與其他代理的連線遭到封鎖",
+  "recovery.peerEndpointBlockedHint":
+    "網路原則封鎖了為其他代理設定的位址。工作區管理員可以檢查此連線。",
+  "recovery.timeoutHistory": "逾時記錄",
   "recovery.backgroundTimeout":
     "上一次代理背景執行在完成前達到時間限制。部分工作已保留；請繼續或重試以從這裡接續。",
   "recovery.noProgress":
@@ -3307,6 +3322,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "顯示前面的 {{count}} 行",
   "toolCells.showMoreLines": "再顯示 {{count}} 行",
   "toolCells.partial": "部分",
+  "toolCells.callPeer": "呼叫 {{agent}}",
+  "toolCells.notRun": "未執行",
   "toolCells.timedOut": "已逾時",
   "toolCells.exitCode": "結束代碼 {{code}}",
   "toolCells.copyOutput": "複製輸出",

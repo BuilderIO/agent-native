@@ -20,6 +20,10 @@ import {
   DialogHeader,
   DialogBackdrop,
   DialogPortal,
+  DialogSplit,
+  DialogSplitContent,
+  DialogSplitHeading,
+  DialogSplitNav,
   DialogTitle,
   DialogTrigger,
 } from "./dialog.js";
@@ -390,5 +394,30 @@ describe("focus", () => {
         screen.getByRole("button", { name: "Landing" }),
       ),
     );
+  });
+});
+
+describe("DialogSplit", () => {
+  it("places a nav column and a scrolling pane in the popup", () => {
+    render(
+      <Dialog open>
+        <DialogPopup>
+          <DialogHeader>
+            <DialogTitle>Shortcuts</DialogTitle>
+          </DialogHeader>
+          <DialogSplit>
+            <DialogSplitNav>nav</DialogSplitNav>
+            <DialogSplitContent>
+              <DialogSplitHeading>Tools</DialogSplitHeading>
+            </DialogSplitContent>
+          </DialogSplit>
+        </DialogPopup>
+      </Dialog>,
+    );
+    const split = document.querySelector(".dialog-split");
+    expect(split?.parentElement?.classList.contains("dialog-popup")).toBe(true);
+    expect(split?.querySelector(".dialog-split-nav")).not.toBeNull();
+    expect(split?.querySelector(".dialog-split-content")).not.toBeNull();
+    expect(screen.getByText("Tools").tagName).toBe("H3");
   });
 });

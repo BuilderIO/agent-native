@@ -613,10 +613,12 @@ const enUS = {
     },
   },
   templatesPage: {
+    previewBadge: "Preview",
     title: "Open-source agentic apps you own",
     eyebrow: "Start from a working app and let the agent evolve it.",
     body: "You can customize everything.",
     firstPartyTitle: "Built by Agent-Native",
+    viewLegacyApps: "View legacy apps",
     community:
       "Want a blank app instead? Start from scratch with the framework guide.",
     createYourOwn: "Start from scratch",
@@ -2234,28 +2236,12 @@ const enUS = {
     runFromSource: "Build your own",
     runFromSourceBody:
       "Create an Agent-Native app from the command line and run it locally on macOS, Windows, or Linux.",
+    comingSoon: "Coming soon",
     platforms: {
       mac: {
         primary: "Download for Apple Silicon",
-        alternative: "Intel Mac",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Download for Windows",
-        alternative: "ARM64",
-        gridPrimary: "x64 installer",
-        gridAlternative: "Arm64 installer",
-        note: "Windows 10 or later.",
-      },
-      linux: {
-        primary: "Download Linux archive",
-        appImage: "Download AppImage",
-        deb: "Download .deb",
-        gridPrimary: "x86_64",
-        gridAppImage: "Universal",
-        gridDeb: "Debian / Ubuntu",
-        note: "The archive works without FUSE. AppImage may require FUSE 2 on some distributions.",
       },
     },
   },

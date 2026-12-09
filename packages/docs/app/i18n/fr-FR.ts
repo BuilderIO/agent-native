@@ -620,11 +620,13 @@ const frFR = {
     },
   },
   templatesPage: {
+    previewBadge: "Aperçu",
     title: "Applications open source natives pour agents que vous possédez",
     eyebrow:
       "Partez d'une app fonctionnelle et laissez l'agent la faire évoluer.",
     body: "Vous pouvez tout personnaliser.",
     firstPartyTitle: "Créées par Agent-Native",
+    viewLegacyApps: "Voir les anciennes apps",
     community:
       "Vous préférez une app vide ? Commencez de zéro avec le guide du framework.",
     createYourOwn: "Commencer de zéro",
@@ -2280,28 +2282,12 @@ const frFR = {
     runFromSource: "Créez le vôtre",
     runFromSourceBody:
       "Créez une application Agent-Native depuis la ligne de commande et lancez-la localement sur macOS, Windows ou Linux.",
+    comingSoon: "Bientôt disponible",
     platforms: {
       mac: {
         primary: "Télécharger pour Apple Silicon",
-        alternative: "Mac Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Télécharger pour Windows",
-        alternative: "ARM64",
-        gridPrimary: "Installateur x64",
-        gridAlternative: "Installateur Arm64",
-        note: "Windows 10 ou version ultérieure.",
-      },
-      linux: {
-        primary: "Télécharger l'archive Linux",
-        appImage: "Télécharger l'AppImage",
-        deb: "Télécharger le .deb",
-        gridPrimary: "x86_64",
-        gridAppImage: "Universel",
-        gridDeb: "Debian / Ubuntu",
-        note: "L'archive fonctionne sans FUSE. AppImage peut nécessiter FUSE 2 sur certaines distributions.",
       },
     },
   },

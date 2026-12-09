@@ -611,10 +611,12 @@ const hiIN = {
     },
   },
   templatesPage: {
+    previewBadge: "पूर्वावलोकन",
     title: "ओपन-सोर्स, एजेंट-नेटिव ऐप्स आपके स्वामित्व में हैं",
     eyebrow: "एक working app से शुरू करें और agent को इसे evolve करने दें।",
     body: "आप हर चीज़ customize कर सकते हैं।",
     firstPartyTitle: "Agent-Native द्वारा बनाए गए",
+    viewLegacyApps: "पुराने ऐप देखें",
     community: "Blank app चाहिए? Framework guide से scratch से शुरू करें।",
     createYourOwn: "Scratch से शुरू करें",
     communityTitle: "कम्युनिटी ऐप्स",
@@ -2224,28 +2226,12 @@ const hiIN = {
     runFromSource: "अपना खुद का बनाएं",
     runFromSourceBody:
       "command line से एक Agent-Native ऐप बनाएं और इसे macOS, Windows या Linux पर स्थानीय रूप से चलाएं।",
+    comingSoon: "जल्द आ रहा है",
     platforms: {
       mac: {
         primary: "Apple Silicon के लिए डाउनलोड करें",
-        alternative: "Intel Mac संस्करण",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Windows के लिए डाउनलोड करें",
-        alternative: "ARM64",
-        gridPrimary: "x64 इंस्टॉलर",
-        gridAlternative: "Arm64 इंस्टॉलर",
-        note: "Windows 10 या उसके बाद।",
-      },
-      linux: {
-        primary: "Linux archive डाउनलोड करें",
-        appImage: "AppImage डाउनलोड करें",
-        deb: ".deb डाउनलोड करें",
-        gridPrimary: "x86_64",
-        gridAppImage: "Universal",
-        gridDeb: "Debian / Ubuntu",
-        note: "Archive FUSE के बिना काम करता है। कुछ distributions पर AppImage को FUSE 2 चाहिए हो सकता है।",
       },
     },
   },

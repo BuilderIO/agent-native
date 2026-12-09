@@ -3,6 +3,9 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "관리자만 다른 사람을 초대할 수 있습니다. 관리자에게 초대를 도와달라고 요청하거나 나도 관리자로 지정해 달라고 요청하세요.",
+  "settingsOrg.onlyAdminsCanInvite": "관리자만 멤버를 초대할 수 있음",
+  "settingsOrg.invitationPolicyInvalid":
+    "저장된 초대 설정이 올바르지 않아 관리자만 초대할 수 있습니다. 설정을 선택해 복구하세요.",
   "settingsApiKeys.approvedOrigins": "승인된 출처",
   "settingsApiKeys.originsHint":
     "한 줄에 정확한 HTTPS 출처 하나씩 입력하세요. 비워 두면 전달이 차단됩니다. 로컬 HTTP는 허용됩니다.",
@@ -265,6 +268,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Builder.io(무료)를 사용하거나 자체 S3 호환 객체 스토리지를 구성하세요.",
   "onboarding.fileStorage.reconnectBuilder": "Builder.io 사용",
   "onboarding.fileStorage.custom": "사용자 지정 키 사용",
+  "onboarding.fileStorage.setUp": "스토리지 설정",
   "onboarding.fileStorage.customDescription":
     "안정적인 공개 URL을 사용하는 S3 호환 버킷을 구성하세요.",
   "onboarding.capability.voiceInput.label": "음성 입력",
@@ -309,6 +313,13 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "에이전트",
   "common.you": "사용자",
   "agentPanel.mode": "모드",
+  "agentPanel.hostChatFailed": "채팅으로 보내지 못했습니다. 다시 시도하세요.",
+  "agentPanel.hostChatDraft":
+    "이 채팅은 초안을 보관할 수 없습니다. 채팅에 요청을 입력하세요.",
+  "agentPanel.hostChatAttachments":
+    "이 채팅은 이 첨부 파일을 받을 수 없습니다.",
+  "agentPanel.hostChatTextOnly":
+    "텍스트만 보냈습니다. 이 채팅은 첨부 파일을 받을 수 없습니다.",
   "agentPanel.uiMode": "UI",
   "agentPanel.keyScope": "키 범위",
   "agentPanel.personalKeyScope": "개인",
@@ -626,6 +637,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "연결된 에이전트",
   "mentions.sections.files": "파일",
   "mentions.sections.other": "기타",
+  "mentions.keyHintClose": "esc 닫기",
+  "mentions.keyHintMove": "↑↓ 이동",
+  "mentions.keyHintPick": "↵ 태그",
   "mentions.skills": "스킬",
   "mentions.typeToSearch": "입력하여 검색...",
   "pastedText.characters": "{{formattedCount}}자",
@@ -1317,6 +1331,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "분기 중...",
   "recovery.newChatHint":
     "다시 시도해도 같은 오류가 발생하면 새 채팅 세션을 시작하고 이미 변경된 내용부터 계속하세요.",
+  "recovery.peerEndpointBlocked": "다른 에이전트에 대한 연결이 차단됨",
+  "recovery.peerEndpointBlockedHint":
+    "네트워크 정책에 따라 다른 에이전트에 설정된 주소가 차단되었습니다. 워크스페이스 관리자가 연결을 검토할 수 있습니다.",
+  "recovery.timeoutHistory": "시간 초과 기록",
   "recovery.backgroundTimeout":
     "이전 백그라운드 에이전트 실행이 완료 전에 시간 제한에 도달했습니다. 부분 작업은 보존되었습니다. 여기서 계속하거나 다시 시도하세요.",
   "recovery.noProgress":
@@ -3556,6 +3574,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "이전 {{count}}줄 보기",
   "toolCells.showMoreLines": "{{count}}줄 더 보기",
   "toolCells.partial": "부분",
+  "toolCells.callPeer": "{{agent}} 호출",
+  "toolCells.notRun": "실행되지 않음",
   "toolCells.timedOut": "시간 초과",
   "toolCells.exitCode": "종료 코드 {{code}}",
   "toolCells.copyOutput": "출력 복사",

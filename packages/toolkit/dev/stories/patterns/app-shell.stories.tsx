@@ -45,7 +45,7 @@ function Shell({
   mobileQuery?: string;
 }) {
   return (
-    <div style={{ height: 560 }}>
+    <div style={{ height: 312 }}>
       <AppShell defaultSidebarCollapsed={collapsed} mobileQuery={mobileQuery}>
         <Sidebar aria-label="App name">
           <SidebarContent>
@@ -80,8 +80,26 @@ function Shell({
             <SidebarToggle aria-label="Menu" mobileOnly />
             <PageHeaderTitle>Home</PageHeaderTitle>
           </PageHeader>
+          <div className="m-4 grid gap-3 rounded-card border border-line p-4">
+            <h2 className="type-label">Release checklist</h2>
+            <div className="flex justify-between gap-3 text-sm">
+              <span>Review cover</span>
+              <span className="text-fg-muted">Done</span>
+            </div>
+            <div className="flex justify-between gap-3 text-sm">
+              <span>Export artwork</span>
+              <span className="text-fg-muted">Next</span>
+            </div>
+          </div>
         </AppShellCanvas>
-        <AppShellAgent aria-label="Agent" />
+        <AppShellAgent aria-label="Agent">
+          <div className="grid gap-3 p-4">
+            <h2 className="type-label">Agent</h2>
+            <p className="text-sm text-fg-muted">
+              The cover is approved. Which formats should I export?
+            </p>
+          </div>
+        </AppShellAgent>
       </AppShell>
     </div>
   );
@@ -145,7 +163,13 @@ export const LabelledDrawer: StoryObj = {
           </SidebarContent>
         </Sidebar>
         <AppShellCanvas>
-          <SidebarToggle aria-label="Open navigation" mobileOnly />
+          <PageHeader>
+            <SidebarToggle aria-label="Open navigation" mobileOnly />
+            <PageHeaderTitle>Project overview</PageHeaderTitle>
+          </PageHeader>
+          <div className="m-4 max-w-sm rounded-card border border-line p-4 type-label">
+            Cover artboard
+          </div>
         </AppShellCanvas>
       </AppShell>
     );

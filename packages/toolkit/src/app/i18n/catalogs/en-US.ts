@@ -1,6 +1,9 @@
 const messages = {
   "settingsOrg.inviteAdminExplanation":
     "Only admins can invite others. Ask your admin for help inviting others, or have them make you an admin too.",
+  "settingsOrg.onlyAdminsCanInvite": "Only admins can invite members",
+  "settingsOrg.invitationPolicyInvalid":
+    "The saved invitation setting is invalid, so only admins can invite. Choose a setting to repair it.",
   "settingsApiKeys.approvedOrigins": "Approved origins",
   "settingsApiKeys.originsHint":
     "One exact HTTPS origin per line. Empty blocks forwarding. Local loopback HTTP is allowed.",
@@ -264,6 +267,7 @@ const messages = {
     "Use Builder.io (free) or configure your own S3-compatible object storage.",
   "onboarding.fileStorage.reconnectBuilder": "Use Builder.io",
   "onboarding.fileStorage.custom": "Use custom keys",
+  "onboarding.fileStorage.setUp": "Set up storage",
   "onboarding.fileStorage.customDescription":
     "Configure an S3-compatible bucket with a stable public URL.",
   "onboarding.capability.voiceInput.label": "Voice input",
@@ -308,6 +312,13 @@ const messages = {
   "common.agent": "Agent",
   "common.you": "You",
   "agentPanel.mode": "Mode",
+  "agentPanel.hostChatFailed": "Couldn't send this to the chat. Try again.",
+  "agentPanel.hostChatDraft":
+    "This chat can't hold a draft. Type your request in the chat.",
+  "agentPanel.hostChatAttachments":
+    "This chat can't receive these attachments.",
+  "agentPanel.hostChatTextOnly":
+    "Sent the text only. This chat can't receive attachments.",
   "agentPanel.uiMode": "UI",
   "agentPanel.keyScope": "Key scope",
   "agentPanel.personalKeyScope": "Personal",
@@ -629,6 +640,9 @@ const messages = {
   "mentions.sections.connectedAgents": "Connected Agents",
   "mentions.sections.files": "Files",
   "mentions.sections.other": "Other",
+  "mentions.keyHintClose": "esc close",
+  "mentions.keyHintMove": "↑↓ move",
+  "mentions.keyHintPick": "↵ tag",
   "mentions.skills": "Skills",
   "mentions.typeToSearch": "Type to search...",
   "pastedText.characters": "{{formattedCount}} chars",
@@ -1324,6 +1338,10 @@ const messages = {
   "recovery.forking": "Forking...",
   "recovery.newChatHint":
     "If retry lands on the same error, start a new chat session and continue from what already changed.",
+  "recovery.peerEndpointBlocked": "Peer connection blocked",
+  "recovery.peerEndpointBlockedHint":
+    "Network policy blocked the peer agent’s configured address. A workspace administrator can review the connection.",
+  "recovery.timeoutHistory": "Timeout history",
   "recovery.backgroundTimeout":
     "The previous background agent run reached its time limit before finishing. The partial work was preserved; continue or retry to pick up from here.",
   "recovery.noProgress":
@@ -3625,6 +3643,8 @@ const messages = {
   "toolCells.showEarlierLines": "Show {{count}} earlier lines",
   "toolCells.showMoreLines": "Show {{count}} more lines",
   "toolCells.partial": "Partial",
+  "toolCells.callPeer": "Call {{agent}}",
+  "toolCells.notRun": "Not run",
   "toolCells.timedOut": "Timed out",
   "toolCells.exitCode": "Exit code {{code}}",
   "toolCells.copyOutput": "Copy output",

@@ -24,6 +24,8 @@ const SOURCE = `<!doctype html><html><head><style>
       [data-card]{height:64px;border:2px solid #0f766e;background:#ccfbf1;padding:12px;box-sizing:border-box}
       #group-grid{display:grid;grid-template-columns:repeat(4,80px);grid-template-rows:repeat(3,60px);gap:10px;border:2px solid #7c3aed;padding:10px;width:360px;margin-top:24px}
       [data-group-card]{background:#ddd6fe;border:2px solid #6d28d9;box-sizing:border-box}
+      /* Padding is an Auto layout property. Keep the cards as grid children with their own flex layout. */
+      #group-a,#group-b{display:flex}
       #group-occupied{grid-column:3 / 5;grid-row:2;background:#fed7aa;border-color:#c2410c}
       #settings-search{position:absolute;left:760px;top:56px}
     </style></head><body><main>
@@ -305,7 +307,12 @@ test.describe("URL-backed live auto-layout probe", () => {
       await expect(response.json()).resolves.toMatchObject({
         errorCode: "local_file_version_conflict",
       });
-      await expect(page.getByText(/index\.html changed on disk/)).toBeVisible();
+      // oracle-change: the conflict now shows in both the toast and an alert banner, so the text is scoped to the Notifications toast to stay a single match.
+      await expect(
+        page
+          .getByRole("region", { name: "Notifications" })
+          .getByText(/index\.html changed on disk/),
+      ).toBeVisible();
     });
   }
 
@@ -1136,8 +1143,10 @@ test.describe("URL-backed live auto-layout probe", () => {
       .grantPermissions(["clipboard-read", "clipboard-write"], {
         origin: new URL(page.url()).origin,
       });
+    // oracle-change: the status bar Apply button now copies the full prompt in one step; the short prompt and the Copy full prompt menu are gone, so every assertion runs on that one copy.
     await page
-      .getByRole("button", { name: "Copy agent prompt", exact: true })
+      .locator("[data-design-pending-visual-style-toolbar]")
+      .getByRole("button", { name: "Apply", exact: true })
       .click();
     await expect
       .poll(() => page.evaluate(() => navigator.clipboard.readText()))
@@ -1145,8 +1154,6 @@ test.describe("URL-backed live auto-layout probe", () => {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
       "get-visual-edit-pending",
     );
-    await page.getByRole("button", { name: "Pending visual preview" }).click();
-    await page.getByRole("menuitem", { name: "Copy full prompt" }).click();
     await expect
       .poll(() => page.evaluate(() => navigator.clipboard.readText()))
       .toContain('"anchorSourceId": "v3"');
@@ -1369,15 +1376,24 @@ test.describe("URL-backed live auto-layout probe", () => {
     await expect(
       page.locator('button[aria-label="Link padding"]'),
     ).toBeVisible();
+    // oracle-change: mixed numeric fields show a placeholder and must have no editable value.
     const sideValues = (labels: string[]) =>
       Promise.all(
         labels.map((label) =>
-          page.locator(`input[aria-label="${label}"]`).inputValue(),
+          page
+            .getByRole("textbox", { name: label, exact: true })
+            .evaluate((input: HTMLInputElement) => ({
+              value: input.value,
+              placeholder: input.matches(":placeholder-shown")
+                ? input.placeholder
+                : null,
+            })),
         ),
       );
+    const mixed = { value: "", placeholder: "Mixed" };
     await expect
       .poll(() => sideValues(["Top", "Right", "Bottom", "Left"]))
-      .toStrictEqual(["8", "Mixed", "Mixed", "Mixed"]);
+      .toStrictEqual([{ value: "8", placeholder: null }, mixed, mixed, mixed]);
     await expect
       .poll(() =>
         sideValues([
@@ -1387,7 +1403,7 @@ test.describe("URL-backed live auto-layout probe", () => {
           "Left margin",
         ]),
       )
-      .toStrictEqual(["4", "Mixed", "Mixed", "Mixed"]);
+      .toStrictEqual([{ value: "4", placeholder: null }, mixed, mixed, mixed]);
   });
 
   test("a grouped grid drag is one pending visual edit that undo and redo restore exactly", async ({
@@ -1559,12 +1575,12 @@ test.describe("URL-backed live auto-layout probe", () => {
       frame.locator('[data-agent-native-edit-overlay="shield"]'),
     ).toBeAttached({ timeout: 30_000 });
     await expect(page.getByText("Preparing the live editor…")).toHaveCount(0);
-    const groupAPaddingTop = () =>
-      groupA.evaluate((element) => getComputedStyle(element).paddingTop);
-    expect(await groupAPaddingTop()).toBe("8px");
+    const groupAMarginTop = () =>
+      groupA.evaluate((element) => getComputedStyle(element).marginTop);
+    expect(await groupAMarginTop()).toBe("4px");
     expect(await liveFlowOrder(page)).toStrictEqual(["v1", "v2", "v3"]);
 
-    // Style preview: Group A's top padding.
+    // oracle-change: Group A is a block layer without auto layout, so the inspector offers its margin and not its padding.
     const groupABox = await groupA.boundingBox();
     if (!groupABox) throw new Error("Group A has no box");
     await page.keyboard.down(MOD);
@@ -1574,11 +1590,11 @@ test.describe("URL-backed live auto-layout probe", () => {
     );
     await page.keyboard.up(MOD);
     await expect.poll(() => app.selectedLayers()).toStrictEqual(["Group A"]);
-    await page.locator('button[aria-label="Unlink padding"]').click();
-    const paddingTop = page.locator('input[aria-label="Top"]');
-    await paddingTop.fill("20");
-    await paddingTop.press("Enter");
-    await expect.poll(groupAPaddingTop).toBe("20px");
+    await page.locator('button[aria-label="Unlink margin sides"]').click();
+    const marginTop = page.locator('input[aria-label="Top margin"]');
+    await marginTop.fill("20");
+    await marginTop.press("Enter");
+    await expect.poll(groupAMarginTop).toBe("20px");
 
     // Structure preview: move V1 after V3.
     const v1Box = await v1.boundingBox();
@@ -1684,7 +1700,7 @@ test.describe("URL-backed live auto-layout probe", () => {
       handoffCleared: true,
     });
 
-    await expect.poll(groupAPaddingTop, { timeout: 30_000 }).toBe("8px");
+    await expect.poll(groupAMarginTop, { timeout: 30_000 }).toBe("4px");
     await expect
       .poll(() => liveFlowOrder(page), { timeout: 30_000 })
       .toStrictEqual(["v1", "v2", "v3"]);
@@ -1693,7 +1709,7 @@ test.describe("URL-backed live auto-layout probe", () => {
     await page.waitForResponse((response) =>
       response.url().includes("/_agent-native/actions/get-visual-edit-pending"),
     );
-    expect(await groupAPaddingTop()).toBe("8px");
+    expect(await groupAMarginTop()).toBe("4px");
     expect(await liveFlowOrder(page)).toStrictEqual(["v1", "v2", "v3"]);
     await expect(toolbar).toHaveCount(0);
     expect(await pendingHandoff(page.request, designId)).toMatchObject({

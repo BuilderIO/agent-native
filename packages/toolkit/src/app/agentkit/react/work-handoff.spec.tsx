@@ -313,7 +313,7 @@ describe("a reply that narrates between steps", () => {
     throw new Error(`No text "${text}" on screen`);
   };
 
-  it("keeps a saved reply's leading reasoning in the live row", async () => {
+  it("keeps a saved reply's leading reasoning out of the live row", async () => {
     const working = reduce([
       event(1, { type: "run.started" }),
       event(2, {
@@ -341,9 +341,51 @@ describe("a reply that narrates between steps", () => {
     await render(observableController(snapshotOf(saved, 0)).controller);
     await flush();
 
+    const workRows = rows();
+    expect(workRows).toHaveLength(1);
+    expect(workRows[0]?.dataset.running).toBe("true");
+    expect(workRows[0]?.textContent).not.toContain("Weighing the two bikes.");
+  });
+
+  it("keeps a live thinking-only reply's reasoning out of the row until it finishes", async () => {
+    const live = reduce([
+      event(1, { type: "run.started" }),
+      event(2, {
+        type: "reasoning.delta",
+        messageId: "reply",
+        text: "Weighing the two bikes.",
+      }),
+    ]);
+    const observable = observableController(snapshotOf(live, 0));
+    await render(observable.controller);
+    await flush();
+
     expect(rows()).toHaveLength(1);
-    expect(rows()[0]!.dataset.running).toBe("true");
-    expect(rows()[0]!.textContent).toContain("Weighing the two bikes.");
+    expect(rows()[0]?.dataset.running).toBe("true");
+    expect(container.textContent).not.toContain("Weighing the two bikes.");
+
+    const done = reduce(
+      [
+        event(3, {
+          type: "message.completed",
+          message: {
+            id: "reply",
+            role: "assistant",
+            status: "complete",
+            parts: [
+              { type: "reasoning", text: "Weighing the two bikes." },
+              { type: "text", text: "Looking it up." },
+            ],
+          },
+        }),
+        event(4, { type: "run.completed" }),
+      ],
+      live,
+    );
+    await act(async () => observable.update(snapshotOf(done, 1)));
+    await flush();
+
+    expect(rows()[0]?.textContent).toContain("Weighing the two bikes.");
   });
 
   it("shows a live row for a step whose only output is a result card", async () => {

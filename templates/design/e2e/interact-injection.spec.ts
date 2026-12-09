@@ -10,6 +10,7 @@ import {
 import { expect, test, type Page } from "@playwright/test";
 
 import { e2eBaseURL } from "./base-url";
+import { waitForEditorBoot } from "./editor-boot";
 import { designFrame, gotoEditor } from "./helpers";
 import { INTERACT_FRAME } from "./interact-helpers";
 
@@ -238,10 +239,12 @@ test("an Interact localhost screen loads through the bridge with only the captur
       origin: new URL(baseURL).origin,
       permissions: ["localNetworkAccess"],
     });
+    const startedAt = Date.now();
     await page.goto(
       `${baseURL}/visual-edit/${opened.designId}?editorView=overview`,
       { waitUntil: "domcontentloaded" },
     );
+    await waitForEditorBoot(page, startedAt);
     await page
       .locator('[data-design-bottom-toolbar] button[aria-label="Interact"]')
       .click();

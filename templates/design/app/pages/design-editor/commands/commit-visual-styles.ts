@@ -1,3 +1,4 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { roundGeometryStylesPx } from "@shared/canvas-math";
 import type { CodeLayerProjection } from "@shared/code-layer";
 import {
@@ -12,7 +13,6 @@ import { isRunningAppSourceType } from "@shared/source-mode";
 import { sourceContentHash } from "@shared/source-workspace";
 import { isVectorEndpointProperty } from "@shared/vector-endpoints";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 import * as Y from "yjs";
 
 import { trace } from "@/components/design/design-trace";
@@ -368,8 +368,10 @@ function commitVisualStylesWithOutcome(
     : undefined;
   const baseContent = getScreenContent(activeFile.id);
   if (isStandaloneHttpUrl(baseContent)) {
-    toast.error(t("designEditor.patchProof.snapshotNotLoaded"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: t("designEditor.patchProof.snapshotNotLoaded"),
+      timeout: 4000,
     });
     return op.fail("snapshot_not_loaded");
   }
@@ -435,16 +437,19 @@ function commitVisualStylesWithOutcome(
     const durableNodeId =
       targetNode.dataAttributes["data-agent-native-node-id"];
     if (!durableNodeId) {
-      toast.error(t("designEditor.patchProof.selectorMissing"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.patchProof.selectorMissing"),
+        timeout: 4000,
       });
       return op.fail("selector_missing");
     }
     if (!applyLinkedComponentEdit) {
-      toast.error(
-        t("designEditor.componentInstances.linkedEditSourceUnsupported"),
-        { duration: 4000 },
-      );
+      toast.add({
+        type: "error",
+        title: t("designEditor.componentInstances.linkedEditSourceUnsupported"),
+        timeout: 4000,
+      });
       return op.fail("linked_source_unsupported");
     }
     if (!options.requirePersistedSourceAcceptance) sendRuntimeStylePreview();
@@ -513,9 +518,7 @@ function commitVisualStylesWithOutcome(
         : isClientRenderedMountShell(projection)
           ? t("designEditor.patchProof.clientRenderedShell")
           : t("designEditor.patchProof.selectorMissing");
-    toast.error(resolutionFailure, {
-      duration: 4000,
-    });
+    toast.add({ type: "error", title: resolutionFailure, timeout: 4000 });
     setPatchProofForCurrentFile({
       id: proofId,
       fileId: activeFile.id,
@@ -639,7 +642,7 @@ function commitVisualStylesWithOutcome(
         commitResolution.error,
         t("designEditor.patchProof.selectorMissing"),
       );
-      toast.error(failureMessage, { duration: 4000 });
+      toast.add({ type: "error", title: failureMessage, timeout: 4000 });
       setPatchProofForCurrentFile((prev) =>
         prev?.id === proofId
           ? { ...prev, status: "failed", error: failureMessage }
@@ -682,7 +685,9 @@ function commitVisualStylesWithOutcome(
       });
     } catch (error) {
       const message = designSaveErrorMessage(error) ?? t("common.genericError");
-      toast.error(message, {
+      toast.add({
+        type: "error",
+        title: message,
         id: `design-source-integrity:${activeFile.id}`,
       });
       setPatchProofForCurrentFile((previous) =>
@@ -813,7 +818,9 @@ function commitVisualStylesWithOutcome(
           } catch (error) {
             const message =
               designSaveErrorMessage(error) ?? t("common.genericError");
-            toast.error(message, {
+            toast.add({
+              type: "error",
+              title: message,
               id: `design-source-integrity:${activeFile.id}`,
             });
             setPatchProofForCurrentFile((prev) =>
@@ -905,7 +912,7 @@ function commitVisualStylesWithOutcome(
           );
         }
       }
-      queueFileContentSave(activeFile.id, resolvedNextContent, {
+      void queueFileContentSave(activeFile.id, resolvedNextContent, {
         expectedVersionHash: sourceContentHash(latestContent),
         syncCollab: !writeLiveDoc,
       });

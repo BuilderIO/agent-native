@@ -4,12 +4,13 @@ import { expect, styleOf, test, type App } from "./rails";
 
 const SCREEN_HTML = `<!doctype html>
 <html><head><meta charset="utf-8"><title>Tokens</title>
-<style>:root{--container-sm:640px;--space-14:56px;--space-page:var(--space-14);--leading-tight:1.2;--space-rem:1rem;--radius-rem:0.5rem;--opacity-muted:0.6;--font-size-lg:24px;}</style>
+<style>:root{--container-sm:640px;--space-14:56px;--space-page:var(--space-14);--leading-tight:1.2;--space-rem:1rem;--radius-rem:0.5rem;--radius-md:6px;--opacity-muted:0.6;--font-size-lg:24px;}</style>
 </head>
 <body style="margin:0;min-height:600px">
 <main data-agent-native-node-id="main" style="position:relative;min-height:600px">
   <div data-agent-native-node-id="card" style="position:absolute;left:40px;top:40px;width:120px;height:80px;background:#dadada;border-radius:var(--radius-rem)"></div>
   <img data-agent-native-node-id="photo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" style="position:absolute;left:240px;top:40px;width:120px;height:80px" />
+  <div data-agent-native-node-id="tile" style="position:absolute;left:240px;top:200px;width:120px;height:80px;background:#dadada;border-radius:4px"></div>
   <p data-agent-native-node-id="copy" style="position:absolute;left:40px;top:200px;margin:0;font-size:20px;line-height:1.25em">Token copy</p>
 </main></body></html>`;
 
@@ -32,10 +33,13 @@ async function openScreen(app: App) {
 }
 
 async function waitForTokenOption(page: Page, field: Locator, name: string) {
+  // oracle-change: the token list rows and chevron carry data-property-token-* attributes; the sizing menu keeps data-token-field-option
   const chevron = field.locator(
-    "xpath=following-sibling::button[@data-token-field-chevron]",
+    "xpath=following-sibling::*//button[@data-property-token-chevron]",
   );
-  const option = page.locator(`[data-token-field-option="${name}"]`);
+  const option = page.locator(
+    `[data-property-token-option="${name}"], [data-token-field-option="${name}"]`,
+  );
   if (await chevron.count()) {
     await chevron.click();
     await expect(option).toBeVisible();
@@ -72,7 +76,7 @@ test("W binds to a token from its list, keeps it through reload, and Detach keep
       .map((text) => text.replace(/\s+/g, " ").trim()),
   ).toEqual(["container-sm 640", "space-page 56", "space-14 56"]);
   await list
-    .locator('[data-token-field-option="container-sm"]')
+    .locator('[data-property-token-option="container-sm"]')
     .dispatchEvent("pointerdown");
   await app.settled();
 
@@ -123,7 +127,7 @@ test("H binds to a rem spacing token and a rem radius detaches to its rem value"
   await page.keyboard.press("ArrowDown");
   await page
     .getByRole("listbox")
-    .locator('[data-token-field-option="space-rem"]')
+    .locator('[data-property-token-option="space-rem"]')
     .dispatchEvent("pointerdown");
   await app.settled();
   expect(styleOf((await app.savedNodes(designId)).get("card")).height).toBe(
@@ -147,6 +151,49 @@ test("H binds to a rem spacing token and a rem radius detaches to its rem value"
   ).toBe("0.5rem");
 });
 
+test("Corner radius binds to a radius token from its list, keeps it through reload, and Backspace detaches it", async ({
+  app,
+  page,
+}) => {
+  const designId = await openScreen(app);
+  await selectLayer(app, "tile");
+  const radius = page.getByRole("combobox", { name: "Corner radius" });
+  await expect(radius).toHaveValue("4");
+
+  await radius.focus();
+  await waitForTokenOption(page, radius, "radius-md");
+  await page.keyboard.press("ArrowDown");
+  await page
+    .getByRole("listbox")
+    .locator('[data-property-token-option="radius-md"]')
+    .dispatchEvent("pointerdown");
+  await app.settled();
+  const bound = styleOf((await app.savedNodes(designId)).get("tile"));
+  expect(bound["border-top-left-radius"]).toBe("var(--radius-md)");
+  expect(bound["border-bottom-right-radius"]).toBe("var(--radius-md)");
+  const combobox = radius.locator(
+    "xpath=ancestor::*[contains(concat(' ', normalize-space(@class), ' '), ' property-token-combobox ')][1]",
+  );
+  await expect(radius).toHaveValue("radius-md");
+  await expect(combobox).toHaveAttribute("data-bound", "");
+
+  await page.reload();
+  await app.zoomToFit();
+  await expect(radius).toHaveValue("radius-md");
+  await expect(combobox).toHaveAttribute("data-bound", "");
+
+  await radius.focus();
+  await page.keyboard.press("Backspace");
+  await app.settled();
+  expect(
+    styleOf((await app.savedNodes(designId)).get("tile"))[
+      "border-top-left-radius"
+    ],
+  ).toBe("6px");
+  await expect(radius).toHaveValue("6");
+  await expect(combobox).not.toHaveAttribute("data-bound");
+});
+
 test("binding W with proportions locked scales H to match", async ({
   app,
   page,
@@ -164,7 +211,7 @@ test("binding W with proportions locked scales H to match", async ({
   await page.keyboard.press("ArrowDown");
   await page
     .getByRole("listbox")
-    .locator('[data-token-field-option="container-sm"]')
+    .locator('[data-property-token-option="container-sm"]')
     .dispatchEvent("pointerdown");
   await app.settled();
 
@@ -178,7 +225,7 @@ test("binding W with proportions locked scales H to match", async ({
   await page.keyboard.press("ArrowDown");
   await page
     .getByRole("listbox")
-    .locator('[data-token-field-option="space-rem"]')
+    .locator('[data-property-token-option="space-rem"]')
     .dispatchEvent("pointerdown");
   await app.settled();
   const relative = styleOf((await app.savedNodes(designId)).get("photo"));
@@ -201,7 +248,7 @@ test("opacity and font size keep their token names through reload and detach to 
     await page.keyboard.press("ArrowDown");
     await page
       .getByRole("listbox")
-      .locator(`[data-token-field-option="${name}"]`)
+      .locator(`[data-property-token-option="${name}"]`)
       .dispatchEvent("pointerdown");
     await app.settled();
   };

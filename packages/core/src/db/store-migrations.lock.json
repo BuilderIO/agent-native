@@ -205,6 +205,12 @@
       "checksum": null
     }
   ],
+  "an_studio_spaces": [
+    {
+      "name": "baseline",
+      "checksum": null
+    }
+  ],
   "app_resource_changes": [
     {
       "name": "baseline",
@@ -1123,6 +1129,10 @@
     {
       "name": "storage-contract",
       "checksum": "ed0e701a19ad1c15"
+    },
+    {
+      "name": "thread-read-at",
+      "checksum": "d34a0e9d5d3a3af8"
     }
   ],
   "review_suggestions": [

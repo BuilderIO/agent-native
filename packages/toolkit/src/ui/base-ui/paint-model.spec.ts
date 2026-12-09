@@ -6,7 +6,7 @@ import {
   type Paint,
 } from "./paint-model.js";
 
-function gradient(id: string): Extract<Paint, { kind: "linear" }> {
+function gradient(id: string) {
   return {
     id,
     kind: "linear",
@@ -21,7 +21,7 @@ function gradient(id: string): Extract<Paint, { kind: "linear" }> {
       },
       { id: id + "-end", color: { value: "transparent" }, offset: 40 },
     ],
-  };
+  } as const satisfies Paint;
 }
 it("compares authored values even for hidden paints and overlapping stops", () => {
   const a = gradient("a"),

@@ -1,15 +1,14 @@
 import { useT } from "@agent-native/core/client/i18n";
-
 import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
-  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
+  AlertDialogPopup,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+} from "@agent-native/toolkit/ui/base-ui/alert-dialog";
 
 export function PendingVisualStyleWarningDialog({
   open,
@@ -25,7 +24,7 @@ export function PendingVisualStyleWarningDialog({
   const t = useT();
   return (
     <AlertDialog open={open}>
-      <AlertDialogContent>
+      <AlertDialogPopup>
         <AlertDialogHeader>
           <AlertDialogTitle>
             {t("designEditor.pendingVisualStyles.leaveTitle")}
@@ -44,13 +43,14 @@ export function PendingVisualStyleWarningDialog({
             {t("designEditor.pendingVisualStyles.stay")}
           </AlertDialogCancel>
           <AlertDialogAction
-            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            variant="solid"
+            color="danger"
             onClick={onDiscardAndNavigate}
           >
             {t("designEditor.pendingVisualStyles.leave")}
           </AlertDialogAction>
         </AlertDialogFooter>
-      </AlertDialogContent>
+      </AlertDialogPopup>
     </AlertDialog>
   );
 }

@@ -9,6 +9,13 @@ import {
 describe("review anchors", () => {
   const point = { xPct: 24, yPct: 68 };
 
+  it("keeps the run a pin was placed after even when it has no code location", () => {
+    expect(parseReviewAnchor({ point, captureRunId: "run-1" })).toEqual({
+      point,
+      captureRunId: "run-1",
+    });
+  });
+
   it("uses the node position when the node id resolves", () => {
     expect(
       resolveReviewAnchor({ nodeId: "hero-title", point }, (nodeId) =>
@@ -196,6 +203,22 @@ describe("review anchors", () => {
       source: "point",
       point,
       selectorResolution: "not-found",
+    });
+  });
+});
+
+describe("node-attached anchors", () => {
+  it("keeps the screen id of an anchor that names a node and no screen point", () => {
+    expect(
+      parseReviewAnchor({
+        nodeId: "hero",
+        screenId: "screen-1",
+        point: { xPct: 90, yPct: 10 },
+      }),
+    ).toEqual({
+      nodeId: "hero",
+      screenId: "screen-1",
+      point: { xPct: 90, yPct: 10 },
     });
   });
 });

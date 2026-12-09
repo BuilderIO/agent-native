@@ -318,6 +318,12 @@ export const reviewStore = defineStore({
            ON agent_review_comment_links (comment_id)`,
       ],
     },
+    {
+      name: "thread-read-at",
+      sql: [
+        "ALTER TABLE agent_review_thread_preferences ADD COLUMN IF NOT EXISTS read_at TEXT",
+      ],
+    },
   ],
 });
 
@@ -394,14 +400,18 @@ export async function setReviewThreadPreference(input: {
     (field) => input[field] !== undefined,
   );
   if (!fields.length) throw new Error("A review thread preference is required");
+  const now = new Date().toISOString();
+  const readAt = input.unread === false ? now : null;
+  // raw-sql-ok: the SET list is built from the fixed muted/unread column names; every value is bound.
   await client.execute({
-    sql: `INSERT INTO agent_review_thread_preferences (thread_id,user_email,muted,unread,updated_at) VALUES (?,?,?,?,?) ON CONFLICT (thread_id,user_email) DO UPDATE SET ${fields.map((field) => `${field} = excluded.${field}`).join(", ")}, updated_at = excluded.updated_at`,
+    sql: `INSERT INTO agent_review_thread_preferences (thread_id,user_email,muted,unread,updated_at,read_at) VALUES (?,?,?,?,?,?) ON CONFLICT (thread_id,user_email) DO UPDATE SET ${fields.map((field) => `${field} = excluded.${field}`).join(", ")}, updated_at = excluded.updated_at${readAt ? ", read_at = excluded.read_at" : ""}`,
     args: [
       input.threadId,
       input.userEmail,
       input.muted ? 1 : 0,
       input.unread ? 1 : 0,
-      new Date().toISOString(),
+      now,
+      readAt,
     ],
   });
   const row = (
@@ -445,14 +455,16 @@ export async function setReviewThreadUnreadPreferences(input: {
     throw new Error("Review thread not found");
   }
   const now = new Date().toISOString();
+  // raw-sql-ok: the VALUES list is placeholders only; every value is bound.
   await client.execute({
-    sql: `INSERT INTO agent_review_thread_preferences (thread_id,user_email,muted,unread,updated_at) VALUES ${threadIds.map(() => "(?,?,?,?,?)").join(",")} ON CONFLICT (thread_id,user_email) DO UPDATE SET unread = excluded.unread, updated_at = excluded.updated_at`,
+    sql: `INSERT INTO agent_review_thread_preferences (thread_id,user_email,muted,unread,updated_at,read_at) VALUES ${threadIds.map(() => "(?,?,?,?,?,?)").join(",")} ON CONFLICT (thread_id,user_email) DO UPDATE SET unread = excluded.unread, updated_at = excluded.updated_at${input.unread ? "" : ", read_at = excluded.read_at"}`,
     args: threadIds.flatMap((threadId) => [
       threadId,
       input.userEmail,
       0,
       input.unread ? 1 : 0,
       now,
+      input.unread ? null : now,
     ]),
   });
   const rows = await client.execute({
@@ -472,9 +484,13 @@ export async function setReviewThreadUnreadPreferences(input: {
  * `userEmail` (see `reviewReactionActor`).
  */
 export async function getReviewDiscussionStateForComments(
-  comments: Pick<ReviewComment, "id" | "threadId">[],
+  comments: Pick<
+    ReviewComment,
+    "id" | "threadId" | "authorEmail" | "createdBy" | "createdAt"
+  >[],
   userEmail: string | null,
   reactionActor: string | null = userEmail,
+  options: { unreadFromOthers?: boolean } = {},
 ) {
   const reactions: Record<string, ReviewCommentReaction[]> = {};
   const threadPreferences: Record<string, ReviewThreadPreference> = {};
@@ -494,10 +510,10 @@ export async function getReviewDiscussionStateForComments(
     }),
     userEmail
       ? client.execute({
-          sql: `SELECT thread_id,muted,unread FROM agent_review_thread_preferences WHERE user_email = ? AND thread_id IN (${threadIds.map(() => "?").join(",")})`,
+          sql: `SELECT thread_id,muted,unread,read_at FROM agent_review_thread_preferences WHERE user_email = ? AND thread_id IN (${threadIds.map(() => "?").join(",")})`,
           args: [userEmail, ...threadIds],
         })
-      : Promise.resolve({ rows: [] }),
+      : Promise.resolve({ rows: [] as Array<Record<string, unknown>> }),
   ]);
   for (const row of reactionRows.rows) {
     reactions[String(row.comment_id)].push({
@@ -506,11 +522,32 @@ export async function getReviewDiscussionStateForComments(
       reactedByMe: Boolean(row.reacted_by_me),
     });
   }
+  const readAtByThread = new Map<string, string>();
   for (const row of preferenceRows.rows) {
     threadPreferences[String(row.thread_id)] = {
       muted: Boolean(row.muted),
       unread: Boolean(row.unread),
     };
+    if (row.read_at)
+      readAtByThread.set(String(row.thread_id), String(row.read_at));
+  }
+  if (userEmail && options.unreadFromOthers) {
+    const me = userEmail.trim().toLowerCase();
+    for (const comment of comments) {
+      const preference =
+        comment.threadId in threadPreferences
+          ? threadPreferences[comment.threadId]
+          : undefined;
+      if (!preference || preference.unread) continue;
+      const mine =
+        comment.createdBy !== "agent" &&
+        comment.authorEmail?.trim().toLowerCase() === me;
+      if (mine) continue;
+      const readAt = readAtByThread.get(comment.threadId);
+      if (!readAt || Date.parse(comment.createdAt) > Date.parse(readAt)) {
+        preference.unread = true;
+      }
+    }
   }
   return { reactions, threadPreferences };
 }

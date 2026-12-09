@@ -3,6 +3,9 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "केवल व्यवस्थापक ही दूसरों को आमंत्रित कर सकते हैं। दूसरों को आमंत्रित करने में अपने व्यवस्थापक से मदद माँगें या उनसे आपको भी व्यवस्थापक बनाने के लिए कहें।",
+  "settingsOrg.onlyAdminsCanInvite": "केवल एडमिन सदस्यों को आमंत्रित कर सकते हैं",
+  "settingsOrg.invitationPolicyInvalid":
+    "सहेजी गई आमंत्रण सेटिंग अमान्य है, इसलिए केवल एडमिन आमंत्रित कर सकते हैं। इसे ठीक करने के लिए कोई सेटिंग चुनें।",
   "settingsApiKeys.approvedOrigins": "स्वीकृत मूल",
   "settingsApiKeys.originsHint":
     "प्रति पंक्ति एक सटीक HTTPS मूल। खाली रहने पर भेजना रुकता है। स्थानीय HTTP की अनुमति है।",
@@ -260,6 +263,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Builder.io (मुफ़्त) का उपयोग करें या अपना S3-संगत ऑब्जेक्ट स्टोरेज कॉन्फ़िगर करें।",
   "onboarding.fileStorage.reconnectBuilder": "Builder.io इस्तेमाल करें",
   "onboarding.fileStorage.custom": "कस्टम कुंजियों का उपयोग करें",
+  "onboarding.fileStorage.setUp": "स्टोरेज सेट अप करें",
   "onboarding.fileStorage.customDescription":
     "स्थिर सार्वजनिक URL वाला S3-संगत बकेट कॉन्फ़िगर करें।",
   "onboarding.capability.voiceInput.label": "वॉइस इनपुट",
@@ -304,6 +308,11 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "एजेंट",
   "common.you": "आप",
   "agentPanel.mode": "मोड",
+  "agentPanel.hostChatFailed": "चैट पर नहीं भेजा जा सका। फिर से कोशिश करें।",
+  "agentPanel.hostChatDraft":
+    "यह चैट ड्राफ़्ट नहीं रख सकता। अपना अनुरोध चैट में टाइप करें।",
+  "agentPanel.hostChatAttachments": "यह चैट ये अटैचमेंट नहीं ले सकता।",
+  "agentPanel.hostChatTextOnly": "केवल टेक्स्ट भेजा गया। यह चैट अटैचमेंट नहीं ले सकता।",
   "agentPanel.uiMode": "यूआई",
   "agentPanel.keyScope": "कुंजी का दायरा",
   "agentPanel.personalKeyScope": "व्यक्तिगत",
@@ -619,6 +628,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "कनेक्ट किए गए एजेंट",
   "mentions.sections.files": "फ़ाइलें",
   "mentions.sections.other": "अन्य",
+  "mentions.keyHintClose": "esc बंद करें",
+  "mentions.keyHintMove": "↑↓ चुनें",
+  "mentions.keyHintPick": "↵ टैग करें",
   "mentions.skills": "स्किल",
   "mentions.typeToSearch": "खोजने के लिए टाइप करें...",
   "pastedText.characters": "{{formattedCount}} अक्षर",
@@ -1301,6 +1313,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "शाखा बनाई जा रही है...",
   "recovery.newChatHint":
     "अगर दोबारा प्रयास करने पर वही त्रुटि आए, तो नया चैट सत्र शुरू करें और पहले से हुए बदलावों से आगे बढ़ें।",
+  "recovery.peerEndpointBlocked": "दूसरे एजेंट से कनेक्शन ब्लॉक हुआ",
+  "recovery.peerEndpointBlockedHint":
+    "नेटवर्क नीति ने दूसरे एजेंट के कॉन्फ़िगर किए गए पते को ब्लॉक किया। कार्यस्थान का एडमिन कनेक्शन की समीक्षा कर सकता है।",
+  "recovery.timeoutHistory": "समय सीमा पार होने का इतिहास",
   "recovery.backgroundTimeout":
     "पिछला बैकग्राउंड एजेंट रन पूरा होने से पहले समय सीमा पर पहुँच गया। आंशिक काम सुरक्षित है; यहाँ से जारी रखें या फिर प्रयास करें।",
   "recovery.noProgress":
@@ -3544,6 +3560,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "पिछली {{count}} पंक्तियाँ दिखाएँ",
   "toolCells.showMoreLines": "{{count}} और पंक्तियाँ दिखाएँ",
   "toolCells.partial": "आंशिक",
+  "toolCells.callPeer": "{{agent}} को कॉल करें",
+  "toolCells.notRun": "नहीं चला",
   "toolCells.timedOut": "समय समाप्त",
   "toolCells.exitCode": "एग्ज़िट कोड {{code}}",
   "toolCells.copyOutput": "आउटपुट कॉपी करें",

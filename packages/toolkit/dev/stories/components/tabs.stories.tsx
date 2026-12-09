@@ -64,7 +64,7 @@ export const Playground: Story = {
 /** A panel strip scrolls to reveal the focused tab before it is activated. */
 export const Framed: Story = {
   render: (args) => (
-    <div className="max-w-32">
+    <div className="max-w-[168px] [&_.tabs-panel]:p-3">
       <Example {...args} variant="framed" panels />
     </div>
   ),
@@ -153,7 +153,7 @@ export const Overflow: Story = {
 export const Wrapped: Story = {
   args: { wrap: "wrap" },
   render: (args) => (
-    <div className="max-w-32">
+    <div className="max-w-36 [&_.tabs-panel]:mt-2">
       <Example {...args} panels />
     </div>
   ),

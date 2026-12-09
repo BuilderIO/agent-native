@@ -24,6 +24,9 @@ import {
 } from "./action-call-classification.js";
 import {
   ACTION_EXECUTION_KEY,
+  actionEntryNotLoaded,
+  actionExecutionKey,
+  pendingActionEntryLoad,
   actionExecutionStorage,
   currentActionApproval,
   currentActionApprovalAskedAt,
@@ -32,6 +35,8 @@ import {
   endInvocationEvidence,
   holdInvocationEvidence,
   noteObservedWrite,
+  resolvedActionSchema,
+  rethrowLazyActionNotLoaded,
   currentInvocationEvidence,
   runOutsideActionInvocation,
   takeVouchedEvidence,
@@ -96,6 +101,8 @@ import {
   isProviderInteractiveScope,
   runWithProviderInteractiveScope,
 } from "./provider-api/interactive-scope.js";
+import { flattenUnionIssues } from "./schema-union-issues.js";
+import { ACTION_EXECUTION_FAILED_ERROR_CODE } from "./shared/action-error-codes.js";
 import type { AgentNativeActionKind } from "./shared/analytics-events.js";
 import { wrapRunWithActionTracking } from "./tracking/action-lifecycle.js";
 
@@ -173,11 +180,16 @@ export async function recordInvalidActionCall(
   ctx: ActionRunContext,
   error: unknown,
 ): Promise<boolean> {
-  const key = (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY];
-  const record =
-    key !== null && typeof key === "object"
-      ? (key as Record<symbol, unknown>)[ACTION_INVALID_CALL_RECORDER]
-      : undefined;
+  if (actionEntryNotLoaded(entry)) {
+    console.error(
+      `[action] ${ctx.actionName ?? "An action"} refused invalid arguments before its run, but its action has not loaded: its audit and tracking have no record of the call.`,
+    );
+    return false;
+  }
+  const key = actionExecutionKey(entry);
+  const record = key
+    ? (key as Record<symbol, unknown>)[ACTION_INVALID_CALL_RECORDER]
+    : undefined;
   if (typeof record !== "function") {
     console.error(
       `[action] ${ctx.actionName ?? "An action"} refused invalid arguments before its run, but its entry carries no action identity: its audit and tracking have no record of the call.`,
@@ -337,10 +349,13 @@ export interface AgentActionStopOptions {
 
 export { ActionPostCommitError, isActionError, isActionPostCommitError };
 
+const authoredActionErrors = new WeakSet<object>();
+
 export interface ActionContractErrorOptions {
   errorCode: string;
   details?: Record<string, unknown>;
   statusCode?: number;
+  authored?: boolean;
 }
 
 export class ActionContractError extends PortableActionError {
@@ -351,6 +366,14 @@ export class ActionContractError extends PortableActionError {
       ...(options.details === undefined ? {} : { details: options.details }),
     });
     this.name = "ActionContractError";
+    if (options.authored === true) {
+      if (this.errorCode === ACTION_EXECUTION_FAILED_ERROR_CODE) {
+        throw new TypeError(
+          `${ACTION_EXECUTION_FAILED_ERROR_CODE} is reserved for unexpected action failures.`,
+        );
+      }
+      authoredActionErrors.add(this);
+    }
   }
 }
 
@@ -368,6 +391,14 @@ export function isActionContractError(
   );
 }
 
+export function isAuthoredActionError(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    authoredActionErrors.has(error)
+  );
+}
+
 export type FailOptions = ActionFailOptions;
 
 export function fail(message: string, options: FailOptions = {}): never {
@@ -375,6 +406,7 @@ export function fail(message: string, options: FailOptions = {}): never {
     errorCode: options.errorCode ?? "action_failed",
     statusCode: options.statusCode ?? options.status ?? 400,
     ...(options.details === undefined ? {} : { details: options.details }),
+    authored: true,
   });
 }
 
@@ -407,7 +439,11 @@ export function defineActionErrors<const TCode extends string>(
     fail: (message, errorCode, options = {}) =>
       fail(message, { ...options, errorCode }),
     noWrite: (message, errorCode, options = {}) => {
-      throw new NoWriteError(message, { ...options, errorCode });
+      throw new NoWriteError(message, {
+        ...options,
+        errorCode,
+        authored: true,
+      });
     },
   };
   return Object.freeze(errors);
@@ -426,11 +462,14 @@ export function defineActionErrors<const TCode extends string>(
 export class NoWriteError extends ActionContractError {
   readonly noWrite = true;
 
-  constructor(message: string, options: FailOptions = {}) {
+  constructor(
+    message: string,
+    options: FailOptions & Pick<ActionContractErrorOptions, "authored"> = {},
+  ) {
     super(message, {
+      ...options,
       errorCode: options.errorCode ?? "action_failed",
       statusCode: options.statusCode ?? 400,
-      ...(options.details === undefined ? {} : { details: options.details }),
     });
     this.name = "NoWriteError";
   }
@@ -919,6 +958,7 @@ function withCommittedEffect(error: unknown): unknown {
       errorCode: error.errorCode,
       statusCode: error.statusCode,
       ...(error.details === undefined ? {} : { details: error.details }),
+      authored: isAuthoredActionError(error),
     });
   }
   if (isActionOutputContractError(error)) {
@@ -2930,6 +2970,10 @@ export function stripUnsupportedSchemaKeywords<T>(
     obj.anyOf = [...existing, ...obj.oneOf];
     delete obj.oneOf;
   }
+  if (Array.isArray(obj.prefixItems)) {
+    if (obj.items === false) delete obj.items;
+    delete obj.maxItems;
+  }
   // OpenAI rejects an array with no `items` ("array schema missing items"),
   // which is how `z.tuple` emits, with `prefixItems` alone. Beside
   // `prefixItems`, `items` only covers elements past the tuple, so the
@@ -3084,7 +3128,8 @@ export function semanticInputSchema(schema: unknown): unknown {
       return plainJsonSnapshot(zodDefToJsonSchema(zod.def));
     }
     return undefined;
-  } catch {
+  } catch (error) {
+    rethrowLazyActionNotLoaded(error);
     // coercion-ok: a schema that cannot be emitted leaves the declaration to
     // the parameters every caller already sees.
     return undefined;
@@ -3543,19 +3588,24 @@ export async function runActionWithExecutionOutcome(
   delete outcome.evidence;
   delete outcome.keyed;
   const vouched = takeVouchedEvidence(outcome);
+  const loading = entry ? pendingActionEntryLoad(entry) : undefined;
+  if (loading) {
+    try {
+      await loading;
+    } catch (error) {
+      outcome.refused = true;
+      throw error;
+    }
+  }
   // A mutable async stack cannot safely attribute overlapping invocations,
   // so without one no row records the evidence vouched for this one.
   if (!actionExecutionStorage) return run(args, ctx);
   const fetchStatus = observeOutboundWrites();
   const parent = actionExecutionStorage.getStore();
-  const entryKey = entry
-    ? (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY]
-    : undefined;
-  const keyed = entryKey !== null && typeof entryKey === "object";
+  const entryKey = entry ? actionExecutionKey(entry) : undefined;
+  const keyed = entryKey !== undefined;
   const frame: ActionExecutionFrame = {
-    // The entry's own key lets its boundary adopt this frame when an app has
-    // wrapped `run`; an unkeyed entry gets a placeholder nothing can match.
-    key: keyed ? entryKey : {},
+    key: entryKey ?? {},
     run,
     parent: parent?.frame,
     handlerEntered: true,
@@ -3722,7 +3772,7 @@ async function validatedActionArgs(
     const other: string[] = [];
     const paths: string[] = [];
     const declared = inputIssueSchema(schema);
-    for (const issue of result.issues) {
+    for (const issue of flattenUnionIssues(result.issues)) {
       const pathStr = issue.path
         ? issue.path.map((p) => (typeof p === "object" ? p.key : p)).join(".")
         : "";
@@ -3845,12 +3895,13 @@ export async function actionCallIntent(
   },
   input: unknown,
 ): Promise<ActionCallIntent> {
+  const loading = pendingActionEntryLoad(entry);
+  if (loading) await loading;
   let args = input;
+  const entrySchema = resolvedActionSchema(entry.schema);
   const schema =
-    entry.schema &&
-    typeof entry.schema === "object" &&
-    "~standard" in entry.schema
-      ? (entry.schema as StandardSchemaV1)
+    entrySchema && typeof entrySchema === "object" && "~standard" in entrySchema
+      ? (entrySchema as StandardSchemaV1)
       : undefined;
   const rawNavigationIntent = extractNavigationIntent(input);
   let snapshot: ReturnType<typeof snapshotActionArguments>;
@@ -3885,10 +3936,10 @@ export async function actionCallIntent(
     argumentsHash: snapshot.hash,
     ...classifyActionCall(entry, copyActionArguments(snapshot.value)),
   } as PreparedActionCall;
-  const key = (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY];
+  const key = actionExecutionKey(entry);
   preparedIntents.set(intent, {
     schema,
-    ...(key !== null && typeof key === "object" ? { key } : {}),
+    ...(key ? { key } : {}),
     snapshot: snapshot.value,
     ...(rawNavigationIntent !== undefined
       ? { navigationIntent: rawNavigationIntent }
@@ -3907,8 +3958,8 @@ export function preparedCallIsFor(
 ): boolean {
   const prepared = preparedIntents.get(call);
   if (!prepared) return false;
-  const key = (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY];
-  return key !== null && typeof key === "object" ? prepared.key === key : true;
+  const key = actionExecutionKey(entry);
+  return key ? prepared.key === key : true;
 }
 
 /**
@@ -4030,7 +4081,8 @@ export function preparedCallApprovalLabel(
     );
     // coercion-ok: anything but text, a promise included, keeps the generic question.
     return typeof label === "string" ? label.trim() || undefined : undefined;
-  } catch {
+  } catch (error) {
+    rethrowLazyActionNotLoaded(error);
     // coercion-ok: the approval still runs, with the generic question.
     return undefined;
   }
@@ -4202,3 +4254,5 @@ function outputValidator(
     return output;
   };
 }
+
+export { flattenUnionIssues } from "./schema-union-issues.js";

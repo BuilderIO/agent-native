@@ -1,24 +1,52 @@
-import { IconDownload, IconPlus, IconX } from "@tabler/icons-react";
-import { useEffect, useImperativeHandle, useState, type Ref } from "react";
-
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { useT } from "@agent-native/core/client/i18n";
+import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { Input } from "@agent-native/toolkit/ui/base-ui/input";
+import { InspectorSelectPopup } from "@agent-native/toolkit/ui/base-ui/inspector";
+import {
+  Popover,
+  PopoverTrigger,
+} from "@agent-native/toolkit/ui/base-ui/popover";
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@agent-native/toolkit/ui/base-ui/segmented-control";
 import {
   Select,
-  SelectContent,
   SelectGroup,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from "@agent-native/toolkit/ui/base-ui/select";
 import {
   Tooltip,
-  TooltipContent,
+  TooltipPopup,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import { IconAdjustmentsHorizontal, IconMinus } from "@tabler/icons-react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 
-export type ExportFormat = "png" | "jpg" | "svg" | "pdf" | "webp";
+import {
+  DEFAULT_EXPORT_QUALITY,
+  exportSettingsFor,
+  EXPORT_QUALITY_PRESETS,
+  EXPORT_QUALITY_VALUES,
+  nearestQualityPreset,
+  type ExportQualityPreset,
+  qualityFor,
+  type ExportFormat,
+} from "./export-format-settings";
+import {
+  InspectorControlField,
+  InspectorControlPopoverContent,
+} from "./InspectorControlPopover";
+
+export type { ExportFormat } from "./export-format-settings";
 
 export type ExportScale = "0.5" | "1" | "2" | "3" | "4" | "custom";
 
@@ -26,49 +54,30 @@ export interface ExportSettingsValue {
   scale: number;
   format: ExportFormat;
   suffix: string;
-}
-
-export interface ExportSettingsPanelLabels {
-  title: string;
-  scale: string;
-  format: string;
-  suffix: string;
-  export: string;
-  addExport: string;
-  removeExport: string;
-}
-
-export interface ExportSettingsPanelController {
-  addRow: () => void;
+  quality?: number;
 }
 
 export interface ExportSettingsPanelProps {
-  value: ExportSettingsValue;
-  onChange: (patch: Partial<ExportSettingsValue>) => void;
+  rows: ExportRow[];
+  onPatchRow: (id: number, patch: Partial<ExportRow>) => void;
+  onRemoveRow: (id: number) => void;
+  onEmptied?: () => void;
   onExport: (settings: ExportSettingsValue[]) => void;
   formats?: ExportFormat[];
-  labels?: Partial<ExportSettingsPanelLabels>;
+  layerName: string;
+  selectionCount?: number;
   disabled?: boolean;
   exporting?: boolean;
-  className?: string;
-  /** A host section that owns the title and "+" adds rows through this. */
-  controllerRef?: Ref<ExportSettingsPanelController>;
+  preview?: ReactNode;
 }
 
-const DEFAULT_LABELS: ExportSettingsPanelLabels = {
-  title: "Export", // i18n-ignore fallback component label
-  scale: "Scale", // i18n-ignore fallback component label
-  format: "Format", // i18n-ignore fallback component label
-  suffix: "Suffix", // i18n-ignore fallback component label
-  export: "Export", // i18n-ignore fallback component label
-  addExport: "Add export", // i18n-ignore fallback component label
-  removeExport: "Remove export", // i18n-ignore fallback component label
-};
+const QUALITY_LABEL_KEYS = {
+  low: "editPanel.export.qualityLow",
+  medium: "editPanel.export.qualityMedium",
+  high: "editPanel.export.qualityHigh",
+} as const;
 
 const DEFAULT_FORMATS: ExportFormat[] = ["png", "jpg", "svg", "pdf", "webp"];
-
-const controlChromeClass =
-  "border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] text-foreground shadow-none hover:bg-[var(--design-editor-panel-raised-bg)] hover:text-foreground focus:ring-1 focus:ring-[var(--design-editor-accent-color)] focus:ring-offset-0 focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color)] focus-visible:ring-offset-0";
 
 const MIN_EXPORT_SCALE = 0.1;
 const MAX_EXPORT_SCALE = 4;
@@ -89,220 +98,218 @@ function scaleToPreset(scale: number): ExportScale {
   return hit ? hit.value : "custom";
 }
 
-interface ExportRow {
+export interface ExportRow {
   id: number;
   scale: number;
   format: ExportFormat;
   suffix: string;
+  quality: number;
   customScale: boolean;
 }
 
 let _nextId = 1;
-function nextId() {
-  return _nextId++;
-}
 
-function rowFromValue(v: ExportSettingsValue): ExportRow {
-  return {
-    id: nextId(),
-    scale: v.scale,
-    format: v.format,
-    suffix: v.suffix,
-    customScale: scaleToPreset(v.scale) === "custom",
-  };
+export function useExportRows() {
+  const [rows, setRows] = useState<ExportRow[]>([]);
+  const addRow = useCallback(
+    () =>
+      setRows((prev) => [
+        ...prev,
+        {
+          id: _nextId++,
+          scale: 1,
+          format: "png",
+          suffix: "",
+          quality: DEFAULT_EXPORT_QUALITY,
+          customScale: false,
+        },
+      ]),
+    [],
+  );
+  const patchRow = useCallback(
+    (id: number, patch: Partial<ExportRow>) =>
+      setRows((prev) =>
+        prev.map((row) => (row.id === id ? { ...row, ...patch } : row)),
+      ),
+    [],
+  );
+  const removeRow = useCallback(
+    (id: number) => setRows((prev) => prev.filter((row) => row.id !== id)),
+    [],
+  );
+  const reset = useCallback(() => setRows([]), []);
+  return { rows, addRow, patchRow, removeRow, reset };
 }
 
 function ScaleSelect({
   scale,
-  customScale,
   disabled,
+  label,
   onPresetChange,
 }: {
+  label: string;
   scale: number;
-  customScale: boolean;
   disabled: boolean;
   onPresetChange: (preset: ExportScale, raw: number) => void;
 }) {
-  const preset = customScale ? "custom" : scaleToPreset(scale);
-
   return (
     <Select
-      value={preset}
+      value={scaleToPreset(scale)}
+      items={SCALE_PRESETS}
       disabled={disabled}
+      aria-label={label}
       onValueChange={(v) => {
-        const p = v as ExportScale;
-        if (p === "custom") {
-          onPresetChange("custom", scale);
-        } else {
-          onPresetChange(p, Number(p));
-        }
+        const p = v as ExportScale | null;
+        if (p === null) return;
+        onPresetChange(p, p === "custom" ? scale : Number(p));
       }}
     >
-      <SelectTrigger
-        className={cn(
-          "h-6 w-14 shrink-0 px-1.5 !text-[11px]",
-          controlChromeClass,
-        )}
-      >
+      <SelectTrigger className="w-full min-w-0">
         <SelectValue />
       </SelectTrigger>
-      <SelectContent>
+      <InspectorSelectPopup>
         <SelectGroup>
           {SCALE_PRESETS.map((p) => (
-            <SelectItem key={p.value} value={p.value} className="!text-[11px]">
+            <SelectItem key={p.value} value={p.value}>
               {p.label}
             </SelectItem>
           ))}
         </SelectGroup>
-      </SelectContent>
+      </InspectorSelectPopup>
     </Select>
   );
 }
 
 export function ExportSettingsPanel({
-  value,
-  onChange,
+  rows,
+  onPatchRow,
+  onRemoveRow,
+  onEmptied,
   onExport,
   formats = DEFAULT_FORMATS,
-  labels,
+  layerName,
+  selectionCount = 1,
   disabled = false,
   exporting = false,
-  className,
-  controllerRef,
+  preview,
 }: ExportSettingsPanelProps) {
-  const copy = { ...DEFAULT_LABELS, ...labels };
+  const t = useT();
   const isDisabled = disabled || exporting;
-
-  const [rows, setRows] = useState<ExportRow[]>(() => [rowFromValue(value)]);
-
-  useEffect(() => {
-    setRows((prev) => [
-      {
-        ...prev[0],
-        scale: value.scale,
-        format: value.format,
-        suffix: value.suffix,
-      },
-      ...prev.slice(1),
-    ]);
-  }, [value.format, value.scale, value.suffix]);
-
-  function patchRow(id: number, patch: Partial<ExportRow>) {
-    setRows((prev) => prev.map((r) => (r.id === id ? { ...r, ...patch } : r)));
-    if (id === rows[0]?.id) {
-      const next = { ...rows[0], ...patch };
-      const parent: Partial<ExportSettingsValue> = {};
-      if ("scale" in patch) parent.scale = next.scale;
-      if ("format" in patch) parent.format = next.format as ExportFormat;
-      if ("suffix" in patch) parent.suffix = next.suffix;
-      if (Object.keys(parent).length > 0) onChange(parent);
-    }
-  }
-
-  function addRow() {
-    setRows((prev) => [
-      ...prev,
-      {
-        id: nextId(),
-        scale: 1,
-        format: "png" as ExportFormat,
-        suffix: "",
-        customScale: false,
-      },
-    ]);
-  }
-
-  useImperativeHandle(controllerRef, () => ({ addRow }));
+  const controls = useRef(new Map<string, HTMLButtonElement>());
+  const pendingFocus = useRef<string | null>(null);
 
   function removeRow(id: number) {
-    setRows((prev) => {
-      if (prev.length <= 1) return prev;
-      const next = prev.filter((r) => r.id !== id);
-      if (prev[0]?.id === id && next[0]) {
-        onChange({
-          scale: next[0].scale,
-          format: next[0].format,
-          suffix: next[0].suffix,
-        });
-      }
-      return next;
-    });
+    const index = rows.findIndex((r) => r.id === id);
+    if (index < 0) return;
+    const next = rows.filter((r) => r.id !== id);
+    const neighbor = next.find(
+      (_, i) => i === Math.min(index, next.length - 1),
+    );
+    if (neighbor) pendingFocus.current = `${neighbor.id}:remove`;
+    else onEmptied?.();
+    onRemoveRow(id);
   }
+
+  useEffect(() => {
+    const key = pendingFocus.current;
+    pendingFocus.current = null;
+    if (key) controls.current.get(key)?.focus();
+  }, [rows]);
 
   function handleExport() {
     if (rows.length === 0) return;
     onExport(
-      rows.map((r) => ({ scale: r.scale, format: r.format, suffix: r.suffix })),
+      rows.map((r) => {
+        const quality = qualityFor(r.format, r.quality);
+        return {
+          scale: r.scale,
+          format: r.format,
+          suffix: r.suffix,
+          ...(quality === undefined ? {} : { quality }),
+        };
+      }),
     );
   }
 
-  return (
-    <div className={cn("space-y-2", className)}>
-      {controllerRef ? null : (
-        <div className="flex h-6 items-center justify-between">
-          <span className="design-sidebar-field-label text-muted-foreground">
-            {copy.title}
-          </span>
-          <button
-            type="button"
-            aria-label={copy.addExport}
-            disabled={isDisabled}
-            className="flex size-6 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
-            onClick={addRow}
-          >
-            <IconPlus className="size-3.5" />
-          </button>
-        </div>
-      )}
+  if (rows.length === 0) return null;
 
-      {rows.map((row) => (
+  const name = layerName.trim();
+  const exportLabel =
+    selectionCount > 1 || name === ""
+      ? t("editPanel.export.exportLayers", {
+          count: Math.max(1, selectionCount),
+        })
+      : t("editPanel.export.exportLayer", { name });
+
+  return (
+    <>
+      {rows.map((row, index) => (
         <ExportRow
           key={row.id}
           row={row}
+          position={index + 1}
+          registerControl={(key, element) => {
+            if (element) controls.current.set(`${row.id}:${key}`, element);
+            else controls.current.delete(`${row.id}:${key}`);
+          }}
           formats={formats}
-          labels={copy}
           isDisabled={isDisabled}
-          canRemove={rows.length > 1}
-          onPatchRow={patchRow}
+          onPatchRow={onPatchRow}
           onRemoveRow={removeRow}
         />
       ))}
 
-      <Button
-        type="button"
-        variant="outline"
-        disabled={isDisabled}
-        onClick={handleExport}
-        className={cn("h-6 w-full px-2 !text-[11px]", controlChromeClass)}
-      >
-        <IconDownload className="size-3.5" />
-        {copy.export}
-      </Button>
-    </div>
+      <Tooltip>
+        <TooltipTrigger render={<span className="flex min-w-0" />}>
+          <Button
+            type="button"
+            variant="surface"
+            color="gray"
+            highContrast
+            disabled={isDisabled}
+            aria-label={exportLabel}
+            onClick={handleExport}
+            className="w-full min-w-0"
+          >
+            {exportLabel}
+          </Button>
+        </TooltipTrigger>
+        <TooltipPopup>{exportLabel}</TooltipPopup>
+      </Tooltip>
+      {preview}
+    </>
   );
 }
 
 function ExportRow({
   row,
+  position,
+  registerControl,
   formats,
-  labels,
   isDisabled,
-  canRemove,
   onPatchRow,
   onRemoveRow,
 }: {
   row: ExportRow;
+  position: number;
+  registerControl: (
+    key: "settings" | "remove",
+    element: HTMLButtonElement | null,
+  ) => void;
   formats: ExportFormat[];
-  labels: ExportSettingsPanelLabels;
   isDisabled: boolean;
-  canRemove: boolean;
   onPatchRow: (id: number, patch: Partial<ExportRow>) => void;
   onRemoveRow: (id: number) => void;
 }) {
+  const t = useT();
   const [scaleDraft, setScaleDraft] = useState<string | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const supported = exportSettingsFor(row.format);
+  const settingsLabel = t("editPanel.export.settingsRow", { index: position });
+  const removeLabel = t("editPanel.export.removeExport", { index: position });
 
   return (
-    <div className="flex items-center gap-1">
+    <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_var(--control-height-3)_var(--control-height-3)] items-center gap-x-2">
       {row.customScale ? (
         <Input
           type="number"
@@ -328,19 +335,16 @@ function ExportRow({
               onPatchRow(row.id, { customScale: false });
             }
           }}
-          className={cn(
-            "h-6 w-14 shrink-0 px-1.5 !text-[11px] tabular-nums md:!text-[11px]",
-            controlChromeClass,
-          )}
-          aria-label="Scale"
+          className="min-w-0"
+          aria-label={t("editPanel.export.scale")}
           // eslint-disable-next-line jsx-a11y/no-autofocus
           autoFocus
         />
       ) : (
         <ScaleSelect
           scale={row.scale}
-          customScale={false}
           disabled={isDisabled}
+          label={t("editPanel.export.scale")}
           onPresetChange={(preset, raw) => {
             if (preset === "custom") {
               onPatchRow(row.id, { customScale: true });
@@ -353,69 +357,118 @@ function ExportRow({
 
       <Select
         value={row.format}
+        items={formats.map((format) => ({
+          value: format,
+          label: format.toUpperCase(),
+        }))}
         disabled={isDisabled}
-        onValueChange={(format) =>
-          onPatchRow(row.id, { format: format as ExportFormat })
-        }
+        aria-label={t("editPanel.export.format")}
+        onValueChange={(format) => {
+          if (format === null) return;
+          onPatchRow(row.id, { format: format as ExportFormat });
+        }}
       >
-        <SelectTrigger
-          className={cn(
-            "h-6 min-w-0 flex-1 px-1.5 !text-[11px]",
-            controlChromeClass,
-          )}
-        >
+        <SelectTrigger className="w-full min-w-0">
           <SelectValue />
         </SelectTrigger>
-        <SelectContent>
+        <InspectorSelectPopup>
           <SelectGroup>
             {formats.map((format) => (
-              <SelectItem
-                key={format}
-                value={format}
-                className="!text-[11px] uppercase"
-              >
+              <SelectItem key={format} value={format}>
                 {format.toUpperCase()}
               </SelectItem>
             ))}
           </SelectGroup>
-        </SelectContent>
+        </InspectorSelectPopup>
       </Select>
 
-      <Input
-        value={row.suffix}
-        disabled={isDisabled}
-        onChange={(e) => onPatchRow(row.id, { suffix: e.target.value })}
-        placeholder={labels.suffix}
-        className={cn(
-          "h-6 min-w-0 flex-1 px-1.5 !text-[11px] md:!text-[11px]",
-          controlChromeClass,
-        )}
-        aria-label={labels.suffix}
-      />
+      {supported.length > 0 ? (
+        <Popover open={settingsOpen} onOpenChange={setSettingsOpen}>
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <PopoverTrigger
+                  render={
+                    <IconButton
+                      ref={(element) => registerControl("settings", element)}
+                      type="button"
+                      variant="ghost"
+                      color="gray"
+                      disabled={isDisabled}
+                      aria-label={settingsLabel}
+                    />
+                  }
+                />
+              }
+            >
+              <IconAdjustmentsHorizontal />
+            </TooltipTrigger>
+            <TooltipPopup>{settingsLabel}</TooltipPopup>
+          </Tooltip>
+          <InspectorControlPopoverContent
+            title={t("editPanel.export.settings")}
+            onClose={() => setSettingsOpen(false)}
+            align="end"
+            sideOffset={8}
+          >
+            {supported.includes("suffix") ? (
+              <InspectorControlField label={t("editPanel.export.suffix")}>
+                <Input
+                  value={row.suffix}
+                  disabled={isDisabled}
+                  onChange={(e) =>
+                    onPatchRow(row.id, { suffix: e.target.value })
+                  }
+                  placeholder="@2x"
+                  className="w-full min-w-0"
+                  aria-label={t("editPanel.export.suffix")}
+                />
+              </InspectorControlField>
+            ) : null}
+            {supported.includes("quality") ? (
+              <InspectorControlField label={t("editPanel.export.quality")}>
+                <SegmentedControl
+                  className="w-full"
+                  aria-label={t("editPanel.export.quality")}
+                  value={nearestQualityPreset(row.quality)}
+                  disabled={isDisabled}
+                  onValueChange={(next) =>
+                    onPatchRow(row.id, {
+                      quality:
+                        EXPORT_QUALITY_VALUES[next as ExportQualityPreset],
+                    })
+                  }
+                >
+                  {EXPORT_QUALITY_PRESETS.map((preset) => (
+                    <SegmentedControlItem key={preset} value={preset}>
+                      {t(QUALITY_LABEL_KEYS[preset])}
+                    </SegmentedControlItem>
+                  ))}
+                </SegmentedControl>
+              </InspectorControlField>
+            ) : null}
+          </InspectorControlPopoverContent>
+        </Popover>
+      ) : (
+        <span aria-hidden />
+      )}
 
-      {/* Remove row — only rendered once there is more than one export to
-          remove. A permanently disabled × cannot explain itself: `disabled`
-          suppresses pointer events, so it carries no tooltip either, and the
-          single-row default left an unexplained dead icon in the row. The span
-          keeps hover alive while a run is in flight and the button is disabled. */}
-      {canRemove ? (
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <span className="flex shrink-0">
-              <button
-                type="button"
-                aria-label={labels.removeExport}
-                disabled={isDisabled}
-                className="flex size-6 shrink-0 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
-                onClick={() => onRemoveRow(row.id)}
-              >
-                <IconX className="size-3" />
-              </button>
-            </span>
-          </TooltipTrigger>
-          <TooltipContent side="left">{labels.removeExport}</TooltipContent>
-        </Tooltip>
-      ) : null}
+      <Tooltip>
+        <TooltipTrigger render={<span className="flex shrink-0" />}>
+          <IconButton
+            ref={(element) => registerControl("remove", element)}
+            type="button"
+            variant="ghost"
+            color="gray"
+            disabled={isDisabled}
+            aria-label={removeLabel}
+            onClick={() => onRemoveRow(row.id)}
+          >
+            <IconMinus />
+          </IconButton>
+        </TooltipTrigger>
+        <TooltipPopup>{removeLabel}</TooltipPopup>
+      </Tooltip>
     </div>
   );
 }

@@ -246,7 +246,7 @@ function LockableWidth() {
   const [locked, setLocked] = useState(true);
   return (
     <fieldset disabled={locked}>
-      <legend>
+      <legend className="mb-2">
         <Button onClick={() => setLocked(!locked)}>
           {locked ? "Unlock size" : "Lock size"}
         </Button>

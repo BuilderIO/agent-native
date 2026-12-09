@@ -3,6 +3,9 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "只有管理员可以邀请其他人。请向管理员寻求邀请帮助，或请管理员也将你设为管理员。",
+  "settingsOrg.onlyAdminsCanInvite": "仅管理员可以邀请成员",
+  "settingsOrg.invitationPolicyInvalid":
+    "已保存的邀请设置无效，因此只有管理员可以邀请。请选择一个设置来修复。",
   "settingsApiKeys.approvedOrigins": "已批准的来源",
   "settingsApiKeys.originsHint":
     "每行填写一个准确的 HTTPS 来源。留空将阻止转发。允许本地 HTTP。",
@@ -252,6 +255,7 @@ const messages: ToolkitAgentChatTranslation = {
     "使用 Builder.io（免费）或配置自己的兼容 S3 对象存储。",
   "onboarding.fileStorage.reconnectBuilder": "使用 Builder.io",
   "onboarding.fileStorage.custom": "使用自定义密钥",
+  "onboarding.fileStorage.setUp": "设置存储",
   "onboarding.fileStorage.customDescription":
     "配置带有稳定公共 URL 的兼容 S3 存储桶。",
   "onboarding.capability.voiceInput.label": "语音输入",
@@ -295,6 +299,10 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "智能体",
   "common.you": "你",
   "agentPanel.mode": "模式",
+  "agentPanel.hostChatFailed": "无法发送到聊天。请重试。",
+  "agentPanel.hostChatDraft": "此聊天无法保存草稿。请在聊天中输入你的请求。",
+  "agentPanel.hostChatAttachments": "此聊天无法接收这些附件。",
+  "agentPanel.hostChatTextOnly": "仅发送了文本。此聊天无法接收附件。",
   "agentPanel.uiMode": "界面",
   "agentPanel.keyScope": "密钥范围",
   "agentPanel.personalKeyScope": "个人",
@@ -594,6 +602,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "已连接的智能体",
   "mentions.sections.files": "文件",
   "mentions.sections.other": "其他",
+  "mentions.keyHintClose": "esc 关闭",
+  "mentions.keyHintMove": "↑↓ 移动",
+  "mentions.keyHintPick": "↵ 标记",
   "mentions.skills": "技能",
   "mentions.typeToSearch": "输入以搜索...",
   "pastedText.characters": "{{formattedCount}} 个字符",
@@ -1238,6 +1249,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "正在创建分支...",
   "recovery.newChatHint":
     "如果重试后仍出现相同错误，请开始新的聊天会话，并从已经完成的更改继续。",
+  "recovery.peerEndpointBlocked": "与其他代理的连接被阻止",
+  "recovery.peerEndpointBlockedHint":
+    "网络策略阻止了为其他代理配置的地址。工作区管理员可以检查该连接。",
+  "recovery.timeoutHistory": "超时记录",
   "recovery.backgroundTimeout":
     "上一次智能体后台运行在完成前达到时间限制。部分工作已保留；请继续或重试以从这里接续。",
   "recovery.noProgress":
@@ -3289,6 +3304,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "显示前面的 {{count}} 行",
   "toolCells.showMoreLines": "再显示 {{count}} 行",
   "toolCells.partial": "部分",
+  "toolCells.callPeer": "调用 {{agent}}",
+  "toolCells.notRun": "未执行",
   "toolCells.timedOut": "已超时",
   "toolCells.exitCode": "退出码 {{code}}",
   "toolCells.copyOutput": "复制输出",

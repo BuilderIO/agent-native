@@ -18,7 +18,7 @@ vi.mock("sonner", () => ({
 }));
 
 import { AssistantUiStaleIndexErrorBoundary } from "../app/chat/composer/assistant-ui-recovery.js";
-import { TooltipProvider } from "../ui/tooltip.js";
+import { TooltipProvider } from "../ui/base-ui/tooltip.js";
 import { getComposerDraftKey } from "./draft-key.js";
 import { PromptComposer } from "./PromptComposer.js";
 import { ComposerRuntimeAdaptersProvider } from "./runtime-adapters.js";
@@ -2993,7 +2993,7 @@ describe("createTiptapComposerExtensions", () => {
         },
         1,
       ),
-    ).toEqual({ top: 180, left: 24, width: 640 });
+    ).toEqual({ top: 180, bottom: 260, left: 24, width: 640, caretLeft: 96 });
 
     root.remove();
   });
@@ -3102,8 +3102,7 @@ describe("createTiptapComposerExtensions", () => {
 
   it("caps the model picker height without forcing empty vertical space", () => {
     expect(MODEL_SELECTOR_POPOVER_STYLE).toMatchObject({
-      maxHeight:
-        "min(500px, var(--radix-dropdown-menu-content-available-height, 500px))",
+      maxHeight: "min(500px, var(--available-height, 500px))",
     });
     expect(MODEL_SELECTOR_POPOVER_STYLE).not.toHaveProperty("height");
   });

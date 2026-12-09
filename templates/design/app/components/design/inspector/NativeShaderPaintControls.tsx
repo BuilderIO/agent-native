@@ -1,10 +1,11 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { ColorSwatch } from "@agent-native/toolkit/ui/base-ui/color-swatch";
 import type { EffectPaint } from "@shared/native-effects";
 import { useState } from "react";
 
-import { FillFieldFace, FillFieldSwatch } from "./color-picker-fill-field";
 import type { RenderNestedColorPicker } from "./color-picker-nested";
-import { swatchStyle } from "./color-picker-swatch";
+import { colorSwatchPaint, swatchStyle } from "./color-picker-swatch";
 import { readFillField } from "./fill-field-reading";
 import {
   nativeEffectPaintFromCss,
@@ -12,6 +13,7 @@ import {
   NativeShaderPaintValueError,
 } from "./native-shader-paint";
 import { useNativeShaderPropertyDraft } from "./native-shader-property-draft";
+import { PaintField } from "./PaintField";
 
 export function NativeShaderPaintControls({
   label,
@@ -48,31 +50,45 @@ export function NativeShaderPaintControls({
   };
   return (
     <>
-      <button
-        type="button"
-        aria-label={label}
-        disabled={disabled || !renderColorPicker}
-        onClick={(event) => setPickerAnchor(event.currentTarget)}
-        className="flex h-7 w-44 min-w-0 items-center gap-1.5 rounded-md bg-[var(--design-editor-control-bg)] px-1.5 text-left !text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default"
-      >
-        <FillFieldFace
-          reading={readFillField({
-            paint: draft.kind === "solid" ? "solid" : "gradient",
-            value: css,
-            paintName:
-              draft.kind === "solid"
-                ? undefined
-                : t(`editPanel.colorPicker.${draft.kind}`),
-          })}
-          swatch={<FillFieldSwatch style={swatchStyle(css)} />}
-          opacity={Math.round(
-            (draft.kind === "solid"
-              ? draft.color.alpha
-              : (draft.opacity ?? 1)) * 100,
-          )}
-          mixedLabel=""
-        />
-      </button>
+      <PaintField
+        reading={readFillField({
+          paint: draft.kind === "solid" ? "solid" : "gradient",
+          value: css,
+          ...(draft.kind === "solid"
+            ? {}
+            : { paintName: t(`editPanel.colorPicker.${draft.kind}`) }),
+        })}
+        swatch={
+          <ColorSwatch
+            size="sm"
+            aria-hidden
+            {...colorSwatchPaint(swatchStyle(css))}
+          />
+        }
+        swatchTrigger={({ ariaLabel, children }) => (
+          <IconButton
+            type="button"
+            variant="ghost"
+            color="gray"
+            size="sm"
+            aria-label={ariaLabel}
+            disabled={disabled || !renderColorPicker}
+            onClick={(event) => setPickerAnchor(event.currentTarget)}
+          >
+            {children}
+          </IconButton>
+        )}
+        opacity={Math.round(
+          (draft.kind === "solid" ? draft.color.alpha : (draft.opacity ?? 1)) *
+            100,
+        )}
+        alpha={1}
+        ariaLabel={label}
+        hexLabel={label}
+        opacityLabel={label}
+        mixedLabel=""
+        disabled={disabled}
+      />
       {pickerAnchor
         ? renderColorPicker?.({
             anchor: pickerAnchor,
