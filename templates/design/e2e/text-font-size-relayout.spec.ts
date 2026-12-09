@@ -46,7 +46,6 @@ for (const mode of ["click", "drag"] as const) {
     await size.press("Enter");
     await app.settled();
     const after = await info();
-    // 64px type at line-height 1.2 needs ~77px; the 16px box was at most 42px.
     expect(after.h).toBeGreaterThanOrEqual(76);
     expect(after.h).toBeGreaterThan(before.h);
   });
@@ -71,7 +70,6 @@ test("an empty dragged text box can be typed into and stays selectable", async (
     '[data-an-primitive="text"][contenteditable="true"]',
   );
   await expect(editing).toHaveCount(1);
-  // Empty, the box is still tall enough to hold the caret.
   expect(
     await editing.evaluate((n) => (n as HTMLElement).offsetHeight),
   ).toBeGreaterThan(0);

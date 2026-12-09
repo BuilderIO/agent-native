@@ -915,11 +915,6 @@ function writeEnable(
     arrangement.direction === "horizontal" ? "row" : "column";
   frame.gap = `${arrangement.gap}px`;
   if (width !== null && height !== null) {
-    // An axis whose room is lopsided (a layer dropped somewhere in a bigger
-    // frame) has free space, not padding: writing the offset as padding
-    // would shrink the content box to the children and leave nothing for
-    // alignment to move within. Only even insets (a frame that wraps its
-    // content) are padding.
     const { hugs, padding } = arrangement;
     const left = hugs.horizontal ? padding.left : 0;
     const right = hugs.horizontal ? padding.right : 0;

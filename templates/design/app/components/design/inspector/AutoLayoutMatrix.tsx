@@ -1008,7 +1008,6 @@ function GapField({
   );
 }
 
-/** A collapsed pair that holds two different values shows both: `0, 122`. */
 export function pairedSpacingText(
   first: number,
   second: number,

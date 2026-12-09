@@ -168,7 +168,6 @@ describe("AutoLayoutMatrix", () => {
     expect(pairedSpacingText(4, 4, undefined, undefined)).toBeUndefined();
     expect(pairedSpacingText(0, 0, "auto", "auto")).toBe("auto");
     expect(pairedSpacingText(-4, 8.25, undefined, undefined)).toBe("-4, 8.3");
-    // An authored keyword on one side must stay visible beside a number.
     expect(pairedSpacingText(0, 10, "auto", undefined)).toBe("auto, 10");
     expect(pairedSpacingText(0, 0, "auto", undefined)).toBe("auto, 0");
   });

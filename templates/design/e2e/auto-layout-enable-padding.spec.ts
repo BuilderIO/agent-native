@@ -117,7 +117,6 @@ test("typing one number into a differing collapsed pair sets both sides", async 
   await horizontal.press("Enter");
   await app.settled();
   const style = await frameStyle(app, id, "padded");
-  // The editor writes the changed sides as longhands after the shorthand.
   expect(style).toMatch(/padding:\s*30px 0px 0px 20px/);
   expect(style).toMatch(/padding-left: 12px/);
   expect(style).toMatch(/padding-right: 12px/);

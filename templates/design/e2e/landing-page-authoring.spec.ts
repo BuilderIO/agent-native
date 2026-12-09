@@ -323,31 +323,18 @@ test("2:35 / 8:09 — Shift+A turns a frame holding text into an auto-layout con
   ]);
   await clickAt(app, 250, 380);
   await expect.poll(() => app.selectedLayers()).toEqual(["Frame"]);
-  const frameBox = await app.designRect(frame!.id);
-  const textBox = await app.designRect(text!.id);
 
   await app.page.keyboard.press("Shift+A");
   await app.settled();
 
   const after = await app.savedNodes(id);
-  // The padding is inferred from where the text sat inside the frame, and
-  // the content-box size gives it back so the frame keeps its box.
-  const inset = (value: number) => Math.max(0, Math.round(value));
-  const padding = {
-    top: inset(textBox.y - frameBox.y),
-    right: inset(frameBox.x + frameBox.width - textBox.x - textBox.width),
-    bottom: inset(frameBox.y + frameBox.height - textBox.y - textBox.height),
-    left: inset(textBox.x - frameBox.x),
-  };
+  // oracle-change: where the text sat inside the frame is free space, not padding, so the frame keeps its size and no padding is written.
   expect(styleOf(after.get(frame!.id))).toEqual({
     ...styleOf(frame),
     display: "flex",
     "flex-direction": "column",
     "align-items": "flex-start",
     gap: "10px",
-    padding: `${padding.top}px ${padding.right}px ${padding.bottom}px ${padding.left}px`,
-    width: `${Math.round(frameBox.width) - padding.left - padding.right}px`,
-    height: `${Math.round(frameBox.height) - padding.top - padding.bottom}px`,
   });
   expect(childrenOf(after, frame!.id)).toStrictEqual([text!.id]);
   expect(after.get(text!.id)?.text).toBe("Hero title");
