@@ -72,15 +72,9 @@ export default defineAction({
         "Route paths to place/refresh as screens (e.g. ['/', '/settings']). " +
           "Defaults to the design's existing fusion screen paths, or ['/'] if none exist.",
       ),
-    wake: z
-      .boolean()
-      .default(true)
-      .describe(
-        "Set false for background polls: returns the saved state without waking a stopped container.",
-      ),
   }),
   mcpTool: "search",
-  run: async ({ designId, paths, wake }, ctx) => {
+  run: async ({ designId, paths }, ctx) => {
     if (!(await isFullAppBuildingEnabled(ctx))) {
       fail("Full app building is not enabled", {
         errorCode: "full_app_building_disabled",
@@ -100,7 +94,7 @@ export default defineAction({
     }
 
     // A local session's app runs on the user's machine, not in a container.
-    if (fusionApp.projectId === "local" || !wake) {
+    if (fusionApp.projectId === "local") {
       return {
         status: fusionApp.status,
         ...(fusionApp.previewUrl ? { previewUrl: fusionApp.previewUrl } : {}),
