@@ -2,11 +2,14 @@ import {
   ReviewAuthorAvatar,
   type ReviewAgentKind,
 } from "@agent-native/toolkit/app/review";
+import {
+  CommentPin,
+  CommentPinAvatar,
+  CommentPinCount,
+} from "@agent-native/toolkit/ui/base-ui/comment-pin";
+import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
 import { IconCircleCheck } from "@tabler/icons-react";
 import type { ComponentPropsWithRef } from "react";
-
-import { Spinner } from "@/components/ui/spinner";
-import { cn } from "@/lib/utils";
 
 export interface ReviewPinAuthor {
   name?: string | null;
@@ -14,7 +17,7 @@ export interface ReviewPinAuthor {
   agent?: { kind: ReviewAgentKind } | null;
 }
 
-const MAX_AUTHOR_AVATARS = 3;
+export const MAX_REVIEW_PIN_AUTHORS = 3;
 
 export function ReviewPinBadge({
   authors,
@@ -23,6 +26,7 @@ export function ReviewPinBadge({
   resolved = false,
   unread = false,
   pending = false,
+  peeking = false,
   ariaLabel,
   className,
   ...buttonProps
@@ -34,64 +38,47 @@ export function ReviewPinBadge({
   resolved?: boolean;
   unread?: boolean | undefined;
   pending?: boolean;
+  peeking?: boolean;
   ariaLabel: string;
   className?: string;
-} & Omit<ComponentPropsWithRef<"button">, "children">) {
+} & Omit<ComponentPropsWithRef<"button">, "children" | "color">) {
   const shownAuthors = uniqueReviewPinAuthors(authors).slice(
     0,
-    MAX_AUTHOR_AVATARS,
+    MAX_REVIEW_PIN_AUTHORS,
   );
   const showCount = count !== undefined && count > 1;
   return (
-    <button
-      type="button"
+    <CommentPin
       aria-label={ariaLabel}
-      className={cn(
-        "relative flex h-7 items-center rounded-[14px_14px_14px_4px] bg-popover p-0.5 shadow-md transition-transform",
-        selected &&
-          "ring-2 ring-[hsl(var(--review-pin-ring))] ring-offset-2 ring-offset-popover",
-        className,
-      )}
+      unread={unread}
+      selected={selected}
+      resolved={resolved}
+      peeking={peeking}
+      className={className}
       {...buttonProps}
     >
       {pending ? (
-        <Spinner className="mx-1 size-3" />
+        <Spinner />
       ) : (
         shownAuthors.map((author, index) => (
-          <ReviewAuthorAvatar
-            key={authorKey(author) ?? index}
-            name={author.name?.trim() || author.email?.trim() || ""}
-            email={author.email}
-            agent={author.agent}
-            size={24}
-            decorative
-            className={cn("border-2 border-popover", index > 0 && "-ml-2")}
-          />
+          <CommentPinAvatar key={authorKey(author) ?? index}>
+            <ReviewAuthorAvatar
+              name={author.name?.trim() || author.email?.trim() || ""}
+              email={author.email}
+              agent={author.agent}
+              size={24}
+              decorative
+            />
+          </CommentPinAvatar>
         ))
       )}
       {showCount && !pending ? (
-        <span className="pl-[13px] pr-1.5 text-[11px] font-semibold leading-none text-foreground">
-          {count}
-        </span>
+        <CommentPinCount>{count}</CommentPinCount>
       ) : null}
       {resolved && !pending ? (
-        <IconCircleCheck
-          aria-hidden="true"
-          data-review-pin-resolved-check
-          className={cn(
-            "mr-1.5 size-3 shrink-0 text-muted-foreground",
-            !showCount && "ml-1.5",
-          )}
-        />
+        <IconCircleCheck aria-hidden="true" data-review-pin-resolved-check />
       ) : null}
-      {unread && !pending ? (
-        <span
-          aria-hidden="true"
-          data-review-pin-unread-dot
-          className="absolute -right-1 -top-1 size-2.5 rounded-full bg-[hsl(var(--review-pin-ring))] ring-2 ring-popover"
-        />
-      ) : null}
-    </button>
+    </CommentPin>
   );
 }
 

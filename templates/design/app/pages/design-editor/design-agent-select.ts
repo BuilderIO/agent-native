@@ -4,6 +4,7 @@ import {
   useAgentSelectableSource,
   type AgentSelectable,
 } from "@agent-native/toolkit/app/agent-select";
+import { restoreCanvasImageUrls } from "@shared/canvas-image-url";
 import { useEffect, useMemo, useRef } from "react";
 
 import { nodeRepromptSubtreeExcerpt } from "@/lib/node-reprompt";
@@ -145,7 +146,9 @@ export function designElementSelectable(
     title: label,
     getContext: () => {
       const outerHtmlExcerpt = stripInlineBytes(
-        nodeRepromptSubtreeExcerpt(element.outerHTML),
+        nodeRepromptSubtreeExcerpt(
+          restoreCanvasImageUrls(element.outerHTML, window.location.origin),
+        ),
         "placeholder",
       );
       return [

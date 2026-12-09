@@ -32,6 +32,11 @@ import {
   installLocalContextXray,
 } from "./context-xray-local.js";
 import {
+  copyFollowingLinks,
+  linkKind,
+  replaceFollowingLinks,
+} from "./copy-following-links.js";
+import {
   detectInstalledClients,
   isHomeDirectory,
 } from "./installed-clients.js";
@@ -40,6 +45,7 @@ import {
   installScreenMemoryForClient,
   resolveScreenMemoryStoreDir,
 } from "./mcp.js";
+import { shimSpawnTarget } from "./process.js";
 import {
   createAgentSymlink,
   prepareAgentSymlink,
@@ -47,12 +53,13 @@ import {
 } from "./setup-agents.js";
 import {
   ASSETS_SKILL_MD,
-  AN_COMMAND_MD,
+  AN_COMMANDS,
   AN_SKILL_MD,
   CANVAS_REFERENCE_MD,
   CONNECTION_REFERENCE_MD,
   CONTENT_SKILL_MD,
   DESIGN_EXPLORATION_SKILL_MD,
+  DESIGN_REMIX_SKILL_MD,
   DESIGN_VISUAL_EDIT_SKILL_MD,
   DOCUMENT_QUALITY_REFERENCE_MD,
   EXEMPLAR_REFERENCE_MD,
@@ -289,6 +296,7 @@ export const BUILT_IN_APP_SKILLS = {
     skillName: "design-exploration",
     extraSkills: {
       "visual-edit": DESIGN_VISUAL_EDIT_SKILL_MD,
+      remix: DESIGN_REMIX_SKILL_MD,
     },
     manifest: normalizeAppSkillManifest({
       schemaVersion: 1,
@@ -317,6 +325,11 @@ export const BUILT_IN_APP_SKILLS = {
           action: "add-localhost-screens",
           path: "/design",
         },
+        {
+          id: "remix",
+          action: "add-localhost-screens",
+          path: "/design",
+        },
       ],
       skills: [
         {
@@ -328,6 +341,11 @@ export const BUILT_IN_APP_SKILLS = {
           path: "skills/visual-edit",
           visibility: "exported",
           exportAs: "visual-edit",
+        },
+        {
+          path: "skills/remix",
+          visibility: "exported",
+          exportAs: "remix",
         },
       ],
       hostAdapters: [
@@ -572,6 +590,8 @@ const BUILT_IN_APP_SKILL_ALIASES = {
   "visual-edit": "design",
   "local-visual-edit": "design",
   "design-visual-edit": "design",
+  remix: "design",
+  "design-remix": "design",
   "ux-exploration": "design",
   "agent-native-design": "design",
   "agent-native-design-exploration": "design",
@@ -617,6 +637,7 @@ const BUILT_IN_APP_SKILL_DISPLAY_ALIASES = {
     "design-exploration",
     "visual-edit",
     "local-visual-edit",
+    "remix",
     "ux-exploration",
     "agent-native-design-exploration",
   ],
@@ -946,7 +967,7 @@ function explicitlyTargetsRewind(parsed: ParsedSkillsArgs): boolean {
 }
 
 const REWIND_MISSING_STORE_ERROR =
-  "No local Clips Screen Memory store was found. Clips Desktop is required for Rewind. Download and launch the signed app from https://clips.agent-native.com/download, turn Rewind on, then run the setup again. Clips Desktop was not installed or enabled automatically.";
+  "No local Clips Screen Memory store was found. Rewind setup requires an existing standalone Clips Desktop installation. If you already have it, launch it, enable Rewind, then run the setup again.";
 
 function preflightRewindStore(parsed: ParsedSkillsArgs): string | undefined {
   if (parsed.command !== "add" || !explicitlyTargetsRewind(parsed))
@@ -1049,6 +1070,9 @@ function builtInOnlySkillNames(target: string): string[] | undefined {
     normalized === "design-visual-edit"
   ) {
     return ["visual-edit"];
+  }
+  if (normalized === "remix" || normalized === "design-remix") {
+    return ["remix"];
   }
   return undefined;
 }
@@ -1483,10 +1507,15 @@ export function builtInCommandsRootForAgent(
   return path.join(home, ".claude", "commands");
 }
 
+function slashCommandsForBuiltInSkill(
+  skillName: string,
+): readonly (readonly [name: string, content: string])[] {
+  if (skillName === "an") return Object.entries(AN_COMMANDS);
+  const command = slashCommandForBuiltInSkill(skillName);
+  return command ? [[skillName, command]] : [];
+}
+
 function slashCommandForBuiltInSkill(skillName: string): string | null {
-  if (skillName === "an") {
-    return AN_COMMAND_MD;
-  }
   if (skillName === "visual-plan") {
     return `---
 description: Create an interactive Agent-Native visual plan for the current task.
@@ -1559,10 +1588,8 @@ function builtInInstructionPaths(
     for (const bundle of bundles) {
       const dir = path.join(root, bundle.skillName);
       written.push(dir);
-      const command = slashCommandForBuiltInSkill(bundle.skillName);
-      if (command) {
-        const commandPath = path.join(commandsRoot, `${bundle.skillName}.md`);
-        written.push(commandPath);
+      for (const [name] of slashCommandsForBuiltInSkill(bundle.skillName)) {
+        written.push(path.join(commandsRoot, `${name}.md`));
       }
     }
   }
@@ -1593,9 +1620,10 @@ function installBuiltInInstructions(
     );
     for (const bundle of bundles) {
       writeSkillFolder(path.join(root, bundle.skillName), bundle);
-      const command = slashCommandForBuiltInSkill(bundle.skillName);
-      if (command) {
-        const commandPath = path.join(commandsRoot, `${bundle.skillName}.md`);
+      for (const [name, command] of slashCommandsForBuiltInSkill(
+        bundle.skillName,
+      )) {
+        const commandPath = path.join(commandsRoot, `${name}.md`);
         fs.mkdirSync(path.dirname(commandPath), { recursive: true });
         fs.writeFileSync(commandPath, command, "utf-8");
       }
@@ -1608,6 +1636,8 @@ interface InstallPathSnapshot {
   target: string;
   backup: string;
   existed: boolean;
+  /** Set when the target is itself a link, which is put back as written. */
+  link?: { target: string; type: "file" | "dir" };
 }
 
 function snapshotInstallPaths(
@@ -1616,9 +1646,24 @@ function snapshotInstallPaths(
 ): InstallPathSnapshot[] {
   return [...new Set(targets)].map((target, index) => {
     const backup = path.join(backupRoot, `snapshot-${index}`);
-    const existed = fs.existsSync(target);
-    if (existed) fs.cpSync(target, backup, { recursive: true });
-    return { target, backup, existed };
+    const stat = fs.lstatSync(target, { throwIfNoEntry: false });
+    if (!stat) return { target, backup, existed: false };
+    if (!stat.isSymbolicLink()) {
+      fs.cpSync(target, backup, { recursive: true, verbatimSymlinks: true });
+      return { target, backup, existed: true };
+    }
+    // A link is recreated, not copied: a copy would make a relative target
+    // absolute, and cpSync can't copy back a relative link that dangles in
+    // the backup. A linked file's contents are kept as well, since the
+    // install writes through the link.
+    const resolved = fs.statSync(target, { throwIfNoEntry: false });
+    if (resolved?.isFile()) fs.copyFileSync(target, backup);
+    return {
+      target,
+      backup,
+      existed: true,
+      link: { target: fs.readlinkSync(target), type: linkKind(target) },
+    };
   });
 }
 
@@ -1640,7 +1685,21 @@ function restoreInstallPaths(
     fs.rmSync(snapshot.target, { recursive: true, force: true });
     if (snapshot.existed) {
       fs.mkdirSync(path.dirname(snapshot.target), { recursive: true });
-      fs.cpSync(snapshot.backup, snapshot.target, { recursive: true });
+      if (snapshot.link) {
+        createAgentSymlink(
+          snapshot.link.target,
+          snapshot.target,
+          snapshot.link.type,
+        );
+        if (fs.existsSync(snapshot.backup)) {
+          fs.copyFileSync(snapshot.backup, snapshot.target);
+        }
+      } else {
+        fs.cpSync(snapshot.backup, snapshot.target, {
+          recursive: true,
+          verbatimSymlinks: true,
+        });
+      }
     }
   }
   for (const snapshot of snapshots) {
@@ -1817,9 +1876,7 @@ function bundledScaffoldSkillsDir(templateName: string): string {
   if (cached) return cached;
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "an-layer-skills-"));
   const skillsDir = path.join(root, ".agents", "skills");
-  fs.cpSync(bundledScaffoldSkillsDir(layer.base), skillsDir, {
-    recursive: true,
-  });
+  copyFollowingLinks(bundledScaffoldSkillsDir(layer.base), skillsDir);
   applyTemplateLayer(templateDir, layer, root, { only: ".agents/skills" });
   layeredScaffoldSkillsDirs.set(templateName, skillsDir);
   return skillsDir;
@@ -2197,22 +2254,35 @@ function copyScaffoldGuidanceSkills(
     allowedSkills,
   )) {
     if (existing && !existing.has(skill)) continue;
+    const sourceSkillDir = path.join(sourceRoot, skill);
     const targetSkillDir = path.join(targetRoot, skill);
     if (
       fs.existsSync(targetSkillDir) &&
-      fs.lstatSync(targetSkillDir).isSymbolicLink()
+      fs.lstatSync(targetSkillDir).isSymbolicLink() &&
+      !isMachineOnlyLinkTo(targetSkillDir, sourceSkillDir)
     ) {
       continue;
     }
-    fs.rmSync(targetSkillDir, { recursive: true, force: true });
-    fs.cpSync(path.join(sourceRoot, skill), targetSkillDir, {
-      recursive: true,
-      dereference: true,
-    });
+    replaceFollowingLinks(sourceSkillDir, targetSkillDir);
   }
 }
 
-export { copyScaffoldGuidanceSkills as _copyScaffoldGuidanceSkills };
+// Before 0.221, refreshing a copied skill could write an absolute link to its
+// source instead of a copy (#8231). That link only resolves on the machine
+// that wrote it, so it is copied again; links that point anywhere else stay.
+// The caller has already checked that the link resolves.
+function isMachineOnlyLinkTo(linkPath: string, sourceDir: string): boolean {
+  return (
+    path.isAbsolute(fs.readlinkSync(linkPath)) &&
+    fs.realpathSync(linkPath) === fs.realpathSync(sourceDir)
+  );
+}
+
+export {
+  copyScaffoldGuidanceSkills as _copyScaffoldGuidanceSkills,
+  restoreInstallPaths as _restoreInstallPaths,
+  snapshotInstallPaths as _snapshotInstallPaths,
+};
 
 function updateScaffoldGuidanceStates(
   states: ScaffoldGuidanceState[],
@@ -2263,9 +2333,15 @@ function ensureWorkspaceRootSkillsLink(
   try {
     createAgentSymlink(target, linkPath, "dir");
   } catch {
+    // Staged, so a copy that fails leaves no partial folder, and the next
+    // update tries again.
     try {
-      fs.cpSync(sharedSkillsDir, linkPath, { recursive: true });
-    } catch {}
+      replaceFollowingLinks(sharedSkillsDir, linkPath);
+    } catch (error) {
+      console.warn(
+        `[skills] Couldn't link or copy the shared skills to ${linkPath}: ${(error as Error).message}`,
+      );
+    }
   }
 }
 
@@ -2283,7 +2359,13 @@ function refreshCopiedClaudeSkills(projectRoot: string): void {
       listImmediateSkillDirs(agentsSkillsDir),
       false,
     );
-  } catch {}
+  } catch (error) {
+    // The update goes on without this refresh, but says so: what was there
+    // stays, which may be a link that only works on the machine that made it.
+    console.warn(
+      `[skills] Couldn't refresh the copied skills in ${claudeSkillsDir}: ${(error as Error).message}`,
+    );
+  }
 }
 
 function repairScaffoldAgentLinks(states: ScaffoldGuidanceState[]): void {
@@ -2610,6 +2692,11 @@ const BUILT_IN_SKILL_PROMPT_OPTIONS: SkillsTargetPromptContext["options"] = [
     value: "visual-edit",
     label: "visual-edit",
     hint: "Open a running local app in Design overview mode as URL-backed iframe screens.",
+  },
+  {
+    value: "remix",
+    label: "remix",
+    hint: "Rebuild part of another website in your site from Design, with live knobs.",
   },
   {
     value: "context-xray",
@@ -3441,10 +3528,11 @@ async function runCommand(
     const silent = options.stdio === "silent";
     const stdoutChunks: Buffer[] = [];
     const stderrChunks: Buffer[] = [];
-    const child = spawn(cmd, args, {
+    const [spawnCmd, spawnArgs, shell, shimEnv] = shimSpawnTarget(cmd, args);
+    const child = spawn(spawnCmd, spawnArgs, {
       stdio: pipeToStderr || silent ? ["inherit", "pipe", "pipe"] : "inherit",
-      shell: process.platform === "win32",
-      env: process.env,
+      shell,
+      env: { ...process.env, ...shimEnv },
     });
     if (pipeToStderr) {
       child.stdout?.on("data", (chunk) => process.stderr.write(chunk));

@@ -3,13 +3,30 @@ import { sourceContentHash } from "./source-workspace.js";
 
 export type TweakSelections = Record<string, string | number | boolean>;
 
+export function readTweakSelectionsRevision(
+  data: Readonly<Record<string, unknown>>,
+): number | null {
+  const revision = data.tweakSelectionsRevision;
+  if (revision === undefined) return 0;
+  return typeof revision === "number" &&
+    Number.isSafeInteger(revision) &&
+    revision >= 0
+    ? revision
+    : null;
+}
+
 export function tweakSelectionsHash(
   selections: Readonly<Record<string, unknown>>,
+  revision = 0,
 ): string {
   const canonicalEntries = Object.keys(selections)
     .sort()
     .map((key) => [key, selections[key]]);
-  return sourceContentHash(JSON.stringify(canonicalEntries));
+  return sourceContentHash(
+    JSON.stringify(
+      revision === 0 ? canonicalEntries : [revision, canonicalEntries],
+    ),
+  );
 }
 
 /**
@@ -23,9 +40,6 @@ export function tweakSelectionsHash(
  *
  * Tweaks without a `cssVar` are skipped (they don't map to a property).
  * A missing selection falls back to the tweak's `defaultValue`.
- * Selection keys that are themselves safe CSS custom properties are also
- * emitted directly, which lets token edits persist vars that were not part of
- * the generated tweak definition list.
  */
 const CSS_CUSTOM_PROPERTY_NAME = /^--[-_a-zA-Z0-9]+$/;
 const CSS_ATTR_TYPE_SYNTAX =
@@ -100,14 +114,6 @@ export function resolveTweaksToCssVars(
     }
   }
 
-  for (const [key, value] of Object.entries(selections)) {
-    if (!isDirectCssVarSelectionKey(key)) continue;
-    const resolved = stringifyCssVarValue(key, value);
-    if (isSafeCssTokenValue(resolved)) {
-      out[key] = resolved;
-    }
-  }
-
   return out;
 }
 
@@ -115,7 +121,7 @@ export function isDirectCssVarSelectionKey(key: string): boolean {
   return isSafeCssVarName(key);
 }
 
-function stringifyCssVarValue(
+export function stringifyCssVarValue(
   cssVar: string,
   value: string | number | boolean,
   unit?: string,

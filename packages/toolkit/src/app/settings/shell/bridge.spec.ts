@@ -71,6 +71,7 @@ describe("settings shell bridge", () => {
 
     expect(agentPages).toEqual([
       "model",
+      "approvals",
       "instructions",
       "personalization",
       "memory",

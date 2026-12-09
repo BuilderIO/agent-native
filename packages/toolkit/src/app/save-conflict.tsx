@@ -17,7 +17,8 @@ import {
 } from "@agent-native/toolkit/ui/alert-dialog";
 import { Button } from "@agent-native/toolkit/ui/button";
 import * as React from "react";
-import { toast } from "sonner";
+
+import { toast } from "./shared/toast.js";
 
 interface PendingChoice<T> {
   overlap: SaveOverlap<T>;

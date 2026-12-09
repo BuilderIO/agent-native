@@ -12,9 +12,14 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 
-vi.mock("sonner", () => ({
-  toast: { error: vi.fn(), success: vi.fn() },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: { error: vi.fn(), success: vi.fn() },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 let container: HTMLDivElement;
 let root: ReturnType<typeof createRoot>;
@@ -106,16 +111,20 @@ function renderLayer(element: ElementInfo, selectedElements?: ElementInfo[]) {
 
 function sectionTitles(): string[] {
   return Array.from(
-    container.querySelectorAll("[data-design-inspector-section-header] h3"),
+    container.querySelectorAll(".inspector-section-header h3"),
   ).map((heading) => heading.textContent ?? "");
 }
 
-function section(title: string): HTMLElement | null {
+function heading(title: string): HTMLElement | null {
   return (
-    container
-      .querySelector(`h3[aria-label="${title}"]`)
-      ?.closest<HTMLElement>("section") ?? null
+    Array.from(container.querySelectorAll<HTMLElement>("h3")).find(
+      (candidate) => candidate.textContent === title,
+    ) ?? null
   );
+}
+
+function section(title: string): HTMLElement | null {
+  return heading(title)?.closest<HTMLElement>("section") ?? null;
 }
 
 function input(label: string): HTMLInputElement | null {
@@ -201,60 +210,66 @@ describe("sections that apply to the layer", () => {
     ).toBeNull();
   });
 
-  it("keeps the Interaction state picker out of the top slot for a layer with no states", () => {
+  // oracle-change(templates/design/app/components/design/EditPanel.inspector-sections.spec.tsx): the Interaction state picker now shows only on interactive layers, so a plain rectangle has none and a button keeps it below Layout.
+  it("shows no Interaction state picker for a plain layer", () => {
     renderLayer(RECT);
+    expect(
+      container.querySelector(
+        'button[aria-label="editPanel.interactionStates.selectorLabel"]',
+      ),
+    ).toBeNull();
+  });
+
+  it("keeps the Interaction state picker out of the top slot for an interactive layer with no states", () => {
+    renderLayer(layer({ tagName: "BUTTON", primitiveKind: "rectangle" }));
     const picker = container.querySelector(
       'button[aria-label="editPanel.interactionStates.selectorLabel"]',
     );
-    const position = container.querySelector(
-      'h3[aria-label="editPanel.sections.positionLayout"]',
-    );
-    const layout = container.querySelector(
-      'h3[aria-label="editPanel.sections.layout"]',
-    );
+    const layout = heading("editPanel.sections.layout");
     expect(picker).not.toBeNull();
-    expect(position).not.toBeNull();
     expect(layout).not.toBeNull();
-    expect(
-      position!.compareDocumentPosition(picker!) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
     expect(
       layout!.compareDocumentPosition(picker!) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
   });
 
-  it("hides Corner radius on text without a box", () => {
+  it("disables Corner radius on text without a box", () => {
     renderLayer(TEXT);
-    expect(input("editPanel.labels.cornerRadius")).toBeNull();
+    // oracle-change: a layer without a box keeps Corner radius in its grid, disabled
+    expect(input("editPanel.labels.cornerRadius")?.disabled).toBe(true);
     expect(input("editPanel.labels.opacity")).not.toBeNull();
   });
 
-  it("shows a line's Length and Rotation, with no Fill or Corner radius", () => {
+  it("shows a line's Length and Rotation, with no Fill and a disabled Corner radius", () => {
     renderLayer(LINE);
     expect(sectionTitles()).not.toContain("editPanel.sections.fill");
-    expect(input("editPanel.labels.cornerRadius")).toBeNull();
+    // oracle-change: a layer without a box keeps Corner radius in its grid, disabled
+    expect(input("editPanel.labels.cornerRadius")?.disabled).toBe(true);
     expect(input("W size in pixels")).toBeNull();
     expect(input("editPanel.labels.length")?.value).toBe("303");
     expect(input("editPanel.labels.rotation")?.value).toBe("7.6°");
   });
 
-  it("gives a group no Fill, Stroke, or Corner radius", () => {
+  it("gives a group no Fill or Stroke, and a disabled Corner radius", () => {
     renderLayer(GROUP);
     expect(headerTitle()).toContain("Group");
     expect(sectionTitles()).not.toContain("editPanel.sections.fill");
     expect(sectionTitles()).not.toContain("editPanel.sections.stroke");
-    expect(input("editPanel.labels.cornerRadius")).toBeNull();
+    expect(sectionTitles()).not.toContain("editPanel.sections.border");
+    expect(sectionTitles()).not.toContain("editPanel.sections.outline");
+    // oracle-change: a layer without a box keeps Corner radius in its grid, disabled
+    expect(input("editPanel.labels.cornerRadius")?.disabled).toBe(true);
     expect(input("editPanel.labels.opacity")).not.toBeNull();
   });
 
-  it("keeps Stroke and Corner radius for several selected boxes", () => {
+  it("keeps Border, Outline and Corner radius for several selected boxes", () => {
     renderLayer(RECT, [
       RECT,
       layer({ primitiveKind: "rectangle", sourceId: "layer-2" }),
     ]);
-    expect(sectionTitles()).toContain("editPanel.sections.stroke");
+    expect(sectionTitles()).toContain("editPanel.sections.border");
+    expect(sectionTitles()).toContain("editPanel.sections.outline");
     expect(input("editPanel.labels.cornerRadius")).not.toBeNull();
   });
 });
@@ -286,11 +301,7 @@ describe("no dead or duplicate chrome", () => {
       'button[aria-label="editPanel.labels.addEffect"]',
     );
     expect(add).not.toBeNull();
-    act(() => {
-      add!.dispatchEvent(
-        new PointerEvent("pointerdown", { bubbles: true, button: 0 }),
-      );
-    });
+    act(() => add?.click());
     const items = Array.from(document.querySelectorAll('[role="menuitem"]'));
     expect(items.map((item) => item.textContent)).toContain(
       "editPanel.labels.dropShadow",
@@ -303,14 +314,49 @@ describe("no dead or duplicate chrome", () => {
     const exportSection = section("editPanel.sections.export");
     expect(exportSection).not.toBeNull();
     const labels = Array.from(
-      exportSection!.querySelectorAll(".design-sidebar-field-label"),
+      exportSection?.querySelectorAll("span.type-body-small") ?? [],
     ).map((node) => node.textContent);
     expect(labels).not.toContain("Export");
     expect(
-      exportSection!.querySelector(
-        '[data-design-inspector-section-header] button[aria-label="Add export"]',
+      exportSection?.querySelector(
+        '.inspector-section-header button[aria-label="editPanel.export.addExport"]',
       ),
     ).not.toBeNull();
+  });
+
+  it("gives a selected layer no export target until one is added", () => {
+    renderLayer(RECT);
+    const exportSection = section("editPanel.sections.export");
+    expect(
+      exportSection?.querySelector('[aria-label^="Remove export"]'),
+    ).toBeNull();
+    expect(exportSection?.querySelector('[aria-label^="Export "]')).toBeNull();
+    expect(exportSection?.textContent).not.toContain("Preview");
+    act(() => {
+      exportSection
+        ?.querySelector<HTMLButtonElement>(
+          'button[aria-label="editPanel.export.addExport"]',
+        )
+        ?.click();
+    });
+    expect(
+      section("editPanel.sections.export")?.querySelectorAll(
+        '[aria-label^="editPanel.export.removeExport"]',
+      ),
+    ).toHaveLength(1);
+  });
+
+  it("gives a multi-selection no export target until one is added", () => {
+    renderLayer(RECT, [RECT, TEXT]);
+    const exportSection = section("editPanel.sections.export");
+    expect(
+      exportSection?.querySelector('[aria-label^="editPanel.export"]'),
+    ).not.toBeNull();
+    expect(
+      exportSection?.querySelector(
+        '[aria-label^="editPanel.export.removeExport"]',
+      ),
+    ).toBeNull();
   });
 });
 
@@ -322,5 +368,68 @@ describe("bare-number values", () => {
     expect(input("W size in pixels")?.value ?? headerTitle()).not.toContain(
       ".",
     );
+  });
+});
+
+describe("tweaks section", () => {
+  const WAVE_SPEED = {
+    id: "wave-speed",
+    label: "Wave speed",
+    type: "slider" as const,
+    min: 0,
+    max: 4,
+    step: 0.1,
+    defaultValue: 1,
+    cssVar: "--wave-speed",
+    scope: { screenId: "home", nodeId: "wave" },
+  };
+  const FILES = [
+    {
+      id: "home",
+      content:
+        '<section data-agent-native-node-id="hero"><canvas data-agent-native-node-id="wave"></canvas><h1 data-agent-native-node-id="layer-1">Hi</h1></section>',
+    },
+  ];
+
+  function renderWithTweaks(element: ElementInfo | null) {
+    act(() =>
+      root.render(
+        <QueryClientProvider client={new QueryClient()}>
+          <EditPanel
+            selectedElement={element}
+            selectedScreenGeometry={{
+              id: "home",
+              title: "Home",
+              x: 0,
+              y: 0,
+              width: 800,
+              height: 600,
+            }}
+            fileId="home"
+            files={FILES}
+            tweaks={[WAVE_SPEED]}
+            tweakValues={{ "wave-speed": 2 }}
+            onTweakChange={vi.fn()}
+            viewMode="overview"
+            mode="edit"
+            onStyleChange={vi.fn()}
+            onStylesChange={vi.fn()}
+          />
+        </QueryClientProvider>,
+      ),
+    );
+  }
+
+  it("lists the knobs of the selected screen's effect, already open", () => {
+    renderWithTweaks(null);
+    const tweaks = section("designEditor.tweaks");
+    expect(tweaks?.textContent).toContain("Wave speed");
+  });
+
+  it("shows the knobs on the effect's parent but not its sibling", () => {
+    renderWithTweaks(layer({ sourceId: "hero" }));
+    expect(section("designEditor.tweaks")).not.toBeNull();
+    renderWithTweaks(layer({ sourceId: "layer-1" }));
+    expect(section("designEditor.tweaks")).toBeNull();
   });
 });

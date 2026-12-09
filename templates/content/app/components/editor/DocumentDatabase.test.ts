@@ -13,6 +13,7 @@ import type {
   DocumentPropertyValue,
 } from "@shared/api";
 import { compactContentDatabaseItems } from "@shared/database-row-properties";
+import { databaseHeaderFitWidth } from "@shared/database-table-column-sizing";
 import { describe, expect, it, vi } from "vitest";
 
 import {
@@ -21,6 +22,7 @@ import {
   databaseNavigationStateFitsKeepaliveBudget,
   fitDatabaseNavigationState,
 } from "./database/navigation-state";
+import { measureDatabaseLabel } from "./database/table-column-widths";
 import {
   addDatabaseView,
   appendDatabaseFilter,
@@ -87,8 +89,6 @@ import {
   databaseVisibleGroups,
   databaseGridColumns,
   databaseItemPropertyForColumn,
-  databaseInlineFilterLabel,
-  databaseFilterRuleCandidate,
   databaseViewSummaries,
   databaseViewItemGroups,
   databaseResultCountLabel,
@@ -96,7 +96,6 @@ import {
   deleteDatabaseView,
   duplicateDatabaseView,
   isDatabasePropertyVisibleInView,
-  moveDatabaseFilter,
   moveDatabaseSort,
   moveDatabaseViewProperty,
   moveDatabaseView,
@@ -104,7 +103,10 @@ import {
   normalizeClientDatabaseRowDensity,
   normalizeClientDatabaseViewConfig,
   orderDatabasePropertiesForView,
+  databaseRowBatches,
+  databaseRowSelectionRange,
   pruneDatabaseRowSelection,
+  setDatabaseRowsSelection,
   reconcileDatabaseViewSelection,
   reorderDatabaseView,
   reorderDatabaseViewProperty,
@@ -408,40 +410,9 @@ describe("database property picker", () => {
       }).map((item) => item.key),
     ).toEqual(["number", "date", "end"]);
   });
-
-  it("prefers an unfiltered field for a new rule but never runs out", () => {
-    const filterOn = (key: string): DatabaseFilter => ({
-      key,
-      label: key,
-      operator: "is_not_empty",
-      value: "",
-    });
-
-    expect(databaseFilterRuleCandidate(properties, []).key).toBe("number");
-    expect(
-      databaseFilterRuleCandidate(properties, [
-        filterOn("number"),
-        filterOn("checkbox"),
-      ]).key,
-    ).toBe("date");
-    expect(
-      databaseFilterRuleCandidate(
-        properties,
-        ["number", "checkbox", "date", "end"].map(filterOn),
-      ).key,
-    ).toBe("name");
-    expect(
-      databaseFilterRuleCandidate(
-        properties,
-        ["name", "number", "checkbox", "date", "end"].map(filterOn),
-      ).key,
-    ).toBe("number");
-    expect(databaseFilterRuleCandidate([], [filterOn("name")]).key).toBe(
-      "name",
-    );
-  });
 });
 
+// oracle-change: the tests of the new-rule field picker, inline chip labels and filter reordering went with those helpers, which the shared filter kit replaces
 describe("database view filtering", () => {
   it("supports number comparisons", () => {
     expect(
@@ -499,17 +470,6 @@ describe("database view filtering", () => {
         value: JSON.stringify(["2026-05-26", "2026-05-20"]),
       }),
     ).toEqual(["Alpha", "Beta"]);
-    expect(
-      databaseInlineFilterLabel(
-        {
-          key: "date",
-          label: "Publish date",
-          operator: "between",
-          value: JSON.stringify(["2026-05-20", "2026-05-26"]),
-        },
-        properties,
-      ),
-    ).toBe("Publish date: 2026-05-20 to 2026-05-26");
   });
 
   it("supports option-backed select filters by stable id and label", () => {
@@ -767,31 +727,28 @@ describe("database view filtering", () => {
 
     expect(databaseFilterOptionChoices("owner", [ownerProperty], rows)).toEqual(
       [
+        { id: "@me", name: "Me", color: "gray" },
         { id: "alice@example.com", name: "Alice", color: "gray" },
         { id: "Apoorva V", name: "Apoorva V", color: "gray" },
         { id: "Alice Moore", name: "Alice Moore", color: "gray" },
         { id: "Dev", name: "Dev", color: "gray" },
       ],
     );
-    expect(
-      databaseFilterOptionChoices(
-        "owner",
-        [ownerProperty],
+    const ownedByMe = (viewerEmail: string) =>
+      applyDatabaseView(
         rows,
-        "alice@example.com",
-      ),
-    ).toEqual([
-      {
-        id: "__current_user__:alice@example.com",
-        name: "Me",
-        color: "gray",
-        filterValue: "alice@example.com",
-      },
-      { id: "alice@example.com", name: "Alice", color: "gray" },
-      { id: "Apoorva V", name: "Apoorva V", color: "gray" },
-      { id: "Alice Moore", name: "Alice Moore", color: "gray" },
-      { id: "Dev", name: "Dev", color: "gray" },
-    ]);
+        [ownerProperty],
+        "",
+        [{ key: "owner", label: "Owner", operator: "contains", value: "@me" }],
+        [],
+        "and",
+        viewerEmail,
+      ).map((row) => row.document.title);
+    expect([
+      ownedByMe("Alice@Example.com"),
+      ownedByMe("dev@example.com"),
+      ownedByMe(""),
+    ]).toEqual([["Alpha"], [], []]);
     expect(
       databaseFilterOptionPropertyForKey("owner", [ownerProperty])?.definition
         .name,
@@ -828,122 +785,6 @@ describe("database view filtering", () => {
         [],
       ).map((row) => row.document.title),
     ).toEqual(["Gamma"]);
-  });
-
-  it("summarizes inline filter chips with selected values", () => {
-    const ownerProperty = property("owner", "Owner", "person");
-
-    expect(
-      databaseInlineFilterLabel(
-        {
-          key: "owner",
-          label: "Owner",
-          operator: "contains",
-          value: "Alice Moore",
-        },
-        [ownerProperty],
-      ),
-    ).toBe("Owner: Alice Moore");
-    expect(
-      databaseInlineFilterLabel(
-        {
-          key: "owner",
-          label: "Owner",
-          operator: "contains",
-          value: "",
-        },
-        [ownerProperty],
-      ),
-    ).toBe("Owner");
-    expect(
-      databaseInlineFilterLabel(
-        {
-          key: "owner",
-          label: "Owner",
-          operator: "is_empty",
-          value: "",
-        },
-        [ownerProperty],
-      ),
-    ).toBe("Owner: is empty");
-  });
-
-  it("names the operator on a chip unless it reads as a plain match", () => {
-    const chipProperties = [
-      property("status", "Status", "status", null, {
-        options: [{ id: "done", name: "done", color: "green" }],
-      }),
-      property("context", "Context", "multi_select", null, {
-        options: [
-          { id: "builder", name: "Builder", color: "blue" },
-          { id: "agent-native", name: "Agent-Native", color: "purple" },
-        ],
-      }),
-      property("rank", "Rank", "number"),
-      property("deadline", "Deadline", "date"),
-      property("done", "Done", "checkbox"),
-    ];
-    const chip = (
-      key: string,
-      label: string,
-      operator: DatabaseFilter["operator"],
-      value = "",
-    ) =>
-      databaseInlineFilterLabel(
-        { key, label, operator, value },
-        chipProperties,
-      );
-    const context = JSON.stringify(["Builder", "Agent-Native"]);
-
-    expect(chip("status", "Status", "does_not_equal", "done")).toBe(
-      "Status: is not done",
-    );
-    expect(chip("status", "Status", "contains", "done")).toBe("Status: done");
-    expect(chip("context", "Context", "does_not_equal", context)).toBe(
-      "Context: does not contain Builder, Agent-Native",
-    );
-    expect(chip("context", "Context", "contains", context)).toBe(
-      "Context: Builder, Agent-Native",
-    );
-
-    expect(chip("name", "Name", "contains", "foo")).toBe("Name: foo");
-    expect(chip("name", "Name", "equals", "foo")).toBe("Name: is foo");
-    expect(chip("name", "Name", "does_not_equal", "foo")).toBe(
-      "Name: is not foo",
-    );
-
-    expect(chip("rank", "Rank", "equals", "25")).toBe("Rank: = 25");
-    expect(chip("rank", "Rank", "does_not_equal", "25")).toBe("Rank: ≠ 25");
-    expect(chip("rank", "Rank", "greater_than", "25")).toBe("Rank: > 25");
-    expect(chip("rank", "Rank", "less_than", "25")).toBe("Rank: < 25");
-    expect(chip("rank", "Rank", "greater_than_or_equal", "25")).toBe(
-      "Rank: ≥ 25",
-    );
-    expect(chip("rank", "Rank", "less_than_or_equal", "25")).toBe("Rank: ≤ 25");
-    expect(chip("rank", "Rank", "is_not_empty")).toBe("Rank: is not empty");
-
-    expect(chip("deadline", "Deadline", "equals", "2026-11-01")).toBe(
-      "Deadline: is 2026-11-01",
-    );
-    expect(chip("deadline", "Deadline", "does_not_equal", "2026-11-01")).toBe(
-      "Deadline: is not 2026-11-01",
-    );
-    expect(chip("deadline", "Deadline", "before", "2026-11-01")).toBe(
-      "Deadline: before 2026-11-01",
-    );
-    expect(chip("deadline", "Deadline", "after", "2026-11-01")).toBe(
-      "Deadline: after 2026-11-01",
-    );
-    expect(
-      chip(
-        "deadline",
-        "Deadline",
-        "between",
-        JSON.stringify(["2026-11-01", "2026-11-30"]),
-      ),
-    ).toBe("Deadline: 2026-11-01 to 2026-11-30");
-
-    expect(chip("done", "Done", "is_checked")).toBe("Done: checked");
   });
 
   it("can match any active filter instead of requiring every filter", () => {
@@ -1534,30 +1375,6 @@ describe("database column filters", () => {
     });
   });
 
-  it("reorders stacked filters", () => {
-    const filters: DatabaseFilter[] = [
-      { key: "name", label: "Name", operator: "contains", value: "a" },
-      {
-        key: "number",
-        label: "Priority",
-        operator: "greater_than",
-        value: "4",
-      },
-      {
-        key: "checkbox",
-        label: "Done",
-        operator: "is_checked",
-        value: "",
-      },
-    ];
-
-    expect(
-      moveDatabaseFilter(filters, 0, "down").map((filter) => filter.key),
-    ).toEqual(["number", "name", "checkbox"]);
-    expect(moveDatabaseFilter(filters, 0, "up")).toBe(filters);
-    expect(moveDatabaseFilter(filters, 2, "down")).toBe(filters);
-  });
-
   it("counts active search, sort, and filter constraints", () => {
     expect(
       activeDatabaseConstraintCount(
@@ -1757,6 +1574,36 @@ describe("new database item defaults", () => {
     ).toEqual({
       owner: ["Alice Moore", "apoorva@example.com"],
     });
+  });
+
+  it("assigns a row added in a Me view to whoever adds it", () => {
+    const ownerProperty = property("owner", "Owner", "person");
+    const meFilter = {
+      key: "owner",
+      label: "Owner",
+      operator: "contains" as const,
+      value: JSON.stringify(["@me", "lin@example.com"]),
+    };
+
+    expect([
+      databasePropertyValuesForNewItem(
+        [meFilter],
+        [ownerProperty],
+        "and",
+        "ada@example.com",
+      ),
+      databasePropertyValuesForNewItem([meFilter], [ownerProperty], "and"),
+      databasePropertyValuesForNewItem(
+        [{ ...meFilter, operator: "equals" }],
+        [ownerProperty],
+        "and",
+        "ada@example.com",
+      ),
+    ]).toEqual([
+      { owner: ["ada@example.com", "lin@example.com"] },
+      { owner: ["lin@example.com"] },
+      { owner: ["ada@example.com", "lin@example.com"] },
+    ]);
   });
 
   it("copies checkbox filters into new row property values", () => {
@@ -1996,13 +1843,14 @@ describe("new database item defaults", () => {
 });
 
 describe("database column sizing", () => {
-  it("uses saved column widths in the table grid", () => {
+  it("uses saved column widths and opens a checkbox column at its header", () => {
+    const done = databaseHeaderFitWidth("Done", measureDatabaseLabel);
     expect(
       databaseGridColumns(properties, true, {
         name: 300,
         number: 220,
       }),
-    ).toBe("300px 220px 180px 180px 180px 36px");
+    ).toBe(`300px 220px ${done}px 180px 180px 36px`);
   });
 });
 
@@ -2562,6 +2410,63 @@ describe("database item preview", () => {
     );
     const emptySelection: string[] = [];
     expect(pruneDatabaseRowSelection(emptySelection, [])).toBe(emptySelection);
+  });
+
+  it("shift-selects the displayed rows between the last toggled row and the clicked one", () => {
+    const row = (itemId: string, groupId: string | null = null) => ({
+      itemId,
+      groupId,
+    });
+    const order = ["a", "b", "c", "d", "e"].map((id) => row(id));
+
+    expect(databaseRowSelectionRange(order, row("b"), row("d"))).toEqual([
+      "b",
+      "c",
+      "d",
+    ]);
+    expect(databaseRowSelectionRange(order, row("d"), row("b"))).toEqual([
+      "b",
+      "c",
+      "d",
+    ]);
+    expect(databaseRowSelectionRange(order, row("gone"), row("c"))).toEqual([
+      "c",
+    ]);
+
+    const grouped = [
+      row("a", "todo"),
+      row("b", "todo"),
+      row("c", "todo"),
+      row("a", "done"),
+      row("d", "done"),
+      row("e", "done"),
+    ];
+    expect(
+      databaseRowSelectionRange(grouped, row("a", "todo"), row("e", "done")),
+    ).toEqual(["a", "b", "c", "a", "d", "e"]);
+    expect(
+      databaseRowSelectionRange(grouped, row("b", "todo"), row("a", "done")),
+    ).toEqual(["b", "c", "a"]);
+    expect(
+      databaseRowSelectionRange(grouped, row("a", "gone"), row("d", "done")),
+    ).toEqual(["d"]);
+
+    expect(setDatabaseRowsSelection(["e", "b"], ["b", "c", "c"], true)).toEqual(
+      ["e", "b", "c"],
+    );
+    expect(
+      setDatabaseRowsSelection(["a", "b", "c"], ["b", "c"], false),
+    ).toEqual(["a"]);
+  });
+
+  it("splits a bulk edit into batches the server accepts", () => {
+    const rows = Array.from({ length: 250 }, (_, index) => index);
+
+    expect(databaseRowBatches(rows).map((batch) => batch.length)).toEqual([
+      100, 100, 50,
+    ]);
+    expect(databaseRowBatches(rows).flat()).toEqual(rows);
+    expect(databaseRowBatches([])).toEqual([]);
   });
 
   it("keeps bulk-editable selected row properties to editable non-computed fields", () => {

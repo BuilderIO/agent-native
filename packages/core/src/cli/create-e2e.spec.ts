@@ -370,6 +370,13 @@ describe("standalone scaffold — chat template", { timeout: 180_000 }, () => {
     expect(pkg.devDependencies?.["@react-router/fs-routes"]).toBeUndefined();
     expect(pkg.devDependencies?.["react-router"]).toBeUndefined();
     expect(pkg.devDependencies?.vite).toBeUndefined();
+    const workspaceYaml = fs.readFileSync(
+      path.join(tmpDir, "test-app", "pnpm-workspace.yaml"),
+      "utf-8",
+    );
+    expect(
+      parseYaml(workspaceYaml).overrides["@react-router/fs-routes>minimatch"],
+    ).toBe("10.2.6");
   });
 
   it("catalog: refs resolve to semver-like strings", async () => {
@@ -2032,6 +2039,7 @@ describe("build artifacts", () => {
 
   it("core package.json only uses workspace:* for publishable package deps", () => {
     const publishableWorkspaceDeps = new Set([
+      "@agent-native/actions",
       "@agent-native/agentkit",
       "@agent-native/recap-cli",
       "@agent-native/toolkit",

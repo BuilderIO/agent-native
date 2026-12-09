@@ -28,6 +28,7 @@ const rawClient = {
   },
 };
 vi.mock("../../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => rawClient,
   isProductionServerlessFunctionRuntime: () => false,
 }));
@@ -42,6 +43,7 @@ const {
   amendSuggestion,
   rebaseSuggestion,
   recordDecision,
+  reopenAcceptedSuggestion,
   __resetSuggestionTablesForTests,
 } = await import("./store.js");
 
@@ -49,7 +51,7 @@ const { __resetStoreLedgerSnapshotForTests } =
   await import("../../db/store-registry.js");
 
 beforeEach(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   __resetStoreLedgerSnapshotForTests();
   __resetSuggestionTablesForTests();
   await ensureSuggestionTables();
@@ -357,5 +359,35 @@ describe("suggestion store", () => {
       ["mcp", "claude-code"],
       [null, null],
     ]);
+  });
+  it("reopens an accepted suggestion only at the revision the caller read", async () => {
+    const accepted = await insertSuggestion({ ...input, status: "accepted" });
+    const pending = await insertSuggestion({ ...input, threadId: "thread-2" });
+
+    expect(await reopenAcceptedSuggestion(rawClient, accepted.id, 2)).toBe(
+      false,
+    );
+    expect(await getSuggestion(accepted.id)).toMatchObject({
+      status: "accepted",
+      revision: 1,
+      updatedAt: accepted.updatedAt,
+    });
+    expect(await reopenAcceptedSuggestion(rawClient, pending.id, 1)).toBe(
+      false,
+    );
+
+    expect(await reopenAcceptedSuggestion(rawClient, accepted.id, 1)).toBe(
+      true,
+    );
+    const reopened = await getSuggestion(accepted.id);
+    expect(reopened).toMatchObject({ status: "pending", revision: 2 });
+    expect(Number.isNaN(Date.parse(reopened?.updatedAt ?? ""))).toBe(false);
+    expect(await reopenAcceptedSuggestion(rawClient, accepted.id, 1)).toBe(
+      false,
+    );
+    expect(await getSuggestion(pending.id)).toMatchObject({
+      status: "pending",
+      revision: 1,
+    });
   });
 });

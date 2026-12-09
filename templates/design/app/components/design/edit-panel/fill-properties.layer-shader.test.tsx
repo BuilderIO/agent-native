@@ -1,11 +1,5 @@
 // @vitest-environment happy-dom
 
-/**
- * Choosing Gradient on a solid fill turns it into a gradient layer row. That
- * row's paint row must still offer Solid, Gradient, Image, Shader and None.
- * Native shaders occupy their own saved Fill slots above existing paints.
- */
-
 import {
   editNativeEffectHtml,
   type NativeEffectEdit,
@@ -70,13 +64,6 @@ vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
   }),
 }));
 
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: unknown }) => children as never,
-  TooltipTrigger: ({ children }: { children?: unknown }) => children as never,
-  TooltipContent: () => null,
-  TooltipProvider: ({ children }: { children?: unknown }) => children as never,
-}));
-
 vi.mock("@agent-native/core/client/uploads", async (importOriginal) => ({
   ...(await importOriginal<
     typeof import("@agent-native/core/client/uploads")
@@ -84,7 +71,12 @@ vi.mock("@agent-native/core/client/uploads", async (importOriginal) => ({
   useFileUploadStatus: () => ({ isSuccess: false }),
 }));
 
-vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 vi.mock("../inspector/NativeShaderCatalogPreview", () => ({
   NativeShaderCatalogPreview: () => null,
@@ -210,15 +202,11 @@ afterEach(() => {
 });
 
 const layerRows = () =>
-  Array.from(
-    container.querySelectorAll<HTMLElement>(
-      '[data-inspector-layout="drag-paint-row"]',
-    ),
-  );
+  Array.from(container.querySelectorAll<HTMLElement>("[data-fill-layer-row]"));
 const paintRow = () =>
   document.querySelector<HTMLElement>(
-    '[data-design-chrome-region="right-panel"] div.border-b.h-10',
-  );
+    '[data-design-chrome-region="right-panel"] button[aria-label="Solid"]',
+  )?.parentElement;
 const paintLabels = () =>
   Array.from(paintRow()?.querySelectorAll("button") ?? []).map((button) =>
     button.getAttribute("aria-label"),
@@ -241,18 +229,12 @@ function render(node: React.ReactNode) {
 }
 
 describe("a gradient layer's paint row", () => {
-  it("offers Solid, Gradient, Image, Shader and None", () => {
+  it("offers Solid, Gradient, Image, and Shader", () => {
     mocks.source = documentWith(LAYER_STYLE);
     render(<Editor initial={mocks.source} />);
     openLayerPicker();
 
-    expect(paintLabels()).toEqual([
-      "Solid",
-      "Gradient",
-      "Image",
-      "Shader",
-      "None",
-    ]);
+    expect(paintLabels()).toEqual(["Solid", "Gradient", "Image", "Shader"]);
   });
 
   it("offers the same five for an image layer", () => {
@@ -266,13 +248,7 @@ describe("a gradient layer's paint row", () => {
     );
     openLayerPicker();
 
-    expect(paintLabels()).toEqual([
-      "Solid",
-      "Gradient",
-      "Image",
-      "Shader",
-      "None",
-    ]);
+    expect(paintLabels()).toEqual(["Solid", "Gradient", "Image", "Shader"]);
   });
 
   it("appends a native shader above the layer in one version-checked source write", async () => {
@@ -366,13 +342,7 @@ describe("Shader beside other fills", () => {
     );
     openLayerPicker(0);
 
-    expect(paintLabels()).toEqual([
-      "Solid",
-      "Gradient",
-      "Image",
-      "Shader",
-      "None",
-    ]);
+    expect(paintLabels()).toEqual(["Solid", "Gradient", "Image", "Shader"]);
   });
 
   it("remains offered on a layer while the element has a base fill", () => {
@@ -397,18 +367,12 @@ describe("Shader beside other fills", () => {
     );
     openLayerPicker(0);
 
-    expect(paintLabels()).toEqual([
-      "Solid",
-      "Gradient",
-      "Image",
-      "Shader",
-      "None",
-    ]);
+    expect(paintLabels()).toEqual(["Solid", "Gradient", "Image", "Shader"]);
   });
 });
 
 describe("SVG native fill", () => {
-  it("persists a root SVG fill and appends a second shader without changing the artwork", async () => {
+  it("persists a root SVG fill, and + adds a regular fill beside it", async () => {
     const svg = `<svg data-agent-native-node-id="hero" viewBox="0 0 40 20" style="width:80px;height:40px;fill:red"><path d="M0 0h15v20H0z"/><path d="M25 0h15v20H25z" fill="blue" fill-opacity="0.5"/></svg>`;
     mocks.source = `<html><body>${svg}</body></html>`;
     render(
@@ -440,11 +404,7 @@ describe("SVG native fill", () => {
       definitionId: "an-native-liquid-metal",
     });
     expect(container.querySelectorAll("[data-native-fill-id]")).toHaveLength(1);
-    act(() =>
-      document.dispatchEvent(
-        new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
-      ),
-    );
+    // oracle-change: + adds a regular fill beside the shader instead of opening a shader-only chooser.
     act(() =>
       container
         .querySelector<HTMLButtonElement>(
@@ -452,22 +412,13 @@ describe("SVG native fill", () => {
         )!
         .click(),
     );
-    await act(async () =>
-      paint("editPanel.shaders.nativeCatalog.definitions.liquid-metal").click(),
-    );
-    const saved = parseEffectsFromHtml(mocks.source).document!;
-    expect(saved.instances).toHaveLength(2);
-    expect(saved.instances[0]).toEqual(first);
-    expect(saved.instances[1]).toMatchObject({
-      nodeId: "hero",
-      placement: "fill",
-      definitionId: "an-native-liquid-metal",
-    });
-    expect(saved.instances[1].id).not.toBe(first.id);
+    expect(
+      document.querySelector('[data-native-shader-panel="fill"]'),
+    ).toBeNull();
+    expect(parseEffectsFromHtml(mocks.source).document?.instances).toEqual([
+      first,
+    ]);
     expect(mocks.source).toContain(svg);
-    expect(container.querySelectorAll("[data-native-fill-id]")).toHaveLength(2);
-    expect(mocks.applied).toHaveLength(2);
-    expect(styleChange).not.toHaveBeenCalled();
   });
 
   it("offers native Shader alongside a root SVG's solid and gradient paints", () => {

@@ -36,6 +36,7 @@ import { ForbiddenError } from "../sharing/errors.js";
 import { setActiveOrgId } from "./active-org.js";
 import { autoJoinDomainMatchingOrgs } from "./auto-join-domain.js";
 import { isFreeEmailProvider } from "./free-email-providers.js";
+import { isMissingOrganizationTableError } from "./membership.js";
 import {
   ACTIVE_ORG_SETTING_KEY,
   cachedActiveOrgSetting,
@@ -658,8 +659,11 @@ async function loadMemberships(email: string): Promise<MembershipRow[] | null> {
 
 export async function listOrgMemberships(
   email: string,
+  options?: { fresh?: boolean },
 ): Promise<OrgMembership[] | null> {
-  const memberships = await loadMemberships(email);
+  const memberships = options?.fresh
+    ? await loadMembershipsUncached(email)
+    : await loadMemberships(email);
   return scopeMembershipsForDelegatedIdentity(email, memberships);
 }
 
@@ -736,6 +740,12 @@ export async function resolveOrgScopeForEmail(
   if (getRequestContext()?.orgScope === "personal") {
     return { status: "personal" };
   }
+  return resolveMembershipOrgScope(email);
+}
+
+export async function resolveMembershipOrgScope(
+  email: string,
+): Promise<OrgScopeResolution> {
   let ids: string[];
   try {
     ids = await requestMemberOrgIds(email, async () => {
@@ -762,6 +772,51 @@ export async function resolveOrgScopeForEmail(
     return { status: "organization", orgId: activeOrgSetting.orgId };
   }
   return { status: "organization", orgId: ids[0]! };
+}
+
+/**
+ * The workspace a person sees in this app when they have not named one: their
+ * saved choice, else the deterministic first membership (what the signed-in UI
+ * resolves). Undefined for no membership or an explicit Personal choice. An app
+ * without workspace tables has none.
+ */
+export async function resolveCallerWorkspaceForEmail(
+  email: string,
+): Promise<string | undefined> {
+  const normalized = email.trim().toLowerCase();
+  if (!normalized) return undefined;
+  let rows: Array<Record<string, unknown>>;
+  try {
+    ({ rows } = await withDatabaseErrorProvenance(async () =>
+      getDbExec().execute({
+        sql: `SELECT m.org_id AS "orgId"
+            FROM org_members m
+            INNER JOIN organizations o ON m.org_id = o.id
+            WHERE LOWER(m.email) = ?
+              AND m.federation_removal_pending_at IS NULL
+            ORDER BY m.joined_at ASC, m.org_id ASC`,
+        args: [normalized],
+      }),
+    ));
+  } catch (error) {
+    if (isMissingOrganizationTableError(error)) return undefined;
+    throw error;
+  }
+  const orgIds = rows
+    .map((row) => String(row.orgId ?? "").trim())
+    .filter(Boolean);
+  if (orgIds.length === 0) return undefined;
+
+  const activeOrgSetting = (await getUserSetting(
+    normalized,
+    ACTIVE_ORG_SETTING_KEY,
+    { bypassCache: true },
+  )) as ActiveOrgSetting;
+  if (activeOrgSetting?.orgId === null) return undefined;
+  if (activeOrgSetting?.orgId && orgIds.includes(activeOrgSetting.orgId)) {
+    return activeOrgSetting.orgId;
+  }
+  return orgIds[0];
 }
 
 export async function resolveOrgIdForEmail(

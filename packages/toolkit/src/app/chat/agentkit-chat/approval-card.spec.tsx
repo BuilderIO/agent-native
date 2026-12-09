@@ -17,6 +17,7 @@ import { CoreAgentKitApproval } from "./approval-card.js";
 import { CoreAgentKitRoot } from "./root.js";
 
 vi.mock("@agent-native/core/client/i18n", () => ({
+  useFormatters: () => ({ formatDate: (date: Date) => date.toISOString() }),
   useT: () => (key: string, options?: Record<string, unknown>) =>
     key === "agentChat.approval.question"
       ? `Approve to run ${String(options?.tool)}?`
@@ -448,6 +449,10 @@ describe("CoreAgentKitApproval", () => {
       kind: "input",
       input: { id: "title", label: "Title" },
     });
-    expect(container.querySelector(".agentkit-approval-input")).not.toBeNull();
+    const input = container.querySelector<HTMLInputElement>(".input input");
+    expect(input?.type).toBe("text");
+    const label = container.querySelector("label");
+    expect(label?.textContent).toBe("Title");
+    expect(label?.htmlFor).toBe(input?.id);
   });
 });

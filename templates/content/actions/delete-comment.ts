@@ -1,4 +1,8 @@
-import { defineAction, fail } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import listSuggestions from "@agent-native/core/review/suggestions/actions/list-resource-suggestions";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
@@ -11,6 +15,7 @@ import { documentChangeResource } from "../server/lib/document-change-resource.j
 import { CONTENT_DOCUMENT_SUGGESTION_ADAPTER } from "../server/lib/suggested-edits.js";
 import { CONTENT_BLOCKS_FIELD_SUGGESTION_ADAPTER } from "../shared/blocks-field-suggestions.js";
 import { ACTIVE_COMMENT_AI_STATUSES } from "../shared/comment-ai.js";
+import { assertAgentsMayCommentOnPage } from "./_document-agent-lock.js";
 
 const ACTIVE_AI_STATUSES = new Set<string>(ACTIVE_COMMENT_AI_STATUSES);
 
@@ -83,6 +88,8 @@ export default defineAction({
     id: z.string().describe("Comment ID"),
     documentId: z.string().optional().describe("Document ID"),
   }),
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async (args, ctx) => {
     const db = getDb();
     const [comment] = await db
@@ -133,11 +140,12 @@ export default defineAction({
         .from(schema.documentComments)
         .where(targetsWhere),
     );
-    await assertAccess(
+    const access = await assertAccess(
       "document",
       documentId,
       authorOnly ? "commenter" : "editor",
     );
+    assertAgentsMayCommentOnPage(access.resource, ctx);
     if (
       deletesThread &&
       (await hasPendingAiSuggestion(documentId, threadId, ctx))

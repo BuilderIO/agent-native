@@ -1,3 +1,7 @@
+import {
+  DirectionProvider,
+  useDirection,
+} from "@base-ui/react/direction-provider";
 import { IconPaperclip, IconPlus } from "@tabler/icons-react";
 import {
   useCallback,
@@ -9,28 +13,32 @@ import {
   type ReactElement,
 } from "react";
 
-import { Button } from "../ui/button.js";
+import { IconButton } from "../ui/base-ui/button.js";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuCheckboxItem,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
-} from "../ui/dropdown-menu.js";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip.js";
+  Menu,
+  MenuPopup,
+  MenuCheckboxItem,
+  MenuGroup,
+  MenuItem,
+  MenuLinkItem,
+  MenuGroupLabel,
+  MenuSeparator,
+  MenuSubmenuRoot,
+  MenuSubmenuPopup,
+  MenuSubmenuTrigger,
+  MenuTrigger,
+} from "../ui/base-ui/menu.js";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "../ui/base-ui/tooltip.js";
 import { formatAttachmentError } from "./attachment-accept.js";
 import {
   ComposerContextPicker,
   type ComposerContextPickerConfig,
 } from "./ComposerContextPicker.js";
 import { ComposerContextPickerDialog } from "./ComposerContextPickerDialog.js";
-import { COMPOSER_POPOVER_SURFACE_CLASS } from "./popover-surface.js";
 import { useComposerRuntimeAdapters } from "./runtime-adapters.js";
 import { useComposerPanelPlacement } from "./use-composer-panel-placement.js";
 
@@ -129,6 +137,17 @@ export interface ComposerContextMenuProps {
   onAttachmentRequest?: () => void;
   attachmentAccept?: string;
   onAttachmentError?: (message: string) => void;
+  /**
+   * Skips the context menu and shows only the attachment control, as the
+   * meeting-notes composer's single paperclip does. The hidden file input and
+   * the `addAttachment` plumbing are the same as in the menu.
+   */
+  attachOnly?: boolean;
+  /** Accessible name of the attach-only control. */
+  attachLabel?: string;
+  /** Accessible name while an upload is in flight, when the host knows it. */
+  attachBusyLabel?: string;
+  attachBusy?: boolean;
   onDisabledFocus?: () => void;
   onRestoreFocus?: () => void;
   contextButtonTooltipDisabled?: boolean;
@@ -248,6 +267,7 @@ function ContextSubmenu({
   open,
   onOpenChange,
   children,
+  focusInput = false,
 }: {
   label: string;
   icon?: ReactNode;
@@ -255,24 +275,28 @@ function ContextSubmenu({
   open: boolean;
   onOpenChange: (open: boolean, reason?: "escape") => void;
   children: ReactNode;
+  focusInput?: boolean;
 }) {
-  const trigger = useRef<HTMLDivElement>(null);
+  const direction = useDirection();
+  const popup = useRef<HTMLDivElement>(null);
   return (
-    <DropdownMenuSub open={open} onOpenChange={onOpenChange}>
-      <DropdownMenuSubTrigger ref={trigger} disabled={disabled}>
-        {icon && (
-          <span aria-hidden="true" className="shrink-0 [&>svg]:size-4">
-            {icon}
-          </span>
-        )}
-        <span className="min-w-0 truncate">{label}</span>
-      </DropdownMenuSubTrigger>
-      <DropdownMenuSubContent
-        style={{ boxShadow: "none" }}
-        className={`max-h-[var(--radix-dropdown-menu-content-available-height)] w-64 max-w-[calc(100vw-24px)] overflow-y-auto data-[state=open]:fade-in-100 data-[state=closed]:fade-out-100 ${COMPOSER_POPOVER_SURFACE_CLASS}`}
-        data-agent-native-composer-popover="true"
-        onFocusOutside={(event) => {
-          const target = event.target;
+    <MenuSubmenuRoot
+      open={open}
+      onOpenChangeComplete={(next) => {
+        if (!next || !focusInput) return;
+        requestAnimationFrame(() => {
+          if (!popup.current?.hasAttribute("data-open")) return;
+          popup.current
+            .querySelector<HTMLElement>(
+              "[data-autofocus], input:not([type=hidden]):not(:disabled), textarea:not(:disabled)",
+            )
+            ?.focus();
+        });
+      }}
+      onOpenChange={(next, details) => {
+        const reason = details.reason;
+        if (!next && reason === "focus-out") {
+          const target = (details.event as FocusEvent).relatedTarget;
           if (
             target instanceof HTMLElement &&
             target.closest('[data-agent-native-composer-popover="true"]') &&
@@ -280,65 +304,47 @@ function ContextSubmenu({
               '[role="menu"], [aria-haspopup="menu"][aria-expanded="true"]',
             )
           ) {
-            event.preventDefault();
+            details.cancel();
+            return;
           }
-        }}
-        onEscapeKeyDown={(event) => {
-          event.preventDefault();
-          event.stopPropagation();
-          onOpenChange(false, "escape");
-          trigger.current?.focus();
-        }}
+        }
+        onOpenChange(next, reason === "escape-key" ? "escape" : undefined);
+      }}
+    >
+      <MenuSubmenuTrigger disabled={disabled} leading={icon} label={label}>
+        <span className="min-w-0 truncate">{label}</span>
+      </MenuSubmenuTrigger>
+      <MenuSubmenuPopup
+        ref={popup}
+        dir={direction}
+        className="w-64"
+        collisionPadding={12}
+        data-agent-native-composer-popover="true"
       >
         {children}
-      </DropdownMenuSubContent>
-    </DropdownMenuSub>
+      </MenuSubmenuPopup>
+    </MenuSubmenuRoot>
   );
 }
 
-function LegacyContextPage({ children }: { children: ReactNode }) {
-  const element = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      const input = element.current?.querySelector<HTMLElement>(
-        "[data-autofocus], [cmdk-input], input:not([type=hidden]):not(:disabled), textarea:not(:disabled)",
-      );
-      input?.focus();
-    });
-    return () => cancelAnimationFrame(frame);
-  }, []);
-  return <div ref={element}>{children}</div>;
-}
-
-function ContextEntryLabel({
-  label,
-  description,
-  icon,
-}: ComposerContextMenuEntry) {
+function ContextEntryLabel({ label, description }: ComposerContextMenuEntry) {
   return (
-    <>
-      {icon && (
-        <span aria-hidden="true" className="shrink-0 [&>svg]:size-4">
-          {icon}
+    <span className="flex min-w-0 flex-1 flex-col gap-0.5 @md:flex-row @md:items-baseline @md:gap-2">
+      <span
+        className={
+          description
+            ? "min-w-0 truncate @md:max-w-[60%] @md:shrink-0"
+            : "min-w-0 truncate"
+        }
+      >
+        {label}
+      </span>
+      {description && (
+        <span className="min-w-0 flex-1 truncate text-fg-muted">
+          {description}
         </span>
       )}
-      <span className="flex min-w-0 flex-1 flex-col gap-0.5 @md:flex-row @md:items-baseline @md:gap-2">
-        <span
-          className={
-            description
-              ? "min-w-0 truncate @md:max-w-[60%] @md:shrink-0"
-              : "min-w-0 truncate"
-          }
-        >
-          {label}
-        </span>
-        {description && (
-          <span className="min-w-0 flex-1 truncate text-muted-foreground">
-            {description}
-          </span>
-        )}
-      </span>
-    </>
+    </span>
   );
 }
 
@@ -355,6 +361,10 @@ export function ComposerContextMenu({
   onAttachmentRequest,
   attachmentAccept,
   onAttachmentError,
+  attachOnly = false,
+  attachLabel,
+  attachBusyLabel,
+  attachBusy = false,
   onDisabledFocus,
   onRestoreFocus,
   contextButtonTooltipDisabled = false,
@@ -478,6 +488,16 @@ export function ComposerContextMenu({
   const uploadLabel = t("agentChat.composer.menu.uploadFile", {
     defaultValue: "Files and images",
   });
+  const attachName =
+    attachLabel ??
+    t("agentChat.composer.attachFiles", { defaultValue: "Attach files" });
+  const attachBusyName =
+    attachBusyLabel ??
+    t("agentChat.composer.uploadingAttachments", {
+      defaultValue: "Uploading attachments",
+    });
+  const attachDisabled = disabled;
+  const canAttach = Boolean(addAttachment || onAttachmentRequest);
   const reportError = useCallback(
     (cause: unknown) => {
       const message = formatAttachmentError(
@@ -644,10 +664,13 @@ export function ComposerContextMenu({
         }
         if (entry.picker && typeof entry.picker.presentation === "object") {
           return (
-            <DropdownMenuItem
+            <MenuItem
               key={entry.id}
               disabled={entry.disabled}
-              onSelect={() => {
+              label={entry.label}
+              leading={entry.icon}
+              closeOnClick={false}
+              onClick={() => {
                 pendingDialog.current = {
                   id: entry.id,
                   scopeKey: entry.picker?.scopeKey,
@@ -656,7 +679,7 @@ export function ComposerContextMenu({
               }}
             >
               <ContextEntryLabel {...entry} />
-            </DropdownMenuItem>
+            </MenuItem>
           );
         }
         if (entry.picker || entry.render) {
@@ -672,6 +695,7 @@ export function ComposerContextMenu({
               icon={entry.icon}
               disabled={entry.disabled}
               open={expanded}
+              focusInput
               onOpenChange={(next, reason) => {
                 if (
                   !next &&
@@ -706,315 +730,384 @@ export function ComposerContextMenu({
                   }}
                 />
               ) : entry.render && expanded ? (
-                <LegacyContextPage>
-                  {entry.render({
-                    onBack: back,
-                    onClose: (options) => {
-                      if (pageRef.current !== activePage) return;
-                      restoreFocusOnClose.current =
-                        options?.restoreFocus !== false;
-                      changeOpen(false);
-                    },
-                    onResume: () => {
-                      const action = findAction(itemsRef.current, entry.id);
-                      if (!action?.render || action.disabled) {
-                        reportError(
-                          new Error(
-                            t("agentChat.composer.contextActionFailed", {
-                              defaultValue: "Could not add context.",
-                            }),
-                          ),
-                        );
-                        return;
-                      }
-                      resumedPageClose.current = entry.id;
-                      if (resumedPageCloseFrame.current !== null)
-                        window.cancelAnimationFrame(
-                          resumedPageCloseFrame.current,
-                        );
-                      resumedPageCloseFrame.current =
-                        window.requestAnimationFrame(() => {
-                          resumedPageCloseFrame.current = null;
-                          if (resumedPageClose.current === entry.id)
-                            resumedPageClose.current = null;
-                        });
-                      triggerRef.current?.focus();
-                      changeOpen(true);
-                      activate(action, origin, false);
-                    },
-                  })}
-                </LegacyContextPage>
+                entry.render({
+                  onBack: back,
+                  onClose: (options) => {
+                    if (pageRef.current !== activePage) return;
+                    restoreFocusOnClose.current =
+                      options?.restoreFocus !== false;
+                    changeOpen(false);
+                  },
+                  onResume: () => {
+                    const action = findAction(itemsRef.current, entry.id);
+                    if (!action?.render || action.disabled) {
+                      reportError(
+                        new Error(
+                          t("agentChat.composer.contextActionFailed", {
+                            defaultValue: "Could not add context.",
+                          }),
+                        ),
+                      );
+                      return;
+                    }
+                    resumedPageClose.current = entry.id;
+                    if (resumedPageCloseFrame.current !== null)
+                      window.cancelAnimationFrame(
+                        resumedPageCloseFrame.current,
+                      );
+                    resumedPageCloseFrame.current =
+                      window.requestAnimationFrame(() => {
+                        resumedPageCloseFrame.current = null;
+                        if (resumedPageClose.current === entry.id)
+                          resumedPageClose.current = null;
+                      });
+                    triggerRef.current?.focus();
+                    changeOpen(true);
+                    activate(action, origin, false);
+                  },
+                })
               ) : null}
             </ContextSubmenu>
           );
         }
         if (entry.renderLink) {
-          return (
-            <DropdownMenuItem
+          return entry.disabled ? (
+            <MenuItem key={entry.id} disabled leading={entry.icon}>
+              <ContextEntryLabel {...entry} />
+            </MenuItem>
+          ) : (
+            <MenuLinkItem
               key={entry.id}
-              asChild
-              disabled={entry.disabled === true}
-            >
-              {entry.renderLink(<ContextEntryLabel {...entry} />)}
-            </DropdownMenuItem>
+              onClick={(event) => {
+                if (
+                  event.button === 0 &&
+                  !event.metaKey &&
+                  !event.ctrlKey &&
+                  !event.shiftKey &&
+                  !event.altKey
+                )
+                  changeOpen(false);
+              }}
+              label={entry.label}
+              render={entry.renderLink(
+                <>
+                  {entry.icon && (
+                    <span className="menu-item-leading">{entry.icon}</span>
+                  )}
+                  <ContextEntryLabel {...entry} />
+                </>,
+              )}
+            />
           );
         }
         if (entry.checked !== undefined) {
           return (
-            <DropdownMenuCheckboxItem
+            <MenuCheckboxItem
               key={entry.id}
               checked={entry.checked}
               disabled={entry.disabled}
-              onSelect={(event) => {
-                event.preventDefault();
+              closeOnClick={false}
+              onClick={() => {
                 selectAction(entry);
               }}
             >
+              {entry.icon && (
+                <span className="shrink-0 [&>svg]:size-4">{entry.icon}</span>
+              )}
               <ContextEntryLabel {...entry} />
-            </DropdownMenuCheckboxItem>
+            </MenuCheckboxItem>
           );
         }
         return (
-          <DropdownMenuItem
+          <MenuItem
             key={entry.id}
             disabled={entry.disabled}
-            onSelect={() => {
+            label={entry.label}
+            leading={entry.icon}
+            closeOnClick={false}
+            onClick={() => {
               if (entry.opensDialog) restoreFocusOnClose.current = false;
               changeOpen(false);
               selectAction(entry);
             }}
           >
             <ContextEntryLabel {...entry} />
-          </DropdownMenuItem>
+          </MenuItem>
         );
       })}
     </>
   );
 
-  return (
-    <>
-      {addAttachment && (
-        <input
-          ref={inputRef}
-          type="file"
-          multiple
-          accept={attachmentAccept}
-          hidden
-          onChange={(event) => {
-            const files = Array.from(event.target.files ?? []);
-            event.target.value = "";
-            setError(null);
-            void Promise.all(
-              files.map((file) =>
-                Promise.resolve().then(() => addAttachment(file)),
-              ),
-            ).catch(reportError);
-          }}
-        />
-      )}
-      <DropdownMenu
-        open={open}
-        onOpenChange={changeOpen}
-        dir={placement.direction}
-      >
+  const attachmentInput = addAttachment ? (
+    <input
+      ref={inputRef}
+      type="file"
+      multiple
+      accept={attachmentAccept}
+      hidden
+      onChange={(event) => {
+        const files = Array.from(event.target.files ?? []);
+        event.target.value = "";
+        setError(null);
+        void Promise.all(
+          files.map((file) =>
+            Promise.resolve().then(() => addAttachment(file)),
+          ),
+        ).catch(reportError);
+      }}
+    />
+  ) : null;
+
+  // Attach-only: the same input and the same `addAttachment` plumbing, with a
+  // single paperclip control instead of a menu. The meeting-notes composer has
+  // one attachment control and no "+" menu, so it asks for this shape.
+  if (attachOnly && canAttach) {
+    return (
+      <>
+        {attachmentInput}
         <Tooltip
           open={triggerTooltipOpen && !contextButtonTooltipDisabled}
           onOpenChange={setTriggerTooltipOpen}
         >
-          <TooltipTrigger asChild>
-            <DropdownMenuTrigger asChild>
-              <Button
+          <TooltipTrigger
+            render={
+              <IconButton
                 ref={triggerRef}
                 type="button"
                 variant="ghost"
-                size="icon"
-                className="size-[var(--agentkit-composer-toolbar-control-size,1.5rem)] shrink-0 rounded-[var(--agentkit-composer-control-radius,var(--radius-md))] text-muted-foreground hover:text-foreground"
-                data-agent-composer-slot="plus-button"
-                disabled={disabled}
-                aria-label={label}
-                onClick={(event) => event.stopPropagation()}
+                aria-label={attachBusy ? attachBusyName : attachName}
+                aria-busy={attachBusy}
+                size="sm"
+                color="gray"
+                className="shrink-0"
+                data-agent-composer-slot="attach-button"
+                disabled={attachDisabled}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  if (addAttachment) inputRef.current?.click();
+                  else onAttachmentRequest?.();
+                }}
               >
-                <IconPlus />
-              </Button>
-            </DropdownMenuTrigger>
-          </TooltipTrigger>
-          <TooltipContent>{label}</TooltipContent>
+                <IconPaperclip size={16} />
+              </IconButton>
+            }
+          />
+          <TooltipPopup>
+            {attachBusy ? attachBusyName : attachName}
+          </TooltipPopup>
         </Tooltip>
-        <DropdownMenuContent
-          align="start"
-          side={placement.side}
-          sideOffset={placement.sideOffset}
-          alignOffset={placement.alignOffset}
-          collisionPadding={12}
-          style={{
-            maxHeight: placement.maxHeight,
-            boxShadow: "none",
-          }}
-          className={`@container [&_[role^=menuitem]]:min-h-8 flex w-64 max-w-[calc(100vw-24px)] flex-col overflow-y-auto p-1 data-[state=open]:fade-in-100 data-[state=closed]:fade-out-100 ${COMPOSER_POPOVER_SURFACE_CLASS}`}
-          data-agent-native-composer-popover="true"
-          onCloseAutoFocus={(event) => {
+      </>
+    );
+  }
+
+  return (
+    <>
+      {attachmentInput}
+      <DirectionProvider direction={placement.direction}>
+        <Menu
+          open={open}
+          onOpenChange={changeOpen}
+          onOpenChangeComplete={(next) => {
+            if (next) return;
             if (pendingDialog.current) {
-              event.preventDefault();
+              dialogRef.current = pendingDialog.current;
               setDialog(pendingDialog.current);
               pendingDialog.current = null;
-              return;
-            }
-            // Wait for the exit animation: the storage popover anchors to the
-            // focused element, and focus moving here would dismiss it.
-            if (pendingAttachmentRequest.current) {
-              event.preventDefault();
+            } else if (pendingAttachmentRequest.current) {
               pendingAttachmentRequest.current = false;
-              restoreFocusOnClose.current = true;
               triggerRef.current?.focus();
               onAttachmentRequest?.();
-              return;
-            }
-            if (!restoreFocusOnClose.current) event.preventDefault();
-            else if (onRestoreFocus) {
-              event.preventDefault();
-              onRestoreFocus();
+            } else if (restoreFocusOnClose.current) {
+              onRestoreFocus?.();
             }
             restoreFocusOnClose.current = true;
           }}
         >
-          <div className="contents">
-            {hasAttachments && (
-              <DropdownMenuGroup
-                aria-labelledby={`${sectionId}-context`}
-                aria-busy={loading || undefined}
-              >
-                <DropdownMenuLabel id={`${sectionId}-context`}>
-                  {t("agentChat.composer.menu.attachToMessage", {
-                    defaultValue: "Add context",
-                  })}
-                </DropdownMenuLabel>
-                {(addAttachment || onAttachmentRequest) && (
-                  <DropdownMenuItem
-                    onSelect={() => {
-                      if (onAttachmentRequest) {
-                        pendingAttachmentRequest.current = true;
-                        changeOpen(false);
-                      } else {
-                        changeOpen(false);
-                        inputRef.current?.click();
-                      }
-                    }}
-                  >
-                    <IconPaperclip aria-hidden="true" />
-                    {uploadLabel}
-                  </DropdownMenuItem>
-                )}
-                {renderEntries(sections.context, [])}
-                <div
-                  role="presentation"
-                  aria-hidden="true"
-                  className={
-                    loading
-                      ? "px-2 py-1 text-xs text-muted-foreground"
-                      : "sr-only"
+          <Tooltip
+            open={triggerTooltipOpen && !contextButtonTooltipDisabled}
+            onOpenChange={setTriggerTooltipOpen}
+          >
+            <TooltipTrigger
+              render={
+                <MenuTrigger
+                  render={
+                    <IconButton
+                      ref={triggerRef}
+                      type="button"
+                      variant="ghost"
+                      size="md"
+                      color="gray"
+                      className="shrink-0"
+                      data-agent-composer-slot="plus-button"
+                      disabled={disabled}
+                      aria-label={label}
+                      onClick={(event) => event.stopPropagation()}
+                    >
+                      <IconPlus />
+                    </IconButton>
                   }
+                />
+              }
+            />
+            <TooltipPopup>{label}</TooltipPopup>
+          </Tooltip>
+          <MenuPopup
+            dir={placement.direction}
+            align="start"
+            side={placement.side}
+            sideOffset={placement.sideOffset}
+            alignOffset={placement.alignOffset}
+            collisionPadding={12}
+            style={{ maxHeight: placement.maxHeight }}
+            className="@container w-64"
+            data-agent-native-composer-popover="true"
+            finalFocus={() => {
+              if (
+                pendingDialog.current ||
+                pendingAttachmentRequest.current ||
+                !restoreFocusOnClose.current ||
+                onRestoreFocus
+              )
+                return false;
+              return true;
+            }}
+          >
+            <div className="contents">
+              {hasAttachments && (
+                <MenuGroup
+                  aria-labelledby={`${sectionId}-context`}
+                  aria-busy={loading || undefined}
                 >
-                  {loading
-                    ? t("agentChat.composer.contextPending", {
-                        defaultValue: "Loading context…",
-                      })
-                    : ""}
-                </div>
-                {searchError && (
+                  <MenuGroupLabel id={`${sectionId}-context`}>
+                    {t("agentChat.composer.menu.attachToMessage", {
+                      defaultValue: "Add context",
+                    })}
+                  </MenuGroupLabel>
+                  {(addAttachment || onAttachmentRequest) && (
+                    <MenuItem
+                      closeOnClick={false}
+                      leading={<IconPaperclip aria-hidden="true" />}
+                      onClick={() => {
+                        if (onAttachmentRequest) {
+                          pendingAttachmentRequest.current = true;
+                          changeOpen(false);
+                        } else {
+                          changeOpen(false);
+                          inputRef.current?.click();
+                        }
+                      }}
+                    >
+                      {uploadLabel}
+                    </MenuItem>
+                  )}
+                  {renderEntries(sections.context, [])}
                   <div
                     role="presentation"
                     aria-hidden="true"
-                    className="px-2 py-1 text-sm text-destructive"
+                    className={
+                      loading ? "px-2 py-1 text-xs text-fg-muted" : "sr-only"
+                    }
                   >
-                    {searchError}
+                    {loading
+                      ? t("agentChat.composer.contextPending", {
+                          defaultValue: "Loading context…",
+                        })
+                      : ""}
                   </div>
-                )}
-                {searchError && onRetry && (
-                  <DropdownMenuItem
-                    onSelect={(event) => {
-                      event.preventDefault();
-                      try {
-                        void Promise.resolve(onRetry()).catch(reportError);
-                      } catch (cause) {
-                        reportError(cause);
-                      }
-                    }}
-                  >
-                    {t("agentChat.common.retry", { defaultValue: "Retry" })}
-                  </DropdownMenuItem>
-                )}
-              </DropdownMenuGroup>
-            )}
-            {hasIntegrations && (
-              <>
-                {hasAttachments && <DropdownMenuSeparator />}
-                <DropdownMenuGroup
-                  aria-labelledby={`${sectionId}-integrations`}
-                  aria-busy={integrationStatus?.loading || undefined}
-                >
-                  <DropdownMenuLabel id={`${sectionId}-integrations`}>
-                    {t("agentChat.composer.menu.integrations", {
-                      defaultValue: "Integrations",
-                    })}
-                  </DropdownMenuLabel>
-                  {renderEntries(sections.integrations, [])}
-                  {integrationStatus?.loading && (
+                  {searchError && (
                     <div
                       role="presentation"
                       aria-hidden="true"
-                      className="px-2 py-1 text-xs text-muted-foreground"
+                      className="px-2 py-1 text-sm text-status-warning-fg"
                     >
-                      {t("agentChat.common.loading", {
-                        defaultValue: "Loading...",
-                      })}
+                      {searchError}
                     </div>
                   )}
-                  {integrationStatus?.error && (
-                    <div
-                      role="presentation"
-                      aria-hidden="true"
-                      className="px-2 py-1 text-sm text-destructive"
-                    >
-                      {integrationStatus.error}
-                    </div>
-                  )}
-                  {integrationStatus?.error && integrationStatus.onRetry && (
-                    <DropdownMenuItem
-                      onSelect={(event) => {
-                        event.preventDefault();
+                  {searchError && onRetry && (
+                    <MenuItem
+                      closeOnClick={false}
+                      onClick={() => {
                         try {
-                          void Promise.resolve(
-                            integrationStatus.onRetry?.(),
-                          ).catch(reportError);
+                          void Promise.resolve(onRetry()).catch(reportError);
                         } catch (cause) {
                           reportError(cause);
                         }
                       }}
                     >
                       {t("agentChat.common.retry", { defaultValue: "Retry" })}
-                    </DropdownMenuItem>
+                    </MenuItem>
                   )}
-                </DropdownMenuGroup>
-              </>
-            )}
-            {sections.commands.length > 0 && (
-              <>
-                {(hasAttachments || hasIntegrations) && (
-                  <DropdownMenuSeparator />
-                )}
-                <DropdownMenuGroup aria-labelledby={`${sectionId}-commands`}>
-                  <DropdownMenuLabel id={`${sectionId}-commands`}>
-                    {t("agentChat.composer.menu.commands", {
-                      defaultValue: "Commands",
-                    })}
-                  </DropdownMenuLabel>
-                  {renderEntries(sections.commands, [])}
-                </DropdownMenuGroup>
-              </>
-            )}
-          </div>
-        </DropdownMenuContent>
-      </DropdownMenu>
+                </MenuGroup>
+              )}
+              {hasIntegrations && (
+                <>
+                  {hasAttachments && <MenuSeparator />}
+                  <MenuGroup
+                    aria-labelledby={`${sectionId}-integrations`}
+                    aria-busy={integrationStatus?.loading || undefined}
+                  >
+                    <MenuGroupLabel id={`${sectionId}-integrations`}>
+                      {t("agentChat.composer.menu.integrations", {
+                        defaultValue: "Integrations",
+                      })}
+                    </MenuGroupLabel>
+                    {renderEntries(sections.integrations, [])}
+                    {integrationStatus?.loading && (
+                      <div
+                        role="presentation"
+                        aria-hidden="true"
+                        className="px-2 py-1 text-xs text-fg-muted"
+                      >
+                        {t("agentChat.common.loading", {
+                          defaultValue: "Loading...",
+                        })}
+                      </div>
+                    )}
+                    {integrationStatus?.error && (
+                      <div
+                        role="presentation"
+                        aria-hidden="true"
+                        className="px-2 py-1 text-sm text-status-warning-fg"
+                      >
+                        {integrationStatus.error}
+                      </div>
+                    )}
+                    {integrationStatus?.error && integrationStatus.onRetry && (
+                      <MenuItem
+                        closeOnClick={false}
+                        onClick={() => {
+                          try {
+                            void Promise.resolve(
+                              integrationStatus.onRetry?.(),
+                            ).catch(reportError);
+                          } catch (cause) {
+                            reportError(cause);
+                          }
+                        }}
+                      >
+                        {t("agentChat.common.retry", { defaultValue: "Retry" })}
+                      </MenuItem>
+                    )}
+                  </MenuGroup>
+                </>
+              )}
+              {sections.commands.length > 0 && (
+                <>
+                  {(hasAttachments || hasIntegrations) && <MenuSeparator />}
+                  <MenuGroup aria-labelledby={`${sectionId}-commands`}>
+                    <MenuGroupLabel id={`${sectionId}-commands`}>
+                      {t("agentChat.composer.menu.commands", {
+                        defaultValue: "Commands",
+                      })}
+                    </MenuGroupLabel>
+                    {renderEntries(sections.commands, [])}
+                  </MenuGroup>
+                </>
+              )}
+            </div>
+          </MenuPopup>
+        </Menu>
+      </DirectionProvider>
       <div role="status" aria-live="polite" className="sr-only">
         {open && (loading || integrationStatus?.loading)
           ? t("agentChat.common.loading", { defaultValue: "Loading..." })
@@ -1050,7 +1143,7 @@ export function ComposerContextMenu({
         />
       )}
       {error && (
-        <span role="alert" className="text-xs text-destructive">
+        <span role="alert" className="text-xs text-status-warning-fg">
           {error}
         </span>
       )}

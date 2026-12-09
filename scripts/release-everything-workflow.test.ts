@@ -29,9 +29,6 @@ const phaseWorkflow = parse(
 const autoPublishWorkflow = parse(
   readFileSync(".github/workflows/auto-publish.yml", "utf8"),
 ) as Workflow;
-const desktopWorkflow = parse(
-  readFileSync(".github/workflows/desktop-release.yml", "utf8"),
-) as Workflow;
 const clipsWorkflow = parse(
   readFileSync(".github/workflows/clips-desktop-release.yml", "utf8"),
 ) as Workflow;
@@ -428,12 +425,10 @@ describe("release everything workflow", () => {
     const fanoutEnd = source.indexOf("]);", fanoutStart);
     assert(fanoutStart >= 0 && fanoutEnd > fanoutStart);
     const fanout = source.slice(fanoutStart, fanoutEnd);
+    // oracle-change: removed legacy desktop-app release workflow assertions after deleting packages/desktop-app
     assert.equal((fanout.match(/dispatchAndWait\(/g) ?? []).length, 1);
-    assert.equal((fanout.match(/publishStagedBuild\(/g) ?? []).length, 2);
-    assert.match(fanout, /dispatchDocsAndReconcile\(\)/);
-    assert(
-      source.indexOf("async function dispatchDocsAndReconcile()") < fanoutStart,
-    );
+    assert.equal((fanout.match(/publishStagedBuild\(/g) ?? []).length, 1);
+    assert.doesNotMatch(fanout, /docs/i);
 
     const helperStart = source.indexOf("async function dispatchAndWait(");
     const helperEnd = source.indexOf(
@@ -584,160 +579,11 @@ describe("release everything workflow", () => {
     );
   });
 
-  it("starts docs push reconciliation before sibling releases settle", async () => {
-    const source = String((coordinator.with as Workflow).script);
-    const helperStart = source.indexOf("let reconciledDocsRun = null;");
-    const fanoutStart = source.indexOf(
-      "const downstream = await Promise.allSettled([",
-      helperStart,
-    );
-    assert(helperStart >= 0 && fanoutStart > helperStart);
-    const fanoutEnd = source.indexOf("]);", fanoutStart);
-    assert(fanoutEnd > fanoutStart);
-    const fanout = source.slice(fanoutStart, fanoutEnd);
-    assert.match(fanout, /dispatchDocsAndReconcile\(\)/);
-    const AsyncFunction = Object.getPrototypeOf(
-      async function () {},
-    ).constructor;
-    const createFanout = new AsyncFunction(
-      "dispatchAndWait",
-      "findSuccessfulDocsPushDeployment",
-      "core",
-      "siteWorkflowRef",
-      "releaseSha",
-      "workflowRef",
-      "desktopVersion",
-      "clipsVersion",
-      "productionSites",
-      "publicationUnavailable",
-      "publishStagedBuild",
-      "desktopStage",
-      "clipsStage",
-      `${source.slice(helperStart, fanoutEnd + "]);".length)}
-return { downstream, getReconciledDocsRun: () => reconciledDocsRun };`,
-    ) as (
-      dispatchAndWait: (
-        workflow: string,
-        ref: string,
-        inputs: Workflow,
-        label: string,
-        timeoutMs: number,
-      ) => Promise<Workflow>,
-      findSuccessfulDocsPushDeployment: () => Promise<Workflow | null>,
-      core: { warning: (message: string) => void },
-      siteWorkflowRef: string,
-      releaseSha: string,
-      workflowRef: string,
-      desktopVersion: string,
-      clipsVersion: string,
-      productionSites: string[],
-      publicationUnavailable: Error | null,
-      publishStagedBuild: (staged: { workflow: string }) => Promise<Workflow>,
-      desktopStage: { workflow: string },
-      clipsStage: { workflow: string },
-    ) => Promise<{
-      downstream: PromiseSettledResult<Workflow>[];
-      getReconciledDocsRun: () => Workflow | null;
-    }>;
-
-    const reconciledRun = {
-      id: 42,
-      url: "https://github.com/BuilderIO/agent-native/actions/runs/42",
-    };
-    const siblingWorkflows: string[] = [];
-    const releaseSiblingWaits: (() => void)[] = [];
-    let siblingWaitsFinished = false;
-    let siblingCountAtReconciliation = -1;
-    let siblingsFinishedAtReconciliation = true;
-    let markReconciliationStarted!: () => void;
-    const reconciliationStarted = new Promise<void>((resolve) => {
-      markReconciliationStarted = resolve;
-    });
-    let dispatchSibling!: (workflow: string) => Promise<Workflow>;
-    const fanoutPromise = createFanout(
-      (dispatchSibling = async (workflow) => {
-        if (workflow === "deploy-docs-production.yml") {
-          return {
-            run: {
-              id: 43,
-              url: "https://github.com/BuilderIO/agent-native/actions/runs/43",
-            },
-            error: new Error("docs workflow_dispatch failed"),
-          };
-        }
-        const siblingId = siblingWorkflows.length + 1;
-        siblingWorkflows.push(workflow);
-        return new Promise<Workflow>((resolve) => {
-          releaseSiblingWaits.push(() =>
-            resolve({
-              run: {
-                id: siblingId,
-                url: `https://github.com/BuilderIO/agent-native/actions/runs/${siblingId}`,
-              },
-              error: null,
-            }),
-          );
-        });
-      }),
-      async () => {
-        siblingCountAtReconciliation = siblingWorkflows.length;
-        siblingsFinishedAtReconciliation = siblingWaitsFinished;
-        markReconciliationStarted();
-        return reconciledRun;
-      },
-      { warning: () => {} },
-      "main",
-      "release-sha",
-      "v1.2.3",
-      "1.2.3",
-      "1.2.3",
-      ["chat", "design"],
-      null,
-      (staged) => dispatchSibling(staged.workflow),
-      { workflow: "desktop-release.yml" },
-      { workflow: "clips-desktop-release.yml" },
-    );
-
-    let timedOut = false;
-    let timeout: ReturnType<typeof setTimeout> | undefined;
-    await Promise.race([
-      reconciliationStarted,
-      new Promise<void>((resolve) => {
-        timeout = setTimeout(() => {
-          timedOut = true;
-          resolve();
-        }, 100);
-      }),
-    ]);
-    if (timeout) clearTimeout(timeout);
-    siblingWaitsFinished = true;
-    for (const release of releaseSiblingWaits) release();
-    const { downstream, getReconciledDocsRun } = await fanoutPromise;
-
-    assert.equal(timedOut, false);
-    assert.deepEqual(siblingWorkflows, [
-      "desktop-release.yml",
-      "clips-desktop-release.yml",
-      "deploy-production-sites-prebuilt.yml",
-    ]);
-    assert.equal(siblingCountAtReconciliation, 3);
-    assert.equal(siblingsFinishedAtReconciliation, false);
-    assert.equal(getReconciledDocsRun(), reconciledRun);
-    assert.equal(downstream.length, 4);
-    const docsResult = downstream[3];
-    assert.equal(docsResult.status, "fulfilled");
-    if (docsResult.status === "fulfilled") {
-      assert.deepEqual(docsResult.value, { run: reconciledRun, error: null });
-    }
-  });
-
   it("adds correlation inputs and run titles to coordinated child workflows", () => {
     for (const child of [
       autoPublishWorkflow,
-      desktopWorkflow,
       clipsWorkflow,
       productionWorkflow,
-      docsWorkflow,
     ]) {
       const childDispatch = (child.on as Workflow)
         .workflow_dispatch as Workflow;
@@ -861,7 +707,7 @@ return { downstream, getReconciledDocsRun: () => reconciledDocsRun };`,
     assert(
       sweepAt >= 0 &&
         sweepAt <
-          source.indexOf("const desktopVersion = await reserveStableVersion("),
+          source.indexOf("const clipsVersion = await reserveStableVersion("),
     );
     assert.match(
       source,
@@ -890,10 +736,9 @@ return { downstream, getReconciledDocsRun: () => reconciledDocsRun };`,
       source,
       /initialCorePackage\.version !== corePackage\.version/,
     );
-    assert.match(source, /desktop-release\.yml/);
     assert.match(source, /clips-desktop-release\.yml/);
     assert.match(source, /deploy-production-sites-prebuilt\.yml/);
-    assert.match(source, /deploy-docs-production\.yml/);
+    assert.doesNotMatch(source, /"deploy-docs-production\.yml"/);
     assert.match(source, /channel: "production"/);
     assert.match(
       source,
@@ -902,10 +747,6 @@ return { downstream, getReconciledDocsRun: () => reconciledDocsRun };`,
     assert.match(
       source,
       /const workflowRef = coreVersionChanged \? packageRef : "main"/,
-    );
-    assert.match(
-      source,
-      /stageDesktopBuild\(\s*"desktop-release\.yml",\s*`v\$\{desktopVersion\}`,\s*desktopVersion,/,
     );
     assert.match(
       source,
@@ -1040,7 +881,9 @@ ${slice(
 return removeSupersededReservations;`,
     ) as (
       ...args: unknown[]
-    ) => Promise<() => Promise<{ removed: string[]; waiting: string[] }>>;
+    ) => Promise<
+      () => Promise<{ removed: string[]; waiting: string[]; failed: string[] }>
+    >;
 
     type Release = {
       id: number;
@@ -1073,8 +916,9 @@ return removeSupersededReservations;`,
       const deletedReleases: number[] = [];
       const deletedRefs: string[] = [];
       const listedPrefixes: string[] = [];
-      const notFound = () =>
-        Object.assign(new Error("Not found"), { status: 404 });
+      // What GitHub answered for v0.1.221 in run 42891130345.
+      const missingRef = () =>
+        Object.assign(new Error("Reference does not exist"), { status: 422 });
       const remove = await createSweep(
         {
           paginate: async (
@@ -1105,7 +949,7 @@ return removeSupersededReservations;`,
               deleteRef: async ({ ref }: { ref: string }) => {
                 deletedRefs.push(ref);
                 if (!remainingTags.delete(ref.replace(/^tags\//, ""))) {
-                  throw notFound();
+                  throw missingRef();
                 }
               },
             },
@@ -1190,18 +1034,13 @@ return removeSupersededReservations;`,
 
     const swept = await sweep({ releases, tags, runs: nightlyOnly });
     assert.deepEqual(await swept.result, {
-      removed: ["v1.2.1", "v1.2.4", "clips-v3.4.3", "clips-v3.4.4"],
+      removed: ["clips-v3.4.3", "clips-v3.4.4"],
       waiting: [],
+      failed: [],
     });
-    assert.deepEqual(swept.deletedReleases, [3, 4, 10]);
-    assert.deepEqual(swept.deletedRefs, [
-      "tags/v1.2.1",
-      "tags/v1.2.4",
-      "tags/clips-v3.4.3",
-      "tags/clips-v3.4.4",
-    ]);
-    assert.deepEqual([...swept.remainingTags], kept);
-    assert.deepEqual(swept.listedPrefixes, ["tags/v", "tags/clips-v"]);
+    assert.deepEqual(swept.deletedReleases, [10]);
+    assert.deepEqual(swept.deletedRefs, ["tags/clips-v3.4.3"]);
+    assert.deepEqual(swept.listedPrefixes, ["tags/clips-v"]);
 
     const clipsRunning = await sweep({
       releases,
@@ -1214,10 +1053,11 @@ return removeSupersededReservations;`,
       },
     });
     assert.deepEqual(await clipsRunning.result, {
-      removed: ["v1.2.1", "v1.2.4"],
+      removed: [],
       waiting: ["clips-v3.4.3", "clips-v3.4.4"],
+      failed: [],
     });
-    assert.deepEqual(clipsRunning.deletedReleases, [3, 4]);
+    assert.deepEqual(clipsRunning.deletedReleases, []);
     assert.equal(clipsRunning.remainingTags.has("clips-v3.4.3"), true);
 
     // With nothing published there is nothing to be superseded by.
@@ -1225,20 +1065,33 @@ return removeSupersededReservations;`,
       releases: [release(3, "v1.2.4", "draft")],
       tags: ["v1.2.4"],
     });
-    assert.deepEqual(await unpublished.result, { removed: [], waiting: [] });
+    assert.deepEqual(await unpublished.result, {
+      removed: [],
+      waiting: [],
+      failed: [],
+    });
     assert.deepEqual(unpublished.listedPrefixes, []);
 
-    const deleteFailure = Object.assign(new Error("HTTP 500"), { status: 500 });
+    // A failed reservation is reported and keeps its tag, and the rest are
+    // still removed.
     const failing = await sweep({
       releases,
       tags,
-      deleteReleaseError: deleteFailure,
+      deleteReleaseError: Object.assign(new Error("Server Error"), {
+        status: 500,
+      }),
     });
-    await assert.rejects(failing.result, (error) => error === deleteFailure);
-    assert.equal(failing.remainingTags.has("v1.2.4"), true);
+    assert.deepEqual(await failing.result, {
+      removed: ["clips-v3.4.3"],
+      waiting: [],
+      failed: ["clips-v3.4.4 (Server Error)"],
+    });
+    assert.equal(failing.remainingTags.has("clips-v3.4.3"), false);
   });
 
-  it("uses the docs publisher for www instead of the app-site fleet", () => {
+  it("leaves www to the docs workflow, which deploys every docs change including the release", () => {
+    // oracle-change: Release everything no longer deploys or waits for docs,
+    // and the docs workflow no longer skips the release commit's own run.
     const source = String((coordinator.with as Workflow).script);
     const docsDispatch = (docsWorkflow.on as Workflow)
       .workflow_dispatch as Workflow;
@@ -1249,45 +1102,25 @@ return removeSupersededReservations;`,
     const freshnessActionScript = String(
       (freshnessActionSteps[0].with as Workflow).script,
     );
-    const verifyStableRelease = docsJobs["verify-stable-release"] as Workflow;
     const docsSourceFreshness = docsJobs["docs-source-freshness"] as Workflow;
     const migrateDocs = docsJobs.migrate as Workflow;
     const deployDocs = docsJobs.deploy as Workflow;
     const pauseDocsBuilds = docsJobs["pause-netlify-builds"] as Workflow;
     const restoreDocsBuilds = docsJobs["restore-netlify-builds"] as Workflow;
-    const verifyStep = (verifyStableRelease.steps as Workflow[])[0];
-    const verifySource = String((verifyStep.with as Workflow).script);
-    const AsyncFunction = Object.getPrototypeOf(
-      async function () {},
-    ).constructor;
 
-    assert.match(source, /const docsSite = sitesManifest\.fw/);
-    assert.match(source, /docsSite\?\.host !== "www\.agent-native\.com"/);
     assert.match(source, /name !== "fw"/);
-    assert.match(source, /async function findSuccessfulDocsPushDeployment\(\)/);
-    assert.match(
-      source,
-      /docs production prebuilt deploy \/ production fw prebuilt deploy/,
-    );
-    assert.match(source, /docsSourceHasCurrentInputs\(sourceSha, mainSha\)/);
-    assert.match(source, /index === 3 && reconciledDocsRun/);
-    const readPaths = (text: string, declaration: string) => {
-      const start = text.indexOf(`const ${declaration} = [`);
-      const arrayStart = text.indexOf("[", start);
-      const arrayEnd = text.indexOf("];", arrayStart) + 1;
-      assert(start >= 0 && arrayEnd > arrayStart);
-      return new Function(
-        `return ${text.slice(arrayStart, arrayEnd)};`,
-      )() as string[];
-    };
-    assert.deepEqual(
-      readPaths(source, "docsDeploymentPaths"),
-      readPaths(freshnessActionScript, "docsPaths"),
-    );
-    const docsDeploymentPaths = readPaths(source, "docsDeploymentPaths");
+    assert.doesNotMatch(source, /"deploy-docs-production\.yml"/);
+    assert.doesNotMatch(source, /docsSite|Docs site/);
+    const docsPathsStart = freshnessActionScript.indexOf("const docsPaths = [");
+    const arrayStart = freshnessActionScript.indexOf("[", docsPathsStart);
+    const arrayEnd = freshnessActionScript.indexOf("];", arrayStart) + 1;
+    assert(docsPathsStart >= 0 && arrayEnd > arrayStart);
+    const docsPaths = new Function(
+      `return ${freshnessActionScript.slice(arrayStart, arrayEnd)};`,
+    )() as string[];
     assert.deepEqual(
       ((docsWorkflow.on as Workflow).push as Workflow).paths,
-      docsDeploymentPaths,
+      docsPaths,
     );
     assert.ok(
       [
@@ -1296,19 +1129,7 @@ return removeSupersededReservations;`,
         "scripts/check-function-size-baseline.mjs",
         "scripts/ssr-boot-smoke.mjs",
         "scripts/check-production-cache-contract.mjs",
-      ].every((file) => docsDeploymentPaths.includes(file)),
-    );
-    assert.match(
-      source,
-      /dispatchAndWait\(\s*"deploy-docs-production\.yml",\s*siteWorkflowRef/,
-    );
-    assert.match(
-      source,
-      /"Agent-Native docs production site",\s*120 \* 60_000/,
-    );
-    assert.match(
-      source,
-      /\["Docs site", `\$\{outcomes\[3\]\}: \$\{docsSite\.host\}`\]/,
+      ].every((file) => docsPaths.includes(file)),
     );
     assert.deepEqual(docsWorkflow.permissions, {
       contents: "read",
@@ -1319,50 +1140,16 @@ return removeSupersededReservations;`,
       "cancel-in-progress": false,
       queue: "max",
     });
-    assert.match(
-      String(verifyStableRelease.if),
-      /github\.event_name == 'push'.*contains\(github\.event\.head_commit\.message, '\[stable-release\]'\)/,
-    );
-    assert.deepEqual(verifyStableRelease.permissions, {
-      contents: "read",
-      "pull-requests": "read",
-    });
-    assert.doesNotThrow(() => new AsyncFunction(verifySource));
-    assert.match(
-      verifySource,
-      /context\.actor !== "builder-io-integration\[bot\]"/,
-    );
-    assert.match(verifySource, /commits\/\{commit_sha\}\/pulls/);
-    assert.match(verifySource, /pullRequest\.base\?\.ref === "main"/);
-    assert.match(
-      verifySource,
-      /pullRequest\.head\?\.ref === "changeset-release\/main"/,
-    );
-    assert.match(
-      verifySource,
-      /pullRequest\.merge_commit_sha === context\.sha/,
-    );
-    assert.match(
-      verifySource,
-      /pullRequest\.title\.includes\("\[stable-release\]"\)/,
-    );
-    assert.match(String(pauseDocsBuilds.needs), /verify-stable-release/);
-    assert.match(
-      String(pauseDocsBuilds.if),
-      /!cancelled\(\).*needs\.verify-stable-release\.result == 'skipped'.*needs\.verify-stable-release\.result == 'success'.*needs\.verify-stable-release\.outputs\.verified == 'false'/,
-    );
-    assert.deepEqual(docsSourceFreshness.needs, ["verify-stable-release"]);
-    assert.deepEqual(pauseDocsBuilds.needs, [
-      "verify-stable-release",
-      "docs-source-freshness",
-    ]);
+    assert.equal(docsWorkflow["run-name"], undefined);
+    assert.equal(docsJobs["verify-stable-release"], undefined);
+    assert.equal(docsSourceFreshness.needs, undefined);
+    assert.equal(docsSourceFreshness.if, undefined);
+    assert.deepEqual(pauseDocsBuilds.needs, ["docs-source-freshness"]);
     assert.deepEqual(migrateDocs.needs, [
-      "verify-stable-release",
       "docs-source-freshness",
       "pause-netlify-builds",
     ]);
     assert.deepEqual(deployDocs.needs, [
-      "verify-stable-release",
       "docs-source-freshness",
       "pause-netlify-builds",
       "migrate",
@@ -1379,16 +1166,18 @@ return removeSupersededReservations;`,
     }
     assert.match(
       String(migrateDocs.if),
-      /always\(\).*needs\.verify-stable-release\.result == 'skipped'.*needs\.verify-stable-release\.result == 'success'.*needs\.verify-stable-release\.outputs\.verified == 'false'.*needs\.pause-netlify-builds\.result == 'success'/,
+      /always\(\).*needs\.pause-netlify-builds\.result == 'success'/,
     );
     assert.match(
       String(deployDocs.if),
-      /always\(\).*needs\.verify-stable-release\.result == 'skipped'.*needs\.verify-stable-release\.result == 'success'.*needs\.verify-stable-release\.outputs\.verified == 'false'.*needs\.pause-netlify-builds\.result == 'success'.*needs\.migrate\.result == 'success'/,
+      /always\(\).*needs\.pause-netlify-builds\.result == 'success'.*needs\.migrate\.result == 'success'/,
     );
-    assert.match(
-      String(restoreDocsBuilds.if),
-      /!cancelled\(\).*needs\.verify-stable-release\.result == 'skipped'.*needs\.verify-stable-release\.result == 'success'.*needs\.verify-stable-release\.outputs\.verified == 'false'/,
-    );
+    assert.deepEqual(restoreDocsBuilds.needs, [
+      "pause-netlify-builds",
+      "migrate",
+      "deploy",
+    ]);
+    assert.match(String(restoreDocsBuilds.if), /!cancelled\(\)/);
     assert.deepEqual(docsInputs, {
       source_ref: {
         description: "Optional exact commit SHA; blank uses the selected ref",
@@ -1402,314 +1191,81 @@ return removeSupersededReservations;`,
         type: "boolean",
         default: true,
       },
-      coordinator_run_id: {
-        description:
-          "Release coordinator ID used to reconcile a transient dispatch failure",
-        required: false,
-        type: "string",
-        default: "",
-      },
     });
   });
 
-  it("reconciles a failed docs dispatch against a current successful main deployment", async () => {
-    const source = String((coordinator.with as Workflow).script);
-    const helperStart = source.indexOf("const docsDeploymentPaths = [");
-    const helperEnd = source.indexOf(
-      '\n\nif (process.env.RELEASE_PHASE === "prepare")',
-      helperStart,
-    );
-    assert(helperStart >= 0 && helperEnd > helperStart);
-    const AsyncFunction = Object.getPrototypeOf(
-      async function () {},
-    ).constructor;
-    const createHelpers = new AsyncFunction(
-      "github",
-      "owner",
-      "repo",
-      "core",
-      "phaseDeadline",
-      "sleep",
-      "pollIntervalMs",
-      "dispatchReconciliationPolls",
-      `${source.slice(helperStart, helperEnd)}
-return { docsSourceHasCurrentInputs, findSuccessfulDocsPushDeployment };`,
-    ) as (
-      github: Workflow,
-      owner: string,
-      repo: string,
-      core: { warning: (message: string) => void },
-      phaseDeadline: (timeoutMs: number) => number,
-      sleep: (ms: number) => Promise<void>,
-      pollIntervalMs: number,
-      dispatchReconciliationPolls: number,
-    ) => Promise<{
-      docsSourceHasCurrentInputs: (
-        sourceSha: string,
-        mainSha: string,
-      ) => Promise<boolean>;
-      findSuccessfulDocsPushDeployment: () => Promise<{
-        id: number;
-        url: string;
-      } | null>;
-    }>;
-    const mainSha = "a".repeat(40);
-    const run = {
-      id: 42,
-      html_url: "https://github.com/BuilderIO/agent-native/actions/runs/42",
-      head_sha: mainSha,
-      head_branch: "main",
-      event: "push",
-      status: "completed",
-      conclusion: "success",
+  const releaseHeadSha = "b".repeat(40);
+
+  function openReleasePull(headSha = releaseHeadSha) {
+    return {
+      number: 9132,
+      merged: false,
+      state: "open",
+      head: { sha: headSha },
+      base: { sha: "d".repeat(40) },
+      updated_at: "2026-12-01T18:17:31Z",
     };
-    const successfulDeploy = {
-      name: "docs production prebuilt deploy / production fw prebuilt deploy",
-      conclusion: "success",
+  }
+
+  function releaseMergeRun(
+    id: number,
+    status: string,
+    conclusion: string | null,
+  ) {
+    return {
+      id,
+      status,
+      conclusion,
+      html_url: `https://github.com/BuilderIO/agent-native/actions/runs/${id}`,
     };
-    const createGithub = (
-      candidate: Workflow,
-      jobs: Workflow[],
-      comparison?: Workflow,
-      readRuns: () => Workflow[] = () => [candidate],
-      onCompare: () => void = () => {},
-    ) =>
-      ({
-        rest: {
-          git: {
-            getRef: async () => ({ data: { object: { sha: mainSha } } }),
-          },
-          actions: {
-            listWorkflowRuns: async () => ({
-              data: { workflow_runs: readRuns() },
-            }),
-            listJobsForWorkflowRun: async () => ({
-              data: { jobs, total_count: jobs.length },
-            }),
-          },
-          repos: {
-            compareCommits: async () => {
-              onCompare();
-              return { data: comparison };
-            },
-          },
-        },
-      }) as Workflow;
-    const runHelpers = async (
-      candidate: Workflow,
-      jobs: Workflow[],
-      comparison?: Workflow,
-      readRuns?: () => Workflow[],
-      onCompare?: () => void,
-    ) => {
-      const github = createGithub(
-        candidate,
-        jobs,
-        comparison,
-        readRuns,
-        onCompare,
-      );
-      let now = 0;
-      const warnings: string[] = [];
-      const helpers = await createHelpers(
-        github,
-        "BuilderIO",
-        "agent-native",
-        { warning: (message) => warnings.push(message) },
-        (timeoutMs) => Date.now() + timeoutMs,
-        async (ms) => {
-          now += ms;
-        },
-        15_000,
-        5,
-      );
-      const withFakeClock = async <T>(operation: () => Promise<T>) => {
-        const realNow = Date.now;
-        now = 0;
-        Date.now = () => now;
-        try {
-          return await operation();
-        } finally {
-          Date.now = realNow;
-        }
-      };
-      return {
-        docsSourceHasCurrentInputs: (sourceSha: string, mainSha: string) =>
-          withFakeClock(() =>
-            helpers.docsSourceHasCurrentInputs(sourceSha, mainSha),
-          ),
-        findSuccessfulDocsPushDeployment: () =>
-          withFakeClock(() => helpers.findSuccessfulDocsPushDeployment()),
-        warnings,
-      };
-    };
+  }
 
-    const current = await runHelpers(run, [successfulDeploy]);
-    assert.deepEqual(await current.findSuccessfulDocsPushDeployment(), {
-      id: run.id,
-      url: run.html_url,
-    });
-    assert.equal(
-      await current.docsSourceHasCurrentInputs(mainSha, mainSha),
-      true,
-    );
+  const httpError = (status: number, message: string) =>
+    Object.assign(new Error(message), { status });
 
-    const skippedStableRelease = await runHelpers(run, [
-      { ...successfulDeploy, conclusion: "skipped" },
-    ]);
-    assert.equal(
-      await skippedStableRelease.findSuccessfulDocsPushDeployment(),
-      null,
-    );
-
-    for (const notSuccessful of [
-      { ...run, status: "in_progress", conclusion: null },
-      { ...run, status: "completed", conclusion: "failure" },
-    ]) {
-      let comparisons = 0;
-      const unqualifiedRun = await runHelpers(
-        notSuccessful,
-        [successfulDeploy],
-        {
-          status: "ahead",
-          total_commits: 1,
-          commits: [{ sha: mainSha }],
-          files: [{ filename: "packages/core/docs/content/guide.md" }],
-        },
-        undefined,
-        () => {
-          comparisons += 1;
-        },
-      );
-      assert.equal(
-        await unqualifiedRun.findSuccessfulDocsPushDeployment(),
-        null,
-      );
-      assert.equal(comparisons, 0);
-    }
-
-    const oldSha = "b".repeat(40);
-    const oldRun = { ...run, head_sha: oldSha };
-    const docsChangedAfterRun = await runHelpers(oldRun, [successfulDeploy], {
-      status: "ahead",
-      total_commits: 1,
-      commits: [{ sha: mainSha }],
-      files: [{ filename: "packages/core/docs/content/guide.md" }],
-    });
-    assert.equal(
-      await docsChangedAfterRun.findSuccessfulDocsPushDeployment(),
-      null,
-    );
-
-    const unrelatedChangeAfterRun = await runHelpers(
-      oldRun,
-      [successfulDeploy],
-      {
-        status: "ahead",
-        total_commits: 1,
-        commits: [{ sha: mainSha }],
-        files: [{ filename: "README.md" }],
-      },
-    );
-    assert.deepEqual(
-      await unrelatedChangeAfterRun.findSuccessfulDocsPushDeployment(),
-      {
-        id: run.id,
-        url: run.html_url,
-      },
-    );
-
-    const earlierRun = {
-      ...oldRun,
-      id: 41,
-      html_url: "https://github.com/BuilderIO/agent-native/actions/runs/41",
-    };
-    const laterRun = {
-      ...oldRun,
-      id: 43,
-      head_sha: "c".repeat(40),
-      html_url: "https://github.com/BuilderIO/agent-native/actions/runs/43",
-    };
-    let failedComparisons = 0;
-    const continuesAfterComparisonFailure = await runHelpers(
-      earlierRun,
-      [successfulDeploy],
-      {
-        status: "ahead",
-        total_commits: 1,
-        commits: [{ sha: mainSha }],
-        files: [{ filename: "README.md" }],
-      },
-      () => [earlierRun, laterRun],
-      () => {
-        failedComparisons += 1;
-        if (failedComparisons === 1) {
-          throw new Error("transient compare failure");
-        }
-      },
-    );
-    assert.deepEqual(
-      await continuesAfterComparisonFailure.findSuccessfulDocsPushDeployment(),
-      { id: laterRun.id, url: laterRun.html_url },
-    );
-    assert.equal(failedComparisons, 2);
-    assert.match(
-      continuesAfterComparisonFailure.warnings[0],
-      /continuing through/,
-    );
-
-    let delayedRunPolls = 0;
-    const delayedRun = await runHelpers(
-      run,
-      [successfulDeploy],
-      undefined,
-      () => (++delayedRunPolls < 7 ? [] : [run]),
-    );
-    assert.deepEqual(await delayedRun.findSuccessfulDocsPushDeployment(), {
-      id: run.id,
-      url: run.html_url,
-    });
-    assert.equal(delayedRunPolls, 7);
-
-    let comparisons = 0;
-    const cachedFreshness = await runHelpers(
-      oldRun,
-      [successfulDeploy],
-      {
-        status: "ahead",
-        total_commits: 1,
-        commits: [{ sha: mainSha }],
-        files: [{ filename: "packages/core/docs/content/guide.md" }],
-      },
-      undefined,
-      () => {
-        comparisons += 1;
-      },
-    );
-    assert.equal(
-      await cachedFreshness.docsSourceHasCurrentInputs(oldSha, mainSha),
-      false,
-    );
-    assert.equal(
-      await cachedFreshness.docsSourceHasCurrentInputs(oldSha, mainSha),
-      false,
-    );
-    assert.equal(comparisons, 1);
-
-    assert.match(source, /async function dispatchDocsAndReconcile\(\)/);
-    assert.match(source, /index === 3 && reconciledDocsRun/);
-  });
-
-  it("waits through the observed stable release review and CI delay", async () => {
+  async function loadWaitForReleaseMerge({
+    pullsGet,
+    getRun,
+    dispatch = async () => ({
+      id: 2,
+      url: "https://github.com/BuilderIO/agent-native/actions/runs/2",
+    }),
+    sleep,
+    pollIntervalMs,
+    core = { info: () => {}, warning: () => {} },
+    listWorkflowRunJobs = async () => [],
+    failureAnnotations = async () => [],
+  }: {
+    pullsGet: () => Promise<Workflow>;
+    getRun: (runId: number) => Promise<Workflow>;
+    dispatch?: (
+      workflow: string,
+      ref: string,
+      inputs: Record<string, string>,
+    ) => Promise<{ id: number; url: string }>;
+    sleep: (ms: number) => Promise<void>;
+    pollIntervalMs: number;
+    core?: Workflow;
+    listWorkflowRunJobs?: (runId: number) => Promise<Workflow[]>;
+    failureAnnotations?: (job: Workflow) => Promise<string[]>;
+  }): Promise<(pr: Workflow) => Promise<string>> {
     const source = String((coordinator.with as Workflow).script);
     const helperStart = source.indexOf(
-      "async function waitForReleaseMerge(pr)",
+      "async function releaseMergeRunFailureReason(",
     );
     const helperEnd = source.indexOf(
       "\n\nasync function waitForStablePackagePublish",
       helperStart,
     );
+    const requestHelperStart = source.indexOf(
+      "function isTransientDispatchFailure(",
+    );
+    const requestHelperEnd = source.indexOf(
+      "\n\nasync function findDispatchedRun",
+      requestHelperStart,
+    );
     assert(helperStart >= 0 && helperEnd > helperStart);
+    assert(requestHelperStart >= 0 && requestHelperEnd > requestHelperStart);
     const AsyncFunction = Object.getPrototypeOf(
       async function () {},
     ).constructor;
@@ -1721,72 +1277,338 @@ return { docsSourceHasCurrentInputs, findSuccessfulDocsPushDeployment };`,
       "sleep",
       "pollIntervalMs",
       "core",
-      `${source.slice(helperStart, helperEnd)}
+      "dispatch",
+      "getRun",
+      "listWorkflowRunJobs",
+      "failureAnnotations",
+      `${source.slice(requestHelperStart, requestHelperEnd)}
+${source.slice(helperStart, helperEnd)}
 return waitForReleaseMerge;`,
-    ) as (
-      github: Workflow,
-      owner: string,
-      repo: string,
-      phaseDeadline: (timeoutMs: number) => number,
-      sleep: (ms: number) => Promise<void>,
-      pollIntervalMs: number,
-      core: Workflow,
-    ) => (pr: Workflow) => Promise<string>;
+    );
+    return createWaitForReleaseMerge(
+      { rest: { pulls: { get: async () => ({ data: await pullsGet() }) } } },
+      "BuilderIO",
+      "agent-native",
+      (timeoutMs: number) => Math.min(350 * 60_000, Date.now() + timeoutMs),
+      sleep,
+      pollIntervalMs,
+      core,
+      dispatch,
+      getRun,
+      listWorkflowRunJobs,
+      failureAnnotations,
+    );
+  }
 
+  it("waits through the observed stable release review and CI delay", async () => {
     const realNow = Date.now;
     let now = 0;
     Date.now = () => now;
+    const sleep = async (ms: number) => {
+      now += ms;
+    };
+    const getRun = async () => releaseMergeRun(2, "in_progress", null);
     try {
-      const github = {
-        rest: {
-          pulls: {
-            get: async () => ({
-              data:
-                now >= 196 * 60_000
-                  ? { merged: true, merge_commit_sha: "a".repeat(40) }
-                  : { merged: false, state: "open" },
-            }),
-          },
-        },
-      } as Workflow;
-      const waitForReleaseMerge = await createWaitForReleaseMerge(
-        github,
-        "BuilderIO",
-        "agent-native",
-        (timeoutMs) => Math.min(350 * 60_000, Date.now() + timeoutMs),
-        async (ms) => {
-          now += ms;
-        },
-        20 * 60_000,
-        { info: () => {} },
-      );
+      const waitForReleaseMerge = await loadWaitForReleaseMerge({
+        pullsGet: async () =>
+          now >= 196 * 60_000
+            ? { merged: true, merge_commit_sha: "a".repeat(40) }
+            : openReleasePull(),
+        getRun,
+        sleep,
+        pollIntervalMs: 20 * 60_000,
+      });
       assert.equal(await waitForReleaseMerge({ number: 8062 }), "a".repeat(40));
       assert(now < 210 * 60_000);
 
       now = 120 * 60_000;
-      const noMergeGithub = {
-        rest: {
-          pulls: {
-            get: async () => ({ data: { merged: false, state: "open" } }),
-          },
-        },
-      } as Workflow;
-      const reserveBoundedWait = await createWaitForReleaseMerge(
-        noMergeGithub,
-        "BuilderIO",
-        "agent-native",
-        (timeoutMs) => Math.min(350 * 60_000, Date.now() + timeoutMs),
-        async (ms) => {
-          now += ms;
-        },
-        20 * 60_000,
-        { info: () => {} },
-      );
+      const reserveBoundedWait = await loadWaitForReleaseMerge({
+        pullsGet: async () => openReleasePull(),
+        getRun,
+        sleep,
+        pollIntervalMs: 20 * 60_000,
+      });
       await assert.rejects(
         reserveBoundedWait({ number: 8102 }),
         /did not merge in time/,
       );
       assert.equal(now, 330 * 60_000);
+    } finally {
+      Date.now = realNow;
+    }
+  });
+
+  it("stops waiting for the release PR once its merge run ends without merging", async () => {
+    const realNow = Date.now;
+    let now = 0;
+    Date.now = () => now;
+    const sleep = async (ms: number) => {
+      now += ms;
+    };
+    let runReads = 0;
+    const getRun = async (runId: number) => {
+      assert.equal(runId, 2);
+      runReads += 1;
+      if (runReads === 2) throw httpError(503, "Service Unavailable");
+      return now >= 29 * 60_000
+        ? releaseMergeRun(2, "completed", "failure")
+        : releaseMergeRun(2, "in_progress", null);
+    };
+    const warnings: string[] = [];
+    try {
+      const waitForReleaseMerge = await loadWaitForReleaseMerge({
+        pullsGet: async () => openReleasePull(),
+        getRun,
+        sleep,
+        pollIntervalMs: 15_000,
+        core: {
+          info: () => {},
+          warning: (message: string) => warnings.push(message),
+        },
+        listWorkflowRunJobs: async (runId) => {
+          assert.equal(runId, 2);
+          return [
+            { id: 20, conclusion: "failure" },
+            { id: 21, conclusion: "success" },
+          ];
+        },
+        failureAnnotations: async (job) => {
+          assert.equal(job.id, 20);
+          return [
+            "Required release PR checks are not green: Fast tests.",
+            "Process completed with exit code 1.",
+          ];
+        },
+      });
+      await assert.rejects(waitForReleaseMerge({ number: 9132 }), {
+        message:
+          "Stable release PR #9132 will not merge: its merge run ended failure (Required release PR checks are not green: Fast tests.): https://github.com/BuilderIO/agent-native/actions/runs/2",
+      });
+      assert.equal(now, 29 * 60_000);
+      assert.equal(warnings.length, 1);
+      assert.match(warnings[0], /HTTP 503: Service Unavailable/);
+
+      now = 29 * 60_000;
+      const unreadableReason = await loadWaitForReleaseMerge({
+        pullsGet: async () => openReleasePull(),
+        getRun,
+        sleep,
+        pollIntervalMs: 15_000,
+        listWorkflowRunJobs: async () => {
+          throw httpError(403, "Forbidden");
+        },
+      });
+      await assert.rejects(unreadableReason({ number: 9132 }), {
+        message:
+          "Stable release PR #9132 will not merge: its merge run ended failure (its failure annotations could not be read: HTTP 403: Forbidden): https://github.com/BuilderIO/agent-native/actions/runs/2",
+      });
+    } finally {
+      Date.now = realNow;
+    }
+  });
+
+  it("keeps waiting when the release PR head moves while its old merge run is cancelled", async () => {
+    const realNow = Date.now;
+    let now = 0;
+    Date.now = () => now;
+    const movedHeadSha = "c".repeat(40);
+    let pullReads = 0;
+    const dispatchedHeads: string[] = [];
+    try {
+      const waitForReleaseMerge = await loadWaitForReleaseMerge({
+        pullsGet: async () => {
+          pullReads += 1;
+          if (pullReads === 1) return openReleasePull();
+          return now >= 10 * 60_000
+            ? { merged: true, merge_commit_sha: "a".repeat(40) }
+            : openReleasePull(movedHeadSha);
+        },
+        dispatch: async (_workflow, _ref, inputs) => {
+          dispatchedHeads.push(inputs.head_sha);
+          const id = inputs.head_sha === releaseHeadSha ? 1 : 2;
+          return {
+            id,
+            url: `https://github.com/BuilderIO/agent-native/actions/runs/${id}`,
+          };
+        },
+        getRun: async (runId) =>
+          runId === 1
+            ? releaseMergeRun(1, "completed", "cancelled")
+            : releaseMergeRun(2, "in_progress", null),
+        sleep: async (ms) => {
+          now += ms;
+        },
+        pollIntervalMs: 15_000,
+      });
+      assert.equal(await waitForReleaseMerge({ number: 9132 }), "a".repeat(40));
+      assert.equal(now, 10 * 60_000);
+      assert.deepEqual(dispatchedHeads, [releaseHeadSha, movedHeadSha]);
+    } finally {
+      Date.now = realNow;
+    }
+  });
+
+  it("waits out a merge run GitHub cannot read yet, but not one that is gone", async () => {
+    const realNow = Date.now;
+    let now = 0;
+    Date.now = () => now;
+    const sleep = async (ms: number) => {
+      now += ms;
+    };
+    const warnings: string[] = [];
+    try {
+      let runReads = 0;
+      const notYetReadable = await loadWaitForReleaseMerge({
+        pullsGet: async () =>
+          now >= 60_000
+            ? { merged: true, merge_commit_sha: "a".repeat(40) }
+            : openReleasePull(),
+        getRun: async () => {
+          runReads += 1;
+          if (runReads <= 2) throw httpError(404, "Not Found");
+          return releaseMergeRun(2, "queued", null);
+        },
+        sleep,
+        pollIntervalMs: 15_000,
+        core: {
+          info: () => {},
+          warning: (message: string) => warnings.push(message),
+        },
+      });
+      assert.equal(await notYetReadable({ number: 9132 }), "a".repeat(40));
+      assert.deepEqual(warnings, [
+        "Could not read the merge run for stable release PR #9132 (HTTP 404: Not Found); retrying.",
+        "Could not read the merge run for stable release PR #9132 (HTTP 404: Not Found); retrying.",
+      ]);
+
+      now = 0;
+      const neverReadable = await loadWaitForReleaseMerge({
+        pullsGet: async () => openReleasePull(),
+        getRun: async () => {
+          throw httpError(404, "Not Found");
+        },
+        sleep,
+        pollIntervalMs: 15_000,
+      });
+      await assert.rejects(neverReadable({ number: 9132 }), {
+        message:
+          "Could not read the merge run for stable release PR #9132 for 3 minutes: HTTP 404: Not Found",
+      });
+      assert.equal(now, 3 * 60_000);
+
+      now = 0;
+      let goneReads = 0;
+      const gone = await loadWaitForReleaseMerge({
+        pullsGet: async () => openReleasePull(),
+        getRun: async () => {
+          goneReads += 1;
+          if (goneReads === 1) return releaseMergeRun(2, "queued", null);
+          throw httpError(404, "Not Found");
+        },
+        sleep,
+        pollIntervalMs: 15_000,
+      });
+      await assert.rejects(gone({ number: 9132 }), { message: "Not Found" });
+      assert.equal(now, 15_000);
+    } finally {
+      Date.now = realNow;
+    }
+  });
+
+  it("rides out brief GitHub read errors but not three minutes of them", async () => {
+    const realNow = Date.now;
+    let now = 0;
+    Date.now = () => now;
+    const sleep = async (ms: number) => {
+      now += ms;
+    };
+    const unavailable = () => httpError(503, "Service Unavailable");
+    const getRun = async () =>
+      now >= 29 * 60_000
+        ? releaseMergeRun(2, "completed", "failure")
+        : releaseMergeRun(2, "in_progress", null);
+    const readsAt = new Map<number, number>();
+    const warnings: string[] = [];
+    try {
+      const briefErrors = await loadWaitForReleaseMerge({
+        pullsGet: async () => {
+          const reads = (readsAt.get(now) ?? 0) + 1;
+          readsAt.set(now, reads);
+          if (
+            now === 15_000 ||
+            now === 30_000 ||
+            (now === 29 * 60_000 && reads === 2)
+          ) {
+            throw unavailable();
+          }
+          return openReleasePull();
+        },
+        getRun,
+        sleep,
+        pollIntervalMs: 15_000,
+        core: {
+          info: () => {},
+          warning: (message: string) => warnings.push(message),
+        },
+        listWorkflowRunJobs: async () => [{ id: 20, conclusion: "failure" }],
+        failureAnnotations: async () => [
+          "Required release PR checks are not green: Fast tests.",
+        ],
+      });
+      await assert.rejects(briefErrors({ number: 9132 }), {
+        message:
+          "Stable release PR #9132 will not merge: its merge run ended failure (Required release PR checks are not green: Fast tests.): https://github.com/BuilderIO/agent-native/actions/runs/2",
+      });
+      assert.equal(now, 29 * 60_000 + 15_000);
+      assert.deepEqual(warnings, [
+        "Could not read stable release PR #9132 (HTTP 503: Service Unavailable); retrying.",
+        "Could not read stable release PR #9132 (HTTP 503: Service Unavailable); retrying.",
+        "Could not read stable release PR #9132 (HTTP 503: Service Unavailable); retrying.",
+      ]);
+
+      now = 0;
+      const sustainedErrors = await loadWaitForReleaseMerge({
+        pullsGet: async () => {
+          throw unavailable();
+        },
+        getRun,
+        sleep,
+        pollIntervalMs: 15_000,
+      });
+      await assert.rejects(sustainedErrors({ number: 9132 }), {
+        message:
+          "Could not read stable release PR #9132 for 3 minutes: HTTP 503: Service Unavailable",
+      });
+      assert.equal(now, 3 * 60_000);
+
+      now = 0;
+      const sustainedRunErrors = await loadWaitForReleaseMerge({
+        pullsGet: async () => openReleasePull(),
+        getRun: async () => {
+          throw unavailable();
+        },
+        sleep,
+        pollIntervalMs: 15_000,
+      });
+      await assert.rejects(sustainedRunErrors({ number: 9132 }), {
+        message:
+          "Could not read the merge run for stable release PR #9132 for 3 minutes: HTTP 503: Service Unavailable",
+      });
+      assert.equal(now, 3 * 60_000);
+
+      now = 0;
+      const deniedRead = await loadWaitForReleaseMerge({
+        pullsGet: async () => {
+          throw httpError(403, "Forbidden");
+        },
+        getRun,
+        sleep,
+        pollIntervalMs: 15_000,
+      });
+      await assert.rejects(deniedRead({ number: 9132 }), {
+        message: "Forbidden",
+      });
+      assert.equal(now, 0);
     } finally {
       Date.now = realNow;
     }
@@ -1866,7 +1688,7 @@ return waitForReleaseMerge;`,
       "async function waitForStablePackagePublish",
     );
     const stablePublishEnd = source.indexOf(
-      "\n\nconst docsDeploymentPaths",
+      '\n\nif (process.env.RELEASE_PHASE === "prepare")',
       stablePublishStart,
     );
     const publicationStart = source.indexOf(
@@ -2010,7 +1832,7 @@ return { publicationError, publicationStatusUnknownError, publicationUnavailable
     const publishStart = source.indexOf(
       "async function publishStagedBuild(staged)",
     );
-    const publishEnd = source.indexOf("\n\nconst desktopStage", publishStart);
+    const publishEnd = source.indexOf("\n\nconst clipsStage", publishStart);
     const downstreamStart = source.indexOf(
       "const downstream = await Promise.allSettled",
     );
@@ -2023,8 +1845,6 @@ return { publicationError, publicationStatusUnknownError, publicationUnavailable
       "siteWorkflowRef",
       "productionSites",
       "dispatchAndWait",
-      "dispatchDocsAndReconcile",
-      "desktopStage",
       "clipsStage",
       `${source.slice(publishStart, publishEnd)}
 ${source.slice(downstreamStart, downstreamEnd)}
@@ -2058,8 +1878,6 @@ return downstream;`,
           dispatches.push({ workflow, ref, mode: inputs.mode });
           return { run: { id: dispatches.length }, error: null };
         },
-        async () => ({ run: { id: 4 }, error: null }),
-        stagedBuild("desktop-release.yml", "v1.2.3"),
         stagedBuild("clips-desktop-release.yml", "clips-v1.2.3"),
       )) as PromiseSettledResult<Workflow>[];
       return { dispatches, downstream };
@@ -2072,7 +1890,6 @@ return downstream;`,
         ref: "@agent-native/core@1.2.3",
         mode: undefined,
       },
-      { workflow: "desktop-release.yml", ref: "v1.2.3", mode: "publish" },
       {
         workflow: "clips-desktop-release.yml",
         ref: "clips-v1.2.3",
@@ -2091,16 +1908,16 @@ return downstream;`,
     ]);
     assert.deepEqual(
       unverified.downstream
-        .slice(0, 2)
+        .slice(0, 1)
         .map((result) => result.status === "fulfilled" && result.value.skipped),
-      [true, true],
+      [true],
     );
   });
 
   it("stages desktop builds at merge and publishes them only after npm is verified", async () => {
     const source = String((coordinator.with as Workflow).script);
     const stagingStart = source.indexOf(
-      "const desktopPackage = await readJsonAt(",
+      "const clipsPackage = await readJsonAt(",
     );
     const stagingEnd = source.indexOf(
       "\n\nlet publicationError = null;",
@@ -2120,11 +1937,9 @@ return downstream;`,
       "dispatchAndWait",
       "core",
       `${source.slice(stagingStart, stagingEnd)}
-return { desktopVersion, clipsVersion, desktopStage, clipsStage, publishStagedBuild };`,
+return { clipsVersion, clipsStage, publishStagedBuild };`,
     ) as (...args: unknown[]) => Promise<{
-      desktopVersion: string;
       clipsVersion: string;
-      desktopStage: Promise<Workflow>;
       clipsStage: Promise<Workflow>;
       publishStagedBuild: (staged: Promise<Workflow>) => Promise<Workflow>;
     }>;
@@ -2184,24 +1999,8 @@ return { desktopVersion, clipsVersion, desktopStage, clipsStage, publishStagedBu
     });
 
     const verified = await stage(null, stagedRun);
-    assert.deepEqual(verified.reservations, [
-      `v1.2.3@${releaseSha}`,
-      `clips-v2.3.4@${releaseSha}`,
-    ]);
-    // Both builds are dispatched before the coordinator reads npm's status.
+    assert.deepEqual(verified.reservations, [`clips-v2.3.4@${releaseSha}`]);
     assert.deepEqual(verified.dispatches, [
-      {
-        workflow: "desktop-release.yml",
-        ref: "v1.2.3",
-        inputs: {
-          channel: "production",
-          version: "1.2.3",
-          source_ref: releaseSha,
-          mode: "stage",
-        },
-        label: "Agent-Native desktop stable release build",
-        timeoutMs: 120 * 60_000,
-      },
       {
         workflow: "clips-desktop-release.yml",
         ref: "clips-v2.3.4",
@@ -2215,21 +2014,21 @@ return { desktopVersion, clipsVersion, desktopStage, clipsStage, publishStagedBu
         timeoutMs: 120 * 60_000,
       },
     ]);
-    assert.deepEqual(await verified.publishStagedBuild(verified.desktopStage), {
-      stageRun: { id: 1, url: "staged-v1.2.3" },
-      run: { id: 3, url: "published-v1.2.3" },
+    assert.deepEqual(await verified.publishStagedBuild(verified.clipsStage), {
+      stageRun: { id: 1, url: "staged-clips-v2.3.4" },
+      run: { id: 2, url: "published-clips-v2.3.4" },
       error: null,
     });
-    assert.deepEqual(verified.dispatches[2], {
-      workflow: "desktop-release.yml",
-      ref: "v1.2.3",
+    assert.deepEqual(verified.dispatches[1], {
+      workflow: "clips-desktop-release.yml",
+      ref: "clips-v2.3.4",
       inputs: {
         channel: "production",
-        version: "1.2.3",
+        version: "2.3.4",
         source_ref: releaseSha,
         mode: "publish",
       },
-      label: "Agent-Native desktop stable release",
+      label: "Clips desktop stable release",
       timeoutMs: 30 * 60_000,
     });
 
@@ -2246,7 +2045,7 @@ return { desktopVersion, clipsVersion, desktopStage, clipsStage, publishStagedBu
         skipped: true,
       },
     );
-    assert.equal(unavailable.dispatches.length, 2);
+    assert.equal(unavailable.dispatches.length, 1);
 
     const buildFailure = new Error("Clips build ended failure");
     const failedBuild = await stage(null, async (dispatch) => ({
@@ -2261,7 +2060,7 @@ return { desktopVersion, clipsVersion, desktopStage, clipsStage, publishStagedBu
         error: buildFailure,
       },
     );
-    assert.equal(failedBuild.dispatches.length, 2);
+    assert.equal(failedBuild.dispatches.length, 1);
 
     // With npm unpublished, a failed build is skipped like a finished one.
     const failedUnpublished = await stage(
@@ -2272,20 +2071,18 @@ return { desktopVersion, clipsVersion, desktopStage, clipsStage, publishStagedBu
       }),
     );
     assert.deepEqual(
-      await failedUnpublished.publishStagedBuild(
-        failedUnpublished.desktopStage,
-      ),
+      await failedUnpublished.publishStagedBuild(failedUnpublished.clipsStage),
       {
-        stageRun: { id: 7, url: "staged-v1.2.3" },
+        stageRun: { id: 7, url: "staged-clips-v2.3.4" },
         run: null,
         error: null,
         skipped: true,
       },
     );
-    assert.equal(failedUnpublished.dispatches.length, 2);
+    assert.equal(failedUnpublished.dispatches.length, 1);
     assert.match(
       failedUnpublished.warnings[0],
-      /Agent-Native desktop stable release build failed, and npm did not publish, so it is not released: v1\.2\.3 build ended failure/,
+      /Clips desktop stable release build failed, and npm did not publish, so it is not released: clips-v2\.3\.4 build ended failure/,
     );
 
     const unhandled: unknown[] = [];
@@ -2298,10 +2095,9 @@ return { desktopVersion, clipsVersion, desktopStage, clipsStage, publishStagedBu
       await new Promise((resolve) => setImmediate(resolve));
       assert.deepEqual(unhandled, []);
       await assert.rejects(
-        rejected.publishStagedBuild(rejected.desktopStage),
+        rejected.publishStagedBuild(rejected.clipsStage),
         /HTTP 404: workflow unavailable/,
       );
-      await assert.rejects(rejected.clipsStage, /HTTP 404/);
     } finally {
       process.off("unhandledRejection", recordUnhandled);
     }
@@ -2658,8 +2454,15 @@ ${slice("function neverStartedFailures", "function requireSingleJob")}; return w
     assert.deepEqual(await notVisibleYet.result, succeeded);
     assert.equal(notVisibleYet.polls(), 4);
     assert.deepEqual(notVisibleYet.warnings, [
-      "Stable package release preparation: could not read run (Not Found); retrying.",
-      "Stable package release preparation: could not read run (Not Found); retrying.",
+      "Stable package release preparation: could not read run (HTTP 404: Not Found); retrying.",
+      "Stable package release preparation: could not read run (HTTP 404: Not Found); retrying.",
+    ]);
+
+    // Run 42891130345: GitHub's 500 had no message.
+    const unexplained = wait([httpError(500, ""), succeeded]);
+    assert.deepEqual(await unexplained.result, succeeded);
+    assert.deepEqual(unexplained.warnings, [
+      "Stable package release preparation: could not read run (HTTP 500); retrying.",
     ]);
 
     const gone = httpError(404, "Not Found");
@@ -2683,7 +2486,7 @@ ${slice("function neverStartedFailures", "function requireSingleJob")}; return w
     const outage = wait([httpError(503, "Service Unavailable")]);
     await assert.rejects(
       outage.result,
-      /^Error: Stable package release preparation could not be read 20 times in a row: run: Service Unavailable$/,
+      /^Error: Stable package release preparation could not be read 20 times in a row: run: HTTP 503: Service Unavailable$/,
     );
     assert.equal(outage.polls(), 20);
 
@@ -2717,7 +2520,7 @@ ${slice("function neverStartedFailures", "function requireSingleJob")}; return w
     );
     assert.match(
       source,
-      /publishStagedBuild\(desktopStage\),\s*publishStagedBuild\(clipsStage\),\s*dispatchAndWait\(\s*"deploy-production-sites-prebuilt\.yml"/,
+      /publishStagedBuild\(clipsStage\),\s*dispatchAndWait\(\s*"deploy-production-sites-prebuilt\.yml"/,
     );
     assert.match(
       source,
@@ -2788,8 +2591,7 @@ ${slice("function neverStartedFailures", "function requireSingleJob")}; return w
     };
 
     for (const [childWorkflow, builds] of [
-      [desktopWorkflow, ["build-mac", "build-windows", "build-linux"]],
-      [clipsWorkflow, ["build-tauri"]],
+      [clipsWorkflow, ["build-tauri", "build-macos", "bundle-macos"]],
     ] as const) {
       const modeInput = (
         ((childWorkflow.on as Workflow).workflow_dispatch as Workflow)
@@ -2829,10 +2631,13 @@ ${slice("function neverStartedFailures", "function requireSingleJob")}; return w
       assert.equal(published["publish-release"], "success");
 
       for (const mode of [undefined, "release"]) {
-        assert.equal(
-          simulate(childWorkflow, mode, [builds[0]])["publish-release"],
-          "skipped",
-        );
+        for (const build of builds) {
+          assert.equal(
+            simulate(childWorkflow, mode, [build])["publish-release"],
+            "skipped",
+            `${build} failing`,
+          );
+        }
       }
       assert.equal(
         simulate(childWorkflow, "publish", ["prepare-release"])[
@@ -2842,164 +2647,12 @@ ${slice("function neverStartedFailures", "function requireSingleJob")}; return w
       );
     }
 
-    for (const file of [
-      ".github/workflows/desktop-release.yml",
-      ".github/workflows/clips-desktop-release.yml",
-    ]) {
+    for (const file of [".github/workflows/clips-desktop-release.yml"]) {
       assert.match(
         readFileSync(file, "utf8"),
         /if \[ "\$RELEASE_MODE" = "publish" \]; then\s*echo "::error::There is no draft release \$TAG to publish/,
       );
     }
-  });
-
-  it("refuses to publish a desktop draft missing any platform's installers", () => {
-    const publishSteps = (
-      (desktopWorkflow.jobs as Workflow)["publish-release"] as Workflow
-    ).steps as Workflow[];
-    const check = publishSteps[0];
-    assert.equal(check.name, "Require every platform's installers");
-    assert.equal(publishSteps[1].name, "Publish draft release");
-
-    // Manifests as electron-builder writes them for v0.1.292.
-    const manifests: Record<string, string[]> = {
-      "latest.yml": [
-        "Agent-Native-x64.exe",
-        "Agent-Native-arm64.exe",
-        "Agent-Native.exe",
-      ],
-      "latest-mac.yml": [
-        "Agent-Native-0.1.292-arm64-mac.zip",
-        "Agent-Native-arm64.dmg",
-        "Agent-Native-0.1.292-mac.zip",
-      ],
-      "latest-linux.yml": [
-        "Agent-Native-x86_64.AppImage",
-        "Agent-Native-amd64.deb",
-      ],
-      "latest-linux-arm64.yml": [
-        "Agent-Native-arm64.AppImage",
-        "Agent-Native-arm64.deb",
-      ],
-    };
-    const manifestText = (files: string[]) =>
-      [
-        "version: 0.1.292",
-        "files:",
-        ...files.flatMap((file) => [
-          `  - url: ${file}`,
-          "    sha512: abc==",
-          "    size: 1",
-        ]),
-        `path: ${files[0]}`,
-        "sha512: abc==",
-        "releaseDate: '2026-11-06T18:15:27.000Z'",
-      ].join("\n");
-    const runCheck = (
-      assets: string[],
-      manifestFiles: Record<string, string> = Object.fromEntries(
-        Object.entries(manifests).map(([name, files]) => [
-          name,
-          manifestText(files),
-        ]),
-      ),
-    ) => {
-      const tempRoot = mkdtempSync(path.join(tmpdir(), "desktop-publish-"));
-      const binDirectory = path.join(tempRoot, "bin");
-      const manifestDirectory = path.join(tempRoot, "manifests");
-      mkdirSync(binDirectory);
-      mkdirSync(manifestDirectory);
-      for (const [name, text] of Object.entries(manifestFiles)) {
-        writeFileSync(path.join(manifestDirectory, name), text);
-      }
-      // `gh release download <tag> --pattern <name> --output -` prints one
-      // manifest, and fails when the stub has none for that name.
-      writeFileSync(
-        path.join(binDirectory, "gh"),
-        `#!/bin/sh
-case "$1 $2" in
-  "release view") printf '%s\\n' "$ASSETS" ;;
-  "release download") cat "$MANIFESTS/$5" ;;
-  *) exit 1 ;;
-esac
-`,
-      );
-      chmodSync(path.join(binDirectory, "gh"), 0o755);
-      try {
-        return spawnSync("bash", ["-eo", "pipefail", "-c", String(check.run)], {
-          encoding: "utf8",
-          env: {
-            ...process.env,
-            PATH: `${binDirectory}${path.delimiter}${process.env.PATH ?? ""}`,
-            ASSETS: assets.join("\n"),
-            MANIFESTS: manifestDirectory,
-            RELEASE_VERSION: "0.1.292",
-            GITHUB_REPOSITORY: "BuilderIO/agent-native",
-          },
-        });
-      } finally {
-        rmSync(tempRoot, { recursive: true, force: true });
-      }
-    };
-    const complete = [
-      ...Object.keys(manifests),
-      ...Object.values(manifests).flat(),
-      "Agent-Native-x64.dmg",
-      "Agent-Native-x64.tar.xz",
-      "Agent-Native-arm64.tar.xz",
-    ];
-
-    const published = runCheck(complete);
-    assert.equal(published.status, 0, published.stdout + published.stderr);
-
-    const noMac = runCheck(
-      complete.filter((name) => name !== "latest-mac.yml"),
-    );
-    assert.equal(noMac.status, 1);
-    assert.match(noMac.stdout, /v0\.1\.292 is missing latest-mac\.yml,/);
-
-    const noDmg = runCheck(
-      complete.filter((name) => name !== "Agent-Native-arm64.dmg"),
-    );
-    assert.equal(noDmg.status, 1);
-    assert.match(
-      noDmg.stdout,
-      /is missing Agent-Native-arm64\.dmg \*-arm64\.dmg,/,
-    );
-
-    const unreadable = runCheck(complete, {});
-    assert.notEqual(unreadable.status, 0);
-    assert.doesNotMatch(unreadable.stdout, /::error::Release/);
-
-    const unrecognized = runCheck(complete, {
-      ...Object.fromEntries(
-        Object.entries(manifests).map(([name, files]) => [
-          name,
-          manifestText(files),
-        ]),
-      ),
-      "latest.yml": "version: 0.1.292\n",
-    });
-    assert.equal(unrecognized.status, 1);
-    assert.match(
-      unrecognized.stdout,
-      /latest\.yml in v0\.1\.292 lists no files/,
-    );
-
-    // The docs site offers the Linux archives, which no manifest lists.
-    const noArchive = runCheck(
-      complete.filter((name) => name !== "Agent-Native-arm64.tar.xz"),
-    );
-    assert.equal(noArchive.status, 1);
-    assert.match(noArchive.stdout, /is missing \*-arm64\.tar\.xz,/);
-
-    // latest-mac.yml here lists only the arm64 DMG, so only the download
-    // check notices the x64 one is gone.
-    const noIntelDmg = runCheck(
-      complete.filter((name) => name !== "Agent-Native-x64.dmg"),
-    );
-    assert.equal(noIntelDmg.status, 1);
-    assert.match(noIntelDmg.stdout, /is missing \*-x64\.dmg,/);
   });
 
   it("refuses to publish a Clips draft without its DMG, or with no builds", () => {
@@ -3162,36 +2815,19 @@ esac
   });
 
   it("checks out the coordinated release commit for desktop builds", () => {
-    const desktopSource = JSON.stringify(desktopWorkflow);
     const clipsSource = JSON.stringify(clipsWorkflow);
-    const desktopSourceText = readFileSync(
-      ".github/workflows/desktop-release.yml",
-      "utf8",
-    );
     const clipsSourceText = readFileSync(
       ".github/workflows/clips-desktop-release.yml",
       "utf8",
     );
-    assert.match(
-      desktopSourceText,
-      /ref: \$\{\{ inputs\.source_ref \|\| github\.sha \}\}/,
-    );
-    assert.match(desktopSourceText, /SOURCE_REF,,/);
-    assert.match(desktopSourceText, /get_tag_sha\(\)/);
-    assert.match(desktopSourceText, /gh release view "\$TAG" --json isDraft/);
-    assert.match(desktopSourceText, /TAG_SHA[\s\S]*needs\.resolve-version/);
     assert.match(clipsSourceText, /\.isDraft/);
     assert.match(clipsSourceText, /get_tag_sha\(\)/);
     assert.match(clipsSourceText, /TAG_SHA[\s\S]*RELEASE_SOURCE_REF/);
     assert.match(clipsSourceText, /SOURCE_REF,,/);
-    assert.match(desktopSource, /source_ref.*steps\.v\.outputs\.source_ref/);
-    assert.match(desktopSource, /full 40-character commit SHA/);
-    assert.match(desktopSource, /needs\.resolve-version\.outputs\.source_ref/);
     assert.match(clipsSource, /resolve-source-ref/);
     assert.match(clipsSource, /full 40-character commit SHA/);
     assert.match(clipsSource, /needs\.resolve-source-ref\.outputs\.source_ref/);
     assert.match(clipsSource, /needs\.prepare-release\.outputs\.release_id/);
-    assert.match(desktopSource, /--target \\"\$\{\{ needs\.resolve-version/);
     assert.match(clipsSourceText, /--target "\$RELEASE_SOURCE_REF"/);
   });
 });

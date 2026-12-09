@@ -38,6 +38,7 @@ import {
   isTransientCommittedNavigationResponse,
   isTransientStartupPollResponse,
 } from "./qa-standalone-chat-dev-smoke-readiness";
+import { nonBlackBlurLayers } from "./qa-standalone-chat-dev-smoke-shadow";
 
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -2361,14 +2362,13 @@ async function assertViewportContract(
     ["model-button", "plus-button", "send-button", "voice-button"],
     `${label}: every composer control must remain reachable (${JSON.stringify({ controls: metrics.controlGeometry, layout: metrics.layoutGeometry })})`,
   );
+  const nonBlackShadows = nonBlackBlurLayers(metrics.composerShadow);
+  assert.equal(
+    nonBlackShadows.length,
+    0,
+    `${label}: composer elevation must use black blur (${nonBlackShadows.join(", ")})`,
+  );
   if (options.dark) {
-    const lightChannel =
-      /rgba?\(\s*(?:1[6-9]\d|2\d\d)\s*,\s*(?:1[6-9]\d|2\d\d)\s*,\s*(?:1[6-9]\d|2\d\d)/u;
-    assert.doesNotMatch(
-      metrics.composerShadow,
-      lightChannel,
-      `${label}: dark elevation must not use a light shadow`,
-    );
     assert.equal(
       metrics.composerBorderHasLightRim,
       false,
@@ -2611,6 +2611,7 @@ async function screenshotActionContext(
 
 async function assertAgentKitChatAcceptance(
   page: Page,
+  baseUrl: string,
   provider: LoopbackProviderState,
   network: BrowserNetworkState,
 ): Promise<void> {
@@ -3056,6 +3057,22 @@ async function assertAgentKitChatAcceptance(
     dark: true,
   });
 
+  const approvalSettingUrl = `${baseUrl}/_agent-native/settings/no-approvals`;
+  const request = page.context().request;
+  const saved = await request.put(approvalSettingUrl, {
+    data: { enabled: false },
+  });
+  assert.ok(
+    apiResponseOk(saved),
+    "could not enable approvals for the smoke user",
+  );
+  const approvalSetting = await request.get(approvalSettingUrl);
+  assert.ok(
+    apiResponseOk(approvalSetting),
+    "could not read the smoke user's approval setting",
+  );
+  assert.deepEqual(await approvalSetting.json(), { enabled: false });
+
   await fillAndSubmitComposer(page, approvalPrompt);
   const approval = page.locator(".agentkit-approval");
   await approval.waitFor({ state: "visible" });
@@ -3065,9 +3082,7 @@ async function assertAgentKitChatAcceptance(
   await approval.getByRole("button", { name: "Approve" }).waitFor({
     state: "visible",
   });
-  const approvalCardBounds = await approval
-    .locator("[data-action-card]")
-    .boundingBox();
+  const approvalCardBounds = await approval.boundingBox();
   const approvalButtonBounds = await approval
     .getByRole("button")
     .evaluateAll((buttons) =>
@@ -3629,7 +3644,7 @@ async function runBrowserSmoke(
   );
 
   log("acceptance: real AgentKit chat and action widget lifecycle");
-  await assertAgentKitChatAcceptance(page, provider, network);
+  await assertAgentKitChatAcceptance(page, baseUrl, provider, network);
   log("acceptance pass: real AgentKit chat and action widget lifecycle");
   assert.ok(
     provider.requests.length >= 10,
@@ -4019,6 +4034,25 @@ async function main(): Promise<void> {
       if (
         status === 409 &&
         request.method() === "POST" &&
+        /^\/_agent-native\/agent-chat\/threads\/[^/]+\/queued$/u.test(
+          responseUrl.pathname,
+        )
+      ) {
+        pendingHttpErrorDetails.push(
+          response
+            .text()
+            .then((detail) =>
+              httpErrors.push(`${error}: ${detail.slice(0, 500)}`),
+            )
+            .catch(() =>
+              httpErrors.push(`${error}: response body unavailable`),
+            ),
+        );
+        return;
+      }
+      if (
+        status === 409 &&
+        request.method() === "POST" &&
         responseUrl.pathname === "/_agent-native/agent-chat"
       ) {
         pendingHttpErrorDetails.push(
@@ -4095,6 +4129,7 @@ async function main(): Promise<void> {
       "  checked:  no-spend loopback → hello action → HITL → queue → rich reload",
     );
   } catch (err) {
+    await Promise.all(pendingHttpErrorDetails);
     const logs = running.logs.slice(-160).join("");
     const message =
       err instanceof Error ? err.stack || err.message : String(err);
@@ -4130,13 +4165,14 @@ async function main(): Promise<void> {
       historyDiagnostics.length > 0
         ? `\n\nBrowser history mutations:\n${historyDiagnostics.join("\n")}`
         : "";
+    const queueBlock = `\n\nQueue operations:\n${JSON.stringify(network.queueOperations, null, 2)}`;
     const providerBlock = `\n\nLoopback provider state:\n${JSON.stringify(
       provider.state,
       null,
       2,
     )}`;
     primaryError = new Error(
-      `${message}${browserBlock}${httpBlock}${diagnosticsBlock}${historyBlock}${providerBlock}\n\nRecent dev logs:\n${logs}`,
+      `${message}${browserBlock}${httpBlock}${diagnosticsBlock}${historyBlock}${queueBlock}${providerBlock}\n\nRecent dev logs:\n${logs}`,
     );
   } finally {
     try {

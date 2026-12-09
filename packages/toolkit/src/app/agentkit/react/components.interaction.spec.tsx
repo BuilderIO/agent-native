@@ -165,7 +165,7 @@ describe("AgentActivityItem replay privacy", () => {
           expect(error?.hasAttribute("title")).toBe(false);
           expect(
             container.querySelector(
-              ".agentkit-activity-row .agentkit-disclosure-icon-slot > svg",
+              ".agentkit-activity-row .conversation-activity-icon > svg",
             )?.classList,
           ).toContain("tabler-icon-alert-triangle");
         } else {
@@ -183,6 +183,13 @@ describe("AgentActivityItem replay privacy", () => {
             ?.querySelector('a[href^="https://example.test/report"]')
             ?.closest(`[${SESSION_REPLAY_BLOCK_ATTRIBUTE}]`) !== null,
         ).toBe(status === "failed");
+
+        // Closing swaps in a fresh, blocked node rather than re-blocking the
+        // node replay recorded while it was open.
+        await act(async () => disclosure.click());
+        const closed = container.querySelector(".agentkit-activity-summary");
+        expect(summary?.isConnected).toBe(false);
+        expect(closed?.hasAttribute(SESSION_REPLAY_BLOCK_ATTRIBUTE)).toBe(true);
       } finally {
         await act(async () => root.unmount());
         await client.shutdown();
@@ -2197,13 +2204,7 @@ describe("AgentKitChat interactions", () => {
       );
       expect(moreActions).toHaveLength(3);
       await act(async () => {
-        moreActions[0]?.dispatchEvent(
-          new PointerEvent("pointerdown", {
-            bubbles: true,
-            button: 0,
-            pointerType: "mouse",
-          }),
-        );
+        moreActions[0]?.click();
         await Promise.resolve();
       });
       expect(
@@ -2218,13 +2219,7 @@ describe("AgentKitChat interactions", () => {
         await Promise.resolve();
       });
       await act(async () => {
-        moreActions[1]?.dispatchEvent(
-          new PointerEvent("pointerdown", {
-            bubbles: true,
-            button: 0,
-            pointerType: "mouse",
-          }),
-        );
+        moreActions[1]?.click();
         await Promise.resolve();
       });
       await act(async () => {

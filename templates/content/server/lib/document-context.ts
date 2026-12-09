@@ -91,16 +91,30 @@ function ancestorChain(
     .orderBy(sql`context_ancestors.depth`);
 }
 
+type DocumentContextPathOptions = {
+  databaseId?: string | undefined;
+  preloaded?: {
+    membership: ContextDatabaseMembership | null;
+    backingDatabaseExists: boolean;
+  };
+};
+
+export type DocumentContextPathRead = {
+  path: DocumentContextPathEntry[];
+  parentNotShared: boolean;
+};
+
 export async function getDocumentContextPath(
   document: Pick<typeof schema.documents.$inferSelect, "id" | "parentId">,
-  options: {
-    databaseId?: string;
-    preloaded?: {
-      membership: ContextDatabaseMembership | null;
-      backingDatabaseExists: boolean;
-    };
-  } = {},
+  options: DocumentContextPathOptions = {},
 ): Promise<DocumentContextPathEntry[]> {
+  return (await readDocumentContextPath(document, options)).path;
+}
+
+export async function readDocumentContextPath(
+  document: Pick<typeof schema.documents.$inferSelect, "id" | "parentId">,
+  options: DocumentContextPathOptions = {},
+): Promise<DocumentContextPathRead> {
   const db = getDb();
   const membershipClauses = [
     eq(schema.contentDatabaseItems.documentId, document.id),
@@ -169,8 +183,9 @@ export async function getDocumentContextPath(
         ancestor.id,
         ancestor.directlyGranted === true,
       ))
-    )
-      break;
+    ) {
+      return { path, parentNotShared: path.length === 0 };
+    }
     path.unshift({
       id: ancestor.databaseId ?? ancestor.id,
       kind: ancestor.databaseId ? "database" : "page",
@@ -186,14 +201,18 @@ export async function getDocumentContextPath(
   ) {
     // The column is NOT NULL, so null means the database document is gone.
     const description = membership.databaseDocumentDescription;
+    if (description === null) return { path, parentNotShared: false };
     if (
-      description === null ||
       !(await canReadContextDocument(
         membership.database.documentId,
         membership.databaseDocumentDirectlyGranted === true,
       ))
-    )
-      return path;
+    ) {
+      return {
+        path,
+        parentNotShared: path.length === 0 && !membership.database.systemRole,
+      };
+    }
     path.push({
       id: membership.database.id,
       kind: "database",
@@ -201,5 +220,5 @@ export async function getDocumentContextPath(
       description,
     });
   }
-  return path;
+  return { path, parentNotShared: false };
 }

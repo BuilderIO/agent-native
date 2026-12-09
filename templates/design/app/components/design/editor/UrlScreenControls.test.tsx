@@ -1,10 +1,9 @@
 // @vitest-environment happy-dom
 
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
-
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 import { UrlScreenControls } from "./UrlScreenControls";
 
@@ -57,7 +56,7 @@ describe("UrlScreenControls", () => {
     );
     const route = host.querySelector("[data-design-route-path]");
     expect(route?.textContent).toBe("/pricing");
-    expect(route?.className).toContain("text-muted-foreground");
+    expect(route?.className).toContain("text-fg-muted");
   });
 
   it("leads the route with the same status dot the Interact screen picker uses", async () => {
@@ -67,8 +66,8 @@ describe("UrlScreenControls", () => {
     const dot = host.querySelector(
       "[data-design-url-screen-route] [data-design-status-dot]",
     );
-    expect(dot?.className).toContain("rounded-full");
-    expect(dot?.className).toContain("bg-emerald-500");
+    expect(dot?.className).toContain("badge");
+    expect(dot?.getAttribute("data-color")).toBe("success");
   });
 
   it("is not a picker: the route is a reading, so nothing in it can be activated", async () => {

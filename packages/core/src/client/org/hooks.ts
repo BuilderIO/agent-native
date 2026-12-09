@@ -12,6 +12,7 @@ import {
   canManageOrgDomain,
 } from "../../org/permissions.js";
 import type {
+  OrgDeactivatedMember,
   OrgInfo,
   OrgMember,
   OrgPendingInvitation,
@@ -95,7 +96,7 @@ export function useOrgRole(): UseOrgRoleResult {
     role,
     isOwner: role === "owner",
     canManageOrg: canManageOrg(role),
-    canInviteMembers: canInviteOrgMembers(role),
+    canInviteMembers: query.data?.canInviteMembers ?? canInviteOrgMembers(role),
     canManageDomain: canManageOrgDomain(role),
     isLoading: query.isLoading,
     error: query.error,
@@ -266,22 +267,54 @@ export function useAcceptInvitation() {
   });
 }
 
+/** Members removed with `deactivate`, so a roster can badge them. */
+export function useOrgDeactivatedMembers() {
+  const { data: org } = useOrg();
+  return useQuery<{ members: OrgDeactivatedMember[] }>({
+    queryKey: ["org-members", org?.orgId ?? null, "deactivated"],
+    queryFn: ({ signal }) =>
+      apiFetch(`${orgBasePath()}/members/deactivated`, { signal }),
+    enabled: () => Boolean(org?.orgId) && !agentNativeApiDisabledReason(),
+    staleTime: 30_000,
+  });
+}
+
 export function useRemoveMember() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: ({
       email,
       transferTo,
+      deactivate,
     }: {
       email: string;
       transferTo: string;
+      /** Keep a Deactivated record, listed by `useOrgDeactivatedMembers`. */
+      deactivate?: boolean;
     }) =>
       apiFetch(`${orgBasePath()}/members/${encodeURIComponent(email)}`, {
         method: "DELETE",
-        body: JSON.stringify({ transferTo }),
+        body: JSON.stringify({ transferTo, deactivate }),
       }),
     onSuccess: async () => {
       await qc.invalidateQueries({ queryKey: ["org-members"] });
+    },
+  });
+}
+
+/**
+ * Withdraw a pending invitation. Without this an invite is final: a typo stays in the
+ * roster, and a person who was never going to join cannot be taken back out.
+ */
+export function useCancelInvitation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      apiFetch(`${orgBasePath()}/invitations/${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      }),
+    onSuccess: async () => {
+      await qc.invalidateQueries({ queryKey: ["org-invitations"] });
     },
   });
 }
@@ -372,6 +405,20 @@ export function useSwitchOrg(
   });
 }
 
+/** Leaves the active org; the server moves only the caller to another org they belong to. */
+export function useLeaveOrg() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (): Promise<{ orgId: string; nextOrgId: string | null }> =>
+      apiFetch(`${orgBasePath()}/leave`, { method: "POST" }),
+    onSuccess: async () => {
+      const { notifySessionInvalidated } = await import("../use-session.js");
+      await notifySessionInvalidated();
+      await qc.invalidateQueries();
+    },
+  });
+}
+
 export function useDeleteOrg() {
   const qc = useQueryClient();
   return useMutation({
@@ -424,6 +471,21 @@ export function useSetWorkspaceAppDefaultVisibility() {
       apiFetch(`${orgBasePath()}/workspace-app-default-visibility`, {
         method: "PUT",
         body: JSON.stringify({ visibility }),
+      }),
+    onSuccess: async () => {
+      await qc.invalidateQueries({ queryKey: ["org-me"] });
+    },
+  });
+}
+
+export function useSetOrgInvitationPolicy() {
+  const qc = useQueryClient();
+  return useMutation({
+    meta: surfaceMutationError(),
+    mutationFn: (onlyAdminsCanInvite: boolean) =>
+      apiFetch(`${orgBasePath()}/invitation-policy`, {
+        method: "PUT",
+        body: JSON.stringify({ onlyAdminsCanInvite }),
       }),
     onSuccess: async () => {
       await qc.invalidateQueries({ queryKey: ["org-me"] });

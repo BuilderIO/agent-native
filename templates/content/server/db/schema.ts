@@ -33,6 +33,7 @@ export const documents = table("documents", {
   hideFromSearch: integer("hide_from_search").notNull().default(0),
   // 1 when a person has set agents to Can comment on this page.
   agentTextLocked: integer("agent_text_locked").notNull().default(0),
+  fullWidth: integer("full_width").notNull().default(0),
   sourceMode: text("source_mode"),
   sourceKind: text("source_kind"),
   sourcePath: text("source_path"),
@@ -95,6 +96,55 @@ export const privateMediaReferences = table(
       reference.mediaId,
     ),
     index("content_private_media_reference_media_idx").on(reference.mediaId),
+  ],
+);
+
+export const analyticsChartCitations = table(
+  "content_analytics_chart_citations",
+  {
+    documentId: text("document_id").notNull(),
+    dashboardId: text("dashboard_id").notNull(),
+    createdAt: text("created_at").notNull().default(now()),
+  },
+  (citation) => [
+    uniqueIndex("content_analytics_chart_citation_unique").on(
+      citation.documentId,
+      citation.dashboardId,
+    ),
+    index("content_analytics_chart_citation_dashboard_idx").on(
+      citation.dashboardId,
+    ),
+  ],
+);
+
+export const pageLinks = table(
+  "content_page_links",
+  {
+    sourceDocumentId: text("source_document_id").notNull(),
+    targetDocumentId: text("target_document_id").notNull(),
+    createdAt: text("created_at").notNull().default(now()),
+  },
+  (link) => [
+    uniqueIndex("content_page_link_unique").on(
+      link.sourceDocumentId,
+      link.targetDocumentId,
+    ),
+    index("content_page_link_target_idx").on(link.targetDocumentId),
+  ],
+);
+
+export const pageNames = table(
+  "content_page_names",
+  {
+    documentId: text("document_id").notNull(),
+    nameKey: text("name_key").notNull(),
+    name: text("name").notNull(),
+    kind: text("kind").notNull(),
+    createdAt: text("created_at").notNull().default(now()),
+  },
+  (row) => [
+    uniqueIndex("content_page_name_unique").on(row.documentId, row.nameKey),
+    index("content_page_name_key_idx").on(row.nameKey),
   ],
 );
 
@@ -167,6 +217,9 @@ export const documentVersions = table(
     groupId: text("group_id"),
     operation: text("operation"),
     checkpointKind: text("checkpoint_kind"),
+    name: text("name"),
+    namedBy: text("named_by"),
+    namedAt: text("named_at"),
     createdAt: text("created_at").notNull().default(now()),
     updatedAt: text("updated_at"),
   },
@@ -189,6 +242,9 @@ export const documentVersions = table(
       version.documentId,
       version.bodyRevision,
     ),
+    uniqueIndex("document_versions_owner_document_name_unique")
+      .on(version.ownerEmail, version.documentId, sql`lower(${version.name})`)
+      .where(sql`${version.name} IS NOT NULL`),
   ],
 );
 
@@ -332,6 +388,7 @@ export const documentComments = table(
      * `claude-code`, on a comment it posted over MCP.
      */
     authorClient: text("author_client"),
+    attachmentsJson: text("attachments_json"),
     resolved: integer("resolved").notNull().default(0),
     createdAt: text("created_at").notNull().default(now()),
     updatedAt: text("updated_at").notNull().default(now()),
@@ -876,6 +933,32 @@ export const contentDatabaseSourceExecutionClaims = table(
   },
 );
 
+export const contentDatabaseBuilderAutosaves = table(
+  "content_database_builder_autosaves",
+  {
+    id: text("id").primaryKey(),
+    sourceId: text("source_id").notNull(),
+    databaseItemId: text("database_item_id").notNull(),
+    documentId: text("document_id").notNull(),
+    enabled: integer("enabled").notNull().default(1),
+    state: text("state").notNull().default("idle"),
+    reason: text("reason"),
+    lastError: text("last_error"),
+    attemptId: text("attempt_id"),
+    claimedEditAt: text("claimed_edit_at"),
+    savedEditAt: text("saved_edit_at"),
+    lastSavedAt: text("last_saved_at"),
+    createdAt: text("created_at").notNull().default(now()),
+    updatedAt: text("updated_at").notNull().default(now()),
+  },
+  (autosave) => [
+    uniqueIndex("content_database_builder_autosaves_source_item_unique").on(
+      autosave.sourceId,
+      autosave.databaseItemId,
+    ),
+  ],
+);
+
 export const contentDatabaseMigrationReceipts = table(
   "content_database_migration_receipts",
   {
@@ -1268,6 +1351,308 @@ export const contentWebhookDeliveries = table(
       delivery.updatedAt,
     ),
     index("content_webhook_deliveries_document_idx").on(delivery.documentId),
+  ],
+);
+
+export const contentColumnFills = table(
+  "content_column_fills",
+  {
+    id: text("id").primaryKey(),
+    ownerEmail: text("owner_email").notNull(),
+    orgId: text("org_id"),
+    databaseId: text("database_id").notNull(),
+    databaseDocumentId: text("database_document_id").notNull(),
+    propertyId: text("property_id").notNull(),
+    instruction: text("instruction").notNull(),
+    rewrite: boolean("rewrite").notNull().default(false),
+    status: text("status").notNull().default("running"),
+    total: integer("total").notNull().default(0),
+    ruleId: text("rule_id"),
+    ruleRunId: text("rule_run_id"),
+    createdAt: text("created_at").notNull().default(now()),
+    updatedAt: text("updated_at").notNull().default(now()),
+  },
+  (fill) => [
+    index("content_column_fills_database_idx").on(
+      fill.databaseId,
+      fill.createdAt,
+    ),
+    index("content_column_fills_status_idx").on(fill.status),
+  ],
+);
+
+export const contentColumnFillCells = table(
+  "content_column_fill_cells",
+  {
+    fillId: text("fill_id").notNull(),
+    documentId: text("document_id").notNull(),
+    position: integer("position").notNull(),
+    status: text("status").notNull().default("waiting"),
+    baseGeneration: bigint("base_generation", { mode: "number" }),
+    taskId: text("task_id"),
+    agentThreadId: text("agent_thread_id"),
+    runId: text("run_id"),
+    attempt: integer("attempt").notNull().default(0),
+    error: text("error"),
+    updatedAt: text("updated_at").notNull().default(now()),
+  },
+  (cell) => [
+    uniqueIndex("content_column_fill_cells_cell_idx").on(
+      cell.fillId,
+      cell.documentId,
+    ),
+    index("content_column_fill_cells_status_idx").on(
+      cell.fillId,
+      cell.status,
+      cell.position,
+    ),
+  ],
+);
+
+export const contentRules = table(
+  "content_rules",
+  {
+    id: text("id").primaryKey(),
+    ownerEmail: text("owner_email").notNull(),
+    orgId: text("org_id"),
+    databaseId: text("database_id").notNull(),
+    databaseDocumentId: text("database_document_id").notNull(),
+    enabled: boolean("enabled").notNull().default(true),
+    version: integer("version").notNull().default(1),
+    triggerJson: text("trigger_json").notNull(),
+    conditionJson: text("condition_json"),
+    actionJson: text("action_json").notNull(),
+    pausedReason: text("paused_reason"),
+    createdBy: text("created_by").notNull(),
+    createdAt: text("created_at").notNull().default(now()),
+    updatedAt: text("updated_at").notNull().default(now()),
+  },
+  (rule) => [
+    index("content_rules_database_idx").on(rule.databaseId, rule.createdAt),
+  ],
+);
+
+export const contentRuleRuns = table(
+  "content_rule_runs",
+  {
+    id: text("id").primaryKey(),
+    ruleId: text("rule_id").notNull(),
+    ruleVersion: integer("rule_version").notNull(),
+    databaseId: text("database_id").notNull(),
+    documentId: text("document_id").notNull(),
+    eventType: text("event_type").notNull(),
+    actorEmail: text("actor_email"),
+    actorKind: text("actor_kind").notNull(),
+    timezone: text("timezone"),
+    status: text("status").notNull().default("pending"),
+    reason: text("reason"),
+    lastError: text("last_error"),
+    resultJson: text("result_json"),
+    repeat: boolean("repeat").notNull().default(false),
+    attempts: integer("attempts").notNull().default(0),
+    nextAttemptAt: text("next_attempt_at").notNull(),
+    // guard:allow-plaintext-secret-column — the claim a worker holds on one rule run, random per claim and cleared when the run settles; it grants no access
+    leaseToken: text("lease_token"),
+    leaseExpiresAt: text("lease_expires_at"),
+    createdAt: text("created_at").notNull().default(now()),
+    updatedAt: text("updated_at").notNull().default(now()),
+    settledAt: text("settled_at"),
+  },
+  (run) => [
+    index("content_rule_runs_due_idx").on(run.status, run.nextAttemptAt),
+    index("content_rule_runs_rule_idx").on(run.ruleId, run.createdAt),
+    index("content_rule_runs_database_idx").on(run.databaseId, run.createdAt),
+    index("content_rule_runs_settled_idx").on(run.status, run.updatedAt),
+  ],
+);
+
+export const contentPageChecks = table(
+  "content_page_checks",
+  {
+    id: text("id").primaryKey(),
+    documentId: text("document_id").notNull(),
+    createdBy: text("created_by").notNull(),
+    sentence: text("sentence").notNull(),
+    parts: text("parts").notNull(),
+    scope: text("scope").notNull(),
+    wordingHash: text("wording_hash").notNull(),
+    paused: boolean("paused").notNull().default(false),
+    sure: text("sure").notNull().default("balanced"),
+    createdAt: text("created_at").notNull().default(now()),
+    updatedAt: text("updated_at").notNull().default(now()),
+  },
+  (check) => [
+    index("content_page_checks_document_idx").on(
+      check.documentId,
+      check.createdAt,
+    ),
+  ],
+);
+
+export const contentPageCheckResults = table(
+  "content_page_check_results",
+  {
+    checkId: text("check_id").notNull(),
+    documentId: text("document_id").notNull(),
+    placeKey: text("place_key").notNull(),
+    wordingHash: text("wording_hash").notNull(),
+    textHash: text("text_hash").notNull(),
+    finding: text("finding").notNull(),
+    parts: text("parts").notNull(),
+    checkedBy: text("checked_by").notNull(),
+    checkedAt: text("checked_at").notNull().default(now()),
+  },
+  (result) => [
+    uniqueIndex("content_page_check_results_place_idx").on(
+      result.checkId,
+      result.placeKey,
+    ),
+    index("content_page_check_results_document_idx").on(result.documentId),
+  ],
+);
+
+export const contentPageCheckSkips = table(
+  "content_page_check_skips",
+  {
+    checkId: text("check_id").notNull(),
+    documentId: text("document_id").notNull(),
+    placeKey: text("place_key").notNull(),
+    textHash: text("text_hash").notNull(),
+    skippedBy: text("skipped_by").notNull(),
+    createdAt: text("created_at").notNull().default(now()),
+  },
+  (skip) => [
+    uniqueIndex("content_page_check_skips_place_idx").on(
+      skip.checkId,
+      skip.placeKey,
+    ),
+    index("content_page_check_skips_document_idx").on(skip.documentId),
+  ],
+);
+
+export const contentPageCheckUsage = table(
+  "content_page_check_usage",
+  {
+    documentId: text("document_id").notNull(),
+    day: text("day").notNull(),
+    questions: integer("questions").notNull().default(0),
+  },
+  (usage) => [
+    uniqueIndex("content_page_check_usage_day_idx").on(
+      usage.documentId,
+      usage.day,
+    ),
+  ],
+);
+
+export const contentForms = table(
+  "content_forms",
+  {
+    databaseId: text("database_id").notNull(),
+    viewId: text("view_id").notNull(),
+    // guard:allow-plaintext-secret-column — a form's share link code its collection's editors copy again; it lets people answer that form and grants no access to the collection or any account
+    linkToken: text("link_token").notNull(),
+    canvasDocumentId: text("canvas_document_id"),
+    audience: text("audience").notNull().default("signed_in"),
+    oneAnswerPerPerson: integer("one_answer_per_person").notNull().default(0),
+    acceptingAnswers: integer("accepting_answers").notNull().default(1),
+    thankYouMessage: text("thank_you_message").notNull().default(""),
+    updatedBy: text("updated_by"),
+    createdAt: text("created_at").notNull().default(now()),
+    updatedAt: text("updated_at").notNull().default(now()),
+  },
+  (form) => [
+    uniqueIndex("content_forms_view_unique").on(form.databaseId, form.viewId),
+    uniqueIndex("content_forms_link_token_unique").on(form.linkToken),
+  ],
+);
+
+export const contentFormSubmissions = table(
+  "content_form_submissions",
+  {
+    id: text("id").primaryKey(),
+    databaseId: text("database_id").notNull(),
+    viewId: text("view_id").notNull(),
+    documentId: text("document_id").notNull(),
+    itemId: text("item_id").notNull(),
+    channel: text("channel").notNull(),
+    senderKind: text("sender_kind").notNull(),
+    senderEmail: text("sender_email"),
+    idempotencyKey: text("idempotency_key").notNull(),
+    answersDigest: text("answers_digest").notNull(),
+    receiptJson: text("receipt_json").notNull(),
+    createdAt: text("created_at").notNull().default(now()),
+  },
+  (submission) => [
+    uniqueIndex("content_form_submissions_key_unique").on(
+      submission.databaseId,
+      submission.viewId,
+      submission.idempotencyKey,
+    ),
+    index("content_form_submissions_form_idx").on(
+      submission.databaseId,
+      submission.viewId,
+      submission.createdAt,
+    ),
+    index("content_form_submissions_sender_idx").on(
+      submission.databaseId,
+      submission.viewId,
+      submission.senderEmail,
+    ),
+    index("content_form_submissions_document_idx").on(submission.documentId),
+  ],
+);
+
+export const contentFormDrafts = table(
+  "content_form_drafts",
+  {
+    databaseId: text("database_id").notNull(),
+    viewId: text("view_id").notNull(),
+    senderEmail: text("sender_email").notNull(),
+    answersJson: text("answers_json").notNull(),
+    createdAt: text("created_at").notNull().default(now()),
+    updatedAt: text("updated_at").notNull().default(now()),
+  },
+  (draft) => [
+    uniqueIndex("content_form_drafts_sender_unique").on(
+      draft.databaseId,
+      draft.viewId,
+      draft.senderEmail,
+    ),
+    index("content_form_drafts_updated_idx").on(draft.updatedAt),
+  ],
+);
+
+export const t3AgentRequests = table(
+  "t3_agent_requests",
+  {
+    id: text("id").primaryKey(),
+    ownerEmail: text("owner_email").notNull(),
+    documentId: text("document_id").notNull(),
+    threadId: text("thread_id").notNull(),
+    commentId: text("comment_id").notNull(),
+    agent: text("agent").notNull(),
+    t3ThreadId: text("t3_thread_id"),
+    t3ThreadTitle: text("t3_thread_title"),
+    t3ThreadLink: text("t3_thread_link"),
+    baseRunOrdinal: integer("base_run_ordinal"),
+    t3RunId: text("t3_run_id"),
+    status: text("status").notNull().default("sending"),
+    model: text("model"),
+    replyCommentId: text("reply_comment_id"),
+    error: text("error"),
+    createdAt: text("created_at").notNull().default(now()),
+    updatedAt: text("updated_at").notNull().default(now()),
+  },
+  (request) => [
+    uniqueIndex("t3_agent_requests_comment_idx").on(
+      request.commentId,
+      request.agent,
+    ),
+    index("t3_agent_requests_document_owner_idx").on(
+      request.documentId,
+      request.ownerEmail,
+    ),
   ],
 );
 

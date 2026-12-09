@@ -74,7 +74,8 @@ import {
   stripInjectedAnalyticsGuardContext,
 } from "../lib/real-data-actions";
 
-const GROUNDING_ACTION_NAMES = deriveGroundingActionNames(actionsRegistry);
+const ANALYTICS_ACTIONS = loadActionsFromStaticRegistry(actionsRegistry);
+const GROUNDING_ACTION_NAMES = deriveGroundingActionNames(ANALYTICS_ACTIONS);
 registerGroundingActions(GROUNDING_ACTION_NAMES);
 
 const ANALYTICS_BACKGROUND_RUN_SOFT_TIMEOUT_MS = 13 * 60_000;
@@ -2670,6 +2671,11 @@ function dbtMultiMetricFallbackMessages(
   };
 }
 
+const DATA_CHECK_NOTICE = "Checking the numbers against the data.";
+const COVERAGE_CHECK_NOTICE =
+  "Making sure the answer covers everything you asked.";
+const DASHBOARD_CHECK_NOTICE = "Checking the dashboard before finishing.";
+
 // `figureVerdict` checks either for any result or, in a mixed-metric turn, for a result about
 // an unresolved metric. A warehouse alias, period, and grouping cannot establish metric
 // identity; fallback evidence also needs one approved definition and its original SQL.
@@ -2698,6 +2704,7 @@ function dbtFallbackGuard(
     )
   ) {
     return {
+      retryNotice: DATA_CHECK_NOTICE,
       retryMessage:
         "The dbt Semantic Layer returned another metric-result page. Continue with the same metricName, queryId, and nextPage before presenting a complete result. If the cursor cannot be resumed, report only returned rows as partial and do not claim a complete total.",
       fallbackMessage:
@@ -2713,6 +2720,7 @@ function dbtFallbackGuard(
       !warehouseCalculation
     ) {
       return {
+        retryNotice: DATA_CHECK_NOTICE,
         retryMessage: DBT_FALLBACK_CALCULATION_RETRY,
         fallbackMessage: DBT_FALLBACK_WITHHELD,
         maxRetries: 1,
@@ -2736,6 +2744,7 @@ function dbtFallbackGuard(
     }
     if (otherFailures.length > 0) {
       return {
+        retryNotice: DATA_CHECK_NOTICE,
         retryMessage:
           "Some dbt metric results are partial and others did not complete. Label each partial metric by name and do not present its rows as a complete total. Do not report values for other unresolved metrics; preserve only complete results from independent successful queries.",
         fallbackMessage:
@@ -2744,6 +2753,7 @@ function dbtFallbackGuard(
       };
     }
     return {
+      retryNotice: DATA_CHECK_NOTICE,
       retryMessage:
         "The dbt Semantic Layer returned rows that are not a complete result. Retry with the available cursor if possible; otherwise answer from the returned rows only, label them as partial, and do not claim a complete total.",
       fallbackMessage:
@@ -2761,6 +2771,7 @@ function dbtFallbackGuard(
     : null;
   if (!askedForWarehouseNumbers(context)) {
     return {
+      retryNotice: DATA_CHECK_NOTICE,
       retryMessage:
         mixedMetricMessages?.retryMessage ?? DBT_FALLBACK_BLOCK_RETRY,
       fallbackMessage:
@@ -2769,6 +2780,7 @@ function dbtFallbackGuard(
     };
   }
   return {
+    retryNotice: DATA_CHECK_NOTICE,
     retryMessage:
       mixedMetricMessages?.retryMessage ?? DBT_FALLBACK_CALCULATION_RETRY,
     fallbackMessage:
@@ -2803,6 +2815,7 @@ export async function dbtFinalResponseGuard(
       }))
     ) {
       return {
+        retryNotice: DATA_CHECK_NOTICE,
         retryMessage:
           "The independent warehouse answer includes a metric value or named result that the exact complete BigQuery result does not support. Use only the returned metric and dimension values, or omit unsupported claims.",
         fallbackMessage:
@@ -4242,6 +4255,11 @@ function dbtMetricTimeScopeMismatch(
   context: AgentLoopFinalResponseGuardContext,
 ): boolean {
   if (!boundedPeriodRequest(userText)) return false;
+  const { toolCalls, toolResults } = context;
+  const turnCalledDbtMetric = [...toolCalls, ...toolResults].some(
+    (entry) => analyticsActionName(entry.name) === "query-dbt-semantic-metric",
+  );
+  if (!turnCalledDbtMetric) return false;
 
   const now = new Date(context.runStartedAt ?? Date.now());
   if (hasUnparsedNaturalDateRange(userText, now)) return true;
@@ -4251,8 +4269,6 @@ function dbtMetricTimeScopeMismatch(
     now,
   );
   if (expectedComparisonRanges?.length === 0) return true;
-  const toolCalls = context.toolCalls ?? [];
-  const toolResults = context.toolResults ?? [];
   const queryResultIndexes = toolResults.flatMap((result, index) =>
     !result.isError &&
     analyticsActionName(result.name) === "query-dbt-semantic-metric"
@@ -5021,6 +5037,7 @@ export function realDataFinalGuard(
     hasOverstatedCoverageConfidenceClaim(context.text)
   ) {
     return {
+      retryNotice: COVERAGE_CHECK_NOTICE,
       retryMessage:
         "A corpus-capable workflow such as provider-corpus-job, provider-api-request, query-staged-dataset, or run-code failed, but the draft still makes a confident all/any/full-corpus or defensible absence claim. Do not use failed code/API paths plus shortcut searches to support exhaustive coverage. Retry the provider API/code workflow if possible; otherwise finalize as explicitly partial, avoid full-corpus/defensible absence wording, and state the failed tools plus the exact inspected counts and gaps.",
       fallbackMessage:
@@ -5051,6 +5068,7 @@ export function realDataFinalGuard(
     })
   ) {
     return {
+      retryNotice: COVERAGE_CHECK_NOTICE,
       retryMessage:
         "The user asked to search source-record body text such as transcripts, messages, tickets, issues, notes, documents, or conversation logs, but the draft's corpus evidence does not show that the requested body records were actually searched. A parent/container metadata scan, title search, summary search, or call/ticket/message list is not enough for an absence-sensitive body-text claim. Retry with the provider's native search, indexed tracker result, or raw body endpoint for the requested record type, using provider-corpus-job batch-search/paginated-search, provider-api-request with staging, or a Data Program/query over staged raw records. Then report source path/body field, inspected record count, hit count, and gaps.",
       fallbackMessage:
@@ -5062,6 +5080,7 @@ export function realDataFinalGuard(
     !hasBigQueryPartialDisclosure(context.text, context.toolResults)
   ) {
     return {
+      retryNotice: DATA_CHECK_NOTICE,
       retryMessage:
         "The BigQuery result is partial, truncated, or carries warnings. A truncated tool result may omit the completeness metadata. Do not present complete totals. Prefer a bounded aggregate query that returns a compact result; otherwise label the available figures as partial and include any warning that remains visible.",
       fallbackMessage:
@@ -5076,6 +5095,7 @@ export function realDataFinalGuard(
     !hasExplicitPartialDisclosure(context.text)
   ) {
     return {
+      retryNotice: COVERAGE_CHECK_NOTICE,
       retryMessage:
         "Some source evidence for this analytics answer was aborted, truncated, timed out, or indicated more pages. The user asked a coverage-sensitive provider question, or the draft makes a strong zero/all/exhaustive claim. Recover coverage with provider-corpus-job/provider-api-request/run-code/workspace staging if possible; otherwise finalize with explicit partial-coverage wording, the inspected sample size, and the missing coverage.",
       fallbackMessage:
@@ -5089,6 +5109,7 @@ export function realDataFinalGuard(
     DASHBOARD_BUILD_PAUSE_PATTERN.test(context.text)
   ) {
     return {
+      retryNotice: DASHBOARD_CHECK_NOTICE,
       retryMessage:
         "The user explicitly requested this dashboard or Custom Block. Continue the non-destructive build in this same turn: seed or refresh extension data when needed, save and embed the dashboard, and navigate to the result. Do not ask whether to proceed. Ask only about an ambiguous metric scope, a destructive change, or an external side effect such as sending email or outreach.",
       fallbackMessage:
@@ -5107,6 +5128,7 @@ export function realDataFinalGuard(
   );
   if (dbtMetricTimeScopeMismatch(userText, context)) {
     return {
+      retryNotice: DATA_CHECK_NOTICE,
       retryMessage:
         "The dbt Semantic Layer evidence does not show the same bounded date range and requested grouping in every query input and result used for the answer. Retry `query-dbt-semantic-metric` with exact inclusive dates anchored to this run, do not use `allTime:true`, verify every requested breakdown against the metric dimensions and result grouping, and match explicit dates exactly. If the user's wording is vague or asks for a sub-day window the metric cannot represent, ask for a concrete date range or use a timestamp-capable source; do not guess. Do not report figures from an unbounded or mismatched query.",
       fallbackMessage:
@@ -5153,6 +5175,7 @@ export function realDataFinalGuard(
       return null;
     }
     return {
+      retryNotice: DASHBOARD_CHECK_NOTICE,
       retryMessage:
         'This is a dashboard construction/template-clone request. First call `search-dashboard-references` with the named template terms. Inspect the matching result with `get-sql-dashboard` when `kind` is `sql` or `get-explorer-dashboard` when `kind` is `explorer`, using full config only when needed. If its panels are `chartType: "extension"`, use `get-extension` then `create-extension` to clone/adapt it, then `update-dashboard` to save the new dashboard. Do not invent SQL panels for an extension-backed template. Ask one clarifying filter question if needed. Only run a data-source query before presenting numbers or authoring invented SQL.',
       fallbackMessage:
@@ -5256,6 +5279,7 @@ export function realDataFinalGuard(
     draftMakesAnalyticsClaim
   ) {
     return {
+      retryNotice: DATA_CHECK_NOTICE,
       retryMessage:
         "The user asked for live analytics, and the built-in first-party Analytics source is available even though no external provider is connected. Call `query-agent-native-analytics` for first-party product, usage, conversion, or observability data and answer from that result. If the request specifically names an external provider, explain what is missing and include the real Connect data sources link.",
       fallbackMessage:
@@ -5294,6 +5318,7 @@ export function realDataFinalGuard(
       };
     }
     return {
+      retryNotice: DATA_CHECK_NOTICE,
       retryMessage: failedQueryMessage,
       fallbackMessage: failedQueryMessage,
     };
@@ -5336,6 +5361,7 @@ export function realDataFinalGuard(
 
   if (catalogSearched) {
     return {
+      retryNotice: DATA_CHECK_NOTICE,
       retryMessage:
         "You already ran data-reference discovery this turn. If it returned a usable dashboard or query, adapt and run it now and cite the dashboard; if not, inspect exact metadata with search-bigquery-schema or data-source-status, then run one bounded query." +
         UNVERIFIED_DRAFT_RETRY_INSTRUCTION,
@@ -5349,6 +5375,7 @@ export function realDataFinalGuard(
   }
 
   return {
+    retryNotice: DATA_CHECK_NOTICE,
     retryMessage:
       "This looks like an analytics result request, but no real source query ran. If you are making data claims, run one relevant data-source action or connected provider MCP tool now and answer from that result." +
       configuredSourceGuidance +
@@ -5429,7 +5456,7 @@ export default createAgentChatPlugin({
     return { ...references, status: prefetchStatus };
   },
   leanPrompt: isProductionServerlessRuntime(),
-  actions: loadActionsFromStaticRegistry(actionsRegistry),
+  actions: ANALYTICS_ACTIONS,
   initialToolNames: INITIAL_TOOL_NAMES,
   corpusTools: "lazy",
   finalResponseGuard: dbtFinalResponseGuard,

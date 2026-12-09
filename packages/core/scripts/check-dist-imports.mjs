@@ -3,6 +3,8 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { resolveCliLaunch } from "../bin/launcher.js";
+
 const ENTRY_POINTS = ["dist/client/i18n.js"];
 
 let failed = false;
@@ -41,6 +43,18 @@ if (tiptapImports.length > 0) {
   failed = true;
   console.error(
     `[check-dist-imports] Core client output must not retain Tiptap imports:\n${tiptapImports.map((file) => `  ${file}`).join("\n")}`,
+  );
+}
+
+const cliLaunch = resolveCliLaunch(join(import.meta.dirname, ".."));
+if (
+  !cliLaunch.isSourceCheckout ||
+  cliLaunch.freshness.some((pair) => !pair.distExists) ||
+  cliLaunch.useSourceFallback
+) {
+  failed = true;
+  console.error(
+    `[check-dist-imports] The built CLI must exist and be at least as new as its source, or the launcher runs the source through tsx:\n${cliLaunch.freshness.map((pair) => `  ${pair.dist}${pair.distExists ? "" : " (missing)"} vs ${pair.source}`).join("\n")}`,
   );
 }
 

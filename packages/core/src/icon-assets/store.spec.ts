@@ -84,6 +84,25 @@ describe("private icon assets", () => {
     ).toEqual([asset]);
   });
 
+  it("reports missing private storage as an unavailable service", async () => {
+    const { putIconAsset, IconAssetStorageUnavailableError } =
+      await import("./store.js");
+    putBlob.mockResolvedValueOnce(null);
+
+    await expect(
+      putIconAsset({
+        data: png,
+        mimeType: "image/png",
+        ownerEmail: "owner@example.test",
+        orgId: "org-1",
+      }),
+    ).rejects.toMatchObject({
+      name: "IconAssetStorageUnavailableError",
+      statusCode: 503,
+    });
+    expect(readBlob).not.toHaveBeenCalled();
+  });
+
   it("requires owner and organization on direct reads, and organization on trusted reads", async () => {
     const {
       putIconAsset,

@@ -1,3 +1,4 @@
+import { nextFreeName } from "@agent-native/core/free-name";
 import { isBoardFile } from "@shared/board-file";
 import { parseCssColorExtended } from "@shared/color-utils";
 import { normalizedDesignFileType } from "@shared/design-files";
@@ -49,21 +50,23 @@ export function nextDuplicatedFilename(
   files: DesignFile[],
   filename: string,
 ): string {
-  const existing = new Set(files.map((file) => file.filename));
   const dotIndex = filename.lastIndexOf(".");
   const base = dotIndex > 0 ? filename.slice(0, dotIndex) : filename;
   const extension = dotIndex > 0 ? filename.slice(dotIndex) : "";
-  let candidate = `${base}-copy${extension}`;
-  let index = 2;
-  while (existing.has(candidate)) {
-    candidate = `${base}-copy-${index}${extension}`;
-    index += 1;
-  }
-  return candidate;
+  return nextFreeName(
+    `${base}-copy${extension}`,
+    new Set(files.map((file) => file.filename)),
+  );
 }
 
-export function nextBlankScreenFilename(files: DesignFile[]): string {
-  const existing = new Set(files.map((file) => file.filename));
+export function nextBlankScreenFilename(
+  files: DesignFile[],
+  pendingFilenames: ReadonlySet<string>,
+): string {
+  const existing = new Set([
+    ...files.map((file) => file.filename),
+    ...pendingFilenames,
+  ]);
   const screenCount = files.filter(
     (file) =>
       normalizedDesignFileType(file.fileType) === "html" &&
@@ -173,8 +176,16 @@ export function reassignDuplicatedNodeIds(content: string): string {
   });
 }
 
+const MAX_AUTO_TEXT_LAYER_NAME_LENGTH = 120;
+
 export function defaultTextLayerName(text: string | undefined): string {
-  return text?.trim() || "Text";
+  const name = text?.trim() || "Text";
+  if (name.length <= MAX_AUTO_TEXT_LAYER_NAME_LENGTH) return name;
+  const prefix = name
+    .slice(0, MAX_AUTO_TEXT_LAYER_NAME_LENGTH - 1)
+    .replace(/[\uD800-\uDBFF]$/u, "")
+    .trimEnd();
+  return `${prefix}…`;
 }
 
 export function primitiveLayerName(primitive: CanvasPrimitiveInsert): string {
@@ -1341,6 +1352,9 @@ export function appendCanvasPrimitiveToHtml(
     element.style.top = `${hostTop}px`;
     if (primitive.kind === "text" && primitive.autoSize) {
       element.style.width = "max-content";
+      element.style.height = "auto";
+    } else if (primitive.kind === "text") {
+      element.style.width = `${width}px`;
       element.style.height = "auto";
     } else {
       element.style.width = `${width}px`;

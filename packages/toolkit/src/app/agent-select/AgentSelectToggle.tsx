@@ -7,8 +7,8 @@ import {
 } from "@agent-native/toolkit/ui/tooltip";
 import { IconPointer } from "@tabler/icons-react";
 import { useEffect, useRef } from "react";
-import { toast } from "sonner";
 
+import { toast } from "../agentkit/react/controls.js";
 import {
   registerAgentSelectControl,
   reserveAgentSelectContext,

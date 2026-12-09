@@ -30,6 +30,7 @@ import { normalizedElementTagName } from "./code-inspect-helpers";
 import { commitStylePatch } from "./field-primitives";
 import { splitCssLayers } from "./fill-gradient-helpers";
 import { colorHasVisibleAlpha } from "./position-helpers";
+import { MIXED_VALUE } from "./selection-helpers";
 import type {
   ApplyLayoutFlowHandler,
   StyleChangeHandler,
@@ -134,20 +135,132 @@ export function verticalToAlign(
   return "flex-start";
 }
 
+const REPRESENTABLE_ALIGN = new Set([
+  "",
+  "normal",
+  "flex-start",
+  "start",
+  "center",
+  "flex-end",
+  "end",
+]);
+
+export function flowIsReversed(
+  styles: Readonly<Record<string, string | undefined>>,
+): boolean {
+  return /reverse/i.test(styles.flexDirection ?? "");
+}
+
+function flipped<
+  T extends "left" | "right" | "top" | "bottom" | "center" | "middle",
+>(value: T): T {
+  const opposite: Record<string, string> = {
+    left: "right",
+    right: "left",
+    top: "bottom",
+    bottom: "top",
+  };
+  return (opposite[value] ?? value) as T;
+}
+
 export function autoLayoutAlignmentFromStyles(
-  styles: Record<string, string>,
+  styles: Readonly<Record<string, string | undefined>>,
   direction: AutoLayoutMatrixValue["direction"],
+  reversed = false,
 ): AlignmentMatrixValue {
   if (direction === "vertical") {
+    const vertical = alignToVertical(styles.justifyContent);
     return {
       horizontal: justifyToHorizontal(styles.alignItems),
-      vertical: alignToVertical(styles.justifyContent),
+      vertical: reversed ? flipped(vertical) : vertical,
+    };
+  }
+  const horizontal = justifyToHorizontal(styles.justifyContent);
+  return {
+    horizontal: reversed ? flipped(horizontal) : horizontal,
+    vertical: alignToVertical(styles.alignItems),
+  };
+}
+
+export function autoLayoutAlignmentStyles(
+  alignment: AlignmentMatrixValue,
+  options: {
+    display: "flex" | "grid";
+    direction: AutoLayoutMatrixValue["direction"];
+    reversed?: boolean;
+  },
+): Record<string, string> {
+  if (options.display === "grid") {
+    return {
+      justifyItems: horizontalToJustify(alignment.horizontal),
+      alignItems: verticalToAlign(alignment.vertical),
+    };
+  }
+  const reversed = options.reversed === true;
+  if (options.direction === "vertical") {
+    return {
+      alignItems: horizontalToJustify(alignment.horizontal),
+      justifyContent: verticalToAlign(
+        reversed ? flipped(alignment.vertical) : alignment.vertical,
+      ),
     };
   }
   return {
-    horizontal: justifyToHorizontal(styles.justifyContent),
-    vertical: alignToVertical(styles.alignItems),
+    justifyContent: horizontalToJustify(
+      reversed ? flipped(alignment.horizontal) : alignment.horizontal,
+    ),
+    alignItems: verticalToAlign(alignment.vertical),
   };
+}
+
+export function autoLayoutDirectionStyles(
+  styles: Readonly<Record<string, string | undefined>>,
+  next: AutoLayoutMatrixValue["direction"],
+): Record<string, string> {
+  const reversed = flowIsReversed(styles);
+  const patch: Record<string, string> = {
+    flexDirection:
+      next === "vertical"
+        ? reversed
+          ? "column-reverse"
+          : "column"
+        : reversed
+          ? "row-reverse"
+          : "row",
+  };
+  const current = styles.flexDirection ?? "";
+  const previous: AutoLayoutMatrixValue["direction"] = current.includes(
+    "column",
+  )
+    ? "vertical"
+    : "horizontal";
+  const mixed = [
+    styles.flexDirection,
+    styles.justifyContent,
+    styles.alignItems,
+  ].some((value) => value === MIXED_VALUE);
+  if (mixed || previous === next) return patch;
+  const justify = (styles.justifyContent ?? "").trim().toLowerCase();
+  const spaceBetween = justify === "space-between";
+  const align = (styles.alignItems ?? "").trim().toLowerCase();
+  if (
+    !REPRESENTABLE_ALIGN.has(align) ||
+    !(spaceBetween || REPRESENTABLE_ALIGN.has(justify))
+  ) {
+    return patch;
+  }
+  const alignment = autoLayoutAlignmentFromStyles(
+    spaceBetween ? { ...styles, justifyContent: "" } : styles,
+    previous,
+    reversed,
+  );
+  const written = autoLayoutAlignmentStyles(alignment, {
+    display: "flex",
+    direction: next,
+    reversed,
+  });
+  if (spaceBetween) delete written.justifyContent;
+  return { ...patch, ...written };
 }
 
 function hasExplicitTextIdentity(element: ElementInfo): boolean {
@@ -428,26 +541,26 @@ export function readElementMinMax(
   const minRaw = axis === "horizontal" ? styles.minWidth : styles.minHeight;
   const maxRaw = axis === "horizontal" ? styles.maxWidth : styles.maxHeight;
   return {
-    min: parseConstraintLength(minRaw),
-    max: parseConstraintLength(maxRaw),
+    min: parseConstraintLength(minRaw, "min"),
+    max: parseConstraintLength(maxRaw, "max"),
   };
 }
 
 export function parseConstraintLength(
   value: string | undefined,
+  kind: "min" | "max" = "max",
 ): number | null {
   const normalized = value?.trim().toLowerCase();
-  if (
-    !normalized ||
-    normalized === "none" ||
-    normalized === "auto" ||
-    normalized === "0px" ||
-    normalized === "0"
-  ) {
+  if (!normalized || normalized === "none" || normalized === "auto") {
     return null;
   }
-  const parsed = Number.parseFloat(normalized);
-  return Number.isFinite(parsed) ? parsed : null;
+  const match = /^(-?(?:\d+\.?\d*|\.\d+))(px)?$/.exec(normalized);
+  if (!match) return null;
+  const [, amount = "", unit] = match;
+  const parsed = Number.parseFloat(amount);
+  if (!unit && parsed !== 0) return null;
+  if (!Number.isFinite(parsed)) return null;
+  return kind === "min" && parsed === 0 ? null : parsed;
 }
 
 export function commitElementMinMax(
@@ -569,11 +682,27 @@ export function commitElementSizingForAxes(
     return;
   }
   if (write.children.size === 0) {
+    const styles = definedStyles(write.frame);
+    const relative =
+      meta?.relativeDelta !== undefined ||
+      meta?.relativeExpression !== undefined;
+    const resized = (["horizontal", "vertical"] as const)
+      .filter((axis) => px?.[axis] !== undefined)
+      .map((axis) => (axis === "horizontal" ? "width" : "height"))
+      .filter((property) => property in styles);
     commitStylePatch(
-      definedStyles(write.frame),
+      styles,
       onStyleChange,
       onStylesChange,
-      meta,
+      relative
+        ? {
+            ...meta,
+            relativeDeltaProperties: resized,
+            relativeConstantProperties: Object.keys(styles).filter(
+              (property) => !resized.some((size) => size === property),
+            ),
+          }
+        : meta,
     );
     return;
   }
@@ -611,6 +740,39 @@ export function commitFixedElementSizes(
     sizes,
     meta,
   );
+}
+
+export function commitElementSizeToken(
+  element: ElementInfo,
+  axis: AutoLayoutSizingAxis,
+  cssValue: string,
+  resolvedPx: number,
+  onStyleChange: StyleChangeHandler,
+  onStylesChange?: StylesChangeHandler,
+  pairedPx?: number,
+): boolean {
+  const other = axis === "horizontal" ? "vertical" : "horizontal";
+  const write = writeLayoutChange(layoutModelForElement(element), {
+    kind: "sizing",
+    sizing:
+      pairedPx === undefined
+        ? { [axis]: "fixed" }
+        : { [axis]: "fixed", [other]: "fixed" },
+    px:
+      pairedPx === undefined
+        ? { [axis]: resolvedPx }
+        : { [axis]: resolvedPx, [other]: pairedPx },
+  });
+  if (write.status !== "ok" || write.children.size !== 0) {
+    trace("structure", "sizing-refused", {
+      reason: write.status === "ok" ? "children-not-writable" : write.reason,
+    });
+    return false;
+  }
+  const styles = definedStyles(write.frame);
+  styles[axis === "horizontal" ? "width" : "height"] = cssValue;
+  commitStylePatch(styles, onStyleChange, onStylesChange);
+  return true;
 }
 
 function definedStyles(patch: LayoutStylePatch): Record<string, string> {

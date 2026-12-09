@@ -5,6 +5,8 @@ import { resolveAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
 import "../server/db/index.js";
+import { isAnStudioEnabled } from "../server/lib/an-studio.js";
+import { withOwnerBuilderAccess } from "../server/lib/owner-access.js";
 import { resolveBuilderStatus } from "../shared/builder-app.js";
 
 const DEFAULT_BUILDER_APP_HOST = "https://builder.io";
@@ -42,13 +44,18 @@ export default defineAction({
   }),
   readOnly: true,
   http: { method: "GET" },
+  mcpTool: false,
   run: async ({ designId }) => {
     const access = await resolveAccess("design", designId);
     if (!access) {
       fail("Design not found", { errorCode: "not_found", statusCode: 404 });
     }
 
-    const status = await resolveBuilderStatus();
+    const status = await withOwnerBuilderAccess(
+      designId,
+      () => resolveBuilderStatus(),
+      { minRole: "commenter" },
+    );
 
     const origin = getRequestContext()?.requestOrigin ?? "";
     const connectUrl = buildConnectUrl(origin);
@@ -81,7 +88,7 @@ export default defineAction({
       };
     }
 
-    if (!status.builderEnabled) {
+    if (!status.builderEnabled && !(await isAnStudioEnabled(designId))) {
       return {
         connected: true,
         builderEnabled: false,
