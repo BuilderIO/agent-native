@@ -1,0 +1,444 @@
+/*
+ * Part: menu (and the context menu and menubar, whose popups and rows are
+ * these)
+ *
+ *   <div class="menu-positioner">               Base UI Menu.Positioner
+ *     <div class="menu-popup" data-side         Menu.Popup
+ *          data-variant="soft|solid"
+ *          data-color="gray|accent|danger|warning|success|info"
+ *          [data-high-contrast]>
+ *       <div class="menu-group-label">
+ *       <div class="menu-item"                  [data-color] [data-highlighted] [data-disabled]
+ *         <span class="menu-item-leading">      icon, or the check or dot of a checkbox/radio item
+ *         label                                 the row's children
+ *         <span class="menu-item-trailing">     shortcut, chevron or other trailing content
+ *           <span class="menu-shortcut">
+ *       <div class="menu-checkbox-item">        leading slot holds the check
+ *       <div class="menu-radio-item">           [data-indicator="circle|check"]
+ *       <div class="menu-submenu-trigger">      [data-popup-open]; same slots as an item
+ *       <div class="menu-separator">
+ *
+ * Menu actions follow the system’s 32px row grid, or 24px at `size="sm"`,
+ * the compact list the select popup shares. The variant decides how
+ * the highlighted row fills:
+ * solid (the default, in the accent) is the scale's solid fill under its
+ * contrast text, soft is the scale's a3 tint under the row's own text. The scale
+ * is the popup's `data-color`; an item's own `data-color` re-binds it for
+ * that row, so a destructive row (`data-color="danger"`) reads in the danger
+ * text at rest and highlights in danger. A submenu's popup repeats its
+ * menu's attributes.
+ *
+ * The popup, its rows and its submenus are shared by the context menu and the
+ * menubar. Alignment is the popup's job. When any row in a popup has a leading
+ * slot, every other row and every group label reserves that column, so labels
+ * share one start edge. A submenu popup aligns on its own rows.
+ */
+
+@layer components {
+  .menu-positioner {
+    /* A modal still open underneath sets the body to pointer-events: none
+       and re-enables only its own layers. */
+    pointer-events: auto;
+    z-index: var(--layer-popup);
+    outline: none;
+  }
+
+  .menu-popup {
+    --_slide-x: 0px;
+    --_slide-y: 0px;
+    --_leading-column: 0px;
+
+    box-sizing: border-box;
+    z-index: var(--layer-popup);
+    min-width: min(var(--menu-min-width, 15rem), var(--available-width, 100vi));
+    max-width: var(--available-width, 100vi);
+    max-height: min(24rem, var(--available-height, 24rem));
+    overflow: auto;
+    overflow-wrap: anywhere;
+    padding: var(--space-2);
+    border: 0;
+    border-radius: calc(var(--shape-popup) * var(--corner-scale, 1));
+    corner-shape: var(--corner-shape, round);
+    background-color: var(--surface-raised);
+    color: var(--fg-default);
+    box-shadow: var(--shadow-4);
+    transform-origin: var(--transform-origin);
+    transition-property: opacity, scale, translate;
+    transition-duration: var(--duration-2);
+    transition-timing-function: var(--ease-enter);
+    outline: none;
+  }
+
+  .menu-popup[data-side="bottom"] {
+    --_slide-y: calc(var(--space-1) * -1);
+  }
+  .menu-popup[data-side="top"] {
+    --_slide-y: var(--space-1);
+  }
+  .menu-popup[data-side="left"] {
+    --_slide-x: var(--space-1);
+  }
+  .menu-popup[data-side="right"] {
+    --_slide-x: calc(var(--space-1) * -1);
+  }
+  .menu-popup[data-side="inline-start"] {
+    --_slide-x: calc(var(--space-1) * var(--_inline-direction, 1));
+  }
+  .menu-popup[data-side="inline-end"] {
+    --_slide-x: calc(var(--space-1) * var(--_inline-direction, 1) * -1);
+  }
+
+  .menu-popup[data-starting-style] {
+    opacity: 0;
+    scale: 0.95;
+    translate: var(--_slide-x) var(--_slide-y);
+  }
+
+  .menu-popup[data-ending-style] {
+    opacity: 0;
+    scale: 0.95;
+    transition-duration: var(--duration-1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-popup {
+      transition-property: none;
+    }
+  }
+
+  /* ---- rows ---- */
+
+  .menu-item,
+  .menu-checkbox-item,
+  .menu-radio-item,
+  .menu-submenu-trigger {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--control-gap);
+    box-sizing: border-box;
+    min-height: var(--_row-height);
+    padding: 0 var(--space-2);
+    border-radius: calc(var(--radius-1) * var(--corner-scale, 1));
+    corner-shape: var(--corner-shape, round);
+    font-size: var(--control-font-size);
+    line-height: var(--control-line-height);
+    color: var(--fg-default);
+    cursor: default;
+    -webkit-user-select: none;
+    user-select: none;
+    outline-style: none;
+    /* No transition: the highlight follows the pointer at once, since a fade
+       on every row it crosses reads as flashing. */
+  }
+
+  a.menu-item {
+    text-decoration: none;
+  }
+
+  /* ---- sizes ---- */
+
+  .menu-popup {
+    --_row-height: var(--menu-row-height, var(--size-4));
+    --_icon-size: var(--control-icon-size-3);
+  }
+
+  /* The compact list: one definition for the menu and select popups, so a
+     compact menu and a compact select cannot drift apart. */
+  :is(.menu-popup, .select-popup)[data-size="sm"] {
+    --control-font-size: var(--control-font-size-1);
+    --control-line-height: var(--control-line-height-1);
+    font-weight: var(--font-weight-medium);
+    --_row-height: var(--menu-compact-row-height, var(--size-3));
+    --_icon-size: var(--control-icon-size-2);
+  }
+
+  .menu-popup[data-size="sm"] {
+    min-width: min(
+      var(--menu-compact-min-width, 11.25rem),
+      var(--available-width, 100vi)
+    );
+  }
+
+  /* A compact popup that overflows says so: the toolkit marks the clipped
+     edges with data-overflow-start/end and each fades into the surface. A
+     popup may raise its own ceiling with --menu-compact-max-height. */
+  .menu-popup[data-size="sm"] {
+    max-height: min(
+      var(--menu-compact-max-height, 24rem),
+      var(--available-height, 24rem)
+    );
+    scrollbar-width: thin;
+    scrollbar-color: var(--gray-a6) transparent;
+  }
+
+  .menu-popup[data-size="sm"]::before,
+  .menu-popup[data-size="sm"]::after {
+    content: "";
+    display: none;
+    position: sticky;
+    z-index: 1;
+    height: var(--space-6);
+    pointer-events: none;
+  }
+
+  .menu-popup[data-size="sm"]::before {
+    top: calc(var(--space-2) * -1);
+    margin: calc(var(--space-2) * -1) 0 calc(var(--space-6) * -1);
+    background: linear-gradient(to bottom, var(--surface-raised), transparent);
+  }
+
+  .menu-popup[data-size="sm"]::after {
+    bottom: calc(var(--space-2) * -1);
+    margin: calc(var(--space-6) * -1) 0 calc(var(--space-2) * -1);
+    background: linear-gradient(to top, var(--surface-raised), transparent);
+  }
+
+  .menu-popup[data-size="sm"][data-overflow-start]::before,
+  .menu-popup[data-size="sm"][data-overflow-end]::after {
+    display: block;
+  }
+
+  /* The leading column: one icon wide, then the row gap. */
+  .menu-popup:has(.menu-item-leading) {
+    --_leading-column: calc(var(--_icon-size) + var(--control-gap));
+  }
+
+  /* A row without a leading element starts where the labels start. */
+  .menu-popup:has(.menu-item-leading)
+    :is(
+      .menu-item,
+      .menu-checkbox-item,
+      .menu-radio-item,
+      .menu-submenu-trigger
+    ):not(:has(> .menu-item-leading)) {
+    padding-inline-start: calc(var(--space-2) + var(--_leading-column));
+  }
+
+  .menu-popup:has(.menu-item-leading) .menu-group-label {
+    padding-inline-start: calc(var(--space-2) + var(--_leading-column));
+  }
+
+  /* ---- color ---- */
+
+  .menu-item[data-color]:not([data-disabled]) {
+    color: var(--accent-text);
+  }
+
+  .menu-popup[data-high-contrast] .menu-item[data-color]:not([data-disabled]) {
+    color: var(--accent-12);
+  }
+
+  /* ---- highlight: solid ---- */
+
+  .menu-popup[data-variant="solid"] .menu-submenu-trigger[data-popup-open] {
+    background-color: var(--gray-a3);
+  }
+
+  .menu-popup[data-variant="solid"]
+    :is(
+      .menu-item,
+      .menu-checkbox-item,
+      .menu-radio-item,
+      .menu-submenu-trigger
+    )[data-highlighted]:not([data-disabled]) {
+    background-color: var(--accent-solid);
+    color: var(--accent-contrast);
+  }
+
+  .menu-popup[data-variant="solid"][data-high-contrast]
+    :is(
+      .menu-item,
+      .menu-checkbox-item,
+      .menu-radio-item,
+      .menu-submenu-trigger
+    ):not([data-color])[data-highlighted]:not([data-disabled]) {
+    background-color: var(--accent-12);
+    color: var(--accent-1);
+  }
+
+  /* ---- highlight: soft ---- */
+
+  /* The tint alone: the row keeps its own text color, so a gray popup
+     highlights in gray-a3 under the default text, and a colored row in its
+     own tint under its own text. */
+  .menu-popup[data-variant="soft"] .menu-submenu-trigger[data-popup-open] {
+    background-color: var(--accent-a3);
+  }
+
+  .menu-popup[data-variant="soft"]
+    :is(
+      .menu-item,
+      .menu-checkbox-item,
+      .menu-radio-item,
+      .menu-submenu-trigger
+    )[data-highlighted]:not([data-disabled]) {
+    background-color: var(--accent-a3);
+  }
+
+  .menu-popup[data-variant="soft"][data-high-contrast]
+    :is(
+      .menu-item,
+      .menu-checkbox-item,
+      .menu-radio-item,
+      .menu-submenu-trigger
+    )[data-highlighted]:not([data-disabled]) {
+    color: var(--accent-12);
+  }
+
+  /* The shortcut takes the row's color while it is highlighted, so it stays
+     legible on a solid fill. */
+  :is(
+      .menu-item,
+      .menu-checkbox-item,
+      .menu-radio-item,
+      .menu-submenu-trigger
+    ):is([data-highlighted], [data-popup-open])
+    .menu-shortcut {
+    color: inherit;
+  }
+
+  /* ---- disabled ---- */
+
+  .menu-popup
+    :is(
+      .menu-item,
+      .menu-checkbox-item,
+      .menu-radio-item,
+      .menu-submenu-trigger
+    )[data-disabled] {
+    pointer-events: none;
+    color: var(--fg-disabled);
+  }
+
+  .menu-popup
+    :is(
+      .menu-item,
+      .menu-checkbox-item,
+      .menu-radio-item,
+      .menu-submenu-trigger
+    )[data-disabled]
+    .menu-shortcut {
+    color: inherit;
+  }
+
+  .menu-item-leading {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--_icon-size);
+    height: var(--_icon-size);
+  }
+
+  .menu-item-leading svg {
+    display: block;
+    flex-shrink: 0;
+    width: var(--_icon-size);
+    height: var(--_icon-size);
+  }
+
+  .menu-radio-item[data-indicator="circle"] .menu-item-leading svg {
+    width: var(--space-2);
+    height: var(--space-2);
+    fill: currentColor;
+  }
+
+  .menu-shortcut {
+    display: inline-flex;
+    flex-shrink: 0;
+    justify-content: center;
+    min-width: var(--_icon-size);
+    margin-inline-start: auto;
+    font-size: var(--font-size-1);
+    line-height: var(--line-height-1);
+    font-variant-numeric: tabular-nums;
+    color: var(--fg-muted);
+  }
+
+  .menu-item-trailing {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--control-gap);
+    margin-inline-start: auto;
+    padding-inline-start: var(--space-2);
+  }
+
+  .menu-item-trailing svg {
+    flex-shrink: 0;
+    width: var(--_icon-size);
+    height: var(--_icon-size);
+  }
+
+  .menu-item-trailing svg[data-direction-aware] {
+    scale: var(--_inline-direction, 1) 1;
+  }
+
+  .menu-group-label {
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--font-size-1);
+    line-height: var(--line-height-1);
+    font-weight: var(--font-weight-medium);
+    color: var(--fg-muted);
+  }
+
+  .menu-separator {
+    height: 1px;
+    /* Include the hairline in the two spacing steps between groups. */
+    margin-block: var(--space-1) calc(var(--space-1) - 1px);
+    margin-inline: calc(var(--space-2) + var(--_leading-column)) var(--space-2);
+    background-color: var(--line-subtle);
+  }
+  /* ---- compact: concentric corners ----
+     The row highlight sits inside the popup's padding, so its radius is the
+     popup's less that padding and the two curves share a center at any radius,
+     padding or corner scale. Select, combobox and autocomplete popups share
+     these names (see autocomplete.css). */
+
+  :is(.menu-popup, .select-popup)[data-size="sm"] {
+    --_popup-radius: calc(var(--shape-popup) * var(--corner-scale, 1));
+    --_popup-padding: var(--space-1);
+    --_item-radius: max(
+      calc(var(--_popup-radius) - var(--_popup-padding)),
+      0px
+    );
+    --_item-inset: var(--space-2);
+
+    padding: var(--_popup-padding);
+    border-radius: var(--_popup-radius);
+    box-shadow:
+      0 0 0 1px var(--gray-a4),
+      var(--shadow-4);
+  }
+
+  .menu-popup[data-size="sm"]
+    :is(
+      .menu-item,
+      .menu-checkbox-item,
+      .menu-radio-item,
+      .menu-submenu-trigger
+    ),
+  .select-popup[data-size="sm"] .select-item {
+    border-radius: var(--_item-radius);
+  }
+
+  /* Hairlines span the rows' text inset, not the check column, and sit one
+     popup padding off the edge. The shortcut ends at the same inset the
+     label starts. */
+  .menu-popup[data-size="sm"] .menu-separator,
+  .select-popup[data-size="sm"] .select-separator {
+    margin-inline: var(--_item-inset);
+  }
+
+  .menu-popup[data-size="sm"] .menu-shortcut {
+    justify-content: flex-end;
+  }
+
+  @media (forced-colors: active) {
+    .menu-popup {
+      outline: 1px solid CanvasText;
+    }
+  }
+}

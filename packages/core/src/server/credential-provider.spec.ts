@@ -54,6 +54,7 @@ vi.mock("../secrets/storage.js", () => ({
   readAppSecret: (...args: any[]) => mockReadAppSecret(...args),
   readAppSecretMeta: (...args: any[]) => mockReadAppSecretMeta(...args),
   readAppSecrets: (...args: any[]) => mockReadAppSecrets(...args),
+  prefetchAppSecrets: async () => {},
   writeAppSecret: (...args: any[]) => mockWriteAppSecret(...args),
   deleteAppSecret: (...args: any[]) => mockDeleteAppSecret(...args),
 }));
@@ -67,6 +68,16 @@ vi.mock("./builder-oauth.js", () => ({
   getBuilderOAuthSession: (...args: any[]) =>
     mockGetBuilderOAuthSession(
       ...(args as [string, string | null | undefined, string | undefined]),
+    ),
+  resolveBuilderOAuthRequestAccess: (input: {
+    ownerEmail: string;
+    requiredScope: string;
+    orgId?: string | null;
+  }) =>
+    mockGetBuilderOAuthSession(
+      input.ownerEmail,
+      input.orgId,
+      input.requiredScope,
     ),
 }));
 vi.mock("./request-context.js", () => ({
@@ -215,6 +226,10 @@ beforeEach(() => {
   delete process.env.SLACK_SIGNING_SECRET;
   delete process.env.SLACK_BOT_TOKEN;
   delete process.env.GITHUB_TOKEN;
+  delete process.env.GITHUB_INTEGRATION_CLIENT_ID;
+  delete process.env.GITHUB_INTEGRATION_CLIENT_SECRET;
+  delete process.env.GITHUB_CLIENT_ID;
+  delete process.env.GITHUB_CLIENT_SECRET;
   mockReadAppSecret.mockResolvedValue(null);
   mockReadAppSecretMeta.mockResolvedValue(null);
   mockReadAppSecrets.mockImplementation(
@@ -1520,6 +1535,39 @@ describe("resolveBuilderCredential", () => {
 
     await expect(resolveHasCompleteBuilderConnection()).resolves.toBe(true);
   });
+
+  it("reports an OAuth-only Builder connection as complete", async () => {
+    mockGetRequestUserEmail.mockReturnValue("member@b.com");
+    mockGetRequestOrgId.mockReturnValue("builder_io");
+    mockReadAppSecret.mockResolvedValue(null);
+    mockHasBuilderOAuthSession.mockResolvedValue(true);
+    mockGetBuilderOAuthSession.mockResolvedValue({
+      accessToken: "oauth-access-token",
+      scopes: ["builder:ai:invoke"],
+      scope: "user",
+    });
+
+    await expect(resolveHasCompleteBuilderConnection()).resolves.toBe(true);
+    expect(mockGetBuilderOAuthSession).toHaveBeenCalledWith(
+      "member@b.com",
+      "builder_io",
+      "builder:ai:invoke",
+    );
+  });
+
+  it("does not report an unusable OAuth grant as a complete Builder connection", async () => {
+    mockGetRequestUserEmail.mockReturnValue("member@b.com");
+    mockGetRequestOrgId.mockReturnValue("builder_io");
+    mockReadAppSecret.mockImplementation(async ({ key }) =>
+      key === "BUILDER_PRIVATE_KEY" || key === "BUILDER_PUBLIC_KEY"
+        ? { value: `user-${key}`, last4: "-key", updatedAt: 1 }
+        : null,
+    );
+    mockHasBuilderOAuthSession.mockResolvedValue(true);
+    mockGetBuilderOAuthSession.mockResolvedValue(null);
+
+    await expect(resolveHasCompleteBuilderConnection()).resolves.toBe(false);
+  });
 });
 
 describe("Builder org fallback (transient org-context dropout)", () => {
@@ -2358,6 +2406,26 @@ describe("resolveSecret (generic)", () => {
     expect(
       canUseDeployCredentialFallbackForRequest("NOTION_CLIENT_SECRET"),
     ).toBe(true);
+  });
+
+  it("uses app-provided GitHub integration OAuth client env in a signed-in production shared-database request", async () => {
+    process.env.NODE_ENV = "production";
+    process.env.GITHUB_INTEGRATION_CLIENT_ID = "github-deploy-client-id";
+    process.env.GITHUB_INTEGRATION_CLIENT_SECRET = "github-deploy-secret";
+    process.env.GITHUB_CLIENT_ID = "github-sign-in-client-id";
+    process.env.GITHUB_CLIENT_SECRET = "github-sign-in-secret";
+    mockIsLocalDatabase.mockReturnValue(false);
+    mockGetRequestUserEmail.mockReturnValue("a@b.com");
+    mockReadAppSecret.mockResolvedValue(null);
+
+    expect(await resolveSecret("GITHUB_INTEGRATION_CLIENT_ID")).toBe(
+      "github-deploy-client-id",
+    );
+    expect(await resolveSecret("GITHUB_INTEGRATION_CLIENT_SECRET")).toBe(
+      "github-deploy-secret",
+    );
+    expect(await resolveSecret("GITHUB_CLIENT_ID")).toBeNull();
+    expect(await resolveSecret("GITHUB_CLIENT_SECRET")).toBeNull();
   });
 
   it("blocks deploy-level provider keys for signed-in hosted workspace users on a shared database", async () => {
@@ -3629,6 +3697,47 @@ describe("resolveSecretDetailed source/scopeId reporting", () => {
     });
     expect(
       mockReadAppSecret.mock.calls.some((call) => call[0].scope === "user"),
+    ).toBe(false);
+  });
+});
+
+describe("a request that must not read user-scope secrets", () => {
+  it("answers from the workspace even when the caller saved their own copy", async () => {
+    mockGetRequestContext.mockReturnValue({ skipUserScopeSecrets: true });
+    mockGetRequestUserEmail.mockReturnValue("owner@b.com");
+    mockGetRequestOrgId.mockReturnValue("org-owner");
+    mockReadAppSecret.mockImplementation(async ({ scope, scopeId }) =>
+      scope === "user"
+        ? { value: "planted-secret", last4: "cret", updatedAt: 1 }
+        : scope === "org" && scopeId === "org-owner"
+          ? { value: "workspace-secret", last4: "cret", updatedAt: 1 }
+          : null,
+    );
+
+    await expect(
+      resolveSecretDetailed("SLACK_SIGNING_SECRET"),
+    ).resolves.toMatchObject({ value: "workspace-secret", source: "org" });
+    expect(
+      mockReadAppSecret.mock.calls.some((call) => call[0].scope === "user"),
+    ).toBe(false);
+  });
+  it("does not fall back to the caller's pre-org workspace copy", async () => {
+    mockGetRequestContext.mockReturnValue({ skipUserScopeSecrets: true });
+    mockGetRequestUserEmail.mockReturnValue("owner@b.com");
+    mockGetRequestOrgId.mockReturnValue("org-owner");
+    mockReadAppSecret.mockImplementation(async ({ scope, scopeId }) =>
+      scope === "workspace" && scopeId === "solo:owner@b.com"
+        ? { value: "solo-secret", last4: "cret", updatedAt: 1 }
+        : null,
+    );
+
+    const resolved = await resolveSecretDetailed("SLACK_SIGNING_SECRET");
+
+    expect(resolved.value).not.toBe("solo-secret");
+    expect(
+      mockReadAppSecret.mock.calls.some(
+        (call) => call[0].scopeId === "solo:owner@b.com",
+      ),
     ).toBe(false);
   });
 });

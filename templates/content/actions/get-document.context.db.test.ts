@@ -4,7 +4,34 @@ import { join } from "node:path";
 
 import { getDbExec } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { eq, inArray } from "drizzle-orm";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+
+const onScreen = vi.hoisted(() => ({
+  navigation: null as Record<string, unknown> | null,
+  movesTo: null as Record<string, unknown> | null,
+}));
+
+vi.mock("@agent-native/core/application-state", async (importOriginal) => {
+  const actual =
+    await importOriginal<
+      typeof import("@agent-native/core/application-state")
+    >();
+  return {
+    ...actual,
+    readAppStateForCurrentTab: async (
+      key: string,
+      options?: { fallbackToGlobal?: boolean },
+    ) => {
+      const navigation = onScreen.navigation;
+      if (key !== "navigation" || !navigation) {
+        return actual.readAppStateForCurrentTab(key, options);
+      }
+      if (onScreen.movesTo) onScreen.navigation = onScreen.movesTo;
+      return navigation;
+    },
+  };
+});
 
 const TEST_DB_PATH = join(
   tmpdir(),
@@ -20,6 +47,9 @@ let schema: Schema;
 let getDocumentAction: typeof import("./get-document.js").default;
 let getPreviewDraftAction: typeof import("./get-preview-document-draft.js").default;
 let getDocumentContextPath: typeof import("../server/lib/document-context.js").getDocumentContextPath;
+let screenContextPath: typeof import("./view-screen.js").screenContextPath;
+let getContentDatabaseResponse: typeof import("./_database-utils.js").getContentDatabaseResponse;
+let viewScreenAction: typeof import("./view-screen.js").default;
 
 beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${TEST_DB_PATH}`;
@@ -31,6 +61,10 @@ beforeAll(async () => {
     .default;
   getDocumentContextPath = (await import("../server/lib/document-context.js"))
     .getDocumentContextPath;
+  screenContextPath = (await import("./view-screen.js")).screenContextPath;
+  viewScreenAction = (await import("./view-screen.js")).default;
+  getContentDatabaseResponse = (await import("./_database-utils.js"))
+    .getContentDatabaseResponse;
   const plugin = (await import("../server/plugins/db.js")).default;
   await plugin(undefined as any);
   await getDbExec().execute(`CREATE TABLE IF NOT EXISTS organizations (
@@ -101,6 +135,7 @@ async function addCollection(args: {
   documentId: string;
   ownerEmail?: string;
   parentId?: string | null;
+  systemRole?: "files" | "favorites";
 }) {
   await addDocument({
     id: args.documentId,
@@ -116,6 +151,7 @@ async function addCollection(args: {
       ownerEmail: args.ownerEmail ?? OWNER,
       documentId: args.documentId,
       title: `${args.id} title`,
+      systemRole: args.systemRole ?? null,
       createdAt: now,
       updatedAt: now,
     });
@@ -217,6 +253,539 @@ describe("get-document context and properties", () => {
     expect(
       (await getDocument("blocked-leaf")).contextPath.map((entry) => entry.id),
     ).toEqual(["blocked-root", "blocked-middle"]);
+  });
+
+  it("says the page it’s in isn’t shared only when it read nothing above", async () => {
+    await addDocument({ id: "unshared-parent", ownerEmail: OTHER });
+    await addDocument({
+      id: "shared-post",
+      parentId: "unshared-parent",
+      ownerEmail: OTHER,
+    });
+    await shareWithOwner("shared-post");
+    const post = await getDocument("shared-post");
+    expect(post.contextPath).toEqual([]);
+    expect(post.parentNotShared).toBe(true);
+
+    await addDocument({ id: "private-root", ownerEmail: OTHER });
+    await addDocument({
+      id: "shared-folder",
+      parentId: "private-root",
+      ownerEmail: OTHER,
+    });
+    await addDocument({
+      id: "folder-post",
+      parentId: "shared-folder",
+      ownerEmail: OTHER,
+    });
+    await shareWithOwner("shared-folder");
+    await shareWithOwner("folder-post");
+    const inFolder = await getDocument("folder-post");
+    expect(inFolder.contextPath.map((entry) => entry.id)).toEqual([
+      "shared-folder",
+    ]);
+    expect(inFolder.parentNotShared).toBeUndefined();
+
+    await addDocument({ id: "own-standalone" });
+    expect((await getDocument("own-standalone")).parentNotShared).toBe(
+      undefined,
+    );
+  });
+
+  it("reads a shared page’s path the same way when its space’s Files collection is private", async () => {
+    await addCollection({
+      id: "other-files",
+      documentId: "other-files-page",
+      ownerEmail: OTHER,
+      systemRole: "files",
+    });
+    let position = 0;
+    const inOtherSpace = async (id: string, parentId: string | null) => {
+      await addDocument({ id, parentId, ownerEmail: OTHER });
+      await addItem({
+        id: `${id}-files-item`,
+        databaseId: "other-files",
+        documentId: id,
+        position: position++,
+        createdAt: "2026-02-01T00:00:00.000Z",
+      });
+    };
+    await inOtherSpace("files-root", null);
+    await inOtherSpace("files-folder", "files-root");
+    await inOtherSpace("files-folder-post", "files-folder");
+    await inOtherSpace("files-hidden-parent", null);
+    await inOtherSpace("files-lone-post", "files-hidden-parent");
+    await inOtherSpace("files-top-page", null);
+    for (const id of [
+      "files-folder",
+      "files-folder-post",
+      "files-lone-post",
+      "files-top-page",
+    ])
+      await shareWithOwner(id);
+
+    const inFolder = await getDocument("files-folder-post");
+    expect(inFolder.contextPath.map((entry) => entry.id)).toEqual([
+      "files-folder",
+    ]);
+    expect(inFolder.parentNotShared).toBeUndefined();
+    expect(
+      await readAs(OWNER, () =>
+        screenContextPath({
+          id: "files-folder-post",
+          parentId: "files-folder",
+        }),
+      ),
+    ).toMatchObject({ contextPath: [{ id: "files-folder" }] });
+
+    const lone = await getDocument("files-lone-post");
+    expect(lone.contextPath).toEqual([]);
+    expect(lone.parentNotShared).toBe(true);
+
+    const top = await getDocument("files-top-page");
+    expect(top.contextPath).toEqual([]);
+    expect(top.parentNotShared).toBeUndefined();
+  });
+
+  it("keeps the lock when a readable collection sits above the page it’s in", async () => {
+    await addCollection({
+      id: "team-files",
+      documentId: "team-files-page",
+      ownerEmail: OTHER,
+      systemRole: "files",
+    });
+    await shareWithOwner("team-files-page");
+    await addDocument({ id: "team-private-parent", ownerEmail: OTHER });
+    await addDocument({
+      id: "team-post",
+      parentId: "team-private-parent",
+      ownerEmail: OTHER,
+    });
+    await shareWithOwner("team-post");
+    await addItem({
+      id: "team-post-files-item",
+      databaseId: "team-files",
+      documentId: "team-post",
+      position: 0,
+      createdAt: "2026-02-01T00:00:00.000Z",
+    });
+
+    const post = await getDocument("team-post");
+    expect(post.contextPath).toEqual([]);
+    expect(post.parentNotShared).toBe(true);
+  });
+
+  it("sends no pages above on screen once this chat left them out", async () => {
+    await addDocument({ id: "screen-parent" });
+    await addDocument({ id: "screen-leaf", parentId: "screen-parent" });
+    const leaf = { id: "screen-leaf", parentId: "screen-parent" };
+    const screenWith = (contextLeaveOut: string[]) =>
+      runWithRequestContext(
+        {
+          userEmail: OWNER,
+          run: { contextLeaveOut: new Set(contextLeaveOut) },
+        },
+        () => screenContextPath(leaf),
+      );
+
+    expect(await screenWith([])).toEqual({
+      contextPath: [
+        {
+          id: "screen-parent",
+          kind: "page",
+          title: "screen-parent",
+          description: "screen-parent description",
+        },
+      ],
+    });
+    expect(await screenWith(["memory"])).toMatchObject({
+      contextPath: [{ id: "screen-parent" }],
+    });
+    expect(await screenWith(["pages-above"])).toEqual({
+      contextPath: [],
+      pagesAboveLeftOut: true,
+    });
+  });
+
+  it("leaves the pages above out of the page on screen, and out of its collection", async () => {
+    await addDocument({ id: "left-out-folder" });
+    await addCollection({
+      id: "left-out-tracker",
+      documentId: "left-out-tracker-page",
+      parentId: "left-out-folder",
+    });
+    await addDocument({ id: "left-out-post", parentId: "left-out-folder" });
+    const leftOut = <T>(fn: () => Promise<T>) =>
+      runWithRequestContext(
+        {
+          userEmail: OWNER,
+          run: { contextLeaveOut: new Set(["pages-above"]) },
+        },
+        fn,
+      );
+
+    try {
+      onScreen.navigation = { documentId: "left-out-post" };
+      const post = await leftOut(() =>
+        getDocumentAction.run({ id: "left-out-post" }, {
+          userEmail: OWNER,
+        } as Parameters<typeof getDocumentAction.run>[1]),
+      );
+      expect(post.contextPath).toEqual([]);
+      expect(post.pagesAboveLeftOut).toBe(true);
+      const offScreen = await leftOut(() =>
+        getContentDatabaseResponse("left-out-tracker"),
+      );
+      expect(offScreen.contextPath.map((entry) => entry.id)).toEqual([
+        "left-out-folder",
+      ]);
+
+      onScreen.navigation = { documentId: "left-out-tracker-page" };
+      const onScreenTracker = await leftOut(() =>
+        getContentDatabaseResponse("left-out-tracker"),
+      );
+      expect(onScreenTracker.contextPath).toEqual([]);
+    } finally {
+      onScreen.navigation = null;
+    }
+  });
+
+  it("leaves out the name of the collection a row on screen sits in, with the pages above", async () => {
+    await addCollection({ id: "named-tracker", documentId: "named-page" });
+    await addDocument({ id: "named-row", parentId: "named-page" });
+    await addItem({
+      id: "named-row-item",
+      databaseId: "named-tracker",
+      documentId: "named-row",
+      position: 0,
+      createdAt: "2026-02-01T00:00:00.000Z",
+    });
+    type Membership = Awaited<
+      ReturnType<typeof getDocument>
+    >["databaseMembership"];
+    const readRow = (contextLeaveOut: string[]) =>
+      runWithRequestContext(
+        {
+          userEmail: OWNER,
+          run: { contextLeaveOut: new Set(contextLeaveOut) },
+        },
+        async () => {
+          const document = await getDocumentAction.run({ id: "named-row" }, {
+            userEmail: OWNER,
+          } as Parameters<typeof getDocumentAction.run>[1]);
+          const screen = (await viewScreenAction.run({})) as {
+            document: { databaseMembership?: Membership };
+          };
+          return [
+            document.databaseMembership,
+            screen.document.databaseMembership,
+          ];
+        },
+      );
+
+    try {
+      onScreen.navigation = { documentId: "named-row" };
+      for (const membership of await readRow([])) {
+        expect(membership).toMatchObject({
+          databaseId: "named-tracker",
+          databaseTitle: "named-tracker title",
+        });
+      }
+      for (const membership of await readRow(["pages-above"])) {
+        expect(membership).toMatchObject({
+          databaseId: "named-tracker",
+          databaseDocumentId: "named-page",
+          databaseTitle: null,
+        });
+      }
+    } finally {
+      onScreen.navigation = null;
+    }
+  });
+
+  it("leaves out the name of the collection a shared row on screen sits in when its reader can't open it", async () => {
+    await addCollection({
+      id: "unshared-tracker",
+      documentId: "unshared-tracker-page",
+      ownerEmail: OTHER,
+    });
+    await addDocument({
+      id: "unshared-tracker-row",
+      parentId: "unshared-tracker-page",
+      ownerEmail: OTHER,
+    });
+    await addItem({
+      id: "unshared-tracker-row-item",
+      databaseId: "unshared-tracker",
+      documentId: "unshared-tracker-row",
+      position: 0,
+      createdAt: "2026-02-01T00:00:00.000Z",
+    });
+    await shareWithOwner("unshared-tracker-row");
+
+    try {
+      onScreen.navigation = { documentId: "unshared-tracker-row" };
+      const screen = (await readAs(OWNER, () => viewScreenAction.run({}))) as {
+        document: {
+          databaseMembership?: Awaited<
+            ReturnType<typeof getDocument>
+          >["databaseMembership"];
+        };
+      };
+      expect(screen.document.databaseMembership).toMatchObject({
+        databaseId: "unshared-tracker",
+        databaseTitle: null,
+      });
+    } finally {
+      onScreen.navigation = null;
+    }
+  });
+
+  it("keeps the pages above out of the collection on screen when the reader moves on mid-read", async () => {
+    await addDocument({ id: "moving-folder" });
+    await addCollection({
+      id: "moving-tracker",
+      documentId: "moving-tracker-page",
+      parentId: "moving-folder",
+    });
+    await addDocument({ id: "moving-elsewhere" });
+
+    try {
+      onScreen.navigation = { documentId: "moving-tracker-page" };
+      onScreen.movesTo = { documentId: "moving-elsewhere" };
+      const screen = (await runWithRequestContext(
+        {
+          userEmail: OWNER,
+          run: { contextLeaveOut: new Set(["pages-above"]) },
+        },
+        () => viewScreenAction.run({}),
+      )) as {
+        document: { contextPath: unknown[]; pagesAboveLeftOut?: boolean };
+        database: { contextPath: unknown[] };
+      };
+      expect(screen.document.pagesAboveLeftOut).toBe(true);
+      expect(screen.database.contextPath).toEqual([]);
+    } finally {
+      onScreen.navigation = null;
+      onScreen.movesTo = null;
+    }
+  });
+
+  it("takes the pages above out of the page list on screen once this chat left them out", async () => {
+    await addDocument({ id: "list-folder" });
+    await addCollection({
+      id: "list-tracker",
+      documentId: "list-tracker-page",
+      parentId: "list-folder",
+    });
+    await addDocument({ id: "list-row", parentId: "list-tracker-page" });
+    await addItem({
+      id: "list-row-item",
+      databaseId: "list-tracker",
+      documentId: "list-row",
+      position: 0,
+      createdAt: "2026-02-01T00:00:00.000Z",
+    });
+    await addDocument({ id: "list-neighbor" });
+    type PageList = {
+      count: number;
+      containedDatabaseItemCount: number;
+      items: { id: string; title: string }[];
+    };
+    const pageListWith = async (contextLeaveOut: string[]) => {
+      const screen = (await runWithRequestContext(
+        {
+          userEmail: OWNER,
+          run: { contextLeaveOut: new Set(contextLeaveOut) },
+        },
+        () => viewScreenAction.run({}),
+      )) as { documentTree: PageList };
+      return screen.documentTree;
+    };
+
+    try {
+      onScreen.navigation = { documentId: "list-row" };
+      const everything = await pageListWith([]);
+      const listed = everything.items.map((item) => item.id);
+      expect(listed).toEqual(
+        expect.arrayContaining([
+          "list-folder",
+          "list-tracker-page",
+          "list-neighbor",
+        ]),
+      );
+      expect(await pageListWith(["memory"])).toEqual(everything);
+
+      const leftOut = await pageListWith(["pages-above"]);
+      expect(leftOut.items.map((item) => item.id)).toEqual(
+        listed.filter(
+          (id) => id !== "list-folder" && id !== "list-tracker-page",
+        ),
+      );
+      expect(leftOut.count).toBe(everything.count - 2);
+      expect(leftOut.containedDatabaseItemCount).toBe(
+        everything.containedDatabaseItemCount,
+      );
+
+      onScreen.navigation = { documentId: "list-tracker-page" };
+      const onTracker = await pageListWith(["pages-above"]);
+      expect(onTracker.items.map((item) => item.id)).toEqual(
+        listed.filter((id) => id !== "list-folder"),
+      );
+    } finally {
+      onScreen.navigation = null;
+    }
+  });
+
+  it("keeps a space in the page list when the pages above are left out, unless it has a Description", async () => {
+    await addCollection({
+      id: "list-files",
+      documentId: "list-files-page",
+      systemRole: "files",
+    });
+    await addDocument({ id: "list-spaced" });
+    await addItem({
+      id: "list-spaced-item",
+      databaseId: "list-files",
+      documentId: "list-spaced",
+      position: 0,
+      createdAt: "2026-02-01T00:00:00.000Z",
+    });
+    const listedWithPagesAboveLeftOut = async () => {
+      const screen = (await runWithRequestContext(
+        {
+          userEmail: OWNER,
+          run: { contextLeaveOut: new Set(["pages-above"]) },
+        },
+        () => viewScreenAction.run({}),
+      )) as { documentTree: { items: { id: string }[] } };
+      return screen.documentTree.items.map((item) => item.id);
+    };
+
+    try {
+      onScreen.navigation = { documentId: "list-spaced" };
+      expect(await listedWithPagesAboveLeftOut()).not.toContain(
+        "list-files-page",
+      );
+      await getDb()
+        .update(schema.documents)
+        .set({ description: "" })
+        .where(eq(schema.documents.id, "list-files-page"));
+      expect(await listedWithPagesAboveLeftOut()).toContain("list-files-page");
+    } finally {
+      onScreen.navigation = null;
+    }
+  });
+
+  it("lists the pages in a space, and still counts a collection's rows without naming them", async () => {
+    await addCollection({
+      id: "inspace-files",
+      documentId: "inspace-files-page",
+      systemRole: "files",
+    });
+    await addCollection({
+      id: "inspace-favorites",
+      documentId: "inspace-favorites-page",
+      systemRole: "favorites",
+    });
+    await getDb()
+      .update(schema.documents)
+      .set({ description: "" })
+      .where(
+        inArray(schema.documents.id, [
+          "inspace-files-page",
+          "inspace-favorites-page",
+        ]),
+      );
+    await addDocument({ id: "inspace-page" });
+    await addDocument({ id: "inspace-child", parentId: "inspace-page" });
+    await addCollection({
+      id: "inspace-tracker",
+      documentId: "inspace-tracker-page",
+      parentId: "inspace-page",
+    });
+    await addDocument({ id: "inspace-row", parentId: "inspace-tracker-page" });
+    await addDocument({ id: "inspace-row-child", parentId: "inspace-row" });
+    const createdAt = "2026-02-01T00:00:00.000Z";
+    await addItem({
+      id: "inspace-page-item",
+      databaseId: "inspace-files",
+      documentId: "inspace-page",
+      position: 0,
+      createdAt,
+    });
+    await addItem({
+      id: "inspace-page-favorite",
+      databaseId: "inspace-favorites",
+      documentId: "inspace-page",
+      position: 0,
+      createdAt,
+    });
+    await addItem({
+      id: "inspace-row-item",
+      databaseId: "inspace-tracker",
+      documentId: "inspace-row",
+      position: 0,
+      createdAt,
+    });
+    type PageList = {
+      count: number;
+      containedDatabaseItemCount: number;
+      items: { id: string }[];
+    };
+    const pageListWith = async (contextLeaveOut: string[]) => {
+      const screen = (await runWithRequestContext(
+        {
+          userEmail: OWNER,
+          run: { contextLeaveOut: new Set(contextLeaveOut) },
+        },
+        () => viewScreenAction.run({}),
+      )) as { documentTree: PageList };
+      return screen.documentTree;
+    };
+
+    try {
+      onScreen.navigation = { documentId: "inspace-row" };
+      const everything = await pageListWith([]);
+      const listed = everything.items.map((item) => item.id);
+      expect(listed).toEqual(
+        expect.arrayContaining([
+          "inspace-files-page",
+          "inspace-page",
+          "inspace-child",
+          "inspace-tracker-page",
+        ]),
+      );
+      expect(listed).not.toContain("inspace-row");
+      expect(listed).not.toContain("inspace-row-child");
+      expect(everything.containedDatabaseItemCount).toBeGreaterThanOrEqual(2);
+
+      const leftOut = await pageListWith(["pages-above"]);
+      expect(leftOut.items.map((item) => item.id)).toEqual(
+        listed.filter(
+          (id) => id !== "inspace-page" && id !== "inspace-tracker-page",
+        ),
+      );
+    } finally {
+      onScreen.navigation = null;
+    }
+  });
+
+  it("flags an unshared parent on screen without naming it", async () => {
+    await addDocument({ id: "screen-hidden-parent", ownerEmail: OTHER });
+    await addDocument({
+      id: "screen-shared-post",
+      parentId: "screen-hidden-parent",
+      ownerEmail: OTHER,
+    });
+    await shareWithOwner("screen-shared-post");
+    const screen = await readAs(OWNER, () =>
+      screenContextPath({
+        id: "screen-shared-post",
+        parentId: "screen-hidden-parent",
+      }),
+    );
+    expect(screen).toEqual({ contextPath: [], parentNotShared: true });
   });
 
   it("admits public and organization-visible ancestors the way resolveAccess does", async () => {

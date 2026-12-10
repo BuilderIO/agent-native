@@ -57,31 +57,12 @@ type MarqueeMessage = {
   payload?: Array<{ sourceId?: string }>;
 };
 
-async function waitForFinalMarqueeMessage(
-  finalMessage: Promise<void>,
-): Promise<void> {
-  let timeout: ReturnType<typeof setTimeout> | undefined;
-  try {
-    await Promise.race([
-      finalMessage,
-      new Promise<never>((_, reject) => {
-        timeout = setTimeout(
-          () =>
-            reject(new Error("Timed out waiting for final marquee message")),
-          5_000,
-        );
-      }),
-    ]);
-  } finally {
-    if (timeout !== undefined) clearTimeout(timeout);
-  }
-}
-
 async function marqueeSelectedIds(
   page: import("@playwright/test").Page,
   from: { x: number; y: number },
   to: { x: number; y: number },
   modifiers: { ctrlKey?: boolean; metaKey?: boolean; shiftKey?: boolean } = {},
+  releaseShiftBeforeMouseUp = false,
 ): Promise<{ intent?: MarqueeIntent; selected: string[] }> {
   const selected: string[] = [];
   let finalIntent: MarqueeIntent | undefined;
@@ -113,11 +94,13 @@ async function marqueeSelectedIds(
   if (modifiers.shiftKey) await page.keyboard.down("Shift");
   await page.mouse.down();
   await page.mouse.move(to.x, to.y, { steps: 8 });
+  if (releaseShiftBeforeMouseUp) await page.keyboard.up("Shift");
   await page.mouse.up();
-  if (modifiers.shiftKey) await page.keyboard.up("Shift");
+  if (modifiers.shiftKey && !releaseShiftBeforeMouseUp)
+    await page.keyboard.up("Shift");
   if (modifiers.ctrlKey) await page.keyboard.up("Control");
   if (modifiers.metaKey) await page.keyboard.up("Meta");
-  await waitForFinalMarqueeMessage(finalMessage);
+  await finalMessage;
   return { intent: finalIntent, selected };
 }
 
@@ -242,6 +225,33 @@ describe("marquee selects at the current container level", () => {
     }
   });
 
+  it("keeps a deep marquee additive when Shift is released before the pointer", async () => {
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage();
+      await page.setContent(FIXTURE);
+      await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
+
+      const { intent, selected } = await marqueeSelectedIds(
+        page,
+        { x: 20, y: 20 },
+        { x: 340, y: 260 },
+        { metaKey: true, shiftKey: true },
+        true,
+      );
+
+      expect(selected).toEqual(["card", "kid-a"]);
+      expect(intent).toMatchObject({
+        additive: true,
+        metaKey: true,
+        shiftKey: true,
+        range: true,
+      });
+    } finally {
+      await browser.close();
+    }
+  });
+
   it("dedupes live hit sets and sends rendered detail for every final item", async () => {
     const browser = await chromium.launch({ headless: true });
     try {
@@ -296,7 +306,7 @@ describe("marquee selects at the current container level", () => {
       await page.mouse.move(341, 391);
       await page.mouse.move(342, 392);
       await page.mouse.up();
-      await waitForFinalMarqueeMessage(finalMessage);
+      await finalMessage;
 
       expect(messages).toHaveLength(2);
       expect(messages[0]?.intent?.final).toBe(false);

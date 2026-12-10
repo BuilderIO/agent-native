@@ -20,11 +20,11 @@ import {
   Tooltip as DesignSystemTooltip,
 } from "@agent-native/toolkit/design-system";
 import {
-  DropdownMenuItem,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-} from "@agent-native/toolkit/ui/dropdown-menu";
+  MenuItem,
+  MenuSubmenuRoot,
+  MenuSubmenuPopup,
+  MenuSubmenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
 import { cn } from "@agent-native/toolkit/utils";
 import {
   IconAlertCircle,
@@ -117,13 +117,14 @@ function useRunsTrayState({
       if (!includeRecent) query.set("active", "true");
       const [legacyResult, backgroundResult] = await Promise.allSettled([
         fetch(agentNativePath(`/_agent-native/runs?${query.toString()}`), {
-          signal,
+          priority: "low",
+          ...(signal ? { signal } : {}),
         }),
         fetch(
           agentNativePath(
             `/_agent-native/agent-chat/runs/list?${new URLSearchParams({ limit: String(limit) }).toString()}`,
           ),
-          { signal },
+          { priority: "low", ...(signal ? { signal } : {}) },
         ),
       ]);
 
@@ -409,8 +410,6 @@ export function RunsTrayMenuItem({
   const t = useT();
   const [submenuOpen, setSubmenuOpen] = useState(false);
   const triggerRef = useRef<HTMLDivElement>(null);
-  const keepOpenRef = useRef(false);
-  const keepOpenTimerRef = useRef<number | null>(null);
   const {
     runs,
     hasRuns,
@@ -430,37 +429,31 @@ export function RunsTrayMenuItem({
   });
 
   const openRunThread = onOpenThread ?? openAgentRunThread;
-  const keepMenuOpen = () => {
-    keepOpenRef.current = true;
-    window.clearTimeout(keepOpenTimerRef.current ?? undefined);
-    keepOpenTimerRef.current = window.setTimeout(() => {
-      keepOpenRef.current = false;
-    }, 250);
-  };
-  // Radix restores focus to the parent menu while these actions update rows.
-  const onFocusOutside = (event: Event) => {
-    const target = event.target;
-    if (
-      keepOpenRef.current &&
-      target instanceof HTMLElement &&
-      target.matches('[role="menu"][data-radix-menu-content]')
-    ) {
-      event.preventDefault();
-      keepOpenRef.current = false;
-      window.clearTimeout(keepOpenTimerRef.current ?? undefined);
-    }
-  };
-
-  useEffect(
-    () => () => window.clearTimeout(keepOpenTimerRef.current ?? undefined),
-    [],
-  );
-
   if (!hasRuns && hideWhenIdle) return null;
 
   return (
-    <DropdownMenuSub open={submenuOpen} onOpenChange={setSubmenuOpen}>
-      <DropdownMenuSubTrigger
+    <MenuSubmenuRoot
+      open={submenuOpen}
+      onOpenChange={(open, details) => {
+        if (!open && details.reason === "focus-out") {
+          const target =
+            "relatedTarget" in details.event
+              ? details.event.relatedTarget
+              : null;
+          if (
+            target instanceof HTMLElement &&
+            target.hasAttribute("data-runs-tray-action") &&
+            !target.isConnected
+          ) {
+            details.cancel();
+            triggerRef.current?.focus();
+            return;
+          }
+        }
+        setSubmenuOpen(open);
+      }}
+    >
+      <MenuSubmenuTrigger
         ref={triggerRef}
         aria-label={t("runsTray.ariaAgentRuns", { label: triggerLabel })}
         className="cursor-pointer"
@@ -488,11 +481,10 @@ export function RunsTrayMenuItem({
             {failedCount > 9 ? "9+" : failedCount}
           </span>
         ) : null}
-      </DropdownMenuSubTrigger>
-      <DropdownMenuSubContent
+      </MenuSubmenuTrigger>
+      <MenuSubmenuPopup
         sideOffset={6}
         className="an-runs-tray__menu w-80 max-w-[calc(100vw-24px)] p-0"
-        onFocusOutside={onFocusOutside}
       >
         <RunsTrayContent
           runs={runs}
@@ -503,11 +495,10 @@ export function RunsTrayMenuItem({
           onStop={stopRun}
           onOpenThread={openRunThread}
           onKeepMenuOpen={() => triggerRef.current?.focus()}
-          onActionStart={keepMenuOpen}
           insideDropdownMenu
         />
-      </DropdownMenuSubContent>
-    </DropdownMenuSub>
+      </MenuSubmenuPopup>
+    </MenuSubmenuRoot>
   );
 }
 
@@ -520,7 +511,6 @@ function RunsTrayContent({
   onStop,
   onOpenThread,
   onKeepMenuOpen,
-  onActionStart,
   insideDropdownMenu,
 }: {
   runs: AgentRunDto[];
@@ -531,7 +521,6 @@ function RunsTrayContent({
   onStop: (runId: string) => void;
   onOpenThread?: (threadId: string, run: AgentRunDto) => void;
   onKeepMenuOpen?: () => void;
-  onActionStart?: () => void;
   insideDropdownMenu: boolean;
 }) {
   const t = useT();
@@ -564,7 +553,6 @@ function RunsTrayContent({
               onStop={onStop}
               onOpenThread={onOpenThread}
               onKeepMenuOpen={onKeepMenuOpen}
-              onActionStart={onActionStart}
               insideDropdownMenu={insideDropdownMenu}
             />
           ))}
@@ -752,7 +740,6 @@ function RunRow({
   onStop,
   onOpenThread,
   onKeepMenuOpen,
-  onActionStart,
   insideDropdownMenu,
 }: {
   run: AgentRunDto;
@@ -760,7 +747,6 @@ function RunRow({
   onStop: (runId: string) => void;
   onOpenThread?: (threadId: string, run: AgentRunDto) => void;
   onKeepMenuOpen?: () => void;
-  onActionStart?: () => void;
   insideDropdownMenu: boolean;
 }) {
   const t = useT();
@@ -771,7 +757,7 @@ function RunRow({
   const canStop = isRunning && (isAgentTeamRun(run) || isBackgroundRun(run));
   const backgroundStatus = getBackgroundStatus(run);
   const actionButtonRef = useRef<HTMLButtonElement>(null);
-  const titleButtonRef = useRef<HTMLButtonElement>(null);
+  const titleButtonRef = useRef<HTMLDivElement>(null);
   const pointerStartedOnRunRef = useRef<string | null>(null);
   const pointerStartedOnActionRef = useRef(false);
   const pointerStartedOnAnyActionRef = useRef(false);
@@ -827,32 +813,24 @@ function RunRow({
     };
   }, [insideDropdownMenu]);
 
-  const titleButton =
-    threadId && onOpenThread ? (
-      <button
-        type="button"
-        className="group flex min-w-0 flex-1 flex-col text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        ref={insideDropdownMenu ? titleButtonRef : undefined}
-        data-runs-tray-title={insideDropdownMenu ? run.id : undefined}
-        onClick={() => {
-          if (pointerReleasedOnSuppressedTitleRef.current) return;
-          onOpenThread(threadId, run);
-        }}
-      >
-        <span className="inline-flex min-w-0 max-w-full items-center gap-1.5">
-          <span className="truncate font-medium text-foreground group-hover:underline">
-            {run.title}
-          </span>
-          <IconExternalLink size={12} className="shrink-0" aria-hidden />
-          <span className="sr-only">{t("runsTray.open")}</span>
+  const titleContent = (
+    <>
+      <span className="inline-flex min-w-0 max-w-full items-center gap-1.5">
+        <span className="truncate font-medium text-foreground group-hover:underline">
+          {run.title}
         </span>
-        {run.step ? (
-          <span className="mt-0.5 max-w-full truncate text-xs text-muted-foreground">
-            {run.step}
-          </span>
-        ) : null}
-      </button>
-    ) : null;
+        <IconExternalLink size={12} className="shrink-0" aria-hidden />
+        <span className="sr-only">{t("runsTray.open")}</span>
+      </span>
+      {run.step ? (
+        <span className="mt-0.5 max-w-full truncate text-xs text-muted-foreground">
+          {run.step}
+        </span>
+      ) : null}
+    </>
+  );
+  const titleClass =
+    "group flex min-w-0 flex-1 flex-col items-start text-start";
   const actionButton =
     canStop || !isRunning ? (
       <button
@@ -868,8 +846,6 @@ function RunRow({
           "inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded text-muted-foreground hover:bg-accent/60",
           canStop ? "hover:text-destructive" : "hover:text-foreground",
         )}
-        onPointerMove={onActionStart}
-        onPointerDown={onActionStart}
         onClick={(event) => {
           const isPointerActivation =
             event.detail > 0 || pointerReleasedOnActionRef.current;
@@ -882,11 +858,10 @@ function RunRow({
           }
           pointerStartedOnActionRef.current = false;
           pointerReleasedOnActionRef.current = false;
-          onActionStart?.();
+          onKeepMenuOpen?.();
           if (canStop) {
             onStop(run.id);
           } else {
-            onKeepMenuOpen?.();
             onDismiss(run.id);
           }
         }}
@@ -902,21 +877,33 @@ function RunRow({
   return (
     <div className="flex flex-col gap-1.5 px-3 py-2.5 text-sm">
       <div className="flex items-start justify-between gap-2">
-        {titleButton ? (
+        {threadId && onOpenThread ? (
           insideDropdownMenu ? (
-            <DropdownMenuItem
-              asChild
-              className="min-w-0 flex-1 justify-start p-0"
-              onSelect={(event) => {
+            <MenuItem
+              ref={titleButtonRef}
+              data-runs-tray-title={run.id}
+              className={titleClass}
+              onClick={(event) => {
                 if (pointerReleasedOnSuppressedTitleRef.current) {
-                  event.preventDefault();
+                  event.preventBaseUIHandler();
+                  return;
                 }
+                onOpenThread(threadId, run);
               }}
             >
-              {titleButton}
-            </DropdownMenuItem>
+              {titleContent}
+            </MenuItem>
           ) : (
-            titleButton
+            <button
+              type="button"
+              className={cn(
+                titleClass,
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-focus",
+              )}
+              onClick={() => onOpenThread(threadId, run)}
+            >
+              {titleContent}
+            </button>
           )
         ) : (
           <div className="min-w-0 flex-1">
@@ -960,17 +947,9 @@ function RunRow({
         </span>
         <div className="flex shrink-0 items-center gap-1">
           {actionButton && insideDropdownMenu ? (
-            <DropdownMenuItem
-              asChild
-              className="h-6 w-6 justify-center p-0"
-              onSelect={(event) => {
-                event.preventDefault();
-                onActionStart?.();
-                onKeepMenuOpen?.();
-              }}
-            >
-              {actionButton}
-            </DropdownMenuItem>
+            <MenuItem nativeButton render={actionButton} closeOnClick={false}>
+              {actionButton.props.children}
+            </MenuItem>
           ) : (
             actionButton
           )}

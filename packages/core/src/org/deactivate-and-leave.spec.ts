@@ -100,7 +100,7 @@ describe("deactivating and leaving an organization (real pglite)", () => {
   let pglite: Awaited<ReturnType<typeof createTestPglite>>;
 
   beforeEach(async () => {
-    pglite = await createTestPglite();
+    pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     state.exec = pgliteExec(pglite);
     state.activeOrgWrites = [];
     await pglite.exec(`
@@ -197,7 +197,7 @@ describe("deactivating and leaving an organization (real pglite)", () => {
     );
 
     await inviteOne(
-      { orgId: "org-1", orgName: "Acme", email: OWNER },
+      { orgId: "org-1", orgName: "Acme", email: OWNER, role: "owner" },
       MEMBER,
       "member",
     );

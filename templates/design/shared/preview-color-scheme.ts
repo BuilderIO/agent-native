@@ -255,6 +255,7 @@ export interface InteractPreviewTheme {
   scheme: PreviewColorScheme | null;
   /** The choice to show as selected; never Dark when Dark cannot apply. */
   displayMode: InteractThemeMode;
+  shownScheme: PreviewColorScheme;
   /** False when the screen cannot take a theme, so there is no picker to show. */
   pickerVisible: boolean;
   /**
@@ -267,14 +268,17 @@ export interface InteractPreviewTheme {
 export function resolveInteractPreviewTheme({
   mode,
   availability,
+  authored = "light",
 }: {
   mode: InteractThemeMode;
   availability: InteractThemeAvailability;
+  authored?: PreviewColorScheme;
 }): InteractPreviewTheme {
   if (availability === "unavailable") {
     return {
       scheme: null,
       displayMode: mode,
+      shownScheme: mode === "system" ? authored : mode,
       pickerVisible: false,
       darkAvailable: false,
     };
@@ -284,6 +288,7 @@ export function resolveInteractPreviewTheme({
     return {
       scheme: null,
       displayMode: mode,
+      shownScheme: authored,
       pickerVisible: true,
       darkAvailable,
     };
@@ -292,5 +297,11 @@ export function resolveInteractPreviewTheme({
   // `color-scheme: dark` on it would only invert the browser's defaults, so an
   // explicit Dark then reads as Light.
   const scheme = mode === "dark" && !darkAvailable ? "light" : mode;
-  return { scheme, displayMode: scheme, pickerVisible: true, darkAvailable };
+  return {
+    scheme,
+    displayMode: scheme,
+    shownScheme: scheme,
+    pickerVisible: true,
+    darkAvailable,
+  };
 }

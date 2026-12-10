@@ -7,6 +7,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, useState, type Dispatch, type SetStateAction } from "react";
 import { createRoot as createReactRoot, type Root } from "react-dom/client";
 
+import { TooltipProvider } from "@/components/ui/tooltip";
+
 import { CommentDraftProvider } from "./comment-drafts";
 
 function createRoot(container: Parameters<typeof createReactRoot>[0]) {
@@ -18,7 +20,7 @@ function createRoot(container: Parameters<typeof createReactRoot>[0]) {
     render(
       <QueryClientProvider client={queryClient}>
         <CommentDraftProvider documentId="test-page">
-          {children}
+          <TooltipProvider>{children}</TooltipProvider>
         </CommentDraftProvider>
       </QueryClientProvider>,
     );
@@ -130,12 +132,14 @@ describe("new comment responsive draft", () => {
       setPendingComment,
       changePendingComment,
       completePendingComment,
+      prefillPendingComment,
     } = usePendingCommentDraft(documentId);
     owner = {
       pendingComment,
       setPendingComment,
       changePendingComment,
       completePendingComment,
+      prefillPendingComment,
     };
     start = setPendingComment;
     const replyDrafts = useCommentReplyDrafts(documentId);

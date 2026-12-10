@@ -35,6 +35,7 @@ async function liveContent(
 }
 
 export default defineAction({
+  allowsAgentNavigation: true,
   description:
     "Navigate to a component's source: for inline/Alpine designs, selects " +
     "the component root in the editor and returns the design file as the " +
@@ -52,6 +53,7 @@ export default defineAction({
       .optional()
       .describe("Design file id; defaults to index.html"),
   }),
+  mcpTool: false,
   run: async ({ designId, nodeId, fileId }) => {
     const db = getDb();
 

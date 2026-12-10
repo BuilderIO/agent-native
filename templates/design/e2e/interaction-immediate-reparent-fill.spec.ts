@@ -192,12 +192,11 @@ test("immediate layer reparent preserves one node and applies Fill to its new fl
   await expect.poll(() => previewNode(page, MAIN_CONTENT_ID)).toHaveLength(1);
 
   await layerRowButton(page, "Main Content").click({ force: true });
-  const widthMode = page.getByRole("button", {
-    name: /^W sizing mode — Fixed$/,
-  });
-  await expect(widthMode).toBeVisible();
+  const widthMode = page.getByRole("combobox", { name: "W size in pixels" });
+  // oracle-change: W is a token field showing the pixel size while Fixed; its list holds the sizing modes
+  await expect(widthMode).toHaveValue(/^\d+$/);
   await widthMode.click();
-  await page.getByRole("menuitem", { name: "Fill container" }).click();
+  await page.getByRole("option", { name: "Fill container" }).click();
 
   await expect
     .poll(async () => {

@@ -4,10 +4,12 @@ import { ReactNodeViewRenderer } from "@tiptap/react";
 import { defaultMarkdownSerializer } from "prosemirror-markdown";
 
 import { ImageBlock } from "./ImageBlock";
+import { blankMediaWithoutReact } from "./media-without-react";
 
 export interface ContentImageOptions extends ImageOptions {
   documentId?: string;
   canMutateMedia?: () => boolean;
+  refuseUpload?: () => boolean;
   /** Starts a comment on the whole image at `pos` in `view`. */
   onImageComment?: (view: EditorView, pos: number, offsetTop: number) => void;
   onImageFilePickerRequest?: (request: {
@@ -90,6 +92,7 @@ export const ImageNode = Image.extend<ContentImageOptions>({
       ...this.parent!(),
       documentId: undefined,
       canMutateMedia: undefined,
+      refuseUpload: undefined,
       onImageComment: undefined,
       onImageFilePickerRequest: undefined,
       usesPrivateImageUploads: undefined,
@@ -139,5 +142,9 @@ export const ImageNode = Image.extend<ContentImageOptions>({
 
   addNodeView() {
     return ReactNodeViewRenderer(ImageBlock);
+  },
+
+  addProseMirrorPlugins() {
+    return [...(this.parent?.() ?? []), blankMediaWithoutReact(this.name)];
   },
 });

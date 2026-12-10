@@ -34,7 +34,7 @@ export class SourceInputError extends Error {
   }
 }
 
-function hashSourceContent(content: string): string {
+export function uncachedSourceContentHash(content: string): string {
   let hash = 2166136261;
   for (let index = 0; index < content.length; index += 1) {
     hash ^= content.charCodeAt(index);
@@ -43,7 +43,14 @@ function hashSourceContent(content: string): string {
   return `${content.length}:${hash.toString(36)}`;
 }
 
-const memoizedSourceContentHash = memoizeByContent(64, hashSourceContent);
+const memoizedSourceContentHash = memoizeByContent(
+  64,
+  uncachedSourceContentHash,
+);
+
+export function clearSourceContentHashCache(): void {
+  memoizedSourceContentHash.clear();
+}
 
 export function sourceContentHash(content: string): string {
   return memoizedSourceContentHash(content);

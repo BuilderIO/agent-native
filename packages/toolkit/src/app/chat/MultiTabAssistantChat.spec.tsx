@@ -14,6 +14,7 @@ import {
   getAgentChatSubmitTarget,
   isAgentChatSubmitCancelled,
   listAgentChatContext,
+  publishAgentChatContextItems,
   removeAgentChatContextItem,
   reportAgentChatSubmitResult,
   requestAgentChatThreadOpen,
@@ -40,6 +41,7 @@ import { MemoryRouter } from "react-router";
 import { toast } from "sonner";
 import {
   afterEach,
+  assert,
   beforeEach,
   describe,
   expect,
@@ -54,7 +56,7 @@ import {
   ComposerRuntimeAdaptersProvider,
 } from "../../composer/runtime-adapters.js";
 import { TiptapComposer } from "../../composer/TiptapComposer.js";
-import { TooltipProvider } from "../../ui/tooltip.js";
+import { TooltipProvider } from "../../ui/base-ui/tooltip.js";
 import { AgentKitChat } from "../agentkit/react/components.js";
 import { CoreAgentKitRoot } from "./agentkit-chat/root.js";
 import { AgentSidebar } from "./AgentSidebar.js";
@@ -238,37 +240,6 @@ vi.mock("./RunStuckBanner.js", () => ({
   RunStuckBanner: () => null,
 }));
 
-vi.mock("@agent-native/toolkit/ui/tooltip", async (importOriginal) => ({
-  ...(await importOriginal<
-    typeof import("@agent-native/toolkit/ui/tooltip")
-  >()),
-  Tooltip: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-  TooltipContent: ({ children }: { children: React.ReactNode }) => (
-    <div>{children}</div>
-  ),
-  TooltipProvider: ({ children }: { children: React.ReactNode }) => (
-    <>{children}</>
-  ),
-  TooltipTrigger: ({ children }: { children: React.ReactNode }) => (
-    <>{children}</>
-  ),
-}));
-
-vi.mock("@agent-native/toolkit/ui/popover", () => ({
-  Popover: ({ children }: { children: React.ReactNode }) => (
-    <div>{children}</div>
-  ),
-  PopoverContent: ({ children }: { children: React.ReactNode }) => (
-    <div>{children}</div>
-  ),
-  PopoverTrigger: ({ children }: { children: React.ReactNode }) => (
-    <>{children}</>
-  ),
-  PopoverAnchor: ({ children }: { children: React.ReactNode }) => (
-    <>{children}</>
-  ),
-}));
-
 const ANTHROPIC_ENGINES = [
   {
     name: "anthropic",
@@ -307,6 +278,11 @@ function stubCatalog(
   currentEngineName: string | null = null,
 ) {
   invalidateClientStatusRequests();
+  const groups = buildChatModelGroups({
+    engines: engines as Parameters<typeof buildChatModelGroups>[0]["engines"],
+    configuredKeys,
+    builderConnected: builderConfigured,
+  });
   const modelEngines = Object.fromEntries(
     (
       engines as Array<{
@@ -314,6 +290,7 @@ function stubCatalog(
         label: string;
         defaultModel?: string;
         supportedModels?: string[];
+        runtimeSupportedModels?: string[];
         acceptsCustomModels?: boolean;
         preserveCustomModels?: boolean;
       }>
@@ -323,7 +300,11 @@ function stubCatalog(
         name: engine.name,
         label: engine.label,
         defaultModel: engine.defaultModel ?? engine.supportedModels?.[0] ?? "",
-        supportedModels: engine.supportedModels ?? [],
+        supportedModels:
+          engine.runtimeSupportedModels ?? engine.supportedModels ?? [],
+        selectableModels: groups
+          .filter((group) => group.engine === engine.name)
+          .flatMap((group) => group.models),
         ...(engine.acceptsCustomModels ? { acceptsCustomModels: true } : {}),
         ...(engine.preserveCustomModels ? { preserveCustomModels: true } : {}),
       },
@@ -331,11 +312,7 @@ function stubCatalog(
   );
   modelCatalogMocks.load = async () => ({
     state: "available",
-    groups: buildChatModelGroups({
-      engines: engines as Parameters<typeof buildChatModelGroups>[0]["engines"],
-      configuredKeys,
-      builderConnected: builderConfigured,
-    }),
+    groups,
     modelEngines,
     currentModelEngine: currentEngineName
       ? modelEngines[currentEngineName]
@@ -556,9 +533,13 @@ vi.mock("./AgentKitAssistantChat.js", async () => {
           data-model-options={props.availableModels
             ?.flatMap((group) => group.models ?? [])
             .join(",")}
+          data-model-list-error={props.modelListError ? "true" : "false"}
           data-composer-disabled={props.composerDisabled ? "true" : "false"}
           data-composer-submission-disabled={
             props.composerSubmissionDisabled ? "true" : "false"
+          }
+          data-composer-model-pending={
+            props.composerModelSelectionPending ? "true" : "false"
           }
           data-disabled-placeholder={props.composerDisabledPlaceholder}
           data-composer-active={props.isActiveComposer ? "true" : "false"}
@@ -1759,12 +1740,12 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
       const destination = [
         ...container.querySelectorAll('button,[role="button"]'),
       ].find((button) => button.textContent === "Destination");
-      const close =
-        destination?.parentElement?.querySelector<HTMLButtonElement>(
-          'button[aria-label="Close tab"]',
-        );
-      expect(close).toBeTruthy();
-      await act(async () => close!.click());
+      expect(destination).toBeTruthy();
+      await act(async () =>
+        destination?.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "Delete", bubbles: true }),
+        ),
+      );
       expect(results).toContainEqual({
         submitMessageId: "closed-lookup-draft",
         delivered: false,
@@ -4511,6 +4492,20 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
     expect(composer?.getAttribute("data-composer-active")).toBe("true");
   });
 
+  it("tells a host it has settled while chat content is hidden", async () => {
+    const onSettledChange = vi.fn();
+    await act(async () =>
+      root.render(
+        <MultiTabAssistantChat
+          storageKey="bridge-test"
+          contentHidden
+          onSettledChange={onSettledChange}
+        />,
+      ),
+    );
+    expect(onSettledChange).toHaveBeenCalledWith(true);
+  });
+
   it("reopens a closed target tab before delivering a continuation", async () => {
     const generationThread = {
       id: "closed-generation-thread",
@@ -4693,6 +4688,56 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
     el.remove();
   });
 
+  it.each([true, false])(
+    "uses Builder's configured Claude model with picker entry present: %s",
+    async (claudeChecked) => {
+      const configuredModel = "claude-sonnet-5-5";
+      const engineDefault = "gpt-6-luna";
+      stubCatalog(
+        [
+          {
+            name: "builder",
+            label: "Builder.io Gateway",
+            defaultModel: engineDefault,
+            runtimeSupportedModels: [engineDefault, configuredModel],
+            supportedModels: claudeChecked
+              ? [engineDefault, configuredModel]
+              : [engineDefault],
+          },
+        ],
+        [],
+        true,
+        { model: configuredModel, engine: "builder" },
+        "builder",
+      );
+      const el = document.createElement("div");
+      document.body.appendChild(el);
+      const localRoot = createRoot(el);
+      await act(async () => {
+        localRoot.render(
+          <MultiTabAssistantChat
+            storageKey="builder-configured-model"
+            preferEngineDefaultModel
+          />,
+        );
+      });
+      const selected = () => el.querySelector("[data-testid='assistant-chat']");
+      expect(selected()?.getAttribute("data-selected-model")).toBe(
+        configuredModel,
+      );
+      expect(selected()?.getAttribute("data-selected-engine")).toBe("builder");
+
+      await act(async () => {
+        assistantChatMockState.onModelChange?.(engineDefault, "builder");
+      });
+      expect(selected()?.getAttribute("data-selected-model")).toBe(
+        engineDefault,
+      );
+      await act(async () => localRoot.unmount());
+      el.remove();
+    },
+  );
+
   it("offers a provider's own key next to Builder.io", async () => {
     const view = await mountWithCatalog(
       [
@@ -4757,8 +4802,13 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
       expect(
         container
           .querySelector("[data-testid='assistant-chat']")
-          ?.getAttribute("data-composer-submission-disabled"),
+          ?.getAttribute("data-composer-model-pending"),
       ).toBe("true");
+      expect(
+        container
+          .querySelector("[data-testid='assistant-chat']")
+          ?.getAttribute("data-composer-submission-disabled"),
+      ).toBe("false");
 
       await act(async () => {
         dispatchSubmitChat({
@@ -4782,7 +4832,7 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
       expect(
         container
           .querySelector("[data-testid='assistant-chat']")
-          ?.getAttribute("data-composer-submission-disabled"),
+          ?.getAttribute("data-composer-model-pending"),
       ).toBe("false");
 
       await act(async () => {
@@ -4838,7 +4888,7 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
       expect(
         container
           .querySelector("[data-testid='assistant-chat']")
-          ?.getAttribute("data-composer-submission-disabled"),
+          ?.getAttribute("data-composer-model-pending"),
       ).toBe("true");
 
       await act(async () => {
@@ -4949,20 +4999,25 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
     expect(chat?.getAttribute("data-selected-engine")).toBe("builder");
   });
 
-  it("treats a blank submitted engine as absent rather than as a value", () => {
-    act(() => {
-      dispatchSubmitChat({
-        message: "Generate design for hi page",
-        submit: true,
-        model: "gpt-5-6-luna",
-        engine: "",
-      });
-    });
+  // oracle-change: the three keyed-context tests and the blank-engine test became it.each tables and the model-without-engine test is covered by the blank-engine rows asserting the selected model; every case keeps its assertions
 
-    const chat = container.querySelector("[data-testid='assistant-chat']");
-    expect(chat?.getAttribute("data-selected-model")).toBe("gpt-5-6-luna");
-    expect(chat?.getAttribute("data-selected-engine")).toBeNull();
-  });
+  it.each(["", undefined])(
+    "treats a submitted engine of %j as absent rather than as a value",
+    (engine) => {
+      act(() => {
+        dispatchSubmitChat({
+          message: "Generate design for hi page",
+          submit: true,
+          model: "gpt-5-6-luna",
+          engine,
+        });
+      });
+
+      const chat = container.querySelector("[data-testid='assistant-chat']");
+      expect(chat?.getAttribute("data-selected-model")).toBe("gpt-5-6-luna");
+      expect(chat?.getAttribute("data-selected-engine")).toBeNull();
+    },
+  );
 
   it("resolves an engine from the catalog when the submit carries none", async () => {
     const view = await mountWithCatalog(ANTHROPIC_ENGINES, [
@@ -5120,6 +5175,75 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
 
     await act(async () => localRoot.unmount());
     el.remove();
+  });
+
+  it("retries an unavailable model catalog before showing the error", async () => {
+    await act(async () => root.unmount());
+    stubCatalog([], []);
+    const unavailable = {
+      state: "unavailable" as const,
+      enginesUnavailable: false,
+    };
+    const load = vi
+      .fn()
+      .mockResolvedValueOnce(unavailable)
+      .mockResolvedValueOnce(unavailable)
+      .mockResolvedValue(chatgptCatalog("model-after-retry"));
+    modelCatalogMocks.load = load;
+    const view = () =>
+      container.querySelector("[data-testid='assistant-chat']");
+
+    vi.useFakeTimers();
+    try {
+      root = createRoot(container);
+      await act(async () => {
+        root.render(<MultiTabAssistantChat storageKey="catalog-retry-test" />);
+      });
+      expect(load).toHaveBeenCalledTimes(1);
+      expect(view()?.getAttribute("data-model-list-error")).toBe("false");
+
+      await act(async () => vi.advanceTimersByTimeAsync(250));
+      expect(load).toHaveBeenCalledTimes(2);
+      await act(async () => vi.advanceTimersByTimeAsync(1_000));
+      expect(load).toHaveBeenCalledTimes(3);
+    } finally {
+      vi.useRealTimers();
+    }
+
+    expect(view()?.getAttribute("data-model-list-error")).toBe("false");
+    expect(view()?.getAttribute("data-model-options")).toBe(
+      "model-after-retry",
+    );
+  });
+
+  it("shows the model catalog error once retries run out", async () => {
+    await act(async () => root.unmount());
+    stubCatalog([], []);
+    const load = vi.fn(async () => ({
+      state: "unavailable" as const,
+      enginesUnavailable: false,
+    }));
+    modelCatalogMocks.load = load;
+
+    vi.useFakeTimers();
+    try {
+      root = createRoot(container);
+      await act(async () => {
+        root.render(
+          <MultiTabAssistantChat storageKey="catalog-retry-exhausted" />,
+        );
+      });
+      await act(async () => vi.advanceTimersByTimeAsync(1_250));
+    } finally {
+      vi.useRealTimers();
+    }
+
+    expect(load).toHaveBeenCalledTimes(3);
+    expect(
+      container
+        .querySelector("[data-testid='assistant-chat']")
+        ?.getAttribute("data-model-list-error"),
+    ).toBe("true");
   });
 
   it("routes host model catalog retries to the host", async () => {
@@ -5286,22 +5410,6 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
         .querySelector("[data-testid='assistant-chat']")
         ?.getAttribute("data-model-options"),
     ).toBe("model-on-selected-account");
-  });
-
-  it("applies a submitted model override sent without an engine", () => {
-    act(() => {
-      dispatchSubmitChat({
-        message: "Generate design for hi page",
-        submit: true,
-        model: "claude-opus-4-8",
-      });
-    });
-
-    expect(
-      container
-        .querySelector("[data-testid='assistant-chat']")
-        ?.getAttribute("data-selected-model"),
-    ).toBe("claude-opus-4-8");
   });
 
   it("adopts model changes persisted by another shared chat surface", async () => {
@@ -5660,108 +5768,77 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
     );
   });
 
-  it("adds keyed context to the active composer without prefill or submit", () => {
-    const dispatchEventSpy = vi.spyOn(window, "dispatchEvent");
+  it.each([
+    ["by default", {}, true, true],
+    ["quietly when openSidebar is false", { openSidebar: false }, false, true],
+    [
+      "without focus when focus is false",
+      { openSidebar: false, focus: false },
+      false,
+      false,
+    ],
+  ])(
+    "adds keyed context to the active composer %s, without prefill or submit",
+    (_name, options, opensPanel, focuses) => {
+      const dispatchEventSpy = vi.spyOn(window, "dispatchEvent");
+      act(() => {
+        window.dispatchEvent(
+          new MessageEvent("message", {
+            data: {
+              type: "agentNative.setChatContext",
+              data: {
+                key: "selected-element",
+                title: "Selected Element",
+                context: "<button>Buy</button>",
+                ...options,
+              },
+            },
+            origin: window.location.origin,
+          }),
+        );
+      });
+
+      expect(
+        dispatchEventSpy.mock.calls.some(
+          ([event]) => event.type === "agent-panel:open",
+        ),
+      ).toBe(opensPanel);
+      expect(chatHandleMocks.setComposerContextItem).toHaveBeenCalledWith(
+        {
+          key: "selected-element",
+          title: "Selected Element",
+          context: "<button>Buy</button>",
+        },
+        { focus: focuses },
+      );
+      expect(chatHandleMocks.sendMessage).not.toHaveBeenCalled();
+      expect(chatHandleMocks.prefillMessage).not.toHaveBeenCalled();
+      dispatchEventSpy.mockRestore();
+    },
+  );
+
+  it("keeps the staging identity when a passive local selection reaches the composer", () => {
+    const item = {
+      key: "selected-element",
+      title: "Selection",
+      context: "Selected text",
+      stagingId: "local-selection",
+    };
     act(() => {
+      publishAgentChatContextItems([item]);
       window.dispatchEvent(
         new MessageEvent("message", {
+          source: window,
+          origin: window.location.origin,
           data: {
             type: "agentNative.setChatContext",
-            data: {
-              key: "selected-element",
-              title: "Selected Element",
-              context: "<button>Buy</button>",
-            },
+            data: { ...item, focus: false, openSidebar: false },
           },
-          origin: window.location.origin,
         }),
       );
     });
-
-    expect(
-      dispatchEventSpy.mock.calls.some(
-        ([event]) => event.type === "agent-panel:open",
-      ),
-    ).toBe(true);
-    expect(chatHandleMocks.setComposerContextItem).toHaveBeenCalledWith(
-      {
-        key: "selected-element",
-        title: "Selected Element",
-        context: "<button>Buy</button>",
-      },
-      { focus: true },
-    );
-    expect(chatHandleMocks.sendMessage).not.toHaveBeenCalled();
-    expect(chatHandleMocks.prefillMessage).not.toHaveBeenCalled();
-    dispatchEventSpy.mockRestore();
-  });
-
-  it("stages keyed context quietly when openSidebar is false", () => {
-    const dispatchEventSpy = vi.spyOn(window, "dispatchEvent");
-    act(() => {
-      window.dispatchEvent(
-        new MessageEvent("message", {
-          data: {
-            type: "agentNative.setChatContext",
-            data: {
-              key: "selected-element",
-              title: "Selected Element",
-              context: "<button>Buy</button>",
-              openSidebar: false,
-            },
-          },
-          origin: window.location.origin,
-        }),
-      );
-    });
-
-    expect(
-      dispatchEventSpy.mock.calls.some(
-        ([event]) => event.type === "agent-panel:open",
-      ),
-    ).toBe(false);
-    expect(chatHandleMocks.setComposerContextItem).toHaveBeenCalledWith(
-      {
-        key: "selected-element",
-        title: "Selected Element",
-        context: "<button>Buy</button>",
-      },
-      { focus: true },
-    );
-    expect(chatHandleMocks.sendMessage).not.toHaveBeenCalled();
-    expect(chatHandleMocks.prefillMessage).not.toHaveBeenCalled();
-    dispatchEventSpy.mockRestore();
-  });
-
-  it("stages keyed context without focus when focus is false", () => {
-    act(() => {
-      window.dispatchEvent(
-        new MessageEvent("message", {
-          data: {
-            type: "agentNative.setChatContext",
-            data: {
-              key: "selected-element",
-              title: "Selected Element",
-              context: "<button>Buy</button>",
-              openSidebar: false,
-              focus: false,
-            },
-          },
-          origin: window.location.origin,
-        }),
-      );
-    });
-
-    expect(chatHandleMocks.setComposerContextItem).toHaveBeenCalledWith(
-      {
-        key: "selected-element",
-        title: "Selected Element",
-        context: "<button>Buy</button>",
-      },
-      { focus: false },
-    );
-    expect(chatHandleMocks.sendMessage).not.toHaveBeenCalled();
-    expect(chatHandleMocks.prefillMessage).not.toHaveBeenCalled();
+    expect(chatHandleMocks.setComposerContextItem).not.toHaveBeenCalled();
+    expect(listAgentChatContext()).toContainEqual(item);
   });
 
   it("removes keyed context from the active composer", () => {
@@ -6636,7 +6713,53 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
     );
   });
 
-  it("opens a shared thread link even when URL syncing is not enabled", async () => {
+  it("leaves a thread param the app reserves alone when switching chats", async () => {
+    vi.stubGlobal("__AGENT_NATIVE_APP_CONFIG__", {
+      appQueryParams: ["thread"],
+    });
+    let headerProps: MultiTabAssistantChatHeaderProps | null = null;
+    threadMocks.threads = [
+      ...threadMocks.threads,
+      {
+        id: "thread-2",
+        title: "Second thread",
+        preview: "",
+        messageCount: 1,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        scope: null,
+      },
+    ];
+    window.history.replaceState(null, "", "/?channel=c1&thread=t1");
+
+    await act(async () => {
+      root.render(
+        <MultiTabAssistantChat
+          storageKey="bridge-test"
+          renderHeader={(props) => {
+            headerProps = props;
+            return null;
+          }}
+        />,
+      );
+    });
+    await act(async () => {
+      await Promise.resolve();
+    });
+
+    expect(chatThreadHookMocks.useChatThreads).toHaveBeenLastCalledWith(
+      expect.any(String),
+      "bridge-test",
+      null,
+      expect.objectContaining({ routeThreadId: undefined }),
+    );
+    act(() => {
+      headerProps?.setActiveTabId("thread-2");
+    });
+    expect(window.location.search).toBe("?channel=c1&thread=t1");
+  });
+
+  it("opens a legacy shared thread link when the app does not reserve thread", async () => {
     window.history.replaceState(null, "", "/overview?thread=thread-1");
 
     await act(async () => {
@@ -7339,6 +7462,62 @@ describe("MultiTabAssistantChat agent-team tabs", () => {
         subAgentName: "Research",
       }),
     );
+  });
+
+  it("does not mark a restored idle tab as running while its thread is missing, and follows real run events", async () => {
+    window.localStorage.setItem(
+      openTabsStorageKey("agent-team-test"),
+      JSON.stringify(["thread-1", "thread-gone"]),
+    );
+    let tabs: Array<{ id: string; status: string }> = [];
+    const snapshots: Array<Array<{ id: string; status: string }>> = [];
+    await act(async () => {
+      root.render(
+        <MultiTabAssistantChat
+          storageKey="agent-team-test"
+          renderHeader={(props) => {
+            tabs = props.tabs;
+            snapshots.push(props.tabs.map((tab) => ({ ...tab })));
+            return null;
+          }}
+        />,
+      );
+    });
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    const goneSnapshots = snapshots.filter((snapshot) =>
+      snapshot.some((tab) => tab.id === "thread-gone"),
+    );
+    expect(goneSnapshots.length).toBeGreaterThan(0);
+    for (const snapshot of goneSnapshots) {
+      expect(snapshot.find((tab) => tab.id === "thread-gone")?.status).not.toBe(
+        "running",
+      );
+    }
+    expect(tabs.find((tab) => tab.id === "thread-1")?.status).toBe("completed");
+
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent("agentNative.chatRunning", {
+          detail: { isRunning: true, tabId: "thread-1", runId: "run-1" },
+        }),
+      );
+    });
+    expect(tabs.find((tab) => tab.id === "thread-1")?.status).toBe("running");
+    expect(tabs.find((tab) => tab.id === "thread-gone")?.status).not.toBe(
+      "running",
+    );
+
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent("agentNative.chatRunning", {
+          detail: { isRunning: false, tabId: "thread-1", runId: "run-1" },
+        }),
+      );
+    });
+    expect(tabs.find((tab) => tab.id === "thread-1")?.status).toBe("completed");
   });
 });
 
@@ -8308,13 +8487,7 @@ describe("MultiTabAssistantChat history popover", () => {
 
   async function openRowMenu(trigger: HTMLButtonElement) {
     await act(async () => {
-      trigger.dispatchEvent(
-        new PointerEvent("pointerdown", {
-          bubbles: true,
-          button: 0,
-          pointerType: "mouse",
-        }),
-      );
+      trigger.click();
       await Promise.resolve();
     });
   }
@@ -8337,9 +8510,10 @@ describe("MultiTabAssistantChat history popover", () => {
       }));
       await openHistory();
 
-      const mine = container.querySelector(
+      const mine = document.body.querySelector(
         '.an-chat-history__section[data-section-id="mine"]',
-      )!;
+      );
+      assert.isNotNull(mine);
       expect(
         Array.from(mine.querySelectorAll(".an-chat-history-row__title")).map(
           (element) => element.textContent,
@@ -8368,11 +8542,11 @@ describe("MultiTabAssistantChat history popover", () => {
       await openHistory();
 
       expect(
-        container.querySelector(
+        document.body.querySelector(
           '.an-chat-history__section[data-section-id="mine"] .an-chat-history-row',
         ),
       ).toBeNull();
-      const sharedSection = container.querySelector(
+      const sharedSection = document.body.querySelector(
         '.an-chat-history__section[data-section-id="shared"]',
       );
       expect(
@@ -8412,9 +8586,10 @@ describe("MultiTabAssistantChat history popover", () => {
     ).toEqual(["mine", "shared"]);
     vi.useFakeTimers();
     try {
-      const input = container.querySelector<HTMLInputElement>(
+      const input = document.body.querySelector<HTMLInputElement>(
         ".an-chat-history__search-input",
-      )!;
+      );
+      assert.isNotNull(input);
       act(() => {
         Object.getOwnPropertyDescriptor(
           window.HTMLInputElement.prototype,
@@ -8457,21 +8632,23 @@ describe("MultiTabAssistantChat history popover", () => {
       visibility: "org",
     }));
     await openHistory();
-    const sharedSection = container.querySelector(
+    const sharedSection = document.body.querySelector(
       '.an-chat-history__section[data-section-id="shared"]',
-    )!;
+    );
+    assert.isNotNull(sharedSection);
     expect(sharedSection.querySelectorAll(".an-chat-history-row")).toHaveLength(
       5,
-    );
-    expect(sharedSection.textContent).toContain("pat@example.com");
-    expect(sharedSection.textContent).toContain(
-      "Shared with your organization",
     );
     await openRowMenu(
       sharedSection.querySelector<HTMLButtonElement>(
         ".an-chat-history-row__menu-trigger",
       )!,
     );
+    const owner = document.body.querySelector(
+      ".an-chat-history-row__menu-owner",
+    );
+    expect(owner?.textContent).toContain("pat@example.com");
+    expect(owner?.textContent).toContain("Shared with your organization");
     expect(
       Array.from(
         document.body.querySelectorAll(".an-chat-history-row__menu-item"),
@@ -8479,14 +8656,22 @@ describe("MultiTabAssistantChat history popover", () => {
       ),
     ).toEqual(["Pin to topOnly you", "Copy link", "Hide from my list"]);
     await act(async () => {
-      document.dispatchEvent(
-        new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+      const menu = owner?.closest('[role="menu"]');
+      assert.exists(menu);
+      menu.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Escape",
+          bubbles: true,
+          cancelable: true,
+        }),
       );
     });
     expect(
       sharedSection.querySelector(".an-chat-history-row--pinned"),
     ).toBeNull();
-    expect(container.querySelector(".an-chat-history-rail__footer")).toBeNull();
+    expect(
+      document.body.querySelector(".an-chat-history-rail__footer"),
+    ).toBeNull();
     await act(async () => {
       sharedSection
         .querySelector<HTMLButtonElement>(
@@ -8521,7 +8706,7 @@ describe("MultiTabAssistantChat history popover", () => {
         .click();
     });
     expect(threadMocks.switchThread).toHaveBeenCalledWith("shared-0");
-    expect(container.querySelector(".an-chat-history")).toBeNull();
+    expect(document.body.querySelector(".an-chat-history")).toBeNull();
     expect(
       chatThreadHookMocks.useChatThreads.mock.calls.at(-1)?.[3]?.ownership,
     ).toBeUndefined();
@@ -8531,12 +8716,12 @@ describe("MultiTabAssistantChat history popover", () => {
     await openHistory();
 
     const labels = Array.from(
-      container.querySelectorAll(".an-chat-history__section-label"),
+      document.body.querySelectorAll(".an-chat-history__section-label"),
     ).map((el) => el.textContent);
     expect(labels).toEqual(["Pinned", "My chats"]);
 
     const titles = Array.from(
-      container.querySelectorAll(".an-chat-history-row__title"),
+      document.body.querySelectorAll(".an-chat-history-row__title"),
     ).map((el) => el.textContent);
     expect(titles).toEqual(["Pinned chat", "Active chat", "Other chat"]);
   });
@@ -8568,7 +8753,7 @@ describe("MultiTabAssistantChat history popover", () => {
     });
 
     const anchor = Array.from(
-      container.querySelectorAll<HTMLElement>("span"),
+      document.body.querySelectorAll<HTMLElement>("span"),
     ).find((span) => span.classList.contains("w-px"));
     expect(anchor).toBeDefined();
     expect(anchor?.className).toContain("start-2");
@@ -8592,7 +8777,7 @@ describe("MultiTabAssistantChat history popover", () => {
 
     await openHistory();
 
-    expect(container.textContent).not.toContain(
+    expect(document.body.textContent).not.toContain(
       "Please summarize the latest release notes",
     );
   });
@@ -8600,7 +8785,7 @@ describe("MultiTabAssistantChat history popover", () => {
   it("pins an unpinned thread via the row action menu", async () => {
     await openHistory();
 
-    const rows = container.querySelectorAll(".an-chat-history-row");
+    const rows = document.body.querySelectorAll(".an-chat-history-row");
     const otherRow = rows[2];
     const trigger = otherRow.querySelector<HTMLButtonElement>(
       ".an-chat-history-row__menu-trigger",
@@ -8624,7 +8809,7 @@ describe("MultiTabAssistantChat history popover", () => {
     threadMocks.pinThread.mockResolvedValue(false);
     try {
       await openHistory();
-      const row = container.querySelectorAll(".an-chat-history-row")[2];
+      const row = document.body.querySelectorAll(".an-chat-history-row")[2];
       await openRowMenu(
         row.querySelector<HTMLButtonElement>(
           ".an-chat-history-row__menu-trigger",
@@ -8646,7 +8831,7 @@ describe("MultiTabAssistantChat history popover", () => {
   it("unpins an already-pinned thread via the row action menu", async () => {
     await openHistory();
 
-    const pinnedRow = container.querySelector(".an-chat-history-row");
+    const pinnedRow = document.body.querySelector(".an-chat-history-row");
     const trigger = pinnedRow!.querySelector<HTMLButtonElement>(
       ".an-chat-history-row__menu-trigger",
     );
@@ -8665,7 +8850,7 @@ describe("MultiTabAssistantChat history popover", () => {
   it("renames a thread via the row action menu", async () => {
     await openHistory();
 
-    const rows = container.querySelectorAll(".an-chat-history-row");
+    const rows = document.body.querySelectorAll(".an-chat-history-row");
     const activeRow = rows[1];
     const trigger = activeRow.querySelector<HTMLButtonElement>(
       ".an-chat-history-row__menu-trigger",
@@ -8706,7 +8891,7 @@ describe("MultiTabAssistantChat history popover", () => {
   it("does not render a delete row action (no confirm UX wired yet)", async () => {
     await openHistory();
 
-    const trigger = container.querySelector<HTMLButtonElement>(
+    const trigger = document.body.querySelector<HTMLButtonElement>(
       ".an-chat-history-row__menu-trigger",
     );
     await openRowMenu(trigger!);

@@ -1,25 +1,35 @@
 // @vitest-environment happy-dom
 
+import { Toolbar } from "@agent-native/toolkit/ui/base-ui/toolbar";
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import type { InteractPreviewTheme } from "@shared/preview-color-scheme";
 import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { TooltipProvider } from "@/components/ui/tooltip";
-
-import {
-  renderInteractFloatingBar,
-  renderInteractTopBarSlots,
-} from "./responsive-interact-toolbar";
+import { renderInteractBrowserControls } from "./responsive-interact-toolbar";
 
 vi.mock("@agent-native/core/client/i18n", () => ({
-  useT: () => (key: string) => key,
+  useT: () => (key: string, options?: Record<string, unknown>) =>
+    options ? `${key}|${Object.values(options).join("|")}` : key,
 }));
 
 const unmounts: Array<() => Promise<void>> = [];
 
+beforeEach(() => {
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
+});
+
 afterEach(async () => {
   while (unmounts.length) await unmounts.pop()!();
+  vi.unstubAllGlobals();
 });
 
 async function mount(node: ReactNode) {
@@ -27,7 +37,11 @@ async function mount(node: ReactNode) {
   document.body.appendChild(host);
   const root = createRoot(host);
   await act(async () => {
-    root.render(<TooltipProvider>{node}</TooltipProvider>);
+    root.render(
+      <TooltipProvider>
+        <Toolbar>{node}</Toolbar>
+      </TooltipProvider>,
+    );
   });
   unmounts.push(() =>
     act(async () => root.unmount()).then(() => host.remove()),
@@ -38,6 +52,7 @@ async function mount(node: ReactNode) {
 function makeArgs() {
   const editorModes = {
     interactZoom: 67,
+    interactPreviewSize: { width: 1104, height: 848 },
     interactScreens: [
       { screenId: "home", title: "Home" },
       { screenId: "docs", title: "Docs" },
@@ -49,10 +64,10 @@ function makeArgs() {
     handleInteractScreenForward: vi.fn(),
     handleScreenReload: vi.fn(),
     handleInteractThemeChange: vi.fn(),
-    handleExitResponsiveInteract: vi.fn(),
     interactPreviewTheme: {
       scheme: "light",
       displayMode: "light",
+      shownScheme: "light",
       pickerVisible: true,
       darkAvailable: true,
     } as InteractPreviewTheme,
@@ -60,7 +75,11 @@ function makeArgs() {
   const editorActiveScreenAndGeometry = {
     interactDeviceName: 'MacBook Air 13"',
     interactDeviceSize: { width: 1440, height: 900 },
+    interactFormat: "responsive",
+    setInteractFormat: vi.fn(),
     handleInteractDeviceChange: vi.fn(),
+    handleInteractRotate: vi.fn(),
+    handleInteractFixedSizeChange: vi.fn(),
   };
   return {
     editorModes,
@@ -71,131 +90,95 @@ function makeArgs() {
 
 type Args = ReturnType<typeof makeArgs>;
 const asArgs = (args: Args) =>
-  args as unknown as Parameters<typeof renderInteractTopBarSlots>[0];
+  args as unknown as Parameters<typeof renderInteractBrowserControls>[0];
 
-describe("renderInteractTopBarSlots", () => {
-  it("fills the leading, centre and zoom slots from the editor's state", async () => {
-    const args = makeArgs();
-    const slots = renderInteractTopBarSlots(asArgs(args));
-    const host = await mount(
-      <>
-        <div data-slot="leading">{slots.leading}</div>
-        <div data-slot="center">{slots.center}</div>
-        <div data-slot="zoom">{slots.zoomControl}</div>
-      </>,
+async function click(element: Element | null) {
+  await act(async () => {
+    element?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  });
+}
+
+// oracle-change(templates/design/app/components/design/editor/InteractControls.mode-exit.test.tsx): the floating bar and its Exit are gone, the mode switch in the bottom toolbar leaves Interact
+// oracle-change: the floating top bar is gone; its controls sit at the start of the bottom toolbar and the theme moved into the device panel, so the Exit test is deleted (the mode switch leaves Interact)
+describe("renderInteractBrowserControls", () => {
+  it("runs back, forward, reload, the page dropdown, then the device, with no Exit", async () => {
+    const host = await mount(renderInteractBrowserControls(asArgs(makeArgs())));
+    const order = Array.from(
+      host.querySelectorAll<HTMLElement>(
+        "button[aria-label], [data-design-interact-route]",
+      ),
+    ).map((element) =>
+      element.hasAttribute("data-design-interact-route")
+        ? "page"
+        : element.getAttribute("aria-label"),
     );
-    const within = (slot: string) =>
-      host.querySelector<HTMLElement>(`[data-slot=${slot}]`)!;
-
-    expect(
-      within("leading").querySelector("[data-design-interact-device]")
-        ?.textContent,
-    ).toContain('MacBook Air 13"');
-    expect(
-      within("leading").querySelector("[data-design-interact-theme]"),
-    ).not.toBeNull();
-    expect(
-      within("center").querySelector("[data-design-interact-route]")
-        ?.textContent,
-    ).toBe("Home");
-    expect(within("zoom").textContent).toBe("67%");
+    expect(order).toEqual([
+      "designEditor.responsiveInteract.back",
+      "designEditor.responsiveInteract.forward",
+      "designEditor.responsiveInteract.reload",
+      "page",
+      "designEditor.responsiveInteract.deviceScreen",
+    ]);
+    expect(host.innerHTML).not.toContain("responsiveInteract.exit");
   });
 
-  it("leaves the theme picker out, not disabled, when the screen cannot take a theme", async () => {
+  it("puts the theme in the device panel, and leaves it out when the screen cannot take a theme", async () => {
     const args = makeArgs();
+    let host = await mount(renderInteractBrowserControls(asArgs(args)));
+    await click(host.querySelector("[data-design-interact-device]"));
+    expect(
+      document.querySelector(
+        "[data-design-interact-device-panel] [data-design-interact-theme]",
+      ),
+    ).not.toBeNull();
+    for (const unmount of unmounts.splice(0).reverse()) await unmount();
+
     args.editorModes.interactPreviewTheme = {
       scheme: null,
       displayMode: "light",
+      shownScheme: "light",
       pickerVisible: false,
       darkAvailable: false,
     };
-    const slots = renderInteractTopBarSlots(asArgs(args));
-    const host = await mount(
-      <>
-        <div data-slot="leading">{slots.leading}</div>
-        <div data-slot="center">{slots.center}</div>
-        <div data-slot="zoom">{slots.zoomControl}</div>
-      </>,
-    );
-    expect(host.querySelector("[data-design-interact-theme]")).toBeNull();
+    host = await mount(renderInteractBrowserControls(asArgs(args)));
+    await click(host.querySelector("[data-design-interact-device]"));
     expect(
-      host.querySelector("[data-design-interact-theme-unavailable]"),
-    ).toBeNull();
-    // Everything else on the bar stays where it was.
-    expect(host.querySelector("[data-design-interact-device]")).not.toBeNull();
-    expect(host.querySelector("[data-design-interact-route]")).not.toBeNull();
-    expect(host.querySelector("[data-design-interact-zoom]")).not.toBeNull();
-  });
-
-  it("has no Exit: the mode switch beside it is the way out", async () => {
-    const slots = renderInteractTopBarSlots(asArgs(makeArgs()));
-    const host = await mount(
-      <>
-        {slots.leading}
-        {slots.center}
-        {slots.zoomControl}
-      </>,
-    );
-    expect(
-      host.querySelector(
-        "button[aria-label='designEditor.responsiveInteract.exit']",
-      ),
-    ).toBeNull();
+      document.querySelector("[data-design-interact-device-panel]"),
+    ).not.toBeNull();
+    expect(document.querySelector("[data-design-interact-theme]")).toBeNull();
   });
 
   it("wires back, forward and reload to the editor's handlers", async () => {
     const args = makeArgs();
-    const slots = renderInteractTopBarSlots(asArgs(args));
-    const host = await mount(<>{slots.center}</>);
-    const press = async (label: string) => {
-      await act(async () => {
-        host
-          .querySelector(
-            `button[aria-label='designEditor.responsiveInteract.${label}']`,
-          )
-          ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-      });
-    };
+    const host = await mount(renderInteractBrowserControls(asArgs(args)));
+    const press = (label: string) =>
+      click(
+        host.querySelector(
+          `button[aria-label='designEditor.responsiveInteract.${label}']`,
+        ),
+      );
     await press("back");
     await press("forward");
     await press("reload");
     expect(args.editorModes.handleInteractScreenBack).toHaveBeenCalledTimes(1);
-    // Forward is disabled while there is no forward entry.
     expect(args.editorModes.handleInteractScreenForward).not.toHaveBeenCalled();
     expect(args.editorModes.handleScreenReload).toHaveBeenCalledTimes(1);
   });
-});
 
-describe("renderInteractFloatingBar", () => {
-  it("leaves the theme picker out when the screen cannot take a theme", async () => {
+  it("reads the pane's rendered size on the device button, not the device's, and wires the device kinds", async () => {
     const args = makeArgs();
-    args.editorModes.interactPreviewTheme = {
-      scheme: null,
-      displayMode: "light",
-      pickerVisible: false,
-      darkAvailable: false,
-    };
-    const host = await mount(renderInteractFloatingBar(asArgs(args)));
-    expect(host.querySelector("[data-design-interact-theme]")).toBeNull();
-    expect(host.querySelector("[data-design-interact-device]")).not.toBeNull();
-    expect(host.querySelector("[data-design-interact-route]")).not.toBeNull();
-  });
-
-  it("carries the same controls plus an Exit wired to leaving Interact", async () => {
-    const args = makeArgs();
-    const host = await mount(renderInteractFloatingBar(asArgs(args)));
-    expect(host.querySelector("[data-design-interact-device]")).not.toBeNull();
-    expect(host.querySelector("[data-design-interact-theme]")).not.toBeNull();
-    expect(host.querySelector("[data-design-interact-route]")).not.toBeNull();
-    await act(async () => {
-      host
-        .querySelector(
-          "button[aria-label='designEditor.responsiveInteract.exit']",
-        )
-        ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-    });
-    expect(args.editorModes.handleExitResponsiveInteract).toHaveBeenCalledTimes(
-      1,
+    const host = await mount(renderInteractBrowserControls(asArgs(args)));
+    const device = host.querySelector("[data-design-interact-device]");
+    expect(device?.textContent).toContain(
+      "designEditor.responsiveInteract.deviceSize|1104|848",
     );
+    await click(device);
+    const desktop = document.querySelector(
+      "[data-design-interact-device-kind] [aria-label='designEditor.responsiveInteract.deviceDesktop']",
+    );
+    await click(desktop);
+    expect(
+      args.editorActiveScreenAndGeometry.handleInteractDeviceChange,
+    ).toHaveBeenCalledExactlyOnceWith('MacBook Air 13"');
   });
 });

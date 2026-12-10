@@ -367,6 +367,53 @@ describe("call-agent action", () => {
     });
   });
 
+  it("says a refused shared integration account can't reach it, without reconnect advice", async () => {
+    integrationRequestContextMock.mockReturnValue({
+      ...slackIntegrationContext,
+      principalType: "service",
+    });
+    callAgentMock.mockRejectedValueOnce(
+      new RemoteAgentCredentialRejectedError({ status: 403 }),
+    );
+    const { run } = await import("./call-agent.js");
+
+    const failure = await run({
+      agent: "slides",
+      message: "summarize this page",
+    }).catch((error: unknown) => error);
+
+    expect(failure).toMatchObject({
+      errorCode: "a2a_auth_rejected",
+      message: expect.stringContaining("HTTP 403"),
+    });
+    const message = failure instanceof Error ? failure.message : "";
+    expect(message).toContain("shared integration account");
+    expect(message).toContain("can't reach this in Slides from here");
+    expect(message).toContain("Don't ask them to reconnect anything.");
+    expect(message).not.toContain("A2A authentication configuration");
+  });
+
+  it("keeps the peer auth diagnosis when the caller acts as the person", async () => {
+    integrationRequestContextMock.mockReturnValue({
+      ...slackIntegrationContext,
+      principalType: "user",
+    });
+    callAgentMock.mockRejectedValueOnce(
+      new RemoteAgentCredentialRejectedError({ status: 403 }),
+    );
+    const { run } = await import("./call-agent.js");
+
+    const failure = await run({
+      agent: "slides",
+      message: "summarize this page",
+    }).catch((error: unknown) => error);
+
+    expect(failure).toMatchObject({ errorCode: "a2a_auth_rejected" });
+    const message = failure instanceof Error ? failure.message : "";
+    expect(message).toContain("A2A authentication configuration");
+    expect(message).not.toContain("shared integration account");
+  });
+
   it("explains a missing workspace domain when it causes peer auth rejection", async () => {
     getOrgDomainMock.mockResolvedValueOnce(null);
     callAgentMock.mockRejectedValueOnce(
@@ -1184,6 +1231,59 @@ describe("call-agent action", () => {
           );
         }
         expect(retry.errorCode).toBe("a2a_target_blocked_this_turn");
+      },
+    );
+  });
+
+  describe("peer connect link", () => {
+    const peerContext = (): ActionRunContext => ({
+      send: vi.fn(),
+      blockedA2ATargets: new Map(),
+    });
+
+    it.each([
+      [
+        "https://slides.agent-native.test/_agent-native/a2a",
+        "https://slides.agent-native.test",
+      ],
+      ["http://localhost:8081/base/a2a", "http://localhost:8081"],
+    ])(
+      "points a typed missing_credentials failure at the peer origin (%s)",
+      async (url, origin) => {
+        findAgentMock.mockResolvedValueOnce({ name: "Slides", url });
+        callAgentMock.mockRejectedValueOnce(
+          terminalTaskError("failed", "child failed", "missing_credentials"),
+        );
+        const { run } = await import("./call-agent.js");
+
+        const outcome = await run(
+          { agent: "analytics", message: "first" },
+          peerContext(),
+        ).catch((error) => error);
+
+        expect(outcome.message).toContain(
+          `Open ${origin}/settings/model#llm (Settings > Agent > AI providers)`,
+        );
+        expect(outcome.message).toContain("in the Slides app");
+      },
+    );
+
+    it.each(["ftp://slides.agent-native.test/a2a", "not a url"])(
+      "names no link when the peer url is %s",
+      async (url) => {
+        findAgentMock.mockResolvedValueOnce({ name: "Slides", url });
+        callAgentMock.mockRejectedValueOnce(
+          terminalTaskError("failed", "child failed", "missing_credentials"),
+        );
+        const { run } = await import("./call-agent.js");
+
+        const outcome = await run(
+          { agent: "analytics", message: "first" },
+          peerContext(),
+        ).catch((error) => error);
+
+        expect(outcome.message).toContain("Open the Slides app and use");
+        expect(outcome.message).not.toMatch(/Settings\s*[>\u2192]/i);
       },
     );
   });

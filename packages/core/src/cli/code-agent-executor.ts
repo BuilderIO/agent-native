@@ -80,6 +80,7 @@ import {
   claudeMcpConfig,
   codeAgentMcpConfigurationErrors,
   codexMcpConfigArgs,
+  httpOnlyCodeAgentMcpConfig,
   mergeCodeAgentMcpConfig,
   restrictCodeAgentMcpConfig,
 } from "./code-agent-mcp-config.js";
@@ -2204,8 +2205,27 @@ async function startCodeAgentMcpManager(
 ): Promise<McpClientManager | null> {
   const runId = run.id;
   const principal = resolveCodeAgentMcpPrincipal(run);
-  if (!principal) return null;
-  const config = await buildMergedConfig(principal).catch((err) => {
+  const config = principal
+    ? await buildMergedConfig(principal).catch((err) => {
+        const message = err instanceof Error ? err.message : String(err);
+        appendCodeAgentTranscriptEvent({
+          runId,
+          kind: "status",
+          message: `MCP tools unavailable: ${message}`,
+          metadata: { type: "mcp-config-error" },
+        });
+        return null;
+      })
+    : null;
+  let effectiveConfig: McpConfig | null;
+  try {
+    const hostConfig = restrictCodeAgentMcpConfig(
+      mergeCodeAgentMcpConfig(config),
+    );
+    effectiveConfig = principal
+      ? hostConfig
+      : httpOnlyCodeAgentMcpConfig(hostConfig);
+  } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     appendCodeAgentTranscriptEvent({
       runId,
@@ -2214,10 +2234,7 @@ async function startCodeAgentMcpManager(
       metadata: { type: "mcp-config-error" },
     });
     return null;
-  });
-  const effectiveConfig = restrictCodeAgentMcpConfig(
-    mergeCodeAgentMcpConfig(config),
-  );
+  }
   if (
     !effectiveConfig ||
     Object.keys(effectiveConfig.servers ?? {}).length === 0

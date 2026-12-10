@@ -20,7 +20,7 @@ async function applyMigrations(
 
 describe("observability release migrations", () => {
   it("backfills legacy feedback within its matching org without replacing assigned orgs", async () => {
-    const db = await createTestPglite();
+    const db = await createTestPglite({ reuseEmptyBootstrap: true });
     await applyMigrations(db, CHAT_THREAD_SCHEMA_MIGRATIONS);
     await db.exec(`
       CREATE TABLE agent_trace_summaries (
@@ -157,7 +157,7 @@ describe("observability release migrations", () => {
   });
 
   it("adopts the trace org for owner-matched threads that never recorded one", async () => {
-    const db = await createTestPglite();
+    const db = await createTestPglite({ reuseEmptyBootstrap: true });
     await applyMigrations(db, CHAT_THREAD_SCHEMA_MIGRATIONS);
     await db.exec(`
       CREATE TABLE agent_trace_summaries (

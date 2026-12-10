@@ -25,6 +25,7 @@ import {
   noteCreateStep,
   type CreateProjectKind,
 } from "./activation-telemetry.js";
+import { wireChatStarterContract } from "./app-quality-scaffold.js";
 import type { CreateStartKind } from "./create-tui.js";
 import { releasedFrameworkPackageVersion } from "./framework-package-versions.js";
 import {
@@ -90,6 +91,7 @@ const MINIMUM_RELEASE_AGE_EXCLUDES = [
   '"@modelcontextprotocol/core"',
   '"@modelcontextprotocol/node"',
   '"@modelcontextprotocol/server"',
+  '"@agent-native/actions"',
   '"@agent-native/agentkit"',
   '"@agent-native/toolkit"',
   '"@agent-native/recap-cli"',
@@ -745,6 +747,7 @@ async function createWorkspaceInteractive(
       });
       _addConfiguredFeatureDependencies(appDir, targetDir);
       ensureGuardedScaffold(appDir);
+      ensureAppQualityScaffold(appDir, appName, templateName);
       fixWebManifestName(
         appDir,
         appName,
@@ -779,24 +782,27 @@ async function createWorkspaceInteractive(
   noteCreateStep("finish");
   finalizeScaffold(targetDir, opts?.inPlace);
 
-  const installSteps = hasPnpm()
-    ? [
-        `  pnpm install`,
-        `  pnpm dev          # starts Dispatch on http://localhost:8092`,
-      ]
-    : [
-        `  # pnpm is required but wasn't found on your PATH. Install it first:`,
-        `  npm install -g pnpm`,
-        ``,
-        `  pnpm install`,
-        `  pnpm dev          # starts Dispatch on http://localhost:8092`,
-      ];
+  const npmNote = npmInvocationNote();
+  const installSteps =
+    npmNote.length > 0 || hasPnpm()
+      ? [
+          `  pnpm install`,
+          `  pnpm dev          # starts Dispatch on http://localhost:8092`,
+        ]
+      : [
+          `  # pnpm is required but wasn't found on your PATH. Install it first:`,
+          `  npm install -g pnpm`,
+          ``,
+          `  pnpm install`,
+          `  pnpm dev          # starts Dispatch on http://localhost:8092`,
+        ];
 
   clack.outro(
     [
       `Workspace ready · ${templates.length} app${templates.length === 1 ? "" : "s"}`,
       `Path: ${opts?.inPlace ? process.cwd() : path.resolve(targetDir)}`,
       `Apps: ${scaffoldedApps.map(titleCase).join(", ")}`,
+      ...npmNote,
       "Next:",
       `  cd ${opts?.inPlace ? "." : name}`,
       ...installSteps,
@@ -817,6 +823,12 @@ function workspaceAppNameForTemplateSelection(templateName: string): string {
   if (!appName) appName = "app";
   if (!/^[a-z]/.test(appName)) appName = `app-${appName}`;
   return appName;
+}
+
+function npmInvocationNote(): string[] {
+  return process.env.npm_config_user_agent?.startsWith("npm/")
+    ? ["This project uses pnpm: run `corepack enable`, then `pnpm install`."]
+    : [];
 }
 
 function hasPnpm(): boolean {
@@ -1014,6 +1026,7 @@ async function addSelectedAppsToWorkspace(
       `Added ${templates.length} app${templates.length === 1 ? "" : "s"} to ${path.resolve(workspace.workspaceRoot)}:`,
       ...templates.map((template) => `  · ${template}`),
       "",
+      ...npmInvocationNote(),
       "Next steps:",
       "  pnpm install",
       "  pnpm dev",
@@ -1101,6 +1114,7 @@ async function scaffoldOneAppIntoWorkspace(
     _addConfiguredFeatureDependencies(appDir, workspace.workspaceRoot);
     ensureScaffoldEmailBrandingConfig(appDir, appName, templateName);
     ensureGuardedScaffold(appDir);
+    ensureAppQualityScaffold(appDir, appName, templateName);
     fixWebManifestName(
       appDir,
       appName,
@@ -1136,6 +1150,7 @@ async function scaffoldOneAppIntoWorkspace(
       [
         `Added apps/${appName} to ${path.resolve(workspace.workspaceRoot)}.`,
         ``,
+        ...npmInvocationNote(),
         `  pnpm install`,
         `  pnpm dev`,
         ``,
@@ -1242,6 +1257,7 @@ async function createStandaloneApp(
         "Headless app ready",
         `Path: ${projectPath}`,
         "Included: Headless",
+        ...npmInvocationNote(),
         "Next:",
         "",
         `  cd ${changeDirectory}`,
@@ -1256,6 +1272,7 @@ async function createStandaloneApp(
         "Standalone app ready",
         `Path: ${projectPath}`,
         `Included: ${includedApp}`,
+        ...npmInvocationNote(),
         "Next:",
         "",
         `  cd ${changeDirectory}`,
@@ -1560,7 +1577,7 @@ function isLocalWorkspaceTemplate(
   if (!fs.existsSync(registry)) return false;
   const data = JSON.parse(fs.readFileSync(registry, "utf8"));
   if (
-    !Array.isArray(data.templates) ||
+    !Array.isArray(data?.templates) ||
     !data.templates.every((entry: unknown) => typeof entry === "string")
   ) {
     throw new Error(`Invalid local template registry: ${registry}`);
@@ -1807,8 +1824,14 @@ function findLocalPackage(name: string): string | undefined {
 }
 
 function runNpm(args: string[], options: ExecFileSyncOptions): void {
-  const [command, commandArgs, shell] = shimSpawnTarget("npm", args);
-  execFileSync(command, commandArgs, { ...options, shell });
+  const [command, commandArgs, shell, shimEnv] = shimSpawnTarget("npm", args);
+  execFileSync(command, commandArgs, {
+    ...options,
+    shell,
+    ...(shimEnv
+      ? { env: { ...(options.env ?? process.env), ...shimEnv } }
+      : {}),
+  });
 }
 
 function localPackageTarball(packageDir: string): string {
@@ -2131,6 +2154,53 @@ const GUARDED_VERIFICATION_MARKER = "Guarded verification";
 const GUARDED_VERIFICATION_GUIDANCE =
   "- Guarded verification: run `pnpm agent-native:doctor`; fix findings before done.\n";
 
+function ensureAppQualityScaffold(
+  appDir: string,
+  appName: string,
+  templateName: string | undefined,
+): void {
+  if (!fs.existsSync(path.join(appDir, "app"))) return;
+
+  const designPath = path.join(appDir, "DESIGN.md");
+  if (!fs.existsSync(designPath)) {
+    fs.writeFileSync(
+      designPath,
+      [
+        `# ${appTitleForScaffold(appName)} design contract`,
+        "",
+        "Start with the scaffold's semantic tokens, typography, and spacing.",
+        "Record the selected patterns, interaction and route map, shortcuts,",
+        "and populated, empty, pending, narrow, error, and offline states.",
+        "",
+        "## UX decisions",
+        "",
+        "Compare two or three concrete options. Record the chosen direction,",
+        "rejected alternatives, and how the riskiest assumption will be checked.",
+        "",
+      ].join("\n"),
+    );
+  }
+
+  const agentsPath = path.join(appDir, "AGENTS.md");
+  if (isChatOnRampTemplate(templateName)) {
+    const instructions = fs.readFileSync(agentsPath, "utf8");
+    fs.writeFileSync(
+      agentsPath,
+      instructions.replace(
+        /^Use `adding-a-feature` for functional .*Skip production build and extra test suites\.$/m,
+        "Use `adding-a-feature` for functional changes and `frontend-design` for user-facing screens. Run typecheck and doctor before the app quality walkthrough.",
+      ),
+    );
+    wireChatStarterContract(appDir, appName, appTitleForScaffold(appName));
+  }
+  fs.appendFileSync(
+    agentsPath,
+    "\n## App quality\n\nApply the five stages in `app-quality-bar` before presenting changed workflows as ready. " +
+      "Keep the design decisions in `DESIGN.md` and routing and actions in `app.manifest.ts`. " +
+      "Use the 12-row blind visual review and 60-second Playwright walkthrough against the running app.\n",
+  );
+}
+
 function ensureGuardedScaffold(appDir: string): void {
   const packagePath = path.join(appDir, "package.json");
   if (!fs.existsSync(packagePath)) return;
@@ -2240,6 +2310,7 @@ function postProcessStandalone(
   });
   ensureScaffoldEmailBrandingConfig(targetDir, name, templateName);
   ensureGuardedScaffold(targetDir);
+  ensureAppQualityScaffold(targetDir, name, templateName);
   fixWebManifestName(targetDir, name, templateName, resolution?.sourceIdentity);
   rewriteNetlifyToml(targetDir, name, "standalone");
 
@@ -2327,6 +2398,7 @@ function postProcessStandalone(
       '"@assistant-ui/store"': '">=0.2.9 <0.2.14"',
       '"@assistant-ui/tap"': '"^0.5.14"',
       nf3: '"0.3.17"',
+      '"@react-router/fs-routes>minimatch"': '"10.2.6"',
     };
   }
   const localFrameworkOverrides = getLocalFrameworkPackageOverrides();
@@ -3912,6 +3984,20 @@ function getLocalFrameworkPackageOverrides(): Record<string, string> {
   if (localAgentKit) {
     overrides['"@agent-native/agentkit"'] = JSON.stringify(
       localPackageTarball(localAgentKit),
+    );
+  }
+
+  const localActions = findLocalPackage("actions");
+  if (localActions) {
+    overrides['"@agent-native/actions"'] = JSON.stringify(
+      localPackageTarball(localActions),
+    );
+  }
+
+  const localDesignSystem = findLocalPackage("design-system");
+  if (localDesignSystem) {
+    overrides['"@agent-native/design-system"'] = JSON.stringify(
+      localPackageTarball(localDesignSystem),
     );
   }
 

@@ -250,6 +250,9 @@ export interface AgentKitLabels {
     other: string;
   };
   working: string;
+  resolveToolStepLabel?:
+    | ((tool: AgentToolCall) => string | undefined)
+    | undefined;
   workingFor: string;
   worked: string;
   workedFor: string;
@@ -300,6 +303,26 @@ export interface AgentKitLabels {
   workStepEditing: string;
   workStepRunningCommands: string;
   workStepRunningActions: string;
+  workStepSourcesUsed: string;
+  workStepSourcesSeparator: string;
+  workStepSourcesDocumentsOne: string;
+  workStepSourcesDocumentsOther: string;
+  workStepSourcesWebOne: string;
+  workStepSourcesWebOther: string;
+  workStepSourcesFilesOne: string;
+  workStepSourcesFilesOther: string;
+  workStepSourcesSearchesOne: string;
+  workStepSourcesSearchesOther: string;
+  workStepSourceRead: string;
+  workStepSourceOpened: string;
+  workStepSourceSearched: string;
+  workStepSourceFailedRead: string;
+  workStepSourceFailedOpen: string;
+  workStepSourceFailedSearch: string;
+  workStepSourceFailedPage: string;
+  workStepSourceFailedFile: string;
+  workStepSourceFailedWeb: string;
+  workStepSourceFailedSearchAny: string;
   durationHourShort: string;
   durationMinuteShort: string;
   durationSecondShort: string;
@@ -312,6 +335,7 @@ export interface AgentKitLabels {
   questionOwnResponse: string;
   questionAnswer: string;
   questionSkip: string;
+  questionBack?: string;
   questionNext: string;
   questionSend: string;
   questionRecommended: string;
@@ -446,6 +470,11 @@ export interface AgentKitLabels {
   codeBlockLanguage: string;
   table: string;
   runStopped: string;
+  runPeerBlocked: string;
+  runPeerBlockedHint: string;
+  runFailureDetails: string;
+  callPeerTool: string;
+  toolNotRun: string;
   responseReady: string;
   responseFailed: string;
   waitingForApproval: string;
@@ -539,6 +568,26 @@ export const defaultAgentKitLabels: ResolvedAgentKitLabels = {
   workStepEditing: "Editing files",
   workStepRunningCommands: "Running commands",
   workStepRunningActions: "Running actions",
+  workStepSourcesUsed: "Used {{sources}}",
+  workStepSourcesSeparator: ", ",
+  workStepSourcesDocumentsOne: "1 page",
+  workStepSourcesDocumentsOther: "{{count}} pages",
+  workStepSourcesWebOne: "1 web page",
+  workStepSourcesWebOther: "{{count}} web pages",
+  workStepSourcesFilesOne: "1 file",
+  workStepSourcesFilesOther: "{{count}} files",
+  workStepSourcesSearchesOne: "1 search",
+  workStepSourcesSearchesOther: "{{count}} searches",
+  workStepSourceRead: "Read",
+  workStepSourceOpened: "Opened",
+  workStepSourceSearched: "Searched",
+  workStepSourceFailedRead: "Couldn't read {{name}}",
+  workStepSourceFailedOpen: "Couldn't open {{name}}",
+  workStepSourceFailedSearch: "Couldn't search for {{name}}",
+  workStepSourceFailedPage: "Couldn't read a page",
+  workStepSourceFailedFile: "Couldn't read a file",
+  workStepSourceFailedWeb: "Couldn't open a web page",
+  workStepSourceFailedSearchAny: "Couldn't search",
   durationHourShort: "h",
   durationMinuteShort: "m",
   durationSecondShort: "s",
@@ -551,6 +600,7 @@ export const defaultAgentKitLabels: ResolvedAgentKitLabels = {
   questionOwnResponse: "Or write your own response",
   questionAnswer: "Write your answer",
   questionSkip: "Skip",
+  questionBack: "Back",
   questionNext: "Next",
   questionSend: "Send",
   questionRecommended: "Recommended",
@@ -680,6 +730,12 @@ export const defaultAgentKitLabels: ResolvedAgentKitLabels = {
   codeBlockLanguage: "{{language}} code",
   table: "Table",
   runStopped: "Stopped",
+  runPeerBlocked: "Peer connection blocked",
+  runPeerBlockedHint:
+    "Network policy blocked the peer agent’s configured address. A workspace administrator can review the connection.",
+  runFailureDetails: "Details",
+  callPeerTool: "Call {{agent}}",
+  toolNotRun: "Not run",
   responseReady: "Response ready",
   responseFailed: "Response failed",
   waitingForApproval: "Waiting for approval",
@@ -813,6 +869,7 @@ export interface AgentKitThreadLoadState {
 }
 
 export interface ResolvedAgentKitLabels extends AgentKitLabels {
+  questionBack: string;
   toolInput: string;
   toolResult: string;
   queueSendNow: string;
@@ -995,6 +1052,7 @@ export function AgentKitProvider({
     () => ({
       ...defaultAgentKitLabels,
       ...labels,
+      questionBack: labels?.questionBack ?? defaultAgentKitLabels.questionBack,
       toolInput: labels?.toolInput ?? defaultAgentKitLabels.toolInput,
       toolResult: labels?.toolResult ?? defaultAgentKitLabels.toolResult,
       queueSteer:

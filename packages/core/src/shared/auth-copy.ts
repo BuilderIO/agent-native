@@ -33,6 +33,7 @@ export interface NativeAuthCopy {
   dividerOr: string;
   welcomeTitle: string;
   welcomeToApp: string;
+  sharedAccountHeadline: string;
   welcomeSubtitle: string;
   emailLinkContinueTitle: string;
   emailLinkContinueMessage: string;
@@ -40,6 +41,7 @@ export interface NativeAuthCopy {
   email: string;
   emailPlaceholder: string;
   builderSignupDisclosure: string;
+  builderSignupNewAccountDisclosure: string;
   legalPrefix: string;
   legalTerms: string;
   legalConnector: string;
@@ -97,6 +99,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     dividerOr: "or",
     welcomeTitle: "Welcome",
     welcomeToApp: "Welcome to {appName}",
+    sharedAccountHeadline: "One account for your Agent-Native apps.",
     welcomeSubtitle: "Sign in or create your account",
     emailLinkContinueTitle: "Confirm this email link",
     emailLinkContinueMessage:
@@ -106,6 +109,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     emailPlaceholder: "you@example.com",
     builderSignupDisclosure:
       "You also create a Builder.io account and agree to Builder’s",
+    builderSignupNewAccountDisclosure:
+      "If you’re new, you also create a Builder.io account and agree to Builder’s",
     legalPrefix: "By signing up, you accept our",
     legalTerms: "Terms",
     legalConnector: "and",
@@ -145,6 +150,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     dividerOr: "或",
     welcomeTitle: "欢迎",
     welcomeToApp: "欢迎使用 {appName}",
+    sharedAccountHeadline: "一个账号即可使用你的所有 Agent-Native 应用。",
     welcomeSubtitle: "继续以登录或创建账户",
     emailLinkContinueTitle: "确认此电子邮件链接",
     emailLinkContinueMessage:
@@ -153,6 +159,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     email: "电子邮箱",
     emailPlaceholder: "you@example.com",
     builderSignupDisclosure: "你还将创建 Builder.io 帐户，并同意 Builder 的",
+    builderSignupNewAccountDisclosure:
+      "如果你是新用户，你还将创建 Builder.io 帐户，并同意 Builder 的",
     legalPrefix: "注册即表示你接受我们的",
     legalTerms: "条款",
     legalConnector: "和",
@@ -190,6 +198,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     dividerOr: "或",
     welcomeTitle: "歡迎",
     welcomeToApp: "歡迎使用 {appName}",
+    sharedAccountHeadline: "一個帳號即可使用你的所有 Agent-Native 應用程式。",
     welcomeSubtitle: "繼續以登入或建立帳戶",
     emailLinkContinueTitle: "確認此電子郵件連結",
     emailLinkContinueMessage:
@@ -198,6 +207,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     email: "電子郵件",
     emailPlaceholder: "you@example.com",
     builderSignupDisclosure: "你也將建立 Builder.io 帳戶，並同意 Builder 的",
+    builderSignupNewAccountDisclosure:
+      "如果你是新使用者，你也將建立 Builder.io 帳戶，並同意 Builder 的",
     legalPrefix: "註冊即表示你接受我們的",
     legalTerms: "條款",
     legalConnector: "和",
@@ -235,6 +246,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     dividerOr: "o",
     welcomeTitle: "Bienvenido",
     welcomeToApp: "Bienvenido a {appName}",
+    sharedAccountHeadline:
+      "Una sola cuenta para tus aplicaciones de Agent-Native.",
     welcomeSubtitle: "Continúa para iniciar sesión o crear tu cuenta",
     emailLinkContinueTitle: "Confirma este enlace de correo",
     emailLinkContinueMessage:
@@ -244,6 +257,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     emailPlaceholder: "you@example.com",
     builderSignupDisclosure:
       "También creas una cuenta de Builder.io y aceptas sus",
+    builderSignupNewAccountDisclosure:
+      "Si eres nuevo, también creas una cuenta de Builder.io y aceptas sus",
     legalPrefix: "Al registrarte, aceptas nuestros",
     legalTerms: "Términos",
     legalConnector: "y",
@@ -282,6 +297,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     dividerOr: "ou",
     welcomeTitle: "Bienvenue",
     welcomeToApp: "Bienvenue sur {appName}",
+    sharedAccountHeadline: "Un seul compte pour vos applications Agent-Native.",
     welcomeSubtitle: "Continuez pour vous connecter ou créer votre compte",
     emailLinkContinueTitle: "Confirmez ce lien d’e-mail",
     emailLinkContinueMessage:
@@ -291,6 +307,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     emailPlaceholder: "you@example.com",
     builderSignupDisclosure:
       "Vous créez aussi un compte Builder.io et acceptez ses",
+    builderSignupNewAccountDisclosure:
+      "Si vous êtes nouveau, vous créez aussi un compte Builder.io et acceptez ses",
     legalPrefix: "En vous inscrivant, vous acceptez nos",
     legalTerms: "Conditions",
     legalConnector: "et",
@@ -329,6 +347,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     dividerOr: "oder",
     welcomeTitle: "Willkommen",
     welcomeToApp: "Willkommen bei {appName}",
+    sharedAccountHeadline: "Ein Konto für deine Agent-Native-Apps.",
     welcomeSubtitle:
       "Fahre fort, um dich anzumelden oder ein Konto zu erstellen",
     emailLinkContinueTitle: "Bestätige diesen E-Mail-Link",
@@ -339,6 +358,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     emailPlaceholder: "you@example.com",
     builderSignupDisclosure:
       "Du erstellst auch ein Builder.io-Konto und akzeptierst Builders",
+    builderSignupNewAccountDisclosure:
+      "Wenn du neu bist, erstellst du auch ein Builder.io-Konto und akzeptierst Builders",
     legalPrefix: "Mit der Registrierung akzeptierst du unsere",
     legalTerms: "Bedingungen",
     legalConnector: "und",
@@ -378,6 +399,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     dividerOr: "または",
     welcomeTitle: "ようこそ",
     welcomeToApp: "{appName}へようこそ",
+    sharedAccountHeadline:
+      "1 つのアカウントで Agent-Native のアプリを利用できます。",
     welcomeSubtitle: "続けてサインインするか、アカウントを作成します",
     emailLinkContinueTitle: "このメールリンクを確認",
     emailLinkContinueMessage:
@@ -387,6 +410,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     emailPlaceholder: "you@example.com",
     builderSignupDisclosure:
       "Builder.io アカウントも作成し、Builder の以下に同意します:",
+    builderSignupNewAccountDisclosure:
+      "初めての場合は、Builder.io アカウントも作成し、Builder の以下に同意します:",
     legalPrefix: "登録すると、以下に同意したものとみなされます:",
     legalTerms: "利用規約",
     legalConnector: "および",
@@ -426,6 +451,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     dividerOr: "또는",
     welcomeTitle: "환영합니다",
     welcomeToApp: "{appName}에 오신 것을 환영합니다",
+    sharedAccountHeadline: "하나의 계정으로 Agent-Native 앱을 이용하세요.",
     welcomeSubtitle: "계속해서 로그인하거나 계정을 만드세요",
     emailLinkContinueTitle: "이 이메일 링크 확인",
     emailLinkContinueMessage:
@@ -435,6 +461,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     emailPlaceholder: "you@example.com",
     builderSignupDisclosure:
       "Builder.io 계정도 생성하고 Builder의 다음 사항에 동의합니다:",
+    builderSignupNewAccountDisclosure:
+      "처음 이용하는 경우 Builder.io 계정도 생성하고 Builder의 다음 사항에 동의합니다:",
     legalPrefix: "가입하면 다음에 동의하게 됩니다:",
     legalTerms: "약관",
     legalConnector: "및",
@@ -473,6 +501,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     dividerOr: "ou",
     welcomeTitle: "Bem-vindo",
     welcomeToApp: "Bem-vindo ao {appName}",
+    sharedAccountHeadline: "Uma só conta para seus aplicativos Agent-Native.",
     welcomeSubtitle: "Continue para entrar ou criar sua conta",
     emailLinkContinueTitle: "Confirme este link de e-mail",
     emailLinkContinueMessage:
@@ -482,6 +511,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     emailPlaceholder: "you@example.com",
     builderSignupDisclosure:
       "Você também cria uma conta Builder.io e aceita seus",
+    builderSignupNewAccountDisclosure:
+      "Se você for novo, também cria uma conta Builder.io e aceita seus",
     legalPrefix: "Ao se cadastrar, você aceita nossos",
     legalTerms: "Termos",
     legalConnector: "e",
@@ -520,6 +551,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     dividerOr: "या",
     welcomeTitle: "स्वागत है",
     welcomeToApp: "{appName} में आपका स्वागत है",
+    sharedAccountHeadline: "आपके Agent-Native ऐप्स के लिए एक ही खाता।",
     welcomeSubtitle: "साइन इन करने या अपना खाता बनाने के लिए जारी रखें",
     emailLinkContinueTitle: "इस ईमेल लिंक की पुष्टि करें",
     emailLinkContinueMessage:
@@ -529,6 +561,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     emailPlaceholder: "you@example.com",
     builderSignupDisclosure:
       "आप Builder.io खाता भी बनाते हैं और Builder की निम्न नीतियों से सहमत हैं:",
+    builderSignupNewAccountDisclosure:
+      "यदि आप नए हैं, तो आप Builder.io खाता भी बनाते हैं और Builder की निम्न नीतियों से सहमत हैं:",
     legalPrefix: "साइन अप करके, आप हमारी",
     legalTerms: "शर्तें",
     legalConnector: "और",
@@ -567,6 +601,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     dividerOr: "أو",
     welcomeTitle: "مرحبًا",
     welcomeToApp: "مرحبًا بك في {appName}",
+    sharedAccountHeadline: "حساب واحد لتطبيقات Agent-Native.",
     welcomeSubtitle: "تابع لتسجيل الدخول أو إنشاء حسابك",
     emailLinkContinueTitle: "أكّد رابط البريد الإلكتروني هذا",
     emailLinkContinueMessage:
@@ -575,6 +610,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     email: "البريد الإلكتروني",
     emailPlaceholder: "you@example.com",
     builderSignupDisclosure: "تنشئ أيضًا حساب Builder.io وتوافق على",
+    builderSignupNewAccountDisclosure:
+      "إذا كنت مستخدمًا جديدًا، فإنك تنشئ أيضًا حساب Builder.io وتوافق على",
     legalPrefix: "بالتسجيل، فإنك توافق على",
     legalTerms: "الشروط",
     legalConnector: "و",

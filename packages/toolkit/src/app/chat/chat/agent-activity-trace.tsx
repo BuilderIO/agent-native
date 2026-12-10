@@ -1,8 +1,8 @@
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import { cn } from "@agent-native/toolkit/utils";
 import {
   IconBrain,
   IconCheck,
-  IconChevronRight,
   IconCode,
   IconFileDiff,
   IconFileText,
@@ -11,8 +11,17 @@ import {
   IconTerminal2,
   IconTool,
 } from "@tabler/icons-react";
-import React, { useState } from "react";
+import React from "react";
 
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "../../agentkit/react/trace.js";
 import {
   AgentActivityObject,
   type AgentActivityObjectReference,
@@ -103,21 +112,19 @@ export function AgentActivityChip({
   onSelect,
 }: AgentActivityChipProps) {
   return (
-    <button
+    <IconButton
       type="button"
       aria-label={`Show ${item.label} details`}
       aria-pressed={selected}
       onClick={() => onSelect?.(item)}
-      className={cn(
-        "agent-activity-trace__icon flex size-6 items-center justify-center rounded-full border border-border bg-background text-muted-foreground",
-        index > 0 && "-ms-0.5",
-        item.status === "running" && "text-primary",
-        "transition-colors hover:border-foreground/30 hover:text-foreground focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-        selected && "border-primary text-primary",
-      )}
+      variant={selected ? "soft" : "outline"}
+      color={selected || item.status === "running" ? "accent" : "gray"}
+      size="sm"
+      radius="full"
+      className={cn("agent-activity-trace__icon", index > 0 && "-ms-0.5")}
     >
       <ActivityIcon item={item} />
-    </button>
+    </IconButton>
   );
 }
 
@@ -130,95 +137,65 @@ export function AgentActivityTrace({
   defaultOpen = false,
   children,
 }: AgentActivityTraceProps) {
-  const [open, setOpen] = useState(defaultOpen);
   const visibleSummary =
     running && activeSummary
       ? activeSummary
       : (summary ?? summarizeAgentActivityItems(items));
 
   return (
-    <div
+    <Trace
       className="agent-activity-trace my-1 w-full"
       data-agent-activity-variant={variant}
       data-agent-activity-running={running ? "true" : undefined}
     >
-      <button
-        type="button"
-        aria-label={visibleSummary}
-        aria-expanded={open}
-        onClick={() => setOpen((current) => !current)}
-        className="agent-kit-activity-row flex min-w-0 items-center gap-2 rounded-md py-1 text-left text-muted-foreground transition-colors hover:text-foreground focus-visible:bg-muted/50 focus-visible:text-foreground focus-visible:outline-none"
-      >
-        <IconTool className="agent-kit-activity-icon shrink-0" />
-        <span className="flex min-w-0 items-center gap-2">
-          <span
-            className={cn(
-              "min-w-0 truncate font-medium",
-              running && "agent-running-shimmer",
-            )}
-            role="status"
-            aria-live="polite"
-          >
-            {visibleSummary}
-          </span>
-          <IconChevronRight
-            className={cn(
-              "agent-kit-activity-icon shrink-0 transition-transform",
-              open && "rotate-90",
-            )}
-          />
-        </span>
-      </button>
-      {open ? (
-        <div className="agent-activity-trace__details pt-1">
-          {children ? (
-            <div>{children}</div>
-          ) : (
-            <div className="flex flex-col gap-0.5">
+      <TraceCollapsible defaultOpen={defaultOpen}>
+        <TraceCollapsibleTrigger aria-label={visibleSummary}>
+          <TraceLine status={running ? "running" : undefined}>
+            <TraceIcon>
+              <IconTool />
+            </TraceIcon>
+            <TraceTitle role="status">{visibleSummary}</TraceTitle>
+          </TraceLine>
+        </TraceCollapsibleTrigger>
+        <TraceCollapsibleContent className="agent-activity-trace__details">
+          {children ?? (
+            <div className="grid gap-1">
               {items.map((item) => (
                 <AgentActivityDisclosureItem key={item.id} item={item} />
               ))}
             </div>
           )}
-        </div>
-      ) : null}
-    </div>
+        </TraceCollapsibleContent>
+      </TraceCollapsible>
+    </Trace>
   );
 }
 
 function AgentActivityDisclosureItem({ item }: { item: AgentActivityItem }) {
-  const [open, setOpen] = useState(false);
   const canExpand = item.summary != null;
-  const labelContent = (
-    <>
-      <ActivityIcon item={item} />
-      <span
-        className={cn(
-          "min-w-0 truncate",
-          item.status === "running" && "agent-running-shimmer",
-        )}
-      >
-        {item.label}
-      </span>
-    </>
+  const label = (
+    <TraceLine
+      status={
+        item.status === "error"
+          ? "error"
+          : item.status === "running"
+            ? "running"
+            : undefined
+      }
+    >
+      <TraceIcon>
+        <ActivityIcon item={item} />
+      </TraceIcon>
+      <TraceTitle>{item.label}</TraceTitle>
+    </TraceLine>
   );
-
   return (
-    <div className="min-w-0">
-      <div className="agent-kit-activity-row flex w-full min-w-0 items-center gap-2 text-muted-foreground">
+    <TraceCollapsible className="min-w-0">
+      <div className="agentkit-disclosure-row agentkit-activity-row">
         {canExpand ? (
-          <button
-            type="button"
-            aria-expanded={open}
-            onClick={() => setOpen((current) => !current)}
-            className="flex min-w-0 flex-1 items-center gap-2 rounded-md text-left transition-colors hover:text-foreground focus-visible:bg-muted/50 focus-visible:text-foreground focus-visible:outline-none"
-          >
-            {labelContent}
-          </button>
+          <TraceCollapsibleTrigger>{label}</TraceCollapsibleTrigger>
         ) : (
-          <div className="flex min-w-0 flex-1 items-center gap-2 text-left">
-            {labelContent}
-          </div>
+          <span className="agentkit-disclosure-summary">{label}</span>
         )}
         {item.object ? (
           <AgentActivityObject
@@ -226,27 +203,21 @@ function AgentActivityDisclosureItem({ item }: { item: AgentActivityItem }) {
             className="agent-kit-activity-object-boundary shrink"
           />
         ) : item.detail ? (
-          <span className="agent-kit-activity-object-boundary ms-auto shrink truncate text-right text-muted-foreground/65">
+          <span className="agent-kit-activity-object-boundary ms-auto shrink truncate text-end text-fg-muted">
             {item.detail}
           </span>
         ) : null}
-        {canExpand ? (
-          <IconChevronRight
-            className={cn(
-              "agent-kit-activity-icon shrink-0 transition-transform",
-              open && "rotate-90",
-            )}
-          />
-        ) : null}
       </div>
-      {canExpand && open ? (
-        <div
-          data-agent-activity-item-details=""
-          className="agent-kit-density py-1 text-foreground"
-        >
-          {item.summary}
-        </div>
-      ) : null}
-    </div>
+      {canExpand && (
+        <TraceCollapsibleContent>
+          <div
+            data-agent-activity-item-details=""
+            className="agent-kit-density text-fg"
+          >
+            {item.summary}
+          </div>
+        </TraceCollapsibleContent>
+      )}
+    </TraceCollapsible>
   );
 }

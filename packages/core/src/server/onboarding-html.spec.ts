@@ -294,7 +294,7 @@ describe("getOnboardingHtml", () => {
     });
 
     expect(html).toContain(
-      ".auth-centered {\n    display: flex;\n    justify-content: center;",
+      ".auth-centered {\n    display: flex;\n    flex-direction: column;\n    align-items: center;",
     );
     expect(html).not.toContain('class="marketing-panel"');
     expect(html).not.toContain("data-agent-native-marketing-home");
@@ -519,7 +519,7 @@ describe("getOnboardingHtml", () => {
     expect(readAuthPageData(html).initialPrompt).toBe(false);
   });
 
-  it("keeps branded auth readable over the wave in light color scheme", () => {
+  it("keeps the legacy branded auth palette readable in light color scheme", () => {
     const html = getOnboardingHtml({
       requestHost: "slides.agent-native.com",
     });
@@ -531,14 +531,18 @@ describe("getOnboardingHtml", () => {
       "--auth-marketing-border: color-mix(in srgb, var(--auth-marketing-foreground) 18%, transparent);",
     );
     expect(html).toContain(
-      ".auth-marketing-home .card input {\n      color: var(--auth-marketing-foreground);\n      border-color: var(--auth-marketing-border);",
+      ".auth-marketing-home .card input:not(.input-control) {\n      color: var(--auth-marketing-foreground);\n      border-color: var(--auth-marketing-border);",
     );
     expect(html).toContain(
       ".auth-marketing-home .auth-marketing-description-link {\n    color: var(--auth-marketing-foreground);",
     );
     expect(html).toContain("--auth-marketing-muted: #9a9997;");
-    expect(html).toContain(".auth-marketing-home .card input:focus {");
-    expect(html).toContain(".auth-marketing-home .card input::placeholder {");
+    expect(html).toContain(
+      ".auth-marketing-home .card input:not(.input-control):focus {",
+    );
+    expect(html).toContain(
+      ".auth-marketing-home .card input:not(.input-control)::placeholder {",
+    );
     expect(html).toContain(
       ".auth-marketing-home .auth-marketing-visual,\n    .auth-marketing-home .marketing-panel,\n    .auth-marketing-home .form-panel {\n      background: transparent;",
     );

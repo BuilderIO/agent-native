@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { getRequestUserEmail } from "@agent-native/core/server";
 import { track } from "@agent-native/core/tracking";
@@ -54,6 +54,7 @@ export default defineAction({
         "Per-id thread ID hints, comma-separated and positionally matched to --id (bulk UI calls only)",
       ),
   }),
+  mcpTool: "search",
   run: async (args, ctx) => {
     const ids = args.id
       .split(",")
@@ -61,7 +62,7 @@ export default defineAction({
       .filter(Boolean);
 
     if (ids.length === 0) {
-      throw new Error("--id is required");
+      fail("--id is required", { errorCode: "action_invalid_parameters" });
     }
 
     const ownerEmail = getRequestUserEmail();

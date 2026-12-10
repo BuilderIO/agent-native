@@ -1,4 +1,5 @@
 export { mountMCP } from "./server.js";
+export { isValidDelegatedMcpCredentialIssuedAt } from "./credential-issued-at.js";
 export type { MCPConfig } from "./server.js";
 
 export {
@@ -42,6 +43,7 @@ export {
 export {
   embedApp,
   MCP_APP_REQUEST_ORIGIN_CSP_SOURCE,
+  type EmbedAppDisplay,
   type EmbedAppOptions,
 } from "./embed-app.js";
 export {
@@ -52,6 +54,19 @@ export {
   type EmbedRouteResult,
 } from "./embed-route.js";
 
+export {
+  MCP_SKILLS_EXTENSION_ID,
+  buildSkill,
+  getBuiltinMcpSkill,
+  type BuiltMcpSkill,
+  type McpBuiltinSkillId,
+  type McpSkillAuthContext,
+  type McpSkillConfig,
+  type McpSkillDefinition,
+  type McpSkillEntry,
+  type McpSkillReferenceFileInput,
+  type McpSkillResourceDigest,
+} from "./skills-extension.js";
 export {
   resolveWorkspace,
   resolveLocalAppOrigin,

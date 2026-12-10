@@ -66,6 +66,7 @@ test("permits functional directives and legal notices", () => {
     "/* @__PURE__ */ factory();",
     '/// <reference types="node" />',
     "// source-read-ok: this fixture is the parser input contract",
+    "// a11y-label-ok: the toolbar heading labels this editor",
     "// fixed-sleep-ok: this test measures the timer being exercised",
     "// oracle-change(packages/example/old.spec.ts): the spec was deleted with its feature",
     "// guard:allow-unbounded-read — frozen catalog read once at boot",
@@ -211,4 +212,17 @@ test("unreadable syntax is a failure instead of a clean comment inventory", () =
     () => lines("const = ; // prose"),
     /Variable declaration expected/,
   );
+});
+
+await test("permits Vitest environment selectors without admitting attached prose", () => {
+  for (const text of [
+    "// @vitest-environment happy-dom",
+    "/** @vitest-environment jsdom */",
+  ])
+    assert.deepEqual(lines(text, false, "example.spec.tsx"), []);
+  assert.deepEqual(
+    lines("// @vitest-environment happy-dom with an explanation"),
+    [1],
+  );
+  assert.deepEqual(lines("// @vitest-environment"), [1]);
 });

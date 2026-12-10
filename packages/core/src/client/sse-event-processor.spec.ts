@@ -5089,6 +5089,7 @@ describe("SSE event processor tool id matching", () => {
             id: "call-renewed-approval",
             approvalKey: 'publish-release:{"version":"1.2.3"}',
             askId: "ask-renewed",
+            label: "Publish version 1.2.3?",
             input: { version: "1.2.3" },
           },
           {
@@ -5113,6 +5114,7 @@ describe("SSE event processor tool id matching", () => {
       approvalPause: true,
       approval: {
         askId: "ask-renewed",
+        label: "Publish version 1.2.3?",
       },
     });
   });
@@ -6000,5 +6002,40 @@ describe("auto-continue on a deployment that replaces the error message", () => 
       message: VISITOR_LINE,
       errorCode: "builder_auth_error",
     });
+  });
+
+  it("tags a tool_done for an unknown tool so chat UIs can hide it", () => {
+    const content: ContentPart[] = [];
+    const state = {
+      completedToolsAfterLastAssistantText: new Set<string>(),
+      streamProgressDispatched: false,
+    };
+    for (const ev of [
+      {
+        type: "tool_start",
+        id: "bad-call",
+        tool: "tool-search_tool_bm25",
+        input: {},
+      },
+      {
+        type: "tool_done",
+        id: "bad-call",
+        tool: "tool-search_tool_bm25",
+        result: 'Error: Unknown tool "tool-search_tool_bm25"',
+        isError: true,
+        errorCode: "unknown_tool",
+      },
+    ]) {
+      processEvent(ev, content, { value: 0 }, undefined, state);
+    }
+
+    expect(content).toContainEqual(
+      expect.objectContaining({
+        type: "tool-call",
+        toolCallId: "bad-call",
+        isError: true,
+        errorCode: "unknown_tool",
+      }),
+    );
   });
 });

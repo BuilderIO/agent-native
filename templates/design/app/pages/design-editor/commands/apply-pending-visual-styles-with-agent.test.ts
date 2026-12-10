@@ -12,9 +12,14 @@ vi.mock("@agent-native/core/client/hooks", () => ({
 vi.mock("@/lib/agent-chat", () => ({
   sendDesignSourceHandoffAndConfirm: sendDesignSourceHandoffAndConfirmMock,
 }));
-vi.mock("sonner", () => ({
-  toast: { error: vi.fn(), success: vi.fn() },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: { error: vi.fn(), success: vi.fn() },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 const writeClipboardTextMock = vi.hoisted(() =>
   vi.fn((_text: string) => Promise.resolve(true)),
 );

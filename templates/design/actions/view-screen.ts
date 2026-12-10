@@ -20,6 +20,10 @@ import { and, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import {
+  currentDesignPage,
+  readDesignPages,
+} from "../server/lib/design-pages.js";
 import { readDesignTemplateSource } from "../server/lib/design-template-data.js";
 import { reviewAgentMachine } from "../server/lib/review-agent-machine.js";
 import { parseCanvasFrameGeometryById } from "../shared/canvas-frames.js";
@@ -38,6 +42,7 @@ import {
   REVIEW_AGENT_ACTIVE_STATUSES,
   REVIEW_AGENT_INTENTS,
 } from "../shared/review-agent.js";
+import { reviewNodeReference } from "../shared/review-node-reference.js";
 import {
   resolveScreenFrameType,
   storedScreenFrameType,
@@ -184,6 +189,7 @@ function buildReviewSummary(
       threadId: comment.threadId,
       body: comment.body.slice(0, 180),
       nodeId: reviewAnchorNodeId(comment.anchor),
+      ...reviewNodeReference(comment),
       author: comment.authorName ?? comment.authorEmail ?? comment.createdBy,
     }));
 
@@ -287,8 +293,8 @@ async function loadOpenReviewThread(
     ).length;
     return {
       threadId,
-      screenId: root.targetId,
       anchorNodeId: reviewAnchorNodeId(root.anchor),
+      ...reviewNodeReference(root),
       status: root.status,
       activeAgentRequest: await loadActiveAgentRequest(
         designId,
@@ -387,6 +393,7 @@ export default defineAction({
             id: schema.designFiles.id,
             filename: schema.designFiles.filename,
             fileType: schema.designFiles.fileType,
+            pageId: schema.designFiles.pageId,
             updatedAt: schema.designFiles.updatedAt,
           })
           .from(schema.designFiles)
@@ -408,6 +415,9 @@ export default defineAction({
             data = {};
           }
         }
+        const pages = await readDesignPages(designId);
+        const requestedPageId = stringProp(navigation, "pageId");
+        const currentPage = currentDesignPage(pages, requestedPageId);
         const activeScreen = resolveActiveScreen(
           overviewScreens,
           navigation,
@@ -440,6 +450,8 @@ export default defineAction({
           liveCollaborationEnabled:
             (access.resource as { liveCollaborationEnabled?: unknown })
               .liveCollaborationEnabled === true,
+          pages,
+          currentPageId: currentPage?.id ?? null,
           screens: overviewScreens,
           activeScreen: activeScreen
             ? { ...activeScreen, frameType: activeFrameType }

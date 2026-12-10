@@ -11,7 +11,7 @@ Skills 是為代理提供特定模式與工作流程深度知識的 Markdown 檔
 
 Skills 位於 `.agents/skills/<name>/SKILL.md`，包含針對代理的詳細指導。每項技能都專注於一個問題 - 如何儲存資料、如何同步狀態、如何將工作委托給代理聊天。
 
-每個技能的 frontmatter `name` 和 `description` 總是被注入到系統提示符的 skills 塊中，以便代理知道 skills 存在什麼。當代理確定技能與工作相關時，會按需載入完整的技能主體（也透過 `docs-search` 顯示）。這就是為什麼保持描述簡短且特定於觸發器很重要：描述是代理在決定是否載入其餘部分之前讀取的唯一內容。
+每個技能的 frontmatter `name` 和 `description` 被注入到系統提示符的 skills 塊中，以便代理知道 skills 存在什麼。設定了 [`disable-model-invocation: true`](#claude-code-settings) 的技能除外。當代理確定技能與工作相關時，會按需載入完整的技能主體（也透過 `docs-search` 顯示）。這就是為什麼保持描述簡短且特定於觸發器很重要：描述是代理在決定是否載入其餘部分之前讀取的唯一內容。
 
 <Diagram id="doc-block-ywt8ns" title={"漸進式披露"} summary={"只有每個技能的名稱+描述始終處於脈絡中。當工作匹配時，全身會按需載入。"}>
 
@@ -207,6 +207,41 @@ scope: dev
 ```
 
 當 `scope` 不存在（或設定為無法識別的值）時，它預設為 `both`，因此每個現有技能都會在執行時載入 - 該欄位完全向後相容。 `scope: dev` 技能對於任何地方的執行時代理都是不可見的：它被排除在注入系統提示符的 skills 塊和 `docs-search` 結果之外。
+
+### Claude Code 設定 {#claude-code-settings}
+
+為 Claude Code 撰寫的技能在這裡的行為完全相同。以下 frontmatter 欄位的意義與 [Claude Code 的技能](https://code.claude.com/docs/en/skills)中相同：
+
+```markdown
+---
+name: fix-issue
+description: Fix a GitHub issue end to end.
+when_to_use: When someone pastes an issue link or number and asks for a fix.
+argument-hint: "[issue-number] [branch]"
+arguments: issue branch
+disable-model-invocation: true
+model: opus
+effort: high
+disallowed-tools: send-email, delete-*
+---
+
+Fix issue $issue on branch $branch. Everything typed after the command: $ARGUMENTS
+```
+
+| 欄位                       | 作用                                                                                                                                                                                  |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `disable-model-invocation` | 設為 `true` 時，技能不會出現在代理的技能清單中，因此代理不會自行選用它；`/name` 仍然可以執行它。設定中顯示為 **自動使用** 開關。                                                      |
+| `when_to_use`              | 在代理的技能清單中附加在 `description` 之後。                                                                                                                                         |
+| `argument-hint`            | 在 `/` 選單中顯示於技能旁邊。                                                                                                                                                         |
+| `arguments`                | `/name` 之後輸入的引數名稱，可以寫成以空格分隔的字串或 YAML 清單，這樣 `$issue` 會填入第一個引數。                                                                                    |
+| `model`                    | 透過 `/name` 執行技能的那一輪所用的模型：模型 ID，或 `opus`、`sonnet`、`haiku` 等系列名稱，表示應用程式引擎提供的該系列最新模型。引擎不提供的模型會被忽略。`inherit` 保留聊天的模型。 |
+| `effort`                   | 該輪的推理強度：`low`、`medium`、`high`、`xhigh` 或 `max`，前提是模型支援。                                                                                                           |
+| `disallowed-tools`         | 該輪中從代理移除的動作，依名稱或用 `*` 模式指定，可以寫成以空格或逗號分隔的字串或 YAML 清單。限制工具輸入的規則（例如 `Bash(rm *)`）在這裡不適用。                                    |
+| `allowed-tools`            | 會被讀取並保留，但暫不生效：從別處新增的技能，在新增者確認該清單之前不應略過核准提示。                                                                                                |
+
+輸入的引數會在代理讀取之前填入技能內文。`$ARGUMENTS` 是輸入的全部內容；`$ARGUMENTS[0]` 或 `$0` 是第一個引數，引數依空格拆分，引號內的詞視為一個整體。沒有對應引數的編號佔位符保持原樣，具名佔位符則變為空白。要在數字或已宣告的名稱前寫出字面的錢字號，請使用 `\$`。技能沒有佔位符時，輸入的文字仍會作為訊息傳給代理。
+
+布林值可以寫 `true`/`false`、`yes`/`no`、`on`/`off` 或 `1`/`0`。其他 Claude Code 欄位，例如 `context`、`agent`、`hooks` 和 `paths`，會原樣保留在檔案中，暫不使用。
 
 ### 向您的編碼代理公開僅限開發的技能 {#dev-only-skills}
 

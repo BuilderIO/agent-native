@@ -1,9 +1,17 @@
 // @vitest-environment happy-dom
 
 import { getOnboardingHtml } from "@agent-native/core/server/onboarding-html";
+import { fireEvent, within } from "@testing-library/react";
 import { act } from "react";
-import { createRoot, type Root } from "react-dom/client";
+import { createRoot, hydrateRoot, type Root } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+const beacon = vi.hoisted(() => ({ post: vi.fn() }));
+
+vi.mock("@agent-native/core/client/analytics-beacon", () => ({
+  postAnalyticsBeacon: beacon.post,
+}));
 
 import { AuthPage, type AuthPageProps } from "./AuthPage.js";
 
@@ -42,6 +50,208 @@ describe("AuthPage interactions", () => {
     container.remove();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
+  });
+
+  it("enables the server-rendered email field on hydration and sends a sign-in link", async () => {
+    const sendLink = vi.fn();
+    const assignment = Promise.withResolvers<Response>();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        if (url.includes("builder-signup-experiment")) {
+          return assignment.promise;
+        }
+        if (url.endsWith("/_agent-native/auth/magic-link")) {
+          sendLink(init);
+          return Response.json({});
+        }
+        if (url.endsWith("/_agent-native/auth/local-dev")) {
+          return Response.json({ available: false });
+        }
+        return Response.json({ error: "Not authenticated" });
+      }),
+    );
+    const page = (
+      <AuthPage
+        {...propsFromHtml(
+          getOnboardingHtml({
+            authMode: "magic-link",
+            builderSignupEnabled: true,
+            requestPath: "/sign-in?c=%2Fhome",
+          }),
+        )}
+        identitySsoEnabled={false}
+        showGoogle={false}
+      />
+    );
+    act(() => root.unmount());
+    container.innerHTML = renderToString(page);
+    const screen = within(container);
+    const submit = screen.getByRole<HTMLButtonElement>("button", {
+      name: "Continue with email",
+    });
+    const emailForm = submit.closest("form");
+    if (!emailForm) throw new Error("Email sign-in button has no form");
+    const email = within(emailForm).getByRole<HTMLInputElement>("textbox", {
+      name: "Email",
+    });
+    expect(email.matches(":disabled, fieldset[disabled] *")).toBe(true);
+    expect(submit.matches(":disabled, fieldset[disabled] *")).toBe(true);
+
+    const onRecoverableError = vi.fn();
+    await act(async () => {
+      root = hydrateRoot(container, page, { onRecoverableError });
+    });
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    expect(email.matches(":disabled, fieldset[disabled] *")).toBe(false);
+
+    fireEvent.change(email, { target: { value: "Person@Example.com" } });
+    const waiting = screen.getByRole("status", { name: "Checking..." });
+    expect(waiting.getAttribute("aria-busy")).toBe("true");
+    expect(submit.matches(":disabled, fieldset[disabled] *")).toBe(true);
+    await act(async () => {
+      assignment.resolve(
+        Response.json({
+          status: "assigned",
+          id: "a".repeat(32),
+          variant: "control",
+          policy: "builder-signup-2026-11-06",
+        }),
+      );
+    });
+    expect(screen.queryByRole("status", { name: "Checking..." })).toBeNull();
+    expect(submit.matches(":disabled, fieldset[disabled] *")).toBe(false);
+    await act(async () => {
+      submit.click();
+    });
+    expect(sendLink).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({
+          email: "person@example.com",
+          callbackURL: "/home",
+        }),
+      }),
+    );
+    expect(
+      screen.getByRole("heading", { name: "Check your email" }),
+    ).toBeTruthy();
+    expect(
+      screen.getByText("person@example.com").closest('[aria-live="polite"]'),
+    ).not.toBeNull();
+  });
+
+  it("submits the labeled password form after switching from email links", async () => {
+    const login = vi.fn();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        if (url.endsWith("/_agent-native/auth/login")) {
+          login(init);
+          return Response.json(
+            { error: "Incorrect email or password" },
+            { status: 401 },
+          );
+        }
+        if (url.endsWith("/_agent-native/auth/local-dev")) {
+          return Response.json({ available: false });
+        }
+        return Response.json({ error: "Not authenticated" });
+      }),
+    );
+    await act(async () => {
+      root.render(
+        <AuthPage
+          {...propsFromHtml(getOnboardingHtml({ authMode: "magic-link" }))}
+          identitySsoEnabled={false}
+          showGoogle={false}
+        />,
+      );
+    });
+    const page = within(container);
+    fireEvent.click(
+      page.getByRole("button", { name: "Use a password instead" }),
+    );
+    const passwordForm = within(
+      page.getByRole("tabpanel", { name: "Sign in" }),
+    );
+    fireEvent.change(passwordForm.getByRole("textbox", { name: "Email" }), {
+      target: { value: "Person@Example.com" },
+    });
+    const password = passwordForm.getByLabelText("Password");
+    expect(password.getAttribute("autocomplete")).toBe("current-password");
+    fireEvent.change(password, { target: { value: "test-password" } });
+    await act(async () => {
+      passwordForm.getByRole("button", { name: "Sign in" }).click();
+    });
+    expect(login).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({
+          email: "person@example.com",
+          password: "test-password",
+        }),
+      }),
+    );
+    expect(passwordForm.getByRole("status").textContent).toBe(
+      "Incorrect email or password",
+    );
+  });
+
+  it("exposes one submit button per mode and supports keyboard tab switching", async () => {
+    window.history.replaceState({}, "", "/signup");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: true,
+        json: async () => ({ available: false }),
+      })),
+    );
+    await act(async () => {
+      root.render(
+        <AuthPage
+          {...propsFromHtml(
+            getOnboardingHtml({
+              requestHost: "127.0.0.1",
+              requestPath: "/signup",
+            }),
+          )}
+          initialView="signup"
+          googleOnly={false}
+        />,
+      );
+    });
+    const page = within(container);
+    const signupTab = page.getByRole("tab", {
+      name: "Create account",
+      selected: true,
+    });
+    expect(
+      page
+        .getByRole("tabpanel", { name: "Create account" })
+        .contains(
+          page.getByRole("button", { name: "Create account", exact: true }),
+        ),
+    ).toBe(true);
+
+    signupTab.focus();
+    await act(async () =>
+      signupTab.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+      ),
+    );
+    const loginTab = page.getByRole("tab", { name: "Sign in", selected: true });
+    expect(document.activeElement).toBe(loginTab);
+    expect(
+      page
+        .getByRole("tabpanel", { name: "Sign in" })
+        .contains(page.getByRole("button", { name: "Sign in", exact: true })),
+    ).toBe(true);
+    expect(
+      page.queryByRole("button", { name: "Create account", exact: true }),
+    ).toBeNull();
   });
 
   it.each(
@@ -347,7 +557,7 @@ describe("AuthPage interactions", () => {
     expect(toggle?.textContent?.trim()).toBe("Show full sign in options");
   });
 
-  it("uses a full-page Google redirect without a popup or desktop flow id", async () => {
+  it("uses a full-page Google redirect from email-link sign-in", async () => {
     const open = vi.spyOn(window, "open");
     const replace = vi
       .spyOn(window.location, "replace")
@@ -355,7 +565,12 @@ describe("AuthPage interactions", () => {
     await act(async () => {
       root.render(
         <AuthPage
-          {...propsFromHtml(getOnboardingHtml({ requestHost: "127.0.0.1" }))}
+          {...propsFromHtml(
+            getOnboardingHtml({
+              authMode: "magic-link",
+              requestHost: "127.0.0.1",
+            }),
+          )}
           identitySsoEnabled={false}
           googleViaIdentitySso={false}
           googleAuthMode="auto"
@@ -368,9 +583,11 @@ describe("AuthPage interactions", () => {
         .querySelector<HTMLButtonElement>("#local-dev-full-options")
         ?.click();
     });
-    const button = container.querySelector<HTMLButtonElement>("#google-btn");
-    expect(button?.disabled).toBe(false);
-    await act(async () => button?.click());
+    const button = within(container).getByRole<HTMLButtonElement>("button", {
+      name: "Sign in with Google",
+    });
+    expect(button.disabled).toBe(false);
+    await act(async () => button.click());
     expect(open).not.toHaveBeenCalled();
     expect(replace).toHaveBeenCalledOnce();
     const target = new URL(replace.mock.calls[0]![0], window.location.origin);
@@ -460,19 +677,20 @@ describe("AuthPage interactions", () => {
         ?.click();
     });
 
-    const googleButton =
-      container.querySelector<HTMLButtonElement>("#google-btn");
-    expect(googleButton).not.toBeNull();
-    expect(googleButton?.disabled).toBe(false);
+    const page = within(container);
+    const googleButton = page.getByRole<HTMLButtonElement>("button", {
+      name: "Sign in with Google",
+    });
+    expect(googleButton.disabled).toBe(false);
 
-    await act(async () => googleButton?.click());
+    await act(async () => googleButton.click());
 
-    expect(googleButton?.disabled).toBe(true);
-    expect(googleButton?.getAttribute("aria-busy")).toBe("true");
-    expect(googleButton?.querySelector("svg.animate-spin")).not.toBeNull();
-    expect(
-      googleButton?.querySelector('[data-i18n="googleButton"]'),
-    ).not.toBeNull();
+    expect(googleButton.disabled).toBe(true);
+    expect(googleButton.getAttribute("aria-busy")).toBe("true");
+    expect(googleButton.hasAttribute("data-loading")).toBe(true);
+    expect(page.getByRole("button", { name: "Sign in with Google" })).toBe(
+      googleButton,
+    );
   });
 
   // Once the popup reaches Google, Cross-Origin-Opener-Policy makes the
@@ -848,11 +1066,7 @@ describe("AuthPage interactions", () => {
 
   it("stores no visitor id on the sign-in page before analytics consent", async () => {
     const originalHref = window.location.href;
-    const sendBeacon = vi.fn(() => true);
-    Object.defineProperty(navigator, "sendBeacon", {
-      value: sendBeacon,
-      configurable: true,
-    });
+    beacon.post.mockClear();
     window.happyDOM.setURL("https://clips.agent-native.com/signup");
     // Earlier renders in this file already settled the region.
     Reflect.deleteProperty(
@@ -894,8 +1108,8 @@ describe("AuthPage interactions", () => {
         email!.dispatchEvent(new Event("input", { bubbles: true }));
       });
 
-      expect(sendBeacon).toHaveBeenCalled();
-      for (const [, body] of sendBeacon.mock.calls as unknown as [
+      expect(beacon.post).toHaveBeenCalled();
+      for (const [, body] of beacon.post.mock.calls as unknown as [
         string,
         string,
       ][]) {
@@ -915,18 +1129,13 @@ describe("AuthPage interactions", () => {
         globalThis,
         Symbol.for("agent-native.client.consent"),
       );
-      Reflect.deleteProperty(navigator, "sendBeacon");
       window.happyDOM.setURL(originalHref);
     }
   });
 
   it("sends a beta app's sign-up events to beta Analytics", async () => {
     const originalHref = window.location.href;
-    const sendBeacon = vi.fn(() => true);
-    Object.defineProperty(navigator, "sendBeacon", {
-      value: sendBeacon,
-      configurable: true,
-    });
+    beacon.post.mockClear();
     window.happyDOM.setURL("https://beta.clips.agent-native.com/signup");
     window.localStorage.setItem("agent-native.anonymous_id", "anon_1");
     (
@@ -962,10 +1171,10 @@ describe("AuthPage interactions", () => {
         email!.dispatchEvent(new Event("input", { bubbles: true }));
       });
 
-      expect(sendBeacon).toHaveBeenCalled();
+      expect(beacon.post).toHaveBeenCalled();
       const sessionId = window.localStorage.getItem("agent-native.session_id");
       expect(sessionId).toBeTruthy();
-      for (const [url, body] of sendBeacon.mock.calls as unknown as [
+      for (const [url, body] of beacon.post.mock.calls as unknown as [
         string,
         string,
       ][]) {
@@ -979,8 +1188,235 @@ describe("AuthPage interactions", () => {
       delete (window as Window & { __AGENT_NATIVE_CONFIG__?: unknown })
         .__AGENT_NATIVE_CONFIG__;
       window.localStorage.removeItem("agent-native.anonymous_id");
-      Reflect.deleteProperty(navigator, "sendBeacon");
       window.happyDOM.setURL(originalHref);
+    }
+  });
+
+  it("shows Builder disclosure on /login when Google is shown and enrolls Google signups from login", async () => {
+    window.history.replaceState({}, "", "/login");
+    const popup = {
+      closed: false,
+      location: { href: "" },
+    } as unknown as Window;
+    vi.stubGlobal(
+      "open",
+      vi.fn(() => popup),
+    );
+    const acceptCalls: Array<Record<string, unknown>> = [];
+    let oauthUrl = "";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        if (url.includes("builder-signup-experiment")) {
+          if (init?.method === "POST") {
+            acceptCalls.push(
+              JSON.parse(String(init.body)) as Record<string, unknown>,
+            );
+            return new Response(JSON.stringify({ status: "accepted" }), {
+              status: 200,
+            });
+          }
+          return new Response(
+            JSON.stringify({
+              status: "assigned",
+              id: "b".repeat(32),
+              variant: "automatic",
+              policy: "builder-signup-2026-11-06",
+            }),
+            { status: 200 },
+          );
+        }
+        if (url.includes("google/auth-url")) {
+          oauthUrl = url;
+          return new Response(
+            JSON.stringify({
+              url: "https://accounts.google.com/o/oauth2/v2/auth",
+            }),
+            {
+              status: 200,
+            },
+          );
+        }
+        return new Response(JSON.stringify({ available: false }), {
+          status: 200,
+        });
+      }),
+    );
+
+    await act(async () => {
+      root.render(
+        <AuthPage
+          {...propsFromHtml(
+            getOnboardingHtml({
+              requestHost: "127.0.0.1",
+              requestPath: "/login",
+              builderSignupEnabled: true,
+            }),
+          )}
+          trackingApp="clips"
+          initialView="login"
+          showGoogle
+          identitySsoEnabled={false}
+          googleViaIdentitySso={false}
+          googleAuthMode="popup"
+        />,
+      );
+      await Promise.resolve();
+    });
+
+    const loginForm = container.querySelector("#login-form");
+    expect(loginForm?.querySelector(".legal-note")?.textContent).toContain(
+      "Builder.io account",
+    );
+    expect(
+      loginForm?.querySelector('a[href="https://www.builder.io/legal/terms"]'),
+    ).not.toBeNull();
+
+    const googleButton =
+      container.querySelector<HTMLButtonElement>("#google-btn");
+    await act(async () => {
+      googleButton?.click();
+    });
+    await vi.waitFor(() => {
+      expect(oauthUrl).not.toBe("");
+    });
+
+    expect(acceptCalls).toEqual([
+      expect.objectContaining({
+        operation: "accept",
+        assignmentId: "b".repeat(32),
+        method: "google",
+      }),
+    ]);
+    expect(
+      new URL(oauthUrl, "https://clips.example.com").searchParams.get(
+        "builder_signup_attempt",
+      ),
+    ).toBeTruthy();
+  });
+
+  it("hides Builder disclosure on /login when Google sign-in is disabled", async () => {
+    window.history.replaceState({}, "", "/login");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async (input: RequestInfo | URL) =>
+          new Response(
+            JSON.stringify(
+              String(input).includes("builder-signup-experiment")
+                ? {
+                    status: "assigned",
+                    id: "c".repeat(32),
+                    variant: "automatic",
+                    policy: "builder-signup-2026-11-06",
+                  }
+                : { available: false },
+            ),
+            { status: 200 },
+          ),
+      ),
+    );
+
+    await act(async () => {
+      root.render(
+        <AuthPage
+          {...propsFromHtml(
+            getOnboardingHtml({
+              requestHost: "127.0.0.1",
+              requestPath: "/login",
+              builderSignupEnabled: true,
+            }),
+          )}
+          trackingApp="clips"
+          initialView="login"
+          showGoogle={false}
+          identitySsoEnabled={false}
+        />,
+      );
+      await Promise.resolve();
+    });
+
+    const loginForm = container.querySelector("#login-form");
+    expect(loginForm?.querySelector(".legal-note")).toBeNull();
+  });
+
+  it("records acceptance and attaches builder_signup_attempt for mobile WebView Google OAuth", async () => {
+    window.history.replaceState({}, "", "/signup");
+    const mobileStart = vi.fn(async () => "cancelled" as const);
+    window.__agentNativeMobileOAuth = { start: mobileStart };
+    const acceptCalls: Array<Record<string, unknown>> = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        if (url.includes("builder-signup-experiment")) {
+          if (init?.method === "POST") {
+            acceptCalls.push(
+              JSON.parse(String(init.body)) as Record<string, unknown>,
+            );
+            return new Response(JSON.stringify({ status: "accepted" }), {
+              status: 200,
+            });
+          }
+          return new Response(
+            JSON.stringify({
+              status: "assigned",
+              id: "d".repeat(32),
+              variant: "automatic",
+              policy: "builder-signup-2026-11-06",
+            }),
+            { status: 200 },
+          );
+        }
+        return new Response(JSON.stringify({ available: false }), {
+          status: 200,
+        });
+      }),
+    );
+
+    try {
+      await act(async () => {
+        root.render(
+          <AuthPage
+            {...propsFromHtml(
+              getOnboardingHtml({
+                requestHost: "127.0.0.1",
+                requestPath: "/signup",
+                builderSignupEnabled: true,
+              }),
+            )}
+            trackingApp="design"
+            showGoogle
+            identitySsoEnabled={false}
+            googleViaIdentitySso={false}
+          />,
+        );
+        await Promise.resolve();
+      });
+
+      const googleButton =
+        container.querySelector<HTMLButtonElement>("#google-btn");
+      await act(async () => {
+        googleButton?.click();
+      });
+      await vi.waitFor(() => {
+        expect(mobileStart).toHaveBeenCalledTimes(1);
+      });
+
+      expect(acceptCalls).toHaveLength(1);
+      expect(acceptCalls[0]).toMatchObject({
+        operation: "accept",
+        assignmentId: "d".repeat(32),
+        method: "google",
+      });
+      expect(mobileStart).toHaveBeenCalledTimes(1);
+      const startedUrl = new URL(String(mobileStart.mock.calls[0]?.[0]));
+      expect(startedUrl.searchParams.get("builder_signup_attempt")).toBe(
+        acceptCalls[0]?.attemptId,
+      );
+    } finally {
+      delete window.__agentNativeMobileOAuth;
     }
   });
 });

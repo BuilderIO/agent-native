@@ -488,8 +488,8 @@ describe("home prompt context", () => {
     );
     const pending = result.current.prepareSubmission(captured);
     await act(async () => {
-      addWebsite(result.current);
-      addWebsite(result.current, "https://example.com/second");
+      void addWebsite(result.current);
+      void addWebsite(result.current, "https://example.com/second");
     });
     resolve({
       id: "website-hash",
@@ -1198,9 +1198,9 @@ describe("home prompt context", () => {
       .mockReturnValueOnce(old.promise)
       .mockReturnValueOnce(next.promise);
     const { result } = renderHook(() => useHomePromptContext(defaults));
-    act(() => addWebsite(result.current));
+    void act(() => addWebsite(result.current));
     act(() => result.current.remove(result.current.contextItems[0].key));
-    act(() => addWebsite(result.current));
+    void act(() => addWebsite(result.current));
     await act(async () =>
       old.resolve({ id: "ref", title: "Old", context: "Old" }),
     );
@@ -1216,7 +1216,7 @@ describe("home prompt context", () => {
     const { result, rerender } = renderHook(() =>
       useHomePromptContext(defaults),
     );
-    act(() => addWebsite(result.current));
+    void act(() => addWebsite(result.current));
     mocks.session = {
       email: "other@example.com",
       orgId: "other",

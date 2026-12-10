@@ -21,11 +21,18 @@ const FIXTURE = `<!doctype html><html><body style="margin:0">
   <div data-agent-native-node-id="tx" data-an-primitive="text" style="position:absolute;left:40px;top:40px;width:max-content;font:32px/1.2 sans-serif">Hello world</div>
 </body></html>`;
 
-async function withEditing(run: (page: Page) => Promise<void>) {
+const RICH_FIXTURE = `<!doctype html><html><body style="margin:0">
+  <div data-agent-native-node-id="tx" data-an-primitive="text" style="position:absolute;left:40px;top:40px;width:max-content;font:32px/1.2 sans-serif">Say <b>bold</b> end</div>
+</body></html>`;
+
+async function withEditing(
+  run: (page: Page) => Promise<void>,
+  fixture = FIXTURE,
+) {
   const browser = await chromium.launch({ headless: true });
   try {
     const page = await browser.newPage();
-    await page.setContent(FIXTURE);
+    await page.setContent(fixture);
     await page.addScriptTag({ content: hydratedBridge() });
     await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
     await page.evaluate(() => {
@@ -102,5 +109,58 @@ describe("Cmd+B / Cmd+I in text edit mode", () => {
         /^<span style="font-weight: 700;">Hello<\/span> world$/,
       );
     });
+  });
+
+  it("Cmd+B off on the whole text also unwraps inline <b> tags that keep their weight", async () => {
+    await withEditing(async (page) => {
+      await page.keyboard.press("ControlOrMeta+a");
+      await page.keyboard.press("ControlOrMeta+b");
+      await page.keyboard.press("ControlOrMeta+b");
+      expect(await markup(page)).toEqual({ html: "Say bold end" });
+    }, RICH_FIXTURE);
+  });
+
+  it("Cmd+B off across a bold run unwraps the <b> inside the selection", async () => {
+    await withEditing(async (page) => {
+      await page.evaluate(() => {
+        const root = document.querySelector<HTMLElement>(
+          '[data-agent-native-node-id="tx"]',
+        );
+        const start = root?.firstChild;
+        const end = root?.querySelector("b")?.firstChild;
+        if (!start || !end) throw new Error("fixture has no text to select");
+        const range = document.createRange();
+        range.setStart(start, 0);
+        range.setEnd(end, 1);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+      });
+      await page.keyboard.press("ControlOrMeta+b");
+      await page.keyboard.press("ControlOrMeta+b");
+      const weights = await page.evaluate(() => {
+        const root = document.querySelector<HTMLElement>(
+          '[data-agent-native-node-id="tx"]',
+        );
+        if (!root) throw new Error("fixture layer is missing");
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const out: Array<[string, string]> = [];
+        let node = walker.nextNode() as Text | null;
+        while (node) {
+          const parent = node.parentElement;
+          if (parent) {
+            out.push([node.data, getComputedStyle(parent).fontWeight]);
+          }
+          node = walker.nextNode() as Text | null;
+        }
+        return out;
+      });
+      expect(
+        weights.filter(([text]) => text.startsWith("Say") || text === "b"),
+      ).toEqual([
+        ["Say ", "400"],
+        ["b", "400"],
+      ]);
+    }, RICH_FIXTURE);
   });
 });

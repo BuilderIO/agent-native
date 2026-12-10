@@ -10,12 +10,15 @@ import {
   actionArgumentsHash,
   UnsupportedActionArgumentError,
 } from "./action-arguments-identity.js";
+import { LAZY_ACTION_ENTRY, LazyActionNotLoadedError } from "./action-frame.js";
 import {
   actionCallIntent,
   ActionInputValidationError,
   defineAction,
+  defineActionErrors,
   fail,
   failedCallEmitsChange,
+  isAuthoredActionError,
   telemetryInvalidPaths,
   ActionContractError,
   ActionOutputContractError,
@@ -36,9 +39,13 @@ import {
   isAgentConnectionRequiredError,
   isActionExposedToExternalAgents,
   isActionHiddenFromEveryAgentSurface,
+  isMcpToolServed,
+  preparedCallApprovalLabel,
   preparedCallArguments,
+  preparedCallIsFor,
   recordInvalidActionCall,
   runPreparedActionCall,
+  semanticInputSchema,
   validateActionArgs,
 } from "./action.js";
 import * as publicAction from "./action.js";
@@ -46,6 +53,7 @@ import {
   actionsToEngineTools,
   createPlanModeActionRegistry,
 } from "./agent/production-agent.js";
+import { createReversibleWriteApprovalPolicy } from "./approval/reversible-write-policy.js";
 import * as actionAuditRecord from "./audit/record.js";
 import { boundedJsonValueBranches } from "./json-schema/json-value.js";
 import {
@@ -68,6 +76,8 @@ import {
 import { loadActionsFromStaticRegistry } from "./server/action-discovery.js";
 import { createUrlTools } from "./server/agent-chat/context-tools.js";
 import { filesystemActionEntry } from "./server/filesystem-action-entry.js";
+import { deployedAction } from "./server/lazy-actions.harness.js";
+import { ensureActionEntryLoaded } from "./server/lazy-actions.js";
 
 /** Runs `entry` as a dispatcher does: what it observed, and what it threw. */
 async function dispatch(
@@ -426,6 +436,42 @@ describe("defineAction", () => {
     });
     expect(plain.mcpTool).toBeUndefined();
     expect(plain.deferLoading).toBeUndefined();
+
+    const unlisted = defineAction({
+      description: "read a plan's history",
+      parameters: { id: { type: "string" } },
+      mcpTool: "search",
+      run: async () => "ok",
+    });
+    expect(unlisted.mcpTool).toBe("search");
+
+    const unknown = defineAction({
+      description: "a decision this version doesn't know",
+      parameters: { id: { type: "string" } },
+      mcpTool: "listed" as never,
+      run: async () => "ok",
+    });
+    expect(unknown.mcpTool).toBeUndefined();
+  });
+
+  it("serves an action to external agents for mcpTool true or search", () => {
+    expect(isMcpToolServed(true)).toBe(true);
+    expect(isMcpToolServed("search")).toBe(true);
+    expect(isMcpToolServed(false)).toBe(false);
+    expect(isMcpToolServed(undefined)).toBe(false);
+
+    expect(
+      isActionExposedToExternalAgents({ agentTool: false, mcpTool: "search" }),
+    ).toBe(true);
+    expect(
+      isActionExposedToExternalAgents({ endsTurn: true, mcpTool: "search" }),
+    ).toBe(true);
+    expect(
+      isActionHiddenFromEveryAgentSurface({
+        agentTool: false,
+        mcpTool: "search",
+      }),
+    ).toBe(false);
   });
 
   it("keeps searchHints off the model-facing tool and through registry loading", () => {
@@ -1324,7 +1370,10 @@ describe("defineAction schema mode — tool parameter JSON Schema", () => {
       await withMcpClient({ pair }, async (client) => {
         const { tools } = await client.listTools();
         expect(tools.map(({ name }) => name)).toEqual(["pair"]);
-        const { inputSchema } = tools[0]!;
+        const inputSchema = tools.find(
+          ({ name }) => name === "pair",
+        )?.inputSchema;
+        if (!inputSchema) throw new Error("Expected the pair tool");
         expect(inputSchema.properties).toMatchObject({
           pair: { prefixItems: [{ type: "number" }, { type: "string" }] },
         });
@@ -3213,6 +3262,41 @@ describe("defineAction — outputSchema (return-value validation)", () => {
     }
   });
 
+  it.each([
+    { actionName: "rename-draft", label: "rename-draft" },
+    { actionName: undefined, label: "An action" },
+  ])(
+    "logs a refused invalid call before $label has loaded",
+    async ({ actionName, label }) => {
+      const action = defineAction({
+        description: "Rename the draft.",
+        run: async () => ({ ok: true }),
+      });
+      const load = vi.fn(async () => ({ default: action }));
+      const entry = deployedAction("rename-draft", { default: action }, load);
+      const log = vi.spyOn(console, "error").mockImplementation(() => {});
+      try {
+        await expect(
+          recordInvalidActionCall(
+            entry,
+            {},
+            { caller: "tool", actionName },
+            new Error("invalid"),
+          ),
+        ).resolves.toBe(false);
+        expect(log).toHaveBeenCalledExactlyOnceWith(
+          expect.stringContaining(
+            `[action] ${label} refused invalid arguments before its run, but its action has not loaded`,
+          ),
+        );
+        expect(load).not.toHaveBeenCalled();
+      } finally {
+        log.mockRestore();
+        await ensureActionEntryLoaded(entry);
+      }
+    },
+  );
+
   it('returns the configured fallback on mismatch under the "fallback" strategy', async () => {
     const fallback = { id: "fallback", count: 0 };
     const action = defineAction({
@@ -3435,7 +3519,10 @@ describe("defineAction — authorize", () => {
       const effects: string[] = [];
       const run = async (_args: unknown, ctx?: ActionRunContext) => {
         effects.push("sent");
-        return question.run({ question: "Which range?", options: "[]" }, ctx);
+        return question.run(
+          { question: "Which range?", options: "[]", allowFreeText: "false" },
+          ctx,
+        );
       };
       const parent =
         kind === "defined"
@@ -3444,7 +3531,9 @@ describe("defineAction — authorize", () => {
       const outcome = { refused: false };
       await expect(
         runActionWithExecutionOutcome(parent, {}, { caller: "tool" }, outcome),
-      ).rejects.toThrow("non-empty JSON array");
+      ).rejects.toThrow(
+        "An empty options array asks for a written answer. Enable free text and disable multiple selection.",
+      );
       expect(effects).toEqual(["sent"]);
       expect(outcome.refused).toBe(false);
     },
@@ -4203,6 +4292,26 @@ describe("invocationEffect — writes the framework observed", () => {
     expect((await failedEffect(parent)).effect).toBe("unknown");
   });
 
+  it("preserves authorship when a nested no-write error loses its no-write claim", async () => {
+    const errors = defineActionErrors("name_taken");
+    const rejected = write(async () =>
+      errors.noWrite("That name is taken.", "name_taken"),
+    );
+    const sibling = write(async () => {
+      noteExternalWrite("test");
+      return "saved";
+    });
+    const parent = write(async (_args, ctx) => {
+      await sibling.run({}, ctx);
+      return rejected.run({}, ctx);
+    });
+
+    const { error } = await dispatch(parent, {}, tool);
+    expect(error).toBeInstanceOf(ActionContractError);
+    expect(error).not.toBeInstanceOf(NoWriteError);
+    expect(isAuthoredActionError(error)).toBe(true);
+  });
+
   it("lets retrySafe make a write that was seen safe to run again", async () => {
     const saved = write(
       async () => {
@@ -4407,6 +4516,40 @@ describe("resolveToolMaxResultChars", () => {
   });
 });
 
+describe("defineAction approvalProof", () => {
+  it("refuses review-page proof on an inline-form approval, which nothing could approve", () => {
+    expect(() =>
+      defineAction({
+        description: "Archive",
+        needsApproval: createReversibleWriteApprovalPolicy(),
+        approvalProof: "review-page",
+        run: () => null,
+      }),
+    ).toThrow(
+      'defineAction: approvalProof: "review-page" can\'t be combined with a reversible-write inline approval, which never links to the review page, so no call could be approved.',
+    );
+  });
+
+  it("keeps an inline-form approval without review-page proof, and review-page proof on another predicate", () => {
+    const inline = createReversibleWriteApprovalPolicy();
+    expect(
+      defineAction({
+        description: "Archive",
+        needsApproval: inline,
+        run: () => null,
+      }).needsApproval,
+    ).toBe(inline);
+    expect(
+      defineAction({
+        description: "Read",
+        needsApproval: () => true,
+        approvalProof: "review-page",
+        run: () => null,
+      }).approvalProof,
+    ).toBe("review-page");
+  });
+});
+
 describe("defineAction userTurn", () => {
   const predicate = () => false;
   it("keeps each declared user turn and drops an unknown one", () => {
@@ -4464,5 +4607,307 @@ describe("defineAction userTurn", () => {
         run: () => null,
       }).requiresUserTurn,
     ).toBe(true);
+  });
+});
+
+describe("defineAction — action_kind", () => {
+  async function capture(
+    name: string,
+    calls: (ctx: ActionRunContext) => Promise<unknown>,
+  ): Promise<Array<Record<string, unknown>>> {
+    const tracked: Array<Record<string, unknown>> = [];
+    const { registerTrackingProvider, unregisterTrackingProvider } =
+      await import("./tracking/registry.js");
+    registerTrackingProvider({
+      name: `action-kind-${name}`,
+      track: (event) => {
+        if (event.name === "action_completed" && event.properties) {
+          tracked.push(event.properties);
+        }
+      },
+    });
+    const { runWithRequestContext } =
+      await import("./server/request-context.js");
+    try {
+      await runWithRequestContext({ appPageRequest: true }, () =>
+        calls({ caller: "frontend", actionName: name }),
+      );
+    } finally {
+      unregisterTrackingProvider(`action-kind-${name}`);
+    }
+    return tracked;
+  }
+
+  it("labels automatic, read, and write calls, a planMode read first", async () => {
+    const settings = defineAction({
+      description: "Read or change a setting.",
+      schema: z.object({ set: z.boolean().optional() }),
+      planMode: {
+        effect: (args) => (args.set === undefined ? "read" : "write"),
+      },
+      automatic: true,
+      run: async () => ({ ok: true }),
+    });
+    const create = defineAction({
+      description: "Create a note.",
+      schema: z.object({}),
+      run: async () => ({ ok: true }),
+    });
+    const events = await capture("kind-precedence", async (ctx) => {
+      await settings.run({}, ctx);
+      await settings.run({ set: true }, ctx);
+      await create.run({}, ctx);
+    });
+    expect(events.map((event) => event.action_kind)).toEqual([
+      "read",
+      "automatic",
+      "write",
+    ]);
+    expect(settings.automatic).toBe(true);
+    expect(create.automatic).toBeUndefined();
+  });
+
+  it("ignores an automatic option that is neither a boolean nor a predicate", async () => {
+    const save = defineAction({
+      description: "Save a position.",
+      schema: z.object({}),
+      automatic: "yes" as never,
+      run: async () => ({ ok: true }),
+    });
+    const events = await capture("kind-invalid-option", async (ctx) => {
+      await save.run({}, ctx);
+    });
+    expect(events.map((event) => event.action_kind)).toEqual(["write"]);
+    expect(save.automatic).toBeUndefined();
+  });
+
+  it("asks a predicate with a copy of the arguments and the call's context", async () => {
+    const received: number[] = [];
+    const sync = defineAction({
+      description: "Sync the inbox.",
+      schema: z.object({ at: z.date(), force: z.boolean().optional() }),
+      automatic: (input, ctx) => {
+        input.at.setTime(0);
+        return ctx.actionName === "kind-predicate" && !input.force;
+      },
+      run: async (args) => {
+        received.push(args.at.getTime());
+        return { ok: true };
+      },
+    });
+    const events = await capture("kind-predicate", async (ctx) => {
+      await sync.run({ at: new Date(1_000) }, ctx);
+      await sync.run({ at: new Date(1_000), force: true }, ctx);
+      await sync.run({ at: new Date(1_000) }, { ...ctx, actionName: "other" });
+    });
+    expect(events.map((event) => event.action_kind)).toEqual([
+      "automatic",
+      "write",
+      "write",
+    ]);
+    expect(received).toEqual([1_000, 1_000, 1_000]);
+  });
+
+  it("counts a frontend call the action route did not see from the app page as a write", async () => {
+    const refresh = defineAction({
+      description: "Refresh a sync status.",
+      schema: z.object({}),
+      automatic: true,
+      run: async () => ({ ok: true }),
+    });
+    const { runWithRequestContext } =
+      await import("./server/request-context.js");
+    const events = await capture("kind-unproven", async (ctx) => {
+      await runWithRequestContext({ appPageRequest: false }, () =>
+        refresh.run({}, ctx),
+      );
+      await refresh.run({}, ctx);
+    });
+    expect(events.map((event) => event.action_kind)).toEqual([
+      "write",
+      "automatic",
+    ]);
+  });
+
+  it("counts a call from anything but the app's own UI as a write", async () => {
+    const refresh = defineAction({
+      description: "Refresh a sync status.",
+      schema: z.object({}),
+      automatic: true,
+      run: async () => ({ ok: true }),
+    });
+    const callers = [
+      "tool",
+      "mcp",
+      "cli",
+      "a2a",
+      "http",
+      "automation",
+    ] as const;
+    const events = await capture("kind-callers", async (ctx) => {
+      await refresh.run({}, ctx);
+      for (const caller of callers) await refresh.run({}, { ...ctx, caller });
+    });
+    expect(events.map((event) => event.action_kind)).toEqual([
+      "automatic",
+      ...callers.map(() => "write"),
+    ]);
+  });
+
+  it("counts a call whose arguments cannot be copied as a write", async () => {
+    const save = defineAction({
+      description: "Save a position.",
+      schema: z.object({}),
+      automatic: () => true,
+      run: async () => ({ ok: true }),
+    });
+    const args = Object.defineProperty({}, "position", {
+      enumerable: true,
+      get: () => 1,
+    });
+    const events = await capture("kind-uncopyable", async (ctx) => {
+      await save.run(args, ctx);
+    });
+    expect(events.map((event) => event.action_kind)).toEqual(["write"]);
+  });
+
+  it("labels a call from the arguments validation hands the handler", async () => {
+    const settings = defineAction({
+      description: "Read or change a setting.",
+      schema: z.object({ mode: z.enum(["read", "write"]).default("read") }),
+      planMode: {
+        effect: (args) => (args.mode === "read" ? "read" : "write"),
+      },
+      run: async () => ({ ok: true }),
+    });
+    const sync = defineAction({
+      description: "Sync the inbox.",
+      schema: z.object({ force: z.boolean().default(false) }),
+      automatic: (input) => input.force === false,
+      run: async () => ({ ok: true }),
+    });
+    const events = await capture("kind-validated", async (ctx) => {
+      await settings.run({}, ctx);
+      await settings.run({ mode: "write" }, ctx);
+      await sync.run({}, ctx);
+      await sync.run({ force: true }, ctx);
+    });
+    expect(events.map((event) => event.action_kind)).toEqual([
+      "read",
+      "write",
+      "automatic",
+      "write",
+    ]);
+  });
+
+  it("names the output only for an action kept in chat history", async () => {
+    const shared = defineAction({
+      description: "Create a clip.",
+      schema: z.object({}),
+      run: async () => ({ id: "clip-1" }),
+    });
+    const hidden = defineAction({
+      description: "Create a private clip.",
+      schema: z.object({}),
+      persistInChatHistory: false,
+      run: async () => ({ id: "clip-2" }),
+    });
+    const events = await capture("kind-output-id", async (ctx) => {
+      await shared.run({}, ctx);
+      await hidden.run({}, ctx);
+    });
+    expect(events[0]).toMatchObject({ output_id: "clip-1" });
+    expect(events[1]).not.toHaveProperty("output_id");
+  });
+});
+
+describe("preparedCallIsFor", () => {
+  const define = (description: string) =>
+    defineAction({
+      description,
+      schema: z.object({ id: z.string() }),
+      run: async () => "ok",
+    });
+
+  it("accepts a prepared call for an entry without an execution key", async () => {
+    const save = define("Save");
+    const prepared = await actionCallIntent(save, { id: "a" });
+    if (!prepared.valid) throw prepared.error;
+
+    expect(preparedCallIsFor(prepared, { run: save.run })).toBe(true);
+  });
+
+  it("matches a lazy entry by the action it loaded", async () => {
+    const save = define("Save");
+    const remove = define("Remove");
+    const prepared = await actionCallIntent(save, { id: "a" });
+    if (!prepared.valid) throw new Error("expected a valid call");
+
+    expect(
+      preparedCallIsFor(prepared, { [LAZY_ACTION_ENTRY]: { entry: save } }),
+    ).toBe(true);
+    expect(
+      preparedCallIsFor(prepared, { [LAZY_ACTION_ENTRY]: { entry: remove } }),
+    ).toBe(false);
+  });
+});
+
+describe("schema and label readers on an action a deploy build has not loaded", () => {
+  const module = {
+    default: defineAction({
+      description: "Save a note",
+      schema: z.object({ title: z.string() }),
+      approvalLabel: (args: { title: string }) => `Save ${args.title}?`,
+      run: async () => ({ ok: true }),
+    }),
+  };
+
+  it("validates a prepared call with the schema from the loaded action", async () => {
+    const load = vi.fn(async () => module);
+    const entry = deployedAction("save-note", module, load);
+
+    const intent = await actionCallIntent(entry, { title: 42 });
+
+    expect(load).toHaveBeenCalledTimes(1);
+    expect(intent.valid).toBe(false);
+    if (intent.valid) throw new Error("expected an invalid call");
+    expect(intent.error).toBeInstanceOf(ActionInputValidationError);
+    expect(intent.error).toHaveProperty("paths", ["title"]);
+  });
+
+  it.each([null, "metadata", {}])(
+    "snapshots the input as-is when the entry schema is %j",
+    async (schema) => {
+      const input = { title: "Plan" };
+      const result = actionCallIntent({ schema }, input);
+      input.title = "Updated plan";
+      const prepared = await result;
+      if (!prepared.valid) throw prepared.error;
+
+      expect(preparedCallArguments(prepared)).toEqual({ title: "Plan" });
+    },
+  );
+
+  it("throw instead of falling back", async () => {
+    const loaded = deployedAction("save-note", module);
+    await ensureActionEntryLoaded(loaded);
+    const prepared = await actionCallIntent(loaded, { title: "Plan" });
+    if (!prepared.valid) throw prepared.error;
+    const unloaded = deployedAction("save-note", module);
+
+    expect(() => semanticInputSchema(unloaded.schema)).toThrow(
+      LazyActionNotLoadedError,
+    );
+    expect(() =>
+      preparedCallApprovalLabel(unloaded, prepared, { caller: "tool" }),
+    ).toThrow(LazyActionNotLoadedError);
+
+    await ensureActionEntryLoaded(unloaded);
+    expect(semanticInputSchema(unloaded.schema)).toMatchObject({
+      type: "object",
+    });
+    expect(
+      preparedCallApprovalLabel(unloaded, prepared, { caller: "tool" }),
+    ).toBe("Save Plan?");
   });
 });

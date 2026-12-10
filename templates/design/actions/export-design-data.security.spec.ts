@@ -1,19 +1,11 @@
 import JSZip from "jszip";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => {
-  const selectChain = {
-    from: vi.fn(),
-    where: vi.fn(),
-  };
-  selectChain.from.mockReturnValue(selectChain);
-
-  return {
-    resolveAccess: vi.fn(),
-    selectChain,
-    trySaveExportFile: vi.fn().mockResolvedValue({}),
-  };
-});
+const mocks = vi.hoisted(() => ({
+  resolveAccess: vi.fn(),
+  readDesignFiles: vi.fn(),
+  trySaveExportFile: vi.fn().mockResolvedValue({}),
+}));
 
 vi.mock("@agent-native/core/sharing", () => ({
   registerShareableResource: vi.fn(),
@@ -21,12 +13,11 @@ vi.mock("@agent-native/core/sharing", () => ({
 }));
 
 vi.mock("../server/db/index.js", () => ({
-  getDb: vi.fn(() => ({
-    select: vi.fn(() => mocks.selectChain),
-  })),
-  schema: {
-    designFiles: { designId: "designFiles.designId" },
-  },
+  getDb: vi.fn(() => ({})),
+}));
+
+vi.mock("../server/lib/design-file-order.js", () => ({
+  readDesignFilesInEditorOrder: mocks.readDesignFiles,
 }));
 
 vi.mock("../server/lib/design-export.js", async (importOriginal) => {
@@ -55,7 +46,7 @@ describe("viewer design-data exports", () => {
 
   beforeEach(() => {
     mocks.resolveAccess.mockReset();
-    mocks.selectChain.where.mockReset();
+    mocks.readDesignFiles.mockReset();
     mocks.trySaveExportFile.mockClear();
     mocks.resolveAccess.mockResolvedValue({
       role: "viewer",
@@ -67,7 +58,7 @@ describe("viewer design-data exports", () => {
         data: designData,
       },
     });
-    mocks.selectChain.where.mockResolvedValue([
+    mocks.readDesignFiles.mockResolvedValue([
       {
         id: "file_123",
         filename: "index.html",

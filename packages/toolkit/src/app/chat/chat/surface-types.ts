@@ -1,6 +1,7 @@
 import type {
   AgentRequestContext,
   AgentTransport,
+  AgentToolCall,
 } from "@agent-native/agentkit/protocol";
 import type { AgentChatAttachment } from "@agent-native/core";
 import type { AgentChatMessage } from "@agent-native/core/client/agent-chat";
@@ -18,6 +19,10 @@ import type {
   AgentSuggestionInput,
   ComposerContextMenuItem,
   ComposerContextSnapshot,
+  MentionItem,
+  MentionMediaRenderer,
+  MentionPopoverOptions,
+  Reference,
 } from "@agent-native/toolkit/composer";
 import type {
   ComposerAgentOption,
@@ -27,6 +32,7 @@ import type {
 import type { ExportedMessageRepository } from "@assistant-ui/react";
 import type * as React from "react";
 
+import type { AgentUserMessageMentionsRenderInput } from "../../agentkit/react/components.js";
 import type { AgentKitWorkedForSummaryRenderProps } from "../../agentkit/react/context.js";
 import type { AgentChatDataChartLayout } from "../../agentkit/react/data-chart-layout.js";
 import type { AgentMessageContentOrderResolver } from "../../agentkit/react/message-content-order.js";
@@ -141,6 +147,9 @@ export type AssistantChatThreadFooterSlot =
       tabId: string | null;
     }) => React.ReactNode);
 
+/** Key of the composer item that names the resource a scoped chat is open on. */
+export const AGENT_RESOURCE_CONTEXT_KEY = "agent-current-resource-context";
+
 export type AssistantChatSuggestionVisibility =
   | "always"
   | "after-agent-response";
@@ -250,6 +259,19 @@ export interface AssistantChatProps {
     | "hidden";
   /** When suggestions become visible. Full-page chat can defer them until the agent has replied. */
   suggestionVisibility?: AssistantChatSuggestionVisibility;
+  /**
+   * How the row of suggestions above the composer lays out: one line that
+   * scrolls sideways, or wrapped onto as many lines as it needs. Default:
+   * "single-line".
+   */
+  suggestionLayout?: "wrap" | "single-line";
+  /**
+   * Called with true once the chat in view shows everything it opens with:
+   * its restored messages, whether it can chat, and its first suggestions.
+   * False while it still waits on one, so a host can hold one placeholder
+   * instead of showing each part as it lands.
+   */
+  onSettledChange?: (settled: boolean) => void;
   /** Optional content rendered as part of the conversation before persisted messages. */
   threadContentSlot?: AssistantChatThreadFooterSlot;
   /** Optional content rendered at the bottom of the scrollable thread, after messages. */
@@ -275,6 +297,7 @@ export interface AssistantChatProps {
   workedForRowLayout?: AgentChatWorkedForRowLayout;
   /** Optional duration text for the shared completed-work row. */
   formatWorkedForDuration?: (durationMs: number) => string;
+  composerDefaultModelLabel?: string | undefined;
   /** Whether to show the header bar. Default: true */
   showHeader?: boolean;
   /** CSS class for the outer container */
@@ -306,6 +329,23 @@ export interface AssistantChatProps {
   ) => void;
   /** Optional content rendered just above the composer input */
   composerSlot?: React.ReactNode;
+  /** Optional row rendered inside the message box, above its context chips. */
+  composerHeaderSlot?: React.ReactNode;
+  composerProviderSetupSlot?: React.ReactNode;
+  admitComposerMessage?: (input: {
+    text: string;
+    files: readonly File[];
+    references: readonly Reference[];
+    model?: string | undefined;
+    engine?: string | undefined;
+    validateScope: () => void;
+  }) => Promise<{ threadId: string }>;
+  onComposerAttachmentsChange?: (files: File[]) => void;
+  queuedComposerPlaceholder?: string;
+  stopButtonLabel?: string;
+  workingLabel?: string;
+  resolveToolStepLabel?: (tool: AgentToolCall) => string | undefined;
+  renderToolStepDetails?: (tool: AgentToolCall) => React.ReactNode;
   /** Optional shared context banner rendered above the composer input. */
   composerContextBannerSlot?: React.ReactNode;
   /** Optional renderer for the shared work-summary disclosure row. */
@@ -358,6 +398,26 @@ export interface AssistantChatProps {
   composerToolbarSlot?: React.ReactNode;
   /** Optional action rendered beside the voice/send controls. */
   composerExtraActionButton?: React.ReactNode;
+  /** Host items for the composer's @ popover, filtered by what the user types. */
+  composerMentionItems?: MentionItem[] | undefined;
+  /** Keep the built-in @ search (files, agents) beside the host items. Defaults to true. */
+  composerIncludeDefaultMentionSearch?: boolean | undefined;
+  /** Opt-in @ popover tweaks. Leaving it out keeps the default popover. */
+  composerMentionPopoverOptions?: MentionPopoverOptions | undefined;
+  /**
+   * Draws mention media (popover rows, composer chips, sent messages) for the
+   * mention kinds the host owns; return undefined to keep the built-in icon.
+   */
+  renderMentionMedia?: MentionMediaRenderer | undefined;
+  /**
+   * "above" takes a sent message's mentions out of its text and shows them as
+   * a row of chips above it. Defaults to "inline".
+   */
+  userMessageMentionPlacement?: "inline" | "above" | undefined;
+  /** Replaces the default chip row when mentions are drawn above the text. */
+  renderUserMessageMentions?:
+    | ((input: AgentUserMessageMentionsRenderInput) => React.ReactNode)
+    | undefined;
   /** Allow file input when storage is ready. Defaults to true. */
   composerAttachmentsEnabled?: boolean;
   /** Show app context menu and selection entries; staged context remains available. */
@@ -370,6 +430,8 @@ export interface AssistantChatProps {
   composerDisabled?: boolean;
   /** Block sending while keeping the composer editable. */
   composerSubmissionDisabled?: boolean;
+  /** The model choice is still loading: Enter is held and sent once it resolves. */
+  composerModelSelectionPending?: boolean;
   /** Placeholder to show while the composer is disabled by the host surface. */
   composerDisabledPlaceholder?: string;
   /** When true, skip the restore skeleton (used for freshly created threads with no messages) */
