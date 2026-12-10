@@ -13,7 +13,9 @@ import {
   searchAnalyticsDictionaryCatalog,
   searchTerms,
   type AnalyticsQueryCatalogCandidate,
+  type DbtSemanticLayerSearchStatus,
 } from "./analytics-query-catalog";
+import { withSourceLeadersFirst } from "./analytics-sources";
 import { renderDataDictionary } from "./data-dictionary-context";
 import {
   loadDbtMetricCatalog,
@@ -50,6 +52,7 @@ export interface AnalyticsPromptReferences {
   jevPromptCandidates: AnalyticsPromptCandidate[];
   jevFallbackCandidateIds: string[];
   prefetchStatus: AnalyticsPrefetchStatus;
+  contextNote?: string;
 }
 
 const CATALOG_TOOL_NAMES = new Set([
@@ -602,12 +605,31 @@ type RankedCandidate = {
 
 function noPromptReferences(
   prefetchStatus: AnalyticsPrefetchStatus,
+  contextNote?: string,
 ): AnalyticsPromptReferences {
   return {
     jevPromptCandidates: [],
     jevFallbackCandidateIds: [],
     prefetchStatus,
+    ...(contextNote ? { contextNote } : {}),
   };
+}
+
+function dbtMetricDirectoryNote(
+  dbt: DbtSemanticLayerSearchStatus | null | undefined,
+): string | undefined {
+  if (!dbt?.metrics?.length) return undefined;
+  const connections = dbt.connections
+    .filter((connection) => connection.status !== "failed")
+    .map(({ label, id }) => `${label} (\`${id}\`)`)
+    .join(", ");
+  return [
+    `Live dbt Semantic Layer metrics${dbt.status === "partial" ? " (catalog partly unreadable; more may exist)" : ""}. These are owner-defined: when one measures what the user asks, query it with \`query-dbt-semantic-metric\`${connections ? ` on ${connections}` : ""}.`,
+    ...dbt.metrics.map(
+      ({ name, type, summary }) =>
+        `- ${name}${type ? ` (${type.toLowerCase()})` : ""}${summary ? `: ${summary}` : ""}`,
+    ),
+  ].join("\n");
 }
 
 /** Core frames recent turns with these labels; they are not part of the ask,
@@ -690,6 +712,7 @@ export async function retrieveAnalyticsPromptReferences(input: {
   // holds even when this lookup found candidates.
   let catalogComplete: boolean;
   let dbtStatus: "complete" | "pending" | "failed";
+  let contextNote: string | undefined;
   try {
     const search = await beforeDeadline(
       (signal) =>
@@ -714,6 +737,7 @@ export async function retrieveAnalyticsPromptReferences(input: {
       search.value.dictionarySearchStatus === "available" &&
       !search.value.truncated &&
       !search.value.dictionarySearchTruncated;
+    contextNote = dbtMetricDirectoryNote(search.value.dbtSemanticLayer);
     const dbt = search.value.dbtSemanticLayer?.status;
     dbtStatus =
       dbt === "pending"
@@ -735,7 +759,7 @@ export async function retrieveAnalyticsPromptReferences(input: {
         ? "timed_out"
         : found;
   if (searchResults.length === 0) {
-    return noPromptReferences(completeStatus("empty"));
+    return noPromptReferences(completeStatus("empty"), contextNote);
   }
 
   let ranked: RankedCandidate[] = searchResults.map((candidate) => ({
@@ -761,7 +785,10 @@ export async function retrieveAnalyticsPromptReferences(input: {
     );
   }
 
-  const shortlisted = ranked.slice(0, PROMPT_CANDIDATE_LIMIT);
+  const shortlisted = withSourceLeadersFirst(
+    ranked,
+    ({ candidate }) => candidate,
+  ).slice(0, PROMPT_CANDIDATE_LIMIT);
   const jevPromptCandidates = shortlisted.map(
     ({ candidate, similarity }, index) => {
       const id = `analytics-reference-${index + 1}`;
@@ -791,5 +818,6 @@ export async function retrieveAnalyticsPromptReferences(input: {
       .slice(0, FALLBACK_CANDIDATE_LIMIT)
       .map((candidate) => candidate.id),
     prefetchStatus: completeStatus("ok"),
+    ...(contextNote ? { contextNote } : {}),
   };
 }
