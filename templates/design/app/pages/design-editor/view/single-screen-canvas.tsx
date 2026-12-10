@@ -4,6 +4,7 @@ import {
   LiveCursorOverlay,
 } from "@agent-native/toolkit/collab-ui";
 import type { MotionPrototypeTransitionDecodeResult } from "@shared/motion-prototype-transition";
+import { isRunningAppSourceType } from "@shared/source-mode";
 import { visualEditPreviewForViewer } from "@shared/visual-edit-preview";
 
 import { DesignCanvas } from "@/components/design/DesignCanvas";
@@ -34,6 +35,7 @@ import {
   getPrototypeDestinationFrameId,
   runPrototypeNavigationTransition,
 } from "../prototype-navigation-transition";
+import { screenEditorMode } from "../screen-editor-mode";
 import type { DesignData } from "../types";
 
 export function renderSingleScreenCanvas({
@@ -234,7 +236,14 @@ export function renderSingleScreenCanvas({
     handleExitReviewCommentMode,
     handleModeChange,
     handleSidebarScreenSelect,
+    anStudioCanvas,
   } = editorModes;
+  const activeScreenMode = screenEditorMode({
+    mode,
+    anStudioCanvas,
+    isRunningApp: isRunningAppSourceType(activeCanvasSourceType),
+  });
+
   const {
     selectedLayerSelectorGroupsByScreen,
     lockedLayerSelectors,
@@ -432,7 +441,9 @@ export function renderSingleScreenCanvas({
               })
             : undefined
         }
-        blockPreviewInteraction={remoteVisualEditPending && mode === "interact"}
+        blockPreviewInteraction={
+          remoteVisualEditPending && activeScreenMode === "interact"
+        }
         writableSourcePath={
           canEditDesign && !activeScreenSnapshotOnly
             ? activeLocalhostWritablePath
@@ -484,8 +495,10 @@ export function renderSingleScreenCanvas({
         gradientEditTarget={inScreenGradientEditTarget}
         onGradientEditChange={handleInScreenGradientEditChange}
         statePreviewTarget={statePreviewTarget}
-        editMode={activeScreenSnapshotOnly || mode === "edit"}
-        interactMode={!activeScreenSnapshotOnly && mode === "interact"}
+        editMode={activeScreenSnapshotOnly || activeScreenMode === "edit"}
+        interactMode={
+          !activeScreenSnapshotOnly && activeScreenMode === "interact"
+        }
         centerInteractPreview={responsiveInteractActive}
         readOnly={!canEditActiveVisualScreen}
         scaleMode={activeTool === "scale"}
@@ -548,14 +561,18 @@ export function renderSingleScreenCanvas({
         }
         onElementDblClickText={handleElementDblClickText}
         tweakValues={cssVarValues}
-        pinMode={mode === "interact" ? interactCapture.commentActive : pinMode}
+        pinMode={
+          activeScreenMode === "interact"
+            ? interactCapture.commentActive
+            : pinMode
+        }
         commentPinsHidden={
-          mode === "interact"
+          activeScreenMode === "interact"
             ? !interactCapture.commentPinsShown
             : commentPinsHidden
         }
         onExitPinMode={
-          mode === "interact"
+          activeScreenMode === "interact"
             ? interactCapture.stopComment
             : handleExitReviewCommentMode
         }
@@ -601,7 +618,7 @@ export function renderSingleScreenCanvas({
             runPrototypeNavigationTransition(
               transition.status === "valid" ? transition.transition : undefined,
               () => {
-                if (mode === "interact") {
+                if (activeScreenMode === "interact") {
                   handleModeChange("interact", {
                     targetFileId: match.id,
                     keepInteractDevice: true,
