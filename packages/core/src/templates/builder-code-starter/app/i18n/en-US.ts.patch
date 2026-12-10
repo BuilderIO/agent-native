@@ -35,4 +35,4 @@
    composerSources: {
      reference: "Reference a conversation…",
      group: "Conversations",
-     authentication: "Sign in to add a reference.",
+     people: "People",

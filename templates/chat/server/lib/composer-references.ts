@@ -59,7 +59,7 @@ export async function searchPeopleReferences(query: string, event?: H3Event) {
   const search = query.trim().slice(0, 200).toLowerCase();
   const people = [];
   for (const email of emails) {
-    const name = profiles.get(email)?.name?.trim();
+    const name = profiles.get(email)?.name.trim();
     const named = !!name && !isEmailDerivedName(name, email);
     if (
       search &&
