@@ -21,6 +21,13 @@ const mocks = vi.hoisted(() => {
         filename: "designFiles.filename",
         fileType: "designFiles.fileType",
       },
+      designFusionEdits: {
+        designId: "designFusionEdits.designId",
+        batchId: "designFusionEdits.batchId",
+        frameId: "designFusionEdits.frameId",
+        status: "designFusionEdits.status",
+        change: "designFusionEdits.change",
+      },
     },
     assertAccess: vi.fn(),
     createFileRun: vi.fn(),
@@ -364,7 +371,11 @@ describe("capture-screen-to-canvas", () => {
 
     const baseline = '<p data-agent-native-node-id="title">old</p>';
     const old = annotateScreenHtmlForPersist(baseline, "html");
-    function stageRefresh(frameContent: string, writes = true): void {
+    function stageRefresh(
+      frameContent: string,
+      writes = true,
+      sent?: Array<Record<string, unknown>>,
+    ): void {
       mocks.uploadFile.mockResolvedValue({
         url: "https://cdn.example.com/capture.png",
         provider: "test",
@@ -384,6 +395,7 @@ describe("capture-screen-to-canvas", () => {
         .mockResolvedValueOnce([
           { id: "about", filename: "about.html", content: frameContent },
         ]);
+      if (sent) mocks.selectLimit.mockResolvedValueOnce(sent);
       if (!writes) return;
       mocks.selectLimit.mockImplementationOnce(async () => {
         const written = mocks.updateFileRun.mock.calls.at(-1)?.[0] as
@@ -443,6 +455,64 @@ describe("capture-screen-to-canvas", () => {
           reapply: [
             expect.objectContaining({ nodeId: "title", after: "edited" }),
           ],
+        },
+      );
+    });
+
+    const sentTextEdit = {
+      change: JSON.stringify({
+        frameId: "about",
+        nodeId: "title",
+        anchor: { file: "src/Title.tsx", line: 3, column: 1 },
+        property: "text",
+        before: "old",
+        after: "edited",
+        scope: "all-copies",
+      }),
+    };
+
+    it("drops a sent edit that already landed instead of rebuilding it", async () => {
+      stageRefresh(
+        annotateScreenHtmlForPersist(baseline.replace("old", "edited"), "html"),
+        true,
+        [sentTextEdit],
+      );
+      await action.run({
+        designId: "design-1",
+        sourceFileId: "home",
+        mode: "page",
+        html,
+        app,
+        refreshFrameId: "about",
+        buildBatchId: "batch-1",
+      });
+      expect(mocks.settleBuildBatch).toHaveBeenCalledWith(
+        "design-1",
+        "batch-1",
+        "about",
+        undefined,
+        { reapply: [] },
+      );
+    });
+
+    it("keeps an undo made during the run so the build plays it back", async () => {
+      stageRefresh(old, true, [sentTextEdit]);
+      await action.run({
+        designId: "design-1",
+        sourceFileId: "home",
+        mode: "page",
+        html,
+        app,
+        refreshFrameId: "about",
+        buildBatchId: "batch-1",
+      });
+      expect(mocks.settleBuildBatch).toHaveBeenCalledWith(
+        "design-1",
+        "batch-1",
+        "about",
+        undefined,
+        {
+          reapply: [expect.objectContaining({ nodeId: "title", after: "old" })],
         },
       );
     });
