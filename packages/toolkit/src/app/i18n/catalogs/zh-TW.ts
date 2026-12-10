@@ -31,7 +31,7 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "無法載入內容脈絡。",
   "composer.contextLinkRequired": "請輸入連結。",
   "composer.submitFailed": "無法提交。請重試。",
-  "composer.waitingToSend": "等待傳送",
+  "composer.buildingDesignChanges": "正在建置設計變更",
   "composer.cancelSend": "取消",
   "composer.attachmentsRemainAfterSubmit":
     "訊息已送出，但仍有附件。請先移除附件再傳送下一則訊息。",

@@ -35,7 +35,7 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "Impossible de charger le contexte.",
   "composer.contextLinkRequired": "Saisissez un lien.",
   "composer.submitFailed": "Envoi impossible. Réessayez.",
-  "composer.waitingToSend": "En attente d’envoi",
+  "composer.buildingDesignChanges": "Création des modifications de design",
   "composer.cancelSend": "Annuler",
   "composer.attachmentsRemainAfterSubmit":
     "Le message a été envoyé, mais certaines pièces jointes restent. Supprimez-les avant de renvoyer.",

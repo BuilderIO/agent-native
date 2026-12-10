@@ -1331,7 +1331,7 @@ function PromptComposerInner({
               </Button>
             }
           >
-            {t("composer.waitingToSend")}
+            {t("composer.buildingDesignChanges")}
           </ComposerNotice>
         ) : null}
         {providerSetupRequired ? (

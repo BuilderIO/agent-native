@@ -42,10 +42,14 @@ export function useBackgroundBuild({
   const changesRef = useRef(changes);
   changesRef.current = changes;
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const scheduled = useRef(false);
   const dirty = useRef(false);
   const idleWaiters = useRef<Array<() => void>>([]);
 
-  const cancel = () => clearTimeout(timer.current);
+  const cancel = () => {
+    scheduled.current = false;
+    clearTimeout(timer.current);
+  };
   const buildNow = async () => {
     cancel();
     const result = await build.mutateAsync({ designId });
@@ -53,7 +57,9 @@ export function useBackgroundBuild({
   };
   const schedule = () => {
     cancel();
+    scheduled.current = true;
     timer.current = setTimeout(() => {
+      scheduled.current = false;
       buildNow().catch((error: Error) => {
         if (!reportLimit(error))
           toast.add({ type: "error", title: error.message });
@@ -71,10 +77,7 @@ export function useBackgroundBuild({
 
   useEffect(() => {
     if (!enabled) return;
-    const down = () => {
-      setPointerDown(true);
-      if (changesRef.current.length > 0) dirty.current = true;
-    };
+    const down = () => setPointerDown(true);
     const up = () => setPointerDown(false);
     window.addEventListener("pointerdown", down);
     window.addEventListener("pointerup", up);
@@ -95,7 +98,10 @@ export function useBackgroundBuild({
 
   useEffect(() => {
     if (!enabled) return;
-    if (paused) return cancel();
+    if (paused) {
+      if (scheduled.current) dirty.current = true;
+      return cancel();
+    }
     if (dirty.current) {
       dirty.current = false;
       schedule();
