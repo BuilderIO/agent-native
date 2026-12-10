@@ -251,6 +251,10 @@ export const gridBackdropCssInputs = {
     description:
       "Alpha mask that sets where the pattern shows: opaque where it is strongest. The default calms the center and fades the pattern out over the extent.",
   },
+  "--grid-backdrop-opacity": {
+    fallback: "1",
+    description: "Fades the whole pattern; 0.5 shows it at half strength.",
+  },
 } as const satisfies CssInputs;
 
 export const loadingScreenCssInputs = {
