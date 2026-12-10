@@ -88,7 +88,7 @@ const { buildAssistantTurnFromRunJournal } =
   await import("./run-thread-projector.js");
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await ensureRunTables();
   await pglite.exec(
     "CREATE TABLE stop_projection_saves (run_id TEXT PRIMARY KEY, reply TEXT)",
@@ -555,7 +555,7 @@ describe("durable abort with queued batch events", () => {
       });
 
       await pglite.query(
-        "UPDATE agent_execution_leases SET lease_expires_at = clock_timestamp() - INTERVAL '1 second' WHERE thread_id = ? AND turn_id = ?",
+        "UPDATE agent_execution_leases SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp() WHERE thread_id = ? AND turn_id = ?",
         [runId, runId],
       );
       await insertRun(`${runId}-successor`, runId, runId);
@@ -639,7 +639,7 @@ describe("durable abort with queued batch events", () => {
 
       run.abort.abort("user");
       await pglite.query(
-        "UPDATE agent_execution_leases SET lease_expires_at = clock_timestamp() - INTERVAL '1 second' WHERE thread_id = ? AND turn_id = ?",
+        "UPDATE agent_execution_leases SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp() WHERE thread_id = ? AND turn_id = ?",
         [runId, runId],
       );
       await insertRun(`${runId}-successor`, runId, runId);
@@ -704,7 +704,7 @@ describe("durable abort with queued batch events", () => {
     try {
       await entered.promise;
       await pglite.query(
-        "UPDATE agent_execution_leases SET lease_expires_at = clock_timestamp() - INTERVAL '1 second' WHERE thread_id = ? AND turn_id = ?",
+        "UPDATE agent_execution_leases SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp() WHERE thread_id = ? AND turn_id = ?",
         [runId, runId],
       );
       await insertRun(`${runId}-successor`, runId, runId);

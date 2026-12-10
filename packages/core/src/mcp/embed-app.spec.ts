@@ -14,13 +14,35 @@ import {
   MCP_APP_PANE_FILL_MAX_HEIGHT,
   mcpAppHostFillsContainer,
 } from "../shared/mcp-app-display.js";
+import { MCP_APP_EMBED_BASE_PATH_RESOLVER_SOURCE } from "../shared/mcp-app-widget-embed-source.js";
 import {
   embedTokenStorageKey,
   mcpChatBridgeStorageKey,
-  resolveMcpAppEmbedBasePath,
 } from "../shared/mcp-app-widget-embed.js";
 import { embedApp, MCP_APP_REQUEST_ORIGIN_CSP_SOURCE } from "./embed-app.js";
 import { HIDDEN_EMBED_URL } from "./embed-redaction.js";
+
+// The stable resolver literal has its own indentation, so swap it for a short
+// stub before the specs slice function bodies out of the HTML by indentation.
+function withStubResolver(html: string): string {
+  const resolverSource = `var resolveMcpAppEmbedBasePath = ${MCP_APP_EMBED_BASE_PATH_RESOLVER_SOURCE};`;
+  expect(html).toContain(resolverSource);
+  return html.replace(
+    resolverSource,
+    () => `var resolveMcpAppEmbedBasePath = function(_mode, target, options) {
+      var pathname = String(target).split(/[?#]/, 1)[0] || "/";
+      var mounts = Array.isArray(options.workspaceAppMountPaths)
+        ? options.workspaceAppMountPaths
+        : [];
+      var match = mounts
+        .filter(function (mount) { return pathname === mount || pathname.startsWith(mount + "/"); })
+        .sort(function (left, right) { return right.length - left.length; })[0];
+      if (match) return match;
+      if (options.explicitRootPath === true) return "";
+      return undefined;
+    };`,
+  );
+}
 
 describe("embedApp", () => {
   it("transplants app documents in ChatGPT and Claude MCP sandboxes", async () => {
@@ -222,7 +244,7 @@ describe("embedApp", () => {
     expect(html).toContain("app.requestDisplayMode");
     expect(html).toContain('rpcRequest("ui/open-link"');
     expect(html).toContain("function openLinkRecordFrom(value)");
-    expect(html).toContain("return withChatBridgeParam(value)");
+    expect(html).toContain("return withChatBridgeParam(url)");
     expect(html).not.toContain("shouldDirectRenderEmbed");
     expect(html).toContain("claudemcpcontent\\.com");
     expect(html).toContain("isClaudeMcpContentHost()");
@@ -254,10 +276,11 @@ describe("embedApp", () => {
 
   it("writes child workspace credentials before running child config scripts", async () => {
     const resource = embedApp();
-    const html =
+    const html = withStubResolver(
       typeof resource.html === "function"
         ? resource.html({ actionName: "open_app", appId: "demo" })
-        : resource.html;
+        : resource.html,
+    );
     const functionSource = (name: string) => {
       const source = html.match(
         new RegExp(
@@ -316,24 +339,7 @@ describe("embedApp", () => {
       appUrl: URL,
       appConfig: Record<string, unknown>,
     ) => Record<string, unknown>;
-    const resolverSource = `var resolveMcpAppEmbedBasePath = ${resolveMcpAppEmbedBasePath.toString()};`;
-    const installRuntimeSource = functionSource(
-      "installExternalEmbedRuntime",
-    ).replace(
-      resolverSource,
-      `var resolveMcpAppEmbedBasePath = function(_mode, target, options) {
-        var pathname = String(target).split(/[?#]/, 1)[0] || "/";
-        var mounts = Array.isArray(options.workspaceAppMountPaths)
-          ? options.workspaceAppMountPaths
-          : [];
-        var match = mounts
-          .filter(function (mount) { return pathname === mount || pathname.startsWith(mount + "/"); })
-          .sort(function (left, right) { return right.length - left.length; })[0];
-        if (match) return match;
-        if (options.explicitRootPath === true) return "";
-        return undefined;
-      };`,
-    );
+    const installRuntimeSource = functionSource("installExternalEmbedRuntime");
     expect(installRuntimeSource).toContain(
       "var resolveMcpAppEmbedBasePath = function(_mode",
     );
@@ -441,32 +447,108 @@ describe("embedApp", () => {
     expect([...stored.entries()]).toEqual(storedBeforeUnresolvedTarget);
   });
 
-  it("forwards transplanted workspace credentials only within the target mount", async () => {
+  it("resolves transplanted link and script URLs against the app origin when the sandbox blocks <base>", () => {
     const resource = embedApp();
     const html =
       typeof resource.html === "function"
         ? resource.html({ actionName: "open_app", appId: "demo" })
         : resource.html;
+    const source = html.match(
+      /    function installBaseUrlFallback\(baseHref\) \{[\s\S]*?\n    \}\n/,
+    )?.[0];
+    expect(source).toBeTruthy();
+
+    class FakeElement {
+      attrs = new Map<string, string>();
+      setAttribute(name: string, value: string) {
+        this.attrs.set(name, value);
+      }
+    }
+    class FakeLink extends FakeElement {
+      private url = "";
+      get href() {
+        return this.url;
+      }
+      set href(value: string) {
+        this.url = value;
+      }
+    }
+    class FakeScript extends FakeElement {}
+    class FakeImage extends FakeElement {}
+    const baseHref = "https://app.example/crm/records/1";
+    const install = (baseURI: string) =>
+      new Function(
+        "document",
+        "Element",
+        "HTMLLinkElement",
+        "HTMLScriptElement",
+        "HTMLImageElement",
+        `${source}; return installBaseUrlFallback;`,
+      )({ baseURI }, FakeElement, FakeLink, FakeScript, FakeImage) as (
+        href: string,
+      ) => void;
+
+    const link = new FakeLink();
+    install("https://sandbox.claudemcpcontent.example/")(baseHref);
+    link.href = "/crm/assets/entry.client-abc.js";
+    expect(link.href).toBe(
+      "https://app.example/crm/assets/entry.client-abc.js",
+    );
+    link.href = "https://cdn.example/x.js";
+    expect(link.href).toBe("https://cdn.example/x.js");
+    const script = new FakeScript();
+    script.setAttribute("src", "/crm/assets/manifest-abc.js");
+    expect(script.attrs.get("src")).toBe(
+      "https://app.example/crm/assets/manifest-abc.js",
+    );
+    script.setAttribute("data-x", "/untouched");
+    expect(script.attrs.get("data-x")).toBe("/untouched");
+
+    class AppliedElement {
+      setAttribute() {}
+    }
+    class AppliedLink {
+      private url = "";
+      get href() {
+        return this.url;
+      }
+      set href(value: string) {
+        this.url = value;
+      }
+    }
+    const nativeSetAttribute = AppliedElement.prototype.setAttribute;
+    new Function(
+      "document",
+      "Element",
+      "HTMLLinkElement",
+      "HTMLScriptElement",
+      "HTMLImageElement",
+      `${source}; return installBaseUrlFallback;`,
+    )(
+      { baseURI: baseHref },
+      AppliedElement,
+      AppliedLink,
+      FakeScript,
+      FakeImage,
+    )(baseHref);
+    expect(AppliedElement.prototype.setAttribute).toBe(nativeSetAttribute);
+    const applied = new AppliedLink();
+    applied.href = "/crm/a.js";
+    expect(applied.href).toBe("/crm/a.js");
+  });
+
+  it("forwards transplanted workspace credentials only within the target mount", async () => {
+    const resource = embedApp();
+    const html = withStubResolver(
+      typeof resource.html === "function"
+        ? resource.html({ actionName: "open_app", appId: "demo" })
+        : resource.html,
+    );
     const installRuntimeSource = html.match(
       /    function installExternalEmbedRuntime\(config\) \{[\s\S]*?\n    \}\n/,
     )?.[0];
     expect(installRuntimeSource).toBeTruthy();
-    const resolverSource = `var resolveMcpAppEmbedBasePath = ${resolveMcpAppEmbedBasePath.toString()};`;
-    const runtimeSource = (installRuntimeSource as string).replace(
-      resolverSource,
-      `var resolveMcpAppEmbedBasePath = function(_mode, target, options) {
-        var pathname = String(target).split(/[?#]/, 1)[0] || "/";
-        var mounts = Array.isArray(options.workspaceAppMountPaths)
-          ? options.workspaceAppMountPaths
-          : [];
-        var match = mounts
-          .filter(function (mount) { return pathname === mount || pathname.startsWith(mount + "/"); })
-          .sort(function (left, right) { return right.length - left.length; })[0];
-        if (match) return match;
-        if (options.explicitRootPath === true) return "";
-        return undefined;
-      };`,
-    );
+    const runtimeSource = installRuntimeSource as string;
     expect(runtimeSource).toContain(
       "var resolveMcpAppEmbedBasePath = function(_mode",
     );
@@ -622,6 +704,18 @@ describe("embedApp", () => {
     const sameMountHeaders = new Headers(forwarded[0]?.init?.headers);
     expect(sameMountHeaders.get("Authorization")).toBe("Bearer deck-token");
     expect(sameMountHeaders.get("X-Agent-Native-Embed-Target")).toBe(
+      "/deck/reports",
+    );
+
+    await installedFetch("/deck/assets/auth-client.js?__an_build=abc123");
+    const staticAssetHeaders = new Headers(forwarded.pop()?.init?.headers);
+    expect(staticAssetHeaders.get("Authorization")).toBeNull();
+    expect(staticAssetHeaders.get("X-Agent-Native-Embed-Target")).toBeNull();
+
+    await installedFetch("/deck/api/assets/logo.png");
+    const apiAssetHeaders = new Headers(forwarded.pop()?.init?.headers);
+    expect(apiAssetHeaders.get("Authorization")).toBe("Bearer deck-token");
+    expect(apiAssetHeaders.get("X-Agent-Native-Embed-Target")).toBe(
       "/deck/reports",
     );
 
@@ -932,10 +1026,13 @@ describe("embedApp", () => {
     )?.[1];
     expect(pickerSource).toBeDefined();
 
+    const webUrlSource = html.match(
+      /(function webUrl\(value\) \{[\s\S]*?\n    \})/,
+    )?.[1];
     const firstNonEmbedStartUrl = new Function(
       "hiddenEmbedUrl",
       "isEmbedStartUrl",
-      `${pickerSource}; return firstNonEmbedStartUrl;`,
+      `${webUrlSource}; ${pickerSource}; return firstNonEmbedStartUrl;`,
     )(HIDDEN_EMBED_URL, (value: string) =>
       value.includes("/_agent-native/embed/start"),
     ) as (values: unknown[]) => string;
@@ -949,6 +1046,53 @@ describe("embedApp", () => {
       ]),
     ).toBe("/inbox/thread-1");
     expect(firstNonEmbedStartUrl([HIDDEN_EMBED_URL])).toBe("");
+    expect(
+      firstNonEmbedStartUrl([
+        "javascript:alert(1)",
+        "file:///etc/hosts",
+        "https://app.example.test/inbox",
+      ]),
+    ).toBe("https://app.example.test/inbox");
+    expect(firstNonEmbedStartUrl(["javascript:alert(1)"])).toBe("");
+  });
+
+  it("asks the host to open only http and https links", async () => {
+    const resource = embedApp({ title: "Dashboard" });
+    const html =
+      typeof resource.html === "function"
+        ? resource.html({ actionName: "open_app", appId: "analytics" })
+        : resource.html;
+    const source = ["function webUrl", "async function openHostLink"].map(
+      (name) =>
+        html.slice(
+          html.indexOf(`    ${name}(`),
+          html.indexOf("\n    }\n", html.indexOf(`    ${name}(`)) + 7,
+        ),
+    );
+    const opened: string[] = [];
+    const openHostLink = new Function(
+      "openAiBridge",
+      "app",
+      "openBlankTab",
+      `${source.join("\n")}; return openHostLink;`,
+    )(null, {
+      openLink: async ({ url }: { url: string }) => {
+        opened.push(url);
+        return {};
+      },
+    }) as (data: { url: string }) => Promise<unknown>;
+
+    await openHostLink({ url: "https://accounts.example.test/oauth" });
+    for (const url of [
+      "javascript:alert(1)",
+      "file:///etc/hosts",
+      "https://app.example.test@other.example.test/",
+      "https://app.example.test\\x",
+      `https://app.example.test/${"a".repeat(8192)}`,
+    ]) {
+      expect(await openHostLink({ url })).toEqual({ isError: true });
+    }
+    expect(opened).toEqual(["https://accounts.example.test/oauth"]);
   });
 
   it("leaves dev runtime module URLs untokenized in transplanted app documents", () => {
@@ -2429,11 +2573,6 @@ return requestFullscreenOnFirstInteraction;`;
       href: string;
       pageHelper?: unknown;
       frameSrc?: string;
-      postToGuest?: (
-        message: unknown,
-        origin: string,
-        ports: MessagePort[],
-      ) => void;
       modelContext?: unknown;
       app?: unknown;
       windowListeners?: Record<string, Array<(event: unknown) => void>>;
@@ -2487,12 +2626,7 @@ return requestFullscreenOnFirstInteraction;`;
       if (options.modelContext) {
         Object.assign(window.document, { modelContext: options.modelContext });
       }
-      const appFrame = options.frameSrc
-        ? {
-            src: options.frameSrc,
-            contentWindow: { postMessage: options.postToGuest ?? (() => {}) },
-          }
-        : null;
+      const appFrame = options.frameSrc ? { src: options.frameSrc } : null;
       return new Function(
         "window",
         "document",
@@ -2676,56 +2810,21 @@ return requestFullscreenOnFirstInteraction;`;
       }
     });
 
-    it("reads and navigates through the nested frame's message port", async () => {
-      let path = "/calendar/week";
-      const postToGuest = vi.fn(
-        (raw: unknown, _origin: string, [port]: MessagePort[]) => {
-          const request = raw as { operation: string; path: string };
-          if (request.operation === "navigate") path = request.path;
-          port.postMessage({ result: { path } });
-          port.close();
-        },
-      );
+    it("leaves a nested app frame where its session started", async () => {
       const tools = viewToolsFor({
         href: "https://sandbox.example/shell",
         frameSrc: "https://labs.example.com/calendar/week",
-        postToGuest,
       });
-      expect(
-        (await tools.callViewTool({ name: "read_view" })).structuredContent,
-      ).toEqual({ path: "/calendar/week" });
-      expect(
-        (
-          await tools.callViewTool({
-            name: "navigate_view",
-            arguments: { path: "/calendar/event/e1" },
-          })
-        ).structuredContent,
-      ).toEqual({ path: "/calendar/event/e1" });
-      expect(
-        (await tools.callViewTool({ name: "read_view" })).structuredContent,
-      ).toEqual({ path: "/calendar/event/e1" });
-      expect(postToGuest.mock.calls.map((call) => call[1])).toEqual(
-        Array(3).fill("https://labs.example.com"),
-      );
-    });
-
-    it("reports a nested guest timeout after one second", async () => {
-      vi.useFakeTimers();
-      try {
-        const tools = viewToolsFor({
-          href: "https://sandbox.example/shell",
-          frameSrc: "https://labs.example.com/calendar/week",
-        });
-        const result = tools.callViewTool({ name: "read_view" });
-        await vi.advanceTimersByTimeAsync(1000);
-        expect(await result).toMatchObject({
-          isError: true,
-          content: [{ text: expect.stringContaining("did not respond") }],
-        });
-      } finally {
-        vi.useRealTimers();
-      }
+      const moved = await tools.callViewTool({
+        name: "navigate_view",
+        arguments: { path: "/calendar/event/e1" },
+      });
+      expect(moved.isError).toBe(true);
+      expect(moved.content[0]?.text).toContain("nested frame");
+      const read = await tools.callViewTool({ name: "read_view" });
+      expect(read.isError).toBe(true);
+      expect(read.content[0]?.text).toContain("nested frame");
+      expect(await tools.listViewTools()).toEqual([]);
     });
 
     it("tells the host its tool list changed when a nested frame mounts", () => {
@@ -2776,6 +2875,33 @@ return (src) => { renderFrame(src); return appFrame; };`,
       expect(resource._meta).toEqual({
         ui: { preferredDisplayMode: "fullscreen" },
       });
+    });
+
+    it("keeps a piece inline in the chat instead of asking for the side panel", () => {
+      const resource = embedApp({ title: "Clip", display: "inline" });
+      expect(resource._meta).toBeUndefined();
+      expect(resource.requiresEmbedSession).toBe(true);
+    });
+
+    it("sizes a piece to its content in a directory host, never the launcher", () => {
+      const render = (display: "fullscreen" | "inline") => {
+        const resource = embedApp({ title: "Clip", display, height: 480 });
+        return typeof resource.html === "function"
+          ? resource.html({
+              actionName: "show-recording",
+              catalogMode: "directory",
+            })
+          : resource.html;
+      };
+
+      const piece = render("inline");
+      expect(piece).toContain('data-widget-mode="content"');
+      expect(piece).toContain("const fillsPane = false;");
+      expect(piece).toContain("--agent-native-shell-height: 480px;");
+
+      const wholeApp = render("fullscreen");
+      expect(wholeApp).toContain('data-widget-mode="inline"');
+      expect(wholeApp).toContain("const fillsPane = true;");
     });
   });
 
@@ -3362,3 +3488,23 @@ function renderMcpAppResourceHtml(
     ? resource.html(context)
     : resource.html;
 }
+
+describe("ChatGPT widget init window", () => {
+  it("signals the host it is ready without waiting for ui/initialize", async () => {
+    vi.useFakeTimers();
+    try {
+      const shell = await mountRestoredWidget(async () => ({}));
+      const readySignals = () =>
+        shell.hostMessages.mock.calls.filter(
+          (call: unknown[]) =>
+            (call[0] as { type?: string } | undefined)?.type ===
+            "agentNative.embeddedAppReady",
+        ).length;
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(readySignals()).toBeGreaterThan(0);
+      expect(shell.frame()).not.toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});

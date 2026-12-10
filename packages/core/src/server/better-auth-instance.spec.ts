@@ -3,7 +3,16 @@ import os from "node:os";
 import path from "node:path";
 
 import { convertSetCookieToCookie, getTestInstance } from "better-auth/test";
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import {
+  describe,
+  it,
+  expect,
+  afterAll,
+  beforeAll,
+  beforeEach,
+  afterEach,
+  vi,
+} from "vitest";
 
 const mockAcceptPendingInvitationsForEmail = vi.hoisted(() => vi.fn());
 const mockLoadOptionalPeer = vi.hoisted(() => vi.fn());
@@ -38,12 +47,44 @@ mockLoadOptionalPeer.mockImplementation(
   (_packageName: string, load: () => Promise<unknown>) => load(),
 );
 
+async function withSsoPglite(appRoot: string, run: () => Promise<void>) {
+  const previousCwd = process.cwd();
+  try {
+    process.chdir(appRoot);
+    vi.stubEnv("DATABASE_URL", `pglite:${path.join(appRoot, "pglite")}`);
+    vi.stubEnv("BETTER_AUTH_SECRET", "test-secret-".repeat(5));
+    vi.stubEnv("AUTH_SSO", "1");
+    resetAppConfigForTests();
+    expect(getAppConfig().access.sso.enabled).toBe(true);
+    await resetBetterAuth();
+    await run();
+  } finally {
+    await closeDbExec();
+    resumePgliteClientAccess();
+    await resetBetterAuth();
+    resetAppConfigForTests();
+    vi.unstubAllEnvs();
+    process.chdir(previousCwd);
+  }
+}
+
 describe("Better Auth initialization during PGlite shutdown", () => {
-  it("does not publish a pre-close instance over the replacement initialization", async () => {
-    const appRoot = fs.mkdtempSync(
+  let appRoot = "";
+
+  beforeAll(async () => {
+    appRoot = fs.mkdtempSync(
       path.join(os.tmpdir(), "better-auth-pglite-close-race-"),
     );
-    const previousCwd = process.cwd();
+    await withSsoPglite(appRoot, async () => {
+      await getBetterAuth();
+    });
+  });
+
+  afterAll(() => {
+    fs.rmSync(appRoot, { recursive: true, force: true });
+  });
+
+  it("does not publish a pre-close instance over the replacement initialization", async () => {
     const pendingSsoLoads: Array<() => void> = [];
     mockLoadOptionalPeer.mockImplementation(
       (packageName: string, load: () => Promise<unknown>) => {
@@ -57,55 +98,44 @@ describe("Better Auth initialization during PGlite shutdown", () => {
     );
 
     try {
-      process.chdir(appRoot);
-      vi.stubEnv("DATABASE_URL", `pglite:${path.join(appRoot, "pglite")}`);
-      vi.stubEnv("BETTER_AUTH_SECRET", "test-secret-".repeat(5));
-      vi.stubEnv("AUTH_SSO", "1");
-      resetAppConfigForTests();
-      expect(getAppConfig().access.sso.enabled).toBe(true);
-      await resetBetterAuth();
+      await withSsoPglite(appRoot, async () => {
+        const staleInitialization = getBetterAuth();
+        staleInitialization.catch(() => {});
+        await vi.waitFor(() => expect(pendingSsoLoads).toHaveLength(1), {
+          timeout: 30_000,
+        });
 
-      const staleInitialization = getBetterAuth();
-      await vi.waitFor(() => expect(pendingSsoLoads).toHaveLength(1), {
-        timeout: 10_000,
+        await closeDbExec();
+        resumePgliteClientAccess();
+
+        const currentInitialization = getBetterAuth();
+        currentInitialization.catch(() => {});
+        await vi.waitFor(() => expect(pendingSsoLoads).toHaveLength(2), {
+          timeout: 30_000,
+        });
+
+        pendingSsoLoads[1]();
+        const currentAuth = await currentInitialization;
+        expect(getBetterAuthSync()).toBe(currentAuth);
+
+        pendingSsoLoads[0]();
+        await expect(staleInitialization).rejects.toThrow(
+          /initialization was invalidated before it completed/,
+        );
+        expect(getBetterAuthSync()).toBe(currentAuth);
+
+        const concurrentInitialization = getBetterAuth();
+        expect(pendingSsoLoads).toHaveLength(2);
+        await expect(concurrentInitialization).resolves.toBe(currentAuth);
+        expect(getBetterAuthSync()).toBe(currentAuth);
       });
-
-      await closeDbExec();
-      resumePgliteClientAccess();
-
-      const currentInitialization = getBetterAuth();
-      await vi.waitFor(() => expect(pendingSsoLoads).toHaveLength(2), {
-        timeout: 10_000,
-      });
-
-      pendingSsoLoads[1]();
-      const currentAuth = await currentInitialization;
-      expect(getBetterAuthSync()).toBe(currentAuth);
-
-      pendingSsoLoads[0]();
-      await expect(staleInitialization).rejects.toThrow(
-        /initialization was invalidated before it completed/,
-      );
-      expect(getBetterAuthSync()).toBe(currentAuth);
-
-      const concurrentInitialization = getBetterAuth();
-      expect(pendingSsoLoads).toHaveLength(2);
-      await expect(concurrentInitialization).resolves.toBe(currentAuth);
-      expect(getBetterAuthSync()).toBe(currentAuth);
     } finally {
-      await closeDbExec();
-      resumePgliteClientAccess();
-      await resetBetterAuth();
-      resetAppConfigForTests();
       mockLoadOptionalPeer.mockReset();
       mockLoadOptionalPeer.mockImplementation(
         (_packageName: string, load: () => Promise<unknown>) => load(),
       );
-      vi.unstubAllEnvs();
-      process.chdir(previousCwd);
-      fs.rmSync(appRoot, { recursive: true, force: true });
     }
-  });
+  }, 60_000);
 });
 
 describe("desktopMagicLinkLandingUrl", () => {

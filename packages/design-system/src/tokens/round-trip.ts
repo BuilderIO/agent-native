@@ -1,3 +1,4 @@
+import { COMPONENTS_FILE, importComponentToken } from "./component-inputs.js";
 import {
   colorComponents,
   colorToken,
@@ -35,6 +36,7 @@ export const COLLECTIONS: readonly Collection[] = [
     modes: [{ mode: "Value", source: FOUNDATIONS_FILE }],
   },
   { folder: "Palette", modes: [{ mode: "Value", source: PALETTE_FILE }] },
+  { folder: "Components", modes: [{ mode: "Value", source: COMPONENTS_FILE }] },
   ...THEME_NAMES.map((name) => ({
     folder: `Theme ${name}`,
     modes: THEME_MODES.map((mode) => ({
@@ -108,6 +110,7 @@ function importToken(
   tokenPath: string,
   current: DtcgToken,
   incoming: unknown,
+  source: string,
 ): DtcgToken {
   if (typeof incoming !== "object" || incoming === null) {
     throw new TokenError(file, tokenPath, "is not a token");
@@ -120,6 +123,8 @@ function importToken(
       `is a ${String(token.$type)}, expected a ${current.$type}`,
     );
   }
+  if (source === COMPONENTS_FILE)
+    return importComponentToken(file, tokenPath, current, token as DtcgToken);
   const value = token.$value;
   if (typeof value === "string" && ALIAS.test(value)) {
     throw new TokenError(
@@ -189,6 +194,8 @@ export function importFromFigma(
   sources: TokenFiles,
 ): ImportResult {
   const problems: string[] = [];
+  if (exported.size === 0)
+    throw new TokenImportError(["No token files were supplied"]);
   const byFolder = new Map<string, Map<string, unknown>>();
   for (const [path, group] of exported) {
     const [folder, fileName, ...nested] = path.split("/");
@@ -211,7 +218,12 @@ export function importFromFigma(
       continue;
     }
     const modes = byFolder.get(collection.folder) ?? new Map<string, unknown>();
-    modes.set(fileName.slice(0, -SUFFIX.length).toLowerCase(), group);
+    const modeName = fileName.slice(0, -SUFFIX.length).toLowerCase();
+    if (modes.has(modeName)) {
+      problems.push(`${path}: duplicate mode in ${collection.folder}`);
+      continue;
+    }
+    modes.set(modeName, group);
     byFolder.set(collection.folder, modes);
   }
 
@@ -265,7 +277,13 @@ export function importFromFigma(
           }
           try {
             const imported = withoutEmptyExtensions(
-              importToken(label, tokenPath, token, incoming.get(tokenPath)),
+              importToken(
+                label,
+                tokenPath,
+                token,
+                incoming.get(tokenPath),
+                source,
+              ),
             );
             if (
               JSON.stringify(imported.$value) !== JSON.stringify(token.$value)

@@ -3,6 +3,10 @@ import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { AGENT_CHAT_THREAD_ABSENCE_HEADER } from "../shared/agent-chat.js";
 import { agentNativePath } from "./api-path.js";
 import { getBrowserTabId } from "./browser-tab-id.js";
+import {
+  finishChatTitleGeneration,
+  startChatTitleGeneration,
+} from "./chat-title-generation.js";
 import { reportWriteFailure } from "./write-failure-event.js";
 
 export interface ChatThreadScope {
@@ -1353,7 +1357,7 @@ export function useChatThreads(
               if (local.preview) next.preview = local.preview;
               if (local.title) next.title = local.title;
             }
-            if (local.scope && !server.scope) {
+            if (local.scope && newlyCreatedRef.current.has(server.id)) {
               next.scope = local.scope;
             }
             return next;
@@ -2248,11 +2252,11 @@ export function useChatThreads(
     ],
   );
 
-  const generateTitle = useCallback(
+  const requestTitle = useCallback(
     async (
       threadId: string,
       message: string,
-      selection: { engine?: string; model?: string } = {},
+      selection: { engine?: string; model?: string },
     ): Promise<string | null> => {
       try {
         const res = await fetch(`${apiUrl}/generate-title`, {
@@ -2278,6 +2282,20 @@ export function useChatThreads(
       }
     },
     [apiUrl],
+  );
+
+  const generateTitle = useCallback(
+    async (
+      threadId: string,
+      message: string,
+      selection: { engine?: string; model?: string } = {},
+    ): Promise<string | null> => {
+      startChatTitleGeneration(threadId);
+      const title = await requestTitle(threadId, message, selection);
+      finishChatTitleGeneration(threadId, title);
+      return title;
+    },
+    [requestTitle],
   );
 
   const forkThread = useCallback(

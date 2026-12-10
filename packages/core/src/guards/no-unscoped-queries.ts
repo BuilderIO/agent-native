@@ -123,7 +123,7 @@ function extractOwnableExports(contents: string): Set<string> {
 function collectOwnableTables(root: string): Map<string, Set<string>> {
   const byDir = new Map<string, Set<string>>();
   for (const file of walk(root)) {
-    if (!file.endsWith("/db/schema.ts")) continue;
+    if (!file.replaceAll("\\", "/").endsWith("/db/schema.ts")) continue;
     const contents = readFileSafe(file);
     if (contents === null || !/ownableColumns\s*\(/.test(contents)) continue;
     const ownables = extractOwnableExports(contents);

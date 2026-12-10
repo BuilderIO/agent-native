@@ -70,6 +70,7 @@ import {
   removedLines,
   requireAddedLines,
 } from "./lib/changed-lines.mjs";
+import { MIN_OPT_OUT_REASON_LENGTH, scriptKind } from "./lib/guard-source.ts";
 
 const GUARD_NAME = "guard:no-oracle-loosening";
 export const FIX_HINT =
@@ -79,8 +80,8 @@ export const FIX_HINT =
   "`oracle-change(<old-path>): <reason>`";
 const rootDir = path.resolve(import.meta.dirname, "..");
 
-const MIN_REASON_LENGTH = 10;
 const PRAGMA_MARKER = "oracle-change:";
+const EQUALITY_MATCHERS = new Set(["toEqual", "toStrictEqual", "toBe"]);
 const TEST_FILE =
   /(?:\.(?:spec|test)\.(?:tsx?|jsx?|mjs|cjs|mts|cts)|\.e2e\.(?:tsx?|jsx?|mjs|cjs|mts|cts))$|(?:^|\/)e2e\//;
 const SNAPSHOT_FILE = /\.snap$/;
@@ -168,13 +169,6 @@ export interface OracleViolation {
 
 export function isTestFile(relPath: string): boolean {
   return TEST_FILE.test(relPath);
-}
-
-function scriptKind(file: string): ts.ScriptKind {
-  if (/\.[cm]?tsx$/.test(file)) return ts.ScriptKind.TSX;
-  if (/\.[cm]?ts$/.test(file)) return ts.ScriptKind.TS;
-  if (/\.jsx$/.test(file)) return ts.ScriptKind.JSX;
-  return ts.ScriptKind.JS;
 }
 
 function lineOf(sourceFile: ts.SourceFile, node: ts.Node): number {
@@ -268,8 +262,8 @@ function reasonsOn(
 
 function bestReason(reasons: string[]): string | null {
   return (
-    reasons.find((reason) => reason.length >= MIN_REASON_LENGTH) ??
-    reasons[0] ??
+    reasons.find((reason) => reason.length >= MIN_OPT_OUT_REASON_LENGTH) ??
+    reasons.at(0) ??
     null
   );
 }
@@ -285,9 +279,10 @@ function optOutFor(file: ChangedFile, line: number): string | null {
 }
 
 function reportable(message: string, reason: string | null): string | null {
-  if (reason !== null && reason.length >= MIN_REASON_LENGTH) return null;
+  if (reason !== null && reason.length >= MIN_OPT_OUT_REASON_LENGTH)
+    return null;
   if (reason === null) return message;
-  return `${message} (oracle-change reason is shorter than ${MIN_REASON_LENGTH} characters)`;
+  return `${message} (oracle-change reason is shorter than ${MIN_OPT_OUT_REASON_LENGTH} characters)`;
 }
 
 const TEST_ROOTS = new Set(["it", "test", "describe", "suite", "bench"]);
@@ -825,6 +820,44 @@ function expectationReceiver(
   }
 }
 
+function equalityAndPresenceChecks(file: string, source: string) {
+  const sourceFile = ts.createSourceFile(
+    file,
+    source,
+    ts.ScriptTarget.Latest,
+    true,
+    scriptKind(file),
+  );
+  const scope = importScope(sourceFile);
+  const equality = new Set<string>();
+  const presence: { key: string; line: number }[] = [];
+  const visit = (node: ts.Node) => {
+    if (
+      ts.isCallExpression(node) &&
+      ts.isPropertyAccessExpression(node.expression)
+    ) {
+      const { name, expression: receiver } = node.expression;
+      const definedOnly = name.text === "toBeDefined";
+      if (
+        (definedOnly || EQUALITY_MATCHERS.has(name.text)) &&
+        ts.isCallExpression(receiver) &&
+        isExpectReceiver(receiver.expression, scope) &&
+        receiver.arguments.length === 1
+      ) {
+        const key = `${testContext(node, scope)}\u0000${receiver.arguments[0].getText(sourceFile)}`;
+        if (definedOnly) {
+          presence.push({ key, line: lineOf(sourceFile, name) });
+        } else {
+          equality.add(key);
+        }
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sourceFile);
+  return { equality, presence };
+}
+
 function inlineSnapshots(file: string, source: string): InlineSnapshot[] {
   const sourceFile = ts.createSourceFile(
     file,
@@ -1020,9 +1053,26 @@ function checkTestFile(
     removedLines,
     report,
   );
-  for (const site of findDisabledTests(rel, file.source.join("\n"))) {
+  const next = file.source.join("\n");
+  for (const site of findDisabledTests(rel, next)) {
     if (!file.added.has(site.line)) continue;
     report(site.line, site.rule, site.message, optOutFor(file, site.line));
+  }
+  if (sources?.base == null) return;
+  const after = equalityAndPresenceChecks(rel, next);
+  const addedPresence = after.presence.filter(
+    ({ line, key }) => file.added.has(line) && !after.equality.has(key),
+  );
+  if (addedPresence.length === 0) return;
+  const before = equalityAndPresenceChecks(oldPath, sources.base);
+  for (const { key, line } of addedPresence) {
+    if (!before.equality.has(key)) continue;
+    report(
+      line,
+      "assertion-weakened",
+      "replaced an equality assertion with toBeDefined() on the same value",
+      optOutFor(file, line),
+    );
   }
 }
 

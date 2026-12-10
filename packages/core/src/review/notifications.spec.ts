@@ -13,6 +13,7 @@ const mocks = vi.hoisted(() => ({
   claimReviewNotificationDelivery: vi.fn(),
   finishReviewNotificationDelivery: vi.fn(),
   releaseReviewNotificationDelivery: vi.fn(),
+  getUserSetting: vi.fn(),
 }));
 
 vi.mock("../server/activity-notifications.js", async () => {
@@ -57,6 +58,10 @@ vi.mock("../server/email-template.js", async () => {
     }),
   };
 });
+
+vi.mock("../settings/user-settings.js", () => ({
+  getUserSetting: (...args: unknown[]) => mocks.getUserSetting(...args),
+}));
 
 vi.mock("../server/email.js", () => ({
   sendEmail: (...args: unknown[]) => mocks.sendEmail(...args),
@@ -143,6 +148,7 @@ beforeEach(() => {
     async (_threadId: string, recipients: string[]) => recipients,
   );
   mocks.getReviewableResource.mockReturnValue(undefined);
+  mocks.getUserSetting.mockResolvedValue(null);
   mocks.filterRecipientsByResourceAccess.mockImplementation(
     async ({ emails }: { emails: string[] }) =>
       [...emails].map((email) => email.trim().toLowerCase()),
@@ -238,6 +244,78 @@ describe("notifyReviewCommentWithReceipt", () => {
   });
 });
 
+describe("an app's own comment emails", () => {
+  it("sends through the app's hook in place of the kit's emails", async () => {
+    const result = {
+      status: "delivered" as const,
+      sent: ["owner@example.com"],
+      failed: [],
+    };
+    const send = vi.fn(async () => result);
+    mocks.getReviewableResource.mockReturnValue({
+      type: "design",
+      displayName: "design",
+      email: { send },
+    });
+
+    expect(await notifyReviewComment(comment())).toEqual(result);
+    expect(send).toHaveBeenCalledWith(comment());
+    expect(mocks.notifyActivity).not.toHaveBeenCalled();
+  });
+
+  it("marks a keyed comment's emails sent before the app sends them", async () => {
+    const send = vi.fn(async () => null);
+    mocks.getReviewableResource.mockReturnValue({
+      type: "design",
+      displayName: "design",
+      email: { send },
+    });
+    mocks.markReviewCommentNotificationCompleted.mockResolvedValue(true);
+
+    expect(await notifyReviewCommentWithReceipt(comment())).toBeNull();
+    expect(mocks.markReviewCommentNotificationCompleted).toHaveBeenCalledWith(
+      "c1",
+    );
+    expect(send).toHaveBeenCalledWith(comment());
+  });
+
+  it("sends the kit's emails for a resource that keeps no emails of its own", async () => {
+    mocks.getReviewableResource.mockReturnValue({
+      type: "design",
+      displayName: "design",
+    });
+
+    expect((await notifyReviewCommentWithReceipt(comment()))?.status).toBe(
+      "delivered",
+    );
+    expect(mocks.notifyActivity).toHaveBeenCalledTimes(1);
+    expect(mocks.markReviewCommentNotificationCompleted).toHaveBeenCalledWith(
+      "c1",
+    );
+  });
+
+  it("calls the app once for a keyed comment, even when some emails failed", async () => {
+    const failed = {
+      status: "delivery-failed" as const,
+      sent: ["owner@example.com"],
+      failed: [{ email: "member@example.com", error: "offline" }],
+    };
+    const send = vi.fn(async () => failed);
+    mocks.getReviewableResource.mockReturnValue({
+      type: "design",
+      displayName: "design",
+      email: { send },
+    });
+    mocks.markReviewCommentNotificationCompleted
+      .mockResolvedValueOnce(true)
+      .mockResolvedValueOnce(false);
+
+    expect(await notifyReviewCommentWithReceipt(comment())).toEqual(failed);
+    expect(await notifyReviewCommentWithReceipt(comment())).toBeNull();
+    expect(send).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe("notifyReviewComment", () => {
   it("honors thread mute for reply emails, including explicit mentions", async () => {
     mocks.filterUnmutedReviewThreadRecipients.mockResolvedValue([
@@ -283,6 +361,37 @@ describe("notifyReviewComment", () => {
     expect(args.actorEmail).toBe("reviewer@example.com");
     expect(args.preferenceKey).toBe(REVIEW_NOTIFICATION_PREFS_KEY);
     expect(mocks.listReviewThreadParticipantEmails).not.toHaveBeenCalled();
+  });
+
+  it("honors each person's comment notification mode", async () => {
+    mocks.getUserSetting.mockImplementation(async (email: string) =>
+      email === "owner@example.com"
+        ? { commentNotifications: "mentions" }
+        : email === "dana@example.com"
+          ? { commentNotifications: "none" }
+          : null,
+    );
+
+    await notifyReviewComment(
+      comment({
+        mentions: [
+          { label: "Dana", email: "dana@example.com" },
+          { label: "Lee", email: "lee@example.com" },
+        ],
+      }),
+    );
+
+    expect(notifyArgs().candidates).toEqual(["lee@example.com"]);
+  });
+
+  it("still sends a mentions-only person the replies in their thread", async () => {
+    mocks.getUserSetting.mockResolvedValue({
+      commentNotifications: "mentions",
+    });
+
+    await notifyReviewComment(comment({ parentCommentId: "c0" }));
+
+    expect(notifyArgs().candidates).toEqual(["owner@example.com"]);
   });
 
   it("adds thread participants on a reply, looked up by thread", async () => {

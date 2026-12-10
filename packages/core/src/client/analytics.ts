@@ -47,6 +47,7 @@ import { EXTERNAL_EMBED_WINDOW_KEY } from "../shared/route-chunk-recovery-bootst
 import { redactSecretsInValue } from "../shared/secret-redaction.js";
 import { isSyntheticTrafficValue } from "../shared/test-traffic.js";
 import { toPostHogExceptionProperties } from "../tracking/posthog-exception.js";
+import { postAnalyticsBeacon } from "./analytics-beacon.js";
 import { getAnalyticsClientPlatform } from "./analytics-platform.js";
 import {
   getAnalyticsPageLoadId,
@@ -2074,18 +2075,7 @@ function sendPostHogExceptionEvent(event: CapturedExceptionEvent): void {
       },
       timestamp: event.occurredAt,
     });
-    const endpoint = `${config.host}/i/v0/e/`;
-
-    if (navigator.sendBeacon) {
-      const blob = new Blob([body], { type: "text/plain;charset=UTF-8" });
-      if (navigator.sendBeacon(endpoint, blob)) return;
-    }
-    fetch(endpoint, {
-      method: "POST",
-      body,
-      keepalive: true,
-      headers: { "Content-Type": "text/plain;charset=UTF-8" },
-    }).catch(() => {});
+    postAnalyticsBeacon(`${config.host}/i/v0/e/`, body);
     // coercion-ok: throwing would replace the page's real error
   } catch {
     // Error reporting must never mask the original failure.
@@ -2813,7 +2803,7 @@ function sendAgentNativeAnalytics(
   const timestamp = new Date().toISOString();
   whenConsentDecided((decided) => {
     const anonymousId = decided ? getOrCreateAnonymousId() : undefined;
-    postAgentNativeAnalytics(
+    postAnalyticsBeacon(
       endpoint,
       JSON.stringify({
         publicKey,
@@ -2834,23 +2824,6 @@ function sendAgentNativeAnalytics(
       }),
     );
   });
-}
-
-function postAgentNativeAnalytics(endpoint: string, body: string): void {
-  try {
-    if (navigator.sendBeacon) {
-      const sent = navigator.sendBeacon(endpoint, body);
-      if (sent) return;
-    }
-    fetch(endpoint, {
-      method: "POST",
-      body,
-      keepalive: true,
-      headers: { "Content-Type": "text/plain;charset=UTF-8" },
-    }).catch(() => {});
-  } catch {
-    // best-effort
-  }
 }
 
 function createTrackingAliasId(): string | undefined {
@@ -3014,6 +2987,31 @@ export function trackLifecycleEvent(
   trackEvent(name, params);
 }
 
-export function trackSessionStatus(signedIn: boolean): void {
-  trackEvent("session status", { signed_in: signedIn });
+/**
+ * What made the tab read the session: its first read in the page (`"load"`,
+ * which the page's first answer always says, even when it comes on a retry, a
+ * later return to the tab, or a read a sign-in change or 401 started), a
+ * return to the tab, by focus or by becoming visible, once the answer was
+ * stale (`"focus"`), a component mounting after the answer expired
+ * (`"expired"`), a sign-in, sign-out, or account or organization switch in
+ * this tab or another (`"auth_change"`), a request answered 401
+ * (`"unauthorized"`), or requests moving to another transport, such as an
+ * embed's token arriving (`"transport_change"`). Only `"load"` is a page load.
+ */
+export type SessionStatusTrigger =
+  | "load"
+  | "focus"
+  | "expired"
+  | "auth_change"
+  | "unauthorized"
+  | "transport_change";
+
+export function trackSessionStatus(
+  signedIn: boolean,
+  trigger?: SessionStatusTrigger,
+): void {
+  trackEvent("session status", {
+    signed_in: signedIn,
+    ...(trigger !== undefined ? { trigger } : {}),
+  });
 }

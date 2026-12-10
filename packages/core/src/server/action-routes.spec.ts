@@ -300,7 +300,7 @@ describe("mountActionRoutes", () => {
       _responseHeaders: {
         "cache-control": "no-store",
         "access-control-expose-headers":
-          "X-Agent-Native-Client-Mismatch,X-Agent-Native-Build-Id,X-Agent-Native-Client-Compatibility,Retry-After,X-Agent-Native-Browser-Persist,X-Agent-Native-Change-Marker,x-agent-native-widget-session-expired",
+          "X-Agent-Native-Client-Mismatch,X-Agent-Native-Build-Id,X-Agent-Native-Client-Compatibility,X-Agent-Native-Request-Id,X-Agent-Native-Action-Message,Retry-After,X-Agent-Native-Browser-Persist,X-Agent-Native-Change-Marker,x-agent-native-widget-session-expired",
         "x-agent-native-client-mismatch": "1",
       },
     });
@@ -837,6 +837,75 @@ describe("mountActionRoutes", () => {
 
       expect(result.error).toContain("a service identity can never give it");
     });
+
+    it.each([
+      ["proven UI", true],
+      ["browser cookie without capability", true],
+      ["bearer with frontend header", false],
+      ["plain HTTP", false],
+      ["cross-site frontend header", false],
+    ] as const)(
+      "marks a %s call as the app page's: %s",
+      async (caller, appPage) => {
+        const { mountActionRoutes } = await import("./action-routes.js");
+        const mounted: Array<(event: unknown) => Promise<unknown>> = [];
+        const contexts: Array<ReturnType<typeof getRequestContext>> = [];
+        const run = vi.fn(async () => {
+          contexts.push(getRequestContext());
+          return { ok: true };
+        });
+        const owner = "owner@example.com";
+        if (caller === "proven UI") {
+          mockHasUiActionCapability.mockReturnValue(true);
+        }
+        mockGetBrowserCookieSession.mockResolvedValue({
+          email: owner,
+        } as AuthSession);
+        const entry: ActionEntry = {
+          tool: { description: "Save a position" },
+          run,
+        };
+        mountActionRoutes(
+          {
+            use: (
+              _path: string,
+              handler: (event: unknown) => Promise<unknown>,
+            ) => mounted.push(handler),
+          },
+          { "save-position": entry },
+          { getOwnerFromEvent: async () => owner },
+        );
+        const event = {
+          _method: "POST",
+          _headers: {
+            host: "app.example.com",
+            "sec-fetch-site":
+              caller === "cross-site frontend header"
+                ? "cross-site"
+                : "same-origin",
+            cookie: "an_session=test-browser-session",
+            ...(caller === "bearer with frontend header"
+              ? { authorization: "Bearer test-token" }
+              : {}),
+            ...(caller === "plain HTTP"
+              ? {}
+              : { "x-agent-native-frontend": "1" }),
+          },
+          context: {},
+          req: { json: async () => ({ positionMs: 1 }) },
+        };
+
+        await mounted.at(0)?.(event);
+
+        expect(run).toHaveBeenCalledTimes(1);
+        expect(contexts.map((context) => context?.appPageRequest)).toEqual([
+          appPage,
+        ]);
+        expect(contexts.map((context) => context?.provenUiRequest)).toEqual([
+          caller === "proven UI",
+        ]);
+      },
+    );
 
     it("lets a full-app panel owner's frontend perform an approval-gated action", async () => {
       vi.stubEnv("OAUTH_STATE_SECRET", "full-app-panel-test-secret");
@@ -1418,11 +1487,14 @@ describe("mountActionRoutes", () => {
         getOwnerFromEvent: async () => "owner@example.com",
       });
 
-      const event = { _method: "POST", req: { json: async () => ({}) } };
+      const event: any = { _method: "POST", req: { json: async () => ({}) } };
       const result = await mounted[0].handler(event);
 
       expect(result).toEqual(expected);
       expect(event._status).toBe(status);
+      expect(event._responseHeaders).not.toHaveProperty(
+        "x-agent-native-action-message",
+      );
     },
   );
 
@@ -1584,7 +1656,8 @@ describe("mountActionRoutes", () => {
     expect(observedAuthUserId).toBeUndefined();
   });
 
-  it("preserves typed action contract conflicts without exposing arbitrary errors", async () => {
+  it("preserves a framework contract conflict without marking it as authored", async () => {
+    mockResolveOrgScopeForEmail.mockResolvedValue({ status: "personal" });
     const { ActionContractError } = await import("../action.js");
     const { mountActionRoutes } = await import("./action-routes.js");
     const mounted: Array<{ path: string; handler: any }> = [];
@@ -1614,6 +1687,211 @@ describe("mountActionRoutes", () => {
       error: "Stale schema",
       errorCode: "SCHEMA_REVISION_CONFLICT",
       details: { expected: "before", actual: "after" },
+    });
+    expect((event as any)._responseHeaders).not.toHaveProperty(
+      "x-agent-native-action-message",
+    );
+  });
+
+  it("types a transaction conflict as a 409 without marking its text as user-authored", async () => {
+    const { mountActionRoutes } = await import("./action-routes.js");
+    const mounted: Array<{ path: string; handler: any }> = [];
+    const nitroApp = {
+      use: vi.fn((path: string, handler: any) =>
+        mounted.push({ path, handler }),
+      ),
+    };
+    mountActionRoutes(nitroApp, {
+      updateItem: defineAction({
+        description: "Update an item",
+        schema: z.object({}),
+        http: { method: "POST" },
+        run: async () => {
+          throw Object.assign(new Error("deadlock detected"), {
+            code: "40P01",
+          });
+        },
+      }) as any,
+    });
+    const event: any = { _method: "POST", req: { json: async () => ({}) } };
+    const result = await mounted[0].handler(event);
+
+    expect(event._status).toBe(409);
+    expect(result).toEqual({
+      error:
+        "The database rolled back this action's transaction because it conflicted with another transaction running at the same time. Anything the action saved outside that transaction stays saved, so read the current state and redo only what is missing.",
+      errorCode: "transaction_conflict",
+      details: { sqlState: "40P01" },
+    });
+    expect(event._responseHeaders ?? {}).not.toHaveProperty(
+      "x-agent-native-action-message",
+    );
+  });
+
+  describe("action-message marker", () => {
+    async function failWith(run: () => unknown) {
+      mockResolveOrgScopeForEmail.mockResolvedValue({ status: "personal" });
+      const { mountActionRoutes } = await import("./action-routes.js");
+      const mounted: Array<{ path: string; handler: any }> = [];
+      mountActionRoutes(
+        {
+          use: vi.fn((path: string, handler: any) =>
+            mounted.push({ path, handler }),
+          ),
+        },
+        {
+          updateItem: {
+            run: vi.fn(async () => run()),
+            http: { method: "POST" as const },
+          },
+        } as any,
+        { getOwnerFromEvent: async () => "owner@example.com" },
+      );
+      const event: any = { _method: "POST", req: { json: async () => ({}) } };
+      const result = await mounted[0].handler(event);
+      return {
+        result,
+        status: event._status,
+        headers: event._responseHeaders as Record<string, string>,
+      };
+    }
+
+    async function expectHiddenDenial(run: () => unknown, message: string) {
+      const { actionErrorMessage, callAction } =
+        await import("../client/use-action.js");
+      const { result, status, headers } = await failWith(run);
+      expect(status).toBe(403);
+      expect(result).toEqual({ error: message, errorCode: "action_http_403" });
+      expect(headers).not.toHaveProperty("x-agent-native-action-message");
+
+      vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+        Response.json(result, { status, headers }),
+      );
+      const error = await callAction("updateItem").catch((err) => err);
+      expect(actionErrorMessage(error, "Could not update the item.")).toBe(
+        "Could not update the item.",
+      );
+    }
+
+    it("leaves a resource access denial from inside the run unmarked", async () => {
+      const { pgTable, text } = await import("drizzle-orm/pg-core");
+      const { assertAccess } = await import("../sharing/access.js");
+      const { registerShareableResource } =
+        await import("../sharing/registry.js");
+      const type = "action-message-test-resource";
+      registerShareableResource({
+        type,
+        resourceTable: pgTable("action_message_test_resources", { id: text() }),
+        sharesTable: pgTable("action_message_test_shares", { id: text() }),
+        displayName: "Test resource",
+        getDb: () => ({
+          select: () => ({ from: () => ({ where: async () => [] }) }),
+        }),
+      });
+
+      await expectHiddenDenial(
+        () => assertAccess(type, "missing-resource"),
+        `No access to ${type} missing-resource`,
+      );
+    });
+
+    it("leaves an action access policy denial from inside the run unmarked", async () => {
+      const { assertActionAccess } =
+        await import("../authorization/check-action.js");
+      await expectHiddenDenial(
+        () =>
+          assertActionAccess(
+            {
+              scope: "resource",
+              resource: { type: "design", idFrom: "designId" },
+            },
+            {},
+          ),
+        "The action did not provide designId for design.",
+      );
+    });
+
+    it("does not mark framework contract errors with new codes", async () => {
+      const { ActionContractError } = await import("../action.js");
+      const { status, headers } = await failWith(() => {
+        throw new ActionContractError("Configure BUILDER_PUBLIC_KEY.", {
+          errorCode: "builder_legacy_public_key_required",
+          statusCode: 400,
+        });
+      });
+      expect(status).toBe(400);
+      expect(headers).not.toHaveProperty("x-agent-native-action-message");
+    });
+
+    it("marks declared no-write refusals but not an unmarked NoWriteError", async () => {
+      const { defineActionErrors, NoWriteError } = await import("../action.js");
+      const errors = defineActionErrors("name_taken");
+      const authored = await failWith(() =>
+        errors.noWrite("That name is taken.", "name_taken"),
+      );
+      expect(authored.headers).toHaveProperty(
+        "x-agent-native-action-message",
+        "1",
+      );
+
+      const unmarked = await failWith(() => {
+        throw new NoWriteError("Framework refusal", {
+          errorCode: "name_taken",
+        });
+      });
+      expect(unmarked.headers).not.toHaveProperty(
+        "x-agent-native-action-message",
+      );
+    });
+
+    it.each([false, true])(
+      "marks a nameTaken() refusal and shows the suggested name (noWrite: %s)",
+      async (noWrite) => {
+        const { nameTaken } = await import("../free-name/server.js");
+        const { actionErrorMessage, callAction } =
+          await import("../client/use-action.js");
+        const { result, status, headers } = await failWith(() => {
+          throw nameTaken("file", "x.html", "x-2.html", { noWrite });
+        });
+        expect(status).toBe(409);
+        expect(result).toMatchObject({
+          errorCode: "name_taken",
+          details: { name: "x.html", suggestion: "x-2.html" },
+        });
+        expect(headers).toHaveProperty("x-agent-native-action-message", "1");
+
+        vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+          Response.json(result, { status, headers }),
+        );
+        const error = await callAction("updateItem").catch((err) => err);
+        expect(actionErrorMessage(error, "Could not update the item.")).toBe(
+          'A file named "x.html" already exists. Pick another name, such as "x-2.html", which is free.',
+        );
+      },
+    );
+
+    it("does not mark a fail() 5xx with a validation-like message", async () => {
+      const { fail } = await import("../action.js");
+      const { status, headers } = await failWith(() =>
+        fail("Invalid action parameters for upstream service", {
+          statusCode: 503,
+        }),
+      );
+      expect(status).toBe(503);
+      expect(headers).not.toHaveProperty("x-agent-native-action-message");
+    });
+
+    it("does not let fail() opt in with the reserved unexpected failure code", async () => {
+      const { fail } = await import("../action.js");
+      const { result, status, headers } = await failWith(() =>
+        fail("Not caller-facing.", { errorCode: "action_execution_failed" }),
+      );
+      expect(status).toBe(500);
+      expect(result).toEqual({
+        error: "Internal server error",
+        errorCode: "action_execution_failed",
+      });
+      expect(headers).not.toHaveProperty("x-agent-native-action-message");
     });
   });
 
@@ -1743,10 +2021,16 @@ describe("mountActionRoutes", () => {
     mountActionRoutes(nitroApp, actions as any, {
       getOwnerFromEvent: async () => "owner@example.com",
     });
-    const event = { _method: "POST", req: { json: async () => ({}) } };
+    const event: any = { _method: "POST", req: { json: async () => ({}) } };
     const result = await mounted[0].handler(event);
 
     expect(event._status).toBe(404);
+    expect(event._responseHeaders).toMatchObject({
+      "x-agent-native-action-message": "1",
+      "access-control-expose-headers": expect.stringContaining(
+        "X-Agent-Native-Action-Message",
+      ),
+    });
     expect(result).toEqual({
       error: "No such meeting",
       errorCode: "not_found",
@@ -1989,6 +2273,9 @@ describe("mountActionRoutes", () => {
     const result = await mounted[0].handler(event);
 
     expect(event._status).toBe(500);
+    expect(event._responseHeaders).not.toHaveProperty(
+      "x-agent-native-action-message",
+    );
     expect(result).toEqual({
       error: "Verification timed out",
       errorCode: "workspace_feature_flag_verification_timeout",
@@ -5527,6 +5814,42 @@ describe("mountActionRoutes", () => {
     expect(actions.mutate.run).not.toHaveBeenCalled();
   });
 
+  it("answers preflight and wrong-method requests without importing a deployed action", async () => {
+    const { mountActionRoutes } = await import("./action-routes.js");
+    const { deployedAction } = await import("./lazy-actions.harness.js");
+    type Handler = (event: object) => Promise<unknown>;
+    const handlers: Handler[] = [];
+    const nitroApp = {
+      use: vi.fn((_path: string, handler: Handler) => handlers.push(handler)),
+    };
+    const module = {
+      default: defineAction({
+        description: "Save a note",
+        schema: z.object({ title: z.string() }),
+        run: async () => ({ ok: true }),
+      }),
+    };
+    const load = vi.fn(async () => module);
+    const entry = deployedAction("save-note", module, load);
+    mountActionRoutes(nitroApp, { "save-note": entry });
+    const handler = handlers.at(0);
+    if (!handler) throw new Error("save-note route was not mounted");
+
+    const preflight = { _method: "OPTIONS" };
+    await handler(preflight);
+    const wrongMethod = {
+      _method: "GET",
+      req: { url: "http://app.test/_agent-native/actions/save-note" },
+    };
+    await expect(handler(wrongMethod)).resolves.toEqual({
+      error: "Method not allowed. Use POST.",
+    });
+
+    expect(preflight).toMatchObject({ _status: 204 });
+    expect(wrongMethod).toMatchObject({ _status: 405 });
+    expect(load).not.toHaveBeenCalled();
+  });
+
   it("rejects OPTIONS from disallowed cross-origin callers", async () => {
     const { mountActionRoutes } = await import("./action-routes.js");
     const mounted: Array<{ path: string; handler: any }> = [];
@@ -5642,6 +5965,7 @@ describe("mountActionRoutes", () => {
     expect(allowHeaders).toContain("x-agent-native-embed-target");
     expect(allowHeaders).toContain("x-request-source");
     expect(allowHeaders).toContain("x-user-timezone");
+    expect(allowHeaders).toContain("x-user-locale");
     expect(allowHeaders).toContain("x-agent-native-session-id");
     expect(allowHeaders.split(",")).toContain("x-content-save-origin");
     expect(getOwnerFromEvent).not.toHaveBeenCalled();
@@ -6035,18 +6359,22 @@ describe("mountActionRoutes", () => {
           }),
         } as unknown as Record<string, ActionEntry>,
       );
-      const result = await mounted[0].handler({
+      const event: any = {
         _method: "POST",
         _headers: {},
         req: {
           url: "http://app.test/_agent-native/actions/rename-title",
           json: async () => ({ title: 5 }),
         },
-      });
+      };
+      const result = await mounted[0].handler(event);
       expect(result).toMatchObject({
         error: expect.stringMatching(/^Invalid action parameters/),
         errorCode: "action_invalid_parameters",
       });
+      expect(event._responseHeaders).not.toHaveProperty(
+        "x-agent-native-action-message",
+      );
       expect(recordActionAudit).toHaveBeenCalledTimes(1);
       expect(recordActionAudit.mock.calls[0]![0]).toMatchObject({
         status: "error",
@@ -6868,6 +7196,7 @@ describe("mountActionRoutes", () => {
     const recordActionAudit = vi.fn();
     const track = vi.fn();
     vi.doMock("../db/client.js", () => ({
+      getEnclosingTransactionDbExec: () => undefined,
       getDbExec: () => ({ execute }),
       isTransientDatabaseError: () => false,
     }));

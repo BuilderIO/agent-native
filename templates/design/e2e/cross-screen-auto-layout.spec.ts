@@ -524,6 +524,7 @@ test.describe("physical cross-screen auto-layout behavior", () => {
       '[data-design-bottom-toolbar] button[aria-label="Rectangle"]',
     );
     await selectTool(page, "Rectangle");
+    // oracle-change: an armed shape takes over the Frame group's main button again.
     await expect(rectangleTool).toHaveAttribute("aria-pressed", "true");
     await page.mouse.move(boardPoint.x, boardPoint.y);
     await page.mouse.down();

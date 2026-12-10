@@ -204,6 +204,12 @@ export interface UseCollabReconcileOptions {
   quietSeedEditability?: boolean;
   onInitialSeedError?: (error: unknown) => void;
   overlapPolicy?: "conflict" | "prefer-live";
+  /**
+   * Passed to the surgical apply that takes in a new value. Set it false when
+   * the editor shows a draft built from the value, such as a suggestion draft:
+   * an empty last line kept from before would become part of the draft.
+   */
+  keepTrailingBlankLine?: boolean;
   editable: boolean;
   isEditorFocused?: (editor: Editor) => boolean;
   getMarkdown?: (editor: Editor) => string;
@@ -305,6 +311,7 @@ export function useCollabReconcile({
   quietSeedEditability = false,
   onInitialSeedError,
   overlapPolicy = "conflict",
+  keepTrailingBlankLine = true,
   editable,
   isEditorFocused = defaultIsEditorFocused,
   getMarkdown = getEditorMarkdown,
@@ -940,9 +947,21 @@ export function useCollabReconcile({
       const editorFocused = callbacks.isEditorFocused(editor);
       const typingRecently =
         editorFocused && Date.now() - lastTypedAtRef.current < 1500;
+      const parsedValue =
+        currentMarkdown === normalizedValue ||
+        typingRecently ||
+        callbacks.parseValue === false
+          ? null
+          : (callbacks.parseValue ?? defaultParseValue)(editor, value);
+      const editorShowsValue =
+        currentMarkdown === normalizedValue ||
+        (parsedValue !== null &&
+          surgicalApplyTarget(editor.state.doc, parsedValue, {
+            keepTrailingBlankLine,
+          }) === "noop");
 
       if (
-        currentMarkdown === normalizedValue ||
+        editorShowsValue ||
         (typingRecently &&
           !contentRevision &&
           (value === lastEmittedRef.current ||
@@ -959,7 +978,7 @@ export function useCollabReconcile({
           value === lastAppliedValueRef.current)
       ) {
         peerWait.deadline = null;
-        if (currentMarkdown === normalizedValue) {
+        if (editorShowsValue) {
           lastAppliedValueRef.current = value;
           lastAppliedSerializedRef.current = currentMarkdown;
         }
@@ -989,12 +1008,17 @@ export function useCollabReconcile({
         contentUpdatedAt === lastAppliedUpdatedAtRef.current &&
         lastAppliedValueRef.current !== null &&
         value !== lastAppliedValueRef.current;
+      const sameValueWithoutVersion =
+        !contentUpdatedAt &&
+        !contentRevision &&
+        lastAppliedValueRef.current === value;
       const externalNewer =
-        revisionChangedAtSameTimestamp ||
-        valueChangedAtSameTimestamp ||
-        !lastAppliedUpdatedAtRef.current ||
-        !contentUpdatedAt ||
-        contentUpdatedAt > lastAppliedUpdatedAtRef.current;
+        !sameValueWithoutVersion &&
+        (revisionChangedAtSameTimestamp ||
+          valueChangedAtSameTimestamp ||
+          !lastAppliedUpdatedAtRef.current ||
+          !contentUpdatedAt ||
+          contentUpdatedAt > lastAppliedUpdatedAtRef.current);
 
       if (collab && !isLeadClient) {
         peerWait.deadline = null;
@@ -1483,7 +1507,9 @@ export function useCollabReconcile({
             }
             if (serverHoldsLive()) {
               isSettingContentRef.current = true;
-              const adopted = applyDocSurgically(editor, serverDoc);
+              const adopted = applyDocSurgically(editor, serverDoc, {
+                keepTrailingBlankLine,
+              });
               isSettingContentRef.current = false;
               if (adopted !== "failed") {
                 countMergeOnce(0);
@@ -1556,7 +1582,9 @@ export function useCollabReconcile({
           let appliedSurgically = false;
           const parsedDoc = parse?.(editor, value) ?? null;
           if (parsedDoc) {
-            const result = applyDocSurgically(editor, parsedDoc);
+            const result = applyDocSurgically(editor, parsedDoc, {
+              keepTrailingBlankLine,
+            });
             appliedSurgically = result === "applied" || result === "noop";
           }
           if (!appliedSurgically) {
@@ -1575,7 +1603,9 @@ export function useCollabReconcile({
           applyLocally();
           return;
         }
-        const target = surgicalApplyTarget(editor.state.doc, parsedDoc);
+        const target = surgicalApplyTarget(editor.state.doc, parsedDoc, {
+          keepTrailingBlankLine,
+        });
         if (target === "noop") {
           settleApplied();
           return;
@@ -1610,6 +1640,7 @@ export function useCollabReconcile({
     collabSynced,
     isLeadClient,
     overlapPolicy,
+    keepTrailingBlankLine,
     collabBackedSnapshot,
     pendingCollabSnapshot,
     requestCollabSync,

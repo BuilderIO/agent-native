@@ -63,7 +63,7 @@ describe("flushFileContentSavesOnBackground", () => {
   it("retries unacknowledged saves and prefers the newest debounced revision", () => {
     const events: string[] = [];
 
-    flushFileContentSavesOnBackground(
+    void flushFileContentSavesOnBackground(
       {
         "file-a": {
           id: "file-a",

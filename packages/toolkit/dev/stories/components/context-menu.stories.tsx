@@ -10,6 +10,7 @@ import {
   IconTrash,
 } from "@tabler/icons-react";
 import * as React from "react";
+import { expect, waitFor, within } from "storybook/test";
 
 import {
   ContextMenu,
@@ -28,6 +29,7 @@ import {
   ContextMenuTrigger,
 } from "../../../src/ui/base-ui/context-menu.js";
 import { propControls } from "../prop-controls.js";
+import guide from "./context-menu.docs.md?raw";
 
 type ContextMenuProps = ContextMenuPopupOwnProps;
 
@@ -39,8 +41,14 @@ function ContextMenuSample(props: ContextMenuProps) {
 
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="flex h-10 w-56 items-center justify-center rounded-md border border-dashed text-xs">
-        Right click here
+      <ContextMenuTrigger
+        tabIndex={0}
+        aria-keyshortcuts="Shift+F10"
+        className="flex h-12 w-56 max-w-full items-center justify-center gap-2 rounded-md border border-dashed text-xs focus-visible:outline-line-focus"
+      >
+        <span>Right click here</span>
+        <span className="text-fg-muted">or</span>
+        <kbd className="font-sans">Shift + F10</kbd>
       </ContextMenuTrigger>
       <ContextMenuPopup {...props} className="w-56">
         <ContextMenuGroup>
@@ -96,7 +104,11 @@ function ContextMenuSample(props: ContextMenuProps) {
 
 const meta = {
   title: "Components/Context Menu",
-  parameters: { layout: "fullscreen" },
+  component: ContextMenuPopup,
+  parameters: {
+    docs: { description: { component: guide } },
+    layout: "fullscreen",
+  },
   args: controls.args,
   argTypes: controls.argTypes,
 } satisfies Meta<ContextMenuProps>;
@@ -111,6 +123,28 @@ type Story = StoryObj<ContextMenuProps>;
  * the Menu's: see Components/Menu.
  */
 export const Playground: Story = {
+  parameters: {
+    docs: { story: { inline: false, autoplay: true, height: "560px" } },
+  },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const target = canvas
+      .getByText("Right click here")
+      .closest("[aria-keyshortcuts]");
+    if (!target) throw new Error("Missing context menu target");
+    const box = target.getBoundingClientRect();
+    await userEvent.pointer({
+      target,
+      keys: "[MouseRight]",
+      coords: { x: box.left + 8, y: box.bottom - 2 },
+    });
+    await waitFor(() =>
+      expect(
+        within(canvasElement.ownerDocument.body).getByRole("menuitem", {
+          name: "Rename",
+        }),
+      ).toBeVisible(),
+    );
+  },
   render: (args) => (
     <div className="h-[560px] p-8">
       <ContextMenuSample {...args} />

@@ -64,6 +64,29 @@ export {
   type ComposerSourceResult,
 } from "./composer-source.js";
 export {
+  LINK_SUMMARY_APPS,
+  LINK_SUMMARY_KINDS,
+  LINK_SUMMARY_MAX_LINKS,
+  LINK_SUMMARY_TITLE_CHARS,
+  LINK_SUMMARY_URL_CHARS,
+  UNAVAILABLE_LINK_SUMMARY,
+  linkSummaryAvailableSchema,
+  linkSummaryItemFromPath,
+  linkSummaryItemFromUrl,
+  linkSummaryRequestSchema,
+  linkSummaryResultSchema,
+  linkSummarySchema,
+  linkSummaryUnavailableSchema,
+  parseLinkSummaryUrl,
+  pathBelowAppBase,
+  type LinkSummary,
+  type LinkSummaryApp,
+  type LinkSummaryItem,
+  type LinkSummaryKind,
+  type LinkSummaryRequest,
+  type LinkSummaryResult,
+} from "./link-summary.js";
+export {
   ANALYTICS_CAPTURE_CHART_TYPES,
   ANALYTICS_CAPTURE_MAX_COLORS,
   ANALYTICS_CAPTURE_MAX_COLUMNS,
@@ -119,6 +142,10 @@ export {
   type EmbedAudienceVerdict,
   type EmbedVisibility,
 } from "./embed-audience.js";
+export {
+  EMBED_COPY_REFRESH_INTERVAL_MS,
+  isEmbedCopyDue,
+} from "./embed-refresh.js";
 export {
   MAX_USER_REGEX_INPUT_LENGTH,
   MAX_USER_REGEX_LENGTH,
@@ -279,6 +306,7 @@ export {
   AGENT_SIDEBAR_QUERY_PARAM,
   AGENT_SIDEBAR_QUERY_VALUE_CLOSED,
   AGENT_SIDEBAR_QUERY_VALUE_OPEN,
+  AGENT_THREAD_QUERY_PARAM,
   isAgentNativeOpenDeepLink,
   withCollapsedAgentSidebarParam,
 } from "./agent-sidebar-url.js";

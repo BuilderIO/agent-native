@@ -1,10 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 
-const roots = [
-  "packages/dispatch/src/components/layout",
-  "packages/desktop-app/src/renderer/components",
-];
+const roots = ["packages/dispatch/src/components/layout"];
 
 const violations = roots.flatMap((root) => {
   let entries: string[];

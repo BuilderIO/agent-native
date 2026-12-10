@@ -423,10 +423,13 @@ Matching, for each term:
   `SearchTermTooLongError`, and the app answers that search with its
   fallback.
 
-Ranking uses the tiers the browser lane uses: exact title 5, title prefix 4,
-title word prefixes 3, title substrings 2, title or summary 1. Ties go to how
-many query groups the title and then the summary cover, and then to whether
-the body contains the whole query as a phrase. The app adds `updatedAt` and ID.
+Ranking uses the tiers the browser lane uses: exact title 6, title completion
+5, title prefix 4, title word prefixes 3, title substrings 2, and title or
+summary 1. A completion is a title that is the query with its last word
+finished and nothing after it, so "task prio" completes "Task Priorities" and
+only starts "Task Priorities board". Ties go to how many query groups the title
+and then the summary cover, and then to whether the body contains the whole
+query as a phrase. The app adds `updatedAt` and ID.
 
 Content's parser moved to core, at `@agent-native/core/search-query`; Content
 re-exports it. Its operators keep their meaning: phrases, `-term`, uppercase
@@ -507,6 +510,15 @@ OpenAI's `text-embedding-3-small`.
   organization. Other owners' pages carry on, since members of one
   organization can use different credentials; owners sharing credentials
   each meet the limit with one refused call.
+  Indexing treats a 401 or 403 as a refusal of the credentials themselves,
+  which each of those pages would meet, so they wait an hour the same way
+  instead of each being retried every few minutes. The pages in the refused
+  call wait two hours with an attempt counted, so they are then retried one
+  at a time, after the others: if a refusal were about one page's content,
+  the others would still be indexed, and that page retried every two hours.
+  With a `documentBudget`, the hour holds indexing with those credentials on
+  every server, so each retry of such a page would also hold the others back
+  for an hour.
   Pages embedded before time runs out are completed; changes left stay
   claimed until their lease expires, so an outage can't hold claims past
   their lease. An app adds the consumer with

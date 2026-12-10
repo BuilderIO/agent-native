@@ -8,6 +8,17 @@ vi.mock("../../server/builder-oauth.js", () => ({
   resolveBuilderOAuthRequestAccess: vi.fn(async () => null),
 }));
 
+vi.mock("../../server/an-studio-service-account.js", async (importActual) => {
+  const actual =
+    await importActual<
+      typeof import("../../server/an-studio-service-account.js")
+    >();
+  return {
+    ...actual,
+    resolveAnStudioChatIdentity: vi.fn(actual.resolveAnStudioChatIdentity),
+  };
+});
+
 function providerFailureFingerprint(key: string, value: string): string {
   return createHash("sha256")
     .update(key.trim().toUpperCase())
@@ -16,6 +27,11 @@ function providerFailureFingerprint(key: string, value: string): string {
     .digest("hex")
     .slice(0, 24);
 }
+
+type PrefetchInput = {
+  keys: readonly string[];
+  scopes: readonly { scope: string; scopeId: string }[];
+};
 
 function readAppSecretsFromSingles(
   readAppSecret: (input: any) => Promise<any>,
@@ -105,7 +121,10 @@ describe("AgentEngine registry", () => {
     vi.mocked(builderOAuth.resolveBuilderOAuthRequestAccess).mockResolvedValue(
       null,
     );
-    vi.doUnmock("../../settings/store.js");
+    vi.doMock("../../settings/store.js", async (importOriginal) => ({
+      ...(await importOriginal<typeof import("../../settings/store.js")>()),
+      getSetting: vi.fn(async () => null),
+    }));
     vi.doUnmock("../../settings/user-settings.js");
     vi.doUnmock("../app-model-defaults.js");
     vi.doUnmock("../../server/credential-provider.js");
@@ -134,6 +153,10 @@ describe("AgentEngine registry", () => {
     delete process.env.BUILDER_PUBLIC_KEY; // guard:allow-env-credential — test setup clears env to assert credential precedence
     delete process.env.BUILDER_GATEWAY_TOKEN; // guard:allow-env-credential — test setup clears env to assert credential precedence
     delete process.env.BUILDER_GATEWAY_SPACE_ID; // guard:allow-env-credential — test setup clears env to assert credential precedence
+  });
+
+  afterEach(() => {
+    vi.doUnmock("../../settings/store.js");
   });
 
   it("registers and retrieves an engine", async () => {
@@ -717,7 +740,10 @@ describe("AgentEngine registry", () => {
         "claude-haiku-5-5",
       );
       expect(normalizeModelForEngine(engine, "gpt-6.1-sol")).toBe(
-        "gpt-6-1-sol",
+        "gpt-6-2-sol",
+      );
+      expect(normalizeModelForEngine(engine, "gemini-3-1-pro")).toBe(
+        "gemini-4-argon",
       );
     });
 
@@ -1623,11 +1649,13 @@ describe("AgentEngine registry", () => {
       vi.doMock("../../secrets/storage.js", () => {
         const readAppSecret = vi.fn().mockResolvedValue(null);
         return {
+          prefetchAppSecrets: async () => {},
           readAppSecret,
           readAppSecrets: readAppSecretsFromSingles(readAppSecret),
         };
       });
       vi.doMock("../../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         isLocalDatabase: () => true,
         isTransientDatabaseError: () => false,
         getDbExec: () => ({
@@ -1665,6 +1693,7 @@ describe("AgentEngine registry", () => {
       process.env.BUILDER_GATEWAY_TOKEN = "btk-site-token"; // guard:allow-env-credential — fixture: hosted requests must ignore deployment model credentials
       process.env.BUILDER_GATEWAY_SPACE_ID = "space-abc"; // guard:allow-env-credential — fixture: hosted requests must ignore deployment model credentials
       vi.doMock("../../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         isLocalDatabase: () => false,
         getDbExec: () => ({ execute: async () => ({ rows: [] }) }),
       }));
@@ -2115,14 +2144,22 @@ describe("AgentEngine registry", () => {
     });
   });
 
-  describe("detectEngineFromUserSecrets", { timeout: 15_000 }, () => {
+  describe("detectEngineFromUserSecrets", () => {
     beforeEach(() => {
       vi.resetModules();
-      vi.doUnmock("../../settings/store.js");
       vi.doUnmock("../../server/request-context.js");
       vi.doUnmock("../../secrets/storage.js");
+      vi.doMock("../../org/context.js", async (importOriginal) => ({
+        ...(await importOriginal<typeof import("../../org/context.js")>()),
+        resolveOrgIdForEmail: vi.fn(async () => null),
+      }));
       delete process.env.AGENT_ENGINE;
       delete process.env.AGENT_ENGINE_PREFER_BYO_KEY;
+    });
+
+    afterEach(() => {
+      vi.doUnmock("../../settings/org-settings.js");
+      vi.doUnmock("../../org/context.js");
     });
 
     it("returns null when no request user is set", async () => {
@@ -2168,19 +2205,24 @@ describe("AgentEngine registry", () => {
         getRequestUserEmail: () => "tim@example.com",
         getRequestOrgId: () => "builder_org",
       }));
+      vi.doMock("../../settings/org-settings.js", async (importOriginal) => ({
+        ...(await importOriginal<
+          typeof import("../../settings/org-settings.js")
+        >()),
+        getOrgSetting: vi.fn(async () => null),
+      }));
+      const storageError = new Error("db query timed out after 12000ms");
       const readAppSecret = vi.fn(async () => {
-        throw new Error("db query timed out after 12000ms");
+        throw storageError;
       });
       vi.doMock("../../secrets/storage.js", () => ({
+        prefetchAppSecrets: async () => {},
         readAppSecret,
         readAppSecrets: readAppSecret,
       }));
 
-      const {
-        registerAgentEngine,
-        detectEngineFromUserSecrets,
-        listAgentEngines,
-      } = await import("./registry.js");
+      const { registerAgentEngine, detectEngineFromUserSecrets } =
+        await import("./registry.js");
       registerAgentEngine({
         name: "anthropic",
         label: "Anthropic",
@@ -2192,9 +2234,11 @@ describe("AgentEngine registry", () => {
         create: vi.fn() as any,
       });
 
-      await expect(detectEngineFromUserSecrets()).rejects.toThrow(
-        /could not read/i,
-      );
+      await expect(detectEngineFromUserSecrets()).rejects.toMatchObject({
+        message: expect.stringMatching(/could not read/i),
+        statusCode: 503,
+        cause: storageError,
+      });
     });
 
     it("batch-loads candidate provider keys once per scope before the per-engine sweep", async () => {
@@ -2205,7 +2249,9 @@ describe("AgentEngine registry", () => {
       }));
       const readAppSecret = vi.fn(async () => null);
       const readAppSecrets = vi.fn(readAppSecretsFromSingles(readAppSecret));
+      const prefetchAppSecrets = vi.fn(async (_input: PrefetchInput) => {});
       vi.doMock("../../secrets/storage.js", () => ({
+        prefetchAppSecrets,
         readAppSecret,
         readAppSecrets,
       }));
@@ -2227,20 +2273,16 @@ describe("AgentEngine registry", () => {
       });
 
       expect(await detectEngineFromUserSecrets()).toBeNull();
-      expect(readAppSecrets).toHaveBeenCalledWith(
-        expect.objectContaining({
-          keys: ["ANTHROPIC_API_KEY"],
-          scope: "user",
-          scopeId: "dana@example.com",
-        }),
-      );
-      expect(readAppSecrets).toHaveBeenCalledWith(
-        expect.objectContaining({
-          keys: ["ANTHROPIC_API_KEY"],
-          scope: "org",
-          scopeId: "dana_org",
-        }),
-      );
+      expect(prefetchAppSecrets).toHaveBeenCalledWith({
+        keys: ["ANTHROPIC_API_KEY"],
+        scopes: expect.arrayContaining([
+          { scope: "user", scopeId: "dana@example.com" },
+        ]),
+      });
+      expect(prefetchAppSecrets).toHaveBeenCalledWith({
+        keys: ["ANTHROPIC_API_KEY"],
+        scopes: expect.arrayContaining([{ scope: "org", scopeId: "dana_org" }]),
+      });
     });
 
     it("picks the Builder engine when the user has Builder keys in app_secrets", async () => {
@@ -2260,6 +2302,7 @@ describe("AgentEngine registry", () => {
         return null;
       });
       vi.doMock("../../secrets/storage.js", () => ({
+        prefetchAppSecrets: async () => {},
         readAppSecret,
         readAppSecrets: readAppSecretsFromSingles(readAppSecret),
       }));
@@ -2311,6 +2354,7 @@ describe("AgentEngine registry", () => {
             : null,
       );
       vi.doMock("../../secrets/storage.js", () => ({
+        prefetchAppSecrets: async () => {},
         readAppSecret,
         readAppSecrets: readAppSecretsFromSingles(readAppSecret),
       }));
@@ -2390,6 +2434,7 @@ describe("AgentEngine registry", () => {
         },
       );
       vi.doMock("../../secrets/storage.js", () => ({
+        prefetchAppSecrets: async () => {},
         readAppSecret,
         readAppSecrets: readAppSecretsFromSingles(readAppSecret),
       }));
@@ -2439,6 +2484,7 @@ describe("AgentEngine registry", () => {
         return null;
       });
       vi.doMock("../../secrets/storage.js", () => ({
+        prefetchAppSecrets: async () => {},
         readAppSecret,
         readAppSecrets: readAppSecretsFromSingles(readAppSecret),
       }));
@@ -2510,6 +2556,7 @@ describe("AgentEngine registry", () => {
           },
         );
         return {
+          prefetchAppSecrets: async () => {},
           readAppSecret,
           readAppSecrets: readAppSecretsFromSingles(readAppSecret),
         };
@@ -2577,6 +2624,7 @@ describe("AgentEngine registry", () => {
           return null;
         });
         return {
+          prefetchAppSecrets: async () => {},
           readAppSecret,
           readAppSecrets: readAppSecretsFromSingles(readAppSecret),
         };
@@ -2653,6 +2701,7 @@ describe("AgentEngine registry", () => {
         return null;
       });
       vi.doMock("../../secrets/storage.js", () => ({
+        prefetchAppSecrets: async () => {},
         readAppSecret,
         readAppSecrets: readAppSecretsFromSingles(readAppSecret),
       }));
@@ -2708,6 +2757,7 @@ describe("AgentEngine registry", () => {
             : null,
       );
       vi.doMock("../../secrets/storage.js", () => ({
+        prefetchAppSecrets: async () => {},
         readAppSecret,
         readAppSecrets: readAppSecretsFromSingles(readAppSecret),
       }));
@@ -2756,6 +2806,7 @@ describe("AgentEngine registry", () => {
         key === "OPENAI_API_KEY" ? { key, value: "sk-openai-stored" } : null,
       );
       vi.doMock("../../secrets/storage.js", () => ({
+        prefetchAppSecrets: async () => {},
         readAppSecret,
         readAppSecrets: readAppSecretsFromSingles(readAppSecret),
       }));
@@ -2806,6 +2857,7 @@ describe("AgentEngine registry", () => {
         key === "ANTHROPIC_API_KEY" ? { key, value: "sk-ant-stored" } : null,
       );
       vi.doMock("../../secrets/storage.js", () => ({
+        prefetchAppSecrets: async () => {},
         readAppSecret,
         readAppSecrets: readAppSecretsFromSingles(readAppSecret),
       }));
@@ -2904,6 +2956,7 @@ describe("AgentEngine registry", () => {
           : null,
       );
       vi.doMock("../../secrets/storage.js", () => ({
+        prefetchAppSecrets: async () => {},
         readAppSecret,
         readAppSecrets: readAppSecretsFromSingles(readAppSecret),
       }));
@@ -2953,6 +3006,7 @@ describe("AgentEngine registry", () => {
       }));
       const readAppSecret = vi.fn(async () => null);
       vi.doMock("../../secrets/storage.js", () => ({
+        prefetchAppSecrets: async () => {},
         readAppSecret,
         readAppSecrets: readAppSecretsFromSingles(readAppSecret),
       }));
@@ -2993,6 +3047,7 @@ describe("AgentEngine registry", () => {
       }));
       const readAppSecret = vi.fn(async () => null);
       vi.doMock("../../secrets/storage.js", () => ({
+        prefetchAppSecrets: async () => {},
         readAppSecret,
         readAppSecrets: readAppSecretsFromSingles(readAppSecret),
       }));
@@ -3041,6 +3096,7 @@ describe("AgentEngine registry", () => {
           : null,
       );
       vi.doMock("../../secrets/storage.js", () => ({
+        prefetchAppSecrets: async () => {},
         readAppSecret,
         readAppSecrets: readAppSecretsFromSingles(readAppSecret),
       }));
@@ -3126,6 +3182,7 @@ describe("AgentEngine registry", () => {
         return null;
       });
       vi.doMock("../../secrets/storage.js", () => ({
+        prefetchAppSecrets: async () => {},
         readAppSecret,
         readAppSecrets: readAppSecretsFromSingles(readAppSecret),
       }));
@@ -3205,6 +3262,7 @@ describe("AgentEngine registry", () => {
         return null;
       });
       vi.doMock("../../secrets/storage.js", () => ({
+        prefetchAppSecrets: async () => {},
         readAppSecret,
         readAppSecrets: readAppSecretsFromSingles(readAppSecret),
       }));
@@ -3237,7 +3295,7 @@ describe("AgentEngine registry", () => {
       expect(detected?.name).toBe("builder");
     });
 
-    it("reads every candidate provider key in one batch per scope", async () => {
+    it("reads every candidate provider key in one batch", async () => {
       vi.doMock("../../server/request-context.js", () => ({
         getRequestContext: () => undefined,
         getRequestUserEmail: () => "steve@example.com",
@@ -3246,7 +3304,9 @@ describe("AgentEngine registry", () => {
       }));
       const readAppSecret = vi.fn(async () => null);
       const readAppSecrets = vi.fn(readAppSecretsFromSingles(readAppSecret));
+      const prefetchAppSecrets = vi.fn(async (_input: PrefetchInput) => {});
       vi.doMock("../../secrets/storage.js", () => ({
+        prefetchAppSecrets,
         readAppSecret,
         readAppSecrets,
       }));
@@ -3279,8 +3339,8 @@ describe("AgentEngine registry", () => {
       // The prefetch must cover both engines' keys up front. Probing per engine
       // instead costs a read per (scope, key), which is what made the status
       // endpoint issue ~50 serial reads per poll.
-      const batched = readAppSecrets.mock.calls.find(
-        ([args]: any) =>
+      const batched = prefetchAppSecrets.mock.calls.find(
+        ([args]) =>
           args.keys.includes("OPENAI_API_KEY") &&
           args.keys.includes("GROQ_API_KEY"),
       );
@@ -3299,7 +3359,9 @@ describe("AgentEngine registry", () => {
         return null;
       });
       const readAppSecrets = vi.fn(readAppSecretsFromSingles(readAppSecret));
+      const prefetchAppSecrets = vi.fn(async (_input: PrefetchInput) => {});
       vi.doMock("../../secrets/storage.js", () => ({
+        prefetchAppSecrets,
         readAppSecret,
         readAppSecrets,
       }));
@@ -3360,9 +3422,10 @@ describe("AgentEngine registry", () => {
       // provider key, so the batched prefetch must not run ahead of it and put
       // extra scope reads on this continuously polled path.
       expect(detected?.name).toBe("builder");
-      const providerRead = readAppSecrets.mock.calls.find(([args]: any) =>
-        args.keys.includes("OPENAI_API_KEY"),
-      );
+      const providerRead = [
+        ...prefetchAppSecrets.mock.calls,
+        ...readAppSecrets.mock.calls,
+      ].find(([args]) => args.keys.includes("OPENAI_API_KEY"));
       expect(providerRead).toBeUndefined();
     });
 
@@ -3378,7 +3441,15 @@ describe("AgentEngine registry", () => {
         return null;
       });
       const readAppSecrets = vi.fn(readAppSecretsFromSingles(readAppSecret));
+      const statementBatches: string[][] = [];
+      const memoized = new Set<string>();
+      const prefetchAppSecrets = vi.fn(async ({ keys }: { keys: string[] }) => {
+        if (keys.every((key) => memoized.has(key))) return;
+        for (const key of keys) memoized.add(key);
+        statementBatches.push(keys);
+      });
       vi.doMock("../../secrets/storage.js", () => ({
+        prefetchAppSecrets,
         readAppSecret,
         readAppSecrets,
       }));
@@ -3426,12 +3497,10 @@ describe("AgentEngine registry", () => {
       });
       expect(detected?.name).toBe("builder");
 
-      const providerBatches = readAppSecrets.mock.calls
-        .map(([args]: any) => args.keys as string[])
-        .filter(
-          (keys) =>
-            keys.includes("CUSTOM_API_KEY") || keys.includes("OPENAI_API_KEY"),
-        );
+      const providerBatches = statementBatches.filter(
+        (keys) =>
+          keys.includes("CUSTOM_API_KEY") || keys.includes("OPENAI_API_KEY"),
+      );
       expect(providerBatches.length).toBeGreaterThan(0);
       for (const keys of providerBatches) {
         expect(keys).toContain("CUSTOM_API_KEY");
@@ -3460,6 +3529,7 @@ describe("AgentEngine registry", () => {
             : null,
         );
         return {
+          prefetchAppSecrets: async () => {},
           readAppSecret,
           readAppSecrets: readAppSecretsFromSingles(readAppSecret),
         };
@@ -3546,6 +3616,7 @@ describe("AgentEngine registry", () => {
             : null,
         );
         return {
+          prefetchAppSecrets: async () => {},
           readAppSecret,
           readAppSecrets: readAppSecretsFromSingles(readAppSecret),
         };
@@ -3595,6 +3666,7 @@ describe("AgentEngine registry", () => {
           return null;
         });
         return {
+          prefetchAppSecrets: async () => {},
           readAppSecret,
           readAppSecrets: readAppSecretsFromSingles(readAppSecret),
         };
@@ -4122,6 +4194,66 @@ describe("AgentEngine registry", () => {
       expect(create).not.toHaveBeenCalled();
     });
 
+    it("accepts a stored CGNAT-resolved OpenAI endpoint in a trusted self-hosted runtime", async () => {
+      vi.doMock("node:dns/promises", () => ({
+        lookup: vi.fn(async () => [{ address: "100.64.0.5", family: 4 }]),
+      }));
+      vi.doMock("../../server/request-context.js", () => ({
+        getRequestContext: () => undefined,
+        getRequestUserEmail: () => "steve@example.com",
+        getRequestOrgId: () => undefined,
+      }));
+      vi.doMock("../../secrets/storage.js", () => {
+        const readAppSecret = vi.fn(async ({ key }: { key: string }) =>
+          key === "OPENAI_BASE_URL"
+            ? { key, value: "https://gateway.example/v1" }
+            : null,
+        );
+        return {
+          prefetchAppSecrets: async () => {},
+          readAppSecret,
+          readAppSecrets: readAppSecretsFromSingles(readAppSecret),
+        };
+      });
+      vi.doMock(
+        "../../server/credential-provider.js",
+        async (importOriginal) => ({
+          ...(await importOriginal<
+            typeof import("../../server/credential-provider.js")
+          >()),
+          isTrustedSelfHostedRuntime: () => true,
+        }),
+      );
+      const { registerAgentEngine, resolveEngine } =
+        await import("./registry.js");
+      const engine = { name: "ai-sdk:openai", stream: vi.fn() };
+      const create = vi.fn().mockReturnValue(engine);
+      registerAgentEngine({
+        name: "ai-sdk:openai",
+        label: "OpenAI",
+        description: "",
+        capabilities: {} as never,
+        defaultModel: "gpt-5.4",
+        supportedModels: [],
+        requiredEnvVars: ["OPENAI_API_KEY"],
+        create,
+      });
+
+      await expect(
+        resolveEngine({
+          engineOption: "ai-sdk:openai",
+          apiKey: "sk-e2e",
+          apiKeyProvenance: {
+            scope: "user",
+            scopeId: "steve@example.com",
+          },
+        }),
+      ).resolves.toBe(engine);
+      expect(create).toHaveBeenCalledWith(
+        expect.objectContaining({ baseUrl: "https://gateway.example/v1" }),
+      );
+    });
+
     it("guards Ollama's implicit loopback endpoint outside trusted self-hosted runtimes", async () => {
       vi.stubEnv("OLLAMA_BASE_URL", "");
       vi.doMock(
@@ -4179,6 +4311,7 @@ describe("AgentEngine registry", () => {
           return null;
         });
         return {
+          prefetchAppSecrets: async () => {},
           readAppSecret,
           readAppSecrets: readAppSecretsFromSingles(readAppSecret),
         };
@@ -4230,6 +4363,7 @@ describe("AgentEngine registry", () => {
         getProviderCredentialAuthFailure: vi.fn(async () => null),
         prefetchSecrets: vi.fn(async () => {}),
         readDeployCredentialEnv: vi.fn(() => "https://deploy.example/v1"),
+        isTrustedSelfHostedRuntime: vi.fn(() => false),
         resolveBuilderCredentialsDetailed: vi.fn(async () => ({
           privateKey: null,
           publicKey: null,
@@ -4284,6 +4418,7 @@ describe("AgentEngine registry", () => {
           return null;
         });
         return {
+          prefetchAppSecrets: async () => {},
           readAppSecret,
           readAppSecrets: readAppSecretsFromSingles(readAppSecret),
         };
@@ -4330,11 +4465,13 @@ describe("AgentEngine registry", () => {
       vi.doMock("../../secrets/storage.js", () => {
         const readAppSecret = vi.fn().mockResolvedValue(null);
         return {
+          prefetchAppSecrets: async () => {},
           readAppSecret,
           readAppSecrets: readAppSecretsFromSingles(readAppSecret),
         };
       });
       vi.doMock("../../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         isLocalDatabase: () => false,
         getDbExec: () => ({
           execute: async () => ({ rows: [] }),
@@ -4404,11 +4541,13 @@ describe("AgentEngine registry", () => {
       vi.doMock("../../secrets/storage.js", () => {
         const readAppSecret = vi.fn().mockResolvedValue(null);
         return {
+          prefetchAppSecrets: async () => {},
           readAppSecret,
           readAppSecrets: readAppSecretsFromSingles(readAppSecret),
         };
       });
       vi.doMock("../../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         isLocalDatabase: () => false,
         getDbExec: () => ({
           execute: async () => ({ rows: [] }),
@@ -4608,10 +4747,12 @@ describe("AgentEngine registry", () => {
         return null;
       });
       vi.doMock("../../secrets/storage.js", () => ({
+        prefetchAppSecrets: async () => {},
         readAppSecret,
         readAppSecrets: readAppSecretsFromSingles(readAppSecret),
       }));
       vi.doMock("../../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         isLocalDatabase: () => false,
         getDbExec: () => ({
           execute: async () => ({ rows: [] }),
@@ -4800,5 +4941,32 @@ describe("credentialOwnerForEntry", () => {
         {},
       ),
     ).toBe("customer");
+  });
+});
+
+describe("resolveEngine under AN Studio", () => {
+  it("keeps an AN Studio user on the Studio engine when the client submits an engine name", async () => {
+    const studio = await import("../../server/an-studio-service-account.js");
+    vi.mocked(studio.resolveAnStudioChatIdentity).mockResolvedValueOnce({
+      email: "new@example.com",
+      orgId: "org1",
+      anUserId: "an_user_1",
+    });
+    const { resolveEngine } = await import("./registry.js");
+    const engine = await resolveEngine({ engineOption: "anthropic" });
+    expect(studio.isAnStudioChatEngine(engine)).toBe(true);
+  });
+
+  it("treats the Studio engine as usable without a Builder connection", async () => {
+    const studio = await import("../../server/an-studio-service-account.js");
+    vi.mocked(studio.resolveAnStudioChatIdentity).mockResolvedValueOnce({
+      email: "new@example.com",
+      orgId: "org1",
+      anUserId: "an_user_1",
+    });
+    const { resolveEngine, isResolvedEngineUsableForRequest } =
+      await import("./registry.js");
+    const engine = await resolveEngine({ engineOption: "builder" });
+    await expect(isResolvedEngineUsableForRequest(engine)).resolves.toBe(true);
   });
 });

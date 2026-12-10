@@ -1,50 +1,96 @@
-import { Meta } from "@storybook/addon-docs/blocks";
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+
+import * as Dimensions from "./patterns/layout-properties.stories";
 
 <Meta title="Introduction" />
 
-# Agent-Native design system
+# Build a design editor
 
-One system for every Agent-Native app: tokens and component styles in `@agent-native/design-system`, components in `@agent-native/toolkit`. Behavior comes from [Base UI](https://base-ui.com/react/components). The props and their styling follow [Radix Themes](https://www.radix-ui.com/themes/docs/overview/getting-started), drawn on our own scale and tokens.
+Edit two frames at once. Enter a width in **W** and press Enter to resize both. Choose **Undo** to restore each original width.
 
-## How it is organized
+<div className="ds-sample">
+  <Canvas
+    of={Dimensions.MixedSelection}
+    meta={Dimensions}
+    withToolbar={false}
+    sourceState="none"
+    layout="fullscreen"
+  />
+</div>
 
-- **Foundations** are the tokens: color, type, space, sizing, radius, elevation, motion, and the app themes built from them.
-- **Components** are single controls and elements. Each has a page with its props, sizes, variants and states.
-- **Patterns** compose components into layouts: the app shell, the sidebar, the page header, settings.
-- **Migration status** counts, per app, the files that still use an older source for each component.
+[Open the workspace](?path=/story/patterns-editor-workspace--dockable) or [choose a control by task](?path=/docs/patterns-design-controls--docs). Your app keeps its document model, renderer and history.
 
-## Names
+| I want to                  | Start here                                                                                                                                                  |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Edit two objects together  | [Mixed dimensions](?path=/story/patterns-layout-properties--mixed-selection) · [Relative expressions](?path=/story/patterns-layout-properties--expressions) |
+| Navigate or reorder layers | [Layer Tree](?path=/docs/patterns-layer-tree--docs) · [10,000 layers](?path=/story/patterns-layer-tree--large-document)                                     |
+| Edit a fill on the canvas  | [Paint Editor](?path=/docs/patterns-paint-editor--docs) · [Gradient handles](?path=/story/patterns-paint-editor--canvas-handles)                            |
+| Embed tools in another app | [Themed inspectors](?path=/story/patterns-themed-inspector--two-applications) · [Canvas Selection](?path=/docs/components-canvas-selection--docs)           |
+| Find an individual part    | [Component index](?path=/docs/components-overview--docs) · [Theme Provider](?path=/docs/components-theme-provider--docs)                                    |
 
-A component takes Base UI's name wherever Base UI has it: Menu, Preview Card, Input, Meter, Toast. Where Base UI has none, it takes Radix Themes' name: Kbd, Callout, Text Area, Segmented Control, Icon Button.
+## Build with a coding agent
 
-## Props
+[Browse executable recipes](?path=/docs/patterns-editor-recipes--docs) or open the [versioned Markdown index](./llms.txt). Each entry links to a focused component guide and its public declarations. For offline use, run `npx an-design search "mixed opacity"` in a project with the React package installed.
 
-Every component speaks the same five props, as Radix Themes names them. A component supports a subset of each list, and none adds its own spelling of one.
+## Start with a width field
 
-| Prop           | Values                                                   |                                                                                                    |
-| -------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `variant`      | `solid`, `soft`, `surface`, `outline`, `ghost`           | How the color applies, from the strongest fill to none.                                            |
-| `color`        | `accent`, `gray`, `danger`, `warning`, `success`, `info` | Which scale it draws from. Unset, it inherits the nearest one, and the theme's accent at the root. |
-| `size`         | `"1"` to `"4"`                                           | Control heights of 16, 20, 24 and 32px. Text components use the type scale's `"1"` to `"9"`.       |
-| `radius`       | `none`, `small`, `medium`, `large`, `full`               | Overrides the theme's corners for one component.                                                   |
-| `highContrast` | boolean                                                  | Uses the scale's darkest steps.                                                                    |
-
-The props are defined once, in the catalog. The components' types, these pages' controls, the agent manifest and the Figma parity check all read those definitions, so they can't drift apart.
-
-## Color
-
-Each scale has 12 steps, as in Radix Colors. `data-color` on any element binds that element's `--accent-*` steps to a scale, and a component reads only those, so `color="danger"` needs no rule of its own. Where Radix's step 9 or step 11 falls under WCAG AA at our 12px text, each palette picks the nearest step that passes, as `--accent-solid` and `--accent-text`.
-
-Each app theme generates its scales from its own colors, so a component draws that app's palette wherever its theme applies.
-
-## Using a component
+Use React 19 and React DOM 19 with matching releases of `@agent-native/design-system` and `@agent-native/design-system-react`. The standalone package is a preview. For an unreleased checkout, install both local tarballs together. Load the scoped CSS once. This example needs no Tailwind setup or Agent-Native app.
 
 ```tsx
-import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { useState } from "react";
+import "@agent-native/design-system/editor.css";
+import { ThemeProvider } from "@agent-native/design-system-react/theme-provider";
+import { PropertyNumber } from "@agent-native/design-system-react/layout-properties";
 
-<Button variant="soft" color="gray" size="sm">
-  Cancel
-</Button>;
+export function WidthField() {
+  const [width, setWidth] = useState(120);
+  const [preview, setPreview] = useState<number | null>(null);
+
+  return (
+    <ThemeProvider appearance="light">
+      <PropertyNumber
+        label="Width"
+        prefix="W"
+        value={preview ?? width}
+        min={1}
+        expressions={{ unit: "px" }}
+        onEdit={(edit) => {
+          if (edit.phase === "preview") return setPreview(edit.value);
+          setPreview(null);
+          if (edit.phase === "commit" && edit.value !== width)
+            setWidth(edit.value);
+        }}
+      />
+      <output>{preview ?? width} px</output>
+    </ThemeProvider>
+  );
+}
 ```
 
-Component styles are plain CSS, one file per component, in `@agent-native/design-system/styles.css`. Tailwind is for an app's own layout and chrome, never inside a component.
+Drag W to preview a change. Escape restores the original width. For multiple objects, apply each preview to the same starting values. On a changed commit, record one undo entry. [Explore the edit contract](?path=/docs/patterns-layout-properties--docs).
+
+## Try a timeline
+
+Copy `examples/clip-editor.tsx` from the installed React package into your app. Render `<ClipEditor />` with the same stylesheet. Enter `+2` to lengthen the selected clips from 8 and 14 seconds to 10 and 16. Credits stays at 5 seconds. Undo restores both original durations together. The example uses `evaluateRelativeEdit` from the layout-properties module to validate every result before saving.
+
+## Embed the controls
+
+The scoped sheet requires CSS `@scope`, nesting and container queries. Keep menus and dialogs inside the themed region. Mark editable HTML with `data-design-content` to stop editor selectors there. Set the document’s own font, color and reading direction.
+
+Existing Toolkit apps can keep their `@agent-native/toolkit/ui/base-ui/` imports. Use the following global styles together for the default theme. Avoid combining these global sheets with the scoped entry.
+
+```css
+@import "@agent-native/design-system/tokens.css";
+@import "@agent-native/design-system/styles.css";
+@import "@agent-native/design-system/themes/agent-native.css";
+```
+
+## Use the guides with an agent
+
+The [component manifest](./manifests/components.json) identifies component imports, example recipes and CSS inputs. The [docs manifest](./manifests/docs.json) includes the task index and this guide. Use the package paths in the record for your installed version. A recipe shows how a host combines parts and owns state.
+
+## Verify an integration
+
+Storybook scans the state at the end of each interaction test and excludes Base UI’s focus guards. Also scan the whole document with popups open, follow focus through Tab and Escape, and try the same edit without dragging. Use the toolbar to check both appearances, RTL and compact spacing.
+
+[Base UI behavior](https://base-ui.com/react/overview/quick-start) · [Radix Themes](https://www.radix-ui.com/themes/docs/overview/getting-started)

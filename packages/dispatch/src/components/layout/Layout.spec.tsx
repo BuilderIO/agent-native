@@ -12,6 +12,7 @@ import { MemoryRouter, useLocation, useNavigate } from "react-router";
 import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { writeChatHistoryIncludesExternal } from "../../lib/chat-history-source";
 import { resetWorkspaceAppLayoutStoreForTests } from "../../lib/workspace-app-layout";
 import { CHAT_FIRST_PANE_STATE_KEY } from "../../shared/chat-first-pane";
 import { AdminShell } from "../admin-navigation";
@@ -37,6 +38,8 @@ const clientState = vi.hoisted(() => ({
   archiveThread: vi.fn().mockResolvedValue(true),
   isNewThread: () => false,
   mineThreads: null as Array<Record<string, unknown>> | null,
+  runningThreadIds: new Set<string>(),
+  titleGenerations: new Map<string, string | null>(),
   sharedThreads: [] as Array<Record<string, unknown>>,
   sharedHasMore: false,
   loadMore: vi.fn().mockResolvedValue(undefined),
@@ -49,7 +52,6 @@ const clientState = vi.hoisted(() => ({
   connectedApps: [] as Array<Record<string, unknown>>,
   connectedAppsError: null as Error | null,
   connectedAppsLoading: false,
-  railRenders: 0,
   appState: {} as Record<string, unknown>,
   appStatePromises: {} as Record<string, Promise<unknown>>,
   basePath: "",
@@ -61,7 +63,7 @@ const clientState = vi.hoisted(() => ({
       _name: string,
       _params?: unknown,
       _options?: unknown,
-    ): Promise<unknown> => ({ status: "ok", app: "none" }),
+    ): Promise<unknown> => ({ status: "ok", app: "none", confidence: 1 }),
   ),
 }));
 const workspaceAppNavigation = vi.hoisted(() => ({
@@ -82,6 +84,10 @@ vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => ({
     path: string,
   ) => navigate(path),
   useAgentChatHomeHandoff: () => false,
+  useAgentChatRunningThreads: () => ({
+    runningThreadIds: clientState.runningThreadIds,
+  }),
+  useChatTitleGenerations: () => clientState.titleGenerations,
   useAgentChatHomeHandoffLinks: vi.fn(),
   useChatModels: () => ({
     availableModels: [],
@@ -157,18 +163,6 @@ vi.mock("@agent-native/toolkit/app/chat/AgentSidebar", () => ({
 vi.mock("../deferred-chat-components.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../deferred-chat-components.js")>()),
   AgentChatSurface: () => null,
-  ChatFirstAppsRail: await (async () => {
-    const { createElement, memo } = await import("react");
-    const { ChatFirstAppsRail: Rail } =
-      await import("../../../../toolkit/src/app/chat/chat-first/apps-rail.tsx");
-    return memo(function CountedRail(props: Parameters<typeof Rail>[0]) {
-      clientState.railRenders += 1;
-      return createElement(Rail, props);
-    });
-  })(),
-  ChatFirstChatHistory: (
-    await import("../../../../toolkit/src/app/chat/chat-first/chat-history.tsx")
-  ).ChatFirstChatHistory,
 }));
 
 vi.mock("@agent-native/core/client/api-path", () => ({
@@ -451,6 +445,8 @@ describe("Dispatch NavContent", () => {
     clientState.archiveThread.mockReset().mockResolvedValue(true);
     clientState.sharedThreads = [];
     clientState.mineThreads = null;
+    clientState.runningThreadIds = new Set();
+    clientState.titleGenerations = new Map();
     clientState.sharedHasMore = false;
     clientState.loadMore.mockClear();
     clientState.listQueries.mockClear();
@@ -548,6 +544,79 @@ describe("Dispatch NavContent", () => {
     }
   });
 
+  it("takes the sidebar toggle from the active kept-alive app, not an earlier retained one", async () => {
+    const install = (app: string) => ({
+      id: app,
+      name: app,
+      path: `/${app}`,
+      url: `https://${app}.example.test/${app}`,
+      status: "ready",
+    });
+    clientState.workspaceApps = [install("mail"), install("calendar")];
+    for (const app of ["calendar", "mail"]) {
+      clientState.createEmbedSessionMutateAsync.mockResolvedValueOnce({
+        startUrl: `https://${app}.example.test/${app}/initial`,
+        childBrowserTabId:
+          app === "mail"
+            ? "d178e672-918b-4c93-bd78-f627f7f00001"
+            : "d178e672-918b-4c93-bd78-f627f7f00002",
+      });
+    }
+    const toggles = vi.fn();
+    window.addEventListener("agent-panel:toggle", toggles);
+    workspaceAppNavigation.navigateToWorkspaceApp.mockReturnValue(false);
+    try {
+      await act(async () => {
+        root.render(
+          <MemoryRouter initialEntries={["/apps/calendar"]}>
+            <Layout>
+              <div />
+            </Layout>
+          </MemoryRouter>,
+        );
+      });
+      await act(async () => {
+        container
+          .querySelector<HTMLButtonElement>(
+            '[data-dispatch-rail] button[data-app-id="mail"], [data-dispatch-app-row][data-app-id="mail"] > button',
+          )
+          ?.click();
+      });
+
+      const frameOf = (app: string) => {
+        const frame = container.querySelector<HTMLIFrameElement>(
+          `[data-dispatch-workspace-app-cache-entry="${app}"] iframe`,
+        );
+        if (!frame?.contentWindow) throw new Error(`Missing ${app} iframe`);
+        return frame;
+      };
+      const retained = frameOf("calendar");
+      const active = frameOf("mail");
+      expect(
+        retained
+          .closest("[data-dispatch-workspace-app-cache-entry]")
+          ?.getAttribute("aria-hidden"),
+      ).toBe("true");
+      const post = async (frame: HTMLIFrameElement) =>
+        act(async () => {
+          window.dispatchEvent(
+            new MessageEvent("message", {
+              data: { type: "agentNative.toggleSidebar", data: {} },
+              source: frame.contentWindow,
+            }),
+          );
+        });
+
+      await post(retained);
+      expect(toggles).not.toHaveBeenCalled();
+      await post(active);
+      expect(toggles).toHaveBeenCalledTimes(1);
+    } finally {
+      window.removeEventListener("agent-panel:toggle", toggles);
+      workspaceAppNavigation.navigateToWorkspaceApp.mockReturnValue(true);
+    }
+  });
+
   it("opens mounted apps when optional connected-app discovery fails", async () => {
     clientState.workspaceApps = [
       {
@@ -640,6 +709,42 @@ describe("Dispatch NavContent", () => {
     expect(wrapper).not.toBeNull();
     expect(wrapper?.getAttribute("aria-hidden")).toBe("false");
     expect(wrapper?.className).not.toContain("hidden");
+  });
+
+  it("opens the exact Fleet installation despite an earlier template with the same name", async () => {
+    clientState.workspaceApps = [
+      {
+        id: "fleet-2",
+        name: "Fleet",
+        path: "/fleet-2",
+        url: "/fleet-2",
+        source: "builtin",
+        status: "ready",
+      },
+      {
+        id: "fleet",
+        name: "Fleet",
+        path: "/fleet",
+        url: "/fleet",
+        source: "workspace",
+        status: "ready",
+      },
+    ];
+    await act(async () => {
+      root.render(
+        <MemoryRouter initialEntries={["/chat/fleet-installation"]}>
+          <Layout extensions={{ chatFirst: true }}>
+            <div />
+          </Layout>
+        </MemoryRouter>,
+      );
+    });
+    await act(async () => {
+      emitChatFirstOpenApp({ app: "fleet" });
+    });
+    expect(
+      getChatFirstSurfaceTabsStore("fleet-installation").getSnapshot().tabs,
+    ).toMatchObject([{ appId: "fleet" }]);
   });
 
   it("opens the app Dispatch delegates to, once", async () => {
@@ -768,8 +873,12 @@ describe("Dispatch NavContent", () => {
       });
     }
 
-    async function renderChat(path: string, children: React.ReactNode = null) {
-      clientState.workspaceApps = apps;
+    async function renderChat(
+      path: string,
+      children: React.ReactNode = null,
+      registrations = apps,
+    ) {
+      clientState.workspaceApps = registrations;
       clientState.callAction.mockClear();
       await act(async () => {
         root.render(
@@ -782,7 +891,12 @@ describe("Dispatch NavContent", () => {
 
     it("asks the route with the shown app and previous turn, and opens its answer", async () => {
       await renderChat("/chat/route-opens");
-      const route = routeTo({ status: "ok", app: "mail" });
+      const route = routeTo({
+        status: "ok",
+        app: "mail",
+        confidence: 1,
+        explicit: true,
+      });
       await send("show my inbox", "User: hi\nAssistant: hello");
       expect(clientState.callAction).toHaveBeenCalledWith(
         "route-app-intent",
@@ -793,7 +907,7 @@ describe("Dispatch NavContent", () => {
       await route.answer();
       expect(appTabs("route-opens").map((tab) => tab.appId)).toEqual(["mail"]);
 
-      routeTo({ status: "ok", app: "mail" });
+      routeTo({ status: "ok", app: "mail", confidence: 1, explicit: true });
       await send("archive the first one");
       expect(clientState.callAction).toHaveBeenLastCalledWith(
         "route-app-intent",
@@ -803,11 +917,14 @@ describe("Dispatch NavContent", () => {
     });
 
     it.each([
-      ["a chat-only answer", { status: "ok", app: "none" }],
+      ["a chat-only answer", { status: "ok", app: "none", confidence: 1 }],
       ["an unconfigured route", { status: "not_configured", reason: "x" }],
       ["a failed route", { status: "failed", reason: "x" }],
-      ["an app that is not installed", { status: "ok", app: "planner" }],
-      ["Dispatch itself", { status: "ok", app: "dispatch" }],
+      [
+        "an app that is not installed",
+        { status: "ok", app: "planner", confidence: 1 },
+      ],
+      ["Dispatch itself", { status: "ok", app: "dispatch", confidence: 1 }],
     ])("leaves the pane closed for %s", async (_label, answer) => {
       await renderChat("/chat/route-skips");
       const route = routeTo(answer);
@@ -815,6 +932,70 @@ describe("Dispatch NavContent", () => {
       await route.answer();
       expect(appTabs("route-skips")).toEqual([]);
       expect(container.textContent).not.toContain("not opened");
+    });
+
+    it("starts a new chat from the header with the open app kept, and marks the chat with it", async () => {
+      const paths: string[] = [];
+      await renderChat(
+        "/chat/route-new-here",
+        <LocationProbe onChange={(path) => paths.push(path)} />,
+      );
+      const route = routeTo({
+        status: "ok",
+        app: "mail",
+        confidence: 1,
+        explicit: true,
+      });
+      await send("show my inbox");
+      await route.answer();
+      const newChat = () =>
+        container.querySelector<HTMLButtonElement>(
+          "[data-dispatch-chat-header-new-chat]",
+        );
+      expect(newChat()?.getAttribute("aria-label")).toBe(
+        "mvpHome.newChatWithApp",
+      );
+
+      await act(async () => newChat()?.click());
+      expect(paths.at(-1)).toBe("/chat");
+      expect(appTabs("new").map((tab) => tab.appId)).toEqual(["mail"]);
+      expect(
+        container.querySelector("[data-chat-first-app-pane]"),
+      ).not.toBeNull();
+      expect(newChat()).toBeNull();
+
+      routeTo({ status: "ok", app: "mail", confidence: 1, explicit: true });
+      await act(async () => {
+        reportAgentChatComposerSubmit({
+          text: "what's new",
+          threadId: "carried-thread",
+          queued: false,
+        });
+      });
+      expect(
+        (
+          clientState.appState["dispatch-chat-app-marks"] as {
+            marks: Record<string, string>;
+          }
+        ).marks["carried-thread"],
+      ).toBe("mail");
+    });
+
+    it("starts a plain new chat from the header when no app is open", async () => {
+      const paths: string[] = [];
+      await renderChat(
+        "/chat/route-new-plain",
+        <LocationProbe onChange={(path) => paths.push(path)} />,
+      );
+      const newChat = must(
+        container.querySelector<HTMLButtonElement>(
+          "[data-dispatch-chat-header-new-chat]",
+        ),
+      );
+      expect(newChat.getAttribute("aria-label")).toBe("mvpHome.newChat");
+      await act(async () => newChat.click());
+      expect(paths.at(-1)).toBe("/chat");
+      expect(appTabs("new")).toEqual([]);
     });
 
     it("leaves the pane closed when the route call rejects", async () => {
@@ -828,8 +1009,13 @@ describe("Dispatch NavContent", () => {
 
     it("drops an answer once a newer message was sent", async () => {
       await renderChat("/chat/route-newer-send");
-      const first = routeTo({ status: "ok", app: "mail" });
-      routeTo({ status: "ok", app: "none" });
+      const first = routeTo({
+        status: "ok",
+        app: "mail",
+        confidence: 1,
+        explicit: true,
+      });
+      routeTo({ status: "ok", app: "none", confidence: 1 });
       await send("show my inbox");
       await send("never mind, just chat");
       await first.answer();
@@ -838,7 +1024,12 @@ describe("Dispatch NavContent", () => {
 
     it("drops an answer once the agent already opened a pane", async () => {
       await renderChat("/chat/route-agent-first");
-      const route = routeTo({ status: "ok", app: "mail" });
+      const route = routeTo({
+        status: "ok",
+        app: "mail",
+        confidence: 1,
+        explicit: true,
+      });
       await send("show my notes");
       await act(async () => {
         emitChatFirstOpenApp({ app: "notes" });
@@ -847,6 +1038,135 @@ describe("Dispatch NavContent", () => {
       expect(appTabs("route-agent-first").map((tab) => tab.appId)).toEqual([
         "notes",
       ]);
+    });
+
+    it("keeps Tasks offscreen before the authoritative Mail notification handoff", async () => {
+      await renderChat("/chat/route-notifications", null, [
+        {
+          id: "mail-2",
+          name: "Mail",
+          path: "/mail",
+          url: "/mail",
+          status: "ready",
+        },
+        {
+          id: "tasks-2",
+          name: "Tasks",
+          path: "/tasks",
+          url: "/tasks",
+          status: "ready",
+        },
+      ]);
+      const guess = routeTo({ status: "ok", app: "tasks-2", confidence: 0.95 });
+      await send("GitHub notifications from humans");
+      await guess.answer();
+      expect(appTabs("route-notifications")).toEqual([]);
+      expect(container.querySelector("[data-chat-first-app-pane]")).toBeNull();
+
+      const pending = routeTo({
+        status: "ok",
+        app: "tasks-2",
+        confidence: 1,
+        explicit: true,
+      });
+      await send("GitHub notifications from humans, please");
+      await act(async () => {
+        window.dispatchEvent(
+          new CustomEvent("agent-native:tool-start", {
+            detail: { tool: "open_app", input: { app: "mail-2" } },
+          }),
+        );
+      });
+      await pending.answer();
+      expect(appTabs("route-notifications")).toEqual([]);
+      await act(async () => {
+        emitChatFirstOpenApp({ app: "mail-2", path: "/split/github" });
+      });
+      expect(appTabs("route-notifications")).toMatchObject([
+        { appId: "mail-2", path: "/split/github" },
+      ]);
+    });
+
+    it("reads a refreshed selection only from the visible workspace pane", async () => {
+      const install = (app: string) => ({
+        id: app,
+        name: app,
+        path: `/${app}`,
+        url: `https://${app}.example.test/${app}`,
+        status: "ready",
+      });
+      await renderChat("/chat/pane-context", null, [
+        install("mail"),
+        install("notes"),
+      ]);
+
+      async function openFrame(app: string, selection: () => string) {
+        clientState.createEmbedSessionMutateAsync.mockResolvedValueOnce({
+          startUrl: `https://${app}.example.test/${app}/initial`,
+          childBrowserTabId:
+            app === "mail"
+              ? "d178e672-918b-4c93-bd78-f627f7f00001"
+              : "d178e672-918b-4c93-bd78-f627f7f00002",
+        });
+        await act(async () => emitChatFirstOpenApp({ app }));
+        const frame = container.querySelector<HTMLIFrameElement>(
+          `iframe[src^="https://${app}.example.test/"]`,
+        );
+        if (!frame?.contentWindow) throw new Error("Missing pane iframe");
+        const read = vi
+          .spyOn(frame.contentWindow, "postMessage")
+          .mockImplementation((request, _origin, transfer) => {
+            if (request?.operation !== "read") return;
+            const [port] = transfer as MessagePort[];
+            port.postMessage({
+              result: { path: `/${app}/current`, selectedText: selection() },
+            });
+            port.close();
+          });
+        await act(async () => frame.dispatchEvent(new Event("load")));
+        return read;
+      }
+
+      let selectedMail = "First message";
+      const mailRead = await openFrame("mail", () => selectedMail);
+      await send("Summarize this");
+      await vi.waitFor(() =>
+        expect(clientState.callAction).toHaveBeenLastCalledWith(
+          "route-app-intent",
+          expect.objectContaining({
+            openApp: "mail",
+            openPath: "/mail/current",
+            selection: "First message",
+          }),
+          expect.anything(),
+        ),
+      );
+
+      selectedMail = "Edited message";
+      await send("Summarize this again");
+      await vi.waitFor(() =>
+        expect(clientState.callAction).toHaveBeenLastCalledWith(
+          "route-app-intent",
+          expect.objectContaining({ selection: "Edited message" }),
+          expect.anything(),
+        ),
+      );
+
+      await openFrame("notes", () => "Visible note");
+      mailRead.mockClear();
+      await send("Summarize the current selection");
+      await vi.waitFor(() =>
+        expect(clientState.callAction).toHaveBeenLastCalledWith(
+          "route-app-intent",
+          expect.objectContaining({
+            openApp: "notes",
+            openPath: "/notes/current",
+            selection: "Visible note",
+          }),
+          expect.anything(),
+        ),
+      );
+      expect(mailRead).not.toHaveBeenCalled();
     });
 
     it("does not route a send from another chat", async () => {
@@ -862,7 +1182,12 @@ describe("Dispatch NavContent", () => {
 
     it("drops an answer once a queued message was sent after it", async () => {
       await renderChat("/chat/route-queued");
-      const route = routeTo({ status: "ok", app: "mail" });
+      const route = routeTo({
+        status: "ok",
+        app: "mail",
+        confidence: 1,
+        explicit: true,
+      });
       await send("show my inbox");
       await act(async () => {
         reportAgentChatComposerSubmit({ text: "and my notes", queued: true });
@@ -874,7 +1199,12 @@ describe("Dispatch NavContent", () => {
 
     it("drops an answer for a send that was withdrawn", async () => {
       await renderChat("/chat/route-withdrawn");
-      const route = routeTo({ status: "ok", app: "mail" });
+      const route = routeTo({
+        status: "ok",
+        app: "mail",
+        confidence: 1,
+        explicit: true,
+      });
       let id: string | null = null;
       await act(async () => {
         id = reportAgentChatComposerSubmit({ text: "show my inbox" });
@@ -891,7 +1221,12 @@ describe("Dispatch NavContent", () => {
         "/chat/route-left",
         <ChatRouteSwitcher target="/agents" />,
       );
-      const route = routeTo({ status: "ok", app: "mail" });
+      const route = routeTo({
+        status: "ok",
+        app: "mail",
+        confidence: 1,
+        explicit: true,
+      });
       await send("show my inbox");
       await act(async () => {
         [...container.querySelectorAll("button")]
@@ -908,8 +1243,13 @@ describe("Dispatch NavContent", () => {
         "/chat",
         <ChatRouteSwitcher target="/chat/route-superseded" />,
       );
-      const first = routeTo({ status: "ok", app: "mail" });
-      const second = routeTo({ status: "ok", app: "none" });
+      const first = routeTo({
+        status: "ok",
+        app: "mail",
+        confidence: 1,
+        explicit: true,
+      });
+      const second = routeTo({ status: "ok", app: "none", confidence: 1 });
       await send("show my inbox");
       await first.answer();
       await send("never mind");
@@ -924,7 +1264,12 @@ describe("Dispatch NavContent", () => {
 
     it("moves the same pane when the agent opens that app deeper", async () => {
       await renderChat("/chat/route-same-app");
-      const route = routeTo({ status: "ok", app: "mail" });
+      const route = routeTo({
+        status: "ok",
+        app: "mail",
+        confidence: 1,
+        explicit: true,
+      });
       await send("show my inbox");
       await route.answer();
       const [openedId] = appTabs("route-same-app").map((tab) => tab.id);
@@ -942,7 +1287,12 @@ describe("Dispatch NavContent", () => {
 
     it("replaces the pane when the agent opens a different app", async () => {
       await renderChat("/chat/route-other-app");
-      const route = routeTo({ status: "ok", app: "mail" });
+      const route = routeTo({
+        status: "ok",
+        app: "mail",
+        confidence: 1,
+        explicit: true,
+      });
       await send("show my inbox");
       await route.answer();
       await act(async () => {
@@ -955,7 +1305,12 @@ describe("Dispatch NavContent", () => {
 
     it("keeps an app the agent opened after the routed turn", async () => {
       await renderChat("/chat/route-later-turn");
-      const route = routeTo({ status: "ok", app: "mail" });
+      const route = routeTo({
+        status: "ok",
+        app: "mail",
+        confidence: 1,
+        explicit: true,
+      });
       await send("show my inbox");
       await route.answer();
       await send("thanks");
@@ -974,7 +1329,12 @@ describe("Dispatch NavContent", () => {
         <ChatRouteSwitcher target="/chat/route-first-turn" />,
       );
       clientState.createEmbedSessionMutateAsync.mockClear();
-      const route = routeTo({ status: "ok", app: "mail" });
+      const route = routeTo({
+        status: "ok",
+        app: "mail",
+        confidence: 1,
+        explicit: true,
+      });
       await send("show my inbox");
       await route.answer();
       expect(container.querySelector("[data-chat-first-app-pane]")).toBeNull();
@@ -1001,7 +1361,12 @@ describe("Dispatch NavContent", () => {
         "/chat",
         <ChatRouteSwitcher target="/chat/route-named-thread" />,
       );
-      const route = routeTo({ status: "ok", app: "mail" });
+      const route = routeTo({
+        status: "ok",
+        app: "mail",
+        confidence: 1,
+        explicit: true,
+      });
       await act(async () => {
         reportAgentChatComposerSubmit({
           text: "show my inbox",
@@ -1031,7 +1396,12 @@ describe("Dispatch NavContent", () => {
 
     it("forgets a sent new chat's thread when another new chat starts", async () => {
       await renderChat("/chat", <ChatRouteSwitcher target="/chat" />);
-      const route = routeTo({ status: "ok", app: "mail" });
+      const route = routeTo({
+        status: "ok",
+        app: "mail",
+        confidence: 1,
+        explicit: true,
+      });
       await act(async () => {
         reportAgentChatComposerSubmit({
           text: "show my inbox",
@@ -1055,7 +1425,12 @@ describe("Dispatch NavContent", () => {
 
     it("clears a provisional new-chat thread when its send is withdrawn, without clearing a newer send", async () => {
       await renderChat("/chat");
-      const firstRoute = routeTo({ status: "ok", app: "mail" });
+      const firstRoute = routeTo({
+        status: "ok",
+        app: "mail",
+        confidence: 1,
+        explicit: true,
+      });
       let firstSubmitId: string | null = null;
       await act(async () => {
         firstSubmitId = reportAgentChatComposerSubmit({
@@ -1072,7 +1447,12 @@ describe("Dispatch NavContent", () => {
       expect(appTabs("route-withdrawn-thread")).toEqual([]);
       expect(container.querySelector("[data-chat-first-app-pane]")).toBeNull();
 
-      const secondRoute = routeTo({ status: "ok", app: "mail" });
+      const secondRoute = routeTo({
+        status: "ok",
+        app: "mail",
+        confidence: 1,
+        explicit: true,
+      });
       await act(async () => {
         reportAgentChatComposerSubmit({
           text: "show my inbox again",
@@ -1098,7 +1478,12 @@ describe("Dispatch NavContent", () => {
         "/chat",
         <ChatRouteSwitcher target="/chat/route-back-thread" />,
       );
-      const route = routeTo({ status: "ok", app: "mail" });
+      const route = routeTo({
+        status: "ok",
+        app: "mail",
+        confidence: 1,
+        explicit: true,
+      });
       await act(async () => {
         reportAgentChatComposerSubmit({
           text: "show my inbox",
@@ -1145,7 +1530,12 @@ describe("Dispatch NavContent", () => {
         "/chat",
         <ChatRouteSwitcher target="/chat/new-chat-no-flash" />,
       );
-      const route = routeTo({ status: "ok", app: "calendar" });
+      const route = routeTo({
+        status: "ok",
+        app: "calendar",
+        confidence: 1,
+        explicit: true,
+      });
       await send("hows my week look");
       await route.answer();
       expect(container.querySelector("[data-chat-first-app-pane]")).toBeNull();
@@ -1165,7 +1555,12 @@ describe("Dispatch NavContent", () => {
         "/chat",
         <ChatRouteSwitcher target="/chat/route-lifecycle" />,
       );
-      const first = routeTo({ status: "ok", app: "mail" });
+      const first = routeTo({
+        status: "ok",
+        app: "mail",
+        confidence: 1,
+        explicit: true,
+      });
       await act(async () => {
         reportAgentChatComposerSubmit({
           text: "show my inbox",
@@ -1200,7 +1595,12 @@ describe("Dispatch NavContent", () => {
       });
       expect(clientState.callAction).toHaveBeenCalledTimes(1);
 
-      const second = routeTo({ status: "ok", app: "notes" });
+      const second = routeTo({
+        status: "ok",
+        app: "notes",
+        confidence: 1,
+        explicit: true,
+      });
       await act(async () => {
         reportAgentChatComposerSubmit({
           text: "open my Q4 planning doc",
@@ -1278,10 +1678,10 @@ describe("Dispatch NavContent", () => {
     });
 
     expect(
-      container.querySelector('[data-chat-first-app][data-app-id="notes"]'),
+      container.querySelector('[data-dispatch-app-row][data-app-id="notes"]'),
     ).not.toBeNull();
     expect(
-      container.querySelector('[data-chat-first-app][data-app-id="clips"]'),
+      container.querySelector('[data-dispatch-app-row][data-app-id="clips"]'),
     ).toBeNull();
 
     await act(async () => {
@@ -1369,7 +1769,7 @@ describe("Dispatch NavContent", () => {
       );
     });
     const pinAlpha = container.querySelector<HTMLButtonElement>(
-      '[data-chat-first-app][data-app-id="alpha"] button[aria-pressed]',
+      '[data-dispatch-app-row][data-app-id="alpha"] button[aria-pressed]',
     );
     expect(pinAlpha).not.toBeNull();
     await act(async () => pinAlpha!.click());
@@ -1409,7 +1809,7 @@ describe("Dispatch NavContent", () => {
     expect(
       container
         .querySelector(
-          '[data-chat-first-app][data-app-id="beta"] button[aria-pressed]',
+          '[data-dispatch-app-row][data-app-id="beta"] button[aria-pressed]',
         )
         ?.getAttribute("aria-pressed"),
     ).toBe("true");
@@ -1550,7 +1950,7 @@ describe("Dispatch NavContent", () => {
     });
     await act(async () => {
       const clipsApp = container.querySelector<HTMLElement>(
-        '[data-chat-first-app][data-app-id="clips"]',
+        '[data-dispatch-app-row][data-app-id="clips"]',
       );
       const openButton =
         clipsApp?.querySelector<HTMLButtonElement>("button") ??
@@ -1593,6 +1993,59 @@ describe("Dispatch NavContent", () => {
       container.querySelector("[data-chat-first-app-pane]"),
     ).not.toBeNull();
   });
+
+  it("restores a saved pane when the first mount is discarded", async () => {
+    clientState.connectedApps = [
+      {
+        id: "clips",
+        name: "Clips",
+        url: "https://clips.agent-native.com",
+        source: "builtin",
+      },
+    ];
+    clientState.appState[CHAT_FIRST_PANE_STATE_KEY] = {
+      appId: "clips",
+      path: "/inbox",
+    };
+
+    await act(async () => {
+      root.render(
+        <React.StrictMode>
+          <MemoryRouter initialEntries={["/chat/strict-restore"]}>
+            <Layout extensions={{ chatFirst: true }}>
+              <div />
+            </Layout>
+          </MemoryRouter>
+        </React.StrictMode>,
+      );
+    });
+
+    expect(
+      container.querySelector("[data-chat-first-app-pane]"),
+    ).not.toBeNull();
+    expect(container.querySelector("[data-app-notice]")).toBeNull();
+  });
+
+  it.each([[null], [{ appId: 7 }]])(
+    "only reports a restore failure for unreadable pane state %j",
+    async (saved) => {
+      clientState.appState[CHAT_FIRST_PANE_STATE_KEY] = saved;
+
+      await act(async () => {
+        root.render(
+          <MemoryRouter initialEntries={["/chat/pane-state-outcome"]}>
+            <Layout extensions={{ chatFirst: true }}>
+              <div />
+            </Layout>
+          </MemoryRouter>,
+        );
+      });
+
+      expect(container.querySelector("[data-app-notice]") !== null).toBe(
+        saved !== null,
+      );
+    },
+  );
 
   it("puts Overview before Chat in the primary navigation", async () => {
     await act(async () => {
@@ -1637,8 +2090,6 @@ describe("Dispatch NavContent", () => {
   it.each([
     { mode: "standard", chatFirstMode: false, collapsed: false },
     { mode: "standard", chatFirstMode: false, collapsed: true },
-    { mode: "chat-first", chatFirstMode: true, collapsed: false },
-    { mode: "chat-first", chatFirstMode: true, collapsed: true },
   ])(
     "keeps footer controls flush with the bottom in the $mode desktop footer when collapsed is $collapsed",
     async ({ mode, chatFirstMode, collapsed }) => {
@@ -1676,9 +2127,7 @@ describe("Dispatch NavContent", () => {
       expect(footer?.className).toContain("mt-auto");
       expect(footer?.className).toContain("shrink-0");
       expect(footer?.className).not.toContain("pb-10");
-      if (mode === "standard") {
-        expect(footer?.closest(".overflow-y-auto")).toBeNull();
-      }
+      expect(footer?.closest(".overflow-y-auto")).toBeNull();
       expect(adminLink).not.toBeNull();
       expect(settingsLink).not.toBeNull();
       expect(organization).toBeDefined();
@@ -1696,33 +2145,6 @@ describe("Dispatch NavContent", () => {
       expect(collapse).not.toBeNull();
     },
   );
-
-  it("keeps chat-first primary actions in the collapsed sidebar", async () => {
-    await act(async () => {
-      root.render(
-        <MemoryRouter initialEntries={["/chat"]}>
-          <TooltipProvider>
-            <NavContent
-              chatFirstMode
-              collapsed
-              chatFirstApps={[{ id: "mail", name: "Mail" }]}
-            />
-          </TooltipProvider>
-        </MemoryRouter>,
-      );
-    });
-
-    for (const label of ["New chat", "Integrations", "Search"]) {
-      expect(
-        [...container.querySelectorAll("button")].find(
-          (button) => button.textContent?.trim() === label,
-        ),
-      ).toBeDefined();
-    }
-    expect(
-      container.querySelector("[data-chat-first-apps-rail]"),
-    ).not.toBeNull();
-  });
 
   it("keeps management routes out of the primary navigation", async () => {
     await act(async () => {
@@ -1891,270 +2313,6 @@ describe("Dispatch NavContent", () => {
     expect(collapsedBrandLink?.textContent?.trim()).toBe("");
   });
 
-  it("keeps Admin above Settings in the chat-first left sidebar", async () => {
-    await act(async () => {
-      root.render(
-        <MemoryRouter initialEntries={["/chat"]}>
-          <TooltipProvider>
-            <NavContent chatFirstMode />
-          </TooltipProvider>
-        </MemoryRouter>,
-      );
-    });
-
-    const adminLink = container.querySelector('a[href="/admin"]');
-    const settingsLink = container.querySelector('a[href="/settings"]');
-    const organization = [...container.querySelectorAll("div")].find(
-      (element) => element.textContent?.trim() === "Organization",
-    );
-
-    expect(adminLink).not.toBeNull();
-    expect(settingsLink).not.toBeNull();
-    expect(organization).toBeDefined();
-    expect(adminLink!.compareDocumentPosition(settingsLink!)).toBe(
-      Node.DOCUMENT_POSITION_FOLLOWING,
-    );
-    expect(settingsLink!.compareDocumentPosition(organization!)).toBe(
-      Node.DOCUMENT_POSITION_FOLLOWING,
-    );
-  });
-
-  it("keeps an All apps destination below the chat-first app list", async () => {
-    const paths: string[] = [];
-    const apps = Array.from({ length: 6 }, (_, index) => ({
-      id: `app-${index}`,
-      name: `App ${index}`,
-    }));
-
-    await act(async () => {
-      root.render(
-        <MemoryRouter initialEntries={["/chat"]}>
-          <TooltipProvider>
-            <NavContent chatFirstMode chatFirstApps={apps} />
-            <LocationProbe onChange={(path) => paths.push(path)} />
-          </TooltipProvider>
-        </MemoryRouter>,
-      );
-    });
-
-    expect(container.querySelectorAll("[data-chat-first-app]")).toHaveLength(3);
-    expect(
-      container.querySelector('[data-chat-first-app-section="apps"]')
-        ?.textContent,
-    ).toContain("Apps");
-    expect(
-      container.querySelector('[data-chat-first-app][draggable="true"]'),
-    ).toBeNull();
-    expect(
-      container.querySelector(
-        "[data-chat-first-apps-rail] button[aria-expanded]",
-      ),
-    ).toBeNull();
-
-    const allApps = container.querySelector<HTMLButtonElement>(
-      "[data-chat-first-all-apps]",
-    );
-    expect(allApps?.textContent?.trim()).toBe("All apps");
-    await act(async () => {
-      allApps?.click();
-    });
-    expect(paths.at(-1)).toBe("/apps");
-  });
-
-  describe.each([false, true])(
-    "the chat-first rail's apps (collapsed %s)",
-    (collapsed) => {
-      const workspace = ["zeta", "eta", "beta", "delta", "alpha"].map((id) => ({
-        id,
-        name: id[0]!.toUpperCase() + id.slice(1),
-      }));
-      const hosted = ["mail", "clips", "slides", "design"].map((id) => ({
-        id,
-        name: id,
-        source: "builtin" as const,
-      }));
-      async function renderRail(
-        apps: Array<{ id: string; name: string; source?: "builtin" }>,
-        pinnedIds: string[],
-        activeAppId?: string,
-      ) {
-        await act(async () => {
-          root.render(
-            <MemoryRouter initialEntries={["/chat"]}>
-              <TooltipProvider>
-                <NavContent
-                  chatFirstMode
-                  collapsed={collapsed}
-                  chatFirstApps={apps}
-                  chatFirstAppLayout={{ pinnedIds, orderedIds: [] }}
-                  {...(activeAppId
-                    ? { chatFirstActiveAppId: activeAppId }
-                    : {})}
-                />
-              </TooltipProvider>
-            </MemoryRouter>,
-          );
-        });
-        const sections = [
-          ...container.querySelectorAll<HTMLElement>(
-            "[data-chat-first-app-section]",
-          ),
-        ].map((section) => section.dataset.chatFirstAppSection);
-        return {
-          sections,
-          ids: [
-            ...container.querySelectorAll<HTMLElement>("[data-chat-first-app]"),
-          ].map((row) => row.dataset.appId),
-        };
-      }
-
-      it("shows only pins, in pin order, once something is pinned", async () => {
-        const rail = await renderRail(
-          [...workspace, ...hosted],
-          ["clips", "beta"],
-        );
-        expect(rail.ids).toEqual(["clips", "beta"]);
-        if (!collapsed) {
-          expect(rail.sections).toEqual(["pinned"]);
-          expect(
-            container
-              .querySelector("[data-chat-first-app-section]")
-              ?.getAttribute("aria-label"),
-          ).toBe("dispatch.pages.pinnedApps");
-        }
-      });
-
-      it("suggests the first three workspace apps A to Z with no pins", async () => {
-        const rail = await renderRail([...workspace, ...hosted], []);
-        expect(rail.ids).toEqual(["alpha", "beta", "delta"]);
-        if (!collapsed) expect(rail.sections).toEqual(["apps"]);
-      });
-
-      it("suggests hosted apps when the workspace has none", async () => {
-        const rail = await renderRail(hosted, []);
-        expect(rail.ids).toEqual(["clips", "design", "mail"]);
-      });
-
-      it("adds the open app when it is not shown", async () => {
-        const rail = await renderRail(
-          [...workspace, ...hosted],
-          ["clips"],
-          "zeta",
-        );
-        expect(rail.ids).toEqual(["clips", "zeta"]);
-      });
-    },
-  );
-
-  it.each([
-    ["loading", false],
-    ["error", false],
-    ["ready", true],
-  ] as const)(
-    "says there are no apps only once the list arrived (%s)",
-    async (status, saysEmpty) => {
-      await act(async () => {
-        root.render(
-          <MemoryRouter initialEntries={["/chat"]}>
-            <TooltipProvider>
-              <NavContent
-                chatFirstMode
-                chatFirstApps={[]}
-                chatFirstAppsStatus={status}
-              />
-            </TooltipProvider>
-          </MemoryRouter>,
-        );
-      });
-
-      const appsText =
-        container.querySelector('[data-chat-first-app-section="apps"]')
-          ?.textContent ?? "";
-      if (saysEmpty) expect(appsText).toContain("No apps yet");
-      else expect(appsText).not.toContain("No apps yet");
-    },
-  );
-
-  it("does not re-render the apps rail when the sidebar re-renders with the same apps", async () => {
-    const apps = [
-      { id: "alpha", name: "Alpha" },
-      { id: "mail", name: "Mail", source: "builtin" as const },
-    ];
-    const layout = { pinnedIds: [], orderedIds: [] };
-    const renderNav = () =>
-      root.render(
-        <MemoryRouter initialEntries={["/chat"]}>
-          <TooltipProvider>
-            <NavContent
-              chatFirstMode
-              chatFirstApps={apps}
-              chatFirstAppLayout={layout}
-            />
-          </TooltipProvider>
-        </MemoryRouter>,
-      );
-
-    await act(async () => renderNav());
-    const rendersAfterMount = clientState.railRenders;
-    expect(rendersAfterMount).toBeGreaterThan(0);
-    await act(async () => renderNav());
-
-    expect(clientState.railRenders).toBe(rendersAfterMount);
-  });
-
-  it("omits the Chats section when chat-first has no chats", async () => {
-    clientState.threads = [];
-    await act(async () => {
-      root.render(
-        <MemoryRouter initialEntries={["/chat"]}>
-          <TooltipProvider>
-            <NavContent
-              chatFirstMode
-              collapsible
-              chatFirstApps={[{ id: "mail", name: "Mail" }]}
-            />
-          </TooltipProvider>
-        </MemoryRouter>,
-      );
-    });
-
-    expect(container.textContent).not.toContain("Chats");
-    expect(container.querySelector("[data-chat-first-app]")).not.toBeNull();
-    expect(
-      container.querySelector("[data-chat-first-app] span[style]"),
-    ).not.toBeNull();
-    expect(container.textContent).toContain("Feedback");
-    expect(
-      container.querySelector(
-        'button[aria-label="Expand sidebar"], button[aria-label="Collapse sidebar"]',
-      ),
-    ).not.toBeNull();
-  });
-
-  it("opens a workspace app in the main app route from the left rail", async () => {
-    const paths: string[] = [];
-    await act(async () => {
-      root.render(
-        <MemoryRouter initialEntries={["/chat"]}>
-          <TooltipProvider>
-            <NavContent
-              chatFirstMode
-              chatFirstApps={[{ id: "mail", name: "Mail" }]}
-              onChatFirstAppOpen={(app) => paths.push(`/apps/${app.id}`)}
-            />
-          </TooltipProvider>
-        </MemoryRouter>,
-      );
-    });
-
-    await act(async () => {
-      container
-        .querySelector<HTMLButtonElement>("[data-chat-first-app] button")
-        ?.click();
-    });
-    expect(paths).toEqual(["/apps/mail"]);
-  });
-
   async function renderHistory(
     chatFirstMode = false,
     path = "/chat/active-thread",
@@ -2170,27 +2328,647 @@ describe("Dispatch NavContent", () => {
     });
   }
 
+  function must<T>(value: T | null | undefined): T {
+    if (value === null || value === undefined) throw new Error("Missing node");
+    return value;
+  }
+
   async function clickText(scope: ParentNode, text: string) {
-    const button = [
-      ...scope.querySelectorAll<HTMLElement>('button, [role="menuitem"]'),
-    ].find((button) => button.textContent?.trim() === text);
-    expect(button, text).toBeDefined();
+    const button = must(
+      [
+        ...scope.querySelectorAll<HTMLElement>('button, [role="menuitem"]'),
+      ].find((button) => button.textContent.trim() === text),
+    );
     await act(async () => {
-      button!.click();
+      button.click();
     });
   }
 
   async function openThreadMenu(title: string) {
-    const row = [
-      ...container.querySelectorAll<HTMLElement>(".an-chat-history-row"),
-    ].find((row) => row.textContent?.includes(title));
-    expect(row).toBeDefined();
+    const row = must(
+      [...container.querySelectorAll<HTMLElement>(".an-chat-history-row")].find(
+        (row) => row.textContent.includes(title),
+      ),
+    );
     await act(async () => {
-      row!.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true }));
+      row.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true }));
     });
   }
 
-  it.each([false, true])(
+  function setInputValue(input: HTMLInputElement, value: string) {
+    const setter = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    if (!setter) throw new Error("No value setter");
+    setter.call(input, value);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  async function renderChatFirst(
+    props: Partial<React.ComponentProps<typeof NavContent>> = {},
+    path = "/chat",
+  ) {
+    await act(async () => {
+      root.render(
+        <MemoryRouter initialEntries={[path]}>
+          <TooltipProvider>
+            <NavContent chatFirstMode collapsible {...props} />
+          </TooltipProvider>
+        </MemoryRouter>,
+      );
+    });
+  }
+
+  const sectionOf = (id: string) =>
+    container.querySelector<HTMLElement>(
+      `[data-dispatch-side-section="${id}"]`,
+    );
+  const groupIds = (kind: string) =>
+    [
+      ...container.querySelectorAll<HTMLElement>(
+        `[data-dispatch-app-group="${kind}"] [data-dispatch-app-row]`,
+      ),
+    ].map((row) => row.dataset.appId);
+  const chatRow = (id: string) =>
+    container.querySelector<HTMLElement>(
+      `[data-dispatch-chat-row][data-chat-id="${id}"]`,
+    );
+
+  async function openChatMenu(id: string) {
+    const row = must(chatRow(id));
+    await act(async () => {
+      row.dispatchEvent(
+        new MouseEvent("contextmenu", { bubbles: true, cancelable: true }),
+      );
+    });
+  }
+
+  function menuLabels() {
+    return [...document.body.querySelectorAll('[role="menuitem"]')].map(
+      (item) => item.textContent.trim(),
+    );
+  }
+
+  it("keeps Settings, Usage and Refresh in the chat-first footer and folds into the rail", async () => {
+    const onCollapsedChange = vi.fn();
+    await renderChatFirst({
+      chatFirstApps: [{ id: "mail", name: "Mail" }],
+      onCollapsedChange,
+    });
+
+    const footer = container.querySelector(
+      '[data-dispatch-sidebar-footer="chat-first"]',
+    );
+    const settings = footer?.querySelector('a[href="/settings"]');
+    const usage = footer?.querySelector('a[href="/admin/metrics"]');
+    const refresh = footer?.querySelector(
+      'button[aria-label="mvpShell.refresh"]',
+    );
+    expect(settings).not.toBeNull();
+    expect(usage).not.toBeNull();
+    expect(refresh).not.toBeNull();
+    expect(must(settings).compareDocumentPosition(must(usage))).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    expect(
+      [...(footer?.querySelectorAll<HTMLAnchorElement>("a") ?? [])].map(
+        (link) => link.getAttribute("href"),
+      ),
+    ).toEqual(["/settings", "/admin/metrics"]);
+    expect(
+      [
+        ...must(
+          sectionOf("chats")?.querySelector(".dispatch-side-sec-action"),
+        ).querySelectorAll("button, a"),
+      ].map((control) => control.getAttribute("aria-label")),
+    ).toEqual(["mvpShell.newChat"]);
+    expect(
+      sectionOf("apps")?.querySelectorAll(".dispatch-side-sec-action > *"),
+    ).toHaveLength(0);
+    expect(
+      container.querySelector("a.dispatch-side-brand")?.getAttribute("href"),
+    ).toBe("/chat");
+    const bell = must(footer?.querySelector(".dispatch-side-bell"));
+    const account = must(
+      [...(footer?.querySelectorAll("div") ?? [])].find(
+        (element) => element.textContent.trim() === "Organization",
+      ),
+    );
+    expect(must(usage).compareDocumentPosition(bell)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    expect(must(refresh).compareDocumentPosition(account)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    expect(footer?.closest(".dispatch-side-scroll")).toBeNull();
+
+    await act(async () => {
+      must(
+        container.querySelector<HTMLButtonElement>(
+          'button[aria-label="mvpShell.collapseSidebar"]',
+        ),
+      ).click();
+    });
+    expect(onCollapsedChange).toHaveBeenCalledWith(true);
+  });
+
+  it("puts back and forward after the collapse button, disabled with no history (chat-first)", async () => {
+    await renderChatFirst({ onCollapsedChange: vi.fn() });
+
+    const top = must(container.querySelector(".dispatch-side-top"));
+    const labels = [...top.querySelectorAll("button")].map((button) =>
+      button.getAttribute("aria-label"),
+    );
+    expect(labels).toEqual([
+      "mvpShell.collapseSidebar",
+      "mvpShell.back",
+      "mvpShell.forward",
+    ]);
+    for (const label of ["mvpShell.back", "mvpShell.forward"]) {
+      expect(
+        must(
+          top.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`),
+        ).disabled,
+      ).toBe(true);
+    }
+  });
+
+  it("shows the search shortcut chip and sends Cmd/Ctrl+K to the sidebar search (chat-first)", async () => {
+    const commandMenu = vi.fn();
+    document.addEventListener("keydown", commandMenu);
+    try {
+      await renderChatFirst({});
+      const search = must(
+        container.querySelector<HTMLInputElement>(
+          'input[aria-label="mvpShell.searchLabel"]',
+        ),
+      );
+      const chip = must(container.querySelector(".dispatch-side-kbd"));
+      expect([
+        "mvpShell.searchShortcutMac",
+        "mvpShell.searchShortcutOther",
+      ]).toContain(chip.textContent);
+      expect(search.getAttribute("aria-keyshortcuts")).toMatch(/\+K$/);
+
+      await act(async () => {
+        document.body.dispatchEvent(
+          new KeyboardEvent("keydown", {
+            key: "k",
+            metaKey: true,
+            bubbles: true,
+            cancelable: true,
+          }),
+        );
+      });
+      expect(document.activeElement).toBe(search);
+      expect(commandMenu).not.toHaveBeenCalled();
+    } finally {
+      document.removeEventListener("keydown", commandMenu);
+    }
+  });
+
+  it("keeps new chat, search, chats and apps in the collapsed rail", async () => {
+    const onCollapsedChange = vi.fn();
+    await renderChatFirst({
+      collapsed: true,
+      onCollapsedChange,
+      chatFirstApps: [
+        { id: "mail", name: "Mail" },
+        { id: "clips", name: "Clips", source: "builtin" },
+      ],
+      chatFirstAppLayout: { pinnedIds: ["clips"], orderedIds: [] },
+    });
+
+    const rail = must(container.querySelector("[data-dispatch-rail]"));
+    for (const label of [
+      "mvpShell.expandSidebar",
+      "mvpShell.newChat",
+      "mvpShell.search",
+      "mvpShell.chats",
+    ]) {
+      expect(
+        rail.querySelector(`button[aria-label="${label}"]`),
+      ).not.toBeNull();
+    }
+    expect(
+      [...rail.querySelectorAll<HTMLElement>("button[data-app-id]")].map(
+        (button) => button.dataset.appId,
+      ),
+    ).toEqual(["clips", "mail"]);
+    expect(rail.querySelector('a[href="/settings"]')).not.toBeNull();
+    expect(rail.querySelector('a[href="/admin/metrics"]')).not.toBeNull();
+    for (const href of [
+      "/admin/integrations",
+      "/admin/automations",
+      "/admin",
+    ]) {
+      expect(rail.querySelector(`a[href="${href}"]`)).toBeNull();
+    }
+    expect(rail.querySelector(".dispatch-side-bell")).not.toBeNull();
+    expect(rail.textContent).toContain("Organization");
+    expect(container.querySelector("[data-dispatch-chat-row]")).toBeNull();
+
+    await act(async () => {
+      must(
+        rail.querySelector<HTMLButtonElement>(
+          'button[aria-label="mvpShell.search"]',
+        ),
+      ).click();
+    });
+    expect(onCollapsedChange).toHaveBeenCalledWith(false);
+  });
+
+  it("groups apps into Pinned in pin order, the workspace, then Agent-Native", async () => {
+    const workspace = ["zeta", "beta", "alpha"].map((id) => ({
+      id,
+      name: id.charAt(0).toUpperCase() + id.slice(1),
+    }));
+    const hosted = ["mail", "clips"].map((id) => ({
+      id,
+      name: id,
+      source: "builtin" as const,
+    }));
+    await renderChatFirst({
+      chatFirstApps: [...workspace, ...hosted],
+      chatFirstAppLayout: { pinnedIds: ["clips", "beta"], orderedIds: [] },
+      onChatFirstTogglePinned: vi.fn(),
+    });
+
+    expect(
+      [
+        ...container.querySelectorAll<HTMLElement>("[data-dispatch-app-group]"),
+      ].map((group) => group.dataset.dispatchAppGroup),
+    ).toEqual(["pinned", "workspace", "hosted"]);
+    expect(groupIds("pinned")).toEqual(["clips", "beta"]);
+    expect(groupIds("workspace")).not.toContain("beta");
+    expect(groupIds("hosted")).toEqual(["mail"]);
+    expect(
+      container
+        .querySelector(
+          '[data-dispatch-app-row][data-app-id="clips"] button[aria-pressed]',
+        )
+        ?.getAttribute("aria-pressed"),
+    ).toBe("true");
+    expect(
+      container.querySelector(
+        '[data-dispatch-app-group="pinned"] a[href="/apps"]',
+      ),
+    ).toBeNull();
+    expect(
+      container.querySelector(
+        '[data-dispatch-app-group="workspace"] a[href="/apps"]',
+      ),
+    ).not.toBeNull();
+  });
+
+  it("toggles an app pin from its sidebar row", async () => {
+    const onChatFirstTogglePinned = vi.fn();
+    await renderChatFirst({
+      chatFirstApps: [{ id: "mail", name: "Mail" }],
+      onChatFirstTogglePinned,
+    });
+
+    const pin = must(
+      container.querySelector<HTMLButtonElement>(
+        '[data-dispatch-app-row][data-app-id="mail"] button[aria-pressed]',
+      ),
+    );
+    expect(pin.getAttribute("aria-pressed")).toBe("false");
+    expect(pin.getAttribute("aria-label")).toBe("mvpShell.pinApp");
+    await act(async () => pin.click());
+    expect(onChatFirstTogglePinned).toHaveBeenCalledWith("mail");
+  });
+
+  it.each(["loading", "error"] as const)(
+    "does not say there are no apps before the list arrived (%s)",
+    async (status) => {
+      await renderChatFirst({ chatFirstApps: [], chatFirstAppsStatus: status });
+
+      expect(sectionOf("apps")?.textContent ?? "").not.toContain(
+        "mvpHome.emptyNoApps",
+      );
+    },
+  );
+
+  it("says there are no apps once an empty list arrived", async () => {
+    await renderChatFirst({ chatFirstApps: [], chatFirstAppsStatus: "ready" });
+
+    expect(sectionOf("apps")?.textContent ?? "").toContain(
+      "mvpHome.emptyNoApps",
+    );
+  });
+
+  it("says every app is pinned when a group's apps all moved to Pinned", async () => {
+    await renderChatFirst({
+      chatFirstApps: [{ id: "mail", name: "Mail" }],
+      chatFirstAppLayout: { pinnedIds: ["mail"], orderedIds: [] },
+    });
+
+    expect(
+      container.querySelector('[data-dispatch-app-group="workspace"]')
+        ?.textContent,
+    ).toContain("mvpHome.emptyAllPinned");
+  });
+
+  it("says there are no chats when chat-first has none", async () => {
+    clientState.threads = [];
+    await renderChatFirst({ chatFirstApps: [{ id: "mail", name: "Mail" }] });
+
+    expect(sectionOf("chats")?.textContent).toContain("mvpShell.noChats");
+    expect(
+      container.querySelector('[data-dispatch-app-row][data-app-id="mail"]'),
+    ).not.toBeNull();
+  });
+
+  it("filters chats by title and apps by name from the search field", async () => {
+    await renderChatFirst(
+      {
+        chatFirstApps: [
+          { id: "mail", name: "Mail" },
+          { id: "notes", name: "Notes" },
+        ],
+      },
+      "/chat/active-thread",
+    );
+    const search = must(
+      container.querySelector<HTMLInputElement>('input[type="search"]'),
+    );
+    const type = async (value: string) =>
+      act(async () => {
+        setInputValue(search, value);
+      });
+
+    await type("earlier");
+    expect(chatRow("older-thread")).not.toBeNull();
+    expect(chatRow("active-thread")).toBeNull();
+    expect(
+      container.querySelector('[data-dispatch-app-row][data-app-id="mail"]'),
+    ).toBeNull();
+
+    await type("mai");
+    expect(sectionOf("chats")?.textContent).toContain(
+      "mvpShell.noMatchingChats",
+    );
+    expect(
+      container.querySelector('[data-dispatch-app-row][data-app-id="mail"]'),
+    ).not.toBeNull();
+    expect(
+      container.querySelector('[data-dispatch-app-row][data-app-id="notes"]'),
+    ).toBeNull();
+  });
+
+  it("opens a workspace app from its sidebar row", async () => {
+    const paths: string[] = [];
+    await renderChatFirst({
+      chatFirstApps: [{ id: "mail", name: "Mail" }],
+      onChatFirstAppOpen: (app) => paths.push(`/apps/${app.id}`),
+    });
+
+    await act(async () => {
+      container
+        .querySelector<HTMLButtonElement>(
+          '[data-dispatch-app-row][data-app-id="mail"] > button',
+        )
+        ?.click();
+    });
+    expect(paths).toEqual(["/apps/mail"]);
+  });
+
+  it("lists chats above apps, as links that open the chat", async () => {
+    await renderChatFirst(
+      { chatFirstApps: [{ id: "alpha", name: "Alpha" }] },
+      "/chat/active-thread",
+    );
+
+    const chats = must(sectionOf("chats"));
+    const apps = must(sectionOf("apps"));
+    expect(
+      chats.compareDocumentPosition(apps) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(chatRow("active-thread")?.getAttribute("aria-current")).toBe("page");
+    expect(chatRow("older-thread")?.getAttribute("href")).toBe(
+      "/chat/older-thread",
+    );
+
+    await act(async () => {
+      must(chatRow("older-thread")).dispatchEvent(
+        new MouseEvent("click", { bubbles: true, cancelable: true, button: 0 }),
+      );
+    });
+    expect(clientState.switchThread).toHaveBeenCalledWith("older-thread");
+
+    await act(async () => {
+      must(
+        container.querySelector<HTMLButtonElement>(
+          '[data-dispatch-side-section="chats"] button[aria-label="mvpShell.newChat"]',
+        ),
+      ).click();
+    });
+    expect(clientState.createThread).toHaveBeenCalledOnce();
+    expect(clientState.switchThread).toHaveBeenCalledWith("new-thread");
+  });
+
+  it("reads New chat while the AI names a chat, then shows the title it gave (chat-first)", async () => {
+    clientState.threads = [
+      ...clientState.threads,
+      {
+        ownerEmail: "probe@example.com",
+        accessBasis: "owner",
+        visibility: "private",
+        id: "fresh-thread",
+        title: "Plan a short team offsite agenda",
+        preview: "Plan a short team offsite agenda",
+        messageCount: 1,
+        updatedAt: Date.now(),
+        createdAt: Date.now(),
+      },
+    ];
+    const rowTitle = (id: string) =>
+      chatRow(id)?.querySelector(".dispatch-side-row-title");
+
+    clientState.runningThreadIds = new Set(["fresh-thread"]);
+    clientState.titleGenerations = new Map([["fresh-thread", null]]);
+    await renderChatFirst({}, "/chat/fresh-thread");
+    expect(rowTitle("fresh-thread")?.textContent).toBe("mvpHome.newChat");
+    expect(
+      rowTitle("fresh-thread")?.hasAttribute("data-chat-title-naming"),
+    ).toBe(true);
+    expect(chatRow("fresh-thread")?.textContent).toContain("mvpShell.working");
+    expect(rowTitle("active-thread")?.textContent).toBe(
+      "Current Dispatch work",
+    );
+    expect(
+      rowTitle("active-thread")?.hasAttribute("data-chat-title-naming"),
+    ).toBe(false);
+
+    clientState.titleGenerations = new Map([
+      ["fresh-thread", "Offsite agenda"],
+    ]);
+    await renderChatFirst({}, "/chat/fresh-thread");
+    expect(rowTitle("fresh-thread")?.textContent).toBe("Offsite agenda");
+    expect(
+      rowTitle("fresh-thread")?.hasAttribute("data-chat-title-naming"),
+    ).toBe(false);
+    expect(
+      rowTitle("fresh-thread")?.hasAttribute("data-chat-title-named"),
+    ).toBe(true);
+  });
+
+  it("keeps the proven-owned active empty chat and hides inactive blanks (chat-first)", async () => {
+    clientState.mineThreads = [];
+    clientState.threads = clientState.threads.map((thread) => ({
+      ...thread,
+      messageCount: 0,
+    }));
+    await renderChatFirst({}, "/chat");
+
+    expect(container.querySelectorAll("[data-dispatch-chat-row]")).toHaveLength(
+      1,
+    );
+    expect(container.textContent).toContain("Current Dispatch work");
+    expect(container.textContent).not.toContain("Earlier Dispatch work");
+    expect(clientState.switchThread).not.toHaveBeenCalled();
+    expect(clientState.lifecycleOptions).toHaveBeenLastCalledWith({
+      autoCreate: false,
+      includeExternal: false,
+    });
+  });
+
+  it("honors the stored external-chats preference and follows Settings' switch (chat-first)", async () => {
+    localStorage.setItem("dispatch.chat-history.source", "all");
+    await renderChatFirst({}, "/chat/active-thread");
+
+    expect(
+      container.querySelector("[data-dispatch-chat-source-toggle]"),
+    ).toBeNull();
+    for (const ownership of ["mine", "shared"]) {
+      expect(clientState.listQueries).toHaveBeenCalledWith(
+        expect.objectContaining({ ownership, includeExternal: true }),
+      );
+    }
+
+    clientState.listQueries.mockClear();
+    await act(async () => writeChatHistoryIncludesExternal(false));
+    for (const ownership of ["mine", "shared"]) {
+      expect(clientState.listQueries).toHaveBeenCalledWith(
+        expect.objectContaining({ ownership, includeExternal: false }),
+      );
+    }
+    expect(localStorage.getItem("dispatch.chat-history.source")).toBe("local");
+  });
+
+  it("lists shared chats with a viewer-only menu and loads more (chat-first)", async () => {
+    clientState.sharedThreads = Array.from({ length: 6 }, (_, index) => ({
+      id: `shared-${index}`,
+      title: `Shared work ${index}`,
+      preview: "",
+      messageCount: 1,
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+      ownerEmail: "colleague@example.com",
+      accessBasis: index === 0 ? "direct" : "organization",
+      visibility: "organization",
+    }));
+    clientState.sharedHasMore = true;
+    await renderChatFirst({}, "/chat/shared-0");
+
+    for (let index = 0; index < 6; index += 1) {
+      expect(chatRow(`shared-${index}`), `shared-${index}`).not.toBeNull();
+    }
+    expect(chatRow("shared-0")?.getAttribute("aria-current")).toBe("page");
+    await clickText(container, "mvpShell.loadMore");
+    expect(clientState.loadMore).toHaveBeenCalledOnce();
+
+    await openChatMenu("shared-0");
+    const labels = menuLabels();
+    expect(labels).toEqual(
+      expect.arrayContaining(["mvpShell.pinChat", "mvpShell.copy"]),
+    );
+    for (const ownerAction of [
+      "mvpShell.renameChat",
+      "mvpShell.archiveChat",
+      "mvpShell.delete",
+    ]) {
+      expect(labels).not.toContain(ownerAction);
+    }
+  });
+
+  it("archives the active owned chat before opening New chat (chat-first)", async () => {
+    let settle!: (value: boolean) => void;
+    clientState.archiveThread.mockReturnValue(
+      new Promise<boolean>((resolve) => {
+        settle = resolve;
+      }),
+    );
+    await renderChatFirst({}, "/chat/active-thread");
+    await openChatMenu("active-thread");
+    await clickText(document.body, "mvpShell.archiveChat");
+    expect(clientState.archiveThread).toHaveBeenCalledWith("active-thread");
+    expect(clientState.createThread).not.toHaveBeenCalled();
+    await act(async () => settle(true));
+    expect(clientState.createThread).toHaveBeenCalledOnce();
+    expect(clientState.switchThread).toHaveBeenCalledWith("new-thread");
+  });
+
+  it("rolls back a failed archive, toasts once and keeps the active chat (chat-first)", async () => {
+    vi.mocked(toast.error).mockClear();
+    clientState.archiveThread.mockResolvedValue(false);
+    await renderChatFirst({}, "/chat/active-thread");
+    await openChatMenu("active-thread");
+    await clickText(document.body, "mvpShell.archiveChat");
+    expect(chatRow("active-thread")).not.toBeNull();
+    expect(clientState.createThread).not.toHaveBeenCalled();
+    expect(clientState.switchThread).not.toHaveBeenCalled();
+    expect(toast.error).toHaveBeenCalledExactlyOnceWith("Failed to save");
+  });
+
+  it("pins and renames owned rows through the adapter (chat-first)", async () => {
+    await renderChatFirst({}, "/chat/active-thread");
+    await openChatMenu("older-thread");
+    expect(menuLabels()).toEqual([
+      "mvpShell.pinChat",
+      "mvpShell.renameChat",
+      "mvpShell.copy",
+      "mvpShell.watchSession",
+      "mvpShell.archiveChat",
+      "mvpShell.delete",
+    ]);
+    await clickText(document.body, "mvpShell.pinChat");
+    expect(clientState.pinThread).toHaveBeenCalledWith("older-thread", true);
+
+    await openChatMenu("older-thread");
+    await clickText(document.body, "mvpShell.renameChat");
+    const input = must(
+      container.querySelector<HTMLInputElement>(".dispatch-side-rename"),
+    );
+    await act(async () => {
+      setInputValue(input, "Revised work");
+    });
+    await act(async () => {
+      input.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+    });
+    expect(clientState.renameThread).toHaveBeenCalledWith(
+      "older-thread",
+      "Revised work",
+    );
+    expect(clientState.createThread).not.toHaveBeenCalled();
+  });
+
+  it("asks before deleting a chat and cancels without deleting", async () => {
+    await renderChatFirst({}, "/chat/active-thread");
+    await openChatMenu("older-thread");
+    await clickText(document.body, "mvpShell.delete");
+
+    const dialog = must(document.body.querySelector('[role="alertdialog"]'));
+    expect(dialog.textContent).toContain("mvpShell.deleteTitle");
+    await clickText(dialog, "mvpShell.cancel");
+    expect(chatRow("older-thread")).not.toBeNull();
+  });
+
+  it.each([false])(
     "keeps the proven-owned active empty chat and hides inactive blanks (chat-first %s)",
     async (chatFirstMode) => {
       clientState.mineThreads = [];
@@ -2242,7 +3020,7 @@ describe("Dispatch NavContent", () => {
     },
   );
 
-  it.each([false, true])(
+  it.each([false])(
     "renders server Shared attribution, five-row disclosure and paging (chat-first %s)",
     async (chatFirstMode) => {
       clientState.sharedThreads = Array.from({ length: 6 }, (_, index) => ({
@@ -2323,42 +3101,7 @@ describe("Dispatch NavContent", () => {
     },
   );
 
-  it("lists chats above the apps rail", async () => {
-    await act(async () => {
-      root.render(
-        <MemoryRouter initialEntries={["/chat/active-thread"]}>
-          <TooltipProvider>
-            <NavContent
-              chatFirstMode
-              chatFirstApps={[{ id: "alpha", name: "Alpha" }]}
-            />
-          </TooltipProvider>
-        </MemoryRouter>,
-      );
-    });
-
-    const chat = [...container.querySelectorAll("button, a")].find((node) =>
-      node.textContent?.includes("Current Dispatch work"),
-    );
-    const rail = container.querySelector("[data-chat-first-apps-rail]");
-    expect(chat).toBeDefined();
-    expect(rail).not.toBeNull();
-    expect(
-      chat!.compareDocumentPosition(rail!) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-  });
-
-  it("puts the chat source toggle in the first chat section header", async () => {
-    await renderHistory(true);
-
-    const toggles = container.querySelectorAll(
-      "[data-dispatch-chat-source-toggle]",
-    );
-    expect(toggles).toHaveLength(1);
-    expect(toggles[0]!.parentElement!.textContent).toBe("My chats");
-  });
-
-  it.each([false, true])(
+  it.each([false])(
     "passes the persisted external source toggle to both ownership queries (chat-first %s)",
     async (chatFirstMode) => {
       await renderHistory(chatFirstMode);
@@ -2376,7 +3119,7 @@ describe("Dispatch NavContent", () => {
     },
   );
 
-  it.each([false, true])(
+  it.each([false])(
     "archives the active owned chat before opening New chat (chat-first %s)",
     async (chatFirstMode) => {
       let settle!: (value: boolean) => void;
@@ -2396,7 +3139,7 @@ describe("Dispatch NavContent", () => {
     },
   );
 
-  it.each([false, true])(
+  it.each([false])(
     "rolls back a failed archive, toasts once and keeps the active chat (chat-first %s)",
     async (chatFirstMode) => {
       vi.mocked(toast.error).mockClear();
@@ -2411,7 +3154,7 @@ describe("Dispatch NavContent", () => {
     },
   );
 
-  it.each([false, true])(
+  it.each([false])(
     "pins and renames owned rows through the adapter (chat-first %s)",
     async (chatFirstMode) => {
       await renderHistory(chatFirstMode);
@@ -2444,7 +3187,7 @@ describe("Dispatch NavContent", () => {
     },
   );
 
-  it.each([false, true])(
+  it.each([false])(
     "renders app row actions as text-only menu items (chat-first %s)",
     async (chatFirstMode) => {
       await renderHistory(chatFirstMode);
@@ -2503,7 +3246,7 @@ describe("Dispatch NavContent", () => {
     const sidebarLogo = container.querySelector(
       'a[href="/overview"] svg[data-agent-native-icon], [data-sidebar-header] svg[data-agent-native-icon]',
     );
-    expect(sidebarLogo?.className).toContain("text-primary");
+    expect(sidebarLogo?.className).toContain("text-foreground");
     expect(sidebarLogo?.className).toContain("h-3.5");
     expect(sidebarLogo?.className).toContain("w-6");
     expect(container.textContent).not.toContain("Workspace control plane");

@@ -10,8 +10,10 @@ import {
 
 import { getAppConfig } from "../app-config/store.js";
 import { registerRecurringSweepHandler } from "../jobs/sweep-hooks.js";
-import { registerManifestActionDenials } from "../manifest/server.js";
-import { readBrowserTabIdHeader } from "../server/agent-run-context.js";
+import {
+  readBrowserTabIdHeader,
+  readViewportModeHeader,
+} from "../server/agent-run-context.js";
 import { getConfiguredAppBasePath } from "../server/app-base-path.js";
 import {
   describeBearerCredentialRefusal,
@@ -22,7 +24,9 @@ import { resolveEmbedRequestOrigin } from "../server/embed-request-origin.js";
 import { getH3App } from "../server/framework-request-handler.js";
 import { getOrigin } from "../server/google-oauth.js";
 import { readBody } from "../server/h3-helpers.js";
+import { loadAllLazyActions } from "../server/lazy-actions.js";
 import { isDirectLoopbackRequest } from "../server/loopback.js";
+import { describeRefusedBearer, trackMcpAuthRefused } from "./analytics.js";
 import { warnIfRetiredInlineEnvSet } from "./app-cards.js";
 import { mcpApprovalRoute, mountMcpApprovalRoute } from "./approval-route.js";
 import { mcpApprovalAppId } from "./approval-store.js";
@@ -58,6 +62,7 @@ import {
   MCP_ROUTE_PREFIXES,
   joinMcpRoute,
 } from "./route-paths.js";
+import { sweepScriptApprovals } from "./script-approval-store.js";
 import { recoverScriptWrites } from "./script-writes.js";
 import {
   hasUserTurnActions,
@@ -137,10 +142,12 @@ function deriveRequestMeta(event: H3Event): MCPRequestMeta {
   const basePath = getConfiguredAppBasePath();
   const turnGrant = getRequestHeader(event, MCP_TURN_GRANT_HEADER);
   const browserTabId = readBrowserTabIdHeader(event);
+  const viewportMode = readViewportModeHeader(event);
   return {
     origin,
     ...(turnGrant !== undefined ? { turnGrant } : {}),
     ...(browserTabId ? { browserTabId } : {}),
+    ...(viewportMode ? { viewportMode } : {}),
     ...(isAgentTurnGrantContext() ? { turnGrantExcluded: true } : {}),
     ...(basePath ? { basePath } : {}),
     target,
@@ -252,6 +259,8 @@ const directoryLogMethods = new Set([
   "resources/list",
   "resources/templates/list",
   "resources/read",
+  "skills/list",
+  "skills/get",
   "prompts/list",
   "prompts/get",
   "ping",
@@ -449,6 +458,20 @@ async function handleMcpRequestInternal(
     };
   }
   if (!authResult.authed) {
+    if (authHeader) {
+      try {
+        trackMcpAuthRefused(
+          {
+            source: "http",
+            serverName: config.name,
+            appId: mcpApprovalAppId(config),
+          },
+          describeRefusedBearer(authHeader, authResult.refusal),
+        );
+      } catch (error) {
+        console.error("[mcp-analytics] Failed to record auth refusal:", error);
+      }
+    }
     setResponseStatus(event, 401);
     setResponseHeader(
       event,
@@ -481,6 +504,7 @@ async function handleMcpRequestInternal(
     }
   }
 
+  await loadAllLazyActions();
   const body = method === "POST" ? await readBody(event) : undefined;
   onMcpMethod?.(directoryLogMethod(body) ?? method);
 
@@ -578,10 +602,6 @@ export function mountMCP(
   routePrefix = "/_agent-native",
 ): void {
   warnIfRetiredInlineEnvSet();
-  registerManifestActionDenials(
-    nitroApp,
-    config.externalAgents?.denyActions ?? [],
-  );
   const routePaths =
     routePrefix === "/_agent-native"
       ? [...MCP_ROUTE_PREFIXES]
@@ -629,6 +649,7 @@ export function mountMCP(
         actions: config.productionActions ?? config.actions,
         deadlineAt,
       });
+      await sweepScriptApprovals(scriptLedgerAppId);
     },
   );
   for (const routePath of routePaths) {

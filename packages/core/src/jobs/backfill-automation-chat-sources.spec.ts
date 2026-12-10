@@ -4,7 +4,7 @@ import { createTestPglite } from "../a2a/test-pglite.js";
 import type { DbExec } from "../db/client.js";
 import { backfillAutomationChatSources } from "./backfill-automation-chat-sources.js";
 
-const pglite = await createTestPglite();
+const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
 const executor = (client: Pick<typeof pglite.db, "query">): DbExec => ({
   execute: async (input) => {
     const sql = typeof input === "string" ? input : input.sql;

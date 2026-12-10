@@ -203,37 +203,17 @@ const authStep: OnboardingStep = {
     "Built-in email/password accounts work by default. Add OAuth or access tokens only if you want another sign-in path.",
   methods: [
     {
-      id: "google-oauth",
-      kind: "form",
-      label: "Google OAuth",
-      description: "Add Google as an optional sign-in provider.",
+      id: "host-variables",
+      kind: "link",
+      label: "Configure social sign-in on the host",
+      labelKey: "onboarding.authSocialSignInLabel",
+      description:
+        "Set GOOGLE_SIGN_IN_CLIENT_ID and GOOGLE_SIGN_IN_CLIENT_SECRET, or GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET, for Google sign-in. Set GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET for GitHub sign-in.",
+      descriptionKey: "onboarding.authSocialSignInDescription",
+      primary: true,
       payload: {
-        writeScope: "workspace",
-        fields: [
-          { key: "GOOGLE_CLIENT_ID", label: "GOOGLE_CLIENT_ID" },
-          {
-            key: "GOOGLE_CLIENT_SECRET",
-            label: "GOOGLE_CLIENT_SECRET",
-            secret: true,
-          },
-        ],
-      },
-    },
-    {
-      id: "github-oauth",
-      kind: "form",
-      label: "GitHub OAuth",
-      description: "Add GitHub as an optional sign-in provider.",
-      payload: {
-        writeScope: "workspace",
-        fields: [
-          { key: "GITHUB_CLIENT_ID", label: "GITHUB_CLIENT_ID" },
-          {
-            key: "GITHUB_CLIENT_SECRET",
-            label: "GITHUB_CLIENT_SECRET",
-            secret: true,
-          },
-        ],
+        url: "https://agent-native.com/docs/authentication#social-providers",
+        external: true,
       },
     },
   ],

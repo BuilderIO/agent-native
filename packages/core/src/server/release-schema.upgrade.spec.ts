@@ -113,7 +113,7 @@ describe("local boot against a database an older release created", () => {
         legacy: BETTER_AUTH_MIGRATIONS.length,
         step: 0,
       },
-      { store_id: "context_xray", legacy: 3, step: 0 },
+      { store_id: "context_xray", legacy: 3, step: 1 },
       { store_id: "org", legacy: 34, step: 1 },
     ]);
   }, 300_000);

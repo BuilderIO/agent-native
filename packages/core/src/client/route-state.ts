@@ -1,12 +1,16 @@
 import { useQuery, useQueryClient, type QueryKey } from "@tanstack/react-query";
 import {
+  createContext,
   useCallback,
   useContext,
   useEffect,
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
+  type Context,
 } from "react";
+import * as ReactRouter from "react-router";
 import {
   UNSAFE_DataRouterStateContext,
   resolvePath,
@@ -21,6 +25,7 @@ import {
   compareAndSetClientAppState,
   deleteClientAppState,
   readClientAppState,
+  registerBeforeAgentTurnFlush,
   setClientAppState,
 } from "./application-state.js";
 import {
@@ -33,6 +38,10 @@ import {
   type AgentChatViewTransitionOptions,
 } from "./chat-view-transition.js";
 import { postScreenSettled } from "./screen-settled.js";
+import {
+  currentSessionScope,
+  subscribeSessionScope,
+} from "./session-identity.js";
 import { postAgentNativeWorkspaceAppRoute } from "./workspace-app-navigation.js";
 
 const SAFE_BROWSER_TAB_ID_RE = /^[A-Za-z0-9_-]{1,96}$/;
@@ -58,7 +67,7 @@ export interface UseSemanticNavigationStateOptions<
   keepalive?: boolean;
   writeDebounceMs?: number;
   getCommandDedupKey?: (command: NavigateCommand) => string;
-  onCommand: (command: NavigateCommand) => void | Promise<void>;
+  onCommand: (command: NavigateCommand, key: string) => void | Promise<void>;
   onError?: (error: unknown) => void;
 }
 
@@ -253,6 +262,11 @@ export function useSemanticNavigationState<
     writeDebounceMs = 0,
   } = options;
 
+  const sessionScope = useSyncExternalStore(
+    subscribeSessionScope,
+    currentSessionScope,
+    currentSessionScope,
+  );
   const browserTabId = useMemo(
     () =>
       normalizeBrowserTabId(options.browserTabId) ??
@@ -302,35 +316,80 @@ export function useSemanticNavigationState<
 
   // `null` is safe as "never written": a null state serializes to a string, so
   // the token itself is never null.
-  const lastNavigationWriteRef = useRef<unknown>(null);
+  const lastNavigationWriteRef = useRef<{
+    scope: object;
+    token: unknown;
+  } | null>(null);
+  const navigationWriteRef = useRef({ navigationKeys, navigationState });
+  navigationWriteRef.current = { navigationKeys, navigationState };
 
   useEffect(() => {
     if (!enabled) return;
-    if (lastNavigationWriteRef.current === navigationWriteDedup) return;
-    lastNavigationWriteRef.current = navigationWriteDedup;
-
-    const write = () => {
-      for (const key of navigationKeys) {
-        setClientAppState(key, navigationState, {
-          keepalive,
-          requestSource,
-        }).catch((error) => onErrorRef.current?.(error));
-      }
+    if (
+      lastNavigationWriteRef.current?.scope === sessionScope &&
+      lastNavigationWriteRef.current.token === navigationWriteDedup
+    )
+      return;
+    lastNavigationWriteRef.current = {
+      scope: sessionScope,
+      token: navigationWriteDedup,
     };
 
-    if (writeDebounceMs > 0) {
-      const timer = setTimeout(write, writeDebounceMs);
-      return () => clearTimeout(timer);
-    }
-    write();
+    const { navigationKeys, navigationState } = navigationWriteRef.current;
+    let active = true;
+    const write = () =>
+      Promise.all(
+        navigationKeys.map((key) =>
+          setClientAppState(key, navigationState, {
+            keepalive,
+            ...(requestSource ? { requestSource } : {}),
+          }),
+        ),
+      ).then(() => {});
+    const reportError = (error: unknown) => {
+      if (active && currentSessionScope() === sessionScope)
+        onErrorRef.current?.(error);
+    };
+
+    let pending = true;
+    let inFlight: Promise<void> | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const flush = () => {
+      if (!active || currentSessionScope() !== sessionScope) return;
+      if (inFlight) return inFlight;
+      if (!pending) return;
+      pending = false;
+      clearTimeout(timer);
+      inFlight = write()
+        .catch((error: unknown) => {
+          if (active && currentSessionScope() === sessionScope) pending = true;
+          throw error;
+        })
+        .finally(() => {
+          inFlight = undefined;
+        });
+      return inFlight;
+    };
+    const unregister = registerBeforeAgentTurnFlush(flush);
+    if (writeDebounceMs > 0)
+      timer = setTimeout(() => {
+        flush()?.catch(reportError);
+      }, writeDebounceMs);
+    else flush()?.catch(reportError);
+    return () => {
+      active = false;
+      if (pending || inFlight) lastNavigationWriteRef.current = null;
+      pending = false;
+      clearTimeout(timer);
+      unregister();
+    };
   }, [
     enabled,
     keepalive,
-    navigationKeys,
-    navigationState,
     navigationWriteDedup,
     requestSource,
     writeDebounceMs,
+    sessionScope,
   ]);
 
   const commandQuery =
@@ -417,8 +476,8 @@ export function useSemanticNavigationState<
     lastProcessedDedupKeyRef.current = dedupKey;
     consume();
 
-    Promise.resolve(onCommandRef.current(envelope.command)).catch((error) =>
-      onErrorRef.current?.(error),
+    Promise.resolve(onCommandRef.current(envelope.command, envelope.key)).catch(
+      (error) => onErrorRef.current?.(error),
     );
   }, [commandQuery.data, commandQueryKey, enabled, queryClient, requestSource]);
 
@@ -430,6 +489,32 @@ export function useSemanticNavigationState<
   };
 }
 
+interface RouterNavigationValue {
+  navigation?: { state: string };
+  revalidation?: string;
+}
+
+function readDataRouterNavigationContext(): Context<
+  RouterNavigationValue | null | undefined
+> {
+  const fallback = () =>
+    createContext<RouterNavigationValue | null | undefined>(undefined);
+  try {
+    const exported = (
+      ReactRouter as {
+        UNSAFE_DataRouterNavigationContext?: Context<
+          RouterNavigationValue | null | undefined
+        >;
+      }
+    ).UNSAFE_DataRouterNavigationContext;
+    return exported ?? fallback();
+  } catch {
+    return fallback();
+  }
+}
+
+const DataRouterNavigationContext = readDataRouterNavigationContext();
+
 export function useAgentRouteState<
   NavigationState,
   NavigateCommand = NavigationState,
@@ -440,23 +525,7 @@ export function useAgentRouteState<
 
   const location = useLocation();
   const routerState = useContext(UNSAFE_DataRouterStateContext);
-  const [pendingAck, setPendingAck] = useState<{
-    writeId: string;
-    url: string;
-  }>();
-  const ackedWriteId = useRef<string>(undefined);
-  useEffect(() => {
-    if (!pendingAck || pendingAck.writeId === ackedWriteId.current) return;
-    if (currentRouterPath(location) !== pendingAck.url) return;
-    if (
-      routerState &&
-      (routerState.navigation.state !== "idle" ||
-        routerState.revalidation !== "idle")
-    )
-      return;
-    ackedWriteId.current = pendingAck.writeId;
-    postScreenSettled(pendingAck.writeId, pendingAck.url);
-  }, [location, pendingAck, routerState]);
+  const routerNavigation = useContext(DataRouterNavigationContext);
   const navigate = useNavigate();
   const defaultTabId = defaultBrowserTabId();
   const explicitTabId = normalizeBrowserTabId(options.browserTabId);
@@ -473,6 +542,39 @@ export function useAgentRouteState<
   const requestSource = requestSourceFollowsDefault
     ? browserTabId
     : options.requestSource;
+  const [pendingAck, setPendingAck] = useState<{
+    writeId: string;
+    url: string;
+    tabId: string;
+  }>();
+  const ackedWriteId = useRef<string>(undefined);
+  useEffect(() => {
+    if (
+      options.enabled === false ||
+      !pendingAck ||
+      pendingAck.tabId !== browserTabId ||
+      pendingAck.writeId === ackedWriteId.current
+    )
+      return;
+    if (currentRouterPath(location) !== pendingAck.url) return;
+    const navigation = routerNavigation?.navigation ?? routerState?.navigation;
+    const revalidation =
+      routerNavigation?.revalidation ?? routerState?.revalidation;
+    if (
+      (navigation && navigation.state !== "idle") ||
+      (revalidation && revalidation !== "idle")
+    )
+      return;
+    ackedWriteId.current = pendingAck.writeId;
+    postScreenSettled(pendingAck);
+  }, [
+    browserTabId,
+    location,
+    options.enabled,
+    pendingAck,
+    routerNavigation,
+    routerState,
+  ]);
   const writeGlobalNavigation = options.writeGlobalNavigation ?? false;
   const readGlobalCommandFallback = options.readGlobalCommandFallback ?? false;
 
@@ -547,7 +649,8 @@ export function useAgentRouteState<
     writeDebounceMs: options.writeDebounceMs ?? 200,
     getCommandDedupKey: options.getCommandDedupKey,
     onError: options.onError,
-    onCommand: (command) => {
+    onCommand: (command, key) => {
+      setPendingAck(undefined);
       const target = options.getCommandPath(command);
       if (!target) return;
       const workspaceAppTarget = typeof target !== "string";
@@ -563,10 +666,16 @@ export function useAgentRouteState<
       }
       options.onNavigate?.(command, path);
       const writeId = (command as { _writeId?: unknown } | null)?._writeId;
-      if (!workspaceAppTarget && typeof writeId === "string") {
+      if (
+        !workspaceAppTarget &&
+        browserTabId &&
+        key === appStateKeyForBrowserTab(commandKey, browserTabId) &&
+        typeof writeId === "string"
+      ) {
         const targetUrl = resolvePath(path, location.pathname);
         setPendingAck({
           writeId,
+          tabId: browserTabId,
           url: targetUrl.pathname + targetUrl.search + targetUrl.hash,
         });
       }

@@ -33,11 +33,16 @@ import {
   type BuilderReferralInfo,
 } from "../shared/builder-referrals.js";
 import {
+  anStudioRequestHeaders,
+  fetchWithAnStudioKey,
+} from "./an-studio-account.js";
+import {
   resolveBuilderRequestAuthorization,
   type BuilderRequestAuthorization,
 } from "./builder-api-auth.js";
 import { getBuilderApiHost, getBuilderAppHost } from "./builder-browser.js";
 import type { BuilderOAuthPermissionScope } from "./builder-oauth.js";
+import { getRequestContext } from "./request-context.js";
 
 export interface FusionBranchRef {
   projectId: string;
@@ -47,7 +52,14 @@ export interface FusionBranchRef {
 export interface EnsureFusionContainerResult {
   status: "ready" | "provisioning" | "error";
   url?: string;
-  message?: string;
+  /**
+   * Set when the project requires a preview session: the caller sends it as
+   * `X-Builder-App-Session` on the preview's status-v2 poll so the browser
+   * gets the cookie, and asks again before `expiresAt` (epoch ms).
+   */
+  appSession?: string | undefined;
+  expiresAt?: number | undefined;
+  message?: string | undefined;
   /**
    * For an error: whether the container reported it failed (`container`), or
    * the request to Builder failed (`request`, e.g. this caller's credentials
@@ -73,6 +85,21 @@ export interface SendFusionMessageResult {
   unconfirmed?: boolean;
   response?: string;
   error?: string;
+  /**
+   * The message was not dispatched before this call gave up. Unlike a refusal,
+   * it says nothing about the branch: a cold container can take longer than
+   * the call's budget to accept it.
+   */
+  timedOut?: true;
+}
+
+function fusionAuthHeaders(
+  authorization: BuilderRequestAuthorization,
+): Record<string, string> {
+  return {
+    Authorization: authorization.authorization,
+    ...anStudioRequestHeaders(),
+  };
 }
 
 async function resolveFusionAuth(
@@ -166,8 +193,8 @@ export async function getBuilderCreditUsage(): Promise<BuilderCreditUsage | null
   const usageUrl = fusionUrl("/agent-native/credits/v1/usage", authorization);
   let response: Response;
   try {
-    response = await fetch(usageUrl, {
-      headers: { Authorization: authorization.authorization },
+    response = await fetchWithAnStudioKey(usageUrl, {
+      headers: fusionAuthHeaders(authorization),
       signal: AbortSignal.timeout(5000),
     });
   } catch {
@@ -191,10 +218,10 @@ export async function getBuilderReferralInfo(): Promise<BuilderReferralInfo | nu
   });
   if (!authorization) return null;
 
-  const response = await fetch(
+  const response = await fetchWithAnStudioKey(
     fusionUrl("/agent-native/credits/v1/referrals", authorization),
     {
-      headers: { Authorization: authorization.authorization },
+      headers: fusionAuthHeaders(authorization),
       signal: AbortSignal.timeout(5000),
     },
   );
@@ -266,16 +293,18 @@ export async function ensureFusionContainer(
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   let readyUrl: string | undefined;
+  let appSession: string | undefined;
+  let expiresAt: number | undefined;
   let lastMessage: string | undefined;
   let errorMessage: string | undefined;
 
   try {
-    const response = await fetch(
+    const response = await fetchWithAnStudioKey(
       fusionUrl("/projects/ensure-container", auth),
       {
         method: "POST",
         headers: {
-          Authorization: auth.authorization,
+          ...fusionAuthHeaders(auth),
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
@@ -299,6 +328,8 @@ export async function ensureFusionContainer(
       if (message) lastMessage = message;
       const url = asString(chunk.url);
       if (url) readyUrl = url;
+      appSession = asString(chunk.appSession) ?? appSession;
+      if (typeof chunk.expiresAt === "number") expiresAt = chunk.expiresAt;
       const state = asString(chunk.state) ?? asString(chunk.type);
       if (state === "error" || state === "init-error") {
         errorMessage = message ?? "Container provisioning failed";
@@ -327,7 +358,15 @@ export async function ensureFusionContainer(
   if (errorMessage) {
     return { status: "error", errorSource: "container", message: errorMessage };
   }
-  if (readyUrl) return { status: "ready", url: readyUrl, message: lastMessage };
+  if (readyUrl) {
+    return {
+      status: "ready",
+      url: readyUrl,
+      message: lastMessage,
+      appSession,
+      expiresAt,
+    };
+  }
   return { status: "provisioning", message: lastMessage };
 }
 
@@ -385,32 +424,36 @@ export async function sendFusionBranchMessage(
   let errorMessage: string | undefined;
 
   try {
-    const response = await fetch(fusionUrl("/projects/branch/message", auth), {
-      method: "POST",
-      headers: {
-        Authorization: auth.authorization,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        projectId: args.projectId,
-        branchName: args.branchName,
-        fireAndForget,
-        userMessage: {
-          userPrompt: prompt,
-          ...(auth.userId || args.userEmail
-            ? {
-                user: {
-                  source: "agent-native",
-                  role: "user",
-                  ...(auth.userId ? { userId: auth.userId } : {}),
-                  ...(args.userEmail ? { userEmail: args.userEmail } : {}),
-                },
-              }
-            : {}),
+    const response = await fetchWithAnStudioKey(
+      fusionUrl("/projects/branch/message", auth),
+      {
+        method: "POST",
+        headers: {
+          ...fusionAuthHeaders(auth),
+          "Content-Type": "application/json",
         },
-      }),
-      signal: controller.signal,
-    });
+        body: JSON.stringify({
+          projectId: args.projectId,
+          branchName: args.branchName,
+          fireAndForget,
+          userMessage: {
+            userPrompt: prompt,
+            ...(!getRequestContext()?.anStudio &&
+            (auth.userId || args.userEmail)
+              ? {
+                  user: {
+                    source: "agent-native",
+                    role: "user",
+                    ...(auth.userId ? { userId: auth.userId } : {}),
+                    ...(args.userEmail ? { userEmail: args.userEmail } : {}),
+                  },
+                }
+              : {}),
+          },
+        }),
+        signal: controller.signal,
+      },
+    );
     if (!response.ok) {
       const text = await response.text().catch(() => "");
       return {
@@ -472,6 +515,7 @@ export async function sendFusionBranchMessage(
       return {
         sent: false,
         error: "Timed out sending message to the app agent",
+        timedOut: true,
       };
     }
     return {
@@ -500,14 +544,17 @@ export async function sendFusionBranchMessage(
 async function fusionJsonRequest(
   path: string,
   requiredScope: BuilderOAuthPermissionScope,
-  init: { method: "GET" | "POST" | "DELETE"; body?: Record<string, unknown> },
+  init: {
+    method: "GET" | "POST" | "PUT" | "DELETE";
+    body?: Record<string, unknown>;
+  },
   params?: Record<string, string>,
 ): Promise<Record<string, unknown>> {
   const auth = await resolveFusionAuth(requiredScope);
-  const response = await fetch(fusionUrl(path, auth, params), {
+  const response = await fetchWithAnStudioKey(fusionUrl(path, auth, params), {
     method: init.method,
     headers: {
-      Authorization: auth.authorization,
+      ...fusionAuthHeaders(auth),
       ...(init.body ? { "Content-Type": "application/json" } : {}),
     },
     ...(init.body ? { body: JSON.stringify(init.body) } : {}),
@@ -606,4 +653,222 @@ export async function getFusionDeploys(args: {
     );
   }
   return [];
+}
+
+const AGENT_NATIVE_STARTER_TEMPLATE_ID = "agent-native-starter";
+const FUSION_MAIN_BRANCH = "main";
+
+function requireString(value: unknown, what: string): string {
+  const text = asString(value);
+  if (!text) throw new Error(`Fusion did not return ${what}`);
+  return text;
+}
+
+async function getFusionBranch(
+  ref: FusionBranchRef,
+): Promise<{ id: string; gitBranch: string; commit?: string | undefined }> {
+  const result = await fusionJsonRequest(
+    `/projects/${encodeURIComponent(ref.projectId)}/branches/${encodeURIComponent(ref.branchName)}`,
+    "builder:projects:read",
+    { method: "GET" },
+  );
+  const branch = (result.branch ?? result) as Record<string, unknown>;
+  return {
+    id: requireString(branch.id, "the branch id"),
+    gitBranch: asString(branch.gitAiBranch) ?? ref.branchName,
+    commit: asString(branch.lastCommitHash),
+  };
+}
+
+/**
+ * A new project from the agent-native starter, without an initial message so
+ * the caller picks the first prompt. The returned branch is the first draft.
+ */
+export async function createFusionProject(args: {
+  name: string;
+}): Promise<FusionBranchRef & { branchId: string }> {
+  const result = await fusionJsonRequest(
+    "/projects/create",
+    "builder:projects:write",
+    {
+      method: "POST",
+      body: {
+        source: {
+          kind: "template",
+          templateId: AGENT_NATIVE_STARTER_TEMPLATE_ID,
+        },
+        name: args.name,
+      },
+    },
+  );
+  const project = (result.project ?? {}) as Record<string, unknown>;
+  const branch = (result.branch ?? {}) as Record<string, unknown>;
+  return {
+    projectId: requireString(project.id, "the project id"),
+    branchName: requireString(branch.name, "the first draft branch"),
+    branchId: requireString(branch.id, "the first draft branch id"),
+  };
+}
+
+/**
+ * A new draft branched from the project's `main`, or, with `checkoutCommit`,
+ * a copy pinned to that commit of `checkoutBranch`.
+ */
+export async function createFusionBranch(args: {
+  projectId: string;
+  checkoutBranch?: string;
+  checkoutCommit?: string;
+  hidden?: boolean;
+  metadata?: Record<string, unknown>;
+}): Promise<FusionBranchRef & { branchId: string }> {
+  const auth = await resolveFusionAuth("builder:projects:write");
+  const response = await fetchWithAnStudioKey(
+    fusionUrl("/projects/branch", auth, { skipContainerWait: "true" }),
+    {
+      method: "POST",
+      headers: {
+        ...fusionAuthHeaders(auth),
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        projectId: args.projectId,
+        checkoutBranch: args.checkoutBranch ?? FUSION_MAIN_BRANCH,
+        checkoutCommit: args.checkoutCommit,
+        hidden: args.hidden,
+        metadata: args.metadata,
+        actor: "agent-native",
+      }),
+    },
+  );
+  if (!response.ok) {
+    const text = await response.text();
+    throw new Error(
+      text.slice(0, 500) || `branch create failed (${response.status})`,
+    );
+  }
+  let branchName: string | undefined;
+  let failure: string | undefined;
+  await readNdjsonStream(response, (chunk) => {
+    if (chunk.type === "error") {
+      failure = asString(chunk.error) ?? asString(chunk.message) ?? "failed";
+      return true;
+    }
+    if (chunk.type !== "branch-created") return false;
+    branchName = asString(chunk.branchName);
+    return true;
+  });
+  if (failure) throw new Error(failure);
+  const ref = {
+    projectId: args.projectId,
+    branchName: requireString(branchName, "the draft branch name"),
+  };
+  return { ...ref, branchId: (await getFusionBranch(ref)).id };
+}
+
+export async function abortFusionBranchRun(
+  ref: FusionBranchRef,
+): Promise<{ aborted: boolean; reason?: string }> {
+  const result = await fusionJsonRequest(
+    "/projects/branch/abort",
+    "builder:projects:write",
+    {
+      method: "POST",
+      body: { projectId: ref.projectId, branchName: ref.branchName },
+    },
+  );
+  const reason = asString(result.reason);
+  return { aborted: result.aborted === true, ...(reason ? { reason } : {}) };
+}
+
+/**
+ * A hidden copy of a draft frozen at its current commit. The draft is pushed
+ * first, because the copy's pod clones the remote and a commit that was never
+ * pushed would not be there to check out.
+ */
+export async function createFusionPreviewBranch(
+  draft: FusionBranchRef,
+  metadata: Record<string, unknown>,
+): Promise<
+  FusionBranchRef & {
+    branchId: string;
+    commit: string;
+    commitConfirmed: boolean;
+  }
+> {
+  const pushed = await pushFusionBranch(draft);
+  if (pushed.success !== true) {
+    throw new Error(
+      asString(pushed.reason) ?? "Fusion could not save the draft to share it",
+    );
+  }
+  const { gitBranch, commit } = await getFusionBranch(draft);
+  if (!commit || !/^[0-9a-f]{40}$/.test(commit)) {
+    throw new Error("Fusion did not return one commit for the draft");
+  }
+  const preview = await createFusionBranch({
+    projectId: draft.projectId,
+    checkoutBranch: gitBranch,
+    checkoutCommit: commit,
+    hidden: true,
+    metadata,
+  });
+  const pinned = (await getFusionBranch(preview)).commit;
+  if (pinned !== undefined && pinned !== commit) {
+    throw new Error("The preview copy is not at the commit being shared");
+  }
+  return { ...preview, commit, commitConfirmed: pinned === commit };
+}
+
+export async function archiveFusionBranch(branchId: string): Promise<void> {
+  await fusionJsonRequest(
+    `/projects/branches/${encodeURIComponent(branchId)}/archive`,
+    "builder:projects:write",
+    { method: "PUT", body: {} },
+  );
+}
+
+/** A merge commit, so the draft's history is never rewritten. */
+export async function mergeFusionBranch(
+  args: FusionBranchRef & { title: string },
+): Promise<{ prNumber: number }> {
+  const { gitBranch } = await getFusionBranch(args);
+  const pr = await fusionJsonRequest(
+    "/projects/branches/create-pr",
+    "builder:projects:write",
+    {
+      method: "POST",
+      body: {
+        projectId: args.projectId,
+        branchName: args.branchName,
+        title: args.title,
+        head: gitBranch,
+        base: FUSION_MAIN_BRANCH,
+      },
+    },
+  );
+  const prNumber = pr.prNumber;
+  if (typeof prNumber !== "number") {
+    throw new Error("Fusion did not return the pull request number");
+  }
+  const merge = await fusionJsonRequest(
+    "/projects/git/merge-pull-request",
+    "builder:projects:write",
+    {
+      method: "POST",
+      body: { projectId: args.projectId, prNumber, mergeMethod: "merge" },
+    },
+  );
+  if (merge.merged !== true) {
+    throw new Error(
+      asString(merge.message) ?? "Fusion did not merge the draft",
+    );
+  }
+  return { prNumber };
+}
+
+export async function deleteFusionProject(projectId: string): Promise<void> {
+  await fusionJsonRequest("/projects", "builder:projects:write", {
+    method: "DELETE",
+    body: { projectId },
+  });
 }

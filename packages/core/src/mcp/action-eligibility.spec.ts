@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { ActionEntry } from "../agent/production-agent.js";
 import { createToolSearchEntry } from "../agent/tool-search.js";
+import { isAutoReadExcludedActionName } from "./action-eligibility.js";
 import { withCatalogClient } from "./advertised-catalog.harness.js";
 import type { MCPConfig } from "./build-server.js";
 import { frameworkMcpTools } from "./framework-tools.js";
@@ -93,16 +94,11 @@ describe("MCP input and framework eligibility", () => {
           const names = (await client.listTools()).tools
             .map((tool) => tool.name)
             .sort();
-          expect(names).toEqual([
-            ...(mode === "directory" || mode === "connector"
-              ? []
-              : ["get_app_manifest"]),
-            "list-items",
-            "query-items",
-            ...(mode === "compact" || mode === "connector"
-              ? ["tool-search"]
-              : []),
-          ]);
+          expect(names).toEqual(
+            mode === "compact" || mode === "connector"
+              ? ["list-items", "query-items", "tool-search"]
+              : ["list-items", "query-items"],
+          );
           for (const name of [
             "unsafe-query-items",
             "new-runtime",
@@ -143,4 +139,9 @@ describe("MCP input and framework eligibility", () => {
       expect(query).toHaveBeenCalledOnce();
     },
   );
+
+  it("keeps the Leave out actions out of the automatic read catalog", () => {
+    expect(isAutoReadExcludedActionName("context-leave-out-list")).toBe(true);
+    expect(isAutoReadExcludedActionName("context-leave-out-set")).toBe(true);
+  });
 });

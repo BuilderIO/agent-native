@@ -68,9 +68,6 @@ function watchPage(page: Page, baseURL: string) {
   const consoleErrors: string[] = [];
   const failedResponses: string[] = [];
   const requestFailures: string[] = [];
-  // A query the app cancels and refetches while sign-in settles aborts its first
-  // request; only an abort that nothing later retried is a failure.
-  const unretriedAborts = new Map<string, string>();
   const appOrigin = new URL(baseURL).origin;
   page.on("console", (message) => {
     const text = message.text();
@@ -82,7 +79,6 @@ function watchPage(page: Page, baseURL: string) {
   page.on("response", (response) => {
     const { origin, pathname } = new URL(response.url());
     if (origin !== appOrigin) return;
-    if (response.ok()) unretriedAborts.delete(response.url());
     // Vite can invalidate one lazy dependency while optimizing a cold dev server.
     if (
       response.status() >= 400 &&
@@ -104,20 +100,10 @@ function watchPage(page: Page, baseURL: string) {
       ) {
         return;
       }
-      if (errorText === "net::ERR_ABORTED") {
-        unretriedAborts.set(request.url(), `${pathname} ${errorText}`);
-        return;
-      }
       requestFailures.push(`${pathname} ${errorText}`);
     }
   });
-  return {
-    consoleErrors,
-    failedResponses,
-    get requestFailures() {
-      return [...requestFailures, ...unretriedAborts.values()];
-    },
-  };
+  return { consoleErrors, failedResponses, requestFailures };
 }
 
 // Coverage is limited to payload privacy and auth continuity.
@@ -188,12 +174,14 @@ test("pre-auth recording stays anonymous through signup and masks abandonment", 
 
     const signupPayloadCount = payloads.length;
     await page.locator("#signup-form button[type='submit']").click();
-    // Design's development config disables first-run onboarding; this smoke
-    // proves the authenticated session starts separately, not the production setup UI.
-    const signedInUserButton = page
-      .getByRole("button")
-      .filter({ hasText: email });
-    await expect(signedInUserButton).toBeVisible({ timeout: 60_000 });
+    await expect(page).toHaveURL(new URL("/home", baseURL).href, {
+      timeout: 60_000,
+    });
+    const sessionResponse = await context.request.get(
+      new URL("/_agent-native/auth/session", baseURL).href,
+    );
+    await expect(sessionResponse).toBeOK();
+    expect(await sessionResponse.json()).toMatchObject({ email });
     const screenshotPath = path.resolve(
       import.meta.dirname,
       "../../../.tmp/pre-auth-session-replay/design-signed-in-after-signup.png",
@@ -202,9 +190,10 @@ test("pre-auth recording stays anonymous through signup and masks abandonment", 
     await page.screenshot({
       path: screenshotPath,
       fullPage: true,
+      caret: "initial",
     });
 
-    await signedInUserButton.click();
+    await page.keyboard.press("Tab");
     await expect
       .poll(() =>
         payloads

@@ -128,6 +128,7 @@ vi.mock("../server/embed-route.js", () => ({
 vi.mock("./oauth-store.js", () => ({
   MCP_OAUTH_ACCESS_TOKEN_TTL: "30d",
   MCP_OAUTH_ACCESS_TOKEN_TTL_SECONDS: 30 * 86400,
+  getOAuthGrantStanding: vi.fn(async () => "active"),
   getOAuthClient: vi.fn(async () => null),
 }));
 
@@ -1202,7 +1203,6 @@ describe("connector-catalog tier — no connectorCatalog declared", () => {
       "ask_app",
       "ask_app_status",
       "create_embed_session",
-      "get_app_manifest",
       "list_apps",
       "open_app",
       "set-resource-visibility",
@@ -1219,16 +1219,10 @@ describe("connector-catalog tier — no connectorCatalog declared", () => {
     expect(
       await listNames(declaredActions, { connectorCatalog: ["declared-read"] }),
     ).toEqual(
-      after.filter(
-        (name: string) =>
-          name !== "set-resource-visibility" && name !== "get_app_manifest",
-      ),
+      after.filter((name: string) => name !== "set-resource-visibility"),
     );
     expect(await listNames(declaredActions, { connectorCatalog: [] })).toEqual(
-      after.filter(
-        (name: string) =>
-          name !== "set-resource-visibility" && name !== "get_app_manifest",
-      ),
+      after.filter((name: string) => name !== "set-resource-visibility"),
     );
     expect(
       await listNames(declaredActions, {
@@ -1271,7 +1265,6 @@ describe("connector-catalog tier — no connectorCatalog declared", () => {
       "ask_app",
       "ask_app_status",
       "create_embed_session",
-      "get_app_manifest",
       "list_apps",
       "open_app",
     ]);
@@ -1626,7 +1619,6 @@ describe("connector-catalog tier — no connectorCatalog declared", () => {
       expect(names).toEqual([
         "create-plan",
         "get-plan",
-        "get_app_manifest",
         "navigate",
         "public-read",
         "public-write",

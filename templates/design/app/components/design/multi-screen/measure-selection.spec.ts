@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { sizeNeedsMeasurement } from "../edit-panel/element-classification";
 import {
   designPreviewWindowsForScreen,
+  measureSelection,
   requestSelectionMeasurement,
 } from "./measure-selection";
 
@@ -40,7 +41,11 @@ describe("sizeNeedsMeasurement", () => {
 describe("requestSelectionMeasurement", () => {
   const rect = { x: 0, y: 0, width: 101, height: 20 };
 
-  function frame(payload: unknown, screenId = "screen-1"): Window {
+  function frame(
+    payload: unknown,
+    screenId = "screen-1",
+    ready = true,
+  ): Window {
     const target = {
       postMessage: (message: { correlationId: string }) => {
         window.dispatchEvent(
@@ -49,6 +54,7 @@ describe("requestSelectionMeasurement", () => {
               type: "agent-native:selection-measured",
               correlationId: message.correlationId,
               screenId,
+              ready,
               payload,
             },
             source: target,
@@ -79,6 +85,184 @@ describe("requestSelectionMeasurement", () => {
       timeoutMs: 30,
     });
     expect(measured).toBeNull();
+  });
+
+  it("settles immediately on a definitive not-found without retrying", async () => {
+    const post = vi.fn();
+    const target = {
+      postMessage: (message: { correlationId: string }) => {
+        post();
+        window.dispatchEvent(
+          new MessageEvent("message", {
+            data: {
+              type: "agent-native:selection-measured",
+              correlationId: message.correlationId,
+              screenId: "screen-1",
+              ready: true,
+              payload: null,
+            },
+            source: target,
+          }),
+        );
+      },
+    } as unknown as Window;
+    const result = await measureSelection({
+      targetWindows: () => [target],
+      screenId: "screen-1",
+      selector: "#gone",
+      attempts: 3,
+      timeoutMs: 1000,
+      retryDelayMs: 1000,
+    });
+    expect(result).toEqual({ status: "not-found" });
+    expect(post).toHaveBeenCalledTimes(1);
+  });
+
+  it("reports a silent frame as a timeout, not not-found", async () => {
+    const silent = { postMessage: vi.fn() } as unknown as Window;
+    const result = await measureSelection({
+      targetWindows: () => [silent],
+      screenId: "screen-1",
+      selector: "#silent",
+      attempts: 1,
+      timeoutMs: 20,
+    });
+    expect(result).toEqual({ status: "timeout" });
+  });
+
+  it("shares one in-flight request per screen and selector when asked", async () => {
+    const post = vi.fn();
+    const target = { postMessage: post } as unknown as Window;
+    const args = {
+      targetWindows: () => [target],
+      screenId: "screen-1",
+      selector: "#same",
+      attempts: 1,
+      timeoutMs: 20,
+      share: true,
+    };
+    await Promise.all([measureSelection(args), measureSelection(args)]);
+    expect(post).toHaveBeenCalledTimes(1);
+  });
+
+  it("sends a fresh request when the caller does not share", async () => {
+    const post = vi.fn();
+    const target = { postMessage: post } as unknown as Window;
+    const args = {
+      targetWindows: () => [target],
+      screenId: "screen-1",
+      selector: "#after-edit",
+      attempts: 1,
+      timeoutMs: 20,
+    };
+    await Promise.all([
+      measureSelection({ ...args, share: true }),
+      measureSelection(args),
+    ]);
+    expect(post).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not share an in-flight request across different windows", async () => {
+    const postA = vi.fn();
+    const postB = vi.fn();
+    const base = {
+      screenId: "screen-1",
+      selector: "#same",
+      attempts: 1,
+      share: true,
+    };
+    await Promise.all([
+      measureSelection({
+        ...base,
+        targetWindows: () => [{ postMessage: postA } as unknown as Window],
+        timeoutMs: 20,
+      }),
+      measureSelection({
+        ...base,
+        targetWindows: () => [{ postMessage: postB } as unknown as Window],
+        timeoutMs: 20,
+      }),
+    ]);
+    expect(postA).toHaveBeenCalledTimes(1);
+    expect(postB).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not let a late caller join a request that is retrying", async () => {
+    const post = vi.fn();
+    const target = { postMessage: post } as unknown as Window;
+    const args = {
+      targetWindows: () => [target],
+      screenId: "screen-1",
+      selector: "#retrying",
+      attempts: 2,
+      timeoutMs: 10,
+      retryDelayMs: 60,
+      share: true,
+    };
+    const first = measureSelection(args);
+    // fixed-sleep-ok: lands between the first attempt's 10ms timeout and its 60ms retry
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    const second = measureSelection({ ...args, attempts: 1 });
+    await Promise.all([first, second]);
+    expect(post).toHaveBeenCalledTimes(3);
+  });
+
+  it("counts a window listed twice once when waiting for every frame", async () => {
+    const target = frame(null);
+    const result = await measureSelection({
+      targetWindows: () => [target, target],
+      screenId: "screen-1",
+      selector: "#dup",
+      attempts: 1,
+      timeoutMs: 1000,
+    });
+    expect(result).toEqual({ status: "not-found" });
+  });
+
+  it("retries a frame that answers before its document is ready", async () => {
+    let ready = false;
+    const post = vi.fn();
+    const target = {
+      postMessage: (message: { correlationId: string }) => {
+        post();
+        const wasReady = ready;
+        ready = true;
+        window.dispatchEvent(
+          new MessageEvent("message", {
+            data: {
+              type: "agent-native:selection-measured",
+              correlationId: message.correlationId,
+              screenId: "screen-1",
+              ready: wasReady,
+              payload: wasReady ? { tagName: "div", boundingRect: rect } : null,
+            },
+            source: target,
+          }),
+        );
+      },
+    } as unknown as Window;
+    const result = await measureSelection({
+      targetWindows: () => [target],
+      screenId: "screen-1",
+      selector: "#hydrating",
+      attempts: 3,
+      timeoutMs: 100,
+      retryDelayMs: 5,
+    });
+    expect(result.status).toBe("measured");
+    expect(post).toHaveBeenCalledTimes(2);
+  });
+
+  it("reports not-ready, distinct from not-found, when the frame never loads", async () => {
+    const result = await measureSelection({
+      targetWindows: () => [frame(null, "screen-1", false)],
+      screenId: "screen-1",
+      selector: "#never",
+      attempts: 2,
+      timeoutMs: 100,
+      retryDelayMs: 5,
+    });
+    expect(result).toEqual({ status: "not-ready" });
   });
 
   it("ignores a reply from a window that was never asked", async () => {

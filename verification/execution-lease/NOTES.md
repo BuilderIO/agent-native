@@ -113,6 +113,13 @@ gained `lease.revoked`, split `LeaseRevoke` from `LeaseLapse`, widened
 than liveness. Claims, the reaper and `ClaimRespectsLiveOwner` still key on a
 live lease, so a lapsed lease can be taken over exactly as before.
 
+The reaper also leaves a run alone while `ownsLapsedTurnLease` holds and the
+lease lapsed less than one lease TTL ago. Foreground runs used a stale window
+equal to the lease, so the reaper revoked every lapse at once and the worker's
+lapsed-lease renewal could never win. This only removes reaper steps; the
+model has no clock, and `ReapOrFailUnowned` (any non-live lease) still allows
+every reap the code can make once that window passes.
+
 ## Coverage review for MCP automation approval
 
 The coverage refresh at `bc6ca396161a` re-read `beginAgentExecutionStep`,
@@ -150,6 +157,10 @@ still rewrites the terminal event, but now reads the run's last event first,
 inside the same transaction and after the same locks, and keeps the first
 Stop's `shownThroughSeq` in the event it writes. That read adds no lock and no
 write, so the order above and the model's `StopRun` are unchanged.
+
+A failed lease claim uses the same atomic abort with an additional check on
+the locked run row. The run must have no worker generation. This is a subset
+of `StopRun` and leaves any concurrent successful claimant untouched.
 
 ## Results after the F2/F3 retention regression update
 

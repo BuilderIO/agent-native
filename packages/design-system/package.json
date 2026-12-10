@@ -1,8 +1,13 @@
 {
   "name": "@agent-native/design-system",
-  "version": "0.229.0",
-  "description": "Themable design tokens, brand color generation, and component CSS for Agent-Native apps.",
+  "version": "0.240.2",
+  "description": "Design tokens, color generation and scoped CSS for composable creative editors.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BuilderIO/agent-native",
+    "directory": "packages/design-system"
+  },
   "files": [
     "css",
     "dist",
@@ -25,13 +30,26 @@
       "types": "./dist/tokens/color/index.d.ts",
       "default": "./dist/tokens/color/index.js"
     },
+    "./tokens": {
+      "types": "./dist/tokens/index.d.ts",
+      "default": "./dist/tokens/index.js"
+    },
     "./catalog": {
       "types": "./dist/catalog/index.d.ts",
       "default": "./dist/catalog/index.js"
     },
+    "./model": {
+      "types": "./dist/model/index.d.ts",
+      "default": "./dist/model/index.js"
+    },
+    "./editor.css": "./dist/editor.css",
+    "./editor/base.css": "./dist/editor/base.css",
+    "./editor/components/*.css": "./dist/editor/components/*.css",
     "./tokens.css": "./css/tokens.css",
     "./main.css": "./css/main.css",
     "./styles.css": "./css/styles.css",
+    "./parts/*.css": "./css/parts/*.css",
+    "./components/*.css": "./css/components/*.css",
     "./themes/*.css": "./css/themes/*.css",
     "./appearances.css": "./css/appearances.css",
     "./package.json": "./package.json"
@@ -41,14 +59,14 @@
     "provenance": true
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node --import tsx scripts/build-editor.ts",
     "css": "tsx scripts/build-css.ts",
     "css:check": "tsx scripts/build-css.ts --check",
     "props": "tsx scripts/build-prop-types.ts",
     "props:check": "tsx scripts/build-prop-types.ts --check",
     "tokens:export": "tsx scripts/tokens.ts export",
     "tokens:import": "tsx scripts/tokens.ts import",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsgo --noEmit",
     "test": "vitest --run"
   },
   "dependencies": {

@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { z } from "zod";
 
 import {
@@ -38,6 +38,8 @@ export default defineAction({
   }),
   outputSchema: sessionReportSchema,
   publicAgent: { expose: true, readOnly: false, requiresAuth: true },
+  mcpTool: "search",
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
   run: async ({ id, ...patch }) => {
     const scope = await sessionReportActionScope();
     return updateSessionReport(id, patch, scope);

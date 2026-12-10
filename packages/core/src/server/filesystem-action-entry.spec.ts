@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
 import { actionCallIsRetrySafe } from "../action-call-classification.js";
+import { actionExecutionKey, LAZY_ACTION_ENTRY } from "../action-frame.js";
 import {
   ACTION_EXECUTION_KEY,
   actionCallIntent,
@@ -16,6 +17,7 @@ import {
 import { loadActionsFromStaticRegistry } from "./action-discovery.js";
 import {
   actionDefinition,
+  carryExecutionKey,
   filesystemActionEntry,
   importDevActionEntry,
 } from "./filesystem-action-entry.js";
@@ -111,6 +113,40 @@ describe("filesystemActionEntry", () => {
     expect(entry.capabilityScopes).toEqual(["messages:send"]);
   });
 
+  it("keeps a script write and its contract in the dev scan and a built registry", () => {
+    const contract = {
+      rowBound: (args: { ids: string[] }) => args.ids.length,
+      receiptLocator: (args: { ids: string[] }) => ({
+        scope: "rows",
+        idempotencyKey: args.ids.join(","),
+        payloadDigest: "digest",
+      }),
+      reconcile: async () => ({ status: "absent" as const }),
+      fence: async () => ({ status: "fenced" as const }),
+      destructive: false,
+    };
+    const action = defineAction({
+      description: "Rank rows",
+      schema: z.object({ ids: z.array(z.string()) }),
+      mcpScript: "write",
+      mcpScriptWrite: contract,
+      run: async () => ({ ok: true }),
+    });
+
+    for (const entry of [
+      filesystemActionEntry(action),
+      loadActionsFromStaticRegistry({ rank: { default: action } }).rank,
+    ]) {
+      expect(entry.mcpScript).toBe("write");
+      expect(entry.mcpScriptWrite?.rowBound({ ids: ["a", "b"] })).toBe(2);
+      expect(entry.mcpScriptWrite?.destructive).toBe(false);
+    }
+    const { mcpScriptWrite: _contract, ...withoutContract } = action;
+    expect(
+      filesystemActionEntry(withoutContract as never).mcpScript,
+    ).toBeUndefined();
+  });
+
   it("keeps the approval card's question in the dev scan and a built registry", () => {
     const action = defineAction({
       description: "Send a message",
@@ -127,6 +163,63 @@ describe("filesystemActionEntry", () => {
       loadActionsFromStaticRegistry({ send: { default: action } }).send!
         .approvalLabel,
     ).toBe(action.approvalLabel);
+  });
+
+  it("keeps an MCP-only approval, its notice and its proof in the dev scan and a built registry", () => {
+    const action = defineAction({
+      description: "Read the warehouse",
+      schema: z.object({ big: z.boolean() }),
+      readOnly: true,
+      mcpNeedsApproval: (args) => args.big,
+      approvalNotice: () => "Allow up to $5.00 of BigQuery today?",
+      approvalProof: "review-page",
+      run: async () => ({ rows: 1 }),
+    });
+    const registry = loadActionsFromStaticRegistry({
+      read: { default: action },
+    });
+    expect(Object.keys(registry)).toEqual(["read"]);
+
+    for (const entry of [
+      filesystemActionEntry(action),
+      ...Object.values(registry),
+    ]) {
+      expect(entry.mcpNeedsApproval).toBe(action.mcpNeedsApproval);
+      expect(entry.approvalNotice).toBe(action.approvalNotice);
+      expect(entry.approvalProof).toBe("review-page");
+      expect(entry.needsApproval).toBeUndefined();
+    }
+  });
+
+  it("drops an MCP-only approval, notice or proof of the wrong shape from a module that skipped defineAction", () => {
+    const entry = filesystemActionEntry({
+      description: "Read the warehouse",
+      mcpNeedsApproval: true,
+      approvalNotice: "Allow up to $5.00 of BigQuery today?",
+      approvalProof: "client",
+      run: async () => null,
+    } as never);
+
+    expect(entry.mcpNeedsApproval).toBeUndefined();
+    expect(entry.approvalNotice).toBeUndefined();
+    expect(entry.approvalProof).toBeUndefined();
+  });
+
+  it("refuses an approval proof it doesn't know, or a predicate that isn't a function", () => {
+    const base = {
+      description: "Read the warehouse",
+      schema: z.object({}),
+      run: async () => ({}),
+    };
+    expect(() =>
+      defineAction({ ...base, approvalProof: "client" as "review-page" }),
+    ).toThrow(/approvalProof is "review-page" or left out/);
+    expect(() =>
+      defineAction({
+        ...base,
+        mcpNeedsApproval: true as unknown as () => boolean,
+      }),
+    ).toThrow("defineAction: mcpNeedsApproval must be a function.");
   });
 
   it("keeps the browser-persistence opt-out in the dev scan and a built registry", () => {
@@ -396,5 +489,29 @@ describe("importDevActionEntry", () => {
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
+  });
+});
+
+describe("carryExecutionKey", () => {
+  it("carries a lazy entry's link, so the copy finds the key once it loads", () => {
+    const key = {};
+    const link: { name: string; entry: object | undefined } = {
+      name: "save",
+      entry: undefined,
+    };
+    const to = {};
+
+    carryExecutionKey({ [LAZY_ACTION_ENTRY]: link }, to);
+    link.entry = { [ACTION_EXECUTION_KEY]: key };
+
+    expect(actionExecutionKey(to)).toBe(key);
+  });
+
+  it("carries nothing from an entry with no key", () => {
+    const to = {};
+
+    carryExecutionKey({}, to);
+
+    expect(Object.getOwnPropertySymbols(to)).toEqual([]);
   });
 });

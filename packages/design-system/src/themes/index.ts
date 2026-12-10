@@ -46,7 +46,7 @@ export const agentNativeTheme: ThemeDefinition = {
   },
 };
 
-const APPS: ReadonlyArray<readonly [string, string, "light" | "dark"]> = [
+const APPS = [
   ["analytics", "Analytics", "dark"],
   ["assets", "Assets", "light"],
   ["brain", "Brain", "light"],
@@ -65,12 +65,37 @@ const APPS: ReadonlyArray<readonly [string, string, "light" | "dark"]> = [
   ["plan", "Plan", "light"],
   ["slides", "Slides", "dark"],
   ["tasks", "Tasks", "light"],
-];
+] as const satisfies ReadonlyArray<readonly [string, string, "light" | "dark"]>;
+
+export type AppThemeName =
+  | (typeof APPS)[number][0]
+  | "agent-native"
+  | "baseline";
+
+const DISPATCH_FILLS = {
+  "dispatch-hover": "hsl(var(--foreground) / 0.06)",
+  "dispatch-selected": "hsl(var(--foreground) / 0.1)",
+};
+
+const SCOPED_EXTRAS: Readonly<
+  Record<string, Readonly<Record<string, string>>>
+> = { dispatch: DISPATCH_FILLS };
 
 /** One theme per app, named for the app; their values are their token files. */
 export const APP_THEMES: readonly ThemeDefinition[] = APPS.map(
-  ([name, label, appearance]) =>
-    shadcnTheme({ name, label, values: tokenThemeValues(name, appearance) }),
+  ([name, label, appearance]) => {
+    const values = tokenThemeValues(name, appearance);
+    const theme = shadcnTheme({ name, label, values });
+    const extras = SCOPED_EXTRAS[name];
+    if (!extras) return theme;
+    return {
+      ...theme,
+      scopedOnly: {
+        base: themeProperties(name, extras, values.base),
+        dark: themeProperties(name, extras, { ...values.base, ...values.dark }),
+      },
+    };
+  },
 );
 
 export const THEMES: readonly ThemeDefinition[] = [

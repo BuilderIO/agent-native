@@ -63,59 +63,47 @@ test("the wheel, a pinch, a middle or Space drag and the zoom keys leave the Int
   await frameIsUnmoved("zoom keys");
   // Still in Interact: the gestures did not leave it either.
   await expect(
-    page.locator('[data-design-top-bar] [data-design-mode="interact"]'),
+    page.locator('[data-design-bottom-toolbar] button[aria-label="Interact"]'),
   ).toHaveAttribute("aria-pressed", "true");
 });
 
-const ZOOM = "[data-design-top-bar] [data-design-interact-zoom]";
-
-test("the zoom control scales the preview, keeps its choice across devices and resets on exit", async ({
+// oracle-change: the zoom control is gone; the preview always fits, so this checks the fit for Responsive and for a rotated phone instead of chosen percentages
+test("the preview always fits: Responsive fills the space, a phone shows its own aspect, and Rotate turns it", async ({
   page,
 }) => {
   const { frame } = await enterInteract(page);
-  const zoom = page.locator(ZOOM);
-  const widthNow = async () => (await frame.boundingBox())!.width;
-  const choose = async (name: string) => {
-    await zoom.click();
-    await page.getByRole("option", { name, exact: true }).click();
+  await expect(page.locator("[data-design-interact-zoom]")).toHaveCount(0);
+  const box = async () => {
+    const found = await frame.boundingBox();
+    if (!found) throw new Error("the Interact frame has no box");
+    return found;
   };
+  const responsive = await box();
 
-  const fitWidth = await widthNow();
-  expect(await zoom.innerText()).toMatch(/^\d+%$/);
-
-  await choose("100%");
-  await expect(zoom).toHaveText("100%");
-  const fullWidth = await widthNow();
-  expect(fullWidth).toBeGreaterThan(fitWidth);
-
-  await choose("50%");
-  await expect(zoom).toHaveText("50%");
-  await expect.poll(widthNow).toBeCloseTo(fullWidth / 2, 0);
-
-  await choose("200%");
-  await expect(zoom).toHaveText("200%");
-  await expect.poll(widthNow).toBeCloseTo(fullWidth * 2, 0);
-
-  // The device picks the viewport and the zoom scales it: 402 CSS px at 100%.
-  await choose("100%");
   await page
-    .locator("[data-design-top-bar] [data-design-interact-device]")
+    .locator("[data-design-bottom-toolbar] [data-design-interact-device]")
     .click();
-  await page.getByRole("option", { name: /iPhone 17\b(?! P)/ }).click();
-  await expect(zoom).toHaveText("100%");
-  await expect.poll(widthNow).toBeCloseTo(402, 0);
-
-  await choose("Fit");
-  await expect(zoom).not.toHaveText("100%");
-  expect(await widthNow()).toBeLessThan(402);
-
-  // Leaving Interact forgets the choice: the next visit starts at Fit.
-  await choose("150%");
-  await page.locator('[data-design-top-bar] [data-design-mode="edit"]').click();
-  await page
-    .locator('[data-design-top-bar] [data-design-mode="interact"]')
+  const panel = page.locator("[data-design-interact-device-panel]");
+  await expect(
+    panel.locator("[data-design-interact-responsive]"),
+  ).toHaveAttribute("aria-pressed", "true");
+  await panel
+    .locator('[data-design-interact-device-kind] [aria-label="Mobile"]')
     .click();
-  await expect(frame).toBeVisible();
-  await expect(zoom).not.toHaveText("150%");
-  await expect(zoom).not.toHaveText("100%");
+  await expect
+    .poll(async () => {
+      const { width, height } = await box();
+      return Math.round((width / height) * 100);
+    })
+    .toBe(Math.round((320 / 568) * 100));
+  expect((await box()).width).toBeLessThan(responsive.width);
+
+  await panel.locator("[data-design-interact-rotate]").click();
+  await expect
+    .poll(async () => {
+      const { width, height } = await box();
+      return Math.round((width / height) * 100);
+    })
+    .toBe(Math.round((568 / 320) * 100));
+  await expect(panel.locator('input[aria-label="Width"]')).toHaveValue("568");
 });

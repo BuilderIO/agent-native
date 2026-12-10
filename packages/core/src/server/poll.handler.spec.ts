@@ -22,6 +22,7 @@ vi.mock("h3", () => ({
 }));
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => ({ execute: mockExecute }),
   isProductionServerlessFunctionRuntime:
     mockIsProductionServerlessFunctionRuntime,
@@ -285,7 +286,7 @@ describe("poll handler", () => {
     const handler = createPollHandler() as any;
 
     const initial = await handler({ query: { since: "0" } });
-    expect(initial).toEqual({ version: 4_200, events: [], serverless: true });
+    expect(initial).toEqual({ version: 4_200, events: [] });
     expect(executedSql()).toBe(
       "SELECT MAX(version) as max_version FROM sync_events",
     );

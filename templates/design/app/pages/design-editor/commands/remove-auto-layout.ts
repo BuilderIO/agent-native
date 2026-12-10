@@ -1,7 +1,7 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CodeLayerSource } from "@shared/code-layer";
 import { applyVisualEdit } from "@shared/code-layer";
 import { readLayoutModel } from "@shared/layout-model";
-import { toast } from "sonner";
 
 import { trace } from "@/components/design/design-trace";
 import { codeLayerPatchMessage } from "@/pages/design-editor/code-layer-state";
@@ -58,8 +58,10 @@ export function runRemoveAutoLayout({
         reason:
           frame.status === "measured" ? "unidentified-children" : frame.reason,
       });
-      toast.error(t("designEditor.toasts.layoutUnmeasurable"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layoutUnmeasurable"),
+        timeout: 4000,
       });
       return "failed";
     }
@@ -88,13 +90,14 @@ export function runRemoveAutoLayout({
       status: patch.result.status,
     });
     if (patch.result.status !== "applied") {
-      toast.error(
-        codeLayerPatchMessage(
+      toast.add({
+        type: "error",
+        title: codeLayerPatchMessage(
           patch.result.message,
           t("designEditor.toasts.removeAutoLayoutFailed"),
         ),
-        { duration: 4000 },
-      );
+        timeout: 4000,
+      });
       return "failed";
     }
     nextContent = patch.content;

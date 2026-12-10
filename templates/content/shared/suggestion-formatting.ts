@@ -287,6 +287,7 @@ export type SuggestionSourceAlignment = {
   // Whether the offset is the edge of text both forms hold, including an
   // empty cell, so it maps exactly rather than into the syntax between.
   atTextEdge(offset: number, from: SourceSide): boolean;
+  withinText(range: TextRange, from: SourceSide): boolean;
 };
 
 let lastAlignment: {
@@ -318,6 +319,8 @@ function sourceAlignment(source: string): SuggestionSourceAlignment | null {
       canonical,
       map: (offset) => (inside(offset, source) ? offset : null),
       atTextEdge: (offset) => inside(offset, source),
+      withinText: ({ from, to }) =>
+        inside(from, source) && inside(to, source) && from <= to,
     };
   // L7 bridge: canonical Markdown drops the editor's trailing empty paragraph,
   // which a stored page may still hold on its last line; that line has no
@@ -340,6 +343,9 @@ function sourceAlignment(source: string): SuggestionSourceAlignment | null {
         atTextEdge: (offset, from) =>
           !(from === "stored" && offset > kept.length) &&
           alignment.atTextEdge(offset, from),
+        withinText: (range, from) =>
+          !(from === "stored" && range.to > kept.length) &&
+          alignment.withinText(range, from),
       }
     );
   }
@@ -353,6 +359,9 @@ function sourceAlignment(source: string): SuggestionSourceAlignment | null {
       spans.some(
         (span) => span[from].from === offset || span[from].to === offset,
       ),
+    withinText: ({ from: start, to: end }, from) =>
+      start <= end &&
+      spans.some((span) => span[from].from <= start && end <= span[from].to),
     map(offset, from) {
       if (!inside(offset, texts[from])) return null;
       const to: SourceSide = from === "canonical" ? "stored" : "canonical";
@@ -681,6 +690,8 @@ export type SuggestionFormattingSlicePart =
 const EMPTY_BLOCK = "<empty-block/>";
 // The syntax that opens a line's block: a heading, list item, task, or quote.
 const BLOCK_MARKER = /^(?:#{1,6} |(?:> )+|[-*+] (?:\[[ xX]\] )?|\d+[.)] )/;
+const WHOLE_LINE_BLOCK =
+  /^(?:(?:-{3,}|\*{3,}|_{3,})[ \t]*|`{3,}[^\r\n`]*|~{3,}[^\r\n]*)(?=\r\n|\r|\n|$)/;
 
 // `blocks` admits block syntax and empty paragraphs. Without it a gap holds
 // only line breaks and indentation, which is what places a zero-width
@@ -736,6 +747,12 @@ function structuralGapParts(
     ) {
       parts.push({ type: "block", text: "¶" });
       offset = lineEnd;
+      continue;
+    }
+    const line = WHOLE_LINE_BLOCK.exec(source.slice(offset));
+    if (line && offset + line[0].length <= to) {
+      parts.push({ type: "block", text: line[0] });
+      offset += line[0].length;
       continue;
     }
     const marker = BLOCK_MARKER.exec(source.slice(offset, to));

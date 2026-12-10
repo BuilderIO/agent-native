@@ -52,6 +52,7 @@ describe("scanMigration", () => {
         'import { Tabs } from "@agent-native/toolkit/ui/tabs";',
         'import { toast } from "sonner";',
         'import * as Dialog from "@radix-ui/react-dialog";',
+        'import { Cross2Icon } from "@radix-ui/react-icons";',
         "export const Page = () => <Tabs />;",
       ].join("\n"),
     });
@@ -63,6 +64,7 @@ describe("scanMigration", () => {
     expect(cells.button?.native).toHaveLength(0);
     expect(cells.toast?.legacy[0]?.detail).toBe("sonner");
     expect(cells.dialog?.legacy[0]?.detail).toBe("@radix-ui/react-dialog");
+    expect(cells.icons).toBeUndefined();
   });
 
   it("counts a wrapper with its own code over a part as not yet migrated", () => {
@@ -128,6 +130,29 @@ describe("scanMigration", () => {
     expect(cells.slider?.custom[0]?.detail).toBe('<div role="slider"> ×2');
     expect(cells.button?.custom[0]?.detail).toBe("<button>");
     expect(cells.input).toBeUndefined();
+  });
+
+  it("distinguishes Base UI native button hosts from custom controls", () => {
+    const repo = fixture({
+      ...TOOLKIT,
+      "packages/toolkit/src/ui/base-ui/item.tsx": "export function Item() {}",
+      "packages/toolkit/src/ui/base-ui/color-swatch.tsx":
+        "export function ColorSwatch() {}",
+      [`${APP}/page.tsx`]: [
+        'import { ColorSwatch } from "@agent-native/toolkit/ui/base-ui/color-swatch";',
+        'import { Item as Row } from "@agent-native/toolkit/ui/base-ui/item";',
+        "export const Page = () => <>",
+        '  <Row render={<button type="button" disabled />} />',
+        '  <ColorSwatch render={<button type="button" aria-label="Color" />} />',
+        '  <Row render={<button className="custom" />} />',
+        "  <Other render={<button />} />",
+        "  <Row><button /></Row>",
+        "</>;",
+      ].join("\n"),
+    });
+    const cells = scan(repo);
+    expect(cells.item?.native).toHaveLength(1);
+    expect(cells.button?.custom[0]?.detail).toBe("<button> ×3");
   });
 
   it("rescans an edited file, from memory and from the cache on disk", () => {

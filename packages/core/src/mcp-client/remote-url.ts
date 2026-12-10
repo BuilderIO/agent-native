@@ -3,10 +3,28 @@ import {
   resolveDeployPlatform,
 } from "../server/deploy-environment.js";
 import { isHostedWorkspaceRuntime } from "../server/deployment-protection.js";
+import { resolveDesktopChildComputerMcpServer } from "./config.js";
 
 export function isLocalMcpRuntime(): boolean {
   return (
     resolveDeployEnvironment() === "local" &&
+    resolveDeployPlatform() === "local" &&
+    !isHostedWorkspaceRuntime()
+  );
+}
+
+let desktopChildComputerMcpLoopbackAllowed = false;
+
+export function allowDesktopChildComputerMcpLoopback(allowed: boolean): void {
+  desktopChildComputerMcpLoopbackAllowed = allowed;
+}
+
+export function isDesktopChildComputerMcpOrigin(origin: string): boolean {
+  if (!desktopChildComputerMcpLoopbackAllowed) return false;
+  const bridge = resolveDesktopChildComputerMcpServer({});
+  return (
+    bridge !== null &&
+    new URL(bridge.config.url).origin === origin &&
     resolveDeployPlatform() === "local" &&
     !isHostedWorkspaceRuntime()
   );

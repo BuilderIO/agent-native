@@ -1522,6 +1522,7 @@ export class NativeWorkerRuntime {
         const device = await adapter.requestDevice();
         this.device = device;
         device.addEventListener("uncapturederror", (event) => {
+          if (this.device !== device) return;
           const error = (event as Event & { error?: { message?: string } })
             .error;
           for (const [sceneId, state] of this.scenes) {
@@ -1538,6 +1539,7 @@ export class NativeWorkerRuntime {
           }
         });
         void device.lost.then((loss) => {
+          if (this.device !== device) return;
           for (const [sceneId, state] of this.scenes) {
             state.disposed = true;
             this.post({
@@ -1666,11 +1668,7 @@ export class NativeWorkerRuntime {
         this.error(message.sceneId, error);
       } finally {
         this.pendingInit.delete(message.sceneId);
-        if (!this.scenes.size && !this.pendingInit.size && this.device) {
-          this.device.destroy();
-          this.device = null;
-          this.creatingDevice = null;
-        }
+        this.releaseIdleDevice();
       }
       return;
     }
@@ -2733,11 +2731,15 @@ export class NativeWorkerRuntime {
   private disposeScene(sceneId: string, state: SceneState): void {
     state.gpu.dispose();
     this.scenes.delete(sceneId);
-    if (!this.scenes.size && this.device) {
-      this.device.destroy();
-      this.device = null;
-      this.creatingDevice = null;
-    }
+    this.releaseIdleDevice();
+  }
+
+  private releaseIdleDevice(): void {
+    if (this.scenes.size || this.pendingInit.size || !this.device) return;
+    const device = this.device;
+    this.device = null;
+    this.creatingDevice = null;
+    device.destroy();
   }
 }
 

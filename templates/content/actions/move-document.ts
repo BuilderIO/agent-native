@@ -1,4 +1,9 @@
-import { ActionContractError, defineAction } from "@agent-native/core/action";
+import {
+  ActionContractError,
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import type { Visibility } from "@agent-native/core/sharing";
 import { and, eq, sql } from "drizzle-orm";
@@ -16,7 +21,11 @@ import {
 } from "../server/lib/documents.js";
 import { assertEditableDocument } from "./_document-edit-mutation.js";
 import { assertDocumentMutationAccess } from "./_document-mutation-access.js";
-import { assertSourceAllowsPageEdit } from "./_document-source.js";
+import {
+  assertLocalFolderAllowsPageEdit,
+  assertSourceAllowsPageEdit,
+  linkedNestedLocalFile,
+} from "./_document-source.js";
 import { movePageToSpace } from "./_move-page-to-space.js";
 import {
   documentsPositionScope,
@@ -266,15 +275,21 @@ export default defineAction({
         "Destination Content space ID from list-content-spaces. When it differs from the page's space, the page and its sub-pages move there, at the top level or under parentId (a page in that space you own).",
       ),
   }),
+  needsApproval: ({ spaceId }, ctx) =>
+    spaceId !== undefined && isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async (args) => {
     const id = args.id;
-    if (!id) throw new Error("--id is required");
+    if (!id)
+      fail("--id is required", { errorCode: "action_invalid_parameters" });
     if (
       args.parentId === undefined &&
       args.position === undefined &&
       args.spaceId === undefined
     ) {
-      throw new Error("--parentId, --position, or --spaceId is required");
+      fail("--parentId, --position, or --spaceId is required", {
+        errorCode: "action_invalid_parameters",
+      });
     }
     if (args.parentId === id) {
       throw new ActionContractError("A document cannot be moved under itself", {
@@ -290,6 +305,7 @@ export default defineAction({
       (args.parentId !== undefined && args.parentId !== existing.parentId)
     ) {
       assertSourceAllowsPageEdit(existing, "move");
+      await assertLocalFolderAllowsPageEdit(existing, "move");
     }
     const ownerEmail = existing.ownerEmail as string;
     const db = getDb();
@@ -401,6 +417,24 @@ export default defineAction({
             await assertDocumentMutationAccess(id, "editor", "id")
           ).resource;
           assertEditableDocument(current);
+          if (
+            args.parentId !== undefined &&
+            args.parentId !== current.parentId
+          ) {
+            const linked = await tx
+              .select({ id: schema.documents.id })
+              .from(schema.documents)
+              .where(
+                and(eq(schema.documents.id, id), linkedNestedLocalFile(tx)),
+              )
+              .limit(1);
+            if (linked.length > 0) {
+              throw new ActionContractError(
+                "This page follows a file in a local subfolder, so it stays in that folder.",
+                { errorCode: "LOCAL_FOLDER_FILE_MOVE", statusCode: 409 },
+              );
+            }
+          }
           if (
             current.ownerEmail !== ownerEmail ||
             current.spaceId !== existing.spaceId ||

@@ -112,6 +112,8 @@ export type AutomationEventGate = (input: {
   automationId: string;
   orgId: string | undefined;
   eventOwner: string;
+  eventName: string;
+  payload: unknown;
 }) => boolean | Promise<boolean>;
 
 let _eventGate: AutomationEventGate | undefined;
@@ -1370,6 +1372,8 @@ async function dispatchQueuedAutomationEvent(
       automationId: resource.id,
       orgId: identity.orgId,
       eventOwner: identity.eventOwner,
+      eventName: queued.eventName,
+      payload: queued.payload,
     }))
   ) {
     return "completed";
