@@ -174,7 +174,16 @@ describe("safe Builder required-field materialization", () => {
         ? {
             state: "live" as const,
             entries: [
-              { id: "724dd11feeb549f0", title: "Alice Moore" },
+              {
+                id: "724dd11feeb549f0",
+                title: "DevRel",
+                rawEntry: {
+                  id: "724dd11feeb549f0",
+                  model: "blog-author",
+                  name: "Alice Moore",
+                  data: { title: "DevRel" },
+                },
+              },
               { id: "e5984d6174094e29", title: "Steve Sewell" },
               { id: "unused-author-id", title: "Not On Any Article" },
             ],
