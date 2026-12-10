@@ -3,11 +3,9 @@
 // oracle-change: the toolbar follows the Figma shell: Shapes lists Rectangle, Ellipse, Line, Arrow; the switch reads Interact | Design; Comment is named Comment
 // @vitest-environment happy-dom
 
-import { CircleIcon, FrameIcon } from "@radix-ui/react-icons";
-import type { ComponentProps, ReactElement, ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const uploadStatus = vi.hoisted(() => ({ value: undefined as unknown }));
@@ -410,7 +408,6 @@ describe("DesignBottomToolbar", () => {
     container.querySelector<HTMLButtonElement>(`[data-option="${key}"]`);
   const mainButton = (group: string) =>
     container.querySelector<HTMLButtonElement>(`[data-main="${group}"]`);
-  /** The icon a group's main button draws: a Tabler icon's name, or the stand-in's. */
   const pressed = (group: string) =>
     mainButton(group)?.getAttribute("aria-pressed");
 
