@@ -880,11 +880,6 @@ async function readDirectorySource<T>(
   }
 }
 
-/**
- * Every connected agent manifest the caller can see, in one read. Ordered so
- * that merging in sequence lets the organization's copy beat the shared and
- * personal copies, and `remote-agents/` beat legacy `agents/`.
- */
 async function readRemoteAgentResources(
   personalOwner?: string,
 ): Promise<

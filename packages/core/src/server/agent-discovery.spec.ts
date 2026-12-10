@@ -78,7 +78,6 @@ vi.mock("../settings/index.js", () => ({
   putSetting: vi.fn(),
 }));
 
-/** Serves manifests the way the store does: only the asked-for owners and prefixes. */
 function storeManifests(
   rows: Array<{ id?: string; owner?: string; path: string; content: string }>,
 ): void {
@@ -445,6 +444,7 @@ describe("agent discovery", () => {
     );
   });
 
+  // oracle-change: discovery reads manifests in one batched query, so per-item resourceList/resourceGet call assertions no longer apply
   it("skips and reports malformed remote manifests during strict discovery", async () => {
     storeManifests([
       { path: "remote-agents/custom.json", content: "{not-json" },
@@ -1074,7 +1074,6 @@ describe("agent discovery", () => {
   });
 
   it("keeps shared and organization agents ahead of personal agents", async () => {
-    // Listed in the reverse of precedence order, as a database may return them.
     storeManifests(
       [
         ["__organization__:org-123", "https://org.example.com"],

@@ -104,7 +104,6 @@ describe("agent discovery resource reads", () => {
       { visibility: "agent_scratch" },
     );
     await resourcePut(orgOwner, "remote-agents/notes.md", "not a manifest");
-    // Same id in two owners: the active organization's copy wins.
     await resourcePut(
       SHARED_OWNER,
       "remote-agents/dup.json",
@@ -116,8 +115,6 @@ describe("agent discovery resource reads", () => {
       manifest("dup", "https://org-dup.example.test"),
     );
 
-    // Warm the store's one-time schema and seed work so the count below is
-    // what each later turn pays.
     await runWithRequestContext({ userEmail: email, orgId: "org-a" }, () =>
       discoverAgentsWithDirectoryStatus(undefined, {
         includePersonalAgents: true,
