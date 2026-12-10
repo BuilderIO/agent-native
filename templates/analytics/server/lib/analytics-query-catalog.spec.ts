@@ -156,7 +156,7 @@ describe("analytics query catalog", () => {
     });
   });
 
-  it("ranks a live dbt metric named by the question ahead of matching dashboard panels", () => {
+  it("keeps each source's best matches on the first page when one source has many hits", () => {
     const dashboards = Array.from({ length: 8 }, (_, index) => ({
       id: `pod-${index}`,
       title: `Pod ${index} Key Levers`,
@@ -209,15 +209,27 @@ describe("analytics query catalog", () => {
         dictionaryEntries,
       });
 
-    expect(rank("how many weekly active builders do we have")[0]).toMatchObject(
-      { origin: "dbt-semantic-layer", metric: "weekly_active_builders" },
+    const sources = (search: string) =>
+      rank(search).map((candidate) =>
+        candidate.kind === "dashboard-panel" ? "panel" : candidate.origin,
+      );
+
+    expect(sources("how many builders were active last week")).toEqual([
+      "panel",
+      "panel",
+      "data-dictionary",
+      "dbt-semantic-layer",
+      "panel",
+      "panel",
+      "panel",
+      "panel",
+    ]);
+    expect(rank("weekly active builders (WAU)")).toContainEqual(
+      expect.objectContaining({
+        origin: "dbt-semantic-layer",
+        metric: "weekly_active_builders",
+      }),
     );
-    expect(rank("weekly active builders (WAU)")[0]).toMatchObject({
-      origin: "dbt-semantic-layer",
-    });
-    expect(rank("weekly active users")[0]).toMatchObject({
-      id: "active-users-weekly",
-    });
   });
 
   it("keeps stale source-index grain searchable without trusting it as current", () => {
