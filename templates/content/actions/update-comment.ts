@@ -238,7 +238,7 @@ export default defineAction({
       if (webhookEvents) scheduleContentWebhookDelivery();
     } else {
       await db.transaction(async (tx) => {
-        await tx
+        const edited = await tx
           .update(schema.documentComments)
           .set(contentUpdates)
           .where(
@@ -246,8 +246,13 @@ export default defineAction({
               eq(schema.documentComments.id, args.id),
               eq(schema.documentComments.documentId, comment.documentId),
             ),
-          );
-        await mirrorDocumentComments(tx, comment.documentId, [args.id]);
+          )
+          .returning({ id: schema.documentComments.id });
+        await mirrorDocumentComments(
+          tx,
+          comment.documentId,
+          edited.map(({ id }) => id),
+        );
       });
     }
 

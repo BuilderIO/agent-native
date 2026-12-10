@@ -864,6 +864,12 @@ export async function unlinkDocumentFromNotion(
         ),
       )
       .returning({ id: schema.documentComments.id });
+    await deleteMirroredDocumentComments(
+      documentId,
+      deleted.map(({ id }) => id),
+    );
+  });
+  await db.transaction(async (tx) => {
     const unlinked = await tx
       .update(schema.documentComments)
       .set({ notionCommentId: null })
@@ -874,10 +880,6 @@ export async function unlinkDocumentFromNotion(
         ),
       )
       .returning({ id: schema.documentComments.id });
-    await deleteMirroredDocumentComments(
-      documentId,
-      deleted.map(({ id }) => id),
-    );
     await mirrorDocumentComments(
       tx,
       documentId,

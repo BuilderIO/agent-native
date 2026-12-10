@@ -238,23 +238,25 @@ export default defineAction({
       }
       const ids = targets.map(({ id }) => id);
       if (!ids.length) return ids;
-      await tx
+      const deleted = await tx
         .delete(schema.documentComments)
         .where(
           and(
             eq(schema.documentComments.documentId, documentId),
             inArray(schema.documentComments.id, ids),
           ),
-        );
+        )
+        .returning({ id: schema.documentComments.id });
+      const goneIds = deleted.map(({ id }) => id);
       await tx
         .delete(schema.documentCommentReactions)
         .where(
           and(
             eq(schema.documentCommentReactions.documentId, documentId),
-            inArray(schema.documentCommentReactions.commentId, ids),
+            inArray(schema.documentCommentReactions.commentId, goneIds),
           ),
         );
-      await deleteMirroredDocumentComments(documentId, ids, userEmail);
+      await deleteMirroredDocumentComments(documentId, goneIds, userEmail);
       if (requestIds.length) {
         await tx
           .delete(schema.commentAiAttempts)
