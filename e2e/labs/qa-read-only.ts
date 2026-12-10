@@ -68,6 +68,13 @@ export function allowsReadOnlyQaRequest(
   return authPaths.has(path);
 }
 
+export function shouldPrepareCalendarQaFixture(
+  app: string,
+  readOnlyMode: boolean,
+): boolean {
+  return app === "calendar-2" && !readOnlyMode;
+}
+
 export function assertReadOnlyQaTarget(target: ReadOnlyTarget): void {
   if (target.cleanup?.length) {
     throw new Error("Read-only QA requires no cleanup actions");
