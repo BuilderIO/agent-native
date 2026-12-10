@@ -144,7 +144,10 @@ import {
   writeDesignLibraryPrefs,
   type DesignLibraryPrefs,
 } from "@/lib/design-library-prefs";
-import { warmDesignOpen } from "@/lib/design-open-prefetch";
+import {
+  holdWarmUntilCreated,
+  warmDesignOpen,
+} from "@/lib/design-open-prefetch";
 import {
   clearPendingGeneration,
   writePendingGeneration,
@@ -926,6 +929,7 @@ export default function Index() {
           });
           throw error;
         });
+      holdWarmUntilCreated(id, ready);
       void ready.catch(() => {});
       return { id, title: finalTitle, ready };
     },

@@ -6,6 +6,7 @@ import {
   commentQuoteFollower,
   type CommentQuoteAnchor,
 } from "../../shared/comment-reanchor.js";
+import { moveMirroredDocumentCommentQuotes } from "./document-comment-mirror.js";
 
 // Open tabs keep a comment's highlight on its text as edits land, but a tab
 // that opens the page later resolves the stored anchor afresh. Where the
@@ -103,5 +104,11 @@ export async function followCommentAnchors(
       input.documentId,
     ],
   });
-  return updated.rows.map((row) => String(row.id)).sort();
+  const moved = updated.rows.map((row) => String(row.id)).sort();
+  await moveMirroredDocumentCommentQuotes(
+    tx,
+    input.documentId,
+    moves.filter(({ id }) => moved.includes(id)),
+  );
+  return moved;
 }
