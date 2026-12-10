@@ -58,6 +58,7 @@ import {
   RECORDER_DISCARD_EVENT,
   recorderStopTargetsRecording,
 } from "./recorder-events";
+import { recordingClockState } from "./recording-clock";
 import {
   buildCreateRecordingRequestHeaders,
   buildCreateRecordingRequestBody,
@@ -3558,18 +3559,17 @@ async function tryStartRewindFullscreenRecording(
   const emitState = (
     paused = pauseQueue?.getDesiredPaused() ?? pausedAt !== null,
   ) => {
-    const now = Date.now();
-    const pauseStart = pausedAt ?? (paused ? pauseRequestedAt : null);
-    emit("clips:recorder-state", {
-      paused,
-      elapsedMs: Math.max(
-        0,
-        now -
-          startedAt -
-          accumulatedPauseMs -
-          (paused && pauseStart !== null ? now - pauseStart : 0),
-      ),
-    }).catch(() => {});
+    emit(
+      "clips:recorder-state",
+      recordingClockState({
+        paused,
+        now: Date.now(),
+        startedAt,
+        accumulatedPauseMs,
+        pausedAt,
+        pauseRequestedAt,
+      }),
+    ).catch(() => {});
   };
   const cleanupUi = () => {
     pauseQueue?.dispose();
@@ -3783,7 +3783,9 @@ async function tryStartRewindFullscreenRecording(
     apply: (paused) =>
       invoke(paused ? "rewind_clip_pause" : "rewind_clip_resume"),
     onRequested(paused) {
-      if (paused && pausedAt === null) pauseRequestedAt = Date.now();
+      if (paused && pausedAt === null && pauseRequestedAt === null) {
+        pauseRequestedAt = Date.now();
+      }
       emitState(paused);
     },
     onApplied(paused) {
@@ -4311,21 +4313,17 @@ async function startNativeFullscreenRecording(
   function emitState(
     paused = pauseQueue?.getDesiredPaused() ?? pausedAt !== null,
   ) {
-    const now = Date.now();
-    const displayedPauseStartedAt =
-      pausedAt ?? (paused ? pauseRequestedAt : null);
-    const pausedNowMs =
-      paused && displayedPauseStartedAt !== null
-        ? now - displayedPauseStartedAt
-        : 0;
-    const elapsedMs = Math.max(
-      0,
-      now - startedAt - accumulatedPauseMs - pausedNowMs,
-    );
-    emit("clips:recorder-state", {
-      paused,
-      elapsedMs,
-    }).catch(() => {});
+    emit(
+      "clips:recorder-state",
+      recordingClockState({
+        paused,
+        now: Date.now(),
+        startedAt,
+        accumulatedPauseMs,
+        pausedAt,
+        pauseRequestedAt,
+      }),
+    ).catch(() => {});
   }
 
   const endSession = async () => {
