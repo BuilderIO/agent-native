@@ -159,7 +159,7 @@ it("returns the keyboard to a styled text range when an inspector select closes"
   const trigger = document.createElement("button");
   panel.appendChild(trigger);
   const popper = document.createElement("div");
-  popper.setAttribute("data-radix-popper-content-wrapper", "");
+  popper.setAttribute("role", "listbox");
   const option = document.createElement("div");
   option.setAttribute("role", "option");
   option.tabIndex = -1;
@@ -241,7 +241,7 @@ it("keeps focus in an open picker when the pointer moves over the canvas", async
     surface = surface.parentElement;
   expect(surface).not.toBeNull();
   const popper = document.createElement("div");
-  popper.setAttribute("data-radix-popper-content-wrapper", "");
+  popper.setAttribute("data-slot", "popover-content");
   const field = document.createElement("div");
   field.tabIndex = 0;
   popper.appendChild(field);

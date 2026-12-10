@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+
 import type { H3Event } from "h3";
 import { describe, expect, it } from "vitest";
 
@@ -74,6 +76,46 @@ describe("desktop OAuth handoff", () => {
     ]) {
       expect(
         desktopOAuthHandoffResponse(callbackEvent(search)),
+      ).toBeUndefined();
+    }
+  });
+
+  it("returns browser-bound account sign-in to the signed desktop app", async () => {
+    const binding = "b".repeat(43);
+    const accountOptions = {
+      provider: undefined,
+      desktop: true,
+      desktopVerifierHash: "v".repeat(43),
+      desktopBrowserBindingHash: createHash("sha256")
+        .update(binding)
+        .digest("base64url"),
+      handoffScheme: "agentnative-app",
+    };
+    const search = query(state(accountOptions));
+    const detached = desktopOAuthHandoffResponse(callbackEvent(search));
+    expect(detached?.status).toBe(200);
+    expect(await detached?.text()).toContain(
+      "agentnative-app://app/oauth-callback?",
+    );
+    expect(
+      desktopOAuthHandoffResponse(
+        callbackEvent(search, {
+          cookie: `an_desktop_oauth_binding=${binding}`,
+        }),
+      ),
+    ).toBeUndefined();
+
+    for (const changes of [
+      { provider: "jira" },
+      { desktop: false },
+      { mobile: true },
+      { desktopVerifierHash: undefined },
+      { desktopBrowserBindingHash: undefined },
+    ]) {
+      expect(
+        desktopOAuthHandoffResponse(
+          callbackEvent(query(state({ ...accountOptions, ...changes }))),
+        ),
       ).toBeUndefined();
     }
   });

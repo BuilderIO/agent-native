@@ -50,7 +50,7 @@ describe("route warmup runtime helpers", () => {
     );
   });
 
-  it("matches React Router's per-loader data URLs, including index routes", () => {
+  it("prefetches only server loaders, skipping clientLoader routes like React Router", () => {
     window.__reactRouterManifest = {
       routes: {
         root: {
@@ -85,20 +85,14 @@ describe("route warmup runtime helpers", () => {
         const url = new URL(href);
         return `${url.pathname}?${url.searchParams.toString()}`;
       }),
-    ).toEqual([
-      "/docs/_.data?tab=cloud&_routes=root",
-      "/docs/_.data?tab=cloud&_routes=routes%2Fdocs._index",
-    ]);
+    ).toEqual(["/docs/_.data?tab=cloud&_routes=root"]);
 
     expect(
       dataRouteUrlsForHref("/docs/getting-started?tab=cloud").map((href) => {
         const url = new URL(href);
         return `${url.pathname}?${url.searchParams.toString()}`;
       }),
-    ).toEqual([
-      "/docs/getting-started.data?tab=cloud&_routes=root",
-      "/docs/getting-started.data?tab=cloud&_routes=routes%2Fdocs.%24slug",
-    ]);
+    ).toEqual(["/docs/getting-started.data?tab=cloud&_routes=root"]);
 
     expect(
       new URL(dataRouteUrlsForHref("/docs/?index")[0]!).searchParams.has(
@@ -110,6 +104,23 @@ describe("route warmup runtime helpers", () => {
     expect(new URL(dataRouteUrlsForHref("/dispatch/docs/")[0]!).pathname).toBe(
       "/dispatch/docs/_.data",
     );
+  });
+
+  it("prefetches no data when every loader on the path is a clientLoader", () => {
+    window.__reactRouterManifest = {
+      routes: {
+        root: { id: "root", path: "" },
+        "routes/design.$id": {
+          id: "routes/design.$id",
+          parentId: "root",
+          path: "design/:id",
+          hasLoader: true,
+          hasClientLoader: true,
+        },
+      },
+    };
+
+    expect(dataRouteUrlsForHref("/design/abc")).toEqual([]);
   });
 
   it("never warms paths the server answers, even under a catch-all route", () => {

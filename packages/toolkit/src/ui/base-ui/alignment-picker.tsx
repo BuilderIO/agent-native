@@ -44,6 +44,8 @@ export interface AlignmentPickerProps
     >,
     AlignmentPickerOwnProps {
   value?: AlignmentValue;
+  /** The selection differs across what the picker stands for: no cell is selected. `value` still shapes the grid. */
+  mixed?: boolean;
   defaultValue?: AlignmentValue;
   onValueChange?: (value: AlignmentValue) => void;
   disabled?: boolean;
@@ -177,6 +179,7 @@ const AlignmentPicker = React.forwardRef<HTMLDivElement, AlignmentPickerProps>(
       {
         className,
         value: valueProp,
+        mixed = false,
         defaultValue = DEFAULT_VALUE,
         onValueChange,
         disabled = false,
@@ -195,7 +198,9 @@ const AlignmentPicker = React.forwardRef<HTMLDivElement, AlignmentPickerProps>(
       onValueChange,
     );
     const cells = cellsFor(value, direction);
-    const checked = cells.find((cell) => isChecked(cell, value, direction));
+    const checked = mixed
+      ? undefined
+      : cells.find((cell) => isChecked(cell, value, direction));
     const tabStop = checked ?? cells.at(0);
     const buttons = React.useRef(new Map<string, HTMLButtonElement>());
     const detachedFocus = React.useRef<HTMLButtonElement | null>(null);
@@ -271,6 +276,7 @@ const AlignmentPicker = React.forwardRef<HTMLDivElement, AlignmentPickerProps>(
         dir={readingDirection}
         role="radiogroup"
         aria-disabled={disabled || undefined}
+        data-mixed={mixed ? "" : undefined}
         {...rest}
         {...attributes}
         data-justify={value.justify}

@@ -1,4 +1,4 @@
-import { IconDots } from "@tabler/icons-react";
+import { DotsHorizontalIcon } from "@radix-ui/react-icons";
 import * as React from "react";
 import { createPortal } from "react-dom";
 
@@ -721,7 +721,7 @@ export function DockWorkspace({
                   />
                 }
               >
-                <IconDots />
+                <DotsHorizontalIcon />
               </MenuTrigger>
               <MenuPopup finalFocus={() => !menuMovedTab.current}>
                 {index > 0 && (

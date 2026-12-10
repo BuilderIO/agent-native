@@ -12,18 +12,23 @@ import {
   TableCell,
 } from "@agent-native/toolkit/ui/base-ui/table";
 
-<Table aria-label="Recent runs">
-  <TableHeader>
-    <TableRow>
-      <TableColumnHeaderCell>Run</TableColumnHeaderCell>
-    </TableRow>
-  </TableHeader>
-  <TableBody>
-    <TableRow>
-      <TableCell>Weekly summary</TableCell>
-    </TableRow>
-  </TableBody>
-</Table>;
+export function Example() {
+  return (
+    <Table aria-label="Recent runs">
+      <TableHeader>
+        <TableRow>
+          <TableColumnHeaderCell>Run</TableColumnHeaderCell>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>Weekly summary</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  );
+}
 ```
 
 [Radix Themes · Table](https://www.radix-ui.com/themes/docs/components/table)
+Add `dividers="none"` to drop the hairlines between rows: spacing separates them, and a hovered or selected row is a tint with rounded corners. FileTable uses it.

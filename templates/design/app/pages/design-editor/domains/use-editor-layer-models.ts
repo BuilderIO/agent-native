@@ -2,6 +2,7 @@ import {
   buildDynamicAgentSuggestions,
   type AgentDynamicSuggestionContext,
 } from "@agent-native/core/client/agent-chat";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   buildCodeLayerProjection,
   cachedCodeLayerNodeById,
@@ -11,13 +12,13 @@ import {
   type CodeLayerTreeNode,
 } from "@shared/code-layer";
 import { useState, useCallback, useRef, useMemo } from "react";
-import { toast } from "sonner";
 
 import {
   type LayersPanelFile,
   type LayersPanelNode,
 } from "@/components/design/LayersPanel";
 import { getCanonicalScreenStack } from "@/components/design/multi-screen/frame-geometry";
+import { pickForToday } from "@/lib/daily-pick";
 import { prettyScreenName } from "@/lib/screen-names";
 
 import {
@@ -71,6 +72,12 @@ type CodeLayerFileModel = {
   tree: CodeLayerTreeNode[];
   nodeById: ReadonlyMap<string, CodeLayerNode>;
 };
+
+const RETURNING_DESIGN_CHAT_GREETINGS = [
+  "chat.returningGreetingPickUp",
+  "chat.returningGreetingChange",
+  "chat.returningGreetingIdea",
+] as const;
 
 export function useEditorLayerModels({
   editorCore,
@@ -489,7 +496,10 @@ export function useEditorLayerModels({
     interactionState,
   ) => {
     const failClosed = () => {
-      toast.error(t("designEditor.patchProof.selectorMissing"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.patchProof.selectorMissing"),
+      });
     };
     if (capturedTargets.length === 0) {
       failClosed();
@@ -731,6 +741,9 @@ export function useEditorLayerModels({
     [boardElements, overviewScreens.length],
   );
   const [chatMessageCount, setChatMessageCount] = useState(0);
+  const [returningChatGreetingKey] = useState(() =>
+    pickForToday(RETURNING_DESIGN_CHAT_GREETINGS),
+  );
 
   const designAgentSuggestions = useMemo(
     () => [
@@ -1029,6 +1042,7 @@ export function useEditorLayerModels({
     overviewLayerPanelFiles,
     boardElements,
     designIsEmpty,
+    returningChatGreetingKey,
     chatMessageCount,
     setChatMessageCount,
     designAgentSuggestions,

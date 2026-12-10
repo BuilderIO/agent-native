@@ -9,6 +9,13 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 
+import { IconButton } from "../ui/base-ui/button.js";
+import {
+  Callout,
+  CalloutActions,
+  CalloutIcon,
+  CalloutText,
+} from "../ui/base-ui/callout.js";
 import { cn } from "../utils.js";
 
 /** `warning` is a recoverable failure; `danger` is reserved for unrecoverable outcomes. */
@@ -120,59 +127,51 @@ export function ComposerNotice({
   const scope = useContext(ComposerNoticeScopeContext);
   const Icon = tone === "danger" ? IconAlertCircle : IconAlertTriangle;
   const notice = (
-    <div
+    <Callout
       {...rootProps}
+      color={tone}
       data-agent-composer-notice=""
       data-tone={tone}
       data-notice={noticeId}
       role={role ?? (tone === "danger" ? "alert" : "status")}
-      className={cn(
-        "agent-composer-notice flex min-w-0 items-start gap-2 rounded-[var(--agent-kit-radius-sm,0.5rem)] border px-3 py-1.5 text-xs leading-5 text-foreground",
-        tone === "danger"
-          ? "border-destructive/30 bg-destructive/5"
-          : "border-[hsl(var(--agent-kit-warning)/0.4)] bg-[hsl(var(--agent-kit-warning)/0.1)]",
-        className,
-      )}
+      className={cn("agent-composer-notice min-w-0", className)}
     >
-      <Icon
-        aria-hidden="true"
-        className={cn(
-          "mt-1 size-4 shrink-0",
-          tone === "danger"
-            ? "text-[color:var(--agent-kit-danger-text)]"
-            : "text-[hsl(var(--agent-kit-warning))]",
-        )}
-      />
+      <CalloutIcon>
+        <Icon />
+      </CalloutIcon>
       {/* Actions sit on the message's line and wrap below it when narrow. */}
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
-        <p className="m-0 min-w-0 flex-[1_1_12rem] break-words py-0.5">
+        <CalloutText className="min-w-0 flex-[1_1_12rem] break-words">
           {title ? (
-            <span className="me-1.5 font-medium text-foreground">{title}</span>
+            <span className="me-1.5 font-medium text-fg">{title}</span>
           ) : null}
           {title && children ? (
-            <span className="text-muted-foreground">{children}</span>
+            <span className="text-fg-muted">{children}</span>
           ) : (
             children
           )}
-        </p>
+        </CalloutText>
         {actions ? (
-          <div className="flex shrink-0 flex-wrap items-center gap-2">
+          <CalloutActions className="shrink-0 flex-wrap">
             {actions}
-          </div>
+          </CalloutActions>
         ) : null}
       </div>
       {onDismiss ? (
-        <button
+        <IconButton
           type="button"
+          variant="ghost"
+          color={tone}
+          size="sm"
           aria-label={dismissLabel}
           title={dismissLabel}
           onClick={onDismiss}
-          className="-me-1.5 flex size-6 shrink-0 items-center justify-center rounded-[var(--agent-kit-radius-xs,0.25rem)] text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="shrink-0"
         >
           <IconX aria-hidden="true" className="size-4" />
-        </button>
+        </IconButton>
       ) : null}
-    </div>
+    </Callout>
   );
   if (inline || !scope?.target) return notice;
   return createPortal(notice, scope.target);

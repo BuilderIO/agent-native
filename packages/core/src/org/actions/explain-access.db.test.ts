@@ -88,7 +88,7 @@ function explain(
 }
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   exec = {
     execute: async (statement) => {
       const result = await pglite.query(

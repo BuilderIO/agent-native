@@ -6,6 +6,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import { useOrgRole } from "@agent-native/core/client/org";
 import { parseAgentProfileMetadata } from "@agent-native/core/shared";
 import { APP_ACTION_MENU_CONTENT_CLASS } from "@agent-native/toolkit/app/chat/chat-first/app-open-actions";
+import { AppStageBadge } from "@agent-native/toolkit/app/shared";
 import { ShareButton } from "@agent-native/toolkit/app/sharing";
 import {
   IconChevronDown,
@@ -250,9 +251,12 @@ export function WorkspaceAppCard({
       >
         <AppIcon id={app.id} name={app.name} icon={app.icon} size="sm" />
         <div className="min-w-0 flex-1">
-          <h3 className="truncate text-sm font-semibold text-foreground">
-            {app.name}
-          </h3>
+          <div className="flex min-w-0 items-center gap-1.5">
+            <h3 className="truncate text-sm font-semibold text-foreground">
+              {app.name}
+            </h3>
+            <AppStageBadge appId={app.id} />
+          </div>
           {app.description || isPending ? (
             <p className="mt-0.5 truncate text-xs text-muted-foreground">
               {app.description || pendingLabel}

@@ -492,7 +492,7 @@ describe("resource skill reference selection and bounded refill", () => {
   it("refills past 81 excluded candidates to 40 eligible distinct skills", async () => {
     const exclusions = [
       "scope: dev",
-      "user-invocable: false",
+      "disable-model-invocation: true",
       "requires-lab: disabled.lab",
     ];
     const excluded = Array.from({ length: 81 }, (_, index) =>
@@ -512,7 +512,7 @@ describe("resource skill reference selection and bounded refill", () => {
   it("preserves scope priority and accepted-name deduplication across batches", async () => {
     const personal = candidate(0);
     const excluded = Array.from({ length: 39 }, (_, index) =>
-      candidate(index + 1, "user-invocable: false"),
+      candidate(index + 1, "requires-lab: disabled.lab"),
     );
     const duplicate = {
       ...candidate(40, "", "__shared__"),
@@ -523,10 +523,7 @@ describe("resource skill reference selection and bounded refill", () => {
     };
     const replacement = {
       ...candidate(41, "", "__shared__"),
-      content: excluded[0].content.replace(
-        "user-invocable: false",
-        "user-invocable: true",
-      ),
+      content: excluded[0].content.replace("requires-lab: disabled.lab", ""),
     };
     const workspace = candidate(42, "", "__workspace__");
     catalog([workspace, duplicate, replacement, ...excluded, personal]);
@@ -539,6 +536,35 @@ describe("resource skill reference selection and bounded refill", () => {
     expect(prompt).not.toContain("Lower priority duplicate.");
     expect(prompt).not.toContain("more skills omitted");
     expect(mocks.resourceGet).toHaveBeenCalledTimes(43);
+  });
+
+  it("lists a user-invocable: false skill, which only leaves the / menu", async () => {
+    const hidden = candidate(0, "user-invocable: false");
+    catalog([hidden]);
+    const prompt = await loadResourcesForPrompt("user@example.test", true);
+    expect(skillNames(prompt)).toEqual([hidden.id]);
+  });
+
+  it("leaves a disable-model-invocation skill out and keeps its name from a shared copy", async () => {
+    const manual = candidate(0, "disable-model-invocation: yes");
+    const shared = {
+      ...candidate(1, "", "__shared__"),
+      content: manual.content
+        .replace("disable-model-invocation: yes", "")
+        .replace("Short workflow.", "Shared copy."),
+    };
+    const other = candidate(2);
+    catalog([shared, manual, other]);
+    const prompt = await loadResourcesForPrompt("user@example.test", true);
+    expect(skillNames(prompt)).toEqual([other.id]);
+    expect(prompt).not.toContain("Shared copy.");
+  });
+
+  it("appends when_to_use to a listed skill's description", async () => {
+    const skill = candidate(0, "when_to_use: When a release goes out.");
+    catalog([skill]);
+    const prompt = await loadResourcesForPrompt("user@example.test", true);
+    expect(prompt).toContain("Short workflow. When a release goes out.");
   });
 
   it("does not start another hydration batch after filling 40 entries", async () => {
@@ -652,7 +678,7 @@ describe("resource skill reference selection and bounded refill", () => {
           index === 0 || index === 41
             ? "scope: dev"
             : index === 42
-              ? "user-invocable: false"
+              ? "disable-model-invocation: true"
               : index === 43
                 ? "requires-lab: tail.lab"
                 : "",

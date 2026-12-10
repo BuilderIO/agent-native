@@ -1,8 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 import * as Y from "yjs";
 
-import { READ_RETRIES } from "../helpers";
-
 /** One top-level block of a page's live copy, as the server holds it. */
 export interface CollabBlock {
   /** The block's Yjs item id; a block rebuilt from text gets a new one. */
@@ -40,7 +38,6 @@ export async function collabBlocks(
 ): Promise<CollabBlock[]> {
   const response = await page.request.get(
     `/_agent-native/collab/${documentId}/state`,
-    { maxRetries: READ_RETRIES },
   );
   const text = await response.text();
   expect(response.ok(), `collab state (${response.status()}): ${text}`).toBe(

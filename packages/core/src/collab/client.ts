@@ -1746,6 +1746,10 @@ class CollabDocConnection {
           return;
         }
         if (!res.ok) {
+          if (isCurrent) {
+            this.fetchInitialState();
+            return;
+          }
           this.markInitializationFailed("server");
           return;
         }
@@ -1763,6 +1767,10 @@ class CollabDocConnection {
           return;
         }
         if (typeof data?.state !== "string" || data.state.length === 0) {
+          if (isCurrent) {
+            this.fetchInitialState();
+            return;
+          }
           this.markInitializationFailed("invalid-payload");
           return;
         }
@@ -1796,6 +1804,10 @@ class CollabDocConnection {
       },
       () => {
         if (this.disposed) return;
+        if (isCurrent) {
+          this.fetchInitialState();
+          return;
+        }
         this.markInitializationFailed("network");
       },
     );

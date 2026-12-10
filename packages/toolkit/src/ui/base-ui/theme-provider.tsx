@@ -94,6 +94,7 @@ export function ThemeProvider({
   );
   const attributes = {
     className: appearance === "system" ? systemAppearance : appearance,
+    "data-design-system": "",
     "data-app-theme": appTheme,
     "data-density": density,
     "data-radius": radius,

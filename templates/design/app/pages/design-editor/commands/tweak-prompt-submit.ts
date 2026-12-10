@@ -1,8 +1,8 @@
 import type { PromptComposerSubmitOptions } from "@agent-native/toolkit/app/chat/composer/index";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { TweakDefinition } from "@shared/api";
 import { DESIGN_MUTATION_REQUIRED_DIRECTIVE } from "@shared/mutation-turn";
 import type { TweakSelections } from "@shared/resolve-tweaks";
-import { toast } from "sonner";
 
 import type { UploadedFile } from "@/components/editor/PromptDialog";
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
@@ -43,7 +43,7 @@ export function runTweakPromptSubmit(
   options: PromptComposerSubmitOptions,
 ) {
   if (!canEditDesign) {
-    toast.error(TWEAK_CONTROLS_EDIT_ACCESS_MESSAGE);
+    toast.add({ type: "error", title: TWEAK_CONTROLS_EDIT_ACCESS_MESSAGE });
     return;
   }
   if (!design) return;
@@ -55,7 +55,7 @@ export function runTweakPromptSubmit(
     images = imageAttachmentsFromUploadedFiles(files);
   } catch (error) {
     if (!(error instanceof MissingVisualImagePayloadError)) throw error;
-    toast.error(imageAttachmentUnavailableMessage);
+    toast.add({ type: "error", title: imageAttachmentUnavailableMessage });
     return;
   }
   const currentSelections =

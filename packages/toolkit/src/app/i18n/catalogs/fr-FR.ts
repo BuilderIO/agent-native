@@ -286,6 +286,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Utilisez Builder.io (gratuitement) ou configurez votre propre stockage d’objets compatible S3.",
   "onboarding.fileStorage.reconnectBuilder": "Utiliser Builder.io",
   "onboarding.fileStorage.custom": "Utiliser des clés personnalisées",
+  "onboarding.fileStorage.setUp": "Configurer le stockage",
   "onboarding.fileStorage.customDescription":
     "Configurez un bucket compatible S3 avec une URL publique stable.",
   "onboarding.capability.voiceInput.label": "Entrée vocale",
@@ -330,6 +331,13 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "Agent",
   "common.you": "Vous",
   "agentPanel.mode": "Mode",
+  "agentPanel.hostChatFailed": "Impossible d'envoyer au chat. Réessayez.",
+  "agentPanel.hostChatDraft":
+    "Ce chat ne peut pas contenir de brouillon. Saisissez votre demande dans le chat.",
+  "agentPanel.hostChatAttachments":
+    "Ce chat ne peut pas recevoir ces pièces jointes.",
+  "agentPanel.hostChatTextOnly":
+    "Seul le texte a été envoyé. Ce chat ne peut pas recevoir de pièces jointes.",
   "agentPanel.uiMode": "Interface utilisateur",
   "agentPanel.keyScope": "Portée de la clé",
   "agentPanel.personalKeyScope": "Personnelle",
@@ -1002,6 +1010,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "Duplication...",
   "recovery.newChatHint":
     "Si la nouvelle tentative produit la même erreur, démarrez une nouvelle session de chat et reprenez à partir des modifications déjà effectuées.",
+  "recovery.peerEndpointBlocked": "Connexion à l’autre agent bloquée",
+  "recovery.peerEndpointBlockedHint":
+    "La politique réseau a bloqué l’adresse configurée de l’autre agent. Un administrateur de l’espace de travail peut vérifier la connexion.",
+  "recovery.timeoutHistory": "Historique des délais dépassés",
   "recovery.backgroundTimeout":
     "L’exécution précédente de l’agent en arrière-plan a atteint sa limite de temps avant de se terminer. Le travail partiel a été conservé ; continuez ou réessayez à partir d’ici.",
   "recovery.noProgress":
@@ -3884,6 +3896,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "Afficher {{count}} lignes précédentes",
   "toolCells.showMoreLines": "Afficher {{count}} lignes de plus",
   "toolCells.partial": "Partiel",
+  "toolCells.callPeer": "Appeler {{agent}}",
+  "toolCells.notRun": "Non exécuté",
   "toolCells.timedOut": "Délai dépassé",
   "toolCells.exitCode": "Code de sortie {{code}}",
   "toolCells.copyOutput": "Copier la sortie",

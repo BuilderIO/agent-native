@@ -2324,6 +2324,7 @@ export function ResourcesPanel({
                           ? "Hide agent scratch files"
                           : "Show agent scratch files"
                       }
+                      aria-pressed={showAgentScratch}
                       className={cn(
                         "flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/50",
                         showAgentScratch && "bg-accent/50 text-foreground",

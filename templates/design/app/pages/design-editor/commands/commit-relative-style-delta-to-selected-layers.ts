@@ -30,6 +30,7 @@ import {
   applyRelativeDeltaToStyleValue,
   applyRelativeExpressionToStyleValue,
   getFreshActiveFileContent,
+  relativeDeltaFloor,
 } from "@/pages/design-editor/editor-state";
 import { applyScopedVisualStyleEdit } from "@/pages/design-editor/pending-edits";
 import type { DesignFile } from "@/pages/design-editor/types";
@@ -121,38 +122,12 @@ export function applyRelativeRotationToTransform(
 }
 
 export function runCommitRelativeStyleDeltaToSelectedLayers(
-  {
-    activeCanvasSourceType,
-    activeContent,
-    activeFile,
-    applyFileContentUpdate,
-    applyLinkedComponentEdit,
-    commitVisualStyles,
-    canEditDesign,
-    effectiveCodeLayerStateRef,
-    getScreenContent,
-    getProjectionContentForScreen,
-    lastLocalContentRef,
-    latestActiveContentRef,
-    selectedLayerTargetsRef,
-    reportLinkedEditUnavailable,
-    setSelectedElement,
-  }: CommitRelativeStyleDeltaToSelectedLayersArgs,
+  args: CommitRelativeStyleDeltaToSelectedLayersArgs,
   property: string | string[],
   operation: number | ScrubRelativeExpression,
   pendingUndoGestureId?: string,
   constantStyles?: Record<string, string>,
 ) {
-  if (!canEditDesign) return false;
-  const effectiveLayerState = effectiveCodeLayerStateRef.current;
-  const targets = selectedLayerTargetsRef.current.filter(
-    (target) =>
-      !effectiveLayerState.lockedIds.has(target.fileId) &&
-      !effectiveLayerState.hiddenIds.has(target.fileId) &&
-      !effectiveLayerState.lockedIds.has(target.layerId) &&
-      !effectiveLayerState.hiddenIds.has(target.layerId),
-  );
-  if (targets.length === 0) return false;
   const properties = [
     ...new Set(Array.isArray(property) ? property : [property]),
   ];
@@ -165,10 +140,6 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
           ? properties[0]
           : undefined
       : undefined;
-  const relativeStylesByTarget = new Map<
-    SelectedLayerTarget,
-    Record<string, string>
-  >();
   const stylesForTarget = (target: SelectedLayerTarget) => {
     const styles: Record<string, string> = { ...constantStyles };
     for (const property of mirroredProperty ? [properties[0]!] : properties) {
@@ -191,7 +162,11 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
         property === "rotation"
           ? applyRelativeRotationToTransform(currentValue, operation)
           : typeof operation === "number"
-            ? applyRelativeDeltaToStyleValue(currentValue, operation)
+            ? applyRelativeDeltaToStyleValue(
+                currentValue,
+                operation,
+                relativeDeltaFloor(property),
+              )
             : applyRelativeExpressionToStyleValue(currentValue, operation);
       if (nextValue === null) return null;
       styles[writeProperty] = nextValue;
@@ -203,6 +178,49 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
     });
   };
 
+  return runCommitStylesToEachSelectedLayer(
+    args,
+    stylesForTarget,
+    pendingUndoGestureId,
+    properties.some(isFlipProperty),
+  );
+}
+
+export function runCommitStylesToEachSelectedLayer(
+  {
+    activeCanvasSourceType,
+    activeContent,
+    activeFile,
+    applyFileContentUpdate,
+    applyLinkedComponentEdit,
+    commitVisualStyles,
+    canEditDesign,
+    effectiveCodeLayerStateRef,
+    getScreenContent,
+    getProjectionContentForScreen,
+    lastLocalContentRef,
+    latestActiveContentRef,
+    selectedLayerTargetsRef,
+    reportLinkedEditUnavailable,
+    setSelectedElement,
+  }: CommitRelativeStyleDeltaToSelectedLayersArgs,
+  stylesForTarget: (
+    target: SelectedLayerTarget,
+  ) => Record<string, string> | null,
+  pendingUndoGestureId: string | undefined,
+  allowSingleTarget: boolean,
+) {
+  if (!canEditDesign) return false;
+  const effectiveLayerState = effectiveCodeLayerStateRef.current;
+  const targets = selectedLayerTargetsRef.current.filter(
+    (target) =>
+      !effectiveLayerState.lockedIds.has(target.fileId) &&
+      !effectiveLayerState.hiddenIds.has(target.fileId) &&
+      !effectiveLayerState.lockedIds.has(target.layerId) &&
+      !effectiveLayerState.hiddenIds.has(target.layerId),
+  );
+  if (targets.length === 0) return false;
+  const stylesByTarget = new Map<SelectedLayerTarget, Record<string, string>>();
   const styleTargets: Array<{
     fileId: string;
     nodeId: string;
@@ -244,7 +262,7 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
       targetsResolved = false;
       return;
     }
-    relativeStylesByTarget.set(target, styles);
+    stylesByTarget.set(target, styles);
     if (linkedComponentRootForNode(node, projection))
       includesLinkedTarget = true;
     styleTargets.push({
@@ -322,7 +340,7 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
     });
     return true;
   }
-  if (targets.length <= 1 && !properties.some(isFlipProperty)) return false;
+  if (targets.length <= 1 && !allowSingleTarget) return false;
 
   const targetsByFile = new Map<string, SelectedLayerTarget[]>();
   targets.forEach((target) => {
@@ -352,7 +370,7 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
     let nextContent = baseContent;
     let projection = buildCodeLayerProjection(nextContent, { source });
     fileTargets.forEach((target) => {
-      const styles = relativeStylesByTarget.get(target);
+      const styles = stylesByTarget.get(target);
       if (!styles) return;
       const sourceId = bridgeSourceIdForCodeLayerNode(target.node);
       const selector = preferredCodeLayerSelector(target.node);

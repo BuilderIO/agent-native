@@ -2,7 +2,6 @@ import {
   buildCodeLayerProjection,
   buildCodeLayerTree,
 } from "@shared/code-layer";
-import type { DragEvent } from "react";
 import { describe, expect, it } from "vitest";
 
 import { codeLayerTreeToPanelNodes } from "@/pages/design-editor/code-layer-state";
@@ -10,10 +9,9 @@ import { codeLayerTreeToPanelNodes } from "@/pages/design-editor/code-layer-stat
 import {
   buildAncestorIdMap,
   buildLayerNodeMap,
-  collectDescendantContainerIds,
   computeLayerMultiSelectIds,
   dropDescendantsOfSelectedAncestors,
-  dropPlacementForEvent,
+  dropPlacementForOffset,
   findNodeWithAncestors,
   flattenRows,
   getDraggedLayerIdsForRows,
@@ -22,8 +20,6 @@ import {
   mapPanelMoveIntentToDomIntent,
   mapPanelPlacementToDomPlacement,
   nextAutoExpandedIds,
-  nextExpandedIdsForSubtree,
-  reuseUnchangedRows,
   shouldResyncLayerSelectionAnchor,
   shapeLayerUsesLayoutGlyph,
   type FlatLayerRow,
@@ -723,50 +719,22 @@ describe("LayersPanel row keys", () => {
   });
 });
 
+// oracle-change: LayerTree owns expansion of a whole subtree and row reuse, so those helpers were deleted and their cases moved to the toolkit layer-tree spec and the Alt-click panel test
 describe("LayersPanel drop placement zones (L10)", () => {
-  function fakeDragOverEvent(offsetFromTopPx: number, rowHeightPx = 32) {
-    return {
-      clientY: offsetFromTopPx,
-      currentTarget: {
-        getBoundingClientRect: () => ({
-          top: 0,
-          height: rowHeightPx,
-          bottom: rowHeightPx,
-          left: 0,
-          right: 0,
-          width: 0,
-          x: 0,
-          y: 0,
-          toJSON() {
-            return {};
-          },
-        }),
-      },
-    } as unknown as DragEvent<HTMLDivElement>;
-  }
-
   it("bottom zone resolves to 'after' for a collapsed or childless row", () => {
-    expect(dropPlacementForEvent(fakeDragOverEvent(30, 32), true, false)).toBe(
-      "after",
-    );
+    expect(dropPlacementForOffset(30 / 32, true, false)).toBe("after");
   });
 
   it("bottom zone resolves to 'inside' for an EXPANDED container with children, not 'after'", () => {
-    expect(dropPlacementForEvent(fakeDragOverEvent(30, 32), true, true)).toBe(
-      "inside",
-    );
+    expect(dropPlacementForOffset(30 / 32, true, true)).toBe("inside");
   });
 
   it("top zone always resolves to 'before' regardless of expanded state", () => {
-    expect(dropPlacementForEvent(fakeDragOverEvent(2, 32), true, true)).toBe(
-      "before",
-    );
+    expect(dropPlacementForOffset(2 / 32, true, true)).toBe("before");
   });
 
   it("middle zone resolves to 'inside' when the row can accept children", () => {
-    expect(dropPlacementForEvent(fakeDragOverEvent(16, 32), true, false)).toBe(
-      "inside",
-    );
+    expect(dropPlacementForOffset(16 / 32, true, false)).toBe("inside");
   });
 });
 
@@ -814,109 +782,5 @@ describe("LayersPanel external rename trigger (L12: findNodeWithAncestors)", () 
   it("still finds a renamable:false node — beginRename itself gates on that flag", () => {
     const found = findNodeWithAncestors(tree, "locked-name");
     expect(found?.node.renamable).toBe(false);
-  });
-});
-
-describe("LayersPanel alt-click expand/collapse subtree (collectDescendantContainerIds)", () => {
-  it("collects the node itself plus every descendant that has children", () => {
-    const tree: LayersPanelNode = {
-      id: "frame-1",
-      name: "Frame 1",
-      children: [
-        {
-          id: "group-1",
-          name: "Group 1",
-          children: [
-            { id: "text-1", name: "Text 1" },
-            {
-              id: "group-2",
-              name: "Group 2",
-              children: [{ id: "text-2", name: "Text 2" }],
-            },
-          ],
-        },
-        { id: "leaf-1", name: "Leaf 1" },
-      ],
-    };
-    expect(collectDescendantContainerIds(tree)).toEqual([
-      "frame-1",
-      "group-1",
-      "group-2",
-    ]);
-  });
-
-  it("returns just the node id when it has no children", () => {
-    const leaf: LayersPanelNode = { id: "leaf", name: "Leaf" };
-    expect(collectDescendantContainerIds(leaf)).toEqual([]);
-  });
-
-  it("returns an empty array for a node whose children array is empty", () => {
-    const emptyContainer: LayersPanelNode = {
-      id: "empty",
-      name: "Empty",
-      children: [],
-    };
-    expect(collectDescendantContainerIds(emptyContainer)).toEqual([]);
-  });
-});
-
-describe("LayersPanel alt-click expand/collapse subtree (nextExpandedIdsForSubtree)", () => {
-  const tree: LayersPanelNode = {
-    id: "frame-1",
-    name: "Frame 1",
-    children: [
-      {
-        id: "group-1",
-        name: "Group 1",
-        children: [
-          {
-            id: "group-2",
-            name: "Group 2",
-            children: [{ id: "text-1", name: "Text 1" }],
-          },
-        ],
-      },
-    ],
-  };
-
-  it("expands the node and every nested container in ONE batched update", () => {
-    const next = nextExpandedIdsForSubtree([], tree, true);
-    expect(new Set(next)).toEqual(new Set(["frame-1", "group-1", "group-2"]));
-  });
-
-  it("collapses the node and every nested container in one batched update", () => {
-    const next = nextExpandedIdsForSubtree(
-      ["frame-1", "group-1", "group-2", "unrelated"],
-      tree,
-      false,
-    );
-    expect(next).toEqual(["unrelated"]);
-  });
-
-  it("preserves ids unrelated to the subtree when expanding", () => {
-    const next = nextExpandedIdsForSubtree(["other-node"], tree, true);
-    expect(new Set(next)).toEqual(
-      new Set(["other-node", "frame-1", "group-1", "group-2"]),
-    );
-  });
-});
-
-describe("reuseUnchangedRows", () => {
-  it("keeps the row object of every layer whose node did not change", () => {
-    const kept: LayersPanelNode = { id: "kept", name: "Kept" };
-    const changed: LayersPanelNode = { id: "changed", name: "Before" };
-    const first = flattenRows([kept, changed], new Set(), false);
-    const previous = new Map(first.map((entry) => [entry.rowKey, entry]));
-
-    const next = reuseUnchangedRows(
-      previous,
-      flattenRows([kept, { ...changed, name: "After" }], new Set(), false),
-    );
-
-    const byId = (rows: FlatLayerRow[], id: string) =>
-      rows.find((entry) => entry.node.id === id);
-    expect(byId(next, "kept")).toBe(byId(first, "kept"));
-    expect(byId(next, "changed")).not.toBe(byId(first, "changed"));
-    expect(byId(next, "changed")?.node.name).toBe("After");
   });
 });

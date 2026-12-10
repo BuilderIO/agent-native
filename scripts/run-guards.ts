@@ -120,6 +120,7 @@ const guards = [
   "guard:no-major-changeset",
   "guard:no-part-class-redefinition",
   "guard:no-part-geometry-classes",
+  "guard:design-frontend-parts",
   "guard:no-raw-colors",
   "guard:persistent-compositing",
   "guard:help-icon-scale",

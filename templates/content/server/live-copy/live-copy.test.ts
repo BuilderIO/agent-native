@@ -2739,7 +2739,13 @@ describe("a version restore on a switched page", () => {
         { documentId: id, versionId, expectedUpdatedAt } as never,
         { caller: "tool", userEmail } as never,
       ),
-    ) as Promise<{ title: string; content: string; bodyRevision: number }>;
+    ) as Promise<{
+      title: string;
+      content: string;
+      bodyRevision: number;
+      revision: string;
+      collabContentRevision: string | null;
+    }>;
   }
 
   async function metadata(id: string) {
@@ -2799,6 +2805,7 @@ describe("a version restore on a switched page", () => {
       content: "First draft",
       bodyRevision: before.bodyRevision + 1,
     });
+    expect(restored.collabContentRevision).toBe(restored.revision);
     expect((await page("restore")).content).toBe("First draft");
     expect(await gateFor("restore")).toEqual({ writePath: "live_copy" });
     await expect(

@@ -158,7 +158,7 @@ export function AgentTaskCard({
       <button
         type="button"
         aria-expanded={expanded}
-        className="flex w-full items-center gap-1.5 rounded-md py-0.5 text-left text-[13px] text-muted-foreground transition-colors hover:text-foreground"
+        className="flex w-full items-center gap-1.5 rounded-md py-0.5 text-left text-[13px] text-fg-muted transition-colors hover:text-fg"
         onClick={() => setExpanded(!expanded)}
       >
         <span className="relative flex size-4 shrink-0 items-center justify-center">
@@ -193,12 +193,9 @@ export function AgentTaskCard({
       </button>
 
       {expanded && (
-        <div className="ms-1 border-s border-border/50 ps-2 pt-1">
+        <div className="ms-1 border-s border-line/50 ps-2 pt-1">
           {isRunning && currentStepText && (
-            <p
-              className="ps-5 pb-1 text-xs text-muted-foreground"
-              aria-live="polite"
-            >
+            <p className="ps-5 pb-1 text-xs text-fg-muted" aria-live="polite">
               {currentStepText}
             </p>
           )}
@@ -208,7 +205,7 @@ export function AgentTaskCard({
                 ref={previewRef}
                 aria-live={isRunning ? "polite" : undefined}
                 data-streaming={isRunning ? "true" : undefined}
-                className="agent-markdown prose prose-sm prose-invert max-h-48 max-w-none overflow-y-auto break-words text-xs text-muted-foreground"
+                className="agent-markdown prose prose-sm prose-invert max-h-48 max-w-none overflow-y-auto break-words text-xs text-fg-muted"
               >
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>
                   {displayText.length > 800
@@ -223,7 +220,7 @@ export function AgentTaskCard({
             {isRunning && (
               <button
                 onClick={handleStop}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-destructive"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-xs text-fg-muted transition-colors hover:bg-fill-neutral hover:text-status-danger-fg"
                 aria-label={t("agentTask.stop")}
               >
                 <IconPlayerStop className="size-3" />
@@ -232,7 +229,7 @@ export function AgentTaskCard({
             )}
             <button
               onClick={handleOpen}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-xs text-fg-muted transition-colors hover:bg-fill-neutral hover:text-fg"
             >
               {t("agentTask.openThread")}
               <IconExternalLink className="size-3" />

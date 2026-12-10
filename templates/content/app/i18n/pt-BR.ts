@@ -17,6 +17,22 @@ const database = {
   failedToTurnOnSubItems: "Não foi possível ativar os subitens",
   searchForAParent: "Buscar um item pai",
   removeParent: "Remover item pai",
+  dependencies: "Dependências",
+  dependenciesBlockedByColumnName: "Bloqueado por",
+  dependenciesBlockingColumnName: "Bloqueando",
+  dependencyLoop:
+    "Uma linha não pode ser bloqueada por ela mesma nem por uma linha que ela já bloqueia, diretamente ou por meio de outras linhas.",
+  dependencyRowNotEditable:
+    "Você não pode editar uma dessas linhas, então o “Bloqueado por” dela não pode mudar.",
+  dependencyChanged: "Essas linhas mudaram enquanto salvávamos. Tente de novo.",
+  failedToTurnOnDependencies: "Não foi possível ativar as dependências",
+  turnOffDependenciesQuestion: "Desativar as dependências?",
+  turnOffDependenciesDescription:
+    "Isso exclui as colunas “Bloqueado por” e “Bloqueando” e todos os vínculos nelas. Não dá para desfazer.",
+  turnOff: "Desativar",
+  failedToTurnOffDependencies: "Não foi possível desativar as dependências",
+  searchForABlocker: "Buscar uma linha que bloqueia estas",
+  clearBlockedBy: "Limpar “Bloqueado por”",
   fitToWidth: "Ajustar à largura",
   githubLinkTitle: "Vincular uma pasta do GitHub",
   githubNewCollectionTitle: "Nova coleção a partir de uma pasta do GitHub",
@@ -1632,6 +1648,14 @@ const comments = {
   suggestionRemoveText: "Remover “{{text}}”",
   suggestionAddParagraph: "Adicionar parágrafo “{{text}}”",
   suggestionRemoveParagraph: "Remover parágrafo “{{text}}”",
+  suggestionFormat: "Formatar “{{text}}”: {{formats}}",
+  suggestionRemoveFormat: "Remover formatação de “{{text}}”: {{formats}}",
+  suggestionAddLineBreak: "Adicionar quebra de linha depois de “{{text}}”",
+  suggestionRemoveLineBreak: "Remover a quebra de linha depois de “{{text}}”",
+  suggestionAddParagraphBreak:
+    "Adicionar quebra de parágrafo depois de “{{text}}”",
+  suggestionRemoveParagraphBreak:
+    "Remover a quebra de parágrafo depois de “{{text}}”",
   suggestionDetails: "Detalhes da sugestão",
   proposalEditCount_one: "{{count}} edição",
   proposalEditCount_many: "{{count}} edições",
@@ -1744,6 +1768,12 @@ const exactEnglish = {
     suggestionRejectFailed: "Não foi possível rejeitar a sugestão",
     proposalAcceptFailed: "Não foi possível aceitar as sugestões",
     proposalRejectFailed: "Não foi possível rejeitar as sugestões",
+    suggestionUndoAcceptFailed:
+      "Não foi possível desfazer a aceitação desta sugestão",
+    suggestionUndoAcceptEdited:
+      "O texto foi editado depois que você a aceitou, então ela continua aceita. Edite o texto de volta você mesmo.",
+    suggestionUndoAcceptDecidedAgain:
+      "Ela foi reaberta ou aceita de novo desde então, por isso continua como está.",
     suggestionDecisionReverted:
       "Ela voltou a ficar pendente. Tudo o que você digitou depois foi mantido.",
     proposalDecisionReverted:
@@ -2123,6 +2153,9 @@ const overrides = {
     labSubItems: "Subitens",
     labSubItemsDescription:
       "Aninha as linhas de uma coleção sob uma linha pai nas visualizações de Tabela e Lista e mostra os subitens de cada linha na página dela.",
+    labDependencies: "Dependências",
+    labDependenciesDescription:
+      "Dá a uma coleção as colunas “Bloqueado por” e “Bloqueando”, para que uma linha possa dizer por quais linhas ela espera.",
     labSlashAdvancedCode: "Blocos de código avançados",
     labSlashAdvancedCodeDescription:
       "Adiciona blocos de código e abas de código ao menu de comandos.",
@@ -2297,6 +2330,7 @@ const overrides = {
     t3NewThread: "Nova conversa",
     t3PickedThread: "Conversa escolhida",
     t3LastAnsweredHere: "Respondeu por último nesta página",
+    t3AnsweringThisDiscussion: "Respondendo nesta discussão",
     t3OtherThreads: "Conversas recentes",
     t3NoThreads: "Nenhuma conversa corresponde.",
     t3ThreadsLoadFailed:

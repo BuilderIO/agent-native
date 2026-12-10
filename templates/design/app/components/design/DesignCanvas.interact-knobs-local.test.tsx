@@ -26,9 +26,14 @@ vi.mock("@/lib/design-save-outbox", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/design-save-outbox")>()),
   journalDesignSaveOutboxEntry: vi.fn(async () => {}),
 }));
-vi.mock("sonner", () => ({
-  toast: { error: vi.fn(), warning: vi.fn(), success: vi.fn() },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: { error: vi.fn(), warning: vi.fn(), success: vi.fn() },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 import {
   useTweaks,

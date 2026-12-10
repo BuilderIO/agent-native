@@ -461,20 +461,16 @@ export async function runUploadReceiptCleanupOnce(options?: {
       }
       continue;
     }
-    if (!receiptHasProviderData(receipt)) {
-      failed += 1;
-      continue;
-    }
     if (receipt.status === "staged") {
       if (
-        await appStateCompareAndSet(row.sessionId, row.key, row.value, {
-          ...receipt,
-          status: "committed",
-          expiresAt: now + UPLOAD_RECEIPT_STAGED_TTL_MS,
-        })
+        await appStateCompareAndSet(row.sessionId, row.key, row.value, null)
       ) {
         released += 1;
       }
+      continue;
+    }
+    if (!receiptHasProviderData(receipt)) {
+      failed += 1;
       continue;
     }
     if (

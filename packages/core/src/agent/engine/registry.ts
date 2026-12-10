@@ -7,6 +7,12 @@ import {
 } from "../../credentials/index.js";
 import { isBlockedExtensionUrlWithDns } from "../../extensions/url-safety.js";
 import {
+  resolveAnStudioChatIdentity,
+  tagAnStudioChatEngine,
+  isAnStudioChatEngine,
+  type AnStudioChatIdentity,
+} from "../../server/an-studio-service-account.js";
+import {
   BUILDER_OAUTH_SCOPE,
   hasBuilderOAuthSession,
   resolveBuilderOAuthRequestAccess,
@@ -845,7 +851,7 @@ async function builderOAuthLaneUsable(
   }
 }
 
-async function hasUsableBuilderConnection(
+export async function hasUsableBuilderConnection(
   identity?: BuilderCredentialLookupIdentity,
 ): Promise<boolean> {
   const oauthLane = await builderOAuthLaneUsable(identity);
@@ -1000,6 +1006,21 @@ function credentialOrgIdFor(
     !provenance.scopeId.startsWith("solo:")
     ? provenance.scopeId
     : undefined;
+}
+
+export function createAnStudioChatEngine(
+  identity: AnStudioChatIdentity,
+): AgentEngine {
+  const entry = _registry.get("builder");
+  if (!entry)
+    throw new Error("[agent-engine] Builder engine is not registered.");
+  const engine = entry.create({
+    credentials: { privateKey: null, publicKey: null },
+    anStudio: identity,
+  });
+  tagEngineCredentialOwner(engine, "builder");
+  tagAnStudioChatEngine(engine, identity);
+  return engine;
 }
 
 async function createEngineForEntry(
@@ -1319,6 +1340,7 @@ export async function isResolvedEngineUsableForRequest(
     credentialIdentity?: BuilderCredentialLookupIdentity;
   } = {},
 ): Promise<boolean> {
+  if (isAnStudioChatEngine(engine)) return true;
   const entry = _registry.get(engine.name);
   // Custom engines may have their own credential contract outside the core
   // registry metadata, so do not block them speculatively.
@@ -1434,6 +1456,9 @@ export async function resolveEngine(
     }
     return engineOption as AgentEngine;
   }
+
+  const anStudio = await resolveAnStudioChatIdentity();
+  if (anStudio) return createAnStudioChatEngine(anStudio);
 
   if (
     engineOption &&

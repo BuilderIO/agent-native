@@ -95,6 +95,7 @@ import {
   type McpApprovalReview,
   type McpConnectionRequiredDetails,
 } from "./execute-action-call.js";
+import { openedAppText } from "./opened-app-text.js";
 import { mcpResponseOutputCheck } from "./output-contract.js";
 import { isMcpScriptApprovalRequestState } from "./script-approvals.js";
 
@@ -830,18 +831,14 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
                 args,
                 result: { ...record, embed: false },
               });
-              if (
-                linked?.url &&
-                linked.url !== HIDDEN_EMBED_URL &&
-                !isEmbedStartUrl(linked.url)
-              )
-                return linked;
+              const isOffered = (value: unknown): value is string =>
+                typeof value === "string" &&
+                value.trim().length > 0 &&
+                value !== HIDDEN_EMBED_URL &&
+                !isEmbedStartUrl(value);
+              if (linked && isOffered(linked.url)) return linked;
               const url = [record.deepLinkUrl, record.url, record.path].find(
-                (value): value is string =>
-                  typeof value === "string" &&
-                  value.trim().length > 0 &&
-                  value !== HIDDEN_EMBED_URL &&
-                  !isEmbedStartUrl(value),
+                isOffered,
               );
               return {
                 url: url ?? `${requestMeta?.basePath ?? ""}/`,
@@ -861,12 +858,29 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
         ...handoffMeta,
       };
       const guard = produced(block?.text, responseMeta);
+      const opensFullApp =
+        mcpAppResource &&
+        metadataObject(projectedRawResult).embed === true &&
+        "agent-native/embedStart" in responseMeta;
+      const serverOpenLink = responseMeta["agent-native/openLink"];
+      const validatedWebUrl = metadataObject(serverOpenLink).webUrl;
       // Text and `structuredContent` read `visible`, the result without its
       // images, redacted against the whole call. Images are checked whole
       // with the rest of the response. Only the embed start in `_meta` comes
       // from the unredacted result. A field that held an embed URL stays,
       // masked, which an opted-in action's contract may require.
       const visible = redactEmbedCredentials(actionResultForClient, guard);
+      if (opensFullApp) {
+        delete metadataObject(visible).openLink;
+        if (typeof validatedWebUrl === "string") {
+          const checked = metadataObject(
+            redactEmbedCredentials({ openLink: serverOpenLink }, guard),
+          );
+          if (metadataObject(checked.openLink).webUrl !== validatedWebUrl) {
+            delete responseMeta["agent-native/openLink"];
+          }
+        }
+      }
       const textResultForClient =
         returned.text !== undefined ? projectedResultForClient : visible;
       const wantsStructuredResult =
@@ -897,6 +911,7 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
         entry.tool.parameters,
         entry.readOnly === true,
       );
+      const openedAppUrl = metadataObject(structuredContent?.openLink).webUrl;
       const text = mcpAppResource
         ? conciseMcpAppToolText(
             name,
@@ -920,10 +935,17 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
             embedProducedNothing && isWrite
               ? `${name} completed; its change was saved, but it produced no widget content.`
               : fullAppNotOpened
-                ? `${name} completed${isWrite ? "; its change was saved" : ""}, but ${fullAppOptedOut ? "it opens as a link, not here" : "its app could not open here"}. Use the link to open it. ${text}`
+                ? `${name} completed${isWrite ? "; its change was saved" : ""}, but ${fullAppOptedOut ? "it opens as a link, not here" : "its app could not open here"}. ${block ? "Use the link to open it." : "There is no link to open it with."} ${text}`
                 : upstream === "unknown"
                   ? `${upstreamStatusText(name, upstream)} ${text}`
-                  : text,
+                  : opensFullApp
+                    ? openedAppText(
+                        text === `${name} completed.` ? "" : text,
+                        typeof validatedWebUrl === "string" &&
+                          openedAppUrl === validatedWebUrl,
+                        requestMeta?.clientName,
+                      )
+                    : text,
         },
       ];
       if (block) content.push(block);

@@ -165,18 +165,18 @@ describe("create-recording policy", () => {
     calls.track.mockReset();
   });
 
-  it("returns the duration cap only for hosted recordings", async () => {
+  it("says which storage each recording uses, with a duration cap only for hosted", async () => {
     const action = createRecording as unknown as {
       run: (
         args: Record<string, unknown>,
         context: { userEmail: string },
-      ) => Promise<{ maxClipDurationMs: number | null }>;
+      ) => Promise<{ storageMode: string; maxClipDurationMs: number | null }>;
     };
     const context = { userEmail: "owner@example.com" };
 
     await expect(
       action.run({ id: "rec-own", recordingPlatform: "web" }, context),
-    ).resolves.toMatchObject({ maxClipDurationMs: null });
+    ).resolves.toMatchObject({ storageMode: "own", maxClipDurationMs: null });
 
     calls.resolveStorage.mockResolvedValueOnce({
       mode: "hosted",
@@ -190,7 +190,10 @@ describe("create-recording policy", () => {
     calls.authUserId = "user-1";
     await expect(
       action.run({ id: "rec-hosted", recordingPlatform: "web" }, context),
-    ).resolves.toMatchObject({ maxClipDurationMs: 10 * 60 * 1000 });
+    ).resolves.toMatchObject({
+      storageMode: "hosted",
+      maxClipDurationMs: 10 * 60 * 1000,
+    });
     expect(calls.withReservation).toHaveBeenCalledWith(
       expect.objectContaining({ recordingId: "rec-hosted", userId: "user-1" }),
     );

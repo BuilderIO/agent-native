@@ -365,4 +365,4 @@ Before exporting or handing off, the user may want to duplicate the design for f
 pnpm action duplicate-design --id <designId> --title "Landing Page v2"
 ```
 
-This creates a deep copy with new IDs for the design and all its files. The original stays untouched.
+This creates a deep copy with new IDs for the design and all its files, including its pages: each file stays on its page. The original stays untouched.

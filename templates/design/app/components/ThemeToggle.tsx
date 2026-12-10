@@ -1,15 +1,13 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconMoon, IconSun } from "@tabler/icons-react";
-import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
-
-import { Button } from "@/components/ui/button";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Tooltip,
-  TooltipContent,
+  TooltipPopup,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import { MoonIcon, SunIcon } from "@radix-ui/react-icons";
+import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 
 export function ThemeToggle({ className }: { className?: string }) {
   const t = useT();
@@ -21,21 +19,20 @@ export function ThemeToggle({ className }: { className?: string }) {
 
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => setTheme(isDark ? "light" : "dark")}
-          className={cn("text-muted-foreground", className)}
-        >
-          {mounted && isDark ? (
-            <IconSun className="h-4 w-4" />
-          ) : (
-            <IconMoon className="h-4 w-4" />
-          )}
-        </Button>
+      <TooltipTrigger
+        render={
+          <IconButton
+            variant="ghost"
+            aria-label={t("root.toggleTheme")}
+            onClick={() => setTheme(isDark ? "light" : "dark")}
+            className={className}
+            color="gray"
+          />
+        }
+      >
+        {mounted && isDark ? <SunIcon /> : <MoonIcon />}
       </TooltipTrigger>
-      <TooltipContent>{t("root.toggleTheme")}</TooltipContent>
+      <TooltipPopup>{t("root.toggleTheme")}</TooltipPopup>
     </Tooltip>
   );
 }

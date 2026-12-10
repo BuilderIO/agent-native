@@ -199,6 +199,7 @@ import {
 import { isMacPlatform, isWindowsPlatform } from "./lib/platform";
 import { getPopoverAutoSizeOptions } from "./lib/popover-sizing";
 import {
+  cachedOwnStorageAfterProbe,
   changeRecordFirstFiles,
   effectiveLocalRecordingMode,
   loadRecordFirstFiles,
@@ -615,13 +616,11 @@ function serverUrlForPendingUpload(
 
 const VIDEO_STORAGE_PROBE_TIMEOUT_MS = Math.max(10_000, 5000 * 4);
 
-async function hasConfiguredVideoStorage(
-  serverUrl: string,
-  account: string | null,
-): Promise<{
+async function hasConfiguredVideoStorage(serverUrl: string): Promise<{
   probe: FileUploadStatusProbe;
   maxClipDurationMs: number | null;
   hostedRemaining: number | null;
+  ownStorage: boolean;
 }> {
   const controller = new AbortController();
   const timeout = window.setTimeout(
@@ -631,6 +630,7 @@ async function hasConfiguredVideoStorage(
   let probe: FileUploadStatusProbe = "unavailable";
   let maxClipDurationMs: number | null = null;
   let hostedRemaining: number | null = null;
+  let ownStorage = false;
   try {
     const status = await callClipsActionFor<{
       configured: boolean;
@@ -662,8 +662,7 @@ async function hasConfiguredVideoStorage(
     if (status.mode === "hosted") hostedRemaining = status.hostedRemaining;
     if (status.mode === "own") {
       probe = "configured";
-      if (account)
-        saveBool(videoStorageConfiguredKey(serverUrl, account), true);
+      ownStorage = true;
     } else {
       probe =
         status.mode === "hosted" && status.hostedRemaining > 0
@@ -675,7 +674,7 @@ async function hasConfiguredVideoStorage(
   } finally {
     window.clearTimeout(timeout);
   }
-  return { probe, maxClipDurationMs, hostedRemaining };
+  return { probe, maxClipDurationMs, hostedRemaining, ownStorage };
 }
 
 function videoStorageConfiguredKey(serverUrl: string, account: string): string {
@@ -1547,10 +1546,23 @@ export function App({
     // Probes are slow enough to overlap; only the newest result may land, or a
     // pre-connect "missing" overwrites the "configured" that came after it.
     const probeSeq = ++videoStorageProbeSeqRef.current;
-    const { probe, maxClipDurationMs, hostedRemaining } =
-      await hasConfiguredVideoStorage(serverUrl, signedInAs);
-    if (videoStorageIdentityRef.current !== probedIdentity) return false;
-    if (videoStorageProbeSeqRef.current !== probeSeq) return false;
+    const { probe, maxClipDurationMs, hostedRemaining, ownStorage } =
+      await hasConfiguredVideoStorage(serverUrl);
+    const newest =
+      videoStorageIdentityRef.current === probedIdentity &&
+      videoStorageProbeSeqRef.current === probeSeq;
+    const cachedOwnStorage = cachedOwnStorageAfterProbe(
+      newest,
+      probe,
+      ownStorage,
+    );
+    if (signedInAs && cachedOwnStorage !== null) {
+      saveBool(
+        videoStorageConfiguredKey(serverUrl, signedInAs),
+        cachedOwnStorage,
+      );
+    }
+    if (!newest) return false;
     setVideoStorageProbedIdentity(
       probe === "configured" ? probedIdentity : null,
     );

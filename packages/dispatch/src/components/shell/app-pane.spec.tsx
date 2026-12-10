@@ -81,6 +81,27 @@ describe("app pane chrome", () => {
     expect(onOpenChat).toHaveBeenCalledOnce();
   });
 
+  it.each([
+    ["mail-2", "Mailalpha"],
+    ["design", "Mail"],
+    ["clips", "Mail"],
+  ])("labels the %s pane header unless the app is beta", async (id, title) => {
+    await act(async () =>
+      root.render(
+        <AppPaneHeader
+          app={{ id, name: "Mail" }}
+          href={null}
+          chatHidden={false}
+          onOpenChat={vi.fn()}
+          onClose={vi.fn()}
+        />,
+      ),
+    );
+    expect(
+      container.querySelector("[data-dispatch-app-pane-header]")?.textContent,
+    ).toBe(title);
+  });
+
   it("leaves More out when the app has nowhere to open on its own", async () => {
     await act(async () =>
       root.render(

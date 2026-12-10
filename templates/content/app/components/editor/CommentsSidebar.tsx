@@ -6198,6 +6198,7 @@ function ThreadView({
             ref={replyInputRef}
             className="flex-1"
             collapsible
+            t3Discussion={thread.threadId}
             value={replyText}
             onChange={onReplyChange}
             mentions={replyMentions}

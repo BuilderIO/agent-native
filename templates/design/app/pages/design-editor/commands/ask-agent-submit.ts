@@ -4,6 +4,10 @@ import {
   listAgentChatContext,
   type SendToAgentChatAndConfirmResult,
 } from "@agent-native/core/client/agent-chat";
+import {
+  type ImageAspectRatio,
+  type DesignImageModelId,
+} from "@shared/image-generation";
 
 import { sendToDesignAgentChatAndConfirm } from "@/lib/agent-chat";
 import type { DesignFile } from "@/pages/design-editor/types";
@@ -21,6 +25,11 @@ export interface AskAgentSubmitArgs {
   layers: readonly AskAgentSubmitLayer[];
 }
 
+export interface AskAgentImageRequest {
+  model: DesignImageModelId;
+  aspectRatio: ImageAspectRatio;
+}
+
 export interface AskAgentSubmission {
   submitMessageId: string;
   tabId: string;
@@ -30,9 +39,10 @@ export interface AskAgentSubmission {
 export function askAgentSubmitContext(
   { designId, designTitle, activeFile, layers }: AskAgentSubmitArgs,
   stagedContext: string,
+  image?: AskAgentImageRequest,
 ): string {
   return [
-    `The user asked from the Design editor's Ask agent bar, in design id "${designId ?? ""}" (title: "${designTitle ?? ""}").`,
+    `The user asked from the Design editor's ${image ? "Create image" : "Ask agent"} bar, in design id "${designId ?? ""}" (title: "${designTitle ?? ""}").`,
     activeFile
       ? `Active screen: "${activeFile.filename}" (file id: "${activeFile.id}").`
       : "",
@@ -45,15 +55,25 @@ export function askAgentSubmitContext(
           ),
         ].join("\n")
       : "No layers are selected.",
+    image ? imageRequestContext(image) : "",
     stagedContext,
   ]
     .filter(Boolean)
     .join("\n\n");
 }
 
+function imageRequestContext({ model, aspectRatio }: AskAgentImageRequest) {
+  return [
+    "Image generation mode: the user wants new images, not a layout change.",
+    `Call generate-image with prompt set to the user's message, models ${JSON.stringify([model])} and aspectRatio "${aspectRatio}". Do not change the models or ratio.`,
+    "Then place every successful result on the canvas with insert-asset. Tell the user if it failed.",
+  ].join("\n");
+}
+
 export function runAskAgentSubmit(
   args: AskAgentSubmitArgs,
   prompt: string,
+  image?: AskAgentImageRequest,
 ): AskAgentSubmission | null {
   const message = prompt.trim();
   if (!message) return null;
@@ -65,6 +85,7 @@ export function runAskAgentSubmit(
       context: askAgentSubmitContext(
         args,
         formatAgentChatContextItemsForPrompt(listAgentChatContext()),
+        image,
       ),
       submit: true,
       newTab: true,
