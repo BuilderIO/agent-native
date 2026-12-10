@@ -49,16 +49,13 @@ function marqueeHarness(
   initialIds: string[] = [],
   html = '<main data-agent-native-node-id="card"><section data-agent-native-node-id="kid-a">Kid A</section><section data-agent-native-node-id="kid-b">Kid B</section></main><aside data-agent-native-node-id="aside">Aside</aside>',
 ) {
-  const projection = buildCodeLayerProjection(
-    html,
-    {
-      source: {
-        kind: "design-file",
-        fileId: "screen-a",
-        filename: "screen-a.html",
-      },
+  const projection = buildCodeLayerProjection(html, {
+    source: {
+      kind: "design-file",
+      fileId: "screen-a",
+      filename: "screen-a.html",
     },
-  );
+  });
   const idFor = (sourceId: string) => {
     const node = projection.nodes.find(
       (node) => node.dataAttributes["data-agent-native-node-id"] === sourceId,
