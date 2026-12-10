@@ -509,6 +509,8 @@ describe("CLI telemetry", () => {
         label: "deploy-build",
         exitCode: 1,
         signal: null,
+        outputDrainTimedOut: false,
+        output: { stdout: "", stderr: "" },
       });
 
       cli.captureException(report.error, {
@@ -523,6 +525,116 @@ describe("CLI telemetry", () => {
         release: "agent-native-cli@0.9.1",
         exceptionTags: { source: "build-step", buildStep: "deploy-build" },
         exceptionExtra: { exitCode: 1 },
+      });
+    });
+
+    it("sends a classified build diagnostic and drops lookalike extras", async () => {
+      const cli = await newRun();
+      const { buildStepFailureReport } =
+        await import("./build-failure-report.js");
+      // Unmistakably synthetic markers; none may reach the sent payload.
+      const leaks = [
+        "/home/zq9k-fake-user/zq9k-fake-project/.zq9k-fake-env",
+        "https://zq9k-fake-host.invalid/hook?token=zq9k_fake_token_1",
+        "zq9k-fake-person@zq9k-fake-mail.invalid",
+      ];
+      const report = buildStepFailureReport({
+        label: "react-router-build",
+        exitCode: 1,
+        signal: null,
+        outputDrainTimedOut: false,
+        output: {
+          stdout: `building ${leaks[1]} as ${leaks[2]}`,
+          stderr: `${projectPath}/app/a.ts(1,1): error TS2307: nope\n${leaks[0]}`,
+        },
+      });
+
+      cli.captureException(report.error, {
+        handled: false,
+        tags: report.tags,
+        extra: { ...report.extra, outputTail: projectPath },
+      });
+
+      const payload = JSON.stringify(sentBodies(fetchMock));
+      expect(sentExceptions(fetchMock)[0].properties).toMatchObject({
+        exceptionExtra: {
+          exitCode: 1,
+          outputClass: "typescript-error",
+          tsCode: "TS2307",
+        },
+      });
+      expect(payload).not.toContain(projectPath);
+      for (const leaked of [...leaks, "zq9k"]) {
+        expect(payload).not.toContain(leaked);
+      }
+    });
+
+    it.each([
+      ["outputClass", "customer-secret"],
+      ["outputClass", true],
+      ["tsCode", "TS2307 project-name"],
+      ["tsCode", "ts2307"],
+      ["tsCode", "TS123"],
+      ["tsCode", "TS123456"],
+      ["outputDrainTimedOut", "customer-secret"],
+      ["outputDrainTimedOut", 42],
+      ["outputDrainTimedOut", false],
+    ])("omits %s when its value is %j", async (field, value) => {
+      const cli = await newRun();
+
+      cli.captureException(new Error("x"), {
+        handled: false,
+        extra: { exitCode: 1, [field]: value },
+      });
+
+      const extra = sentExceptions(fetchMock)[0].properties.exceptionExtra;
+      expect(extra).toMatchObject({ exitCode: 1 });
+      expect(extra).not.toHaveProperty(field);
+    });
+
+    it("keeps outputDrainTimedOut when its value is true", async () => {
+      const cli = await newRun();
+
+      cli.captureException(new Error("x"), {
+        handled: false,
+        extra: { exitCode: 1, outputDrainTimedOut: true },
+      });
+
+      expect(sentExceptions(fetchMock)[0].properties.exceptionExtra).toEqual({
+        exitCode: 1,
+        outputDrainTimedOut: true,
+      });
+    });
+
+    it("forwards the drain timeout flag only when the report carries it", async () => {
+      const cli = await newRun();
+      const { buildStepFailureReport } =
+        await import("./build-failure-report.js");
+      const send = (outputDrainTimedOut: boolean) => {
+        const report = buildStepFailureReport({
+          label: "react-router-build",
+          exitCode: 1,
+          signal: null,
+          outputDrainTimedOut,
+          output: { stdout: "", stderr: "" },
+        });
+        cli.captureException(report.error, {
+          handled: false,
+          tags: report.tags,
+          extra: report.extra,
+        });
+      };
+
+      send(false);
+      send(true);
+
+      const [normal, timedOut] = sentExceptions(fetchMock);
+      expect(normal.properties.exceptionExtra).not.toHaveProperty(
+        "outputDrainTimedOut",
+      );
+      expect(timedOut.properties.exceptionExtra).toMatchObject({
+        exitCode: 1,
+        outputDrainTimedOut: true,
       });
     });
 

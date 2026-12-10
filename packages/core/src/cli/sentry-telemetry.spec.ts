@@ -238,4 +238,50 @@ describe("CLI Sentry telemetry", () => {
 
     expect(safe.fingerprint).toEqual(["build-step", "deploy-build", "signal"]);
   });
+
+  it("drops malformed outputClass and tsCode extras and keeps valid ones", async () => {
+    const { sanitizeSentryEvent } = await import("./sentry-telemetry.js");
+
+    const malformed = sanitizeSentryEvent({
+      type: undefined,
+      extra: { outputClass: "customer-secret", tsCode: "TS2307 project-name" },
+    });
+    const valid = sanitizeSentryEvent({
+      type: undefined,
+      extra: { outputClass: "typescript-error", tsCode: "TS2307" },
+    });
+
+    expect(malformed.extra).not.toHaveProperty("outputClass");
+    expect(malformed.extra).not.toHaveProperty("tsCode");
+    expect(valid.extra).toMatchObject({
+      outputClass: "typescript-error",
+      tsCode: "TS2307",
+    });
+  });
+
+  it.each([["customer-secret"], [42], [false]])(
+    "drops outputDrainTimedOut when its value is %j",
+    async (value) => {
+      const { sanitizeSentryEvent } = await import("./sentry-telemetry.js");
+
+      const event = sanitizeSentryEvent({
+        type: undefined,
+        extra: { exitCode: 1, outputDrainTimedOut: value },
+      });
+
+      expect(event.extra).toMatchObject({ exitCode: 1 });
+      expect(event.extra).not.toHaveProperty("outputDrainTimedOut");
+    },
+  );
+
+  it("keeps outputDrainTimedOut when its value is true", async () => {
+    const { sanitizeSentryEvent } = await import("./sentry-telemetry.js");
+
+    const event = sanitizeSentryEvent({
+      type: undefined,
+      extra: { exitCode: 1, outputDrainTimedOut: true },
+    });
+
+    expect(event.extra).toEqual({ exitCode: 1, outputDrainTimedOut: true });
+  });
 });
