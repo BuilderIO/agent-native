@@ -6,6 +6,7 @@ import {
 } from "@agent-native/core/search";
 
 import { documentSearchIndex } from "../db/index.js";
+import { prepareDocumentCommentMirror } from "../lib/document-comment-mirror.js";
 import { scheduleStartupMaintenance } from "../lib/startup-maintenance.js";
 
 /**
@@ -1091,7 +1092,7 @@ const contentMigrations = [
   },
 ];
 
-export const runContentMigrations = runMigrations(
+const runContentSchemaMigrations = runMigrations(
   [
     ...contentMigrations,
     {
@@ -2169,6 +2170,17 @@ export const runContentSourceMigrations = runMigrations(
   ],
   { table: "content_source_migrations" },
 );
+
+/**
+ * Saving a page copies its comments' new places to the review kit in the
+ * save's transaction, which can't create the kit's tables.
+ */
+export async function runContentMigrations(
+  nitroApp: Parameters<typeof runContentSchemaMigrations>[0],
+): Promise<void> {
+  await runContentSchemaMigrations(nitroApp);
+  await prepareDocumentCommentMirror();
+}
 
 /**
  * The migration lists above are the authoritative source for tables, indexes,

@@ -72,6 +72,7 @@ import { commitCanonicalDocumentBodyMutation } from "./canonical-document-body-m
 import { commentThreadDigest } from "./comment-ai.js";
 import { recordDocumentBodyIntent } from "./document-body-intents.js";
 import { lockLegacyBodyWrites } from "./document-body-revision.js";
+import { mirrorDocumentCommentsIn } from "./document-comment-mirror.js";
 import { recordDocumentHistoryTransition } from "./document-history.js";
 import { assertInteractiveHtmlBlocks } from "./interactive-html-blocks.js";
 import { liveBodyWriterGate } from "./live-body-writer.js";
@@ -608,6 +609,7 @@ export async function reanchorSourceComment(
       String(root.id),
     ],
   });
+  await mirrorDocumentCommentsIn(tx, documentId, { ids: [String(root.id)] });
 }
 
 function failLiveCopyRefusal(

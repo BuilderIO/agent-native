@@ -52,6 +52,11 @@ function receipt() {
   };
 }
 
+vi.mock("../server/lib/document-comment-mirror.js", () => ({
+  prepareDocumentCommentMirror: vi.fn(),
+  mirrorDocumentComments: vi.fn(),
+  deleteMirroredDocumentComments: vi.fn(),
+}));
 vi.mock("../server/lib/comment-ai.js", () => ({
   CommentAiOperationError: class CommentAiOperationError extends Error {
     constructor(

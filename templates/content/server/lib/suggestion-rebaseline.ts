@@ -13,6 +13,7 @@ import {
   type CommentQuoteAnchor,
 } from "../../shared/comment-reanchor.js";
 import { rebaselineSuggestions } from "../../shared/suggestion-rebaseline.js";
+import { mirrorDocumentCommentsIn } from "./document-comment-mirror.js";
 import { CONTENT_DOCUMENT_SUGGESTION_ADAPTER } from "./suggested-edits.js";
 
 // Converting a page's stored body to its canonical form rewrites the text
@@ -223,6 +224,14 @@ export async function rebaselinePageForCanonicalBody(
         input.now,
         id,
       ],
+    });
+  }
+  const rebasedQuotes = quoteOutcomes
+    .filter(({ outcome }) => outcome.kind === "rebased")
+    .map(({ id }) => id);
+  if (rebasedQuotes.length) {
+    await mirrorDocumentCommentsIn(tx, input.documentId, {
+      ids: rebasedQuotes,
     });
   }
 

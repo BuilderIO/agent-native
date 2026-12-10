@@ -19,6 +19,10 @@ import {
   verifyCommentAiAttempt,
 } from "../server/lib/comment-ai.js";
 import { commentAiChangeResource } from "../server/lib/document-change-resource.js";
+import {
+  mirrorDocumentComments,
+  prepareDocumentCommentMirror,
+} from "../server/lib/document-comment-mirror.js";
 import type { CommentAiAppliedChange } from "../shared/comment-ai.js";
 import { resolveDocumentTextEdits } from "../shared/document-text-edits.js";
 import {
@@ -161,6 +165,7 @@ export default defineAction({
 
       const now = new Date().toISOString();
       let webhookEvents = 0;
+      await prepareDocumentCommentMirror();
       await getDb().transaction(async (tx) => {
         const comments = await tx
           .select()
@@ -234,6 +239,9 @@ export default defineAction({
             updatedAt: now,
           })
           .where(eq(schema.commentAiRequests.id, request.id));
+        await mirrorDocumentComments(tx, request.documentId, {
+          threadId: request.threadId,
+        });
       });
       if (webhookEvents) scheduleContentWebhookDelivery();
       return serializeCommentAiRequest(

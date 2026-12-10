@@ -12,6 +12,10 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
+import {
+  deleteMirroredDocumentComments,
+  prepareDocumentCommentMirror,
+} from "../server/lib/document-comment-mirror.js";
 import { CONTENT_DOCUMENT_SUGGESTION_ADAPTER } from "../server/lib/suggested-edits.js";
 import { CONTENT_BLOCKS_FIELD_SUGGESTION_ADAPTER } from "../shared/blocks-field-suggestions.js";
 import { ACTIVE_COMMENT_AI_STATUSES } from "../shared/comment-ai.js";
@@ -153,6 +157,7 @@ export default defineAction({
       refusePendingAiSuggestion();
     }
 
+    await prepareDocumentCommentMirror();
     const deletedIds = await db.transaction(async (tx) => {
       if (deletesThread) {
         // Locked as add-comment locks it for a reply, so no reply lands in
@@ -249,6 +254,7 @@ export default defineAction({
             inArray(schema.documentCommentReactions.commentId, ids),
           ),
         );
+      await deleteMirroredDocumentComments(documentId, ids, userEmail);
       if (requestIds.length) {
         await tx
           .delete(schema.commentAiAttempts)

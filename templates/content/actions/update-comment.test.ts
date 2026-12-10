@@ -34,6 +34,11 @@ vi.mock("@agent-native/core/application-state", () => ({
   writeAppState: (...args: unknown[]) => mockWriteAppState(...args),
 }));
 
+vi.mock("../server/lib/document-comment-mirror.js", () => ({
+  prepareDocumentCommentMirror: vi.fn(),
+  mirrorDocumentComments: vi.fn(),
+  deleteMirroredDocumentComments: vi.fn(),
+}));
 vi.mock("./_content-webhooks.js", () => ({
   contentChangeActor: () => ({ kind: "human", email: "author@example.com" }),
   enqueueCommentWebhooks: vi.fn(async () => 0),

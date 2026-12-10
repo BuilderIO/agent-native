@@ -20,6 +20,10 @@ import {
 import { notifyEditedCommentMentions } from "../server/lib/comment-notifications.js";
 import { commentSubmissionSource } from "../server/lib/comment-submission-source.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
+import {
+  mirrorDocumentComments,
+  prepareDocumentCommentMirror,
+} from "../server/lib/document-comment-mirror.js";
 import { firstRow } from "../server/lib/first-row.js";
 import {
   MAX_COMMENT_IMAGES,
@@ -161,6 +165,7 @@ export default defineAction({
       images !== undefined;
 
     let webhookEvents = 0;
+    await prepareDocumentCommentMirror();
     if (args.resolved !== undefined) {
       await db.transaction(async (tx) => {
         const root = firstRow(
@@ -223,18 +228,26 @@ export default defineAction({
             },
           );
         }
+        await mirrorDocumentComments(tx, comment.documentId, {
+          threadId: comment.threadId,
+        });
       });
       if (webhookEvents) scheduleContentWebhookDelivery();
     } else {
-      await db
-        .update(schema.documentComments)
-        .set(contentUpdates)
-        .where(
-          and(
-            eq(schema.documentComments.id, args.id),
-            eq(schema.documentComments.documentId, comment.documentId),
-          ),
-        );
+      await db.transaction(async (tx) => {
+        await tx
+          .update(schema.documentComments)
+          .set(contentUpdates)
+          .where(
+            and(
+              eq(schema.documentComments.id, args.id),
+              eq(schema.documentComments.documentId, comment.documentId),
+            ),
+          );
+        await mirrorDocumentComments(tx, comment.documentId, {
+          ids: [args.id],
+        });
+      });
     }
 
     await writeAppState("refresh-signal", { ts: Date.now() });

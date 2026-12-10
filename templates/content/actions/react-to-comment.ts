@@ -9,6 +9,10 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
+import {
+  mirrorDocumentComments,
+  prepareDocumentCommentMirror,
+} from "../server/lib/document-comment-mirror.js";
 import { assertAgentsMayCommentOnPage } from "./_document-agent-lock.js";
 
 /** A reaction is one short emoji, not free text. */
@@ -65,17 +69,19 @@ export default defineAction({
         errorCode: "not_found",
       });
 
-    if (args.active) {
-      await db.transaction(async (tx) => {
-        // Locked so a delete of the comment either waits and then removes
-        // this reaction with the others, or finishes first.
-        const comments = await tx
-          .select({ id: schema.documentComments.id })
-          .from(schema.documentComments)
-          .where(commentWhere)
-          .limit(1)
-          .for("share");
-        if (comments.length === 0) notFound();
+    await prepareDocumentCommentMirror();
+    await db.transaction(async (tx) => {
+      // Locked so a delete of the comment either waits and then removes this
+      // reaction with the others, or finishes first, and so that two people
+      // reacting at once each copy the other's reaction to the review kit.
+      const comments = await tx
+        .select({ id: schema.documentComments.id })
+        .from(schema.documentComments)
+        .where(commentWhere)
+        .limit(1)
+        .for("update");
+      if (comments.length === 0) notFound();
+      if (args.active) {
         await tx
           .insert(schema.documentCommentReactions)
           .values({
@@ -87,24 +93,21 @@ export default defineAction({
             reaction: args.reaction,
           })
           .onConflictDoNothing();
+      } else {
+        await tx
+          .delete(schema.documentCommentReactions)
+          .where(
+            and(
+              eq(schema.documentCommentReactions.commentId, args.commentId),
+              eq(schema.documentCommentReactions.actorEmail, actorEmail),
+              eq(schema.documentCommentReactions.reaction, args.reaction),
+            ),
+          );
+      }
+      await mirrorDocumentComments(tx, args.documentId, {
+        ids: [args.commentId],
       });
-    } else {
-      const comments = await db
-        .select({ id: schema.documentComments.id })
-        .from(schema.documentComments)
-        .where(commentWhere)
-        .limit(1);
-      if (comments.length === 0) notFound();
-      await db
-        .delete(schema.documentCommentReactions)
-        .where(
-          and(
-            eq(schema.documentCommentReactions.commentId, args.commentId),
-            eq(schema.documentCommentReactions.actorEmail, actorEmail),
-            eq(schema.documentCommentReactions.reaction, args.reaction),
-          ),
-        );
-    }
+    });
 
     await writeAppState("refresh-signal", { ts: Date.now() });
     return {
