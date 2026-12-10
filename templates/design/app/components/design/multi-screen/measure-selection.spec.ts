@@ -191,7 +191,7 @@ describe("selection measurement lifecycle", () => {
           activeBreakpointWidthState: breakpointWidth,
           breakpointFramesHidden: viewMode === "single",
           locallyPinnedHeightIds: new Set(),
-        })[0];
+        }).find((item) => item.id === "screen-a");
         if (!screen) throw new Error("Expected screen fixture");
         useSelectionMeasurement({
           selectedElement: selected,

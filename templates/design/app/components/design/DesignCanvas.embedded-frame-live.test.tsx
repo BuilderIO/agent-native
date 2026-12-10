@@ -131,13 +131,13 @@ describe("DesignCanvas live embedded-frame offset", () => {
         expect(onElementSelect).not.toHaveBeenCalled();
         expect(onElementMarqueeSelect).not.toHaveBeenCalled();
         let snapshotNodeReads = 0;
-        const snapshotNode = {
-          path: [],
-          get styles() {
+        const snapshotNode = { path: [] };
+        Object.defineProperty(snapshotNode, "styles", {
+          get() {
             snapshotNodeReads += 1;
             return { color: "red" };
           },
-        };
+        });
         const selection = {
           ...valid,
           portableStyleSnapshot: { version: 1, nodes: [snapshotNode] },
