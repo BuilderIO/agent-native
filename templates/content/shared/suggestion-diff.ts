@@ -866,6 +866,25 @@ export function suggestionDiffParts(
   return parts && absorbIncidentalEqualities(parts);
 }
 
+const MARK_OPENING = /^(?:<span\b[^>]*>|[*~`[])+/u;
+const MARK_CLOSING = /(?:<\/span>|\]\([^\s)]*\)|[*~`])+$/u;
+
+function textEdges(text: string, at: number, marked: MarkedSourceRanges) {
+  let first = 0;
+  let last = text.length;
+  for (const run of marked) {
+    const from = run.from - at;
+    const to = run.to - at;
+    if (from === 0 && to > 0)
+      first = MARK_OPENING.exec(text.slice(0, to))?.[0].length ?? 0;
+    if (to === text.length && from < to)
+      last =
+        to -
+        (MARK_CLOSING.exec(text.slice(Math.max(0, from)))?.[0].length ?? 0);
+  }
+  return { first, last };
+}
+
 function wholeWordReplacements(
   before: string,
   operations: MarkdownSuggestionOperation[],
@@ -879,6 +898,7 @@ function wholeWordReplacements(
     members: MarkdownSuggestionOperation[];
   };
   const groups: Group[] = [];
+  let shift = 0;
   for (const operation of operations) {
     const { from, to } = operation.anchor;
     const removed = operation.before.changedText;
@@ -905,12 +925,20 @@ function wholeWordReplacements(
       group.reach.from -= characterBefore(before, group.reach.from).length;
     while (reachesAfter && isWordAt(before, group.reach.to))
       group.reach.to += characterAt(before, group.reach.to).length;
-    const sides = [removed, inserted];
-    if (sides.some((side) => (side ? isWordAt(side, 0) : isWordAt(before, to))))
+    const sides = [
+      { text: removed, ...textEdges(removed, from, beforeMarked) },
+      { text: inserted, ...textEdges(inserted, from + shift, afterMarked) },
+    ];
+    shift += inserted.length - removed.length;
+    if (
+      sides.some(({ text, first }) =>
+        text ? isWordAt(text, first) : isWordAt(before, to),
+      )
+    )
       group.from = group.reach.from;
     if (
-      sides.some((side) =>
-        side ? isWordBefore(side, side.length) : isWordBefore(before, from),
+      sides.some(({ text, last }) =>
+        text ? isWordBefore(text, last) : isWordBefore(before, from),
       )
     )
       group.to = group.reach.to;

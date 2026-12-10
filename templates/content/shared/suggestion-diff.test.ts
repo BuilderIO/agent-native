@@ -796,6 +796,33 @@ describe("suggestion decomposition", () => {
     expectIntactOperations(before, after, operations);
   });
 
+  it.each([
+    ["co**operate**.", "co**-re-operate**."],
+    ["co**oper**ate.", "co**X**ate."],
+    ["preco**oper**ation.", "prexo**up**ation."],
+  ])(
+    "keeps a word whole when its formatting starts or ends inside it in %j",
+    (before, after) => {
+      for (const operations of [
+        markdownSuggestionOperations(before, after),
+        markdownSuggestionOperationsForFindReplace({
+          before,
+          find: before,
+          replace: after,
+          start: 0,
+        }),
+      ]) {
+        expect(
+          operations.map((item) => [
+            item.before.changedText,
+            item.after.changedText,
+          ]),
+        ).toEqual([[before.slice(0, -1), after.slice(0, -1)]]);
+        expectIntactOperations(before, after, operations);
+      }
+    },
+  );
+
   it("keeps deleted words with the word edit they lead into", () => {
     const before = "**Plan:** We should probably think about moving it.";
     const after = "**Plan:** We should move it.";
