@@ -99,9 +99,7 @@ async function openActionsMenu(): Promise<void> {
   );
   if (!trigger) throw new Error("Missing Figma link actions menu");
   await act(async () => {
-    trigger.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
-    );
+    trigger.click();
     await Promise.resolve();
   });
 }

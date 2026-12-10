@@ -15,6 +15,7 @@ import { usesOrganizationLogoRoute } from "../../shared/organization-logo.js";
 import { recordingSharePath } from "../../shared/recording-link.js";
 import { contentDocReaderRole } from "../lib/content-doc-grant.js";
 import { organizationLogoAbsoluteUrl } from "../lib/organization-logo.js";
+import { isRecordingExpired } from "../lib/recording-page-access.js";
 import {
   absoluteUrl,
   recordingShareEmailExtras,
@@ -76,6 +77,12 @@ registerShareableResource({
     }),
   getDb,
   ownerAccessIgnoresOrg: true,
+  accessRequests: true,
+  availability: {
+    columns: ["trashedAt", "expiresAt"],
+    isAvailable: (recording) =>
+      !recording.trashedAt && !isRecordingExpired(recording.expiresAt),
+  },
 });
 registerHostAccessResolver("recording", contentDocReaderRole, {
   includeSignedOut: true,
@@ -193,7 +200,8 @@ registerIdentityColumns([
     column: "author_email",
     emailChange: "rekey",
     offboard: "retain",
-    reason: "Authorizes resolving your own comments; comments stay as history.",
+    reason:
+      "Comments from before they moved to the review kit, kept as history.",
   },
   {
     table: "recording_reactions",

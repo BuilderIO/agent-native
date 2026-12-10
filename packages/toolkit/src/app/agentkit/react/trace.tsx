@@ -1,16 +1,21 @@
 import { IconChevronRight } from "@tabler/icons-react";
 import {
   createContext,
-  useCallback,
   useContext,
   useId,
   useLayoutEffect,
-  useMemo,
   useState,
   type ComponentProps,
+  type ReactNode,
 } from "react";
 
-import { useUntilFoundContent } from "./disclosure-content.js";
+import { Button } from "../../../ui/base-ui/button.js";
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from "../../../ui/base-ui/collapsible.js";
+import { useDeferredDisclosureContent } from "./disclosure-content.js";
 
 /** Omitted status is finished work. */
 export type TraceStatus = "running" | "error" | "pending";
@@ -83,60 +88,35 @@ export function TraceDescription({
   );
 }
 
-interface TraceCollapsibleState {
+const TracePanelContext = createContext<{
+  id: string;
   open: boolean;
-  setOpen: (open: boolean) => void;
-  contentId: string;
-  contentRendered: boolean;
-  setContentRendered: (rendered: boolean) => void;
-}
-
-const TraceCollapsibleContext = createContext<TraceCollapsibleState | null>(
-  null,
-);
-
-function useTraceCollapsibleState(part: string): TraceCollapsibleState {
-  const state = useContext(TraceCollapsibleContext);
-  if (!state) throw new Error(`${part} must be inside TraceCollapsible.`);
-  return state;
-}
+  findable: boolean;
+  setFindable: (findable: boolean) => void;
+} | null>(null);
 
 export type TraceCollapsibleOpenProps =
   | { open?: undefined; onOpenChange?: (open: boolean) => void }
   | { open: boolean; onOpenChange: (open: boolean) => void };
 
 export function TraceCollapsible({
-  open: controlledOpen,
-  defaultOpen = false,
-  onOpenChange,
   className,
   ...props
 }: Omit<ComponentProps<"div">, "onToggle"> &
   TraceCollapsibleOpenProps & { defaultOpen?: boolean | undefined }) {
-  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
-  const open = controlledOpen ?? uncontrolledOpen;
-  const [contentRendered, setContentRendered] = useState(false);
-  const contentId = useId();
-  const setOpen = useCallback(
-    (next: boolean) => {
-      if (controlledOpen === undefined) setUncontrolledOpen(next);
-      onOpenChange?.(next);
-    },
-    [controlledOpen, onOpenChange],
-  );
-  const state = useMemo(
-    () => ({ open, setOpen, contentId, contentRendered, setContentRendered }),
-    [open, setOpen, contentId, contentRendered],
-  );
+  const id = useId();
+  const [findable, setFindable] = useState(false);
   return (
-    <TraceCollapsibleContext.Provider value={state}>
-      <div
-        data-slot="trace-collapsible"
-        data-state={open ? "open" : "closed"}
-        className={classes("agentkit-trace-collapsible", className)}
-        {...props}
-      />
-    </TraceCollapsibleContext.Provider>
+    <Collapsible
+      data-slot="trace-collapsible"
+      className={classes("agentkit-trace-collapsible", className)}
+      render={(element, { open }) => (
+        <TracePanelContext.Provider value={{ id, open, findable, setFindable }}>
+          <div {...element} data-state={open ? "open" : "closed"} />
+        </TracePanelContext.Provider>
+      )}
+      {...props}
+    />
   );
 }
 
@@ -144,32 +124,24 @@ export function TraceCollapsible({
 export function TraceCollapsibleTrigger({
   className,
   children,
-  onClick,
   ...props
 }: Omit<ComponentProps<"button">, "type">) {
-  const { open, setOpen, contentId, contentRendered } =
-    useTraceCollapsibleState("TraceCollapsibleTrigger");
+  const panel = useContext(TracePanelContext);
   return (
-    <button
-      type="button"
+    <CollapsibleTrigger
       data-slot="trace-collapsible-trigger"
+      aria-controls={panel?.findable || panel?.open ? panel.id : undefined}
       data-expandable="true"
-      aria-expanded={open}
-      aria-controls={contentRendered ? contentId : undefined}
       className={classes("agentkit-disclosure-summary", className)}
-      onClick={(event) => {
-        onClick?.(event);
-        if (!event.defaultPrevented) setOpen(!open);
-      }}
+      render={<Button type="button" size="md" variant="ghost" color="gray" />}
       {...props}
     >
       {children}
       <IconChevronRight
         aria-hidden="true"
         className="agentkit-icon agentkit-disclosure-chevron"
-        data-open={open ? "true" : "false"}
       />
-    </button>
+    </CollapsibleTrigger>
   );
 }
 
@@ -180,60 +152,41 @@ export function TraceCollapsibleContent({
   children,
   ...props
 }: Omit<ComponentProps<"div">, "id" | "hidden"> & { keepMounted?: boolean }) {
-  const { open, setOpen, contentId, setContentRendered } =
-    useTraceCollapsibleState("TraceCollapsibleContent");
-  const rendered = open || keepMounted;
+  const panel = useContext(TracePanelContext);
+  const setFindable = panel?.setFindable;
   useLayoutEffect(() => {
-    setContentRendered(rendered);
-    return () => setContentRendered(false);
-  }, [rendered, setContentRendered]);
-  if (keepMounted) {
-    return (
-      <KeptTraceContent
-        open={open}
-        onReveal={() => setOpen(true)}
-        id={contentId}
-        className={className}
-        {...props}
-      >
-        {children}
-      </KeptTraceContent>
-    );
-  }
-  return open ? (
-    <div
-      id={contentId}
+    if (!keepMounted || !setFindable) return;
+    setFindable(true);
+    return () => setFindable(false);
+  }, [keepMounted, setFindable]);
+  return (
+    <CollapsiblePanel
+      id={panel?.id}
       data-slot="trace-collapsible-content"
-      data-state="open"
       className={classes("agentkit-trace-content", className)}
+      hiddenUntilFound={keepMounted}
       {...props}
     >
-      {children}
-    </div>
-  ) : null;
+      <div className="agentkit-trace-content-inner">
+        {keepMounted ? (
+          <FindableTraceContent open={panel?.open ?? false}>
+            {children}
+          </FindableTraceContent>
+        ) : (
+          children
+        )}
+      </div>
+    </CollapsiblePanel>
+  );
 }
 
-function KeptTraceContent({
-  open,
-  onReveal,
-  className,
+function FindableTraceContent({
   children,
-  ...props
-}: Omit<ComponentProps<"div">, "hidden"> & {
+  open,
+}: {
+  children: ReactNode;
   open: boolean;
-  onReveal: () => void;
 }) {
-  const { ref, mounted } = useUntilFoundContent(open, onReveal);
-  return (
-    <div
-      ref={ref}
-      data-slot="trace-collapsible-content"
-      data-state={open ? "open" : "closed"}
-      hidden={!open}
-      className={classes("agentkit-trace-content", className)}
-      {...props}
-    >
-      {mounted ? children : null}
-    </div>
-  );
+  const mounted = useDeferredDisclosureContent(open);
+  return mounted ? children : null;
 }

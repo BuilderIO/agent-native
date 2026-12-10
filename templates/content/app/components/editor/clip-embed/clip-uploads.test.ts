@@ -565,12 +565,19 @@ describe("beginClipUpload", () => {
 
   it("cancels in Clips once chunks keep failing past the last retry", async () => {
     const sent = stubFetch([500, 500, 500, 500, 500]);
-    await beginClipUpload({
-      file,
-      ticket,
-      documentId: "doc_1",
-      blockId: BLOCK_ID,
-    });
+    vi.useFakeTimers();
+    try {
+      const upload = beginClipUpload({
+        file,
+        ticket,
+        documentId: "doc_1",
+        blockId: BLOCK_ID,
+      });
+      await vi.runAllTimersAsync();
+      await upload;
+    } finally {
+      vi.useRealTimers();
+    }
     expect(sent.filter(isCancel)).toHaveLength(1);
     expect(lastWritten()).toMatchObject({ uploads: [{ phase: "failed" }] });
   });

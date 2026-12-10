@@ -2,7 +2,7 @@
  * Part: heading
  *
  *   <h1–h6 class="heading" data-size="0–9"
- *          [data-weight="light|regular|medium|semibold|bold"]
+ *          [data-weight="light|regular|medium|strong|semibold|bold"]
  *          [data-align="left|center|right"]
  *          [data-trim="normal|start|end|both"] [data-truncate]
  *          [data-wrap="wrap|nowrap|pretty|balance"]

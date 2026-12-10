@@ -351,7 +351,7 @@ describe("tracking captureException", () => {
           appId: "calendar",
           threadId: "thr_1",
           runId: "run_1",
-          threadUrl: "https://calendar.agent-native.com/?thread=thr_1",
+          threadUrl: "https://calendar.agent-native.com/?agentThread=thr_1",
           userScope: "org",
           errorCode: "credential_rejected",
         },
@@ -363,7 +363,7 @@ describe("tracking captureException", () => {
       appId: "calendar",
       threadId: "thr_1",
       runId: "run_1",
-      threadUrl: "https://calendar.agent-native.com/?thread=thr_1",
+      threadUrl: "https://calendar.agent-native.com/?agentThread=thr_1",
       userScope: "org",
       errorCode: "credential_rejected",
     });

@@ -131,7 +131,66 @@ describe("createServer", () => {
     expect(res.headers.get("Access-Control-Allow-Headers")).toContain(
       "X-User-Timezone",
     );
+    expect(res.headers.get("Access-Control-Allow-Headers")).toContain(
+      "X-User-Locale",
+    );
   });
+
+  it.each([
+    "https://520ba469ac5783c72c33d79bea940871.claudemcpcontent.com",
+    "https://shakira-professor-conscious-frederick-trycloudflare-com.web-sandbox.oaiusercontent.com",
+  ])(
+    "allows MCP app authorization preflights in production from %s",
+    async (origin) => {
+      const prevNodeEnv = process.env.NODE_ENV;
+      process.env.NODE_ENV = "production";
+      try {
+        const { app } = createServer();
+
+        const res = await app.request("http://localhost/home", {
+          method: "OPTIONS",
+          headers: {
+            origin,
+            "access-control-request-method": "GET",
+            "access-control-request-headers": "authorization",
+          },
+        });
+
+        expect(res.status).toBe(204);
+        expect(res.headers.get("Access-Control-Allow-Origin")).toBe(origin);
+        expect(res.headers.get("Access-Control-Allow-Headers")).toContain(
+          "Authorization",
+        );
+
+        const embedTargetRes = await app.request("http://localhost/home", {
+          method: "OPTIONS",
+          headers: {
+            origin,
+            "access-control-request-method": "GET",
+            "access-control-request-headers": "x-agent-native-embed-target",
+          },
+        });
+        expect(embedTargetRes.status).toBe(204);
+        expect(embedTargetRes.headers.get("Access-Control-Allow-Origin")).toBe(
+          origin,
+        );
+
+        const rejectedRes = await app.request("http://localhost/home", {
+          method: "OPTIONS",
+          headers: {
+            origin: "https://evil.example",
+            "access-control-request-method": "GET",
+            "access-control-request-headers": "authorization",
+          },
+        });
+        expect(
+          rejectedRes.headers.get("Access-Control-Allow-Origin"),
+        ).toBeNull();
+      } finally {
+        process.env.NODE_ENV = prevNodeEnv;
+      }
+    },
+  );
 
   it.each([
     { code: "57014", status: 503 },
@@ -290,6 +349,23 @@ describe("createServer", () => {
     const body = await configured.json();
     expect(body.configuration.issues).toEqual([]);
     expect(JSON.stringify(body)).not.toContain("secret-notion-value");
+  });
+
+  it("keeps secret strength out of the public configuration probe", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("DATABASE_URL", "postgres://deploy.example/db");
+    vi.stubEnv("BETTER_AUTH_SECRET", "short");
+    vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+    vi.stubEnv("A2A_SECRET", "also-short");
+    const { app } = createServer();
+
+    const res = await app.request(
+      "http://localhost/_agent-native/ping?configuration=1",
+    );
+
+    const { configuration } = await res.json();
+    expect(configuration.issues).toEqual([]);
+    expect(JSON.stringify(configuration)).not.toContain("too short");
   });
 
   describe("missing-settings line of the configuration probe", () => {

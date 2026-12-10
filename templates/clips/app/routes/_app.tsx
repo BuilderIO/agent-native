@@ -1,4 +1,5 @@
 import { useLab } from "@agent-native/core/client/labs";
+import { useIsMcpAppWidgetEmbed } from "@agent-native/core/client/mcp-app-host";
 import { CLIPS_MEETINGS, CLIPS_VOICE_DICTATION } from "@shared/labs";
 import { useEffect, useRef } from "react";
 import { Outlet, useNavigate } from "react-router";
@@ -68,10 +69,11 @@ function useGlobalSequenceShortcuts() {
 }
 
 export default function AppLayoutRoute() {
+  const mcpAppWidgetEmbed = useIsMcpAppWidgetEmbed();
   useAutoTitleBridge();
   useTransactionalEmailBridge();
   useGlobalSequenceShortcuts();
-  useLocalRecordingRecovery();
+  useLocalRecordingRecovery(!mcpAppWidgetEmbed);
 
   return (
     <LibraryLayout>

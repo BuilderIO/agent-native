@@ -57,6 +57,7 @@ export default createAgentChatPlugin({
   mcp: {
     appApprovalPage: true,
     readOnlyResources: true,
+    servesAnSkill: true,
     taskCandidates: async ({ callableActionNames, signal }) => {
       signal.throwIfAborted();
       if (!callableActionNames.includes("open_app")) return [];
@@ -109,6 +110,7 @@ export default createAgentChatPlugin({
 Default posture:
 - Treat Slack and Telegram as shared entrypoints into the workspace.
 - Prefer direct call_app_action (checking list_app_actions first when action names or inputs are unknown) for single-app reads, lookups, navigation, and simple mutations so standard turns finish in one LLM hop. Reserve ask_app for multi-step specialist sub-workflows that genuinely need the target app's own agent reasoning. Pass viewportMode: "background" on secondary cross-app lookups so they cannot hijack the visible foreground pane.
+- A tag @[Name|app:<id>] in a user message (listed under Referenced items as [app]) means the user is referring to app <id>; still choose the tools yourself.
 - Keep durable memory and operating instructions in resources rather than ephemeral chat.
 - Prefer replying in the current external thread unless the user explicitly asks you to send to a saved destination.
 

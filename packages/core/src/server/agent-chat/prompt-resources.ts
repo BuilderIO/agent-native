@@ -1,3 +1,4 @@
+import { isContextLeftOut } from "../../agent/context-xray/leave-out.js";
 import {
   JEV_TIMEOUT_MS,
   rankJevCandidatesWithStatus,
@@ -36,10 +37,11 @@ import {
   workspaceResourceOwner,
 } from "../../resources/store.js";
 import type { ContextStatus } from "../../shared/context-status.js";
-import type {
-  ContextGovernanceTier,
-  ContextManifestSourceRef,
-  ContextSystemProvenance,
+import {
+  CORE_CONTEXT_LEAVE_OUT_ITEMS,
+  type ContextGovernanceTier,
+  type ContextManifestSourceRef,
+  type ContextSystemProvenance,
 } from "../../shared/context-xray.js";
 import { discoverAgentContextAgentsWithDirectoryStatus } from "../agent-context-agents.js";
 import type {
@@ -56,12 +58,15 @@ import {
 } from "../request-context.js";
 import { selectWorkspaceAppCandidates } from "../workspace-app-selection.js";
 import {
+  isModelInvocableSkill,
   isRuntimeVisibleScope,
   parseSkillFrontmatter,
+  skillListingDescription,
   sortResourceSkills,
 } from "./skill-frontmatter.js";
 
 const SHARED_PROMPT_RESOURCE_MAX_CHARS = 30_000;
+const REQUIRED_SKILL_MAX_CHARS = 100_000;
 export const COMPACT_PROMPT_RESOURCE_MAX_CHARS = 6_000;
 export const COMPACT_PROMPT_RESOURCES_TOTAL_MAX_CHARS = 48_000;
 const PROMPT_CONTEXT_PROVIDER_MAX_CHARS = 8_000;
@@ -167,7 +172,6 @@ export function compactPromptLine(value: string, maxChars: number): string {
 const SHARED_RESOURCE_INDEX_LIMIT = 40;
 const PROMPT_SKILL_SUMMARY_LIMIT = 40;
 const PROMPT_SKILL_READ_BATCH_SIZE = 40;
-const PROMPT_SKILL_MAX_READ_BATCHES = 5;
 const PROMPT_SKILL_READ_BUDGET_MS = 2_000;
 const PROMPT_INSTRUCTION_SUMMARY_LIMIT = 20;
 const PROMPT_SUMMARY_DESCRIPTION_MAX_CHARS = 180;
@@ -285,15 +289,19 @@ export function promptResourceManifestSections(
     const path =
       xmlAttribute(attrs, "path") ?? xmlAttribute(attrs, "name") ?? "";
     const name = xmlAttribute(attrs, "name") ?? (path || "resource");
-    const index = scope.startsWith("workspace")
-      ? workspaceIndex++
-      : scope.startsWith("shared")
-        ? sharedIndex++
-        : 0;
+    const requiredSkill = xmlAttribute(attrs, "required") === "true";
+    const index = requiredSkill
+      ? -1
+      : scope.startsWith("workspace")
+        ? workspaceIndex++
+        : scope.startsWith("shared")
+          ? sharedIndex++
+          : 0;
     const classification = resourceManifestClassification(scope, path, index);
     sections.push({
-      label: name,
       ...classification,
+      label: requiredSkill ? `Required skill: ${name}` : name,
+      governance: requiredSkill ? "required" : classification.governance,
       content: match[2] ?? "",
       sourceRef: {
         ...(path ? { path } : {}),
@@ -443,14 +451,27 @@ function ensureSentence(value: string): string {
  *  registry actually has for reading a skill; with none, the index is dropped
  *  because it would send the model to a tool it cannot call. */
 export function buildCompactSkillsSummary(
-  skills: ReadonlyArray<{ meta: { name: string; description?: string } }>,
+  allSkills: ReadonlyArray<{
+    meta: {
+      name: string;
+      description?: string;
+      whenToUse?: string;
+      disableModelInvocation?: boolean;
+    };
+  }>,
   skillReadTool: string | null,
+  options?: { maxEntries?: number; maxDescriptionChars?: number },
 ): string | null {
+  const skills = allSkills.filter((s) => isModelInvocableSkill(s.meta));
   if (skills.length === 0 || !skillReadTool) return null;
-  const listedSkills = skills.slice(0, PROMPT_SKILL_SUMMARY_LIMIT);
+  const listedSkills = skills.slice(
+    0,
+    options?.maxEntries ?? PROMPT_SKILL_SUMMARY_LIMIT,
+  );
   const lines = listedSkills.map((s) => {
-    const description = s.meta.description?.trim()
-      ? ` - ${ensureSentence(compactPromptLine(s.meta.description, PROMPT_SUMMARY_DESCRIPTION_MAX_CHARS))}`
+    const listing = skillListingDescription(s.meta);
+    const description = listing
+      ? ` - ${ensureSentence(compactPromptLine(listing, options?.maxDescriptionChars ?? PROMPT_SUMMARY_DESCRIPTION_MAX_CHARS))}`
       : "";
     return `- \`${s.meta.name}\`${description} Read with \`${skillReadTool} --slug "${skillDocsSlug(s.meta.name)}"\` before starting a task it applies to; reuse that page for the rest of the conversation.`;
   });
@@ -494,6 +515,7 @@ export function promptResourceBlock(input: {
   path?: string;
   maxChars?: number;
   readHint?: string | null;
+  requiredSkill?: boolean;
 }): string | null {
   const normalizedPath = input.path
     ? normalizeResourcePathForPrompt(input.path)
@@ -508,8 +530,12 @@ export function promptResourceBlock(input: {
   const pathAttr = normalizedPath
     ? ` path="${escapeXmlAttribute(normalizedPath)}"`
     : "";
-  const fenced = content.replace(/<(?=\s*\/?\s*resource\b)/gi, "&lt;");
-  return `<resource name="${escapeXmlAttribute(input.name)}" scope="${escapeXmlAttribute(input.scope)}"${pathAttr}>\n${fenced}\n</resource>`;
+  const fenced = content.replace(
+    /<(?=\s*\/?\s*(?:resource|required-skills)\b)/gi,
+    "&lt;",
+  );
+  const requiredAttr = input.requiredSkill ? ' required="true"' : "";
+  return `<resource name="${escapeXmlAttribute(input.name)}" scope="${escapeXmlAttribute(input.scope)}"${pathAttr}${requiredAttr}>\n${fenced}\n</resource>`;
 }
 
 export interface PromptSection {
@@ -787,10 +813,15 @@ class RequiredSkillReadError extends Error {
 
 async function loadResourceSkillPromptEntries(
   owner: string,
-  orgId?: string | null,
-  includeSupportingFiles = true,
+  orgId: string | null | undefined,
+  {
+    includeSupportingFiles,
+    maxEntries,
+    maxDescriptionChars,
+  }: ReturnType<typeof getAppConfig>["agent"]["promptSkills"],
 ): Promise<{
   entries: ResourceSkillPromptEntry[];
+  requiredBlocks: string[];
   total: number;
   metadataRead: number;
   hasOmittedSkills: boolean;
@@ -829,22 +860,33 @@ async function loadResourceSkillPromptEntries(
       includeSupportingFiles
         ? resources
         : resources.filter((resource) => isSkillPath(resource.path));
-    const sorted = [
-      ...sortResourceSkills(listed(required), { owner, ...inOrg }),
-      ...sortResourceSkills(listed(rest), { owner, ...inOrg }),
-    ];
-    const requiredIds = new Set(required.map((resource) => resource.id));
+    const requiredSkills = sortResourceSkills(listed(required), {
+      owner,
+      ...inOrg,
+    });
+    const optionalSkills = sortResourceSkills(listed(rest), {
+      owner,
+      ...inOrg,
+    });
+    const sorted = [...requiredSkills, ...optionalSkills];
+    const requiredIds = new Set(requiredSkills.map((resource) => resource.id));
     const seen = new Set<string>();
     const entries: ResourceSkillPromptEntry[] = [];
+    const requiredBlocks: string[] = [];
     let metadataRead = 0;
     let hasOmittedSkills = false;
     const deadlineAt = Date.now() + PROMPT_SKILL_READ_BUDGET_MS;
+    const maxReadBatches =
+      Math.ceil(
+        (requiredSkills.length + maxEntries) / PROMPT_SKILL_READ_BATCH_SIZE,
+      ) + 4;
     for (
       let batch = 0;
-      batch < PROMPT_SKILL_MAX_READ_BATCHES &&
       metadataRead < sorted.length &&
-      entries.length < PROMPT_SKILL_SUMMARY_LIMIT &&
-      (batch === 0 || Date.now() < deadlineAt);
+      (metadataRead < requiredSkills.length ||
+        (batch < maxReadBatches &&
+          entries.length < maxEntries &&
+          (batch === 0 || Date.now() < deadlineAt)));
       batch++
     ) {
       const skillCandidates = sorted.slice(
@@ -889,34 +931,72 @@ async function loadResourceSkillPromptEntries(
             })
         : new Set<string>();
       for (const { resource, full, meta } of parsed) {
-        if (!full?.content || !meta) continue;
+        const isRequired = requiredIds.has(resource.id);
+        if (!full?.content || !meta) {
+          if (isRequired)
+            throw new RequiredSkillReadError(
+              `Missing required skill: ${resource.path}`,
+            );
+          continue;
+        }
         const name = meta.name || getSkillNameFromPath(resource.path);
-        if (!name || seen.has(name)) continue;
+        if (!name || (!isRequired && seen.has(name))) continue;
         // A Required skill holds its name even when it isn't listed, so a
         // same-named one of the person's own stays unused, as references and
         // Settings have it.
-        if (requiredIds.has(resource.id)) seen.add(name);
+        if (isRequired) seen.add(name);
         if (
           !isRuntimeVisibleScope(meta.scope) ||
-          (meta.requiresLab && !enabledLabs.has(meta.requiresLab)) ||
-          meta.userInvocable === false
+          (meta.requiresLab && !enabledLabs.has(meta.requiresLab))
         ) {
           continue;
         }
-        if (entries.length >= PROMPT_SKILL_SUMMARY_LIMIT) {
+        if (!isRequired && !isModelInvocableSkill(meta)) {
+          seen.add(name);
+          continue;
+        }
+        const scope = resourceScopeForOwner(resource.owner, owner);
+        if (isRequired) {
+          const block = promptResourceBlock({
+            name,
+            path: resource.path,
+            scope:
+              resource.owner === SHARED_OWNER
+                ? scope
+                : resource.owner === sharedResourceOwner(orgId)
+                  ? "organization"
+                  : scope,
+            content: parseFrontmatter(full.content)?.body ?? full.content,
+            maxChars: REQUIRED_SKILL_MAX_CHARS,
+            readHint: null,
+            requiredSkill: true,
+          });
+          if (!block)
+            throw new RequiredSkillReadError(
+              `Empty required skill: ${resource.path}`,
+            );
+          requiredBlocks.push(block);
+          continue;
+        }
+        if (entries.length >= maxEntries) {
           hasOmittedSkills = true;
           continue;
         }
         seen.add(name);
-        const scope = resourceScopeForOwner(resource.owner, owner);
         const description = compactPromptLine(
-          meta.description || "(no description)",
-          PROMPT_SUMMARY_DESCRIPTION_MAX_CHARS,
+          skillListingDescription(meta) || "(no description)",
+          maxDescriptionChars,
         );
         entries.push({ resource, full, name, description, scope });
       }
     }
-    return { entries, total: sorted.length, metadataRead, hasOmittedSkills };
+    return {
+      entries,
+      requiredBlocks,
+      total: sorted.length,
+      metadataRead,
+      hasOmittedSkills,
+    };
   } catch (error) {
     if (
       error instanceof RequiredSkillLabsReadError ||
@@ -925,25 +1005,31 @@ async function loadResourceSkillPromptEntries(
     ) {
       throw error;
     }
-    return { entries: [], total: 0, metadataRead: 0, hasOmittedSkills: false };
+    return {
+      entries: [],
+      requiredBlocks: [],
+      total: 0,
+      metadataRead: 0,
+      hasOmittedSkills: false,
+    };
   }
 }
 
-async function loadResourceSkillsPromptBlock(
-  owner: string,
-  orgId?: string | null,
-  runtimeToolHints = true,
-  includeSupportingFiles = true,
-): Promise<string | null> {
-  const { entries, total, metadataRead, hasOmittedSkills } =
-    await loadResourceSkillPromptEntries(owner, orgId, includeSupportingFiles);
+function buildResourceSkillsCatalog(
+  {
+    entries,
+    total,
+    metadataRead,
+    hasOmittedSkills,
+  }: Awaited<ReturnType<typeof loadResourceSkillPromptEntries>>,
+  runtimeToolHints: boolean,
+): string | null {
   const inspectionLimited = total > metadataRead;
   const inspectionNotice = inspectionLimited
     ? `Skill inspection is incomplete after ${metadataRead} candidate read attempts; uninspected candidates remain.`
     : null;
   if (!runtimeToolHints) {
     const blocks = entries
-      .slice(0, PROMPT_SKILL_SUMMARY_LIMIT)
       .map(({ resource, full, scope }) =>
         promptResourceBlock({
           name: resource.path,
@@ -967,15 +1053,13 @@ async function loadResourceSkillsPromptBlock(
       );
     return blocks.join("\n\n") || null;
   }
-  const lines = entries
-    .slice(0, PROMPT_SKILL_SUMMARY_LIMIT)
-    .map(
-      ({ resource, name, description, scope }) =>
-        `- \`${name}\` at resource \`${resource.path}\` (${scope}) - ${ensureSentence(description)} ${resourceToolHint(
-          "read",
-          `\`path: "${resource.path}"\` and \`scope: "${scope}"\` before starting a task it applies to`,
-        )}`,
-    );
+  const lines = entries.map(
+    ({ resource, name, description, scope }) =>
+      `- \`${name}\` at resource \`${resource.path}\` (${scope}) - ${ensureSentence(description)} ${resourceToolHint(
+        "read",
+        `\`path: "${resource.path}"\` and \`scope: "${scope}"\` before starting a task it applies to`,
+      )}`,
+  );
   if (lines.length === 0 && !inspectionNotice) return null;
   if (inspectionNotice) {
     lines.push(
@@ -1133,11 +1217,15 @@ async function collectJevMemoryPromptCandidates(input: {
   try {
     input.signal.throwIfAborted();
     const indexPaths = [
-      {
-        scope: "personal" as const,
-        owner: input.owner,
-        path: "memory/MEMORY.md",
-      },
+      ...(isContextLeftOut(CORE_CONTEXT_LEAVE_OUT_ITEMS.memory)
+        ? []
+        : [
+            {
+              scope: "personal" as const,
+              owner: input.owner,
+              path: "memory/MEMORY.md",
+            },
+          ]),
       ...(input.orgId
         ? [
             {
@@ -1967,7 +2055,8 @@ export async function loadResourcesForPrompt(
     promptPreloadDeadlineAt?: number;
   },
 ): Promise<string> {
-  const { includeSupportingFiles } = getAppConfig().agent.promptSkills;
+  const promptSkills = getAppConfig().agent.promptSkills;
+  const { includeSupportingFiles } = promptSkills;
   const promptPreloadDeadlineAt =
     opts?.promptPreloadDeadlineAt ?? Date.now() + JEV_PRELOAD_BUDGET_MS;
   await ensurePersonalDefaults(owner);
@@ -2041,9 +2130,13 @@ export async function loadResourcesForPrompt(
     });
     addSection(skillsBlock);
   } else if (skillReadTool) {
-    addSection(buildCompactSkillsSummary(runtimeSkills, skillReadTool));
+    addSection(
+      buildCompactSkillsSummary(runtimeSkills, skillReadTool, promptSkills),
+    );
   } else if (!runtimeToolHints) {
-    for (const skill of runtimeSkills) {
+    for (const skill of runtimeSkills.filter((s) =>
+      isModelInvocableSkill(s.meta),
+    )) {
       addSection(
         promptResourceBlock({
           name: skill.meta.name,
@@ -2102,7 +2195,7 @@ export async function loadResourcesForPrompt(
     personalAgents,
     personalInstructions,
     memoryInstructionsResult,
-    resourceSkillsBlock,
+    resourceSkills,
     organizationLearningsResult,
     appDefaultLearnings,
     memoryIndex,
@@ -2190,12 +2283,7 @@ export async function loadResourcesForPrompt(
           ok: true as const,
           value: null as Awaited<ReturnType<typeof resourceGetByPath>>,
         }),
-    loadResourceSkillsPromptBlock(
-      owner,
-      orgId,
-      runtimeToolHints,
-      includeSupportingFiles,
-    ),
+    loadResourceSkillPromptEntries(owner, orgId, promptSkills),
     includeOrganizationResources
       ? resourceGetByPath(organizationOwner, "LEARNINGS.md", { orgId }).then(
           (value) => ({ ok: true as const, value }),
@@ -2252,8 +2340,10 @@ export async function loadResourcesForPrompt(
   }
 
   if (includePersonalResources) {
-    addSection(personalAgents, "required");
-    addSections(personalInstructions, "user");
+    if (!isContextLeftOut(CORE_CONTEXT_LEAVE_OUT_ITEMS.personalInstructions)) {
+      addSection(personalAgents, "required");
+      addSections(personalInstructions, "user");
+    }
 
     const memoryInstructions = memoryInstructionsResult.value;
     if (memoryInstructions?.content.trim()) {
@@ -2273,7 +2363,13 @@ export async function loadResourcesForPrompt(
     }
   }
 
-  addSection(resourceSkillsBlock);
+  if (resourceSkills.requiredBlocks.length > 0) {
+    addSection(
+      `<required-skills>\nFollow these required skill instructions alongside AGENTS.md.\n\n${resourceSkills.requiredBlocks.join("\n\n")}\n</required-skills>`,
+      "required",
+    );
+  }
+  addSection(buildResourceSkillsCatalog(resourceSkills, runtimeToolHints));
 
   if (!organizationLearningsResult.ok) {
     throw new Error("Unable to read organization learnings.", {
@@ -2314,7 +2410,11 @@ export async function loadResourcesForPrompt(
     }
   }
 
-  if (includePersonalMemoryIndex && memoryIndex) {
+  if (
+    includePersonalMemoryIndex &&
+    memoryIndex &&
+    !isContextLeftOut(CORE_CONTEXT_LEAVE_OUT_ITEMS.memory)
+  ) {
     const trimmedMemoryIndex = memoryIndex.content.trim();
     const hasMemoryContent =
       trimmedMemoryIndex.length > 0 &&
@@ -2415,7 +2515,7 @@ export async function loadResourcesForPrompt(
     }
     if (budget.overflowChars > 0) {
       console.warn(
-        `[agent-native] required startup context alone exceeds the compact budget by ${budget.overflowChars.toLocaleString()} characters for ${selfAppId ?? "app"}; sending it over budget rather than truncating required context. Shrink workspace-core AGENTS.md or reduce discovered workspace apps.`,
+        `[agent-native] required startup context alone exceeds the compact budget by ${budget.overflowChars.toLocaleString()} characters for ${selfAppId ?? "app"}; sending it over budget rather than truncating required context. Review the size of required instructions and discovered workspace apps.`,
       );
     }
   }

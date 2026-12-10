@@ -16,14 +16,14 @@ const settings = vi.hoisted(() => ({
 vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestUserEmail: () => settings.email,
 }));
-vi.mock("@agent-native/core/settings", () => ({
-  getUserSetting: settings.read,
+vi.mock("@agent-native/core/localization/user-locale", () => ({
+  resolveUserLocale: settings.read,
 }));
 
 beforeEach(() => {
   settings.email = null;
   settings.read.mockReset();
-  settings.read.mockImplementation(async () => settings.value);
+  settings.read.mockImplementation(async () => settings.value ?? "en-US");
   settings.value = undefined;
 });
 
@@ -937,6 +937,32 @@ describe("Design final response guard: non-mutation request", () => {
   });
 });
 
+describe("Design final response guard: image edit", () => {
+  const request = "edit the image I imported to remove the background";
+  const assetsTool = "mcp__org_org-1_assets__edit-asset";
+
+  it("accepts a completed Assets image edit whatever the reply says", async () => {
+    expect(
+      await designFinalResponseGuard(
+        guardContext(request, {
+          text: "All set.",
+          toolResults: [toolResult(assetsTool, { assetId: "asset-2" })],
+        }),
+      ),
+    ).toBeNull();
+  });
+
+  it("still flags an image edit that failed", async () => {
+    expect(
+      await designFinalResponseGuard(
+        guardContext(request, {
+          toolResults: [toolResult(assetsTool, { error: "edit failed" }, true)],
+        }),
+      ),
+    ).not.toBeNull();
+  });
+});
+
 describe("Design final response guard: saved change", () => {
   it("skips a verified changed receipt", async () => {
     expect(
@@ -1299,7 +1325,7 @@ describe("Design final response guard: unsaved draft label", () => {
 
   it("uses the user's locale when one is set", async () => {
     settings.email = "user@example.com";
-    settings.value = { locale: "de-DE" };
+    settings.value = "de-DE";
 
     expect(
       await designFinalResponseGuard(guardContext(MUTATION_REQUEST)),
@@ -1307,10 +1333,7 @@ describe("Design final response guard: unsaved draft label", () => {
       exhaustedDraftPrefix:
         "In diesem Durchgang wurden keine Designänderungen gespeichert.",
     });
-    expect(settings.read).toHaveBeenCalledWith(
-      "user@example.com",
-      "localization",
-    );
+    expect(settings.read).toHaveBeenCalledWith("user@example.com");
   });
 
   it("falls back to the default locale for an unset preference", async () => {
@@ -1326,7 +1349,7 @@ describe("Design final response guard: unsaved draft label", () => {
 
   it("falls back to English and warns when the locale catalog cannot load", async () => {
     settings.email = "user@example.com";
-    settings.value = { locale: "de-DE" };
+    settings.value = "de-DE";
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     vi.doMock("../../app/i18n/de-DE.js", () => {
       throw new Error("catalog unavailable");

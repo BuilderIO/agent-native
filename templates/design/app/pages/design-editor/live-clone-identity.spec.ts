@@ -21,7 +21,12 @@ import { runScreenVisualDuplicateChange } from "@/pages/design-editor/commands/s
 import { runVisualDuplicateChange } from "@/pages/design-editor/commands/visual-duplicate-change";
 import type { DesignFile } from "@/pages/design-editor/types";
 
-vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 const ORIGINAL_NODE_ID = "an-aside-original";
 const CLONE_NODE_ID = "an-copy-dmhhtd51h4jy";

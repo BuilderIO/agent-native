@@ -37,6 +37,10 @@ import {
   useChatThreads,
   type ChatThreadScope,
 } from "@agent-native/core/client/agent-chat";
+import {
+  chatThreadIdFromSearch,
+  chatThreadQueryParams,
+} from "@agent-native/core/client/agent-sidebar-state";
 import { agentNativePath, appPath } from "@agent-native/core/client/api-path";
 import { getBrowserTabId } from "@agent-native/core/client/hooks";
 import { useChangeVersion } from "@agent-native/core/client/hooks";
@@ -48,6 +52,7 @@ import {
   useT,
 } from "@agent-native/core/client/i18n";
 import {
+  AGENT_THREAD_QUERY_PARAM,
   DEFAULT_REASONING_EFFORT,
   isReasoningEffort,
   resolveReasoningEffortSelection,
@@ -62,19 +67,17 @@ import {
   isLunaModel,
   resolvePreferredAgentModel,
 } from "@agent-native/toolkit/composer/model-selection";
-import { Button } from "@agent-native/toolkit/ui/button";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Popover,
-  PopoverAnchor,
-  PopoverContent,
-} from "@agent-native/toolkit/ui/popover";
-import { Skeleton } from "@agent-native/toolkit/ui/skeleton";
+  PopoverPopup,
+} from "@agent-native/toolkit/ui/base-ui/popover";
 import {
   Tooltip,
-  TooltipContent,
+  TooltipPopup,
   TooltipProvider,
   TooltipTrigger,
-} from "@agent-native/toolkit/ui/tooltip";
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { cn } from "@agent-native/toolkit/utils";
 import { IconPlus, IconHistory, IconX } from "@tabler/icons-react";
 import React, {
@@ -84,9 +87,9 @@ import React, {
   useLayoutEffect,
   useCallback,
 } from "react";
-import { toast } from "sonner";
 
 import { AgentKitTranscriptSkeleton } from "../agentkit/react/components.js";
+import { Skeleton, toast } from "../agentkit/react/controls.js";
 import {
   getAgentChatNavigationKey,
   type AgentChatNavigationKey,
@@ -96,13 +99,17 @@ import {
   AgentPanelTabCloseButton,
   closeAgentPanelTabOnKey,
 } from "./AgentPanelThreadTabs.js";
-import type {
-  AssistantChatProps,
-  AssistantChatHandle,
-  AssistantChatSnapshotSaveSource,
-  AssistantChatSendOptions,
+import {
+  AGENT_RESOURCE_CONTEXT_KEY,
+  type AssistantChatProps,
+  type AssistantChatHandle,
+  type AssistantChatSnapshotSaveSource,
+  type AssistantChatSendOptions,
 } from "./chat/surface-types.js";
-import { fallbackChatTitle } from "./fallback-chat-title.js";
+import {
+  chatTitleSourceText,
+  fallbackChatTitle,
+} from "./fallback-chat-title.js";
 import {
   OwnershipChatHistoryRail,
   ownDraftRows,
@@ -437,7 +444,7 @@ function ChatSkeleton({
       </span>
       {header ?? (
         <div
-          className="flex items-center px-1 py-1 border-b border-border shrink-0 gap-0.5"
+          className="flex items-center px-1 py-1 border-b border-line shrink-0 gap-0.5"
           aria-hidden="true"
         >
           <Skeleton className="h-6 w-24" />
@@ -475,7 +482,7 @@ function buildResourceContextItem(
   const label = scope.label?.trim();
   const marker = `Resource context: ${scope.type}:${scope.id}`;
   return {
-    key: scope.contextKey?.trim() || "agent-current-resource-context",
+    key: scope.contextKey?.trim() || AGENT_RESOURCE_CONTEXT_KEY,
     title: label || type.replace(/^./, (character) => character.toUpperCase()),
     ...(contextNamespace ? { contextNamespace } : {}),
     context: [
@@ -552,6 +559,7 @@ function HistoryPopover({
   const [search, setSearch] = useState("");
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const anchorRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const timer = setTimeout(() => setQuery(search.trim()), 250);
@@ -595,21 +603,21 @@ function HistoryPopover({
 
   return (
     <Popover open onOpenChange={(open) => !open && onClose()}>
-      <PopoverAnchor asChild>
-        <span
-          aria-hidden
-          className={`absolute h-px w-px ${popoverAlign === "start" ? "top-12 start-2" : "top-0 end-2"}`}
-        />
-      </PopoverAnchor>
-      <PopoverContent
+      <span
+        ref={anchorRef}
+        aria-hidden
+        className={`absolute h-px w-px ${popoverAlign === "start" ? "top-12 start-2" : "top-0 end-2"}`}
+      />
+
+      <PopoverPopup
+        anchor={anchorRef}
+        width="18rem"
+        padding="none"
         align={popoverAlign}
         side="bottom"
         sideOffset={0}
-        onOpenAutoFocus={(event) => {
-          event.preventDefault();
-          inputRef.current?.focus();
-        }}
-        className="w-72 rounded-lg p-0"
+        initialFocus={inputRef}
+        aria-label={t("agentChat.tabs.allChats")}
       >
         <OwnershipChatHistoryRail
           {...history}
@@ -629,7 +637,7 @@ function HistoryPopover({
           emptySearchLabel={t("agentChat.history.noMatches")}
           className="an-chat-history--capped"
         />
-      </PopoverContent>
+      </PopoverPopup>
     </Popover>
   );
 }
@@ -665,6 +673,7 @@ function moveTabFocus(event: React.KeyboardEvent<HTMLElement>) {
 
 function HelpPopover({ onClose }: { onClose: () => void }) {
   const t = useT();
+  const anchorRef = useRef<HTMLSpanElement>(null);
   const commands = [
     {
       name: "/clear",
@@ -679,44 +688,45 @@ function HelpPopover({ onClose }: { onClose: () => void }) {
 
   return (
     <Popover open onOpenChange={(open) => !open && onClose()}>
-      <PopoverAnchor asChild>
-        <span aria-hidden className="absolute top-0 end-2 h-px w-px" />
-      </PopoverAnchor>
-      <PopoverContent
+      <span
+        ref={anchorRef}
+        aria-hidden
+        className="absolute top-0 end-2 h-px w-px"
+      />
+
+      <PopoverPopup
+        anchor={anchorRef}
+        width="18rem"
+        padding="none"
         align="end"
         side="bottom"
         sideOffset={0}
         aria-label={t("agentChat.commands.available")}
-        className="w-72 rounded-lg p-0"
       >
         <div className="flex items-center justify-between gap-2 ps-3 pe-1 pt-1">
-          <span className="text-xs font-medium text-foreground">
+          <span className="text-xs font-medium text-fg">
             {t("agentChat.commands.available")}
           </span>
-          <Button
+          <IconButton
             type="button"
             variant="ghost"
-            size="icon-xs"
+            color="gray"
+            size="sm"
             onClick={onClose}
             aria-label={t("agentChat.commands.closeHelp")}
-            className="text-muted-foreground [&_svg]:size-4"
           >
             <IconX aria-hidden="true" />
-          </Button>
+          </IconButton>
         </div>
         <div className="pb-1">
           {commands.map((cmd) => (
             <div key={cmd.name} className="px-3 py-1.5">
-              <div className="text-xs font-medium text-foreground">
-                {cmd.name}
-              </div>
-              <div className="text-xs text-muted-foreground">
-                {cmd.description}
-              </div>
+              <div className="text-xs font-medium text-fg">{cmd.name}</div>
+              <div className="text-xs text-fg-muted">{cmd.description}</div>
             </div>
           ))}
         </div>
-      </PopoverContent>
+      </PopoverPopup>
     </Popover>
   );
 }
@@ -784,6 +794,7 @@ function chatTabStatusFromAgentTeamStatus(
 const STALE_THREAD_THRESHOLD_MS = 12 * 60 * 60 * 1000;
 const DEFAULT_AGENT_TEAM_POLL_MS = 3000;
 const DEFAULT_THREAD_URL_PARAM = "thread";
+const MODEL_CATALOG_RETRY_DELAYS_MS = [250, 1_000] as const;
 const THREAD_URL_CHANGED_EVENT = "agent-chat:url-thread-changed";
 
 // A duplicated id in `openTabIds` makes two tab-bar entries share one
@@ -887,6 +898,11 @@ function resolveThreadUrlSync(
   };
 }
 
+function readDeepLinkedThreadId(): string | null {
+  if (typeof window === "undefined") return null;
+  return normalizeUrlThreadId(chatThreadIdFromSearch(window.location.search));
+}
+
 function readUrlThreadId(paramName: string): string | null {
   if (typeof window === "undefined") return null;
   try {
@@ -894,7 +910,7 @@ function readUrlThreadId(paramName: string): string | null {
     return normalizeUrlThreadId(
       params.get(paramName) ??
         (paramName === DEFAULT_THREAD_URL_PARAM
-          ? params.get("threadId")
+          ? (params.get(AGENT_THREAD_QUERY_PARAM) ?? params.get("threadId"))
           : null),
     );
   } catch {
@@ -1123,7 +1139,7 @@ export function MultiTabAssistantChat({
       : null,
   );
   const [deepLinkedThreadId] = useState<string | null>(() =>
-    threadUrlSyncEnabled ? null : readUrlThreadId(DEFAULT_THREAD_URL_PARAM),
+    threadUrlSyncEnabled ? null : readDeepLinkedThreadId(),
   );
   const [activeDeepLinkedThreadId, setActiveDeepLinkedThreadId] =
     useState(deepLinkedThreadId);
@@ -1160,8 +1176,7 @@ export function MultiTabAssistantChat({
 
   useEffect(() => {
     if (threadUrlSyncEnabled) return;
-    const update = () =>
-      setActiveDeepLinkedThreadId(readUrlThreadId(DEFAULT_THREAD_URL_PARAM));
+    const update = () => setActiveDeepLinkedThreadId(readDeepLinkedThreadId());
     const uninstallHistoryPatch = installHistoryThreadUrlPatch();
     update();
     window.addEventListener("popstate", update);
@@ -1187,8 +1202,9 @@ export function MultiTabAssistantChat({
         setActiveDeepLinkedThreadId(null);
         try {
           const url = new URL(window.location.href);
-          url.searchParams.delete(DEFAULT_THREAD_URL_PARAM);
-          url.searchParams.delete("threadId");
+          for (const name of chatThreadQueryParams()) {
+            url.searchParams.delete(name);
+          }
           window.history.replaceState(
             window.history.state,
             "",
@@ -1213,6 +1229,9 @@ export function MultiTabAssistantChat({
           }
           if (threadUrlParamName !== "threadId") {
             url.searchParams.delete("threadId");
+          }
+          if (threadUrlParamName !== AGENT_THREAD_QUERY_PARAM) {
+            url.searchParams.delete(AGENT_THREAD_QUERY_PARAM);
           }
           next = `${url.pathname}${url.search}${url.hash}`;
         }
@@ -1557,7 +1576,7 @@ export function MultiTabAssistantChat({
       }
       const ref = chatRefs.current.get(threadId);
       if (ref) {
-        ref.setComposerContextItem(item, options);
+        void ref.setComposerContextItem(item, options);
         return;
       }
       const existing = pendingContextItems.current.get(threadId) ?? [];
@@ -1576,7 +1595,7 @@ export function MultiTabAssistantChat({
   const removeContextInTab = useCallback((threadId: string, key: string) => {
     const ref = chatRefs.current.get(threadId);
     if (ref) {
-      ref.removeComposerContextItem(key);
+      void ref.removeComposerContextItem(key);
       return;
     }
     const existing = pendingContextItems.current.get(threadId);
@@ -1812,7 +1831,23 @@ export function MultiTabAssistantChat({
     );
     setModelListLoading(true);
     setDiscoveredModelsError(false);
-    loadChatModelCatalog()
+    const loadCatalogWithRetry = async () => {
+      for (let attempt = 0; ; attempt++) {
+        const catalog = await loadChatModelCatalog();
+        if (
+          catalog.state === "available" ||
+          attempt >= MODEL_CATALOG_RETRY_DELAYS_MS.length
+        ) {
+          return catalog;
+        }
+        if (isCurrentRequest()) setModelListLoading(false);
+        await new Promise((resolve) =>
+          setTimeout(resolve, MODEL_CATALOG_RETRY_DELAYS_MS[attempt]),
+        );
+        if (!isCurrentRequest()) return catalog;
+      }
+    };
+    loadCatalogWithRetry()
       .then((catalog) => {
         if (!isCurrentRequest()) return;
         if (catalog.state !== "available") {
@@ -2142,6 +2177,7 @@ export function MultiTabAssistantChat({
     // are removed from the sidebar on load but remain accessible via history.
     const now = Date.now();
     const isStale = (id: string) => {
+      if (id === urlThreadIdRef.current) return false;
       const thread = threadMap.get(id);
       return thread
         ? now - thread.updatedAt > STALE_THREAD_THRESHOLD_MS
@@ -2204,6 +2240,7 @@ export function MultiTabAssistantChat({
     const activeThread = threads.find((thread) => thread.id === activeThreadId);
     if (
       activeThread &&
+      activeThreadId !== urlThreadIdRef.current &&
       Date.now() - activeThread.updatedAt > STALE_THREAD_THRESHOLD_MS
     ) {
       return;
@@ -2592,6 +2629,19 @@ export function MultiTabAssistantChat({
         // passive context (e.g. a canvas selection) so staging never steals
         // focus from an in-progress inline editor.
         const focus = (event.data.data?.focus as boolean | undefined) !== false;
+        if (!focus && event.source === window && item.stagingId) {
+          const staged = getAgentChatContextState().items.find(
+            (candidate) => candidate.key === item.key,
+          );
+          if (
+            staged?.stagingId === item.stagingId &&
+            staged.context === item.context &&
+            staged.title === item.title &&
+            staged.contextNamespace === item.contextNamespace &&
+            staged.targetThreadId === item.targetThreadId
+          )
+            return;
+        }
         setContextInTab(currentTabId, item, { focus });
         return;
       }
@@ -2890,7 +2940,7 @@ export function MultiTabAssistantChat({
     for (const [tabId, items] of pendingContextItems.current) {
       const ref = chatRefs.current.get(tabId);
       if (!ref) continue;
-      for (const item of items) ref.setComposerContextItem(item);
+      for (const item of items) void ref.setComposerContextItem(item);
       pendingContextItems.current.delete(tabId);
     }
 
@@ -3699,8 +3749,9 @@ export function MultiTabAssistantChat({
       message: string,
       selection: { engine?: string; model?: string },
     ) => {
-      void generateTitle(threadId, message, selection).then((title) => {
-        const resolvedTitle = title ?? fallbackChatTitle(message);
+      const titleText = chatTitleSourceText(message);
+      void generateTitle(threadId, titleText, selection).then((title) => {
+        const resolvedTitle = title ?? fallbackChatTitle(titleText);
         if (!resolvedTitle) return;
         void saveThreadDataForTab(threadId, {
           threadData: "",
@@ -3886,7 +3937,13 @@ export function MultiTabAssistantChat({
             : (newChatTitle ?? translate("agentChat.tabs.newChat"))),
         status:
           chatTabStatusFromAgentTeamStatus(subAgentStatuses[id]) ??
-          ("running" as const),
+          (parentMap[id]
+            ? ("running" as const)
+            : runningThreads.has(id)
+              ? ("running" as const)
+              : (messageCounts[id] ?? 0) > 0
+                ? ("completed" as const)
+                : ("idle" as const)),
         parentThreadId: parentMap[id],
         subAgentName: subAgentNames[id],
       });
@@ -3945,13 +4002,13 @@ export function MultiTabAssistantChat({
                 <AgentPanelTabCloseButton
                   label={translate("agentChat.tabs.closeTab")}
                   onClose={() => closeTab(tab.id)}
-                  className="agent-tab-close me-0.5 flex size-6 shrink-0 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-foreground"
+                  className="agent-tab-close me-0.5 shrink-0"
                 />
               );
 
               return (
                 <>
-                  <div className="flex items-center px-1 py-1 border-b border-border shrink-0 gap-0.5">
+                  <div className="flex items-center px-1 py-1 border-b border-line shrink-0 gap-0.5">
                     <div
                       role="tablist"
                       aria-label={translate("agentChat.agentPanel.chatTabs")}
@@ -3971,8 +4028,8 @@ export function MultiTabAssistantChat({
                             className={cn(
                               "agent-tab agent-tab-group relative flex h-6 items-center rounded-md text-xs font-medium shrink min-w-[56px] max-w-[136px]",
                               isActive
-                                ? "bg-accent text-foreground ring-1 ring-inset ring-border/60 shadow-sm"
-                                : "text-muted-foreground hover:text-foreground hover:bg-accent/50",
+                                ? "bg-fill-selected text-fg ring-1 ring-inset ring-line/60 shadow-sm"
+                                : "text-fg-muted hover:text-fg hover:bg-fill-hover/50",
                             )}
                           >
                             <button
@@ -3981,17 +4038,18 @@ export function MultiTabAssistantChat({
                               aria-selected={isActive}
                               tabIndex={isActive ? 0 : -1}
                               aria-keyshortcuts="Delete Backspace"
+                              title={tab.label}
                               onClick={() => switchThread(tab.id)}
                               onKeyDown={(event) =>
                                 closeAgentPanelTabOnKey(event, () =>
                                   closeTab(tab.id),
                                 )
                               }
-                              className="flex h-full items-center gap-1 ps-2.5 pe-1 min-w-0 flex-1 rounded-md text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                              className="flex h-full items-center gap-1 ps-2.5 pe-1 min-w-0 flex-1 rounded-md text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-line-focus"
                             >
                               <span className="truncate">{tab.label}</span>
                               {tab.status === "running" && (
-                                <span className="size-1.5 rounded-full bg-muted-foreground/50 shrink-0 animate-pulse motion-reduce:animate-none" />
+                                <span className="size-1.5 rounded-full bg-fg-muted/50 shrink-0 animate-pulse motion-reduce:animate-none" />
                               )}
                             </button>
                             {closeButton(tab)}
@@ -3999,47 +4057,55 @@ export function MultiTabAssistantChat({
                         );
                       })}
                     </div>
-                    <TooltipProvider delayDuration={200}>
+                    <TooltipProvider delay={200}>
                       <div className="flex items-center gap-px shrink-0 ms-auto">
                         <Tooltip>
-                          <TooltipTrigger asChild>
-                            <button
-                              type="button"
-                              onClick={addTab}
-                              aria-label={translate("agentChat.tabs.newChat")}
-                              className="flex h-6 w-6 items-center justify-center rounded text-muted-foreground hover:text-foreground hover:bg-accent/50"
-                            >
-                              <IconPlus size={16} aria-hidden="true" />
-                            </button>
-                          </TooltipTrigger>
-                          <TooltipContent>
+                          <TooltipTrigger
+                            render={
+                              <IconButton
+                                size="sm"
+                                color="gray"
+                                variant="ghost"
+                                type="button"
+                                onClick={() => void addTab()}
+                                aria-label={translate("agentChat.tabs.newChat")}
+                              >
+                                <IconPlus size={16} aria-hidden="true" />
+                              </IconButton>
+                            }
+                          />
+                          <TooltipPopup>
                             {translate("agentChat.tabs.newChat")}
-                          </TooltipContent>
+                          </TooltipPopup>
                         </Tooltip>
                         <Tooltip>
-                          <TooltipTrigger asChild>
-                            <button
-                              type="button"
-                              onClick={() => setShowHistory(!showHistory)}
-                              aria-label={translate("agentChat.tabs.allChats")}
-                              aria-expanded={showHistory}
-                              className={cn(
-                                "flex h-6 w-6 items-center justify-center rounded text-muted-foreground hover:text-foreground hover:bg-accent/50",
-                                showHistory && "bg-accent text-foreground",
-                              )}
-                            >
-                              <IconHistory size={16} aria-hidden="true" />
-                            </button>
-                          </TooltipTrigger>
-                          <TooltipContent>
+                          <TooltipTrigger
+                            render={
+                              <IconButton
+                                size="sm"
+                                color="gray"
+                                variant="ghost"
+                                type="button"
+                                onClick={() => setShowHistory(!showHistory)}
+                                data-active={showHistory || undefined}
+                                aria-label={translate(
+                                  "agentChat.tabs.allChats",
+                                )}
+                                aria-expanded={showHistory}
+                              >
+                                <IconHistory size={16} aria-hidden="true" />
+                              </IconButton>
+                            }
+                          />
+                          <TooltipPopup>
                             {translate("agentChat.tabs.allChats")}
-                          </TooltipContent>
+                          </TooltipPopup>
                         </Tooltip>
                       </div>
                     </TooltipProvider>
                   </div>
                   {hasSubTabs && (
-                    <div className="flex items-center px-1 py-0.5 border-b border-border shrink-0 gap-0.5 bg-muted/30">
+                    <div className="flex items-center px-1 py-0.5 border-b border-line shrink-0 gap-0.5 bg-fill-neutral/30">
                       <div
                         role="tablist"
                         aria-label={translate("agentChat.activity.agents")}
@@ -4053,10 +4119,10 @@ export function MultiTabAssistantChat({
                           tabIndex={activeThreadId === focusParentId ? 0 : -1}
                           onClick={() => switchThread(focusParentId!)}
                           className={cn(
-                            "flex h-6 shrink-0 items-center gap-1 rounded-md px-2 text-xs font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                            "flex h-6 shrink-0 items-center gap-1 rounded-md px-2 text-xs font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-line-focus",
                             activeThreadId === focusParentId
-                              ? "bg-accent text-foreground"
-                              : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                              ? "bg-fill-selected text-fg"
+                              : "text-fg-muted hover:bg-fill-hover hover:text-fg",
                           )}
                         >
                           {translate("agentChat.tabs.main")}
@@ -4071,8 +4137,8 @@ export function MultiTabAssistantChat({
                               className={cn(
                                 "agent-tab agent-tab-group relative flex h-6 shrink items-center rounded-md text-xs font-medium min-w-[48px] max-w-[136px]",
                                 isActive
-                                  ? "bg-accent text-foreground"
-                                  : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                                  ? "bg-fill-selected text-fg"
+                                  : "text-fg-muted hover:bg-fill-hover hover:text-fg",
                               )}
                             >
                               <button
@@ -4081,19 +4147,20 @@ export function MultiTabAssistantChat({
                                 aria-selected={isActive}
                                 tabIndex={isActive ? 0 : -1}
                                 aria-keyshortcuts="Delete Backspace"
+                                title={tab.subAgentName || tab.label}
                                 onClick={() => switchThread(tab.id)}
                                 onKeyDown={(event) =>
                                   closeAgentPanelTabOnKey(event, () =>
                                     closeTab(tab.id),
                                   )
                                 }
-                                className="flex h-full items-center gap-1 ps-2 pe-1 min-w-0 flex-1 rounded-md text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                                className="flex h-full items-center gap-1 ps-2 pe-1 min-w-0 flex-1 rounded-md text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-line-focus"
                               >
                                 <span className="truncate">
                                   {tab.subAgentName || tab.label}
                                 </span>
                                 {tab.status === "running" && (
-                                  <span className="size-1 rounded-full bg-muted-foreground/50 shrink-0 animate-pulse motion-reduce:animate-none" />
+                                  <span className="size-1 rounded-full bg-fg-muted/50 shrink-0 animate-pulse motion-reduce:animate-none" />
                                 )}
                               </button>
                               {closeButton(tab)}

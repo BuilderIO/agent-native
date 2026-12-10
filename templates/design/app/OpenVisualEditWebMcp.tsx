@@ -5,6 +5,16 @@ import {
   type AgentNativeWebMcpApprovalRequest,
 } from "@agent-native/core/client/webmcp";
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogPopup,
+  AlertDialogTitle,
+} from "@agent-native/toolkit/ui/base-ui/alert-dialog";
+import {
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -12,17 +22,6 @@ import {
   useState,
 } from "react";
 import { useLocation } from "react-router";
-
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
 
 import type {
   VisualEditLaunchResult,
@@ -497,7 +496,7 @@ export function OpenVisualEditWebMcp() {
         if (!open) resolveApproval(false);
       }}
     >
-      <AlertDialogContent>
+      <AlertDialogPopup>
         <AlertDialogHeader>
           <AlertDialogTitle>
             {approval?.title ?? pendingApproval?.request.action.title}
@@ -518,7 +517,7 @@ export function OpenVisualEditWebMcp() {
             }
           </AlertDialogAction>
         </AlertDialogFooter>
-      </AlertDialogContent>
+      </AlertDialogPopup>
     </AlertDialog>
   );
 }

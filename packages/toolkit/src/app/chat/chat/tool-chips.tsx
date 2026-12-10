@@ -56,8 +56,8 @@ function DetailLine({ line }: { line: ToolChipDetail }) {
       className={cn(
         "agent-kit-density truncate font-mono",
         line.tone === "add" && "agent-kit-tone-positive",
-        line.tone === "remove" && "text-destructive",
-        line.tone === "default" && "text-muted-foreground",
+        line.tone === "remove" && "text-status-danger-fg",
+        line.tone === "default" && "text-fg-muted",
       )}
     >
       {line.text}
@@ -72,10 +72,10 @@ function ToolStepRow({ step }: { step: ToolChipStep }) {
   return (
     <div>
       <div className="agent-kit-activity-row flex w-full min-w-0 items-center gap-2 text-left">
-        <span className="flex size-4 shrink-0 items-center justify-center text-muted-foreground">
+        <span className="flex size-4 shrink-0 items-center justify-center text-fg-muted">
           <Icon className="size-3.5" />
         </span>
-        <span className="min-w-0 flex-1 truncate font-medium text-foreground/85">
+        <span className="min-w-0 flex-1 truncate font-medium text-fg/85">
           {step.label}
         </span>
         {step.object ? (
@@ -86,7 +86,7 @@ function ToolStepRow({ step }: { step: ToolChipStep }) {
         ) : (
           <span
             className={cn(
-              "agent-kit-activity-object-boundary ms-auto shrink truncate text-right text-muted-foreground",
+              "agent-kit-activity-object-boundary ms-auto shrink truncate text-right text-fg-muted",
               step.mono && "font-mono",
             )}
           >
@@ -109,7 +109,7 @@ function DiffChip({ diff }: { diff: ToolChipDiff }) {
   return (
     <div
       data-agent-tool-diff-row=""
-      className="agent-kit-activity-row flex w-full min-w-0 items-center gap-2 text-muted-foreground"
+      className="agent-kit-activity-row flex w-full min-w-0 items-center gap-2 text-fg-muted"
     >
       <IconFileDiff className="size-3.5 shrink-0" />
       <AgentActivityObject
@@ -123,7 +123,7 @@ function DiffChip({ diff }: { diff: ToolChipDiff }) {
       />
       <span className="ms-auto flex shrink-0 items-center gap-1.5 tabular-nums">
         <span className="agent-kit-tone-positive">+{diff.additions}</span>
-        <span className="text-destructive">−{diff.deletions ?? 0}</span>
+        <span className="text-status-danger-fg">−{diff.deletions ?? 0}</span>
       </span>
     </div>
   );

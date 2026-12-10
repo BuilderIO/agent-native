@@ -120,7 +120,7 @@ export const GroupedActions: Story = {
           </ImageCardTarget>
         </Heading>
         <ImageCardActions>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-4">
             <div style={{ display: "contents" }}>
               <Link href="#paper-collection">Open collection</Link>
               <Link href="#paper-artist">View artist</Link>
@@ -233,6 +233,7 @@ export const VideoWithTarget: Story = {
       <ImageCardMedia
         render={
           <video
+            style={{ aspectRatio: "16 / 10" }}
             controls
             playsInline
             preload="none"

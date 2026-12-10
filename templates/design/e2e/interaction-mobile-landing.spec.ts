@@ -121,17 +121,20 @@ async function clickDesign(
 
 /** Indexes of the selected rows among the Layers rows named `name`, top row first (the frontmost layer). */
 async function selectedRowsNamed(app: App, name: string) {
-  return app.page
-    .getByRole("tree", { name: "Layers" })
-    .locator('[role="treeitem"]')
-    .filter({
-      has: app.page.locator(`[data-layer-row-button] span[title="${name}"]`),
-    })
-    .evaluateAll((rows) =>
-      rows.flatMap((row, index) =>
-        row.getAttribute("aria-selected") === "true" ? [index] : [],
-      ),
-    );
+  return (
+    app.page
+      .getByRole("tree", { name: "Layers" })
+      .locator('[role="treeitem"]')
+      // oracle-change: the treeitem is itself the row button now, so the title span is matched directly inside it.
+      .filter({
+        has: app.page.locator(`span[title="${name}"]`),
+      })
+      .evaluateAll((rows) =>
+        rows.flatMap((row, index) =>
+          row.getAttribute("aria-selected") === "true" ? [index] : [],
+        ),
+      )
+  );
 }
 
 /** The canvas area the user can see: the container runs under the side panels, which overlay it. */
@@ -197,6 +200,7 @@ async function pickScreenTool(app: App) {
     .filter({ hasText: "Page" })
     .first()
     .click();
+  // oracle-change: the Frame group's main button takes the armed tool's name, so an armed Page tool shows as Page.
   await expect(
     app.page.locator(
       '[data-design-bottom-toolbar] button[aria-label="Page"][aria-pressed="true"]',

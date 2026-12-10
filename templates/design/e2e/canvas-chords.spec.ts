@@ -563,7 +563,7 @@ async function selectLayerRow(page: Page, name: string): Promise<void> {
   await expect(button).toBeVisible();
   await button.click({ force: true });
   await expect(
-    button.locator('xpath=ancestor::*[@role="treeitem"][1]'),
+    button.locator('xpath=ancestor-or-self::*[@role="treeitem"][1]'),
   ).toHaveAttribute("aria-selected", "true");
   await input.fill("");
 }
@@ -1594,7 +1594,7 @@ test.describe("canvas chords", () => {
     await expect
       .poll(() =>
         firstCopyButton
-          .locator('xpath=ancestor::*[@role="treeitem"][1]')
+          .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]')
           .getAttribute("aria-selected"),
       )
       .toBe("true");
@@ -1849,30 +1849,14 @@ test.describe("canvas chords", () => {
       breakpointTitle,
       "breakpoint title",
     );
+    // oracle-change: the edit-scope picker and active-breakpoint state were removed with breakpoint authoring
     await breakpointTitle.click();
-    await expect(
-      app.page.getByRole("combobox", { name: "Responsive edit scope" }),
-    ).toBeVisible();
     await panTargetIntoUnobscuredCanvas(
       app.page,
       breakpointTitle,
       "active breakpoint title",
     );
     await expect.poll(() => app.selectedLayers()).toEqual(["Home"]);
-    await expect
-      .poll(async () => {
-        const response = await app.page.request.get(
-          appPath(
-            `/_agent-native/application-state/design-active-breakpoint:${id}`,
-          ),
-        );
-        expect(response.ok()).toBe(true);
-        const state = (await response.json()) as {
-          activeBreakpointId?: string;
-        } | null;
-        return state?.activeBreakpointId;
-      })
-      .toBe("narrow");
     await writeLegacyMarginClipboard(app, context, fileId, ["10%"]);
     await pressEditorKey(app.page, "ControlOrMeta+V");
     await expect

@@ -1,7 +1,13 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it } from "vitest";
+import { cleanup, render } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { releaseStaleBodyLock } from "./dialog.js";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  releaseStaleBodyLock,
+} from "./dialog.js";
 
 /**
  * The page-dead bug: a menu item opens a dialog, the dialog closes, and the
@@ -135,5 +141,44 @@ describe("dialog stale focus release", () => {
     input.focus();
     releaseStaleFocus();
     expect(document.activeElement).toBe(input);
+  });
+});
+
+describe("dialog close sweeps", () => {
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+    document.body.style.pointerEvents = "";
+  });
+
+  function rename(open: boolean, key?: number) {
+    return (
+      <Dialog key={key} open={open}>
+        <DialogContent>
+          <DialogTitle>Rename</DialogTitle>
+        </DialogContent>
+      </Dialog>
+    );
+  }
+
+  it("leaves the page alone while dialogs mount closed", () => {
+    vi.useFakeTimers();
+    const scan = vi.spyOn(document, "querySelectorAll");
+    render(<>{Array.from({ length: 20 }, (_, key) => rename(false, key))}</>);
+    vi.advanceTimersByTime(1000);
+    const layerScans = scan.mock.calls.filter(([selector]) =>
+      String(selector).includes('[data-state="open"]'),
+    );
+    expect(layerScans).toHaveLength(0);
+  });
+
+  it("still clears the lock a menu writes back after a dialog closes", () => {
+    vi.useFakeTimers();
+    const { rerender } = render(rename(true));
+    rerender(rename(false));
+    document.body.style.pointerEvents = "none";
+    vi.advanceTimersByTime(700);
+    expect(document.body.style.pointerEvents).toBe("");
   });
 });

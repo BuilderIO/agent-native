@@ -1243,6 +1243,7 @@ export function createAgentNativeServerActionWebMcpRegistration(options?: {
         agentNativePath("/_agent-native/webmcp/manifest"),
         {
           credentials: "same-origin",
+          priority: "low",
           headers: {
             Accept: "application/json",
             "X-Agent-Native-Browser-Tab": getBrowserTabId(),

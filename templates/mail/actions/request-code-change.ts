@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import {
   resolveBuilderBranchProjectId,
   resolveBuilderRequestAuthorization,
@@ -28,7 +28,9 @@ export default defineAction({
     const { description, files } = args;
 
     if (!description?.trim()) {
-      throw new Error("--description is required.");
+      fail("--description is required.", {
+        errorCode: "action_invalid_parameters",
+      });
     }
 
     const isProduction = process.env.NODE_ENV === "production";

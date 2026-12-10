@@ -5,12 +5,15 @@ import {
   recordProviderCredentialAuthFailure,
 } from "../../server/credential-provider.js";
 import {
+  acceptsNoReasoningWithTools,
   allowsSamplingParams,
+  ANTHROPIC_THINKING_BINDING_BETA,
   anthropicManualThinkingBudget,
   claudeAdaptiveThinking,
   isGPTReasoningModel,
   isUnsetReasoningEffort,
   normalizeReasoningEffortForModel,
+  supportsAnthropicThinkingBlockBinding,
   supportsClaudeAdaptiveThinking,
 } from "../../shared/reasoning-effort.js";
 import { isNodeRuntime } from "../../shared/runtime.js";
@@ -197,7 +200,7 @@ function googleThinkingBudget(effort: string) {
   return -1;
 }
 
-function gemini3ThinkingLevel(effort: string): string {
+function geminiThinkingLevel(effort: string): string {
   if (effort === "low") return "low";
   if (effort === "medium") return "medium";
   return "high";
@@ -516,29 +519,19 @@ class AISDKEngine implements AgentEngine {
               : { thinking: { type: "enabled", budgetTokens } }),
           };
         }
-      } else if (this.provider === "openai") {
-        const forcedChatCompletionsWithTools =
-          isCustomOpenAiBaseUrl(this.baseUrl) && aiSdkTools !== undefined;
-        providerOpts.openai = {
-          ...((providerOpts.openai as object) ?? {}),
-          reasoningEffort: forcedChatCompletionsWithTools
-            ? "none"
-            : reasoningEffort,
-        };
       } else if (this.provider === "openrouter") {
         providerOpts.openrouter = {
           ...((providerOpts.openrouter as object) ?? {}),
           reasoning: { effort: reasoningEffort },
         };
       } else if (this.provider === "google") {
-        // Gemini 3.x models reject thinkingBudget — they require thinkingLevel.
         // Gemini 2.5.x models use thinkingBudget (integer token count or -1).
-        const isGemini3 = /^gemini-3/.test(opts.model);
+        const usesGeminiThinkingLevel = /^gemini-[34]/.test(opts.model);
         const thinkingBudget = googleThinkingBudget(reasoningEffort);
         providerOpts.google = {
           ...((providerOpts.google as object) ?? {}),
-          thinkingConfig: isGemini3
-            ? { thinkingLevel: gemini3ThinkingLevel(reasoningEffort) }
+          thinkingConfig: usesGeminiThinkingLevel
+            ? { thinkingLevel: geminiThinkingLevel(reasoningEffort) }
             : {
                 thinkingBudget:
                   thinkingBudget > 0
@@ -568,15 +561,29 @@ class AISDKEngine implements AgentEngine {
     // miss gpt-6-*. Without forceReasoning, Chat Completions sends max_tokens,
     // which OpenAI rejects for reasoning models. isGPTReasoningModel also
     // matches gpt-5-chat-*, which is not a reasoning model.
-    if (
-      this.usesOpenAiChatCompletions() &&
+    const chatReasoningModel =
+      this.usesOpenAiChatCompletions(opts.model) &&
       isGPTReasoningModel(opts.model) &&
-      !/^(openai\/)?gpt-5-chat/i.test(opts.model)
-    ) {
+      !/^(openai\/)?gpt-5-chat/i.test(opts.model);
+    if (chatReasoningModel) {
       providerOpts.openai = {
         ...((providerOpts.openai as object) ?? {}),
         forceReasoning: true,
       };
+    }
+    if (this.provider === "openai") {
+      const openAiEffort = this.resolveOpenAiReasoningEffort({
+        requested: reasoningEffort,
+        chatReasoningModel,
+        hasTools: aiSdkTools !== undefined,
+        model: opts.model,
+      });
+      if (openAiEffort) {
+        providerOpts.openai = {
+          ...(providerOpts.openai as object | undefined),
+          reasoningEffort: openAiEffort,
+        };
+      }
     }
 
     const samplingAllowed = allowsSamplingParams({
@@ -772,12 +779,27 @@ class AISDKEngine implements AgentEngine {
 
   // Provider construction and the OpenAI reasoning options must agree on the
   // endpoint shape, so both read this one decision.
-  private usesOpenAiChatCompletions(): boolean {
+  private usesOpenAiChatCompletions(model: string): boolean {
     return (
       this.provider === "openai" &&
       !this.forceResponses &&
-      isCustomOpenAiBaseUrl(this.baseUrl)
+      isCustomOpenAiBaseUrl(this.baseUrl) &&
+      acceptsNoReasoningWithTools(model)
     );
+  }
+
+  private resolveOpenAiReasoningEffort(input: {
+    requested: string | undefined;
+    chatReasoningModel: boolean;
+    hasTools: boolean;
+    model: string;
+  }): string | undefined {
+    const chatWithTools =
+      this.usesOpenAiChatCompletions(input.model) && input.hasTools;
+    if (chatWithTools && (input.requested || input.chatReasoningModel)) {
+      return "none";
+    }
+    return input.requested;
   }
 
   private async createProviderModel(model: string): Promise<any> {
@@ -801,6 +823,9 @@ class AISDKEngine implements AgentEngine {
     if (this.apiKey !== undefined) config.apiKey = this.apiKey;
     if (this.baseUrl) config.baseURL = this.baseUrl;
     if (this.requestFetch) config.fetch = this.requestFetch;
+    if (this.provider === "anthropic") {
+      config.fetch = withAnthropicThinkingBlockBinding(this.requestFetch);
+    }
     if (this.provider === "openrouter") {
       config.fetch = createOpenRouterToolFetch(this.requestFetch);
       if (this.appName) config.appName = this.appName;
@@ -808,10 +833,53 @@ class AISDKEngine implements AgentEngine {
     }
 
     const provider = createFn(config);
-    return this.usesOpenAiChatCompletions()
+    return this.usesOpenAiChatCompletions(model)
       ? provider.chat(model)
       : provider(model);
   }
+}
+
+interface AnthropicRequestBody {
+  model?: string;
+  thinking?: {
+    type?: string;
+    block_binding?: { prefix_mismatch_behavior: string };
+  };
+}
+
+export function withAnthropicThinkingBlockBinding(
+  baseFetch: typeof fetch = globalThis.fetch,
+): typeof fetch {
+  return (async (input: Parameters<typeof fetch>[0], init?: RequestInit) => {
+    if (typeof init?.body !== "string") return baseFetch(input, init);
+    let body: AnthropicRequestBody | null;
+    try {
+      body = JSON.parse(init.body) as AnthropicRequestBody | null;
+    } catch {
+      return baseFetch(input, init);
+    }
+    const thinking = body?.thinking;
+    if (
+      thinking?.type !== "adaptive" ||
+      thinking.block_binding !== undefined ||
+      !supportsAnthropicThinkingBlockBinding(body?.model)
+    ) {
+      return baseFetch(input, init);
+    }
+    thinking.block_binding = { prefix_mismatch_behavior: "drop_block" };
+    const headers = new Headers(init.headers);
+    const beta = headers.get("anthropic-beta");
+    const betas = beta ? beta.split(",").map((b) => b.trim()) : [];
+    if (!betas.includes(ANTHROPIC_THINKING_BINDING_BETA)) {
+      betas.push(ANTHROPIC_THINKING_BINDING_BETA);
+    }
+    headers.set("anthropic-beta", betas.join(","));
+    return baseFetch(input, {
+      ...init,
+      headers,
+      body: JSON.stringify(body),
+    });
+  }) as typeof fetch;
 }
 
 export function createAISDKEngine(

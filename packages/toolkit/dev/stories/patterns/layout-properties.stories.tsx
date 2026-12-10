@@ -4,6 +4,10 @@ import { expect, fireEvent, waitFor } from "storybook/test";
 
 import { Button } from "../../../src/ui/base-ui/button.js";
 import {
+  SelectionLabel,
+  SelectionOutline,
+} from "../../../src/ui/base-ui/canvas-selection.js";
+import {
   Inspector,
   InspectorHeader,
   InspectorSection,
@@ -19,6 +23,7 @@ import {
   type LayoutResize,
   type PropertyEdit,
 } from "../../../src/ui/base-ui/layout-properties.js";
+import { Inline, Stack } from "../../../src/ui/base-ui/layout.js";
 import guide from "./layout-properties.docs.md?raw";
 
 interface Frame extends LayoutDimensionsValue {
@@ -280,40 +285,158 @@ export const InterruptedScrub: StoryObj = {
   },
 };
 
+const cover = new URL(
+  "../../../../../templates/assets/public/library-presets/prismatic-paper-cut/kirigami.webp",
+  import.meta.url,
+).href;
+const frameWidth = 320;
+
 function ValidatedDimension() {
-  const [width, setWidth] = useState(160);
+  const [widths, setWidths] = useState([160]);
   const [draft, setDraft] = useState<number | null>(null);
+  const width = widths.at(-1);
+  if (width === undefined) throw new Error("Width history is empty");
   const value = draft ?? width;
+  const invalid = value > frameWidth;
+  const shown = invalid ? width : value;
   return (
-    <div className="max-w-72">
-      <PropertyNumber
-        label="Width"
-        prefix="W"
-        value={value}
-        error={value > 320 ? "Width exceeds the 320 px parent frame." : null}
-        onEdit={(e) => {
-          if (e.phase === "cancel") {
-            setDraft(null);
-            return;
-          }
-          if (e.phase === "preview" || e.value > 320) {
-            setDraft(e.value);
-            return;
-          }
-          setWidth(e.value);
-          setDraft(null);
+    <Inline wrap align="stretch" gap={0} style={{ minBlockSize: "100dvh" }}>
+      <Stack
+        align="center"
+        justify="center"
+        gap={2}
+        style={{
+          flex: "4 1 360px",
+          minInlineSize: 0,
+          padding: "var(--space-5) var(--space-3)",
+          background: "var(--surface-sunken)",
         }}
-      />
-    </div>
+      >
+        <Stack
+          gap={2}
+          style={{ inlineSize: frameWidth, maxInlineSize: "100%" }}
+        >
+          <Inline
+            justify="space-between"
+            className="type-label"
+            style={{ color: "var(--fg-muted)" }}
+          >
+            <span>Exhibition poster</span>
+            <span>{frameWidth} px</span>
+          </Inline>
+          <Stack
+            align="center"
+            gap={4}
+            style={{
+              background: "var(--surface-raised)",
+              boxShadow: "var(--shadow-2)",
+              paddingBlock: "var(--space-5)",
+            }}
+          >
+            <strong
+              style={{
+                fontSize: "var(--font-size-6)",
+                letterSpacing: "-0.04em",
+              }}
+            >
+              Paper Studies
+            </strong>
+            <Stack align="center" gap={2} style={{ inlineSize: "100%" }}>
+              <div
+                style={{ position: "relative", width: shown, maxWidth: "100%" }}
+              >
+                <img
+                  src={cover}
+                  alt="Layered paper cutout"
+                  style={{
+                    display: "block",
+                    width: "100%",
+                    height: 96,
+                    objectFit: "cover",
+                  }}
+                />
+                <SelectionOutline
+                  selected
+                  style={{ position: "absolute", inset: -3 }}
+                />
+              </div>
+              <SelectionLabel selected dir="ltr">
+                {shown} × 96
+              </SelectionLabel>
+            </Stack>
+          </Stack>
+        </Stack>
+      </Stack>
+      <Inspector
+        aria-label="Selection properties"
+        style={{
+          flex: "1 1 260px",
+          borderInlineStart: "1px solid var(--line-subtle)",
+        }}
+      >
+        <InspectorHeader>
+          <h2 className="type-label">Cover image</h2>
+          <Button
+            variant="ghost"
+            disabled={widths.length === 1}
+            onClick={() => {
+              setDraft(null);
+              setWidths((history) => history.slice(0, -1));
+            }}
+          >
+            Undo
+          </Button>
+        </InspectorHeader>
+        <InspectorSection>
+          <InspectorSectionHeader>
+            <h3 className="type-label">Dimensions</h3>
+            <span className="text-xs text-fg-muted">Max {frameWidth} px</span>
+          </InspectorSectionHeader>
+          <InspectorContent>
+            <PropertyNumber
+              label="Width"
+              prefix="Width"
+              suffix="px"
+              min={1}
+              value={value}
+              error={
+                invalid
+                  ? `Width exceeds the ${frameWidth} px parent frame.`
+                  : null
+              }
+              onEdit={(edit) => {
+                if (edit.phase === "cancel") {
+                  setDraft(null);
+                  return;
+                }
+                if (edit.phase === "preview" || edit.value > frameWidth) {
+                  setDraft(edit.value);
+                  return;
+                }
+                if (edit.value !== width)
+                  setWidths((history) => [...history, edit.value]);
+                setDraft(null);
+              }}
+            />
+          </InspectorContent>
+        </InspectorSection>
+      </Inspector>
+    </Inline>
   );
 }
-export const Validation: StoryObj = { render: () => <ValidatedDimension /> };
-export const CorrectValidation: StoryObj = {
+export const Validation: StoryObj = {
+  parameters: { layout: "fullscreen", stage: "editor" },
   render: () => <ValidatedDimension />,
+};
+export const CorrectValidation: StoryObj = {
+  ...Validation,
   play: async ({ canvas, userEvent }) => {
     const input = canvas.getByRole("textbox", { name: "Width" });
     const liveRegion = canvas.getByRole("alert");
+    const undo = canvas.getByRole("button", { name: "Undo" });
+    const image = canvas.getByRole("img", { name: "Layered paper cutout" });
     await expect(liveRegion).toBeEmptyDOMElement();
+    await expect(image.parentElement).toHaveStyle({ width: "160px" });
     await userEvent.clear(input);
     await userEvent.type(input, "400");
     await expect(canvas.getByRole("alert")).toBe(liveRegion);
@@ -324,8 +447,14 @@ export const CorrectValidation: StoryObj = {
     await expect(canvas.getByRole("alert")).toHaveTextContent(
       "Width exceeds the 320 px parent frame.",
     );
+    await userEvent.keyboard("{Enter}");
+    await expect(input).toHaveValue("400");
+    await expect(image.parentElement).toHaveStyle({ width: "160px" });
+    await expect(undo).toBeDisabled();
     await userEvent.clear(input);
     await userEvent.type(input, "200");
+    await expect(image.parentElement).toHaveStyle({ width: "200px" });
+    await expect(undo).toBeDisabled();
     await userEvent.keyboard("{Enter}");
     await expect(canvas.getByRole("alert")).toBe(liveRegion);
     await expect(liveRegion).toBeEmptyDOMElement();
@@ -335,6 +464,16 @@ export const CorrectValidation: StoryObj = {
     await expect(
       canvas.getByRole("textbox", { name: "Width" }),
     ).not.toHaveAttribute("aria-invalid");
+    await userEvent.click(undo);
+    await expect(image.parentElement).toHaveStyle({ width: "160px" });
+    await expect(undo).toBeDisabled();
+    await userEvent.clear(input);
+    await userEvent.type(input, "400{Escape}");
+    const restored = canvas.getByRole("textbox", { name: "Width" });
+    await expect(restored).toHaveFocus();
+    await expect(restored).toHaveValue("160");
+    await expect(liveRegion).toBeEmptyDOMElement();
+    await expect(undo).toBeDisabled();
   },
 };
 
@@ -342,7 +481,7 @@ function LocalizedPosition() {
   const [position, setPosition] = useState(-12.5);
   const [preview, setPreview] = useState<number | null>(null);
   return (
-    <div className="max-w-72">
+    <div className="grid max-w-72 gap-2">
       <PropertyNumber
         label="Horizontal position"
         prefix="X"
@@ -357,7 +496,9 @@ function LocalizedPosition() {
           }
         }}
       />
-      <output aria-label="Committed position">{position}</output>
+      <output className="text-xs text-fg-muted" aria-label="Committed position">
+        Stored value · {position}
+      </output>
     </div>
   );
 }
@@ -378,5 +519,48 @@ export const LocalizedPositionField: StoryObj = {
     await userEvent.keyboard("{ArrowUp}");
     await expect(input).toHaveValue("-8,5");
     await expect(committed).toHaveTextContent("-8.5");
+  },
+};
+
+function ExpressionFields() {
+  const [width, setWidth] = useState(120);
+  const [radius, setRadius] = useState<number | null>(null);
+  return (
+    <div className="flex max-w-72 flex-col gap-2">
+      <PropertyNumber
+        label="Width"
+        prefix="W"
+        value={width}
+        expressions={{ unit: "px", displayUnit: "" }}
+        onEdit={(edit) => {
+          if (edit.phase === "commit") setWidth(edit.value);
+        }}
+      />
+      <PropertyNumber
+        label="Radius"
+        prefix="R"
+        value={radius}
+        placeholder="Mixed"
+        expressions={{ unit: "px", displayUnit: "" }}
+        onEdit={(edit) => {
+          if (edit.phase === "commit") setRadius(edit.value);
+        }}
+        onRelativeEdit={() => setRadius(8)}
+      />
+      <output className="text-xs text-fg-muted" aria-label="Committed width">
+        Width · {width} px · Try *2 or +10
+      </output>
+    </div>
+  );
+}
+
+/** Typed `+10`, `-5`, `*2` and `/2` change the previous value; `10+5` is evaluated. A mixed value shows its placeholder and commits the first thing typed. */
+export const Expressions: StoryObj = {
+  render: () => <ExpressionFields />,
+  play: async ({ canvas, userEvent }) => {
+    const input = canvas.getByRole("textbox", { name: "Width" });
+    await userEvent.clear(input);
+    await userEvent.type(input, "*2{Enter}");
+    await expect(input).toHaveValue("240");
   },
 };

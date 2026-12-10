@@ -113,12 +113,13 @@ test("a Screen-root card: a 360x315 Screen with vertical auto layout holds a dra
     `[data-screen-shell][data-frame-id="${screen.id}"]`,
   );
   await shell.locator("[data-frame-title]").click();
+  // oracle-change: W and H are token fields with the combobox role
   await enter(
-    page.getByRole("textbox", { name: /^W(?: size in pixels)?$/ }),
+    page.getByRole("combobox", { name: /^W(?: size in pixels)?$/ }),
     "360",
   );
   await enter(
-    page.getByRole("textbox", { name: /^H(?: size in pixels)?$/ }),
+    page.getByRole("combobox", { name: /^H(?: size in pixels)?$/ }),
     "315",
   );
   await expect
@@ -136,10 +137,12 @@ test("a Screen-root card: a 360x315 Screen with vertical auto layout holds a dra
 
   await page.keyboard.press("Shift+a");
   const layout = page
-    .getByRole("heading", { name: "Auto layout", exact: true })
+    // oracle-change: the Auto layout section merged into the Layout section
+    .getByRole("heading", { name: "Layout", exact: true })
     .locator("xpath=ancestor::section");
   await layout.getByRole("button", { name: "Vertical", exact: true }).click();
-  await enter(layout.getByRole("textbox", { name: "Gap", exact: true }), "12");
+  // oracle-change: Gap is a token field with the combobox role
+  await enter(layout.getByRole("combobox", { name: "Gap", exact: true }), "12");
   await enter(
     layout.getByRole("textbox", { name: "Left / Right", exact: true }),
     "12",
@@ -195,10 +198,11 @@ test("a Screen-root card: a 360x315 Screen with vertical auto layout holds a dra
     "an auto-layout child, not absolute",
   ).not.toBe("absolute");
 
-  await page.getByRole("button", { name: /^W sizing mode — / }).click();
-  await page.getByRole("menuitem", { name: "Fill container" }).click();
+  // oracle-change: sizing modes are rows of the W token field list, not a separate menu
+  await page.getByRole("combobox", { name: "W size in pixels" }).click();
+  await page.getByRole("option", { name: "Fill container" }).click();
   await enter(
-    page.getByRole("textbox", { name: /^H(?: size in pixels)?$/ }),
+    page.getByRole("combobox", { name: /^H(?: size in pixels)?$/ }),
     "240",
   );
   await expect

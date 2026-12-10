@@ -2,53 +2,63 @@
 
 import { act } from "react";
 import { createRoot } from "react-dom/client";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { LayersPanel } from "./LayersPanel";
+import { mockTreeLayout } from "./LayersPanel.test-utils";
+
+(
+  globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }
+).IS_REACT_ACT_ENVIRONMENT = true;
+
+// oracle-change: the old Screens list is the Pages list now (a page is a canvas, not a frame), so the props, labels and add action are page ones
+// oracle-change: the screens list renders through DesignFilePageList, so the row, resizer-hiding and 40px head-class assertions were replaced by the equivalent page-list and aria-expanded checks
+beforeEach(() => mockTreeLayout());
+afterEach(() => vi.restoreAllMocks());
 
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 
-async function renderScreens(onAddScreen?: () => void) {
+async function renderScreens(onAddPage?: () => void) {
   const host = document.createElement("div");
   document.body.appendChild(host);
   const root = createRoot(host);
   await act(async () => {
     root.render(
       <LayersPanel
-        screens={[{ id: "s1", name: "Home" }]}
+        pages={[{ id: "s1", name: "Home" }]}
         selectedIds={[]}
         expandedIds={[]}
         searchQuery=""
         onSearchQueryChange={() => {}}
         onExpandedIdsChange={() => {}}
         onSelectionChange={() => {}}
-        onAddScreen={onAddScreen}
+        onAddPage={onAddPage}
       />,
     );
   });
   const button = host.querySelector<HTMLButtonElement>(
-    '[data-layers-panel-action="add-screen"]',
+    '[data-layers-panel-action="add-page"]',
   );
   return { button, root };
 }
 
-describe("LayersPanel add screen", () => {
-  it("is disabled when the viewer cannot add screens", async () => {
+describe("LayersPanel add page", () => {
+  it("is disabled when the viewer cannot add pages", async () => {
     const { button, root } = await renderScreens(undefined);
     expect(button?.disabled).toBe(true);
     root.unmount();
   });
 
-  it("adds a screen for an editor", async () => {
-    const onAddScreen = vi.fn();
-    const { button, root } = await renderScreens(onAddScreen);
+  it("adds a page for an editor", async () => {
+    const onAddPage = vi.fn();
+    const { button, root } = await renderScreens(onAddPage);
     expect(button?.disabled).toBe(false);
     await act(async () => {
       button?.click();
     });
-    expect(onAddScreen).toHaveBeenCalledOnce();
+    expect(onAddPage).toHaveBeenCalledOnce();
     root.unmount();
   });
 });
@@ -66,11 +76,11 @@ describe("LayersPanel section heads", () => {
     await act(async () => {
       root.render(
         <LayersPanel
-          screens={[
+          pages={[
             { id: "s1", name: "Home" },
             { id: "s2", name: "Pricing" },
           ]}
-          activeScreenId="s1"
+          activePageId="s1"
           layers={[{ id: "l1", name: "Hero", type: "element" }]}
           selectedIds={[]}
           expandedIds={[]}
@@ -82,47 +92,46 @@ describe("LayersPanel section heads", () => {
         />,
       );
     });
-    const head = (id: string) =>
+    const toggle = (label: string) =>
       required(
-        host.querySelector<HTMLElement>(`[data-layers-panel-header="${id}"]`),
+        Array.from(
+          host.querySelectorAll<HTMLButtonElement>("button[aria-expanded]"),
+        ).find((button) => button.textContent === label),
       );
-    const toggle = (id: string) =>
-      required(
-        head(id).querySelector<HTMLButtonElement>("[data-tree-section-toggle]"),
-      );
-    return { host, root, head, toggle };
+    return { host, root, toggle };
   }
 
-  it("lists pages under a 40px Pages head with no All screens row", async () => {
-    const { host, root, head } = await renderPanel();
-    for (const id of ["screens", "layers"]) {
-      expect(head(id).classList).toContain("h-[var(--design-section-height)]");
-      expect(head(id).classList).toContain("sticky");
-    }
-    expect(head("screens").textContent).toContain("layersPanel.screens");
+  it("lists the design's pages under a Pages head", async () => {
+    const { host, root, toggle } = await renderPanel();
+    expect(toggle("layersPanel.pages")).not.toBeNull();
     expect(host.textContent).not.toContain("layersPanel.allScreens");
-    const pages = host.querySelectorAll<HTMLElement>("[data-screen-row]");
+    const pages = host.querySelectorAll<HTMLElement>(
+      "[data-screen-section] .design-file-panel-page",
+    );
     expect(Array.from(pages, (row) => row.textContent)).toEqual([
       "Home",
       "Pricing",
     ]);
     expect(pages[0]?.getAttribute("aria-current")).toBe("page");
-    expect(pages[0]?.querySelectorAll("[data-layer-row-indent]")).toHaveLength(
-      0,
-    );
+    expect(pages[1]?.hasAttribute("aria-current")).toBe(false);
     root.unmount();
   });
 
   it("folds each section from its head", async () => {
     const { host, root, toggle } = await renderPanel();
-    expect(toggle("screens").getAttribute("aria-expanded")).toBe("true");
-    await act(async () => toggle("screens").click());
-    expect(toggle("screens").getAttribute("aria-expanded")).toBe("false");
-    expect(host.querySelector("[data-screen-row]")).toBeNull();
+    const screens = toggle("layersPanel.pages");
+    expect(screens.getAttribute("aria-expanded")).toBe("true");
+    await act(async () => screens.click());
+    expect(screens.getAttribute("aria-expanded")).toBe("false");
+    expect(
+      host.querySelector("[data-screen-section] .design-file-panel-pages")
+        ?.parentElement?.hidden,
+    ).toBe(true);
     expect(host.querySelector("[data-screen-section-resizer]")).toBeNull();
 
-    await act(async () => toggle("layers").click());
-    expect(toggle("layers").getAttribute("aria-expanded")).toBe("false");
+    const layers = toggle("layersPanel.title");
+    await act(async () => layers.click());
+    expect(layers.getAttribute("aria-expanded")).toBe("false");
     expect(host.querySelector('[role="tree"]')?.closest("[hidden]")).not.toBe(
       null,
     );

@@ -35,7 +35,7 @@ async function mountControls(
   const setInteractTheme = vi.fn();
   const requestDarkStyles = vi.fn();
   const status: PreviewThemeStatus | undefined = darkStyles
-    ? { kind: "ready", scheme: null, darkStyles }
+    ? { kind: "ready", scheme: null, authored: "light", darkStyles }
     : undefined;
   const latest: { current: Controls | null } = { current: null };
   function Harness({ options }: { options: MountOptions }) {

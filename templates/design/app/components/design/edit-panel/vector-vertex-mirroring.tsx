@@ -1,4 +1,9 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { InspectorGrid } from "@agent-native/toolkit/ui/base-ui/inspector";
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@agent-native/toolkit/ui/base-ui/segmented-control";
 import type { PenMirroring } from "@shared/pen-path";
 import {
   IconVectorBezier,
@@ -7,13 +12,6 @@ import {
 } from "@tabler/icons-react";
 
 import { ScrubStyleInput } from "./field-primitives";
-import { SectionIconToggle } from "./inspector-controls";
-import {
-  INSPECTOR_GRID_PAIR_GUTTER_SPAN,
-  INSPECTOR_GRID_PAIR_SPAN,
-  InspectorGrid,
-  InspectorGridCell,
-} from "./inspector-grid";
 import { PanelSection } from "./panel-primitives";
 
 export function VectorVertexMirroring({
@@ -48,45 +46,41 @@ export function VectorVertexMirroring({
   return (
     <div data-vector-vertex-mirroring>
       <PanelSection title={t("editPanel.labels.vector")}>
-        <div className="space-y-2 px-2 pb-2">
-          <InspectorGrid className="items-center" layout="pair">
-            <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN}>
-              <ScrubStyleInput
-                label="X"
-                ariaLabel="Point X"
-                precision={2}
-                value={String(point.x)}
-                inputClassName="h-6"
-                onChange={(x) => onPointChange({ x, y: point.y })}
-              />
-            </InspectorGridCell>
-            <InspectorGridCell
-              span={INSPECTOR_GRID_PAIR_GUTTER_SPAN}
-              ariaHidden
+        <div className="flex flex-col gap-2 px-2 pb-2">
+          <InspectorGrid className="items-center">
+            <ScrubStyleInput
+              label="X"
+              ariaLabel="Point X"
+              precision={2}
+              value={String(point.x)}
+              onChange={(x) => onPointChange({ x, y: point.y })}
             />
-            <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN}>
+            <div className="col-span-2 min-w-0">
               <ScrubStyleInput
                 label="Y"
                 ariaLabel="Point Y"
                 precision={2}
                 value={String(point.y)}
-                inputClassName="h-6"
                 onChange={(y) => onPointChange({ x: point.x, y })}
               />
-            </InspectorGridCell>
+            </div>
           </InspectorGrid>
-          <div className="flex items-center gap-1">
+          <SegmentedControl
+            aria-label={t("editPanel.labels.vector")}
+            value={mirroring}
+            onValueChange={(next) => onChange(next as PenMirroring)}
+          >
             {options.map(({ value, label, Icon }) => (
-              <SectionIconToggle
+              <SegmentedControlItem
                 key={value}
-                label={label}
-                active={mirroring === value}
-                onClick={() => onChange(value)}
+                value={value}
+                aria-label={label}
+                title={label}
               >
-                <Icon className="size-3.5" />
-              </SectionIconToggle>
+                <Icon aria-hidden />
+              </SegmentedControlItem>
             ))}
-          </div>
+          </SegmentedControl>
         </div>
       </PanelSection>
     </div>

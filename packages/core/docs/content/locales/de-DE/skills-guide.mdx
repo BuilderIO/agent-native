@@ -11,7 +11,7 @@ Skills sind Markdown-Dateien, die dem Agenten fundiertes Wissen über bestimmte 
 
 Skills live unter `.agents/skills/<name>/SKILL.md` und enthalten detaillierte Anleitungen für den Agenten. Jeder Skill konzentriert sich auf ein Anliegen – wie man Daten speichert, wie man den Status synchronisiert, wie man Arbeit an den Agenten-Chat delegiert.
 
-Die Frontmatter `name` und `description` jedes Skills werden immer in den skills-Block der Systemeingabeaufforderung eingefügt, damit der Agent weiß, welche skills vorhanden sind. Der vollständige Fertigkeitskörper wird bei Bedarf geladen, wenn der Agent entscheidet, dass eine Fertigkeit für die Aufgabe relevant ist (er wird auch über `docs-search` angezeigt). Aus diesem Grund ist es wichtig, Beschreibungen kurz und auslöserspezifisch zu halten: Die Beschreibung ist das Einzige, was der Agent liest, bevor er entscheidet, ob er den Rest lädt.
+Die Frontmatter `name` und `description` jedes Skills werden in den skills-Block der Systemeingabeaufforderung eingefügt, damit der Agent weiß, welche skills vorhanden sind. Ausgenommen sind Skills, die [`disable-model-invocation: true`](#claude-code-settings) setzen. Der vollständige Fertigkeitskörper wird bei Bedarf geladen, wenn der Agent entscheidet, dass eine Fertigkeit für die Aufgabe relevant ist (er wird auch über `docs-search` angezeigt). Aus diesem Grund ist es wichtig, Beschreibungen kurz und auslöserspezifisch zu halten: Die Beschreibung ist das Einzige, was der Agent liest, bevor er entscheidet, ob er den Rest lädt.
 
 <Diagram id="doc-block-1a8p3wm" title="Progressive Offenlegung" summary={"Nur der Name + die Beschreibung jeder Fähigkeit sind immer im Kontext. Der gesamte Körper wird bedarfsgerecht belastet, wenn die Aufgabe passt."}>
 
@@ -207,6 +207,41 @@ scope: dev
 ```
 
 Wenn `scope` fehlt (oder auf einen nicht erkannten Wert eingestellt ist), wird standardmäßig `both` verwendet, sodass jeder vorhandene Skill zur Laufzeit weiterhin geladen wird – dieses Feld ist vollständig abwärtskompatibel. Ein `scope: dev`-Skill ist für den Laufzeitagenten überall unsichtbar: Er ist vom in die Systemeingabeaufforderung eingefügten skills-Block und von den `docs-search`-Ergebnissen ausgeschlossen.
+
+### Claude-Code-Einstellungen {#claude-code-settings}
+
+Für Claude Code geschriebene Skills funktionieren hier genauso. Diese Frontmatter-Felder bedeuten dasselbe wie in den [Skills von Claude Code](https://code.claude.com/docs/en/skills):
+
+```markdown
+---
+name: fix-issue
+description: Fix a GitHub issue end to end.
+when_to_use: When someone pastes an issue link or number and asks for a fix.
+argument-hint: "[issue-number] [branch]"
+arguments: issue branch
+disable-model-invocation: true
+model: opus
+effort: high
+disallowed-tools: send-email, delete-*
+---
+
+Fix issue $issue on branch $branch. Everything typed after the command: $ARGUMENTS
+```
+
+| Feld                       | Wirkung                                                                                                                                                                                                                                                                                             |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `disable-model-invocation` | `true` nimmt den Skill aus der Skill-Liste des Agenten, sodass der Agent ihn nie von selbst auswählt; `/name` führt ihn trotzdem aus. In den Einstellungen erscheint das als Schalter **Automatisch verwenden**.                                                                                    |
+| `when_to_use`              | Wird in der Skill-Liste des Agenten an `description` angehängt.                                                                                                                                                                                                                                     |
+| `argument-hint`            | Wird im `/`-Menü neben dem Skill angezeigt.                                                                                                                                                                                                                                                         |
+| `arguments`                | Namen für die nach `/name` eingegebenen Argumente, als durch Leerzeichen getrennte Zeichenfolge oder als YAML-Liste, sodass `$issue` mit dem ersten Argument gefüllt wird.                                                                                                                          |
+| `model`                    | Das Modell für den Durchgang, in dem der Skill mit `/name` läuft: eine Modell-ID oder eine Familie wie `opus`, `sonnet` oder `haiku` für das neueste Modell, das die Engine der App anbietet. Ein Modell, das die Engine nicht anbietet, wird ignoriert. `inherit` behält das Modell des Chats bei. |
+| `effort`                   | Der Denkaufwand für diesen Durchgang: `low`, `medium`, `high`, `xhigh` oder `max`, sofern das Modell ihn unterstützt.                                                                                                                                                                               |
+| `disallowed-tools`         | Aktionen, die dem Agenten für diesen Durchgang entzogen werden, nach Name oder mit `*`-Mustern, als durch Leerzeichen oder Kommas getrennte Zeichenfolge oder als YAML-Liste. Eine Regel, die die Eingabe eines Tools einschränkt, wie `Bash(rm *)`, gilt hier nicht.                               |
+| `allowed-tools`            | Wird gelesen und beibehalten, aber noch nicht angewendet: Ein von anderswo hinzugefügter Skill soll Genehmigungsabfragen erst überspringen, wenn die Person, die ihn hinzufügt, die Liste bestätigt.                                                                                                |
+
+Eingegebene Argumente füllen den Text des Skills, bevor der Agent ihn liest. `$ARGUMENTS` ist alles Eingegebene; `$ARGUMENTS[0]` oder `$0` ist das erste Argument, getrennt an Leerzeichen, wobei Anführungszeichen Wörter zusammenfassen. Ein nummerierter Platzhalter ohne Argument bleibt unverändert, ein benannter wird leer. `\$` ergibt ein wörtliches Dollarzeichen vor einer Zahl oder einem deklarierten Namen. Hat ein Skill keinen Platzhalter, erreicht der eingegebene Text den Agenten trotzdem als Nachricht.
+
+Boolesche Werte akzeptieren `true`/`false`, `yes`/`no`, `on`/`off` oder `1`/`0`. Andere Claude-Code-Felder wie `context`, `agent`, `hooks` und `paths` bleiben unverändert in der Datei und werden noch nicht verwendet.
 
 ### Stellen Sie Ihrem Codierungsagenten eine Nur-Entwickler-Fähigkeit zur Verfügung {#dev-only-skills}
 

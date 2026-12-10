@@ -9,6 +9,7 @@ import {
   AGENT_SIDEBAR_QUERY_PARAM,
   AGENT_SIDEBAR_QUERY_VALUE_CLOSED,
   AGENT_SIDEBAR_QUERY_VALUE_OPEN,
+  AGENT_THREAD_QUERY_PARAM,
 } from "@agent-native/core/shared";
 import { docsUrl } from "@agent-native/core/shared";
 import {
@@ -147,8 +148,7 @@ function reviewThreadHref(threadId: string): string {
     isBrowser ? window.location.href : "/",
     "http://agent-native.invalid",
   );
-  url.searchParams.delete("threadId");
-  url.searchParams.set("thread", threadId);
+  url.searchParams.set(AGENT_THREAD_QUERY_PARAM, threadId);
   url.searchParams.set(
     AGENT_SIDEBAR_QUERY_PARAM,
     AGENT_SIDEBAR_QUERY_VALUE_OPEN,
@@ -304,7 +304,7 @@ export function resolveReviewArtifactOpenHref(
   url.searchParams.set("editorView", "overview");
   url.searchParams.set("reviewPreview", "1");
   if (!options.readOnly && options.threadId) {
-    url.searchParams.set("thread", options.threadId);
+    url.searchParams.set(AGENT_THREAD_QUERY_PARAM, options.threadId);
     url.searchParams.set(
       AGENT_SIDEBAR_QUERY_PARAM,
       AGENT_SIDEBAR_QUERY_VALUE_OPEN,

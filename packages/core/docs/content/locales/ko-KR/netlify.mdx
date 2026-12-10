@@ -194,7 +194,7 @@ Keep-warm은 **기본적으로 꺼져 있습니다**. 데이터베이스를 깨�
 | `AGENT_NATIVE_DISABLE_KEEP_WARM`            | `AGENT_NATIVE_ENABLE_KEEP_WARM`이 설정되어 있어도 keep-warm을 끕니다. 이전 설정과의 호환성을 위해 유지됩니다.                                                                                   |
 | `AGENT_NATIVE_KEEP_WARM_SCHEDULE`           | warm-up 실행 주기를 `*/5 * * * *` 같은 5개 필드의 cron 표현식으로 변경합니다. 기본값은 매분을 뜻하는 `* * * * *`입니다. 유효한 cron이 아닌 값은 **빌드를 실패시킵니다**.                        |
 | `AGENT_NATIVE_DISABLE_KEEP_WARM_BACKGROUND` | 백그라운드 함수 warm-up은 건너뛰고 서버 함수 warm-up은 유지합니다. 서버 warm-up은 요청 하나로 끝납니다. 백그라운드 함수 warm-up은 데이터베이스 스키마를 다시 확인하는 새 컨테이너를 시작합니다. |
-| `AGENT_NATIVE_KEEP_WARM_CONCURRENCY`        | 멀티 앱 워크스페이스 전용: 각 앱이 warm 상태로 유지하는 서버 인스턴스 수(1~50)입니다. 기본값은 `1`입니다. 범위를 벗어난 값은 **빌드를 실패시킵니다**.                                           |
+| `AGENT_NATIVE_KEEP_WARM_CONCURRENCY`        | 각 앱이 warm 상태로 유지하는 서버 인스턴스 수(1~50)입니다. 기본값은 `1`입니다. 범위를 벗어난 값은 **빌드를 실패시킵니다**.                                                                      |
 
 ### 멀티 앱 워크스페이스 {#netlify-workspace-keep-warm}
 

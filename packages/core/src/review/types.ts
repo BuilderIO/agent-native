@@ -1,4 +1,5 @@
 import type { DbExec } from "../db/client.js";
+import type { ActivityNotificationResult } from "../server/activity-notifications.js";
 import type { Visibility } from "../sharing/schema.js";
 
 export type ReviewResourceRole =
@@ -63,6 +64,17 @@ export interface ReviewableResourceRegistration {
     preferenceKey?: string;
     /** Where people change it, named in each email, such as "Slides settings". */
     settingsName?: string;
+    /**
+     * Sends a new comment's emails in place of the kit's, for an app that
+     * keeps its own. What it returns is the comment's `notified`; return null
+     * when the emails go out after the write answers. A keyed comment calls
+     * it once: the kit marks the comment's emails sent before it calls, so a
+     * retried or duplicate write never sends them again, even when some
+     * failed.
+     */
+    send?: (
+      comment: ReviewComment,
+    ) => Promise<ActivityNotificationResult | null>;
   };
   resolveAccess?: (
     resourceId: string,
@@ -79,6 +91,12 @@ export interface ReviewableResourceRegistration {
    * still works, since it isn't part of the comments.
    */
   commentsWrittenByApp?: string;
+  /**
+   * Count a thread as unread for a person until they mark it read, whenever
+   * someone else or an agent has written in it. Their own comments never
+   * count. Off by default: only the stored unread flag applies.
+   */
+  unreadFromOthers?: boolean;
   /**
    * What a comment can attach to, by anchor kind. Once a resource declares
    * any, every anchored comment on it names one, and its anchor must pass that

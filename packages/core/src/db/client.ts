@@ -313,6 +313,29 @@ async function importOptionalModule(specifier: string): Promise<any> {
   return import(/* @vite-ignore */ specifier);
 }
 
+/**
+ * Registers PGlite extensions (for example `pg_textsearch` from
+ * `@electric-sql/pglite-pg_textsearch`) that Core passes to `PGlite.create()`.
+ * PGlite only accepts extensions at client creation, so call this before the
+ * first database access, at module load of a file every entry point imports.
+ * Throws once any PGlite client has been created. `CREATE EXTENSION` stays in
+ * the app's migrations; remote PostgreSQL connections ignore this.
+ */
+export function configurePgliteExtensions(
+  extensions: Record<string, unknown>,
+): void {
+  if (pgliteProcess.__agentNativePgliteClientCreated) {
+    throw new Error(
+      "configurePgliteExtensions: a PGlite client already exists. Register " +
+        "extensions before the first database access.",
+    );
+  }
+  pgliteProcess.__agentNativePgliteExtensions = {
+    ...pgliteProcess.__agentNativePgliteExtensions,
+    ...extensions,
+  };
+}
+
 export async function loadPglitePackage(): Promise<{ PGlite: any }> {
   const packageName = "@electric-sql/pglite";
   return loadOptionalPeer(packageName, () => importOptionalModule(packageName));
@@ -339,6 +362,7 @@ type PgliteProcessLock = {
   fs: typeof import("fs");
   path: string;
   contents: string;
+  token: string;
 };
 type PgliteProcessLockRegistry = Map<string, PgliteProcessLock>;
 type PgliteClientOperationDrain = {
@@ -352,8 +376,11 @@ const pgliteProcess = process as NodeJS.Process & {
   __agentNativePgliteProcessLocks?: PgliteProcessLockRegistry;
   __agentNativePgliteClientOperationDrain?: PgliteClientOperationDrain;
   __agentNativePgliteProcessExitCleanupRegistered?: boolean;
+  __agentNativePgliteLockProbeAnswerer?: boolean;
   __agentNativePgliteClientShutdownRequested?: boolean;
   __agentNativePgliteClientGeneration?: number;
+  __agentNativePgliteExtensions?: Record<string, unknown>;
+  __agentNativePgliteClientCreated?: boolean;
   __agentNativePgliteClientReadyGenerations?: Map<string, number>;
   __agentNativeDbClientsClosingHooks?: DbClientsClosingHooks;
 };
@@ -619,6 +646,46 @@ function registerPgliteProcessExitCleanup(): void {
   });
 }
 
+const PGLITE_LOCK_PROBE_CHANNEL = "agent-native-pglite-process-locks";
+const PGLITE_LOCK_PROBE_TIMEOUT_MS = 1_000;
+
+async function answerPgliteLockProbes(): Promise<void> {
+  if (pgliteProcess.__agentNativePgliteLockProbeAnswerer) return;
+  pgliteProcess.__agentNativePgliteLockProbeAnswerer = true;
+  const { BroadcastChannel } = await import("node:worker_threads");
+  const channel = new BroadcastChannel(PGLITE_LOCK_PROBE_CHANNEL);
+  channel.unref();
+  channel.onmessage = (event) => {
+    const probe = (event as { data?: { probe?: unknown } }).data?.probe;
+    for (const lock of _pgliteProcessLocks.values()) {
+      if (lock.token === probe) channel.postMessage({ held: probe });
+    }
+  };
+}
+
+async function isPgliteLockHeldByLiveThread(token: string): Promise<boolean> {
+  const { BroadcastChannel } = await import("node:worker_threads");
+  const channel = new BroadcastChannel(PGLITE_LOCK_PROBE_CHANNEL);
+  try {
+    return await new Promise<boolean>((resolve) => {
+      const timer = setTimeout(
+        () => resolve(false),
+        PGLITE_LOCK_PROBE_TIMEOUT_MS,
+      );
+      channel.onmessage = (event) => {
+        if ((event as { data?: { held?: unknown } }).data?.held !== token) {
+          return;
+        }
+        clearTimeout(timer);
+        resolve(true);
+      };
+      channel.postMessage({ probe: token });
+    });
+  } finally {
+    channel.close();
+  }
+}
+
 async function acquirePgliteProcessLock(
   dataDir: string,
 ): Promise<PgliteProcessLock | undefined> {
@@ -639,17 +706,16 @@ async function acquirePgliteProcessLock(
   if (existing) return existing;
 
   const lockPath = pgliteProcessLockPath(dataDir);
-  const contents = JSON.stringify({
-    pid: process.pid,
-    token: `${process.pid}:${Date.now()}:${Math.random()}`,
-  });
+  const token = `${process.pid}:${Date.now()}:${Math.random()}`;
+  const contents = JSON.stringify({ pid: process.pid, token });
 
+  await answerPgliteLockProbes();
   for (let attempt = 0; attempt < 2; attempt++) {
     let fd: number | undefined;
     try {
       fd = fs.openSync(lockPath, "wx", 0o600);
       fs.writeFileSync(fd, contents, "utf8");
-      const lock = { fd, fs, path: lockPath, contents };
+      const lock = { fd, fs, path: lockPath, contents, token };
       _pgliteProcessLocks.set(clientKey, lock);
       registerPgliteProcessExitCleanup();
       return lock;
@@ -678,11 +744,28 @@ async function acquirePgliteProcessLock(
       }
 
       const owner = readPgliteProcessLockOwner(fs, lockPath, dataDir);
-      if (isProcessAlive(owner.pid)) {
+      if (
+        owner.pid === process.pid
+          ? await isPgliteLockHeldByLiveThread(owner.token)
+          : isProcessAlive(owner.pid)
+      ) {
         throw new Error(
           `PGlite database directory "${dataDir}" is already owned by process ${owner.pid}. ` +
             "Stop that local process before opening this directory from another process.",
         );
+      }
+      if (owner.pid === process.pid) {
+        try {
+          if (
+            readPgliteProcessLockOwner(fs, lockPath, dataDir).token !==
+            owner.token
+          ) {
+            continue;
+          }
+        } catch (error) {
+          if (!fs.existsSync(lockPath)) continue;
+          throw error;
+        }
       }
       fs.unlinkSync(lockPath);
     }
@@ -720,7 +803,11 @@ export async function getPgliteClient(url: string): Promise<any> {
         assertPgliteClientGeneration(generation);
         const { PGlite } = await loadPglitePackage();
         assertPgliteClientGeneration(generation);
-        const client = await PGlite.create(clientKey);
+        const extensions = pgliteProcess.__agentNativePgliteExtensions;
+        pgliteProcess.__agentNativePgliteClientCreated = true;
+        const client = extensions
+          ? await PGlite.create(clientKey, { extensions })
+          : await PGlite.create(clientKey);
         try {
           assertPgliteClientGeneration(generation);
         } catch (error) {
@@ -1513,12 +1600,14 @@ export function pgPoolOptions(url: string): Record<string, unknown> {
 export function neonPoolOptions(): {
   max: number;
   idle_in_transaction_session_timeout?: number;
+  idleTimeoutMillis?: number;
+  maxLifetimeSeconds?: number;
 } {
   return {
     max: neonPoolMax(),
     ...(isServerlessRuntime()
       ? { idle_in_transaction_session_timeout: 30_000 }
-      : {}),
+      : { idleTimeoutMillis: 240_000, maxLifetimeSeconds: 60 * 30 }),
   };
 }
 
@@ -2522,15 +2611,22 @@ export function insideDbTransactionCallback(): boolean {
  * that should join the caller's transaction rather than open its own, since
  * PGlite can't nest one. A `getDbExec().transaction()` callback that hasn't
  * scoped its handle with `withDbExec` keeps it to itself, so this throws there
- * rather than return an executor that writes outside it.
+ * rather than return an executor that writes outside it. Legacy callers that
+ * intentionally operate independently of an unscoped transaction may opt out.
  */
-export function getEnclosingTransactionDbExec(): DbExec | undefined {
+export function getEnclosingTransactionDbExec(options?: {
+  allowUnscoped?: boolean;
+}): DbExec | undefined {
   const scoped = getScopedDbExec();
   if (scoped && drizzleTransactionExecs.has(scoped)) return scoped;
   const callbackScoped = getScopedTransactionDbExec();
   if (callbackScoped) return callbackScoped;
-  if ((pgliteTransactionStorage?.getStore()?.size ?? 0) > 0) return getDbExec();
-  if (insideDbTransactionCallback()) {
+  if ((pgliteTransactionStorage?.getStore()?.size ?? 0) > 0) {
+    return getActivePgliteTransactionExec(
+      getRuntimeDatabaseUrl("pglite:./data/pglite"),
+    );
+  }
+  if (insideDbTransactionCallback() && !options?.allowUnscoped) {
     throw new Error(
       "Scope this transaction's handle with withDbExec(tx, …) so the code it calls writes in it.",
     );

@@ -337,7 +337,7 @@ test("board target: abandoning a creation by pointing away, then creating anothe
   if (!leftShell) throw new Error("no left shell box");
   await page.mouse.click(
     leftShell.x + leftShell.width / 2,
-    leftShell.y + leftShell.height - 16,
+    leftShell.y + leftShell.height / 2,
   );
 
   await expect(
@@ -553,8 +553,11 @@ test("board target: undo before the board canvas mounts leaves no node and swall
   await page.keyboard.press(`${MOD}+z`);
   await page.keyboard.press("r");
 
+  // oracle-change: an armed shape takes over the Frame group's main button again.
   await expect(
-    page.locator('button[aria-label="Rectangle"]').first(),
+    page
+      .locator("[data-design-bottom-toolbar]")
+      .getByRole("button", { name: "Rectangle", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
 
   await outlastPendingCreation(app);

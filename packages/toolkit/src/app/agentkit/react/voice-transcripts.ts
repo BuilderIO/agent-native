@@ -30,7 +30,13 @@ function realtimeVoiceTranscriptMessage(
   return {
     id: transcript.id,
     role: transcript.role,
-    parts: [{ type: "text", text: transcript.text }],
+    parts: [
+      {
+        type: "text",
+        text: transcript.text,
+        ...(transcript.format ? { format: transcript.format } : {}),
+      },
+    ],
     status: transcript.status === "streaming" ? "streaming" : "complete",
     createdAt: Number.isNaN(createdAt.getTime())
       ? new Date().toISOString()
@@ -206,6 +212,18 @@ export function orphanedVoiceWorkEvents(
         lastSequence,
       );
     });
+}
+
+export function isSpokenVoiceReply(message: AgentMessage): boolean {
+  const custom = message.metadata?.custom as { source?: unknown } | undefined;
+  return (
+    message.role === "assistant" &&
+    (custom?.source === REALTIME_VOICE_MESSAGE_SOURCE ||
+      message.id.startsWith("realtime-voice:")) &&
+    message.parts.length === 1 &&
+    message.parts[0]?.type === "text" &&
+    message.parts[0].format !== "markdown"
+  );
 }
 
 /** A voice chat turn still being spoken; hosts must not save it. */

@@ -329,7 +329,7 @@ createAgentChatPlugin({
 
 كل تطبيق Agent-Native يحتاج في نهاية المطاف إلى مكان يمكن للمستخدمين من خلاله تهيئة وكيلهم: وضع تعليمات دائمة، ومراجعة ما قام به، وتوصيل خوادم MCP، وإدارة الأتمتة، والتحكم في الوصول. بناء هذه الواجهة من الصفر يستلزم الكثير من العمل. يُشحن Agent-Native مع مكوّن بصفحة كاملة مبني مسبقًا، `AgentTabsPage`، يغطي كل ذلك عبر اثني عشر تبويبًا.
 
-لا تثبّته القوالب الرسمية: تغطي الإعدادات الجوانب نفسها (Agent › Model وInstructions وMemory وSkills وFiles وSub-agents، إضافة إلى صفحتي Automations وMCP server الخاصتين بالتطبيق)، ويعيد `/agent` التوجيه إلى الإعدادات، ويفتح `agentPageHref="/settings/agent"` في `AgentSidebar` صفحة Settings › Agent › Model. ثبّت `AgentTabsPage` على مسار خاص به عندما يريد التطبيق عرض واجهة الوكيل كاملة في صفحة واحدة.
+لا تثبّته القوالب الرسمية: تغطي الإعدادات الجوانب نفسها (Agent › Model وApprovals وInstructions وMemory وSkills وFiles وSub-agents، إضافة إلى صفحتي Automations وMCP server الخاصتين بالتطبيق)، ويعيد `/agent` التوجيه إلى الإعدادات، ويفتح `agentPageHref="/settings/agent"` في `AgentSidebar` صفحة Settings › Agent › Model. ثبّت `AgentTabsPage` على مسار خاص به عندما يريد التطبيق عرض واجهة الوكيل كاملة في صفحة واحدة.
 
 ```tsx filename="app/routes/agent.tsx"
 import { AgentTabsPage } from "@agent-native/toolkit/app/agent-page";

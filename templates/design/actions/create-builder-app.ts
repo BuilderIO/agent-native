@@ -1,4 +1,8 @@
-import { defineAction, fail } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import {
   runBuilderAgent,
   resolveBuilderBranchProjectId,
@@ -8,8 +12,10 @@ import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
 import { schema } from "../server/db/index.js";
-import { mutateDesignData } from "../server/lib/design-data-mutation.js";
+import { isAnStudioEnabled } from "../server/lib/an-studio.js";
 import "../server/db/index.js";
+import { createDesignAppProject } from "../server/lib/create-design-app-project.js";
+import { mutateDesignData } from "../server/lib/design-data-mutation.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import { resolveBuilderStatus } from "../shared/builder-app.js";
 import { readFusionApp, writeFusionApp } from "../shared/full-app.js";
@@ -46,8 +52,8 @@ export default defineAction({
     "workspace with no branch project ID fails with " +
     "`builder_project_not_configured`. If the design already has a " +
     "fusion app, returns the existing linkage instead of creating a second " +
-    "branch. The branch container may still be booting after this call — " +
-    "call sync-builder-app to poll for the preview URL.",
+    "branch. The branch container may still be booting after this call; " +
+    "the open canvas keeps checking it and adds the preview once it is up.",
   schema: z.object({
     designId: z.string().describe("Design project ID to back with a full app."),
     prompt: z
@@ -63,6 +69,8 @@ export default defineAction({
         "Optional branch name for the Builder agent to use. If omitted, Builder generates one.",
       ),
   }),
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async ({ designId, prompt, branchName }, ctx) => {
     if (!(await isFullAppBuildingEnabled(ctx))) {
       fail("Full app building is not enabled", {
@@ -87,6 +95,14 @@ export default defineAction({
           `"${existingApp.branchName}". Call sync-builder-app to check its ` +
           `status, or send-builder-message to continue building on it.`,
       };
+    }
+
+    if (await isAnStudioEnabled()) {
+      return createDesignAppProject({
+        designId,
+        title: design.title,
+        prompt,
+      });
     }
 
     const builderStatus = await resolveBuilderStatus();
@@ -191,8 +207,8 @@ export default defineAction({
       editorUrl: result.url,
       message:
         `Started building "${design.title}" as a full app on branch ` +
-        `"${result.branchName}". Call sync-builder-app to poll for the ` +
-        `preview URL once the container finishes booting.`,
+        `"${result.branchName}". The canvas shows the app once it boots; ` +
+        `tell the user and end the turn instead of polling.`,
     };
   },
 });

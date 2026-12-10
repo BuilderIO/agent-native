@@ -18,6 +18,7 @@ import {
   EDITOR_BODY,
   expectEditorReady,
   failNextOutboxWrite,
+  getActionResponse,
   getDocument,
   getPreviewDraft,
   integrityFailures,
@@ -665,7 +666,7 @@ test.describe(
           await s.tabs.showOnly(second);
           gates.first.pass();
           await gates.first.release();
-          await s.tabs.waitForSaveAnswers(first, 1);
+          await s.tabs.waitForTypingSaved(first, s.id);
           await expect
             .poll(
               () =>
@@ -1007,7 +1008,7 @@ test.describe(
       },
     );
 
-    test("Keep Mine retains a peer title adopted while an editor recovery draft is pending", async ({
+    test("a draft filed after a peer title lands keeps that title, with the draft in History", async ({
       context,
     }, testInfo) => {
       if (BODY_SAVES === "collab-update")
@@ -1203,33 +1204,39 @@ test.describe(
             description: "Touched while retained recovery was waiting",
           });
           await recovery.release();
-          const keepMine = a.getByRole("button", {
-            name: "Keep my version",
-            exact: true,
-          });
-          await expect(keepMine).toBeVisible({ timeout: 30_000 });
-          // Once A's text can reach B through the live document, B saves it, so
-          // the page only lags A's text until this point.
+          await expect(
+            a.getByText("Your edits were saved to Version History"),
+          ).toBeVisible({ timeout: 30_000 });
           await a.unroute(collabUpdateMatcher);
-          await keepMine.click();
           await expect
-            .poll(async () => getDocument(s.reader, s.id), {
-              message:
-                "Keep Mine should restore A's body without undoing B's title",
+            .poll(() => getPreviewDraft(s.reader, s.id), {
+              message: "filing A's draft should clear it",
               timeout: 30_000,
             })
-            .toMatchObject({
-              title: peerTitle,
-              content: expect.stringContaining(aMarker),
-            });
+            .toBeNull();
+          const filed = await getDocument(s.reader, s.id);
+          expect(filed.title, "filing must not undo B's title").toBe(peerTitle);
+          const versionsResponse = await getActionResponse(
+            s.reader,
+            "list-document-versions",
+            { documentId: s.id },
+          );
+          const { versions } = (await versionsResponse.json()) as {
+            versions: Array<{ content?: string }>;
+          };
+          expect(
+            versions.some((version) => version.content?.includes(aMarker)),
+            "A's unsaved text should be kept in Version History",
+          ).toBe(true);
           await expectEditorReady(a);
-          await expect(a.locator(EDITOR)).toContainText(aMarker);
+          await expect(
+            a.getByRole("button", { name: "Keep my version", exact: true }),
+          ).toHaveCount(0);
+          s.textCheckedElsewhere = true;
           s.notes.failedCollabUpdates = failedCollabUpdates;
-          s.notes.keepMineTitle = peerTitle;
+          s.notes.filedTitle = peerTitle;
           s.expectedNoise = [
-            'A showed "Unsaved page draft"',
-            'A showed "Choose which version to keep"',
-            'A showed "This draft conflicts with a newer page version."',
+            'A showed "Your edits were saved to Version History"',
           ];
         },
       );

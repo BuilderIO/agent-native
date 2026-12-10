@@ -11,6 +11,7 @@ export default defineAction({
   schema: z
     .object({ documentId: z.string().min(1), assetId: z.string().uuid() })
     .strict(),
+  mcpTool: "search",
   run: async ({ documentId, assetId }) => {
     const userEmail = getRequestUserEmail();
     if (!userEmail) throw new Error("Authentication is required.");
