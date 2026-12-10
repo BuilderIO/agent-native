@@ -1,6 +1,7 @@
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::time::Duration;
+use std::sync::Mutex;
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use serde::{Deserialize, Serialize};
 use tauri::{
@@ -23,6 +24,19 @@ static PILL_RIGHT_SIDE: AtomicBool = AtomicBool::new(false);
 static PILL_EXPANDED: AtomicBool = AtomicBool::new(false);
 
 static PILL_HOVER_GENERATION: AtomicU64 = AtomicU64::new(0);
+
+/// Where Rust last put the pill. A move that settles anywhere else was the user's.
+static PILL_PLACED_AT: Mutex<Option<(i32, i32)>> = Mutex::new(None);
+static PILL_MOVE_SAVE_GENERATION: AtomicU64 = AtomicU64::new(0);
+/// A drag reports a stream of moves; save once the pill has been still this long.
+const PILL_MOVE_SETTLE_MS: u64 = 400;
+/// Physical/logical rounding can land a placed pill a pixel off its target.
+const PILL_PLACEMENT_TOLERANCE_PHYSICAL: i32 = 2;
+/// When the webview last started a native drag of the pill. Only moves within
+/// `PILL_DRAG_SAVE_WINDOW_MS` of it are the user's; the OS moving the window on
+/// a display change is not.
+static PILL_DRAG_STARTED_AT_MS: AtomicU64 = AtomicU64::new(0);
+const PILL_DRAG_SAVE_WINDOW_MS: u64 = 60_000;
 
 const PILL_W_LOGICAL: u32 = 38;
 const PILL_W_EXPANDED_LOGICAL: u32 = 480;
@@ -353,6 +367,103 @@ fn anchored_rect(
     (w, h, x, y)
 }
 
+/// Size and move the pill, remembering where it was put so a later move event
+/// can tell this placement from a user's drag.
+fn place_pill(window: &WebviewWindow, (w, h, x, y): (u32, u32, i32, i32)) {
+    if let Ok(mut placed) = PILL_PLACED_AT.lock() {
+        *placed = Some((x, y));
+    }
+    let _ = window.set_size(tauri::Size::Physical(PhysicalSize::new(w, h)));
+    let _ = window.set_position(PhysicalPosition::new(x, y));
+}
+
+/// The expanded panel has native resize grips and a minimum size; the capsule
+/// has neither. Relax them before shrinking and apply them after growing, so a
+/// minimum size never holds a collapsing pill open.
+fn set_pill_resize_limits(window: &WebviewWindow, expanded: bool) {
+    let _ = window.set_resizable(expanded);
+    if expanded {
+        let scale = window.scale_factor().unwrap_or(2.0);
+        let _ = window.set_min_size(Some(tauri::Size::Physical(PhysicalSize::new(
+            (360.0 * scale) as u32,
+            (260.0 * scale) as u32,
+        ))));
+    } else {
+        let _ = window.set_min_size(None::<tauri::Size>);
+    }
+}
+
+fn moved_by_user(current: (i32, i32), placed: Option<(i32, i32)>) -> bool {
+    match placed {
+        Some((x, y)) => {
+            (current.0 - x).abs() > PILL_PLACEMENT_TOLERANCE_PHYSICAL
+                || (current.1 - y).abs() > PILL_PLACEMENT_TOLERANCE_PHYSICAL
+        }
+        None => true,
+    }
+}
+
+fn now_ms() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|elapsed| elapsed.as_millis() as u64)
+        .unwrap_or(0)
+}
+
+fn dragged_recently() -> bool {
+    let started = PILL_DRAG_STARTED_AT_MS.load(Ordering::SeqCst);
+    started != 0 && now_ms().saturating_sub(started) <= PILL_DRAG_SAVE_WINDOW_MS
+}
+
+fn save_pill_position(app: &AppHandle, window: &WebviewWindow, position: PhysicalPosition<i32>) {
+    if PILL_DETACHED.load(Ordering::Relaxed) {
+        save_detached_position_to_disk(app, position.x, position.y);
+    } else if PILL_RIGHT_SIDE.load(Ordering::Relaxed) {
+        if let Ok(size) = window.outer_size() {
+            save_meeting_position_to_disk(app, position.x, position.y, size.width);
+        }
+    } else {
+        save_pill_position_to_disk(app, position.x, position.y);
+    }
+}
+
+/// Save where the user dragged the pill, if they did since Rust last placed it.
+/// Runs before Rust resizes, moves or hides the pill, so a drag that has not
+/// settled yet is not lost to the new placement.
+fn commit_user_move(app: &AppHandle, window: &WebviewWindow) {
+    if !dragged_recently() || !window.is_visible().unwrap_or(false) {
+        return;
+    }
+    let Ok(position) = window.outer_position() else {
+        return;
+    };
+    let placed = PILL_PLACED_AT.lock().ok().and_then(|placed| *placed);
+    if !moved_by_user((position.x, position.y), placed) {
+        return;
+    }
+    save_pill_position(app, window, position);
+    if let Ok(mut placed) = PILL_PLACED_AT.lock() {
+        *placed = Some((position.x, position.y));
+    }
+}
+
+/// The native window drag swallows the mouseup the webview saved on, so a
+/// dragged pill went back to its old spot the next time anything re-anchored
+/// it. Save from the window's own move events instead, once it settles.
+fn schedule_save_after_move(app: &AppHandle) {
+    let generation = advance_loop_generation(&PILL_MOVE_SAVE_GENERATION);
+    let app = app.clone();
+    tauri::async_runtime::spawn(async move {
+        tokio::time::sleep(Duration::from_millis(PILL_MOVE_SETTLE_MS)).await;
+        if !is_current_loop_generation(&PILL_MOVE_SAVE_GENERATION, generation) {
+            return;
+        }
+        if let Some(window) = app.get_webview_window(PILL_LABEL) {
+            commit_user_move(&app, &window);
+        }
+    });
+}
+
 #[tauri::command]
 pub async fn recording_pill_prewarm(app: AppHandle) -> Result<(), String> {
     if app.get_webview_window(PILL_LABEL).is_some() {
@@ -365,7 +476,7 @@ pub async fn recording_pill_prewarm(app: AppHandle) -> Result<(), String> {
 }
 
 fn build_pill_window(app: &AppHandle, expanded: bool) -> Result<WebviewWindow, String> {
-    let (w, h, x, y) = anchored_rect(app, expanded, None);
+    let rect = anchored_rect(app, expanded, None);
     let url = build_overlay_url("recording-pill");
     let win = WebviewWindowBuilder::new(app, PILL_LABEL, url)
         .title("Recording")
@@ -383,8 +494,15 @@ fn build_pill_window(app: &AppHandle, expanded: bool) -> Result<WebviewWindow, S
             eprintln!("[clips-tray] recording-pill build failed: {}", e);
             e.to_string()
         })?;
-    let _ = win.set_size(tauri::Size::Physical(PhysicalSize::new(w, h)));
-    let _ = win.set_position(PhysicalPosition::new(x, y));
+    place_pill(&win, rect);
+    let app_for_moves = app.clone();
+    win.on_window_event(move |event| {
+        if let tauri::WindowEvent::Moved(_) = event {
+            if dragged_recently() {
+                schedule_save_after_move(&app_for_moves);
+            }
+        }
+    });
     set_capture_excluded(&win);
     // Prewarm builds the pill long before it is shown, so convert it at creation.
     configure_recording_overlay(&win);
@@ -398,7 +516,10 @@ pub async fn recording_pill_show(
     mode: Option<PillMode>,
 ) -> Result<(), String> {
     let mode = mode.unwrap_or_default();
-    PILL_DETACHED.store(false, Ordering::SeqCst);
+    if let Some(existing) = app.get_webview_window(PILL_LABEL) {
+        commit_user_move(&app, &existing);
+    }
+    let was_detached = PILL_DETACHED.swap(false, Ordering::SeqCst);
     PILL_RIGHT_SIDE.store(matches!(mode, PillMode::Meeting), Ordering::SeqCst);
     let mode_str = match mode {
         PillMode::Meeting => "meeting",
@@ -411,16 +532,28 @@ pub async fn recording_pill_show(
     );
 
     if let Some(existing) = app.get_webview_window(PILL_LABEL) {
-        let expanded = PILL_EXPANDED.load(Ordering::Relaxed);
-        let (w, h, x, y) = anchored_rect(&app, expanded, None);
-        let _ = existing.set_size(tauri::Size::Physical(PhysicalSize::new(w, h)));
-        let _ = existing.set_position(PhysicalPosition::new(x, y));
+        // Meeting starts, tray clicks and opening the popover all call this on a
+        // pill that is already up. Re-anchoring it each time snapped a dragged
+        // pill back to its saved spot, so one on screen stays as it is; only a
+        // hidden pill goes back to where it was last left.
+        let on_screen = existing.is_visible().unwrap_or(false) && !was_detached;
+        if !on_screen {
+            let expanded = PILL_EXPANDED.load(Ordering::Relaxed);
+            if !expanded {
+                set_pill_resize_limits(&existing, false);
+            }
+            place_pill(&existing, anchored_rect(&app, expanded, None));
+            if expanded {
+                set_pill_resize_limits(&existing, true);
+            }
+        }
         use tauri::Emitter;
         let _ = app.emit(
             "clips:pill-context",
             serde_json::json!({
                 "meetingId": meeting_id,
                 "mode": mode_str,
+                "shown": true,
             }),
         );
         configure_overlay_behavior(&existing);
@@ -444,6 +577,7 @@ pub async fn recording_pill_show(
         serde_json::json!({
             "meetingId": meeting_id,
             "mode": mode_str,
+            "shown": true,
         }),
     );
 
@@ -491,28 +625,30 @@ fn stop_pill_hover_tracking() {
 
 #[tauri::command]
 pub async fn recording_pill_expand(app: AppHandle, expanded: bool) -> Result<(), String> {
-    PILL_EXPANDED.store(expanded, Ordering::SeqCst);
     let Some(window) = app.get_webview_window(PILL_LABEL) else {
+        PILL_EXPANDED.store(expanded, Ordering::SeqCst);
         return Ok(());
     };
+    // A hidden pill belongs to a meeting that has ended. Its webview can still
+    // react to that meeting's late events; the next show sizes it collapsed.
+    if !window.is_visible().unwrap_or(false) {
+        return Ok(());
+    }
+    PILL_EXPANDED.store(expanded, Ordering::SeqCst);
+    commit_user_move(&app, &window);
     let prev_size = window.outer_size().ok();
     let prev_pos = window.outer_position().ok();
     let previous = match (prev_pos, prev_size) {
         (Some(p), Some(s)) => Some((p.x, p.y, s.width, s.height)),
         _ => None,
     };
-    let (w, h, x, y) = anchored_rect(&app, expanded, previous);
-    let _ = window.set_size(tauri::Size::Physical(PhysicalSize::new(w, h)));
-    let _ = window.set_position(PhysicalPosition::new(x, y));
-    let _ = window.set_resizable(expanded);
+    let rect = anchored_rect(&app, expanded, previous);
+    if !expanded {
+        set_pill_resize_limits(&window, false);
+    }
+    place_pill(&window, rect);
     if expanded {
-        let scale = window.scale_factor().unwrap_or(2.0);
-        let _ = window.set_min_size(Some(tauri::Size::Physical(PhysicalSize::new(
-            (360.0 * scale) as u32,
-            (260.0 * scale) as u32,
-        ))));
-    } else {
-        let _ = window.set_min_size(None::<tauri::Size>);
+        set_pill_resize_limits(&window, true);
     }
     Ok(())
 }
@@ -520,45 +656,44 @@ pub async fn recording_pill_expand(app: AppHandle, expanded: bool) -> Result<(),
 #[tauri::command]
 pub async fn recording_pill_hide(app: AppHandle) -> Result<(), String> {
     stop_pill_hover_tracking();
-    if let Some(w) = app.get_webview_window(PILL_LABEL) {
-        let _ = w.close();
-    }
+    advance_loop_generation(&PILL_TOPMOST_GENERATION);
     PILL_EXPANDED.store(false, Ordering::SeqCst);
+    if let Some(w) = app.get_webview_window(PILL_LABEL) {
+        commit_user_move(&app, &w);
+        // Hide the pill rather than close it. Tauri keeps a closed webview's
+        // event listeners under its label and delivers their events to the
+        // next window built with that label, so each rebuilt pill fielded every
+        // closed pill's events: thousands of "Couldn't find callback id"
+        // warnings a minute while a meeting's audio levels streamed.
+        let _ = w.hide();
+        set_pill_resize_limits(&w, false);
+        use tauri::Emitter;
+        let _ = app.emit("clips:pill-hidden", ());
+    }
     Ok(())
 }
 
+/// Start a native drag of the pill, noting the time so the moves it produces
+/// are saved as the user's.
 #[tauri::command]
-pub async fn recording_pill_save_position(app: AppHandle) -> Result<(), String> {
-    let Some(window) = app.get_webview_window(PILL_LABEL) else {
-        return Ok(());
-    };
-    let Ok(position) = window.outer_position() else {
-        return Ok(());
-    };
-
-    if PILL_DETACHED.load(Ordering::Relaxed) {
-        save_detached_position_to_disk(&app, position.x, position.y);
-    } else if PILL_RIGHT_SIDE.load(Ordering::Relaxed) {
-        if let Ok(size) = window.outer_size() {
-            save_meeting_position_to_disk(&app, position.x, position.y, size.width);
-        }
-    } else {
-        save_pill_position_to_disk(&app, position.x, position.y);
-    }
-    Ok(())
+pub async fn recording_pill_start_drag(window: WebviewWindow) -> Result<(), String> {
+    PILL_DRAG_STARTED_AT_MS.store(now_ms(), Ordering::SeqCst);
+    window.start_dragging().map_err(|err| err.to_string())
 }
 
 #[tauri::command]
 pub async fn recording_pill_set_detached(app: AppHandle, detached: bool) -> Result<(), String> {
+    if let Some(window) = app.get_webview_window(PILL_LABEL) {
+        commit_user_move(&app, &window);
+    }
     let prev = PILL_DETACHED.swap(detached, Ordering::SeqCst);
     if prev == detached {
         return Ok(());
     }
     if let Some(window) = app.get_webview_window(PILL_LABEL) {
         PILL_EXPANDED.store(false, Ordering::SeqCst);
-        let (w, h, x, y) = anchored_rect(&app, false, None);
-        let _ = window.set_size(tauri::Size::Physical(PhysicalSize::new(w, h)));
-        let _ = window.set_position(PhysicalPosition::new(x, y));
+        set_pill_resize_limits(&window, false);
+        place_pill(&window, anchored_rect(&app, false, None));
         use tauri::Emitter;
         let _ = app.emit(
             "clips:pill-detached",
@@ -570,7 +705,7 @@ pub async fn recording_pill_set_detached(app: AppHandle, detached: bool) -> Resu
 
 #[cfg(test)]
 mod tests {
-    use super::{meeting_position_x, MeetingPillPosition};
+    use super::{meeting_position_x, moved_by_user, MeetingPillPosition};
 
     #[test]
     fn meeting_restore_uses_current_width_after_expansion() {
@@ -578,5 +713,23 @@ mod tests {
             serde_json::from_str(r#"{"x":1870,"y":100,"anchor":"right","width":960}"#).unwrap();
 
         assert_eq!(meeting_position_x(&position, 76, 0, 1844), 1794);
+    }
+
+    #[test]
+    fn a_pill_resting_where_rust_put_it_was_not_moved_by_the_user() {
+        assert!(!moved_by_user((2918, 1096), Some((2918, 1096))));
+        // Physical/logical rounding on a Retina display.
+        assert!(!moved_by_user((2919, 1095), Some((2918, 1096))));
+    }
+
+    #[test]
+    fn a_pill_that_settled_elsewhere_was_dragged() {
+        assert!(moved_by_user((922, 958), Some((2918, 1096))));
+        assert!(moved_by_user((2918, 1100), Some((2918, 1096))));
+    }
+
+    #[test]
+    fn a_pill_rust_never_placed_counts_as_moved() {
+        assert!(moved_by_user((10, 10), None));
     }
 }
