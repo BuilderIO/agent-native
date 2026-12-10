@@ -1046,6 +1046,47 @@ describe("retrieveAnalyticsPromptReferences", () => {
     expect(documentSignals.every((signal) => !signal.aborted)).toBe(true);
   });
 
+  it("embeds the request while the catalog lookup is still running", async () => {
+    let finishSearch = () => {};
+    const searchFinished = new Promise<void>((resolve) => {
+      finishSearch = resolve;
+    });
+    mocks.searchAnalyticsDictionaryCatalog.mockImplementation(async () => {
+      await searchFinished;
+      return {
+        candidates: [candidates[1], candidates[0], candidates[2]],
+        searched: 3,
+        of: 3,
+        truncated: false,
+        nextPage: null,
+        searchedDictionaryEntryCount: 3,
+        dictionarySearchTruncated: false,
+        dictionarySearchStatus: "available",
+        sourceIndexStatus: "available",
+      };
+    });
+
+    const pending = retrieveAnalyticsPromptReferences({
+      request: "How many active users last month?",
+      email: "owner@example.com",
+      orgId: "org-analytics",
+    });
+    await vi.waitFor(() =>
+      expect(
+        mocks.embed.mock.calls.filter(([, purpose]) => purpose === "query"),
+      ).toHaveLength(1),
+    );
+    expect(
+      mocks.embed.mock.calls.filter(([, purpose]) => purpose === "document"),
+    ).toHaveLength(0);
+    finishSearch();
+    const result = await pending;
+
+    expect(result.jevPromptCandidates[0]?.name).toBe(
+      "Data dictionary: Monthly active users",
+    );
+  });
+
   it("does not start embedding requests after catalog lookup exhausts the budget", async () => {
     const now = vi
       .spyOn(Date, "now")
@@ -1061,7 +1102,7 @@ describe("retrieveAnalyticsPromptReferences", () => {
       });
 
       expect(mocks.searchAnalyticsDictionaryCatalog).toHaveBeenCalledOnce();
-      expect(mocks.availableEmbeddingFamilies).not.toHaveBeenCalled();
+      expect(mocks.getActiveEmbeddingSet).not.toHaveBeenCalled();
       expect(mocks.embed).not.toHaveBeenCalled();
       expect(result.jevPromptCandidates[0]?.name).toBe(
         "Data dictionary: Activation by cohort",

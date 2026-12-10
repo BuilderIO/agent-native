@@ -463,6 +463,7 @@ function startDocumentEmbeddings(
 async function embedDocuments(
   family: EmbeddingFamily,
   documents: string[],
+  stats: { uncached: number },
 ): Promise<number[][]> {
   const keyed = documents.map(
     (content) => [candidateEmbeddingKey(family, content), content] as const,
@@ -476,6 +477,9 @@ async function embedDocuments(
       missing.set(key, content);
     }
   }
+  stats.uncached = keyed.filter(
+    ([key]) => !documentEmbeddingCache.has(key),
+  ).length;
   if (missing.size > 0) startDocumentEmbeddings(family, [...missing]);
 
   return Promise.all(
@@ -490,29 +494,67 @@ async function embedDocuments(
   );
 }
 
+interface QueryEmbedding {
+  family: Promise<EmbeddingFamily | null>;
+  vector: Promise<number[] | null>;
+  vectorReady: boolean;
+  abort(): void;
+}
+
+function startQueryEmbedding(
+  request: string,
+  deadlineAt: number,
+): QueryEmbedding {
+  const controller = new AbortController();
+  const timeout = setTimeout(
+    () => controller.abort(),
+    Math.max(0, deadlineAt - Date.now()),
+  );
+  const family = resolveEmbeddingFamily(deadlineAt);
+  const embedding: QueryEmbedding = {
+    family,
+    vector: family
+      .then(async (resolved) => {
+        if (!resolved || controller.signal.aborted) return null;
+        const [vector] = await resolved.embed([{ text: request }], "query", {
+          signal: controller.signal,
+        });
+        if (!validVector(vector, resolved.dimensions)) {
+          throw new Error(
+            "Embedding provider returned an invalid Analytics query vector.",
+          );
+        }
+        embedding.vectorReady = true;
+        return vector;
+      })
+      .finally(() => clearTimeout(timeout)),
+    vectorReady: false,
+    abort: () => controller.abort(),
+  };
+  family.catch(() => {});
+  embedding.vector.catch(() => {});
+  return embedding;
+}
+
 async function rankWithEmbeddings(
   request: string,
   candidates: AnalyticsQueryCatalogCandidate[],
-  deadlineAt: number,
+  queryEmbedding: QueryEmbedding,
   signal: AbortSignal,
+  documents: { uncached: number },
 ): Promise<RankedCandidate[]> {
-  const family = await resolveEmbeddingFamily(deadlineAt);
+  const family = await queryEmbedding.family;
   signal.throwIfAborted();
-  if (Date.now() >= deadlineAt || !family || candidates.length === 0) {
+  if (!family || candidates.length === 0) {
     return candidates.map((candidate) => ({ candidate }));
   }
   const contents = candidates.map(candidateEmbeddingSummary);
-  const [queryVectors, documentVectors] = await Promise.all([
-    family.embed([{ text: request }], "query", { signal }),
-    embedDocuments(family, contents),
+  const [queryVector, documentVectors] = await Promise.all([
+    queryEmbedding.vector,
+    embedDocuments(family, contents, documents),
   ]);
   signal.throwIfAborted();
-  const queryVector = queryVectors[0];
-  if (!validVector(queryVector, family.dimensions)) {
-    throw new Error(
-      "Embedding provider returned an invalid Analytics query vector.",
-    );
-  }
+  if (!queryVector) return candidates.map((candidate) => ({ candidate }));
   const scores = documentVectors.map((vector) =>
     cosineSimilarity(queryVector, vector),
   );
@@ -713,20 +755,26 @@ export async function retrieveAnalyticsPromptReferences(input: {
   let catalogComplete: boolean;
   let dbtStatus: "complete" | "pending" | "failed";
   let contextNote: string | undefined;
+  const searchStartedAt = performance.now();
+  const pendingSearch = beforeDeadline(
+    (signal) =>
+      searchAnalyticsDictionaryCatalog({
+        search: request,
+        email: input.email,
+        orgId: input.orgId,
+        limit: CATALOG_CANDIDATE_LIMIT,
+        signal,
+        liveDbtMetrics: dbtLookup,
+      }),
+    deadlineAt,
+  );
+  const queryEmbedding = startQueryEmbedding(request, deadlineAt);
+  let catalogMs: number;
   try {
-    const search = await beforeDeadline(
-      (signal) =>
-        searchAnalyticsDictionaryCatalog({
-          search: request,
-          email: input.email,
-          orgId: input.orgId,
-          limit: CATALOG_CANDIDATE_LIMIT,
-          signal,
-          liveDbtMetrics: dbtLookup,
-        }),
-      deadlineAt,
-    );
+    const search = await pendingSearch;
+    catalogMs = Math.round(performance.now() - searchStartedAt);
     if (search.status === "expired") {
+      queryEmbedding.abort();
       console.warn(
         "[analytics] Reference catalog exceeded the context budget.",
       );
@@ -746,6 +794,7 @@ export async function retrieveAnalyticsPromptReferences(input: {
           ? "failed"
           : "complete";
   } catch (error) {
+    queryEmbedding.abort();
     console.warn(
       "[analytics] Reference catalog unavailable; continuing without preload.",
       error instanceof Error ? error.message : "unknown error",
@@ -759,23 +808,31 @@ export async function retrieveAnalyticsPromptReferences(input: {
         ? "timed_out"
         : found;
   if (searchResults.length === 0) {
+    queryEmbedding.abort();
     return noPromptReferences(completeStatus("empty"), contextNote);
   }
 
   let ranked: RankedCandidate[] = searchResults.map((candidate) => ({
     candidate,
   }));
+  const documents = { uncached: searchResults.length };
   try {
     const semanticRanking = await beforeDeadline(
       (signal) =>
-        rankWithEmbeddings(request, searchResults, deadlineAt, signal),
+        rankWithEmbeddings(
+          request,
+          searchResults,
+          queryEmbedding,
+          signal,
+          documents,
+        ),
       deadlineAt,
     );
     if (semanticRanking.status === "completed") {
       ranked = semanticRanking.value;
     } else {
       console.warn(
-        "[analytics] Embedding ranking exceeded the context budget; keeping catalog order.",
+        `[analytics] Embedding ranking exceeded the context budget; keeping catalog order. catalogMs=${catalogMs} queryVector=${queryEmbedding.vectorReady ? "ready" : "pending"} uncachedDocuments=${documents.uncached}/${searchResults.length}`,
       );
     }
   } catch (error) {
