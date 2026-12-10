@@ -893,14 +893,14 @@ export const interactCaptureBridgeScript: string = `"use strict";
     traceMapCache.set(map, traced);
     return traced;
   }
-  function traceMappedProvenanceLocation(location, map, mapUrl) {
-    if (!location || !map || typeof map !== "object") return null;
+  function traceMappedProvenanceLocation(location2, map, mapUrl) {
+    if (!location2 || !map || typeof map !== "object") return null;
     try {
       var original = originalPositionFor(
         traceMapFor(map),
         {
-          line: location.line,
-          column: Math.max(0, Number(location.column || 1) - 1)
+          line: location2.line,
+          column: Math.max(0, Number(location2.column || 1) - 1)
         }
       );
       if (typeof original.source !== "string" || !Number.isFinite(original.line) || !Number.isFinite(original.column)) {
@@ -916,21 +916,21 @@ export const interactCaptureBridgeScript: string = `"use strict";
         sourceFile,
         line: Number(original.line),
         column: Number(original.column) + 1,
-        functionName: original.name || location.functionName,
+        functionName: original.name || location2.functionName,
         structured: false
       };
     } catch (_error) {
       return unavailableProvenanceValue();
     }
   }
-  function remapProvenanceLocation(location) {
-    if (!location || location.structured || !location.servedUrl) {
+  function remapProvenanceLocation(location2) {
+    if (!location2 || location2.structured || !location2.servedUrl) {
       return Promise.resolve(null);
     }
-    const mapUrl = sourceMapUrlForFrame(location.servedUrl);
+    const mapUrl = sourceMapUrlForFrame(location2.servedUrl);
     if (!mapUrl) return Promise.resolve(null);
-    return loadProvenanceSourceMap(location.servedUrl).then(function(map) {
-      return traceMappedProvenanceLocation(location, map, mapUrl);
+    return loadProvenanceSourceMap(location2.servedUrl).then(function(map) {
+      return traceMappedProvenanceLocation(location2, map, mapUrl);
     });
   }
   function remapReactElementProvenance(el, provenance) {
@@ -2091,6 +2091,10 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var PIN_FOCUS = "agent-native:interact-pin-focus";
     var PIN_RECTS = "agent-native:interact-pin-rects";
     var MARK_STYLE = "agent-native:interact-mark-style";
+    var LIVE_PATCH_SET = "agent-native:live-patch-set";
+    var LIVE_PATCH_RESULT = "agent-native:live-patch-result";
+    var PATCH_ATTRIBUTE = "data-an-patch";
+    var LIVE_PATCH_SHEET = "data-an-live-patch-sheet";
     var PIN_STYLE_PROPERTIES = [
       "fontFamily",
       "fontWeight",
@@ -2123,8 +2127,22 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var pinRectsFrame = 0;
     var pinObserver = null;
     var editing = null;
+    var livePatches = [];
+    var livePatchReplyPending = false;
+    var livePatchRun = 0;
+    var livePatchFrame = 0;
+    var livePatchAnchors = /* @__PURE__ */ new WeakMap();
+    var livePatchMarked = [];
+    var livePatchMarkLayer = null;
+    var livePatchStyleElement = document.createElement("style");
+    livePatchStyleElement.setAttribute(LIVE_PATCH_SHEET, "");
+    document.head.appendChild(livePatchStyleElement);
+    var livePatchSheet = livePatchStyleElement.sheet;
     function post(message) {
       window.parent.postMessage(message, "*");
+    }
+    function postReady() {
+      post({ type: READY, route: location.pathname + location.search });
     }
     function rectOf(el) {
       var rect = el.getBoundingClientRect();
@@ -2859,8 +2877,8 @@ export const interactCaptureBridgeScript: string = `"use strict";
             decorateClone: withCodeLocations ? function(source, _clone, nodeId) {
               if (!part || part.contains(source)) sources.set(nodeId, source);
             } : void 0,
-            isBridgeHeadStyle: function() {
-              return false;
+            isBridgeHeadStyle: function(style) {
+              return style === livePatchStyleElement;
             }
           });
           if (part) {
@@ -2918,6 +2936,142 @@ export const interactCaptureBridgeScript: string = `"use strict";
         capturing = false;
       }
     }
+    function anchorFor(el) {
+      var known = livePatchAnchors.get(el);
+      if (known) return known;
+      var located = codeLocations(/* @__PURE__ */ new Map([["patch", el]])).then(
+        function(found2) {
+          return itemAt(Object.values(found2), 0)?.anchor ?? null;
+        }
+      );
+      livePatchAnchors.set(el, located);
+      return located;
+    }
+    async function livePatchMatches(patch, el) {
+      if (patch.text !== void 0) {
+        if (el.textContent.trim() !== patch.text.trim()) return false;
+      }
+      var anchor = await anchorFor(el);
+      return anchor !== null && anchor.file === patch.anchor.file && anchor.line === patch.anchor.line && anchor.column === patch.anchor.column;
+    }
+    function scheduleLivePatchApply() {
+      if (livePatchFrame) return;
+      livePatchFrame = requestAnimationFrame(function() {
+        livePatchFrame = 0;
+        void applyLivePatches();
+      });
+    }
+    async function applyLivePatches() {
+      var run = ++livePatchRun;
+      var nodeIds = /* @__PURE__ */ new Set();
+      livePatches.forEach(function(patch2) {
+        patch2.nodeIds.forEach(function(id) {
+          nodeIds.add(id);
+        });
+      });
+      var byId = new Map(Object.entries(reviewElementsById(Array.from(nodeIds))));
+      var matches = [];
+      for (var index = 0; index < livePatches.length; index += 1) {
+        var patch = livePatches[index];
+        var found2 = [];
+        for (var k = 0; k < patch.nodeIds.length; k += 1) {
+          var el = byId.get(patch.nodeIds[k]);
+          if (el && await livePatchMatches(patch, el)) found2.push(el);
+        }
+        matches.push(found2);
+      }
+      if (run !== livePatchRun) return;
+      document.querySelectorAll("[" + PATCH_ATTRIBUTE + "]").forEach(function(el2) {
+        el2.removeAttribute(PATCH_ATTRIBUTE);
+      });
+      while (livePatchSheet.cssRules.length) livePatchSheet.deleteRule(0);
+      var tokens = /* @__PURE__ */ new Map();
+      var marked2 = [];
+      livePatches.forEach(function(patch2, index2) {
+        var elements = matches[index2];
+        if (!elements.length) return;
+        livePatchSheet.insertRule(
+          "[" + PATCH_ATTRIBUTE + "~=" + CSS.escape(patch2.id) + "] {}",
+          livePatchSheet.cssRules.length
+        );
+        var rule = livePatchSheet.cssRules[livePatchSheet.cssRules.length - 1];
+        rule.style.setProperty(patch2.property, patch2.value, "important");
+        elements.forEach(function(el2) {
+          tokens.set(el2, (tokens.get(el2) ?? []).concat(patch2.id));
+          marked2.push({ el: el2, state: patch2.state });
+        });
+      });
+      tokens.forEach(function(ids, el2) {
+        el2.setAttribute(PATCH_ATTRIBUTE, ids.join(" "));
+      });
+      livePatchMarked = marked2.filter(function(entry) {
+        return entry.state !== "missed";
+      });
+      drawLivePatchMarks();
+      if (livePatchReplyPending) {
+        livePatchReplyPending = false;
+        post({
+          type: LIVE_PATCH_RESULT,
+          results: livePatches.map(function(patch2, index2) {
+            return { id: patch2.id, matched: matches[index2].length };
+          })
+        });
+      }
+    }
+    function drawLivePatchMarks() {
+      if (!livePatchMarkLayer) {
+        if (!livePatchMarked.length) return;
+        livePatchMarkLayer = createLivePatchOverlay();
+      }
+      livePatchMarkLayer.replaceChildren(...livePatchMarked.map(livePatchMark));
+    }
+    function createLivePatchOverlay() {
+      var overlay = document.createElement("div");
+      overlay.setAttribute(OVERLAY, "");
+      overlay.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:2147483646";
+      var keyframes = document.createElement("style");
+      keyframes.textContent = "@keyframes an-live-patch-spin{to{transform:rotate(360deg)}}";
+      overlay.appendChild(keyframes);
+      var marks = document.createElement("div");
+      overlay.appendChild(marks);
+      document.body.appendChild(overlay);
+      return marks;
+    }
+    function livePatchMark(entry) {
+      var rect = rectOf(entry.el);
+      var mark = document.createElement("div");
+      mark.setAttribute("data-an-live-patch-state", entry.state);
+      mark.style.cssText = "position:fixed;box-sizing:border-box;border:1.5px " + (entry.state === "building" ? "dashed" : "dotted") + " currentColor;left:" + rect.left + "px;top:" + rect.top + "px;width:" + rect.width + "px;height:" + rect.height + "px";
+      if (entry.state === "building") {
+        var spinner = document.createElement("span");
+        spinner.style.cssText = "position:absolute;top:-8px;right:-8px;width:12px;height:12px;box-sizing:border-box;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:an-live-patch-spin .8s linear infinite";
+        mark.appendChild(spinner);
+      }
+      return mark;
+    }
+    window.addEventListener("scroll", drawLivePatchMarks, {
+      capture: true,
+      passive: true
+    });
+    window.addEventListener("resize", drawLivePatchMarks, { passive: true });
+    window.addEventListener("popstate", scheduleLivePatchApply);
+    var pushState = history.pushState;
+    var replaceState = history.replaceState;
+    history.pushState = function(data, unused, url) {
+      pushState.call(history, data, unused, url);
+      scheduleLivePatchApply();
+    };
+    history.replaceState = function(data, unused, url) {
+      replaceState.call(history, data, unused, url);
+      scheduleLivePatchApply();
+    };
+    new MutationObserver(function(records) {
+      if (records.some(function(record) {
+        return !isOverlay(record.target);
+      })) {
+        scheduleLivePatchApply();
+      }
+    }).observe(document.documentElement, { childList: true, subtree: true });
     window.addEventListener("message", function(event) {
       if (event.source !== window.parent) return;
       var data = event.data;
@@ -2931,7 +3085,14 @@ export const interactCaptureBridgeScript: string = `"use strict";
         return;
       }
       if (data.type === PING) {
-        post({ type: READY });
+        postReady();
+        return;
+      }
+      if (data.type === LIVE_PATCH_SET) {
+        if (!Array.isArray(data.patches)) return;
+        livePatches = data.patches;
+        livePatchReplyPending = true;
+        void applyLivePatches();
         return;
       }
       if (data.type === SELECT) {
@@ -2969,7 +3130,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
         );
       }
     });
-    post({ type: READY });
+    postReady();
   })();
 })();
 `;
