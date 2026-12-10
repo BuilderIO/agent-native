@@ -20,6 +20,7 @@
 
 import { createHash, randomUUID } from "node:crypto";
 
+import { requestScopedMap } from "../cache/index.js";
 import {
   getDbExec,
   getRuntimeDatabaseUrl,
@@ -32,7 +33,6 @@ import { defineStore } from "../db/store-registry.js";
 import { invalidateAgentEngineStatusCache } from "../server/agent-engine-status-cache.js";
 import { isLoopbackHost } from "../server/origin-allowlist.js";
 import { getRequestContext } from "../server/request-context.js";
-import { requestMemoKey } from "../server/request-memo.js";
 import {
   encryptSecretValue as encryptLegacyValue,
   encryptSharedSecretValue as encryptValue,
@@ -415,21 +415,7 @@ async function populateSharedAppSecret(
  * several times per request (engine detection, config resolution, usability
  * checks), and against a remote database each probe is a network round trip.
  */
-const _requestSecretsCache = new WeakMap<
-  object,
-  Map<string, ReadSecretResult | null>
->();
-
-function requestSecretsCache(): Map<string, ReadSecretResult | null> | null {
-  const memoKey = requestMemoKey();
-  if (!memoKey) return null;
-  let cache = _requestSecretsCache.get(memoKey);
-  if (!cache) {
-    cache = new Map();
-    _requestSecretsCache.set(memoKey, cache);
-  }
-  return cache;
-}
+const requestSecretsCache = requestScopedMap<ReadSecretResult | null>();
 
 function secretCacheKey(ref: SecretRef): string {
   return `${ref.scope}|${ref.scopeId}|${ref.key}`;
