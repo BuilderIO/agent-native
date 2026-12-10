@@ -77,6 +77,7 @@ describe("safe Builder required-field materialization", () => {
       entries: [
         {
           id: "article-1",
+          title: "First article",
           sourceValues: { "data.author": "Apoorva" },
           rawEntry: {
             data: {
@@ -90,6 +91,7 @@ describe("safe Builder required-field materialization", () => {
         },
         {
           id: "article-2",
+          title: "Second article",
           sourceValues: { "data.author": "Apoorva" },
           rawEntry: {
             data: {
@@ -254,11 +256,23 @@ describe("safe Builder required-field materialization", () => {
     expect(
       keepSavedReferenceNames({
         options: [
-          { id: "724dd11feeb549f0", name: "blog-author:724dd11f", color: "blue" as const },
-          { id: "e5984d6174094e29", name: "Steve Sewell", color: "blue" as const },
+          {
+            id: "724dd11feeb549f0",
+            name: "blog-author:724dd11f",
+            color: "blue" as const,
+          },
+          {
+            id: "e5984d6174094e29",
+            name: "Steve Sewell",
+            color: "blue" as const,
+          },
         ],
         saved: [
-          { id: "724dd11feeb549f0", name: "Alice Moore", color: "blue" as const },
+          {
+            id: "724dd11feeb549f0",
+            name: "Alice Moore",
+            color: "blue" as const,
+          },
           { id: "e5984d6174094e29", name: "Steve S.", color: "blue" as const },
         ],
         unnamedIds: new Set(["724dd11feeb549f0"]),
@@ -340,6 +354,7 @@ describe("safe Builder required-field materialization", () => {
         entries: [
           {
             id: "article-ai-shell",
+            title: "AI shell",
             sourceValues: {
               "data.author": "blog-author:e5984d61",
             },
@@ -355,6 +370,7 @@ describe("safe Builder required-field materialization", () => {
           },
           {
             id: "article-quiet-comet",
+            title: "Quiet comet",
             sourceValues: {
               "data.author": "blog-author:quiet",
             },

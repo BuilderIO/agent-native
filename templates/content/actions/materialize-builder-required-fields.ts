@@ -181,7 +181,7 @@ async function readBuilderReferenceNames(args: {
   }
   const names = new Map<string, string>();
   for (const entry of read.entries) {
-    const title = entry.title?.trim();
+    const title = entry.title.trim();
     if (args.ids.has(entry.id) && title && title !== entry.id) {
       names.set(entry.id, title);
     }
@@ -283,12 +283,12 @@ export async function readBuilderReferenceSnapshot(args: {
   const models = new Set(
     Array.from(choiceById.values(), (choice) => choice.model),
   );
-  if (models.size !== 1) {
+  const model = models.values().next().value;
+  if (model === undefined || models.size !== 1) {
     throw new Error(
       `Builder reference field ${args.field.label ?? args.field.name} points to more than one model. No fields were added.`,
     );
   }
-  const model = models.values().next().value!;
   const lookup = await readBuilderReferenceNames({
     model,
     ids: new Set(choiceById.keys()),
