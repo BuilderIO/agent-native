@@ -1,4 +1,5 @@
-import type { SourceAnchor } from "./app-frames";
+import type { CapturedElement, SourceAnchor } from "./app-frames";
+import { nodeIdsAtAnchor, type PendingChange } from "./pending-changes";
 
 export type LivePatchState = "queued" | "building" | "missed";
 
@@ -20,4 +21,40 @@ export interface LivePatchSetMessage {
 export interface LivePatchResultMessage {
   type: "agent-native:live-patch-result";
   results: { id: string; matched: number }[];
+}
+
+const NON_CSS_PROPERTIES = new Set(["text", "variant"]);
+
+export function livePatchesFor({
+  changes,
+  elementsByFrame,
+  framesOnPage,
+}: {
+  changes: readonly PendingChange[];
+  elementsByFrame: Readonly<Record<string, Record<string, CapturedElement>>>;
+  framesOnPage: ReadonlySet<string>;
+}): LivePatch[] {
+  const patches: LivePatch[] = [];
+  for (const change of changes) {
+    if (NON_CSS_PROPERTIES.has(change.property)) continue;
+    if (!framesOnPage.has(change.frameId)) continue;
+    const elements = elementsByFrame[change.frameId] ?? {};
+    const nodeIds =
+      typeof change.scope === "object"
+        ? [change.nodeId]
+        : nodeIdsAtAnchor(elements, change.anchor);
+    for (const nodeId of nodeIds) {
+      const text = elements[nodeId]?.text;
+      patches.push({
+        id: `${change.frameId}:${nodeId}:${change.property}`,
+        nodeIds: [nodeId],
+        anchor: change.anchor,
+        ...(text !== undefined ? { text } : {}),
+        property: change.property,
+        value: change.after,
+        state: "queued",
+      });
+    }
+  }
+  return patches;
 }

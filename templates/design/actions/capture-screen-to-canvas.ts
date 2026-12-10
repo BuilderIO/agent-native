@@ -602,6 +602,7 @@ export default defineAction({
           ...appFrame,
           designId,
           frameId: created.id,
+          sourceScreenId: sourceFileId,
         });
       } catch (error) {
         if (refreshed) {

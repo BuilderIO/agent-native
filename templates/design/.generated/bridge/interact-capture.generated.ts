@@ -2833,6 +2833,8 @@ export const interactCaptureBridgeScript: string = `"use strict";
         var source = el;
         var variant = source.getAttribute("data-variant");
         if (variant) entry.variant = variant;
+        var text = source.textContent.trim().slice(0, 80);
+        if (text) entry.text = text;
         var tokens = {};
         rules.forEach(function(rule) {
           if (source.matches(rule.selector)) Object.assign(tokens, rule.refs);
@@ -3005,7 +3007,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
     }
     async function livePatchMatches(patch, el) {
       if (patch.text !== void 0) {
-        if (el.textContent.trim() !== patch.text.trim()) return false;
+        if (el.textContent.trim().slice(0, 80) !== patch.text) return false;
       }
       var anchor = await anchorFor(el);
       return anchor !== null && anchor.file === patch.anchor.file && anchor.line === patch.anchor.line && anchor.column === patch.anchor.column;

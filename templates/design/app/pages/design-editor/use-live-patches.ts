@@ -1,0 +1,85 @@
+import type { AppFrameCapture } from "@shared/app-frames";
+import { INTERACT_READY } from "@shared/interact-capture";
+import { routeWithState } from "@shared/interact-location";
+import { livePatchesFor } from "@shared/live-patch";
+import type { PendingChange } from "@shared/pending-changes";
+import { useEffect, useMemo, useState } from "react";
+
+import {
+  interactFrameForMessage,
+  interactFrameForScreen,
+  isRunningAppScreen,
+  postToInteractFrame,
+} from "./interact-capture-frames";
+
+type Capture = Pick<AppFrameCapture, "location"> & { sourceScreenId?: string };
+
+export function useLivePatches({
+  enabled,
+  files,
+  changes,
+  elementsByFrame,
+  captureByFrame,
+  liveRoutePaths,
+}: {
+  enabled: boolean;
+  files: readonly { id: string; sourceType?: string }[];
+  changes: readonly PendingChange[];
+  elementsByFrame: Readonly<Record<string, AppFrameCapture["elements"]>>;
+  captureByFrame: Readonly<Record<string, Capture>>;
+  liveRoutePaths: Readonly<Partial<Record<string, string>>>;
+}): void {
+  const runningScreenIds = useMemo(
+    () => files.filter(isRunningAppScreen).map((file) => file.id),
+    [files],
+  );
+  const soleRunningScreenId =
+    runningScreenIds.length === 1 ? runningScreenIds[0] : undefined;
+  const [readyCount, setReadyCount] = useState(0);
+
+  useEffect(() => {
+    if (!enabled) return;
+    const onMessage = (event: MessageEvent) => {
+      if (event.data?.type !== INTERACT_READY) return;
+      if (!interactFrameForMessage(event)) return;
+      setReadyCount((count) => count + 1);
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [enabled]);
+
+  useEffect(() => {
+    if (!enabled) return;
+    const frame = requestAnimationFrame(() => {
+      for (const screenId of runningScreenIds) {
+        const iframe = interactFrameForScreen(screenId);
+        if (!iframe) continue;
+        const route = liveRoutePaths[screenId];
+        const framesOnPage = new Set(
+          Object.entries(captureByFrame).flatMap(([frameId, capture]) =>
+            (capture.sourceScreenId ?? soleRunningScreenId) === screenId &&
+            route !== undefined &&
+            routeWithState(capture.location) === route &&
+            capture.location.width === iframe.clientWidth
+              ? [frameId]
+              : [],
+          ),
+        );
+        postToInteractFrame(iframe, {
+          type: "agent-native:live-patch-set",
+          patches: livePatchesFor({ changes, elementsByFrame, framesOnPage }),
+        });
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [
+    enabled,
+    runningScreenIds,
+    soleRunningScreenId,
+    changes,
+    elementsByFrame,
+    captureByFrame,
+    liveRoutePaths,
+    readyCount,
+  ]);
+}

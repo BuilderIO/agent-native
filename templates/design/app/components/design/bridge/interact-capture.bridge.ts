@@ -914,6 +914,8 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       var source = el;
       var variant = source.getAttribute("data-variant");
       if (variant) entry.variant = variant;
+      var text = source.textContent.trim().slice(0, 80);
+      if (text) entry.text = text;
       var tokens: Record<string, string> = {};
       rules.forEach(function (rule) {
         if (source.matches(rule.selector)) Object.assign(tokens, rule.refs);
@@ -1126,7 +1128,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     el: Element,
   ): Promise<boolean> {
     if (patch.text !== undefined) {
-      if (el.textContent.trim() !== patch.text.trim()) return false;
+      if (el.textContent.trim().slice(0, 80) !== patch.text) return false;
     }
     var anchor = await anchorFor(el);
     return (
