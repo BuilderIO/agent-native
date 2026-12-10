@@ -133,15 +133,17 @@ export interface PatchProofState {
 export interface RetryablePrompt {
   prompt: string;
   files: UploadedFile[];
-  model?: PromptComposerSubmitOptions["model"];
-  engine?: PromptComposerSubmitOptions["engine"];
-  effort?: PromptComposerSubmitOptions["effort"];
-  contextItems?: PromptComposerSubmitOptions["contextItems"];
-  references?: PromptComposerSubmitOptions["references"];
-  attempt?: number;
-  autoRetry?: boolean;
-  source?: string;
-  templateId?: string;
-  outputBaselineFiles?: Array<{ id: string; contentHash: string }>;
-  templateBaselineFiles?: Array<{ id: string; contentHash: string }>;
+  model?: PromptComposerSubmitOptions["model"] | undefined;
+  engine?: PromptComposerSubmitOptions["engine"] | undefined;
+  effort?: PromptComposerSubmitOptions["effort"] | undefined;
+  contextItems?: PromptComposerSubmitOptions["contextItems"] | undefined;
+  references?: PromptComposerSubmitOptions["references"] | undefined;
+  attempt?: number | undefined;
+  autoRetry?: boolean | undefined;
+  source?: string | undefined;
+  templateId?: string | undefined;
+  outputBaselineFiles?: Array<{ id: string; contentHash: string }> | undefined;
+  templateBaselineFiles?:
+    | Array<{ id: string; contentHash: string }>
+    | undefined;
 }

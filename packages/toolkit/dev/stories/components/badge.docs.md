@@ -5,9 +5,13 @@ Put the meaning in the text so it survives grayscale and forced colors. The dot 
 ```tsx
 import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
 
-<Badge color="success" dot>
-  Published
-</Badge>;
+export function Example() {
+  return (
+    <Badge color="success" dot>
+      Published
+    </Badge>
+  );
+}
 ```
 
 [Radix Themes · Badge](https://www.radix-ui.com/themes/docs/components/badge)

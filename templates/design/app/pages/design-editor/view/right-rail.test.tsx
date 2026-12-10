@@ -12,9 +12,6 @@ import { renderRightRail } from "./right-rail";
 vi.mock("@/components/design/EditPanel", () => ({
   EditPanel: () => <div data-slot="edit-panel" />,
 }));
-vi.mock("@/components/design/editor/AgentNativeMenuMark", () => ({
-  AgentNativeMenuMark: () => <span data-slot="menu-mark" />,
-}));
 
 function must<T>(value: T | null | undefined): T {
   if (value == null) throw new Error("expected element is missing");
@@ -28,7 +25,6 @@ function railArgs(overrides: {
   rightSidebarVisible: boolean;
   minimalUi?: boolean;
   urlScreenBar?: ReactElement | null;
-  commentsPanelOpen?: boolean;
   leftDrawerCoversCanvas?: boolean;
   leftInset?: number;
   minimalPageSwitcher?: ReactElement | null;
@@ -48,12 +44,12 @@ function railArgs(overrides: {
       setRightSidebarWidth: vi.fn(),
       startSidebarResize: vi.fn(),
       setFloatingTopChromeHeight: vi.fn(),
-      commentsPanelOpen: overrides.commentsPanelOpen ?? false,
     } as unknown as EditorHistory,
     editorContentAndComponents: {
       uiHidden: false,
     } as unknown as EditorContentAndComponents,
     projectTitleControl: <button data-slot="title">Product Launch</button>,
+    projectMenu: <button data-slot="app-menu" />,
     minimalUiToggle: <button data-slot="minimal-toggle" />,
     minimalPageSwitcher: overrides.minimalPageSwitcher ?? null,
     rightSidebarActions: <div data-slot="actions">Share</div>,
@@ -62,9 +58,6 @@ function railArgs(overrides: {
     floatingHeadAllowed: true,
     leftDrawerCoversCanvas: overrides.leftDrawerCoversCanvas ?? false,
     leftInset: overrides.leftInset ?? 0,
-    commentsPanel: overrides.commentsPanelOpen ? (
-      <div data-slot="comments-panel" />
-    ) : null,
     reviewUnreadCount: 0,
     editPanelProps: {} as RailArgs["editPanelProps"],
   };
@@ -230,7 +223,8 @@ describe("right column", () => {
     await unmount();
   });
 
-  it("shows Comments in place of the inspector while open", async () => {
+  // oracle-change: Comments is a popover from the header button; the right column never swaps the inspector for it.
+  it("keeps the inspector in the column while comments are open", async () => {
     const { host, unmount } = await mount(
       <>
         {renderRightRail(
@@ -238,13 +232,12 @@ describe("right column", () => {
             widgetEmbed: false,
             rightSidebarVisible: true,
             minimalUi: false,
-            commentsPanelOpen: true,
           }),
         )}
       </>,
     );
-    expect(host.querySelector('[data-slot="comments-panel"]')).not.toBeNull();
-    expect(host.querySelector('[data-slot="edit-panel"]')).toBeNull();
+    expect(host.querySelector('[data-slot="comments-panel"]')).toBeNull();
+    expect(host.querySelector('[data-slot="edit-panel"]')).not.toBeNull();
     await unmount();
   });
 

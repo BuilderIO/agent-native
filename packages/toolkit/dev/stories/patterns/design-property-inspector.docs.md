@@ -16,12 +16,25 @@ Pass an element in `sections` to replace a group, or `null` to hide it. The insp
 
 ```tsx
 import { DesignSelectionProperties } from "@agent-native/toolkit/ui/base-ui/design-property-inspector";
+import { type ComponentProps, type ReactNode } from "react";
 
-<DesignSelectionProperties
-  {...selectionProps}
-  sections={{ fill: customFillSection, effects: null }}
-  exportSection={exportControls}
-/>;
+export function DesignPropertyInspectorExample({
+  selectionProps,
+  customFillSection,
+  exportControls,
+}: {
+  selectionProps: ComponentProps<typeof DesignSelectionProperties>;
+  customFillSection: ReactNode;
+  exportControls: ReactNode;
+}) {
+  return (
+    <DesignSelectionProperties
+      {...selectionProps}
+      sections={{ fill: customFillSection, effects: null }}
+      exportSection={exportControls}
+    />
+  );
+}
 ```
 
 See [Layout Properties](?path=/docs/patterns-layout-properties--docs) for handling mixed dimensions and aspect-ratio locks.

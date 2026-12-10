@@ -52,6 +52,7 @@ Cloud SQL for PostgreSQL
 create-form · update-form
 createSession.resumeState
 CRUD
+Ctrl K
 Cursor · Codex
 dashboard_.$ticketId.tsx
 dbQuery / dbExec
@@ -101,6 +102,7 @@ Plan MCP connector
 POST JSON to NOTIFICATIONS_WEBHOOK_URL
 PR
 PR push
+Prisma Postgres
 Provider registry
 publicAgent.expose required
 pull · push
@@ -149,6 +151,7 @@ Universal CLI
 UTC
 useActionQuery/Mutation
 Webhook URL
+Webhooks
 WWW-Authenticate
 X-Request-Source: TAB_ID
 Y.Doc

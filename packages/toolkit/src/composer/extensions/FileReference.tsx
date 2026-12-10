@@ -10,13 +10,13 @@ const FileReferenceComponent = ({ node }: { node: any }) => {
   return (
     <NodeViewWrapper as="span" className="inline">
       <span
-        className="mx-1 inline-flex max-w-[200px] items-center h-5 gap-1 rounded-[var(--agent-kit-radius-xs,0.25rem)] border border-border bg-muted/50 px-2 text-xs leading-4 font-medium text-foreground align-middle select-none"
+        className="mx-1 inline-flex max-w-[200px] items-center h-5 gap-1 rounded-control border border-line bg-fill-neutral px-2 text-xs leading-4 font-medium text-fg align-middle select-none"
         title={node.attrs.path}
       >
         {isFolder ? (
-          <IconFolder size={14} className="shrink-0 text-muted-foreground" />
+          <IconFolder size={14} className="shrink-0 text-fg-muted" />
         ) : (
-          <IconFile size={14} className="shrink-0 text-muted-foreground" />
+          <IconFile size={14} className="shrink-0 text-fg-muted" />
         )}
         <span className="truncate">{displayName}</span>
       </span>

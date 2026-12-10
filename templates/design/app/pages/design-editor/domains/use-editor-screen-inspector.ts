@@ -1,6 +1,7 @@
 import { actionErrorMessage } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { useTheme } from "next-themes";
 import { useState, useCallback, useRef, useMemo } from "react";
-import { toast } from "sonner";
 
 import { selectionColorTargets } from "@/components/design/edit-panel/document-colors";
 import {
@@ -49,6 +50,7 @@ import {
 } from "../commands/selection-color-change";
 import {
   applyDesignDataOperations,
+  DEFAULT_CANVAS_BACKGROUND,
   getDesignCanvasBackground,
   invertDesignDataOperations,
   sanitizeCanvasBackground,
@@ -79,7 +81,6 @@ import type { EditorCanvasAndScreens } from "./use-editor-canvas-and-screens";
 import type { EditorClipboard } from "./use-editor-clipboard";
 import type { EditorContentAndComponents } from "./use-editor-content-and-components";
 import type { EditorCore } from "./use-editor-core";
-import type { EditorEditCommands } from "./use-editor-edit-commands";
 import type { EditorFilesAndSaving } from "./use-editor-files-and-saving";
 import type { EditorGenerationAndAccess } from "./use-editor-generation-and-access";
 import type { EditorHistory } from "./use-editor-history";
@@ -113,7 +114,6 @@ export function useEditorScreenInspector({
   editorToolsAndVectors,
   editorSelectionAndStyles,
   editorClipboard,
-  editorEditCommands,
   editorLayerModels,
 }: {
   editorCore: EditorCore;
@@ -127,7 +127,6 @@ export function useEditorScreenInspector({
   editorToolsAndVectors: EditorToolsAndVectors;
   editorSelectionAndStyles: EditorSelectionAndStyles;
   editorClipboard: EditorClipboard;
-  editorEditCommands: EditorEditCommands;
   editorLayerModels: EditorLayerModels;
 }) {
   const {
@@ -211,7 +210,6 @@ export function useEditorScreenInspector({
   const { canvasBackgroundRef } = editorToolsAndVectors;
   const { getCodeLayerProjectionForScreen } = editorSelectionAndStyles;
   const { handleZoomToSelectionFit } = editorClipboard;
-  const { handleDeleteOverviewSelection } = editorEditCommands;
   const {
     codeLayerOwnerByNodeId,
     selectedLayerTargets,
@@ -258,11 +256,6 @@ export function useEditorScreenInspector({
         }
       : { sourceType: "static" };
   }, [designSourceType, overviewScreens, selectedScreenGeometry]);
-  const handleRemoveSelectedScreen = useCallback(() => {
-    const screenId = selectedScreenGeometry?.id;
-    if (!screenId) return;
-    handleDeleteOverviewSelection([screenId], true);
-  }, [handleDeleteOverviewSelection, selectedScreenGeometry?.id]);
 
   const handleScreenSourceChange = useCallback(
     (
@@ -364,15 +357,20 @@ export function useEditorScreenInspector({
             void queryClient.invalidateQueries({
               queryKey: ["action", "get-design"],
             });
-            toast.success(t("designEditor.toasts.screenSourceUpdated"));
+            toast.add({
+              type: "success",
+              title: t("designEditor.toasts.screenSourceUpdated"),
+            });
           },
           onError: (error) => {
-            toast.error(
-              actionErrorMessage(error) ??
+            toast.add({
+              type: "error",
+              title:
+                actionErrorMessage(error) ??
                 (error instanceof Error && error.message
                   ? error.message
                   : t("designEditor.toasts.screenSourceUpdateFailed")),
-            );
+            });
           },
           onSettled,
         },
@@ -685,7 +683,11 @@ export function useEditorScreenInspector({
   const [canvasBackgroundDraft, setCanvasBackgroundDraft] = useState<
     string | null
   >(null);
-  const canvasBackground = canvasBackgroundDraft ?? persistedCanvasBackground;
+  const { resolvedTheme: canvasTheme } = useTheme();
+  const canvasBackground =
+    canvasBackgroundDraft ??
+    persistedCanvasBackground ??
+    (canvasTheme === "dark" ? null : DEFAULT_CANVAS_BACKGROUND);
   const [themedCanvasBackground, setThemedCanvasBackground] = useState<
     string | null
   >(null);
@@ -1149,8 +1151,10 @@ export function useEditorScreenInspector({
         meta,
       );
       if (result.status === "refused" && meta?.phase !== "cancel") {
-        toast.error(t("designEditor.toasts.groupFillApplyFailed"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.groupFillApplyFailed"),
+          timeout: 4000,
           id: "selection-color-apply-failed",
         });
       }
@@ -1427,7 +1431,6 @@ export function useEditorScreenInspector({
     commitOverviewScreenStylesRef,
     selectedScreenGeometry,
     selectedScreenSource,
-    handleRemoveSelectedScreen,
     handleScreenSourceChange,
     handleScreenUrlChange,
     handleSelectedScreenStyleChange,

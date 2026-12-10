@@ -1,3 +1,4 @@
+import { flattenUnionIssues } from "@agent-native/core/action";
 import { describe, expect, it } from "vitest";
 import { toJSONSchema, type z } from "zod";
 
@@ -242,8 +243,8 @@ const plan = (raw: RawInput = rawInput()) =>
 function problems(raw: unknown): string[] {
   const result = createJourneyCanvasInputSchema.safeParse(raw);
   if (result.success) return [];
-  return result.error.issues.map(
-    (issue) => `${issue.path.join(".")}: ${issue.message}`,
+  return flattenUnionIssues(result.error.issues).map(
+    (issue) => `${(issue.path ?? []).join(".")}: ${issue.message}`,
   );
 }
 
@@ -1715,6 +1716,7 @@ describe("create-journey-canvas input", () => {
       properties: Record<string, unknown>;
     };
     expect(schema.required.sort()).toEqual(["frames", "title", "tree"]);
+    // oracle-change: the input gained the optional pageId
     expect(Object.keys(schema.properties).sort()).toEqual([
       "allowEncryptedPublicUploadFallback",
       "cardWidth",
@@ -1726,6 +1728,7 @@ describe("create-journey-canvas input", () => {
       "maxExamplesPerNode",
       "observedContinuations",
       "observedRecordingGaps",
+      "pageId",
       "title",
       "tree",
     ]);

@@ -1,20 +1,31 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
-  IconAlertTriangle,
-  IconLayoutColumns,
-  IconLayoutRows,
-} from "@tabler/icons-react";
-import type { ReactNode } from "react";
-
-import { Button } from "@/components/ui/button";
+  Callout,
+  CalloutIcon,
+  CalloutText,
+} from "@agent-native/toolkit/ui/base-ui/callout";
+import { Card } from "@agent-native/toolkit/ui/base-ui/card";
+import {
+  DataList,
+  DataListItem,
+  DataListLabel,
+  DataListValue,
+} from "@agent-native/toolkit/ui/base-ui/data-list";
 import {
   Dialog,
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
+  DialogPopup,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "@agent-native/toolkit/ui/base-ui/dialog";
+import {
+  ColumnsIcon,
+  ExclamationTriangleIcon,
+  RowsIcon,
+} from "@radix-ui/react-icons";
+import type { ReactNode } from "react";
 
 import type { AutoLayoutSuggestion } from "../../pages/design-editor/auto-layout-suggestion";
 
@@ -33,14 +44,14 @@ export function AutoLayoutSuggestionDialog({
 }: AutoLayoutSuggestionDialogProps) {
   const t = useT();
   const DirectionIcon =
-    suggestion?.direction === "row" ? IconLayoutRows : IconLayoutColumns;
+    suggestion?.direction === "row" ? RowsIcon : ColumnsIcon;
   const warningLabels = suggestion?.warnings.map((warning) =>
     t(`designEditor.autoLayoutSuggestion.warnings.${warning}`),
   );
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogPopup>
         <DialogHeader>
           <DialogTitle>
             {t("designEditor.autoLayoutSuggestion.title")}
@@ -51,13 +62,13 @@ export function AutoLayoutSuggestionDialog({
         </DialogHeader>
 
         {suggestion ? (
-          <div className="space-y-4">
-            <div
+          <div className="flex flex-col gap-4">
+            <Card
               aria-label={t("designEditor.autoLayoutSuggestion.preview")}
-              className="grid min-h-32 place-items-center overflow-hidden rounded-lg border bg-muted/30 p-5"
+              className="grid place-items-center overflow-hidden bg-surface-sunken"
             >
               <div
-                className="flex max-w-full rounded border-2 border-dashed border-[var(--design-editor-selection-color)] bg-background p-3"
+                className="flex max-w-full border-2 border-dashed border-fill-brand bg-surface-app p-3"
                 style={{
                   flexDirection: suggestion.direction,
                   gap: Math.min(24, Math.max(4, suggestion.gap / 2)),
@@ -68,19 +79,19 @@ export function AutoLayoutSuggestionDialog({
                 {suggestion.orderedChildIds.map((id, index) => (
                   <div
                     key={id}
-                    className="grid min-h-7 min-w-10 place-items-center rounded bg-[var(--design-editor-selection-color)]/20 px-2 text-[10px] font-medium text-foreground"
+                    className="grid min-h-7 min-w-10 place-items-center bg-fill-brand-subtle px-2 type-label text-fg"
                   >
                     {index + 1}
                   </div>
                 ))}
               </div>
-            </div>
+            </Card>
 
-            <div className="grid grid-cols-2 gap-2 text-xs">
+            <DataList orientation="vertical" className="grid grid-cols-2">
               <PreviewValue
                 label={t("editPanel.labels.direction")}
                 value={t(`editPanel.flexDirections.${suggestion.direction}`)}
-                icon={<DirectionIcon className="size-4" />}
+                icon={<DirectionIcon />}
               />
               <PreviewValue
                 label={t("editPanel.labels.gap")}
@@ -104,26 +115,32 @@ export function AutoLayoutSuggestionDialog({
                   .map((_, index) => index + 1)
                   .join(" → ")}
               />
-            </div>
+            </DataList>
 
             {warningLabels && warningLabels.length > 0 ? (
-              <div className="flex gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-700 dark:text-amber-300">
-                <IconAlertTriangle className="mt-0.5 size-4 shrink-0" />
-                <span>{warningLabels.join(" ")}</span>
-              </div>
+              <Callout color="warning">
+                <CalloutIcon>
+                  <ExclamationTriangleIcon />
+                </CalloutIcon>
+                <CalloutText>{warningLabels.join(" ")}</CalloutText>
+              </Callout>
             ) : null}
           </div>
         ) : null}
 
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>
+          <Button
+            variant="outline"
+            onClick={() => onOpenChange(false)}
+            color="gray"
+          >
             {t("designEditor.autoLayoutSuggestion.cancel")}
           </Button>
           <Button disabled={!suggestion?.safeToApply} onClick={onApply}>
             {t("designEditor.autoLayoutSuggestion.apply")}
           </Button>
         </DialogFooter>
-      </DialogContent>
+      </DialogPopup>
     </Dialog>
   );
 }
@@ -138,14 +155,12 @@ function PreviewValue({
   icon?: ReactNode;
 }) {
   return (
-    <div className="rounded-md border bg-background px-3 py-2">
-      <div className="mb-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
-        {label}
-      </div>
-      <div className="flex items-center gap-1.5 font-medium">
+    <DataListItem>
+      <DataListLabel>{label}</DataListLabel>
+      <DataListValue className="flex items-center gap-1 min-w-0">
         {icon}
         <span className="truncate">{value}</span>
-      </div>
-    </div>
+      </DataListValue>
+    </DataListItem>
   );
 }

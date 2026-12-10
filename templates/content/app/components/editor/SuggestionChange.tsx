@@ -1,9 +1,15 @@
 import { useT } from "@agent-native/core/client/i18n";
 import type { ResourceSuggestion } from "@agent-native/core/review";
-import { mostlyRewritten, suggestionDiffParts } from "@shared/suggestion-diff";
+import { closesFence, FENCE_CLOSE, matchFenceOpen } from "@shared/nfm";
+import {
+  changeBoundaryRank,
+  mostlyRewritten,
+  suggestionDiffParts,
+} from "@shared/suggestion-diff";
 import { WORD_CHARACTER } from "@shared/suggestion-placement";
 import {
   clipSuggestionPresentation,
+  suggestionLinkDestinations,
   suggestionPresentationLength,
   suggestionTextForDisplay,
   type SuggestionPresentationContext,
@@ -23,12 +29,24 @@ type DiffPart = { type: "equal" | "delete" | "insert"; text: string };
 const WHOLE_CLIP: Clip = { head: 72, tail: 24 };
 const CHANGED_CLIP: Clip = { head: 48, tail: 16 };
 const KEPT_CLIP: Clip = { head: 16, tail: 16 };
+const LINE_END_CLIP: Clip = { head: 0, tail: 40 };
 
 const SENTENCE_KEYS = {
   add: ["comments.suggestionAddText", "comments.suggestionAddParagraph"],
   remove: [
     "comments.suggestionRemoveText",
     "comments.suggestionRemoveParagraph",
+  ],
+} as const;
+
+const BREAK_KEYS = {
+  add: [
+    "comments.suggestionAddLineBreak",
+    "comments.suggestionAddParagraphBreak",
+  ],
+  remove: [
+    "comments.suggestionRemoveLineBreak",
+    "comments.suggestionRemoveParagraphBreak",
   ],
 } as const;
 
@@ -54,9 +72,36 @@ type Change =
       kind: "add" | "remove";
       runs: Run[];
       paragraph: boolean;
+    }
+  | {
+      kind: "break";
+      added: boolean;
+      runs: Run[];
+      paragraph: boolean;
+    }
+  | {
+      kind: "format";
+      runs: Run[];
+      added: Format[];
+      removed: Format[];
+      formerLinks: string[];
     };
 
+type Format = keyof typeof FORMAT_NAMES;
+
+const FORMAT_NAMES = {
+  strong: "editor.bold",
+  emphasis: "editor.italic",
+  strike: "editor.strikethrough",
+  underline: "editor.underline",
+  code: "editor.code",
+  link: "editor.link",
+} as const;
+
 const BLOCK_SYNTAX = /^(?:#{1,6}\s|[-*+]\s|\d+[.)]\s|>|```|\||<)/;
+const LINE_MARKERS =
+  /^(?:[\t ]*(?:#{1,6}[\t ]|[-*+][\t ]|\d+[.)][\t ]|>|\[[ xX]\][\t ]))*[\t ]*/;
+const RULE_LINE = /^[\t ]*(?:[-*_][\t ]*){3,}$/;
 
 function letterDiff(removed: string, inserted: string) {
   const parts = suggestionDiffParts(removed, inserted);
@@ -144,6 +189,21 @@ function sharedEnds(removed: string, inserted: string, markdown: boolean) {
       inserted[inserted.length - 1 - trail]
   )
     trail += 1;
+  if (lead + trail === shorter && removed.length !== inserted.length) {
+    const longer = removed.length > inserted.length ? removed : inserted;
+    const length = longer.length - shorter;
+    const rank = (at: number) =>
+      changeBoundaryRank(longer, at) + changeBoundaryRank(longer, at + length);
+    let best = lead;
+    for (
+      let at = lead;
+      at > 0 && longer[at - 1] === longer[at - 1 + length];
+      at -= 1
+    )
+      if (rank(at - 1) > rank(best)) best = at - 1;
+    trail += lead - best;
+    lead = best;
+  }
   let { start, end } = wholeWordSpan(
     removed,
     lead,
@@ -233,6 +293,127 @@ function changedStretches(runs: readonly Run[]) {
   return stretches;
 }
 
+function formattedLetters(nodes: readonly SuggestionPresentationNode[]) {
+  const letters: Array<{ letter: string; formats: Set<string> }> = [];
+  const walk = (node: SuggestionPresentationNode, formats: Set<string>) => {
+    if (node.type === "lineBreak")
+      letters.push({ letter: "\n", formats: new Set() });
+    else if ("value" in node)
+      for (const letter of node.value) letters.push({ letter, formats });
+    else
+      for (const child of node.children)
+        walk(
+          child,
+          new Set([
+            ...formats,
+            node.type === "link" ? `link ${node.url}` : node.type,
+          ]),
+        );
+  };
+  for (const node of nodes) walk(node, new Set());
+  return letters;
+}
+
+function runLetters(runs: readonly Run[]) {
+  const nodes = runs.map((run) =>
+    run.formatted
+      ? suggestionTextNodes(run.text, run.context)
+      : [{ type: "text" as const, value: run.text }],
+  );
+  return nodes.every((node) => node !== null)
+    ? formattedLetters(nodes.flat())
+    : null;
+}
+
+function formattingChange(
+  removed: Run[],
+  inserted: Run[],
+): Extract<Change, { kind: "format" }> | null {
+  const was = runLetters(removed);
+  const is = runLetters(inserted);
+  if (
+    !was ||
+    !is ||
+    was.length !== is.length ||
+    !was.some(({ letter }) => /\S/.test(letter))
+  )
+    return null;
+  const added = new Set<Format>();
+  const dropped = new Set<Format>();
+  const formatOf = (format: string) => format.split(" ")[0] as Format;
+  const afterLetters = is.values();
+  for (const before of was) {
+    const next = afterLetters.next();
+    if (next.done) return null;
+    const after = next.value;
+    if (after.letter !== before.letter) return null;
+    for (const format of after.formats)
+      if (!before.formats.has(format)) added.add(formatOf(format));
+    for (const format of before.formats)
+      if (!after.formats.has(format)) dropped.add(formatOf(format));
+  }
+  return added.size || dropped.size
+    ? {
+        kind: "format",
+        runs: inserted,
+        added: [...added],
+        removed: [...dropped],
+        formerLinks: runLinks(removed),
+      }
+    : null;
+}
+
+function lineBreakChange(
+  removed: string,
+  inserted: string,
+  { source, from }: SuggestionPresentationContext,
+): Extract<Change, { kind: "break" }> | null {
+  const shorter = Math.min(removed.length, inserted.length);
+  let lead = 0;
+  while (lead < shorter && removed[lead] === inserted[lead]) lead += 1;
+  let trail = 0;
+  while (
+    trail < shorter - lead &&
+    removed[removed.length - 1 - trail] ===
+      inserted[inserted.length - 1 - trail]
+  )
+    trail += 1;
+  const gone = removed.slice(lead, removed.length - trail);
+  const added = inserted.slice(lead, inserted.length - trail);
+  if ((gone && added) || !/^\n+$/.test(gone + added)) return null;
+  const end = source.slice(0, from + lead).trimEnd().length;
+  const lineStart = source.lastIndexOf("\n", end - 1) + 1;
+  const line: Run = {
+    text: source.slice(lineStart, end),
+    changed: false,
+    formatted: true,
+    context: { source, from: lineStart, to: end },
+    clip: LINE_END_CLIP,
+  };
+  const fence = openFence(source, lineStart);
+  const code = fence !== null;
+  const breaks = gone.length + added.length;
+  const bare = line.text.replace(/^[\t ]+/, "");
+  const markup =
+    fence !== null
+      ? closesFence(bare.trim().match(FENCE_CLOSE), fence)
+      : !!matchFenceOpen(bare) || RULE_LINE.test(line.text);
+  if ((code && breaks > 1) || markup) return null;
+  const markers =
+    line.text.length -
+    line.text.replace(code ? /^[\t ]+/ : LINE_MARKERS, "").length;
+  const runs = runsBetween([line], markers, line.text.length);
+  const text = runs.map((run) => run.text).join("");
+  if (!text || (!code && BLOCK_SYNTAX.test(text))) return null;
+  if (!presentable(runs)) return null;
+  return {
+    kind: "break",
+    added: !!added,
+    runs,
+    paragraph: !code,
+  };
+}
+
 function operationChange(
   operation: Operations[number],
   { wordLevel, whole }: { wordLevel: boolean; whole: boolean },
@@ -268,6 +449,10 @@ function operationChange(
           to: anchor.from + nextText.length,
         }
       : undefined;
+  const lineBreak =
+    previousPresentation &&
+    lineBreakChange(previousText ?? "", nextText ?? "", previousPresentation);
+  if (lineBreak) return { change: lineBreak, narrowed: false };
   const widened =
     previousPresentation && nextPresentation && (previousText || nextText)
       ? wordsAround(
@@ -289,6 +474,11 @@ function operationChange(
   ];
 
   if (removedText && insertedText) {
+    const format = formattingChange(
+      said(removedText, removedContext),
+      said(insertedText, insertedContext),
+    );
+    if (format) return { change: format, narrowed: false };
     const markdown = /[<>*_~`\[\]]/.test(removedText + insertedText);
     const formatted =
       markdown ||
@@ -396,6 +586,21 @@ function operationChange(
   return null;
 }
 
+function openFence(source: string, at: number) {
+  let fence: string | null = null;
+  for (const line of source.slice(0, at).split("\n")) {
+    const text = line.replace(/^[\t ]+/, "");
+    if (fence === null) fence = matchFenceOpen(text)?.[1] ?? null;
+    else if (closesFence(text.trim().match(FENCE_CLOSE), fence)) fence = null;
+  }
+  return fence;
+}
+
+function insideCode(runs: readonly Run[]) {
+  const context = runs[0]?.context;
+  return !!context && openFence(context.source, context.from) !== null;
+}
+
 function addedOrRemoved(
   kind: "add" | "remove",
   runs: Run[],
@@ -414,7 +619,8 @@ function addedOrRemoved(
         trims &&
         /\n/.test(lead + trail) &&
         !inner.includes("\n") &&
-        !BLOCK_SYNTAX.test(inner),
+        !BLOCK_SYNTAX.test(inner) &&
+        !insideCode(trimmed),
     },
     narrowed: false,
   };
@@ -448,24 +654,35 @@ export function suggestionChangeHasMore(
   });
 }
 
+function runLinks(runs: readonly Run[]): string[] {
+  return runs.flatMap((run) =>
+    run.formatted
+      ? suggestionLinkDestinations(
+          suggestionTextNodes(run.text, run.context) ?? [],
+        )
+      : [],
+  );
+}
+
 function Runs({
   runs,
   side,
   whole,
   keepsWords = false,
+  shownLinks = () => side === "inserted",
 }: {
   runs: Run[];
-  side: "removed" | "inserted";
+  side: "removed" | "inserted" | "kept";
   whole: boolean;
   keepsWords?: boolean;
+  shownLinks?: (url: string) => boolean;
 }) {
   return (
     <span
-      className={
-        side === "removed"
-          ? "text-muted-foreground"
-          : "text-[hsl(var(--suggestion))]"
-      }
+      className={cn(
+        side === "removed" && "text-muted-foreground",
+        side === "inserted" && "text-[hsl(var(--suggestion))]",
+      )}
       data-suggestion-change-text={side}
     >
       {runs.map((run, index) => (
@@ -484,6 +701,7 @@ function Runs({
               content={run.text}
               context={run.context}
               clip={whole ? undefined : run.clip}
+              showLinkDestination={shownLinks}
             />
           ) : whole ? (
             plainRunText(run)
@@ -563,25 +781,76 @@ export function SuggestionChange({
                       side="inserted"
                       whole={whole}
                       keepsWords={change.keepsWords}
+                      shownLinks={(url) =>
+                        !runLinks(change.removed).includes(url)
+                      }
                     />,
                   ],
                 ],
               )
-            : fillSentence(
-                t(SENTENCE_KEYS[change.kind][change.paragraph ? 1 : 0], {
-                  text: change.kind === "add" ? NEW : OLD,
-                }),
-                [
+            : change.kind === "format"
+              ? (
                   [
-                    change.kind === "add" ? NEW : OLD,
-                    <Runs
-                      runs={change.runs}
-                      side={change.kind === "add" ? "inserted" : "removed"}
-                      whole={whole}
-                    />,
-                  ],
-                ],
-              )}
+                    ["comments.suggestionFormat", change.added],
+                    ["comments.suggestionRemoveFormat", change.removed],
+                  ] as const
+                )
+                  .filter(([, formats]) => formats.length > 0)
+                  .map(([sentence, formats]) => (
+                    <span key={sentence} className="block">
+                      {fillSentence(
+                        t(sentence, {
+                          text: NEW,
+                          formats: formats
+                            .map((format) => t(FORMAT_NAMES[format]))
+                            .join(", "),
+                        }),
+                        [
+                          [
+                            NEW,
+                            <Runs
+                              runs={change.runs}
+                              side="inserted"
+                              whole={whole}
+                              shownLinks={(url) =>
+                                !change.formerLinks.includes(url)
+                              }
+                            />,
+                          ],
+                        ],
+                      )}
+                    </span>
+                  ))
+              : change.kind === "break"
+                ? fillSentence(
+                    t(
+                      BREAK_KEYS[change.added ? "add" : "remove"][
+                        change.paragraph ? 1 : 0
+                      ],
+                      { text: OLD },
+                    ),
+                    [
+                      [
+                        OLD,
+                        <Runs runs={change.runs} side="kept" whole={whole} />,
+                      ],
+                    ],
+                  )
+                : fillSentence(
+                    t(SENTENCE_KEYS[change.kind][change.paragraph ? 1 : 0], {
+                      text: change.kind === "add" ? NEW : OLD,
+                    }),
+                    [
+                      [
+                        change.kind === "add" ? NEW : OLD,
+                        <Runs
+                          runs={change.runs}
+                          side={change.kind === "add" ? "inserted" : "removed"}
+                          whole={whole}
+                        />,
+                      ],
+                    ],
+                  )}
         </p>
       ))}
     </div>

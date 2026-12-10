@@ -27,6 +27,7 @@ import {
 import { fail, NoWriteError } from "@agent-native/core/action";
 import { getAppConfig } from "@agent-native/core/app-config";
 import { isFeatureFlagEnabled } from "@agent-native/core/feature-flags";
+import { isValidDelegatedMcpCredentialIssuedAt } from "@agent-native/core/mcp";
 import {
   buildMcpToolName,
   getMcpOAuthAccessToken,
@@ -2314,6 +2315,11 @@ export async function listGrantedDispatchMcpAppActions(
     manager
       .getToolsForServer(serverId)
       .filter((tool) => !TARGET_APP_HIDDEN_ACTIONS.has(tool.originalName))
+      .filter(
+        (tool) =>
+          canMcpOAuthWrite(getRequestContext()?.mcpOAuthScopes) ||
+          tool.annotations?.readOnlyHint === true,
+      )
       .map((tool) => {
         const detailed = names?.includes(tool.originalName) === true;
         return {
@@ -2331,6 +2337,10 @@ export async function listGrantedDispatchMcpAppActions(
         };
       }),
   );
+}
+
+function canMcpOAuthWrite(scopes: string[] | null | undefined): boolean {
+  return !Array.isArray(scopes) || scopes.includes("mcp:write");
 }
 
 function approvalReviewFrom(
@@ -2371,6 +2381,15 @@ export async function callGrantedDispatchMcpAppAction(
           `The app has no action named "${action}". Call list_app_actions to see them.`,
           { errorCode: "app_action_not_found", statusCode: 404 },
         );
+      }
+      if (
+        manager.getTool(toolName)?.annotations?.readOnlyHint !== true &&
+        !canMcpOAuthWrite(getRequestContext()?.mcpOAuthScopes)
+      ) {
+        throw new NoWriteError("This MCP grant does not allow write actions.", {
+          errorCode: "insufficient_scope",
+          statusCode: 403,
+        });
       }
       let result: unknown;
       try {
@@ -2462,7 +2481,7 @@ async function createTargetMcpUserCredentials(input: {
     : undefined;
   if ((input.firstPartyMcp || input.runtime) && input.orgId && !orgDomain) {
     throw new NoWriteError("Workspace organization domain is unavailable.", {
-      errorCode: "workspace_org_domain_unavailable",
+      errorCode: "workspace_organization_domain_unavailable",
       statusCode: 409,
     });
   }
@@ -2488,6 +2507,16 @@ async function createTargetMcpUserCredentials(input: {
                         jti: globalThis.crypto.randomUUID(),
                         scope: "mcp-connect",
                         agent_native_first_party_mcp: true,
+                      }
+                    : {}),
+                  ...(typeof getRequestContext()?.userEmail === "string" &&
+                  !getRequestContext()?.verifiedServiceIdentity &&
+                  isValidDelegatedMcpCredentialIssuedAt({
+                    issuedAtMs: getRequestContext()?.mcpCredentialIssuedAtMs,
+                  })
+                    ? {
+                        agent_native_mcp_credential_issued_at_ms:
+                          getRequestContext()?.mcpCredentialIssuedAtMs,
                       }
                     : {}),
                   ...(input.runtime
@@ -2892,6 +2921,13 @@ async function createEmbedSessionForResolvedApp(input: {
   signal?: AbortSignal;
 }): Promise<InternalEmbedSession> {
   const { ownerEmail, orgId, target, chrome } = input;
+
+  if (!canMcpOAuthWrite(getRequestContext()?.mcpOAuthScopes)) {
+    throw new NoWriteError("This MCP grant does not allow embed sessions.", {
+      errorCode: "insufficient_scope",
+      statusCode: 403,
+    });
+  }
 
   if (target.app.id === DISPATCH_APP_ID) {
     return {

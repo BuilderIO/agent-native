@@ -6,7 +6,7 @@ import {
   oklchToLinearSrgb,
   srgbToLinear,
   type Vec3,
-} from "./color-spaces";
+} from "@agent-native/toolkit/ui/base-ui/color-spaces";
 
 /**
  * WCAG 2.2 text contrast (success criteria 1.4.3 and 1.4.6): relative

@@ -28,6 +28,7 @@ export function readDesignFilesInEditorOrder(
       id: schema.designFiles.id,
       filename: schema.designFiles.filename,
       fileType: schema.designFiles.fileType,
+      pageId: schema.designFiles.pageId,
       content: schema.designFiles.content,
     })
     .from(schema.designFiles)

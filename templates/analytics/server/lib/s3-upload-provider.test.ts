@@ -5,6 +5,7 @@ const mockSsrfSafeFetch = vi.fn();
 const mockIsBlockedExtensionUrlWithDns = vi.fn();
 
 vi.mock("@agent-native/core/server", () => ({
+  prefetchSecrets: async () => {},
   resolveSecretDetailed: (...args: any[]) => mockResolveSecretDetailed(...args),
 }));
 vi.mock("@agent-native/core/extensions/url-safety", () => ({

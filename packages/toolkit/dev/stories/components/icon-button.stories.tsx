@@ -5,7 +5,8 @@ import {
   VARIANTS,
 } from "@agent-native/design-system";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { IconStar } from "@tabler/icons-react";
+import { IconStar, IconStarFilled } from "@tabler/icons-react";
+import { useState } from "react";
 
 import { IconButton } from "../../../src/ui/base-ui/button.js";
 import { propControls } from "../prop-controls.js";
@@ -30,7 +31,25 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** The icon button with the props from the controls. */
-export const Playground: Story = {};
+export const Playground: Story = {
+  render: function Favorite(args) {
+    const [starred, setStarred] = useState(false);
+    return (
+      <div className="flex items-center gap-2">
+        <IconButton
+          {...args}
+          aria-pressed={starred}
+          onClick={() => setStarred(!starred)}
+        >
+          {starred ? <IconStarFilled aria-hidden /> : args.children}
+        </IconButton>
+        <span className="text-xs text-fg-muted">
+          {starred ? "Saved to favorites" : "Add to favorites"}
+        </span>
+      </div>
+    );
+  },
+};
 
 /** Square at every size: 16, 20, 24 and 32px. */
 export const Sizes: Story = {

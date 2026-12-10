@@ -1,13 +1,13 @@
-import { IconArrowLeft } from "@tabler/icons-react";
+import { IconArrowLeft, IconSearch } from "@tabler/icons-react";
 import { forwardRef, type ComponentPropsWithoutRef } from "react";
 
-import { Button } from "../ui/button.js";
-import { CommandInput } from "../ui/command.js";
+import { IconButton } from "../ui/base-ui/button.js";
+import { Input, InputSlot } from "../ui/base-ui/input.js";
 import { useComposerRuntimeAdapters } from "./runtime-adapters.js";
 
 export interface ComposerContextSearchInputProps extends Omit<
-  ComponentPropsWithoutRef<typeof CommandInput>,
-  "leading"
+  ComponentPropsWithoutRef<typeof Input>,
+  "children"
 > {
   onBack?: () => void;
 }
@@ -18,16 +18,14 @@ export const ComposerContextSearchInput = forwardRef<
 >(({ onBack, ...props }, ref) => {
   const t = useComposerRuntimeAdapters().translate!;
   return (
-    <CommandInput
-      {...props}
-      ref={ref}
-      leading={
-        onBack ? (
-          <Button
+    <Input {...props} ref={ref} type="search" size="sm" variant="soft">
+      <InputSlot side="left">
+        {onBack ? (
+          <IconButton
             type="button"
             variant="ghost"
-            size="icon"
-            className="-ms-2 size-8 shrink-0"
+            size="sm"
+            className="shrink-0"
             aria-label={t("agentChat.composer.contextBack", {
               defaultValue: "Back",
             })}
@@ -38,10 +36,12 @@ export const ComposerContextSearchInput = forwardRef<
             onClick={onBack}
           >
             <IconArrowLeft />
-          </Button>
-        ) : undefined
-      }
-    />
+          </IconButton>
+        ) : (
+          <IconSearch aria-hidden />
+        )}
+      </InputSlot>
+    </Input>
   );
 });
 ComposerContextSearchInput.displayName = "ComposerContextSearchInput";

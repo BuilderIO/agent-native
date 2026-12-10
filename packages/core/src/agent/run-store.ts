@@ -652,6 +652,10 @@ export const agentRunsStore = defineStore({
         });
       },
     },
+    {
+      name: "effective-model",
+      sql: `ALTER TABLE agent_runs ADD COLUMN IF NOT EXISTS model TEXT`,
+    },
   ],
 });
 
@@ -1947,6 +1951,19 @@ function earlierTurnProjectionPendingSql(): string {
   )`;
 }
 
+/** Publish a reserved run only after the request has accepted its submission. */
+export async function publishPreparedBackgroundRun(
+  runId: string,
+): Promise<boolean> {
+  const { rowsAffected } = await getDbExec().execute({
+    sql: `UPDATE agent_runs
+          SET dispatch_mode = 'background', heartbeat_at = ?
+          WHERE id = ? AND status = 'running' AND dispatch_mode = 'background-preparing'`,
+    args: [Date.now(), runId],
+  });
+  return rowsAffected > 0;
+}
+
 export async function claimBackgroundRun(runId: string): Promise<boolean> {
   if (getScopedDbExec() === undefined) await ensureRunTables();
   const client = getDbExec();
@@ -2331,7 +2348,11 @@ export async function tryClaimRunSlot(
   options?: {
     turnId?: string;
     replayCompletedTurn?: boolean;
-    dispatchMode?: "foreground" | "foreground-self-chain" | "background";
+    dispatchMode?:
+      | "foreground"
+      | "foreground-self-chain"
+      | "background"
+      | "background-preparing";
     dispatchPayload?: string;
     continuationOrder?: number;
     turnInitiator?: AgentTurnInitiator;
@@ -2589,6 +2610,18 @@ export async function tryClaimRunSlot(
     throw transactionResult.refused;
   }
   return transactionResult.result;
+}
+
+export async function setRunModel(runId: string, model: string): Promise<void> {
+  await ensureRunTables();
+  await withFencedExecutionWrite(
+    (tx) =>
+      tx.execute({
+        sql: "UPDATE agent_runs SET model = ? WHERE id = ? AND status = 'running'",
+        args: [model, runId],
+      }),
+    { runId },
+  );
 }
 
 export async function setRunError(
@@ -3166,7 +3199,11 @@ async function attemptStaleRunRecovery(
       }
     | undefined;
   const dispatchMode = row?.dispatch_mode ?? "";
-  if (!row?.thread_id || !dispatchMode.startsWith("background")) {
+  if (
+    !row?.thread_id ||
+    !dispatchMode.startsWith("background") ||
+    dispatchMode === "background-preparing"
+  ) {
     return { outcome: "not_background" };
   }
   const payload = row.dispatch_payload;
@@ -3369,7 +3406,7 @@ async function reapSingleStaleRun(
   runId: string,
   source: string,
   maxStaleMs?: number,
-): Promise<{ reaped: boolean; projectionFailed: boolean }> {
+): Promise<{ reaped: boolean; projection: StaleRunProjectionOutcome }> {
   const completedAt = Date.now();
   const staleClause =
     typeof maxStaleMs === "number"
@@ -3413,7 +3450,7 @@ async function reapSingleStaleRun(
     typeof runScope?.thread_id !== "string" ||
     typeof runScope.turn_id !== "string"
   ) {
-    return { reaped: false, projectionFailed: false };
+    return { reaped: false, projection: "projected" };
   }
   const reapResult = await client.transaction(async (tx) => {
     await lockThreadRunSlot(tx, runScope.thread_id as string);
@@ -3615,16 +3652,16 @@ async function reapSingleStaleRun(
   // Saved before the successor starts: a successor that folds its own reply
   // first would have this older run's steps land after its, and take its
   // error and status.
-  let projectionFailed = false;
+  let projection: StaleRunProjectionOutcome = "projected";
   if ("repaired" in reapResult && reapResult.shouldProjectRepairedRun) {
-    projectionFailed = !(await finalizeStaleRun(runId, source));
+    projection = await finalizeStaleRun(runId, source);
   } else if (reaped) {
     // A newer generation owns the turn, so it must remain the sole thread projector.
-    projectionFailed = !(await finalizeStaleRun(
+    projection = await finalizeStaleRun(
       runId,
       source,
       outcome?.outcome !== "execution_lease_changed",
-    ));
+    );
   }
 
   if (
@@ -3644,7 +3681,7 @@ async function reapSingleStaleRun(
       RUN_DIAG_STAGE.staleRunRecoveryAttempted,
       forensics ? `${detail} ${forensics}` : detail,
     ).catch(() => {});
-    if (outcome.outcome === "recovered" && !projectionFailed) {
+    if (outcome.outcome === "recovered" && projection === "projected") {
       attemptStaleRunRecoveryDispatch(outcome.successorRunId);
     }
   } else if (reaped && forensics) {
@@ -3655,7 +3692,7 @@ async function reapSingleStaleRun(
     ).catch(() => {});
   }
 
-  return { reaped, projectionFailed };
+  return { reaped, projection };
 }
 
 export async function reapIfStale(
@@ -5572,6 +5609,7 @@ export async function getRunByThread(
   terminalReason: string | null;
   diagStage: string | null;
   inFlightSince: number | null;
+  model?: string | null;
 } | null> {
   await ensureRunTables();
   const client = getDbExec();
@@ -5585,7 +5623,7 @@ export async function getRunByThread(
   const continuationOrder = options?.turnId
     ? `, COALESCE(continuation_order, 0) DESC`
     : "";
-  const sql = `SELECT id, thread_id, turn_id, status, started_at, heartbeat_at, completed_at, last_progress_at, dispatch_mode, terminal_reason, diag_stage, error_code, in_flight_since FROM agent_runs WHERE thread_id = ?${turnClause}${statusClause} ORDER BY ${markerPriority}${continuationOrder}, started_at DESC LIMIT 1`;
+  const sql = `SELECT id, thread_id, turn_id, status, started_at, heartbeat_at, completed_at, last_progress_at, dispatch_mode, terminal_reason, diag_stage, error_code, in_flight_since, model FROM agent_runs WHERE thread_id = ?${turnClause}${statusClause} ORDER BY ${markerPriority}${continuationOrder}, started_at DESC LIMIT 1`;
   const args = options?.turnId ? [threadId, options.turnId] : [threadId];
   const { rows } = await client.execute({ sql, args });
   if (rows.length === 0) return null;
@@ -5603,6 +5641,7 @@ export async function getRunByThread(
     diag_stage?: string | null;
     error_code?: string | null;
     in_flight_since?: number | string | null;
+    model?: string | null;
   };
   const canReconcileFromEvents =
     r.status === "running" ||
@@ -5625,6 +5664,7 @@ export async function getRunByThread(
     terminalReason: r.terminal_reason ?? null,
     diagStage: r.diag_stage ?? null,
     inFlightSince: r.in_flight_since == null ? null : Number(r.in_flight_since),
+    model: r.model ?? null,
   };
 }
 
@@ -6225,35 +6265,37 @@ export async function getCurrentTurnEventsForThread(
 
 const REAP_ALL_STALE_BATCH_LIMIT = 200;
 
+type StaleRunProjectionOutcome = "projected" | "deferred" | "failed";
+
 export interface StaleRunReapResult {
   reaped: number;
   failed: number;
+  deferred: number;
+  stuck: number;
   truncated: boolean;
 }
 
 export async function reapAllStaleRuns(): Promise<StaleRunReapResult> {
-  const nothingStale: StaleRunReapResult = {
+  const result: StaleRunReapResult = {
     reaped: 0,
     failed: 0,
+    deferred: 0,
+    stuck: 0,
     truncated: false,
   };
   await ensureRunTables();
   const client = getDbExec();
-  let failedCount = 0;
-  let truncated = false;
   try {
-    const pending = await retryPendingStaleRunThreadProjections(client);
-    failedCount += pending.failed;
-    truncated = pending.truncated;
+    Object.assign(result, await retryPendingStaleRunThreadProjections(client));
   } catch (error) {
-    failedCount += 1;
+    result.failed += 1;
     console.error(
       "[run-store] stale-run thread projection retry failed:",
       error,
     );
   }
   if (!(await hasRunningRuns())) {
-    return { ...nothingStale, failed: failedCount, truncated };
+    return result;
   }
   const now = Date.now();
   const scanned = await client.execute({
@@ -6265,9 +6307,9 @@ export async function reapAllStaleRuns(): Promise<StaleRunReapResult> {
           LIMIT ${REAP_ALL_STALE_BATCH_LIMIT + 1}`,
     args: [now],
   });
-  truncated ||= scanned.rows.length > REAP_ALL_STALE_BATCH_LIMIT;
+  result.truncated ||= scanned.rows.length > REAP_ALL_STALE_BATCH_LIMIT;
   const stale = {
-    rows: truncated
+    rows: result.truncated
       ? scanned.rows.slice(0, REAP_ALL_STALE_BATCH_LIMIT)
       : scanned.rows,
   };
@@ -6277,20 +6319,19 @@ export async function reapAllStaleRuns(): Promise<StaleRunReapResult> {
       await reconcileTerminalRunFromEvents(id);
     }
   }
-  let reapedCount = 0;
   for (const row of stale.rows) {
     const id = (row as { id?: unknown }).id;
     if (typeof id !== "string") continue;
     try {
-      const result = await reapSingleStaleRun(id, "reap-all-stale");
-      if (result.reaped) reapedCount += 1;
-      if (result.projectionFailed) failedCount += 1;
+      const reap = await reapSingleStaleRun(id, "reap-all-stale");
+      if (reap.reaped) result.reaped += 1;
+      if (reap.projection !== "projected") result[reap.projection] += 1;
     } catch (error) {
-      failedCount += 1;
+      result.failed += 1;
       console.error(`[run-store] stale reap failed for run ${id}:`, error);
     }
   }
-  return { reaped: reapedCount, failed: failedCount, truncated };
+  return result;
 }
 
 const RUN_OUTCOME_DAY_MS = 86_400_000;
@@ -6830,10 +6871,10 @@ async function finalizeStaleRun(
   runId: string,
   source: string,
   projectThread = true,
-): Promise<boolean> {
-  if (!projectThread) return true;
+): Promise<StaleRunProjectionOutcome> {
+  if (!projectThread) return "projected";
   try {
-    return (await projectRunThread(runId)) === "projected";
+    return await projectRunThread(runId);
   } catch (error) {
     console.error(
       `[run-store] stale run ${runId} projection failed (${source}):`,
@@ -6847,7 +6888,7 @@ async function finalizeStaleRun(
       },
       extra: { runId },
     });
-    return false;
+    return "failed";
   }
 }
 
@@ -7165,7 +7206,7 @@ async function appendTerminalRunEventInTransaction(
 
 async function retryPendingStaleRunThreadProjections(
   client: ReturnType<typeof getDbExec>,
-): Promise<{ failed: number; truncated: boolean }> {
+): Promise<Omit<StaleRunReapResult, "reaped">> {
   const { rows } = await client.execute({
     sql: `SELECT id, thread_projection_error_code FROM agent_runs
           WHERE thread_projection_pending IS TRUE
@@ -7179,15 +7220,15 @@ async function retryPendingStaleRunThreadProjections(
   });
   const truncated = rows.length > REAP_ALL_STALE_BATCH_LIMIT;
   const pending = truncated ? rows.slice(0, REAP_ALL_STALE_BATCH_LIMIT) : rows;
-  let failed = 0;
+  const result = { failed: 0, deferred: 0, stuck: 0, truncated };
   for (const row of pending) {
     const projection = row as {
       id?: unknown;
       thread_projection_error_code?: unknown;
     };
     if (projection.thread_projection_error_code != null) {
-      failed += 1;
-      console.error(
+      result.stuck += 1;
+      console.warn(
         `[run-store] stale projection stuck for run ${String(projection.id)}:`,
         projection.thread_projection_error_code,
       );
@@ -7195,14 +7236,13 @@ async function retryPendingStaleRunThreadProjections(
     }
     const runId = projection.id;
     if (typeof runId !== "string") continue;
-    if (!(await finalizeStaleRun(runId, "stale-projection-retry"))) {
-      failed += 1;
-      console.error(
-        `[run-store] stale projection retry failed for run ${runId}`,
-      );
-    }
+    const projectionOutcome = await finalizeStaleRun(
+      runId,
+      "stale-projection-retry",
+    );
+    if (projectionOutcome !== "projected") result[projectionOutcome] += 1;
   }
-  return { failed, truncated };
+  return result;
 }
 
 async function appendTerminalRunEvent(

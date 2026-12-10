@@ -3,6 +3,63 @@
 All notable user-facing changes to Agent-Native Content are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-07
+
+### Improved
+
+- Pages open ready to type sooner, especially ones nobody has opened in the editor yet, like rows an agent wrote. Opening a page from the sidebar or a collection now asks for its live copy at the same time as the page, and the server builds a missing live copy from the saved text instead of waiting for your browser to build it and send it back.
+- Analytics charts in a page now update on their own when someone who can edit the page opens it. A chart whose copy is over an hour old asks Analytics again, one chart at a time. The page saves the new copy only if the numbers changed, or once a day to keep the chart's date current, so its history doesn't fill up with refreshes. People who can only read the page see the last saved copy, and their opening never reaches Analytics.
+
+### Fixed
+
+- An agent can no longer accept one piece of a suggested edit on its own, such as half of a reworded sentence. It has to accept all of the edit's pieces together, as Accept on the suggestion card does, so a page never ends up with part of an edit.
+- Suggestion cards now say what changed in plain words. Making words bold reads "Format “permit”: Bold", removing a link reads "Remove “park rules”" without its web address, deleting a code line names that whole line, and a group typed in Suggesting mode is titled "Suggestions". A new bullet typed above one you just lengthened is its own suggestion, drawn in its own bullet.
+
+## 2026-12-06
+
+### Fixed
+
+- Undoing an accept with Ctrl+Z now brings the old words back already marked as suggested, with the card in place, instead of showing them unmarked for a moment beside a card that read "Highlight unavailable".
+
+## 2026-12-04
+
+### Added
+
+- Dependencies, a new Lab: give a collection Blocked by and Blocking columns, link a row to what it waits on from either side, and get a clear refusal when a row would end up blocked by itself, directly or through other rows.
+
+### Fixed
+
+- Ctrl+Z right after you accept a suggestion now undoes the accept, and so does Undo in the page's More menu: the old words come back, and the suggestion and its comment thread are open again. Before, it skipped the accept and undid the edit you made before it.
+- The page list that goes with every message now holds the titles of the pages in your spaces, as Your pages in "Agent gets" says. Before, it held only your spaces and a few loose pages, and counted the rest. A collection's rows still go as a count, without their titles.
+
+## 2026-12-03
+
+### Added
+
+- Sub-items, a new Lab: give a collection a Parent column to nest rows under a parent row in Table and List views, see each row's sub-items on its page, and get a clear refusal when a row would be nested under itself or its own sub-item.
+
+### Improved
+
+- "Agent gets" now lists Your pages: the titles of the pages you can open, which go with every message so the agent can find a page you name. Only their titles go, not their text. When you leave out the pages a page is in, their titles leave that list too.
+- Me in a person filter now means whoever opens the view, so one saved view such as My tasks shows each person their own rows, and a row added there is assigned to whoever adds it.
+
+### Fixed
+
+- Agents adding an edit to a review of suggested edits now get the review's summary back to reuse, and a plain reason when an edit can't join a review, instead of a failed attempt that said only "Proposal does not match this request".
+- Suggesting mode no longer keeps an extra empty line under text someone else types into the page's empty last line, so your next edit saves without a stray suggestion to add one.
+
+## 2026-12-02
+
+### Fixed
+
+- Working copies an agent opens in Agent-Native Desktop now stay on that computer, show only their own files, and close with a notice when their folder is removed.
+
+## 2026-12-01
+
+### Added
+
+- Agents connected to Content through MCP can now find and use its tools for page versions and properties, copying and moving pages, Trash, collection sources and forms, Builder and Notion syncing, comments on Clips, imports, exports and local component files. They ask you first before deleting a comment, property or workspace, removing collection rows, importing files, replacing or disconnecting a collection's source or changing how it joins, turning on Builder writes, sending changes to Builder or Notion, pulling a Builder doc over a page, linking or unlinking a Notion page, transcribing media, writing a local component file, changing whether a page shows in search, or moving or copying a page into another workspace.
+
 ## 2026-11-30
 
 ### Added
@@ -14,6 +71,7 @@ time from the command menu (Cmd+K → "What's new").
 
 ### Improved
 
+- A greyed wiki link now turns into a real link by itself when a page with that name arrives in the workspace, whether it's created, imported, or renamed into the name. Agents writing Markdown from a notes app such as Obsidian can ask for the same `[[link]]` handling, and can record the file name or aliases a page answers to.
 - On a page with many commented passages, comment cards that would pile up far below their text now fold into a stack beside it, so each comment stays near what it's about.
 
 ### Fixed
@@ -30,6 +88,8 @@ time from the command menu (Cmd+K → "What's new").
 
 ### Improved
 
+- Numbers in a collection's table now line up on the right under their column's name, with a cell's comment button on its left, clear of the digits. A column's drag handle shows only when you point at or tab to its header, or always on a touch screen, and the column names fade at the table's right edge along with the rows.
+- On a phone, Content's sidebar drawer now has Pinned, Recent and Files tabs and remembers the last one you opened, wraps long page names with one actions button per row, and leaves more of the screen to the list.
 - Collection table columns now fit what they hold: checkbox and option columns open narrow and shrink to their checkbox or widest option, double-clicking a column's edge fits it to its values, long text wraps by default while links stay on one line, and the row checkboxes take less room when rows can't be dragged.
 - The agent's message box now says what goes with your message: "Agent gets", the open page by name, and how many more things go with it. Open it to see one short line for each, in the order the agent gets them, such as the page, the pages it's in, and your instructions, and click a line for the detail. It replaces the "Document" chip.
 
@@ -48,6 +108,7 @@ time from the command menu (Cmd+K → "What's new").
 
 ### Added
 
+- You can now name a version of a page in Version history, find named versions first, and compare any version with the current page.
 - See the pages that link to or mention a page in its Info panel, under Linked from. The count by the page's title opens the list.
 
 ### Improved
@@ -1261,84 +1322,5 @@ time from the command menu (Cmd+K → "What's new").
 - Slash command menus now stay reachable when editing near the bottom of the screen.
 - The slash menu now shows one clear Callout choice instead of duplicate actions
 - View-only collaborators can pin or unpin shared pages while the unavailable add-child control stays aligned and visibly disabled.
-
-## 2026-07-25
-
-### Improved
-
-- App branding now uses the product name without the Agent-Native prefix.
-- Settings navigation now keeps Manage agent as a dedicated linked destination at the bottom.
-
-### Fixed
-
-- Database page preview action menus open reliably with pointer and keyboard.
-
-## 2026-07-24
-
-### Improved
-
-- Secondary controls and dashboard surfaces now use quieter borderless styling.
-- Sidebar utility controls now follow a consistent footer order.
-
-### Fixed
-
-- Builder can now publish approved updates to entries that are already live.
-- Builder collection loading no longer restarts from the beginning when overlapping refreshes finish out of order.
-- Builder connections now complete securely from Netlify deploy previews.
-- Builder draft creation now scopes execution to the selected article, avoiding hosted timeouts on large synced collections.
-- Builder review now distinguishes preparing a safe dry run from sending the confirmed update to Builder.
-- Builder source imports now recover from a transient pagination failure without discarding already loaded rows.
-- Builder source refresh now preserves the provider-bound field when local properties share the same label, so follow-up edits remain reviewable.
-- Builder update reviews now open reliably on large collections by loading full article details only for pending changes.
-- Builder write policy controls now reflect successful changes immediately.
-- Comment drafts now stay open when saving fails, and long-lived document sessions no longer flood the browser with sync requests.
-- Database pages now keep the correct properties when opened from a database or moved to the full-page editor.
-- Date properties now save reliably when selected with the native date picker.
-- Editor slash search now keeps multi-word block names such as Heading 2 open instead of inserting them as literal text.
-- Exact editor slash commands now execute on Enter even if the command menu fails to appear.
-- New collaborative pages now save their first text and media edits before you navigate away.
-- New local Builder rows no longer remain locked behind a nonexistent body sync.
-- Opening or closing a collaborative document no longer lets unfocused editor normalization overwrite saved rich content.
-- Selected text now opens the link editor with Command-K or Control-K instead of opening global search.
-- Code Block and other slash-menu choices now finish without hanging the collaborative editor, even when closing the menu unmounts the selected choice.
-- Rich document edits, including uploaded and embedded media, now stay intact while collaborative drafts save.
-- Video link insertion now keeps its source panel open while the editor reconciles.
-
-## 2026-07-23
-
-### Improved
-
-- Agent settings are clearly labeled Manage agent in the sidebar.
-
-### Fixed
-
-- Database toolbar Sort and Filter controls now open reliably with pointer and keyboard activation.
-- New pages wait until they are ready before offering database conversion.
-- New pages open immediately while slow network work continues
-- Shared pages now keep durable content visible, and comment threads stay stable and connected while you navigate.
-
-## 2026-07-22
-
-### Improved
-
-- Manage agent navigation now uses the connected-nodes icon.
-- Page actions are grouped into the three-dots menu for a cleaner editor toolbar
-
-## 2026-07-21
-
-### Fixed
-
-- Editing a database page no longer refreshes unrelated Content workspace data or interrupts typing in the originating tab.
-
-## 2026-07-20
-
-### Improved
-
-- Workspaces can be added from a blank workspace or a connected local folder from any creation menu.
-
-### Fixed
-
-- Trash actions now preserve independent archived pages, enforce access, and restore database rows in order
-- Workspace toggles now stay independently open or closed, and nested pages remain grouped beneath their parents.
 
 For the full list of updates, see the [changelog folder](./changelog/).

@@ -33,6 +33,16 @@ import {
   MenuSubmenuTrigger,
   MenuTrigger,
 } from "../../../src/ui/base-ui/menu.js";
+import {
+  Select,
+  SelectGroup,
+  SelectGroupLabel,
+  SelectItem,
+  SelectPopup,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "../../../src/ui/base-ui/select.js";
 import { ThemeProvider } from "../../../src/ui/base-ui/theme-provider.js";
 import { propControls } from "../prop-controls.js";
 import guide from "./menu.docs.md?raw";
@@ -205,12 +215,12 @@ export const Playground: Story = {
 /** The highlighted row in each variant and color, then in high contrast. */
 export const Variants: Story = {
   render: () => (
-    <div className="flex flex-col gap-6 p-8">
+    <div className="grid gap-6 p-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr))]">
       {[false, true].map((highContrast) =>
         menuPopupProps.variant.values.map((variant) => (
           <div
             key={`${variant}-${String(highContrast)}`}
-            className="flex flex-wrap items-start gap-4"
+            className="flex flex-wrap items-start gap-2"
           >
             {COLORS.map((color) => (
               <HighlightSample
@@ -220,7 +230,7 @@ export const Variants: Story = {
                 highContrast={highContrast}
               />
             ))}
-            <span className="text-xs text-fg-muted">
+            <span className="order-first w-full text-xs text-fg-muted">
               {variant}
               {highContrast ? ", high contrast" : ""}
             </span>
@@ -238,6 +248,142 @@ export const States: Story = {
       <MenuSample pinned />
     </div>
   ),
+};
+
+const COMPACT_ROWS = ["Move", "Hand tool", "Scale"];
+
+function CompactSelect() {
+  const [container, setContainer] = React.useState<HTMLDivElement | null>(null);
+  return (
+    <div className="flex w-48 flex-col gap-1">
+      <span className="text-xs text-fg-muted">Select, size sm</span>
+      <Select
+        aria-label="Tool"
+        size="sm"
+        defaultValue="Move"
+        open
+        onOpenChange={() => {}}
+        modal={false}
+      >
+        <SelectTrigger>
+          <SelectValue />
+        </SelectTrigger>
+        {container ? (
+          <SelectPopup container={container} finalFocus={false}>
+            <SelectGroup>
+              <SelectGroupLabel>Tools</SelectGroupLabel>
+              {COMPACT_ROWS.map((row) => (
+                <SelectItem key={row} value={row}>
+                  {row}
+                </SelectItem>
+              ))}
+            </SelectGroup>
+            <SelectSeparator />
+            <SelectItem value="Other" disabled>
+              Other
+            </SelectItem>
+          </SelectPopup>
+        ) : null}
+      </Select>
+      <div ref={setContainer} className="h-44" />
+    </div>
+  );
+}
+
+function CompactMenu() {
+  const [container, setContainer] = React.useState<HTMLDivElement | null>(null);
+  return (
+    <div className="flex w-48 flex-col gap-1">
+      <span className="text-xs text-fg-muted">Menu, size sm</span>
+      <Menu open modal={false} onOpenChange={() => {}}>
+        <MenuTrigger render={trigger}>Tool</MenuTrigger>
+        {container ? (
+          <MenuPopup size="sm" container={container} finalFocus={false}>
+            <MenuGroupLabel>Tools</MenuGroupLabel>
+            {COMPACT_ROWS.map((row) => (
+              <MenuItem key={row}>{row}</MenuItem>
+            ))}
+            <MenuSeparator />
+            <MenuItem disabled>Other</MenuItem>
+          </MenuPopup>
+        ) : null}
+      </Menu>
+      <div ref={setContainer} className="h-44" />
+    </div>
+  );
+}
+
+/** A compact menu and a compact select share one list definition: same row height, padding, type and separators. */
+export const Compact: Story = {
+  render: () => (
+    <div className="flex gap-8 p-8">
+      <CompactSelect />
+      <CompactMenu />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    await waitFor(async () => {
+      const rows = canvasElement.ownerDocument.querySelectorAll(
+        ".menu-popup[data-size='sm'] .menu-item, .select-popup[data-size='sm'] .select-item",
+      );
+      await expect(rows.length).toBeGreaterThan(5);
+      for (const row of rows)
+        await expect(row.getBoundingClientRect().height).toBe(24);
+    });
+  },
+};
+
+/** A compact menu taller than its space scrolls, and fades the clipped edge. */
+export const Overflow: Story = {
+  render: () => (
+    <div className="flex h-72 items-start p-8">
+      <Menu open modal={false} onOpenChange={() => {}}>
+        <MenuTrigger render={trigger}>Blend mode</MenuTrigger>
+        <MenuPopup
+          size="sm"
+          finalFocus={false}
+          style={
+            { "--menu-compact-max-height": "12rem" } as React.CSSProperties
+          }
+        >
+          {[
+            "Normal",
+            "Darken",
+            "Multiply",
+            "Color burn",
+            "Lighten",
+            "Screen",
+            "Color dodge",
+            "Overlay",
+            "Soft light",
+            "Hard light",
+            "Difference",
+            "Exclusion",
+            "Hue",
+            "Saturation",
+            "Color",
+            "Luminosity",
+          ].map((mode) => (
+            <MenuItem key={mode}>{mode}</MenuItem>
+          ))}
+        </MenuPopup>
+      </Menu>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    await waitFor(async () => {
+      const popup = canvasElement.ownerDocument.querySelector(
+        ".menu-popup[data-size='sm']",
+      );
+      await expect(popup?.hasAttribute("data-overflow-end")).toBe(true);
+      await expect(popup?.hasAttribute("data-overflow-start")).toBe(false);
+    });
+    canvasElement.ownerDocument
+      .querySelector<HTMLElement>(
+        ".menu-popup[data-size='sm'] [role='menuitem']",
+      )
+      ?.focus();
+  },
 };
 
 /** Icons on some rows: the menu reserves the column for the rest. */
@@ -292,6 +438,8 @@ export const Interactive: Story = {
     await waitFor(() => expect(pdf).not.toBeInTheDocument());
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(trigger).toHaveFocus());
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(() => expect(page.getByRole("menu")).toBeVisible());
   },
 };
 
@@ -328,6 +476,10 @@ export const TabFromSubmenu: Story = {
       ).toHaveFocus(),
     );
     await waitFor(() => expect(page.queryByRole("menu")).toBeNull());
+    await userEvent.click(trigger);
+    await waitFor(() =>
+      expect(page.getByRole("menuitem", { name: "Export" })).toBeVisible(),
+    );
   },
 };
 
@@ -369,5 +521,7 @@ export const Links: Story = {
     );
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(trigger).toHaveFocus());
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(() => expect(page.getByRole("menu")).toBeVisible());
   },
 };

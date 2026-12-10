@@ -69,17 +69,17 @@ vi.mock("@shared/review-summary", () => ({
   readDesignReviewSummary: () => null,
 }));
 
-vi.mock("@tabler/icons-react", () => ({
-  IconMessageCircle: () => null,
-  // The review kit's comment box loads its formatting bar's icons.
-  IconBold: () => null,
-  IconCheck: () => null,
-  IconCode: () => null,
-  IconItalic: () => null,
-  IconLink: () => null,
-  IconStrikethrough: () => null,
-  IconUnlink: () => null,
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/drawer", () => {
+  const passthrough = ({ children }: { children?: ReactNode }) =>
+    children ?? null;
+  return {
+    Drawer: passthrough,
+    DrawerDescription: passthrough,
+    DrawerHeader: passthrough,
+    DrawerPopup: passthrough,
+    DrawerTitle: passthrough,
+  };
+});
 
 vi.mock("react-router", () => ({
   Link: () => null,
@@ -103,26 +103,6 @@ vi.mock("@/components/design/ReviewCommentsPanel", () => ({
 
 vi.mock("@/components/QueryErrorState", () => ({
   QueryErrorState: () => null,
-}));
-
-vi.mock("@/components/ui/button", () => ({
-  Button: ({ children }: { children?: ReactNode }) => children ?? null,
-}));
-
-vi.mock("@/components/ui/sheet", () => {
-  const passthrough = ({ children }: { children?: ReactNode }) =>
-    children ?? null;
-  return {
-    Sheet: passthrough,
-    SheetContent: passthrough,
-    SheetDescription: passthrough,
-    SheetHeader: passthrough,
-    SheetTitle: passthrough,
-  };
-});
-
-vi.mock("@/components/ui/skeleton", () => ({
-  Skeleton: () => null,
 }));
 
 vi.mock("@/components/visual-editor/ReviewCanvasPins", () => ({

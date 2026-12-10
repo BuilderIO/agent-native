@@ -46,16 +46,13 @@ export function isCommentsPanelShown({
 }
 
 export function isRightInspectorVisible({
-  commentsPanelShown,
   responsiveInteractActive,
   minimalInspectorHasSelection,
   ...shell
 }: RightColumnShell & {
-  commentsPanelShown: boolean;
   responsiveInteractActive: boolean;
   minimalInspectorHasSelection: boolean;
 }): boolean {
-  if (commentsPanelShown) return true;
   return (
     rightColumnFits(shell) &&
     !responsiveInteractActive &&
@@ -81,11 +78,11 @@ export function rightInspectorCanvasInset({
 }
 
 export const DOCKED_RIGHT_INSPECTOR_CLASSNAME =
-  "absolute inset-y-0 right-0 z-[70] hidden h-full min-h-0 flex-col bg-[var(--design-editor-panel-bg)] md:flex";
+  "absolute inset-y-0 right-0 z-[70] hidden h-full min-h-0 flex-col bg-surface-nav md:flex";
 
 // Stops above the bottom toolbar while the pane is too narrow to sit beside it.
 export const FLOATING_RIGHT_INSPECTOR_CLASSNAME =
-  "absolute top-3 right-3 bottom-[76px] z-[70] flex min-h-0 max-w-[calc(100%-1.5rem)] flex-col overflow-hidden rounded-2xl border border-border bg-[var(--design-editor-panel-bg)] shadow-xl min-[1000px]:bottom-3";
+  "absolute top-3 right-3 bottom-[76px] z-[70] flex min-h-0 max-w-[calc(100%-1.5rem)] flex-col overflow-hidden rounded-2xl border border-line bg-surface-nav shadow-elevation-3 min-[1000px]:bottom-3";
 
 export function rightInspectorPanelClassName(minimalUi: boolean): string {
   return minimalUi

@@ -57,7 +57,8 @@ test("Comment in Interact pins a note to the element under the pointer, follows 
     .getAttribute("data-agent-native-node-id");
   expect(goNodeId).toBeTruthy();
   expect(created.anchor?.nodeId).toBe(goNodeId);
-  expect(created.anchor?.relativePoint?.xPct).toBeCloseTo(50, 0);
+  // oracle-change: a pin on an element sits on its top-right corner and the anchor no longer stores the clicked point inside the element.
+  expect(created.anchor?.relativePoint).toBeUndefined();
   await expect(page).toHaveURL(/mode=interact/);
   await expect(inner.locator("#out")).toHaveText("idle");
 
@@ -65,8 +66,8 @@ test("Comment in Interact pins a note to the element under the pointer, follows 
   const placed = await pinBox(page);
   expect(
     Math.hypot(
-      placed.x + placed.width / 2 - click.x,
-      placed.y + placed.height / 2 - click.y,
+      placed.x + placed.width / 2 - (button.x + button.width),
+      placed.y + placed.height / 2 - button.y,
     ),
   ).toBeLessThanOrEqual(8);
 
@@ -82,9 +83,11 @@ test("Comment in Interact pins a note to the element under the pointer, follows 
   await expect(page).toHaveURL(/mode=interact/);
 
   await page.locator("[data-review-pin]").first().click();
+  // oracle-change: a pin under the pointer also shows a hover peek with the same text, so the thread card is told apart by its dialog role.
   const card = page
     .locator("[data-review-popover]")
     .filter({ hasText: "Interact comment check" })
+    .filter({ has: page.getByRole("dialog") })
     .last();
   await expect(card).toBeVisible();
   const cardBox = await boxOf(card);

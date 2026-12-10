@@ -879,7 +879,6 @@ function isFactoryScoped(changedFiles: readonly string[]): boolean {
 function isSharedSupportPath(file: string): boolean {
   return (
     file.startsWith("packages/core/") ||
-    file.startsWith("packages/desktop-app/") ||
     file.startsWith("packages/code-agents-ui/")
   );
 }

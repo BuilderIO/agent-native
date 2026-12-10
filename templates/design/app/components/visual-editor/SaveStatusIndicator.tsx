@@ -1,12 +1,12 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconCloudExclamation, IconCloudOff } from "@tabler/icons-react";
-
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Tooltip,
-  TooltipContent,
+  TooltipPopup,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import { IconCloudExclamation, IconCloudOff } from "@tabler/icons-react";
 
 interface SaveStatusIndicatorProps {
   offline?: boolean;
@@ -26,23 +26,22 @@ export function SaveStatusIndicator({
   if (offline) {
     return (
       <Tooltip>
-        <TooltipTrigger asChild>
-          <div
-            data-save-status="offline"
-            className={cn(
-              "flex items-center gap-1 !text-[11px] text-amber-500",
-              className,
-            )}
-          >
-            <IconCloudOff className="w-3 h-3" />
-            <span className="hidden sm:inline">
-              {t("visualEditor.offline")}
-            </span>
-          </div>
+        <TooltipTrigger
+          render={
+            <Badge
+              data-save-status="offline"
+              color="warning"
+              variant="soft"
+              className={className}
+            />
+          }
+        >
+          <IconCloudOff />
+          <span className="hidden sm:inline">{t("visualEditor.offline")}</span>
         </TooltipTrigger>
-        <TooltipContent>
+        <TooltipPopup>
           {t("visualEditor.changesSaveWhenReconnected")}
-        </TooltipContent>
+        </TooltipPopup>
       </Tooltip>
     );
   }
@@ -50,24 +49,24 @@ export function SaveStatusIndicator({
   if (unsavedChangeCount > 0) {
     return (
       <Tooltip>
-        <TooltipTrigger asChild>
-          <button
-            type="button"
-            data-save-status="unsaved"
-            aria-label={t("visualEditor.saveRetrying")}
-            onClick={onRetry}
-            className={cn(
-              "flex items-center gap-1 rounded-md px-1 !text-[11px] text-amber-500 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              className,
-            )}
-          >
-            <IconCloudExclamation className="w-3 h-3" />
-            <span className="hidden sm:inline">
-              {t("visualEditor.unsaved")}
-            </span>
-          </button>
+        <TooltipTrigger
+          render={
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              color="warning"
+              data-save-status="unsaved"
+              aria-label={t("visualEditor.saveRetrying")}
+              onClick={onRetry}
+              className={className}
+            />
+          }
+        >
+          <IconCloudExclamation />
+          <span className="hidden sm:inline">{t("visualEditor.unsaved")}</span>
         </TooltipTrigger>
-        <TooltipContent>{t("visualEditor.saveRetrying")}</TooltipContent>
+        <TooltipPopup>{t("visualEditor.saveRetrying")}</TooltipPopup>
       </Tooltip>
     );
   }

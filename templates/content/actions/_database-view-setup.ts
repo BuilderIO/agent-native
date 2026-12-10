@@ -34,6 +34,8 @@ import {
   contentDatabaseFilterOperatorsForType,
 } from "../shared/database-query.js";
 import {
+  BLOCKING_FILTER_MESSAGE,
+  blockingPropertyIds,
   isSubItemsParentProperty,
   normalizePropertyVisibility,
   parsePropertyOptions,
@@ -388,7 +390,11 @@ function validateTablePatch(
       400,
     );
   }
+  const blockingIds = blockingPropertyIds(definitions);
   for (const filter of patch.filters ?? []) {
+    if (blockingIds.has(filter.key)) {
+      setupError("INVALID_VIEW_REFERENCE", BLOCKING_FILTER_MESSAGE, 400);
+    }
     const type = filter.key === "name" ? "text" : typeById.get(filter.key)!;
     const allowedOperators = contentDatabaseFilterOperatorsForType(type);
     if (!allowedOperators.includes(filter.operator)) {
@@ -931,6 +937,13 @@ export async function runReplaceContentDatabaseViews(input: {
         context.definitions,
       );
       if (dateError) setupError("INVALID_VIEW_REFERENCE", dateError, 400);
+      const blockingError = viewConfigBlockingFilterError(
+        desired,
+        context.definitions,
+      );
+      if (blockingError) {
+        setupError("INVALID_VIEW_REFERENCE", blockingError, 400);
+      }
       const views = desired.views.map((view) => {
         const saved = currentRawViews.find(
           (candidate) =>
@@ -1018,6 +1031,22 @@ export function viewConfigDateFilterError(
     if (error) return error;
   }
   return null;
+}
+
+export function viewConfigBlockingFilterError(
+  next: ContentDatabaseViewConfig,
+  definitions: ReadonlyArray<{
+    id: string;
+    type: string;
+    optionsJson?: string | null;
+  }>,
+) {
+  const blocking = blockingPropertyIds(definitions);
+  return [...next.filters, ...next.views.flatMap((view) => view.filters)].some(
+    (filter) => blocking.has(filter.key),
+  )
+    ? BLOCKING_FILTER_MESSAGE
+    : null;
 }
 
 export function filterIsCompatible(

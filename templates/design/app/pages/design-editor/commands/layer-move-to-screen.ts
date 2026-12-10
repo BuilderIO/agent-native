@@ -1,3 +1,4 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { stripBoardSurfaceOffsetFromCoord } from "@shared/board-file";
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
 import type {
@@ -12,7 +13,6 @@ import {
   moveNodeBetweenDocuments,
 } from "@shared/code-layer";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import type { LayersPanelMoveIntent } from "@/components/design/LayersPanel";
 import { boardPointToScreenLocalPoint } from "@/components/design/multi-screen/coordinate-transforms";
@@ -215,8 +215,10 @@ export function runLayerMoveToScreen(
 
   if (isStandaloneHttpUrl(destContent)) {
     if (intent.draggedIds.length !== 1) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       return;
     }
@@ -228,8 +230,10 @@ export function runLayerMoveToScreen(
       !boardFileId ||
       draggedOwner.fileId !== boardFileId
     ) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       return;
     }
@@ -263,8 +267,10 @@ export function runLayerMoveToScreen(
       },
     });
     if (liveLayout.status === "stale") {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       return;
     }
@@ -296,8 +302,10 @@ export function runLayerMoveToScreen(
           : undefined,
     });
     if (prepared.status !== "applied") {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       return;
     }
@@ -397,8 +405,10 @@ export function runLayerMoveToScreen(
       continue;
     }
     if (draggedOwner.runtimeOnly) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       continue;
     }
@@ -407,8 +417,10 @@ export function runLayerMoveToScreen(
     if (draggedOwner.fileId === targetFileId) {
       const draggedNodeId = preparedNodeIdByDraggedId.get(draggedId);
       if (!draggedNodeId) {
-        toast.error(t("designEditor.toasts.layerMoveFailed"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.layerMoveFailed"),
+          timeout: 4000,
         });
         continue;
       }
@@ -440,8 +452,10 @@ export function runLayerMoveToScreen(
           })
         : undefined;
       if (liveLayout?.status === "stale") {
-        toast.error(t("designEditor.toasts.layerMoveFailed"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.layerMoveFailed"),
+          timeout: 4000,
         });
         continue;
       }
@@ -482,14 +496,15 @@ export function runLayerMoveToScreen(
         { source },
       );
       if (patch.result.status !== "applied") {
-        toast.error(
-          codeLayerPatchMessage(
+        toast.add({
+          type: "error",
+          title: codeLayerPatchMessage(
             patch.result.message,
             t("designEditor.toasts.layerMoveFailed"),
             t,
           ),
-          { duration: 4000 },
-        );
+          timeout: 4000,
+        });
         continue;
       }
       nextDestContent = position
@@ -512,8 +527,10 @@ export function runLayerMoveToScreen(
     if (!srcFile) continue;
     const nodeAttrId = preparedNodeIdByDraggedId.get(draggedId);
     if (!nodeAttrId) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       continue;
     }
@@ -540,8 +557,10 @@ export function runLayerMoveToScreen(
       source: { kind: "design-file", fileId: targetFileId },
     });
     if (!sourceNode) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       continue;
     }
@@ -563,8 +582,10 @@ export function runLayerMoveToScreen(
       },
     });
     if (liveLayout.status === "stale") {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       continue;
     }
@@ -601,14 +622,15 @@ export function runLayerMoveToScreen(
       },
     );
     if (result.status !== "applied") {
-      toast.error(
-        codeLayerPatchMessage(
+      toast.add({
+        type: "error",
+        title: codeLayerPatchMessage(
           result.message,
           t("designEditor.toasts.layerMoveFailed"),
           t,
         ),
-        { duration: 4000 },
-      );
+        timeout: 4000,
+      });
       continue;
     }
     const movedNodeId = result.movedNodeId ?? nodeAttrId;
@@ -624,8 +646,10 @@ export function runLayerMoveToScreen(
           )
         : result.destHtml;
     if (!destHtml) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       continue;
     }
@@ -701,8 +725,10 @@ export function runLayerMoveToScreen(
       });
     }
   } catch {
-    toast.error(t("designEditor.toasts.layerMoveFailed"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.layerMoveFailed"),
+      timeout: 4000,
     });
     return;
   }
@@ -710,7 +736,7 @@ export function runLayerMoveToScreen(
   const publicationFileIds = new Set(sourceContentMap.keys());
   if (nextDestContent !== destContent) publicationFileIds.add(targetFileId);
   if ([...publicationFileIds].some(isShaderWriteInFlight)) {
-    toast.error(t("designEditor.toasts.saveConflict"));
+    toast.add({ type: "error", title: t("designEditor.toasts.saveConflict") });
     return;
   }
 

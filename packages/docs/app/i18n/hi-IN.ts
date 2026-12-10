@@ -74,6 +74,7 @@ const hiIN = {
   header: {
     docs: "दस्तावेज़",
     templates: "ऐप्स",
+    download: "डाउनलोड",
     skills: "स्किल्स",
     searchAria: "दस्तावेज़ खोजें",
     searchPlaceholder: "दस्तावेज़ खोजें...",
@@ -611,10 +612,38 @@ const hiIN = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: {
+        name: "मेल",
+        description: "ईमेल पढ़ें, व्यवस्थित करें और जवाब दें।",
+      },
+      calendar: {
+        name: "कैलेंडर",
+        description: "अपने हफ़्ते की योजना बनाएँ और मीटिंग तय करें।",
+      },
+      content: {
+        name: "दस्तावेज़",
+        description: "साझा दस्तावेज़ लिखें और व्यवस्थित करें।",
+      },
+      "team-chat": {
+        name: "टीम चैट",
+        description: "चैनलों और थ्रेड में टीम से बातचीत करें।",
+      },
+      design: {
+        name: "डिज़ाइन",
+        description: "किसी विचार को इंटरैक्टिव प्रोटोटाइप में बदलें।",
+      },
+      clips: {
+        name: "क्लिप्स",
+        description: "अपनी स्क्रीन रिकॉर्ड करें और तरीका साझा करें।",
+      },
+    },
     title: "ओपन-सोर्स, एजेंट-नेटिव ऐप्स आपके स्वामित्व में हैं",
     eyebrow: "एक working app से शुरू करें और agent को इसे evolve करने दें।",
     body: "आप हर चीज़ customize कर सकते हैं।",
     firstPartyTitle: "Agent-Native द्वारा बनाए गए",
+    downloadDesktopApp: "डेस्कटॉप ऐप डाउनलोड करें",
+    legacyApps: "पुराने ऐप",
     community: "Blank app चाहिए? Framework guide से scratch से शुरू करें।",
     createYourOwn: "Scratch से शुरू करें",
     communityTitle: "कम्युनिटी ऐप्स",
@@ -2224,28 +2253,12 @@ const hiIN = {
     runFromSource: "अपना खुद का बनाएं",
     runFromSourceBody:
       "command line से एक Agent-Native ऐप बनाएं और इसे macOS, Windows या Linux पर स्थानीय रूप से चलाएं।",
+    comingSoon: "जल्द आ रहा है",
     platforms: {
       mac: {
         primary: "Apple Silicon के लिए डाउनलोड करें",
-        alternative: "Intel Mac संस्करण",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Windows के लिए डाउनलोड करें",
-        alternative: "ARM64",
-        gridPrimary: "x64 इंस्टॉलर",
-        gridAlternative: "Arm64 इंस्टॉलर",
-        note: "Windows 10 या उसके बाद।",
-      },
-      linux: {
-        primary: "Linux archive डाउनलोड करें",
-        appImage: "AppImage डाउनलोड करें",
-        deb: ".deb डाउनलोड करें",
-        gridPrimary: "x86_64",
-        gridAppImage: "Universal",
-        gridDeb: "Debian / Ubuntu",
-        note: "Archive FUSE के बिना काम करता है। कुछ distributions पर AppImage को FUSE 2 चाहिए हो सकता है।",
       },
     },
   },
@@ -2637,6 +2650,7 @@ const hiIN = {
     databaseProviders: "डेटाबेस प्रदाता",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",

@@ -2,13 +2,16 @@ import {
   callAction,
   useReconciledState,
 } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { TweakDefinition } from "@shared/api";
+import { readTokenStore, tokenCssVars } from "@shared/design-token-store";
 import {
   readTweakSelectionsRevision,
   resolveTweaksToCssVars,
   tweakSelectionsHash,
   type TweakSelections,
 } from "@shared/resolve-tweaks";
+import { isRunningAppSourceType } from "@shared/source-mode";
 import type { QueryClient } from "@tanstack/react-query";
 import {
   useCallback,
@@ -21,7 +24,6 @@ import {
   type RefObject,
   type SetStateAction,
 } from "react";
-import { toast } from "sonner";
 
 import {
   createDesignSaveOutboxEntry,
@@ -36,8 +38,12 @@ import {
 import {
   areTweakSelectionsEqual,
   buildAuthoritativeTweakSelections,
+  parseDesignDataJson,
 } from "@/pages/design-editor/design-data-geometry-utils";
-import { getTweakHandoffChanges } from "@/pages/design-editor/tweak-handoff";
+import {
+  getTokenHandoffChanges,
+  getTweakHandoffChanges,
+} from "@/pages/design-editor/tweak-handoff";
 import {
   createQueuedTweakSave,
   type ConfirmedTweakSelections,
@@ -303,10 +309,13 @@ export function useTweaks({
   }, [design?.data]);
   useEffect(() => {
     if (sourceBaseline.status === "unreadable") {
-      toast.warning(t("designEditor.toasts.tweakBaselineUnreadable"), {
-        action: {
-          label: t("designEditor.toasts.resetTweakBaseline"),
+      const baselineToastId = toast.add({
+        color: "warning",
+        title: t("designEditor.toasts.tweakBaselineUnreadable"),
+        actionProps: {
+          children: t("designEditor.toasts.resetTweakBaseline"),
           onClick: () => {
+            toast.close(baselineToastId);
             if (id)
               void callAction("reset-tweak-source-baseline", { designId: id });
           },
@@ -352,14 +361,31 @@ export function useTweaks({
       equals: areTweakSelectionsEqual,
     },
   );
+  const handsOffToSource = useMemo(() => {
+    if (!design?.data) return false;
+    try {
+      const parsed = JSON.parse(design.data);
+      return isRunningAppSourceType(parsed?.sourceType ?? parsed?.sourceMode);
+      // coercion-ok: unreadable design data has no running app to hand token changes to.
+    } catch {
+      return false;
+    }
+  }, [design?.data]);
+  const tokenStore = useMemo(
+    () => readTokenStore(parseDesignDataJson(design?.data)),
+    [design?.data],
+  );
   const pendingTweakChanges = useMemo(() => {
     if (sourceBaseline.status === "unreadable") return [];
-    return getTweakHandoffChanges({
-      tweaks,
-      before: sourceBaseline.value,
-      after: tweakSelections,
-    });
-  }, [sourceBaseline, tweakSelections, tweaks]);
+    return [
+      ...getTweakHandoffChanges({
+        tweaks,
+        before: sourceBaseline.value,
+        after: tweakSelections,
+      }),
+      ...(handsOffToSource ? getTokenHandoffChanges(tokenStore) : []),
+    ];
+  }, [handsOffToSource, sourceBaseline, tokenStore, tweakSelections, tweaks]);
   const resetTweakSelectionsToSourceBaseline = useCallback(() => {
     if (
       sourceBaseline.status === "unreadable" ||
@@ -371,8 +397,11 @@ export function useTweaks({
   }, [persistedSelectionsRevision, setTweakSelections, sourceBaseline]);
 
   const cssVarValues = useMemo(
-    () => resolveTweaksToCssVars(tweaks, tweakSelections),
-    [tweaks, tweakSelections],
+    () => ({
+      ...resolveTweaksToCssVars(tweaks, tweakSelections),
+      ...tokenCssVars(tokenStore),
+    }),
+    [tokenStore, tweaks, tweakSelections],
   );
 
   const handleTweakChange = useCallback(

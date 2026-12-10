@@ -1,5 +1,5 @@
-import { chromium } from "@playwright/test";
-import { describe, expect, it } from "vitest";
+import { chromium, type Browser } from "@playwright/test";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { editorChromeBridgeScript } from "../../../../.generated/bridge/editor-chrome.generated";
 import { mixedElementFromSelection } from "../edit-panel/selection-helpers";
@@ -181,6 +181,16 @@ async function measurePositionContext(
 }
 
 describe("editor chrome selection overlays", () => {
+  let browser: Browser;
+
+  beforeAll(async () => {
+    browser = await chromium.launch({ headless: true });
+  }, 60_000);
+
+  afterAll(async () => {
+    await browser.close();
+  }, 60_000);
+
   it.each([
     {
       name: "image Layer",
@@ -206,9 +216,8 @@ describe("editor chrome selection overlays", () => {
   ])(
     "reports authored $name opacity while native rendering suppresses its source",
     async ({ suppression, tag, authoredOpacity, inlineOpacity }) => {
-      const browser = await chromium.launch({ headless: true });
+      const page = await browser.newPage();
       try {
-        const page = await browser.newPage();
         await page.setContent(`<!doctype html><html><head><style>
         [${suppression}] { opacity: 0 !important; }
       </style></head><body>
@@ -295,17 +304,16 @@ describe("editor chrome selection overlays", () => {
         });
         expect(restored?.computedStyles.opacity).toBe("0.4");
       } finally {
-        await browser.close();
+        await page.close();
       }
     },
   );
 
   it("omits position context when the board content offset is unreadable", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({
+      viewport: { width: 800, height: 600 },
+    });
     try {
-      const page = await browser.newPage({
-        viewport: { width: 800, height: 600 },
-      });
       await page.setContent(`<!doctype html><html><head></head><body style="margin:0">
         <div id="offset-root" data-agent-native-node-id="offset-root" style="position:absolute;left:0;top:0;width:100px;height:60px"></div>
       </body></html>`);
@@ -377,14 +385,60 @@ describe("editor chrome selection overlays", () => {
         "positionContainingBlockTransform",
       );
     } finally {
-      await browser.close();
+      await page.close();
+    }
+  });
+
+  it("measures the containing block's padding box when its borders differ per side", async () => {
+    const page = await browser.newPage({
+      viewport: { width: 800, height: 600 },
+    });
+    try {
+      await page.setContent(`<!doctype html><html><head></head><body style="margin:0">
+        <div id="frame" data-agent-native-node-id="frame" style="position:absolute;left:10px;top:10px;box-sizing:border-box;width:330px;height:210px;border-style:solid;border-width:4px 2px 6px 8px">
+          <div id="offset-root" data-agent-native-node-id="offset-root" style="position:absolute;left:0;top:0;width:100px;height:60px"></div>
+        </div>
+        <div id="plain" data-agent-native-node-id="plain" style="position:absolute;left:400px;top:10px;box-sizing:content-box;width:300px;height:200px;padding:10px 20px;border:5px solid">
+          <div id="inner" data-agent-native-node-id="inner" style="position:absolute;width:10px;height:10px"></div>
+        </div>
+      </body></html>`);
+      await page.evaluate(() => {
+        const testWindow = window as PositionMeasurementWindow;
+        testWindow.__positionMeasurements = [];
+        window.addEventListener("message", (event) => {
+          if (event.data?.type === "agent-native:selection-measured") {
+            testWindow.__positionMeasurements?.push({
+              correlationId: event.data.correlationId,
+              payload: event.data.payload,
+            });
+          }
+        });
+      });
+      await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
+      const borderBox = await measurePositionContext(page, "asymmetric");
+      expect(borderBox?.positionContainingBlockSize).toEqual({
+        width: 320,
+        height: 200,
+      });
+      await page.evaluate(() => {
+        document
+          .getElementById("offset-root")
+          ?.setAttribute("id", "offset-root-old");
+        document.getElementById("inner")?.setAttribute("id", "offset-root");
+      });
+      const contentBox = await measurePositionContext(page, "content-box");
+      expect(contentBox?.positionContainingBlockSize).toEqual({
+        width: 340,
+        height: 220,
+      });
+    } finally {
+      await page.close();
     }
   });
 
   it("publishes stylesheet-backed vector gradients on select and refresh", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage();
     try {
-      const page = await browser.newPage();
       await page.setContent(STYLESHEET_VECTOR_GRADIENT_FIXTURE);
       await page.evaluate(() => {
         const testWindow = window as GradientSelectionWindow;
@@ -503,16 +557,15 @@ describe("editor chrome selection overlays", () => {
         ])?.computedStyles["--an-vector-stroke-gradient"],
       ).toBe("Mixed");
     } finally {
-      await browser.close();
+      await page.close();
     }
   });
 
   it("publishes viewport-relative Position for a fixed node after document scroll", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({
+      viewport: { width: 800, height: 600 },
+    });
     try {
-      const page = await browser.newPage({
-        viewport: { width: 800, height: 600 },
-      });
       await page.setContent(`<!doctype html><html><body style="margin:0;width:3000px;height:1600px">
         <div id="fixed" data-agent-native-node-id="fixed" style="position:fixed;left:35px;top:24px;width:80px;height:40px">Fixed</div>
       </body></html>`);
@@ -569,16 +622,15 @@ describe("editor chrome selection overlays", () => {
         positionContainingBlockOrigin: { x: 50, y: 70 },
       });
     } finally {
-      await browser.close();
+      await page.close();
     }
   });
 
   it("keeps fixed descendants on the document reference when getBoxQuads is available", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({
+      viewport: { width: 800, height: 600 },
+    });
     try {
-      const page = await browser.newPage({
-        viewport: { width: 800, height: 600 },
-      });
       await page.setContent(`<!doctype html><html><body style="margin:0;width:3000px;height:1600px">
         <div id="containing-block" style="transform:translate(10px,20px);width:300px;height:200px">
           <div id="fixed" data-agent-native-node-id="fixed" style="position:fixed;left:35px;top:24px;width:80px;height:40px">Fixed</div>
@@ -639,14 +691,13 @@ describe("editor chrome selection overlays", () => {
         positionContainingBlockOrigin: { x: 160, y: 190 },
       });
     } finally {
-      await browser.close();
+      await page.close();
     }
   });
 
   it("does not double-outline a selected frame, but keeps the parent cue for child layers", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage();
     try {
-      const page = await browser.newPage();
       await page.setContent(FIXTURE);
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
 
@@ -682,14 +733,13 @@ describe("editor chrome selection overlays", () => {
           .evaluate((element) => (element as HTMLElement).style.display),
       ).toBe("block");
     } finally {
-      await browser.close();
+      await page.close();
     }
   });
 
   it("marks trusted canvas pointer selections separately from host selections", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage();
     try {
-      const page = await browser.newPage();
       await page.setContent(FIXTURE);
       await page.evaluate(() => {
         const target = window as Window & {
@@ -746,16 +796,15 @@ describe("editor chrome selection overlays", () => {
       expect(hostSelection).not.toHaveProperty("trustedPointer");
       expect(hostSelection).not.toHaveProperty("focusSafe");
     } finally {
-      await browser.close();
+      await page.close();
     }
   });
 
   it("keeps an overview-scale resize alive after the pointer leaves the iframe", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({
+      viewport: { width: 800, height: 600 },
+    });
     try {
-      const page = await browser.newPage({
-        viewport: { width: 800, height: 600 },
-      });
       await page.setContent(
         '<div id="viewport" style="width:200px;height:140px;overflow:hidden">' +
           '<iframe id="preview" style="width:1280px;height:900px;border:0;transform:scale(0.15625);transform-origin:0 0"></iframe>' +
@@ -804,16 +853,15 @@ describe("editor chrome selection overlays", () => {
       expect(Number.parseFloat(resized.width)).toBeGreaterThan(200);
       expect(Number.parseFloat(resized.height)).toBeGreaterThan(120);
     } finally {
-      await browser.close();
+      await page.close();
     }
   });
 
   it("refreshes Alt measurements after sibling insertion and class changes", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({
+      viewport: { width: 1000, height: 800 },
+    });
     try {
-      const page = await browser.newPage({
-        viewport: { width: 1000, height: 800 },
-      });
       await page.setContent(`<!doctype html><html><head><style>
         #hover-parent > .layout-sibling { height:20px; }
         #hover-parent > .layout-sibling.expanded { height:40px; }
@@ -897,16 +945,15 @@ describe("editor chrome selection overlays", () => {
       expect(await readLabels()).toEqual(["119", "120"]);
       await page.keyboard.up("Alt");
     } finally {
-      await browser.close();
+      await page.close();
     }
   });
 
   it("refreshes Alt measurements after a distant ancestor class change", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({
+      viewport: { width: 1000, height: 800 },
+    });
     try {
-      const page = await browser.newPage({
-        viewport: { width: 1000, height: 800 },
-      });
       await page.setContent(`<!doctype html><html><head><style>
         #selected-parent { position:relative; width:1000px; height:800px; }
         #selected { position:absolute; left:200px; top:200px; width:200px; height:120px; background:#d4d4d8; }
@@ -974,16 +1021,15 @@ describe("editor chrome selection overlays", () => {
       expect(await readLabels()).toEqual(["129", "80"]);
       await page.keyboard.up("Alt");
     } finally {
-      await browser.close();
+      await page.close();
     }
   });
 
   it("tracks measured positions when a nested outer sibling moves their common root", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({
+      viewport: { width: 1000, height: 800 },
+    });
     try {
-      const page = await browser.newPage({
-        viewport: { width: 1000, height: 800 },
-      });
       await page.setContent(`<!doctype html><html><head><style>
         #outer-content { height:20px; }
         #outer-content.expanded { height:40px; }
@@ -1031,16 +1077,15 @@ describe("editor chrome selection overlays", () => {
       );
       await page.keyboard.up("Alt");
     } finally {
-      await browser.close();
+      await page.close();
     }
   });
 
   it("does not redraw selection or measurement overlays for unrelated descendants", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({
+      viewport: { width: 1000, height: 800 },
+    });
     try {
-      const page = await browser.newPage({
-        viewport: { width: 1000, height: 800 },
-      });
       await startAltMeasurement(page);
       await page.evaluate(() => {
         const counts = { selection: 0, measurements: 0 };
@@ -1104,16 +1149,15 @@ describe("editor chrome selection overlays", () => {
       );
       await page.keyboard.up("Alt");
     } finally {
-      await browser.close();
+      await page.close();
     }
   });
 
   it("does not rescan selected SVG paint references on pointer movement", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({
+      viewport: { width: 1000, height: 800 },
+    });
     try {
-      const page = await browser.newPage({
-        viewport: { width: 1000, height: 800 },
-      });
       await page.setContent(SELECTED_SVG_MEASUREMENT_FIXTURE);
       await page.evaluate(() => {
         const originalQuerySelectorAll = Element.prototype.querySelectorAll;
@@ -1224,16 +1268,15 @@ describe("editor chrome selection overlays", () => {
       );
       await page.keyboard.up("Alt");
     } finally {
-      await browser.close();
+      await page.close();
     }
   }, 10_000);
 
   it("ignores SVG metadata mutations while keeping geometry, paint, and style updates", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({
+      viewport: { width: 1000, height: 800 },
+    });
     try {
-      const page = await browser.newPage({
-        viewport: { width: 1000, height: 800 },
-      });
       await page.setContent(SELECTED_SVG_MEASUREMENT_FIXTURE);
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
       await select(page, "#selected");
@@ -1370,16 +1413,15 @@ describe("editor chrome selection overlays", () => {
       );
       await page.keyboard.up("Alt");
     } finally {
-      await browser.close();
+      await page.close();
     }
   }, 10_000);
 
   it("stops measuring element geometry when Alt measurement is released", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({
+      viewport: { width: 1000, height: 800 },
+    });
     try {
-      const page = await browser.newPage({
-        viewport: { width: 1000, height: 800 },
-      });
       await startAltMeasurement(page);
       const before = await measurementBoundsReads(page);
       await page.waitForTimeout(80);
@@ -1398,16 +1440,15 @@ describe("editor chrome selection overlays", () => {
       await page.waitForTimeout(100);
       expect(await measurementBoundsReads(page)).toEqual(released);
     } finally {
-      await browser.close();
+      await page.close();
     }
   });
 
   it("refreshes Alt measurements after a selected ancestor moves", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({
+      viewport: { width: 1000, height: 800 },
+    });
     try {
-      const page = await browser.newPage({
-        viewport: { width: 1000, height: 800 },
-      });
       await page.setContent(`<!doctype html><html><head><style>
         #selected-grandparent { position:absolute; left:0; top:0; }
         #selected-grandparent.shifted { left:10px; }
@@ -1459,16 +1500,15 @@ describe("editor chrome selection overlays", () => {
       );
       await page.keyboard.up("Alt");
     } finally {
-      await browser.close();
+      await page.close();
     }
   });
 
   it("refreshes Alt measurements after a nested sibling changes in a distant layout root", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({
+      viewport: { width: 1000, height: 800 },
+    });
     try {
-      const page = await browser.newPage({
-        viewport: { width: 1000, height: 800 },
-      });
       await page.setContent(`<!doctype html><html><head><style>
         #layout-root { position:relative; box-sizing:border-box; width:1000px; height:800px; padding-top:20px; display:flex; flex-direction:column; align-items:flex-start; }
         #selected { position:absolute; left:200px; top:200px; width:200px; height:120px; background:#d4d4d8; }
@@ -1522,16 +1562,15 @@ describe("editor chrome selection overlays", () => {
       );
       await page.keyboard.up("Alt");
     } finally {
-      await browser.close();
+      await page.close();
     }
   });
 
   it("refreshes Alt measurements when a nested sibling changes in a shared parent", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({
+      viewport: { width: 1000, height: 800 },
+    });
     try {
-      const page = await browser.newPage({
-        viewport: { width: 1000, height: 800 },
-      });
       await page.setContent(`<!doctype html><html><head><style>
         #shared-parent { position:relative; box-sizing:border-box; width:1000px; height:800px; padding-top:20px; display:flex; flex-direction:column; align-items:flex-start; }
         #selected { position:absolute; left:200px; top:200px; width:200px; height:120px; background:#d4d4d8; }
@@ -1596,16 +1635,15 @@ describe("editor chrome selection overlays", () => {
       expect(await readLabels()).toEqual(["100", "119"]);
       await page.keyboard.up("Alt");
     } finally {
-      await browser.close();
+      await page.close();
     }
   });
 
   it("refreshes Alt measurements when the hovered target is nested in the selected element", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({
+      viewport: { width: 1000, height: 800 },
+    });
     try {
-      const page = await browser.newPage({
-        viewport: { width: 1000, height: 800 },
-      });
       await page.setContent(`<!doctype html><html><head><style>
         #selected { position:absolute; left:200px; top:200px; width:200px; height:120px; background:#d4d4d8; }
         #layout-sibling { display:flow-root; }
@@ -1668,16 +1706,15 @@ describe("editor chrome selection overlays", () => {
       expect(await readLabels()).toEqual(["100", "119"]);
       await page.keyboard.up("Alt");
     } finally {
-      await browser.close();
+      await page.close();
     }
   });
 
   it("does not restore measurements after a hide followed by an overlay refresh", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({
+      viewport: { width: 1000, height: 800 },
+    });
     try {
-      const page = await browser.newPage({
-        viewport: { width: 1000, height: 800 },
-      });
       await page.setContent(`<!doctype html><html><body style="margin:0">
         <div id="selected" data-agent-native-node-id="selected" style="position:absolute;left:200px;top:200px;width:200px;height:120px;background:#d4d4d8"></div>
         <div id="hovered" data-agent-native-node-id="hovered" style="position:absolute;left:519px;top:400px;width:200px;height:120px;background:#ccc"></div>
@@ -1714,16 +1751,15 @@ describe("editor chrome selection overlays", () => {
       expect(display).toBe("none");
       await page.keyboard.up("Alt");
     } finally {
-      await browser.close();
+      await page.close();
     }
   });
 
   it("preserves SVG descendant observation when the layout root is selected", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({
+      viewport: { width: 1000, height: 800 },
+    });
     try {
-      const page = await browser.newPage({
-        viewport: { width: 1000, height: 800 },
-      });
       await page.setContent(`<!doctype html><html><head><style>
         #selected { position:absolute; left:200px; top:200px; box-sizing:border-box; width:200px; height:120px; display:flex; flex-direction:column; align-items:flex-start; overflow:visible; background:#d4d4d8; }
         #layout-svg { display:block; flex:none; }
@@ -1789,7 +1825,7 @@ describe("editor chrome selection overlays", () => {
       expect(await readLabels()).toEqual(["100", "119"]);
       await page.keyboard.up("Alt");
     } finally {
-      await browser.close();
+      await page.close();
     }
   }, 10_000);
 });

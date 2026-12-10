@@ -85,14 +85,14 @@ export function DataTableWidget({
   };
 
   return (
-    <div className="my-1.5 overflow-hidden rounded-lg border border-border bg-background text-foreground shadow-sm">
-      <div className="flex items-center gap-2 border-b border-border px-3 py-2">
-        <IconTable className="h-4 w-4 shrink-0 text-muted-foreground" />
+    <div className="my-1.5 overflow-hidden rounded-lg border border-line bg-surface-canvas text-fg shadow-sm">
+      <div className="flex items-center gap-2 border-b border-line px-3 py-2">
+        <IconTable className="h-4 w-4 shrink-0 text-fg-muted" />
         <div className="min-w-0 flex-1">
           <div className="truncate text-sm font-medium">
             {table.title ?? t("agentChat.widget.dataTable")}
           </div>
-          <div className="text-[11px] text-muted-foreground">
+          <div className="text-[11px] text-fg-muted">
             {typeof table.totalRows === "number"
               ? t("agentChat.widget.rows", {
                   count: table.totalRows,
@@ -114,7 +114,7 @@ export function DataTableWidget({
           type="button"
           onClick={exportCsv}
           disabled={!canExportCsv}
-          className="inline-flex shrink-0 items-center gap-1 rounded-md bg-primary px-2 py-1 text-[11px] font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:pointer-events-none disabled:opacity-50"
+          className="inline-flex shrink-0 items-center gap-1 rounded-md bg-fill-brand px-2 py-1 text-[11px] font-medium text-fg-on-brand transition-colors hover:bg-fill-brand/90 disabled:pointer-events-none disabled:opacity-50"
         >
           <IconDownload className="h-3 w-3" />
           {t("agentChat.widget.downloadCsv")}
@@ -122,13 +122,13 @@ export function DataTableWidget({
       </div>
       <div className="max-h-[360px] overflow-auto">
         <table className="w-full min-w-[420px] border-collapse text-xs">
-          <thead className="sticky top-0 z-10 bg-muted/70 backdrop-blur">
+          <thead className="sticky top-0 z-10 bg-fill-neutral/70 backdrop-blur">
             <tr>
               {table.columns.map((column) => (
                 <th
                   key={column.key}
                   className={cn(
-                    "border-b border-border px-3 py-2 font-medium text-muted-foreground",
+                    "border-b border-line px-3 py-2 font-medium text-fg-muted",
                     column.align === "right" ? "text-right" : "text-left",
                   )}
                 >
@@ -142,7 +142,7 @@ export function DataTableWidget({
               <tr>
                 <td
                   colSpan={Math.max(1, table.columns.length)}
-                  className="px-3 py-8 text-center text-muted-foreground"
+                  className="px-3 py-8 text-center text-fg-muted"
                 >
                   {t("agentChat.widget.noRows")}
                 </td>
@@ -151,13 +151,13 @@ export function DataTableWidget({
               rows.map((row, rowIndex) => (
                 <tr
                   key={String(row.id ?? rowIndex)}
-                  className="border-b border-border/70 last:border-0"
+                  className="border-b border-line/70 last:border-0"
                 >
                   {table.columns.map((column) => (
                     <td
                       key={`${rowIndex}-${column.key}`}
                       className={cn(
-                        "max-w-[260px] px-3 py-2 align-top text-foreground",
+                        "max-w-[260px] px-3 py-2 align-top text-fg",
                         column.align === "right" ? "text-right" : "text-left",
                       )}
                     >

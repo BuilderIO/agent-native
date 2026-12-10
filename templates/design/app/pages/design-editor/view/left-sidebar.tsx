@@ -1,9 +1,16 @@
 import { AgentChatSurface } from "@agent-native/toolkit/app/chat";
-import { FeedbackButton } from "@agent-native/toolkit/app/feedback";
-import { OrgSwitcher } from "@agent-native/toolkit/app/org";
 import { openCommandMenu } from "@agent-native/toolkit/app/shared";
-import { MagnifyingGlassIcon } from "@radix-ui/react-icons";
-import { IconClipboard } from "@tabler/icons-react";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  SegmentedTabsList,
+  SegmentedTabsTab,
+  Tabs,
+} from "@agent-native/toolkit/ui/base-ui/tabs";
+import {
+  Tooltip,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import { ClipboardIcon, MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import { memo, type ReactElement } from "react";
 
 import {
@@ -19,9 +26,7 @@ import { LayersPanel } from "@/components/design/LayersPanel";
 import { TokensPanel } from "@/components/design/TokensPanel";
 import { DesignComposerContextProvider } from "@/components/editor/DesignComposerContextProvider";
 import { FigmaLinkComposerBubble } from "@/components/editor/FigmaLinkComposerBubble";
-import { Button } from "@/components/ui/button";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Tooltip, TooltipTrigger } from "@/components/ui/tooltip";
+import { DesignFeedbackButton } from "@/components/layout/DesignFeedbackButton";
 import { DESIGN_CHAT_STORAGE_KEY } from "@/lib/agent-chat";
 import { cn } from "@/lib/utils";
 
@@ -93,6 +98,7 @@ export function renderLeftSidebar({
   minimalUiToggle,
   leftContentWidth,
   leftSidebarVisible,
+  agentComposerHeader,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -116,6 +122,7 @@ export function renderLeftSidebar({
   minimalUiToggle: ReactElement | null;
   leftContentWidth: number;
   leftSidebarVisible: boolean;
+  agentComposerHeader: ReactElement | null;
 }) {
   const {
     hostEmbeddedEditor,
@@ -168,24 +175,26 @@ export function renderLeftSidebar({
     designDataReady,
     sourceMetadata,
   } = editorGenerationAndAccess;
+  const {
+    layersPanelPages,
+    currentPageId,
+    selectPage,
+    handleAddPage,
+    handleRenamePage,
+    handleReorderPages,
+    handleDeletePage,
+  } = editorGenerationAndAccess;
   const { handleTokensApplied } = editorFilesAndSaving;
   const { handleLayerLeave } = editorCanvasAndScreens;
   const { initialGenerationChromeLimited, resolveAssetScreenPoint } =
     editorLiveEditsAndPresence;
-  const {
-    hoveredCodeLayerNode,
-    handleOpenLibraryComponent,
-    libraryComponents,
-    libraryComponentsLoading,
-    setLibraryComponentsOpen,
-  } = editorContentAndComponents;
+  const { hoveredCodeLayerNode } = editorContentAndComponents;
   const { designExtensionContext } = editorSelectionAndStyles;
-  const { handleSidebarScreenSelect } = editorModes;
   const { layersPanelRef } = editorExportAndHandoff;
   const {
     designIsEmpty,
+    returningChatGreetingKey,
     chatMessageCount,
-    layerPanelFiles,
     overviewLayerPanelFiles,
     singleBlankScreenLayerPanelFiles,
     activeLayerPanelNodes,
@@ -197,10 +206,14 @@ export function renderLeftSidebar({
     designAgentSuggestionConfig,
     setChatMessageCount,
   } = editorLayerModels;
-  const { handleAddScreenAffordance, layerPanelCallbacks } = editorLayerActions;
+  const { layerPanelCallbacks } = editorLayerActions;
   const { applyingTemplateId, handleFirstRunTemplate } = editorSourceAndSync;
 
   const showFirstRunStart = designIsEmpty && chatMessageCount === 0;
+  const chatGreetingKey =
+    designDataReady && designIsEmpty
+      ? "chat.emptyState"
+      : returningChatGreetingKey;
 
   const disabledPanels = initialGenerationChromeLimited
     ? INITIAL_GENERATION_DISABLED_LEFT_PANELS
@@ -218,37 +231,42 @@ export function renderLeftSidebar({
       {leftSidebarVisible ? (
         <div
           data-design-chrome-region="left-shell"
-          className="absolute inset-y-0 left-0 z-[70] flex min-h-0 bg-[var(--design-editor-panel-bg)]"
+          className="absolute inset-y-0 left-0 z-[70] flex min-h-0 bg-surface-nav"
         >
           <div
             ref={leftSidebarContentRef}
             data-design-left-column
-            className="relative flex min-h-0 max-w-[100dvw] shrink-0 flex-col overflow-hidden bg-[var(--design-editor-panel-bg)] md:max-w-none"
+            className="relative flex min-h-0 max-w-[100dvw] shrink-0 flex-col overflow-hidden bg-surface-nav md:max-w-none"
             style={{ width: leftContentWidth }}
           >
             <div
               data-design-chrome-region="left-header"
-              className="flex h-[var(--design-column-head-height)] shrink-0 items-center gap-[var(--design-baseline-half)] ps-[var(--design-baseline-unit)] pe-[var(--design-baseline-unit)]"
+              className="flex h-[var(--design-column-head-height)] shrink-0 items-center gap-[var(--design-baseline-half)] ps-[var(--space-4)] pe-[var(--design-baseline-unit)]"
             >
               {hostEmbeddedEditor ? null : projectMenu}
               <div className="flex min-w-0 flex-1 items-center gap-[var(--design-baseline-half)]">
-                <div className="min-w-0 shrink">{projectTitleControl}</div>
+                <div className="-ms-1 min-w-0 shrink">
+                  {projectTitleControl}
+                </div>
                 {saveStatus}
               </div>
               {isSignedIn && !hostEmbeddedEditor ? (
                 <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon-sm"
-                      className="shrink-0"
-                      aria-label={t("designEditor.columnHead.search")}
-                      data-design-column-head-search
-                      onClick={openCommandMenu}
-                    >
-                      <MagnifyingGlassIcon className="size-4" />
-                    </Button>
+                  <TooltipTrigger
+                    render={
+                      <IconButton
+                        type="button"
+                        variant="ghost"
+                        color="gray"
+                        className="shrink-0"
+                        aria-label={t("designEditor.columnHead.search")}
+                        aria-haspopup="dialog"
+                        data-design-column-head-search
+                        onClick={openCommandMenu}
+                      />
+                    }
+                  >
+                    <MagnifyingGlassIcon />
                   </TooltipTrigger>
                   <ShortcutTooltipContent
                     label={t("designEditor.columnHead.search")}
@@ -272,25 +290,23 @@ export function renderLeftSidebar({
                   }}
                   className="w-full"
                 >
-                  <TabsList
-                    size="sm"
+                  <SegmentedTabsList
                     aria-label={t("designEditor.leftTabs.label")}
-                    className="grid w-full auto-cols-fr grid-flow-col"
+                    className="w-full"
                   >
                     {LEFT_PANEL_TABS.map((panel) => (
-                      <TabsTrigger
+                      <SegmentedTabsTab
                         key={panel}
                         value={panel}
                         id={leftTabId(panel)}
                         aria-controls={leftPanelId(panel)}
                         disabled={disabledPanels?.has(panel) ?? false}
                         data-design-left-tab={panel}
-                        className="design-focus-ring design-font-medium h-full min-w-0 rounded-[5px] px-2 py-0 text-xs leading-4 focus-visible:ring-0 focus-visible:ring-offset-0"
                       >
                         {leftPanelTabLabels[panel]}
-                      </TabsTrigger>
+                      </SegmentedTabsTab>
                     ))}
-                  </TabsList>
+                  </SegmentedTabsList>
                 </Tabs>
               </div>
             ) : null}
@@ -304,9 +320,9 @@ export function renderLeftSidebar({
               <div className="min-h-0 flex-1">
                 <LayersPanel
                   ref={layersPanelRef}
-                  screens={layerPanelFiles}
+                  pages={layersPanelPages}
+                  activePageId={currentPageId}
                   activeScreenId={activeFileId ?? undefined}
-                  screenOverviewActive={viewMode === "overview"}
                   files={
                     viewMode === "overview"
                       ? overviewLayerPanelFiles
@@ -320,18 +336,22 @@ export function renderLeftSidebar({
                   selectedIds={layerPanelSelectedIds}
                   expandedIds={layerPanelExpandedIds}
                   searchQuery={layersSearchQuery}
-                  onScreenSelect={handleSidebarScreenSelect}
-                  components={libraryComponents}
-                  componentsLoading={libraryComponentsLoading}
-                  onComponentsExpandedChange={setLibraryComponentsOpen}
-                  onComponentSelect={(component) =>
-                    void handleOpenLibraryComponent({
-                      fileId: component.sampleFileId,
-                      nodeId: component.sampleNodeId,
-                    })
+                  onPageSelect={selectPage}
+                  onAddPage={
+                    canEditDesign ? () => void handleAddPage() : undefined
                   }
-                  onAddScreen={
-                    canEditDesign ? handleAddScreenAffordance : undefined
+                  onRenamePage={
+                    canEditDesign
+                      ? (pageId, name) => void handleRenamePage(pageId, name)
+                      : undefined
+                  }
+                  onReorderPages={
+                    canEditDesign ? handleReorderPages : undefined
+                  }
+                  onDeletePage={
+                    canEditDesign
+                      ? (pageId) => void handleDeletePage(pageId)
+                      : undefined
                   }
                   onSearchQueryChange={setLayersSearchQuery}
                   onExpandedIdsChange={setExpandedLayerIds}
@@ -363,8 +383,9 @@ export function renderLeftSidebar({
                   className="min-h-0 min-w-0 flex-1 border-0 bg-transparent shadow-none"
                   chatOnly={true}
                   onCollapse={collapseLeftPanel}
+                  showCollapseButton={false}
                   storageKey={DESIGN_CHAT_STORAGE_KEY}
-                  emptyStateText={t("chat.emptyState")}
+                  emptyStateText={t(chatGreetingKey)}
                   suggestions={designAgentSuggestions}
                   dynamicSuggestions={designAgentSuggestionConfig}
                   scope={designChatScope}
@@ -394,6 +415,7 @@ export function renderLeftSidebar({
                       />
                     ) : null
                   }
+                  composerHeaderSlot={agentComposerHeader}
                   composerSlot={
                     detectedFigmaComposerLink ? (
                       <FigmaLinkComposerBubble
@@ -409,13 +431,13 @@ export function renderLeftSidebar({
                   data-design-public-agent-empty-state
                   className="flex min-h-0 flex-1 flex-col items-center justify-center px-5 text-center"
                 >
-                  <div className="mb-3 flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <IconClipboard className="size-5" />
+                  <div className="mb-3 flex size-10 items-center justify-center rounded-control bg-fill-brand-subtle text-fg-brand">
+                    <ClipboardIcon className="size-5" />
                   </div>
-                  <p className="text-sm font-medium text-foreground">
+                  <p className="type-label text-fg">
                     {t("designEditor.pendingVisualStyles.copyPrompt")}
                   </p>
-                  <p className="mt-1 max-w-56 text-xs leading-5 text-muted-foreground">
+                  <p className="type-body-small mt-1 max-w-56 text-fg-muted">
                     {t("designEditor.pendingVisualStyles.agentMessage")}
                   </p>
                 </div>
@@ -459,7 +481,7 @@ export function renderLeftSidebar({
               )}
             >
               {id && canEditDesign && !shellMode ? (
-                <div className="design-inspector-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain">
+                <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
                   {activeLeftPanel === "library" ? (
                     <TokensPanel
                       designId={id}
@@ -506,20 +528,22 @@ export function renderLeftSidebar({
                 data-design-left-footer
                 className="flex h-[var(--design-section-height)] shrink-0 items-center gap-[var(--design-baseline-half)] px-[var(--design-baseline-unit)]"
               >
-                {isSignedIn ? (
-                  <OrgSwitcher compact hideBuilderCreditNotice />
-                ) : null}
-                <div className="flex-1" />
                 <WhatsNewPopover
                   label={whatsNewLabel}
                   viewAllLabel={whatsNewViewAllLabel}
                 />
-                <FeedbackButton variant="icon" side="top" align="end" />
+                <span
+                  aria-hidden="true"
+                  className="type-body-small text-fg-muted"
+                >
+                  ·
+                </span>
+                <DesignFeedbackButton variant="text" side="top" align="start" />
               </div>
             )}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 end-0 z-[1] w-px bg-[var(--design-editor-panel-divider-color)]"
+              className="pointer-events-none absolute inset-y-0 end-0 z-[1] w-px bg-line-subtle"
             />
           </div>
           <SidebarResizeHandle
