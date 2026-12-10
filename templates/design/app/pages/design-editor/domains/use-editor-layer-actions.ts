@@ -1,5 +1,8 @@
 import { agentNativePath } from "@agent-native/core/client/api-path";
-import { selectAgentSelectable } from "@agent-native/toolkit/app/agent-select";
+import {
+  deselectAgentSelectable,
+  selectAgentSelectable,
+} from "@agent-native/toolkit/app/agent-select";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { type CodeLayerNode, type CodeLayerTreeNode } from "@shared/code-layer";
 import type { InteractionState } from "@shared/interaction-states";
@@ -94,7 +97,7 @@ import type { EditorModes } from "./use-editor-modes";
 import type { EditorSelectionAndStyles } from "./use-editor-selection-and-styles";
 import type { EditorToolsAndVectors } from "./use-editor-tools-and-vectors";
 import { useInteractBatch } from "./use-interact-batch";
-import { useInteractCapture } from "./use-interact-capture";
+import { useInteractCapture, type InteractPick } from "./use-interact-capture";
 import { usePickedSourceAnchor } from "./use-picked-source-anchor";
 
 function readRenderedLayerInfo(
@@ -1739,7 +1742,23 @@ export function useEditorLayerActions({
   const interactPickSource = interactPickAnchor
     ? `${interactPickAnchor.file.split("/").pop() ?? interactPickAnchor.file}:${interactPickAnchor.line}`
     : null;
+  const liveChipRef = useRef<{
+    steps: InteractPick["steps"];
+    layerId: string;
+    chip: ReturnType<typeof liveElementSelectable>;
+  } | null>(null);
   useEffect(() => {
+    const previous = liveChipRef.current;
+    const samePick =
+      previous !== null &&
+      interactPick !== null &&
+      previous.steps === interactPick.steps &&
+      previous.layerId === interactPick.activeLayerId;
+    if (samePick) return;
+    if (previous) {
+      deselectAgentSelectable(previous.chip.kind, previous.chip.id);
+      liveChipRef.current = null;
+    }
     if (
       !editorModes.interactLocationEnabled ||
       !interactPick ||
@@ -1751,16 +1770,20 @@ export function useEditorLayerActions({
       interactPick.steps.find(
         (step) => step.layerId === interactPick.activeLayerId,
       )?.label ?? interactPick.selector;
-    selectAgentSelectable(
-      liveElementSelectable({
-        screenId: interactPick.fileId,
-        route: interactPick.route,
-        tag: interactPick.tag,
-        label,
-        layerId: interactPick.activeLayerId,
-        sourceAnchor: interactPickAnchor,
-      }),
-    );
+    const chip = liveElementSelectable({
+      screenId: interactPick.fileId,
+      route: interactPick.route,
+      tag: interactPick.tag,
+      label,
+      layerId: interactPick.activeLayerId,
+      sourceAnchor: interactPickAnchor,
+    });
+    selectAgentSelectable(chip);
+    liveChipRef.current = {
+      steps: interactPick.steps,
+      layerId: interactPick.activeLayerId,
+      chip,
+    };
   }, [interactPick, interactPickAnchor]);
 
   return {

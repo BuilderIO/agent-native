@@ -219,6 +219,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       x: event.clientX,
       y: event.clientY,
       chain: chainPayload(chainFrom(target)),
+      route: frameLocation().route,
     });
   }
 
@@ -251,7 +252,12 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   function pickElement(target: Element, via: "alt" | "select"): void {
     chain = chainFrom(target);
     setMark(0);
-    post({ type: PICK, via: via, chain: chainPayload(chain) });
+    post({
+      type: PICK,
+      via: via,
+      chain: chainPayload(chain),
+      route: frameLocation().route,
+    });
   }
 
   function onKeyDown(event: KeyboardEvent): void {
