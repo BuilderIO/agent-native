@@ -1,4 +1,5 @@
 import { defineAction, embedApp } from "@agent-native/core";
+import { fail } from "@agent-native/core/action";
 import {
   applyText,
   hasCollabState,
@@ -562,10 +563,11 @@ export default defineAction({
       .limit(1);
 
     if (!connection) {
-      throw new Error(
+      fail(
         connectionId
           ? `No localhost connection found for ${connectionId}.`
           : "No localhost connection found. Run connect-localhost first.",
+        { errorCode: "localhost_connection_required" },
       );
     }
 
