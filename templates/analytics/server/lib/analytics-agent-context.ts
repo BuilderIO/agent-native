@@ -22,6 +22,7 @@ const FALLBACK_CANDIDATE_LIMIT = 2;
 const MAX_REFERENCE_CONTENT_CHARS = 4_000;
 const MAX_EMBEDDING_CACHE_ENTRIES = 256;
 const MAX_EMBEDDING_SUMMARY_CHARS = 400;
+const DOCUMENT_EMBEDDING_TIMEOUT_MS = 15_000;
 
 export interface AnalyticsPromptCandidate {
   id: string;
@@ -158,6 +159,7 @@ export function summarizeAnalyticsRun(input: {
 }
 
 const documentEmbeddingCache = new Map<string, number[]>();
+const pendingDocumentEmbeddings = new Map<string, Promise<number[]>>();
 
 function jsonText(value: unknown): string {
   if (typeof value === "string") return value.trim();
@@ -351,64 +353,90 @@ async function resolveEmbeddingFamily(
   );
 }
 
+function startDocumentEmbeddings(
+  family: EmbeddingFamily,
+  entries: [key: string, text: string][],
+): void {
+  const batch = Promise.resolve()
+    .then(() =>
+      family.embed(
+        entries.map(([, text]) => ({ text })),
+        "document",
+        { signal: AbortSignal.timeout(DOCUMENT_EMBEDDING_TIMEOUT_MS) },
+      ),
+    )
+    .then((embedded) => {
+      if (
+        embedded.length !== entries.length ||
+        embedded.some((vector) => !validVector(vector, family.dimensions))
+      ) {
+        throw new Error(
+          "Embedding provider returned invalid Analytics vectors.",
+        );
+      }
+      const vectors = new Map<string, number[]>();
+      const embeddedVectors = embedded.values();
+      for (const [key] of entries) {
+        const next = embeddedVectors.next();
+        if (next.done) break;
+        vectors.set(key, next.value);
+        if (documentEmbeddingCache.size >= MAX_EMBEDDING_CACHE_ENTRIES) {
+          const oldest = documentEmbeddingCache.keys().next().value;
+          if (oldest !== undefined) documentEmbeddingCache.delete(oldest);
+        }
+        documentEmbeddingCache.set(key, next.value);
+      }
+      return vectors;
+    })
+    .finally(() => {
+      for (const [key] of entries) pendingDocumentEmbeddings.delete(key);
+    });
+  for (const [key] of entries) {
+    const vector = batch.then((vectors) => {
+      const embeddedVector = vectors.get(key);
+      if (!embeddedVector) {
+        throw new Error("Analytics document embeddings were not returned.");
+      }
+      return embeddedVector;
+    });
+    vector.catch(() => {});
+    pendingDocumentEmbeddings.set(key, vector);
+  }
+}
+
 async function embedDocuments(
   family: EmbeddingFamily,
   documents: string[],
-  shouldCache: () => boolean,
-  signal: AbortSignal,
 ): Promise<number[][]> {
-  const vectors = new Array<number[] | undefined>(documents.length);
+  const keyed = documents.map(
+    (content) => [candidateEmbeddingKey(family, content), content] as const,
+  );
   const missing = new Map<string, string>();
-  const newlyEmbedded = new Map<string, number[]>();
-  const keys = documents.map((content, index) => {
-    const key = candidateEmbeddingKey(family, content);
-    const cached = documentEmbeddingCache.get(key);
-    if (cached) vectors[index] = cached;
-    else missing.set(key, content);
-    return key;
-  });
-
-  if (missing.size > 0) {
-    const entries = [...missing.entries()];
-    const embedded = await family.embed(
-      entries.map(([, text]) => ({ text })),
-      "document",
-      { signal },
-    );
+  for (const [key, content] of keyed) {
     if (
-      embedded.length !== entries.length ||
-      embedded.some((vector) => !validVector(vector, family.dimensions))
+      !documentEmbeddingCache.has(key) &&
+      !pendingDocumentEmbeddings.has(key)
     ) {
-      throw new Error("Embedding provider returned invalid Analytics vectors.");
+      missing.set(key, content);
     }
-    entries.forEach(([key], index) => {
-      const vector = embedded[index]!;
-      newlyEmbedded.set(key, vector);
-      if (!shouldCache()) return;
-      // ponytail: Keep this 256-vector FIFO process-local; use templates/brain/server/lib/hybrid-search.ts for pgvector + FTS + RRF when cold-start misses justify persistent embeddings.
-      if (documentEmbeddingCache.size >= MAX_EMBEDDING_CACHE_ENTRIES) {
-        const oldest = documentEmbeddingCache.keys().next().value;
-        if (oldest !== undefined) documentEmbeddingCache.delete(oldest);
-      }
-      documentEmbeddingCache.set(key, vector);
-    });
   }
+  if (missing.size > 0) startDocumentEmbeddings(family, [...missing]);
 
-  for (let index = 0; index < keys.length; index += 1) {
-    vectors[index] ??=
-      newlyEmbedded.get(keys[index]!) ??
-      documentEmbeddingCache.get(keys[index]!);
-  }
-  if (vectors.some((vector) => !vector)) {
-    throw new Error("Analytics document embeddings were not returned.");
-  }
-  return vectors as number[][];
+  return Promise.all(
+    keyed.map(([key]) => {
+      const vector =
+        documentEmbeddingCache.get(key) ?? pendingDocumentEmbeddings.get(key);
+      if (!vector) {
+        throw new Error("Analytics document embeddings were not returned.");
+      }
+      return vector;
+    }),
+  );
 }
 
 async function rankWithEmbeddings(
   request: string,
   candidates: AnalyticsQueryCatalogCandidate[],
-  shouldCache: () => boolean,
   deadlineAt: number,
   signal: AbortSignal,
 ): Promise<RankedCandidate[]> {
@@ -420,7 +448,7 @@ async function rankWithEmbeddings(
   const contents = candidates.map(candidateEmbeddingSummary);
   const [queryVectors, documentVectors] = await Promise.all([
     family.embed([{ text: request }], "query", { signal }),
-    embedDocuments(family, contents, shouldCache, signal),
+    embedDocuments(family, contents),
   ]);
   signal.throwIfAborted();
   const queryVector = queryVectors[0];
@@ -584,7 +612,6 @@ export async function retrieveAnalyticsPromptReferences(input: {
 }): Promise<AnalyticsPromptReferences> {
   const deadlineAt = input.deadlineAt ?? Date.now() + 1_300;
   const request = retrievalQuery(input.request);
-  let cacheAllowed = true;
   let searchResults: AnalyticsQueryCatalogCandidate[];
   // A source that is unavailable, partial, or truncated can hide references
   // the other source's hits cannot stand in for, so neither "empty" nor "ok"
@@ -630,25 +657,17 @@ export async function retrieveAnalyticsPromptReferences(input: {
   try {
     const semanticRanking = await beforeDeadline(
       (signal) =>
-        rankWithEmbeddings(
-          request,
-          searchResults,
-          () => cacheAllowed,
-          deadlineAt,
-          signal,
-        ),
+        rankWithEmbeddings(request, searchResults, deadlineAt, signal),
       deadlineAt,
     );
     if (semanticRanking.status === "completed") {
       ranked = semanticRanking.value;
     } else {
-      cacheAllowed = false;
       console.warn(
         "[analytics] Embedding ranking exceeded the context budget; keeping catalog order.",
       );
     }
   } catch (error) {
-    cacheAllowed = false;
     console.warn(
       "[analytics] Semantic reference ranking unavailable; keeping catalog ranking.",
       error instanceof Error ? error.message : "unknown error",

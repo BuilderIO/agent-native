@@ -80,6 +80,15 @@ const candidates: AnalyticsQueryCatalogCandidate[] = [
   },
 ];
 
+function vectorsFor(inputs: { text?: string }[]): number[][] {
+  return inputs.map(({ text }) =>
+    text?.includes("Monthly active users") ||
+    text?.includes("How many active users")
+      ? [1, 0]
+      : [0, 1],
+  );
+}
+
 describe("retrieveAnalyticsPromptReferences", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -110,12 +119,7 @@ describe("retrieveAnalyticsPromptReferences", () => {
       dimensions: 2,
     });
     mocks.embed.mockImplementation(async (inputs: { text?: string }[]) =>
-      inputs.map(({ text }) =>
-        text?.includes("Monthly active users") ||
-        text?.includes("How many active users")
-          ? [1, 0]
-          : [0, 1],
-      ),
+      vectorsFor(inputs),
     );
   });
 
@@ -931,15 +935,16 @@ describe("retrieveAnalyticsPromptReferences", () => {
     });
   });
 
-  it("returns catalog-order references when an embedding request hangs", async () => {
-    const signals: AbortSignal[] = [];
+  it("returns catalog-order references when the query embedding hangs", async () => {
+    const querySignals: AbortSignal[] = [];
     mocks.embed.mockImplementation(
       (
-        _inputs: unknown,
-        _purpose: unknown,
+        inputs: { text?: string }[],
+        purpose: unknown,
         options?: { signal?: AbortSignal },
       ) => {
-        if (options?.signal) signals.push(options.signal);
+        if (purpose !== "query") return Promise.resolve(vectorsFor(inputs));
+        if (options?.signal) querySignals.push(options.signal);
         return new Promise(() => {});
       },
     );
@@ -959,8 +964,74 @@ describe("retrieveAnalyticsPromptReferences", () => {
       "Data dictionary: Support ticket volume",
     ]);
     expect(result.jevFallbackCandidateIds).toEqual(["analytics-reference-2"]);
-    expect(signals.length).toBeGreaterThan(0);
-    expect(signals.every((signal) => signal.aborted)).toBe(true);
+    expect(querySignals).toHaveLength(1);
+    expect(querySignals.every((signal) => signal.aborted)).toBe(true);
+  });
+
+  it("caches document vectors that arrive after the budget so the next run ranks with them", async () => {
+    const coldCandidates = [...candidates].reverse().map((candidate) => ({
+      ...candidate,
+      definition: `${"definition" in candidate ? candidate.definition : ""} (late-cache check)`,
+    }));
+    mocks.searchAnalyticsDictionaryCatalog.mockResolvedValue({
+      candidates: coldCandidates,
+      searched: 3,
+      of: 3,
+      truncated: false,
+      nextPage: null,
+      searchedDictionaryEntryCount: 3,
+      dictionarySearchTruncated: false,
+      dictionarySearchStatus: "available",
+      sourceIndexStatus: "available",
+    });
+    let releaseDocuments = () => {};
+    const documentsReleased = new Promise<void>((resolve) => {
+      releaseDocuments = resolve;
+    });
+    const documentSignals: AbortSignal[] = [];
+    mocks.embed.mockImplementation(
+      async (
+        inputs: { text?: string }[],
+        purpose: unknown,
+        options?: { signal?: AbortSignal },
+      ) => {
+        if (purpose === "document") {
+          if (options?.signal) documentSignals.push(options.signal);
+          await documentsReleased;
+        }
+        return vectorsFor(inputs);
+      },
+    );
+    const request = {
+      request: "How many active users last month?",
+      email: "owner@example.com",
+      orgId: "org-analytics",
+    };
+    const firstName = (
+      result: Awaited<ReturnType<typeof retrieveAnalyticsPromptReferences>>,
+    ) => result.jevPromptCandidates.map((candidate) => candidate.name)[0];
+
+    const expired = await retrieveAnalyticsPromptReferences({
+      ...request,
+      deadlineAt: Date.now() + 50,
+    });
+    const whileEmbedding = await retrieveAnalyticsPromptReferences({
+      ...request,
+      deadlineAt: Date.now() + 50,
+    });
+    releaseDocuments();
+    const ranked = await retrieveAnalyticsPromptReferences(request);
+
+    expect(firstName(expired)).toBe("Data dictionary: Support ticket volume");
+    expect(firstName(whileEmbedding)).toBe(
+      "Data dictionary: Support ticket volume",
+    );
+    expect(firstName(ranked)).toBe("Data dictionary: Monthly active users");
+    expect(
+      mocks.embed.mock.calls.filter(([, purpose]) => purpose === "document"),
+    ).toHaveLength(1);
+    expect(documentSignals).toHaveLength(1);
+    expect(documentSignals.every((signal) => !signal.aborted)).toBe(true);
   });
 
   it("does not start embedding requests after catalog lookup exhausts the budget", async () => {
