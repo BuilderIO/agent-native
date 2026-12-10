@@ -38,6 +38,7 @@ interface LazyActionModuleSource {
   name: string;
   manifest: unknown;
   load: () => Promise<unknown>;
+  preloaded?: { module: unknown };
 }
 
 export interface LazyActionModule {
@@ -53,7 +54,10 @@ interface LazyActionState extends LazyActionLink {
   loadFailure: unknown;
 }
 
-const unloadedActions = new Set<LazyActionState>();
+const UNLOADED_ACTIONS = Symbol.for("@agent-native/core.unloaded-lazy-actions");
+const unloadedActions: Set<LazyActionState> = ((
+  globalThis as { [UNLOADED_ACTIONS]?: Set<LazyActionState> }
+)[UNLOADED_ACTIONS] ??= new Set<LazyActionState>());
 
 export { LazyActionNotLoadedError };
 
@@ -67,6 +71,34 @@ export function lazyActionModule(
 
 export function isLazyActionModule(value: unknown): value is LazyActionModule {
   return typeof value === "object" && value !== null && LAZY_MODULE in value;
+}
+
+/**
+ * An entry for an action module that is already imported, built the way a
+ * deploy build serves it: from its metadata after a JSON round trip, with the
+ * module handed back on first use. Dev and tests run the same lazy entries as
+ * production this way, without deferring any import.
+ */
+export function preloadedLazyActionModule(
+  name: string,
+  module: unknown,
+  manifest: unknown,
+): LazyActionModule {
+  return {
+    [LAZY_MODULE]: {
+      name,
+      manifest,
+      load: async () => module,
+      preloaded: { module },
+    },
+  };
+}
+
+/** The imported module behind a preloaded entry, or the value unchanged. */
+export function preloadedActionModuleSource(value: unknown): unknown {
+  return isLazyActionModule(value)
+    ? (value[LAZY_MODULE].preloaded?.module ?? value)
+    : value;
 }
 
 /**

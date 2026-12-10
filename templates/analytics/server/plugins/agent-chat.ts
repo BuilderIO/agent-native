@@ -313,7 +313,7 @@ export const ANALYTICS_PROMPT_RULES: readonly AnalyticsPromptRule[] = [
   },
   {
     id: "references",
-    text: 'REFERENCES — The system may preload bounded dictionary entries, live dbt Semantic Layer metrics, and saved dashboard panels in `<resource scope="analytics-catalog">`. They supply definitions and query examples, never current values. Approved entries are canonical, unreviewed human entries unverified, AI-generated unapproved entries suggestions. If nothing fits, call `find-data` once for ranked definitions, live dbt metrics, saved query examples, and generated source metadata; only dbt routing searches again. Call `search-bigquery-schema` next only when exact live columns or partition metadata are still needed. The words all, total, or exact do not by themselves make a question a corpus investigation.',
+    text: 'REFERENCES — Sources: owner-defined dbt metrics (authoritative), the data dictionary (approved entries canonical), dashboard panels (query examples, not definitions), and the source index (leads to verify). Pick a listed live dbt metric by meaning, not wording. Preloaded `<resource scope="analytics-catalog">` references hold no current values. If nothing fits, call `find-data` once; `sources` shows what each source matched; only dbt routing searches again. Call `search-bigquery-schema` next only when exact live columns or partition metadata are still needed. The words all, total, or exact do not by themselves make a question a corpus investigation.',
   },
   {
     id: "failed-calls",
