@@ -1,5 +1,6 @@
 import {
   absorbPendingTasksIntoTask,
+  getPendingTask,
   listPendingTasksForThread,
   type PendingTask,
 } from "./pending-tasks-store.js";
@@ -47,7 +48,9 @@ function waitingGroupMembers(
  *
  * The folded tasks are closed and `payloadFor(merged)` is saved on the task in
  * one transaction, so a retry of the task still has every update. If that
- * transaction fails, this throws and the other updates stay queued.
+ * transaction fails, this throws and the other updates stay queued. If the
+ * call fails after the transaction committed, such as a connection lost right
+ * after COMMIT, the merged message is read back from the task's saved payload.
  *
  * Returns the merged message, or null when there was nothing to merge.
  */
@@ -95,19 +98,40 @@ export async function collectMessageGroup(
     members.map((member) => [member.id, member.incoming]),
   );
   const result: { merged?: IncomingMessage } = {};
-  await absorbPendingTasksIntoTask(
-    task.id,
-    members.map((member) => member.id),
-    (absorbedTaskIds) => {
-      result.merged = mergeMessageGroup([
-        incoming,
-        ...absorbedTaskIds.flatMap((id) => {
-          const message = memberMessages.get(id);
-          return message ? [message] : [];
-        }),
-      ]);
-      return payloadFor(result.merged);
-    },
-  );
+  try {
+    await absorbPendingTasksIntoTask(
+      task.id,
+      members.map((member) => member.id),
+      (absorbedTaskIds) => {
+        result.merged = mergeMessageGroup([
+          incoming,
+          ...absorbedTaskIds.flatMap((id) => {
+            const message = memberMessages.get(id);
+            return message ? [message] : [];
+          }),
+        ]);
+        return payloadFor(result.merged);
+      },
+    );
+  } catch (err) {
+    const saved = await savedMergedMessage(task).catch(() => null);
+    if (!saved) throw err;
+    console.warn(
+      `[integrations] Folding the message group into task ${task.id} reported an error after it was saved; answering with the saved group:`,
+      err,
+    );
+    return saved;
+  }
   return result.merged ?? null;
+}
+
+async function savedMergedMessage(
+  task: PendingTask,
+): Promise<IncomingMessage | null> {
+  const current = await getPendingTask(task.id);
+  if (!current || current.payload === task.payload) return null;
+  return (
+    (JSON.parse(current.payload) as { incoming?: IncomingMessage }).incoming ??
+    null
+  );
 }

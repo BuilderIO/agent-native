@@ -9,14 +9,17 @@ import {
 } from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
+import type { DbExec } from "../db/client.js";
 import type { IncomingMessage } from "./types.js";
 
 let pglite: Awaited<ReturnType<typeof createTestPglite>>;
+const connection = { dropAfterNextCommit: false, staysDown: false, down: false };
 
 vi.mock("../db/client.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../db/client.js")>()),
   getDbExec: () => ({
     execute: async (input: string | { sql: string; args?: unknown[] }) => {
+      if (connection.down) throw new Error("connection lost");
       if (typeof input === "string") {
         await pglite.exec(input);
         return { rows: [], rowsAffected: 0 };
@@ -29,7 +32,31 @@ vi.mock("../db/client.js", async (importOriginal) => ({
       const { changes } = await pglite.prepare(input.sql).run(...args);
       return { rows: [], rowsAffected: changes };
     },
-    transaction: pglite.transaction,
+    transaction: async <T>(fn: (tx: DbExec) => Promise<T>): Promise<T> => {
+      let foldsTasks = false;
+      const result = await pglite.transaction((tx) =>
+        fn({
+          ...tx,
+          execute: (input) => {
+            if (
+              typeof input !== "string" &&
+              /payload = \?\s+WHERE id = \? AND status = 'pending'/.test(
+                input.sql,
+              )
+            ) {
+              foldsTasks = true;
+            }
+            return tx.execute(input);
+          },
+        }),
+      );
+      if (foldsTasks && connection.dropAfterNextCommit) {
+        connection.dropAfterNextCommit = false;
+        connection.down = connection.staysDown;
+        throw new Error("connection lost after COMMIT");
+      }
+      return result;
+    },
   }),
 }));
 
@@ -58,6 +85,11 @@ afterAll(async () => {
 });
 
 beforeEach(async () => {
+  Object.assign(connection, {
+    dropAfterNextCommit: false,
+    staysDown: false,
+    down: false,
+  });
   await pglite.exec("DELETE FROM integration_pending_tasks");
 });
 
@@ -365,5 +397,56 @@ describe("Telegram albums in the integration task queue", () => {
       ["video-91", "video/mp4"],
       ["photo-92", "image/jpeg"],
     ]);
+  });
+  it("answers with the saved album when the connection drops right after the fold commits", async () => {
+    await queue("album-1", await albumPhoto(100));
+    await queue("album-2", await albumPhoto(101, "both pages"));
+    await queue("album-3", await albumPhoto(102));
+    const leader = await claimed("album-1");
+    connection.dropAfterNextCommit = true;
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    try {
+      const merged = await collectMessageGroup(
+        leader,
+        incomingOf(leader),
+        telegramAdapter(),
+        savePayload,
+        { sleep: instant },
+      );
+
+      expect(merged?.text).toBe("both pages");
+      expect(merged?.files?.map((file) => file.id)).toEqual([
+        "photo-100",
+        "photo-101",
+        "photo-102",
+      ]);
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining("answering with the saved group"),
+        expect.objectContaining({ message: "connection lost after COMMIT" }),
+      );
+    } finally {
+      warn.mockRestore();
+    }
+    expect((await stored("album-2")).status).toBe("completed");
+    expect((await stored("album-3")).status).toBe("completed");
+  });
+
+  it("throws the fold error when the saved album cannot be read back", async () => {
+    await queue("album-1", await albumPhoto(110));
+    await queue("album-2", await albumPhoto(111));
+    const leader = await claimed("album-1");
+    connection.dropAfterNextCommit = true;
+    connection.staysDown = true;
+
+    await expect(
+      collectMessageGroup(
+        leader,
+        incomingOf(leader),
+        telegramAdapter(),
+        savePayload,
+        { sleep: instant },
+      ),
+    ).rejects.toThrow(/^connection lost after COMMIT$/);
   });
 });

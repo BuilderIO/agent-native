@@ -57,6 +57,9 @@ const absorbPendingTasksIntoTaskMock = vi.hoisted(() =>
     },
   ),
 );
+const getPendingTaskMock = vi.hoisted(() =>
+  vi.fn(async (): Promise<PendingTask | null> => null),
+);
 const createIntegrationCampaignMock = vi.hoisted(() => vi.fn());
 const claimIntegrationCampaignMock = vi.hoisted(() => vi.fn());
 const claimIntegrationCampaignDeliveryForTaskMock = vi.hoisted(() => vi.fn());
@@ -88,6 +91,7 @@ vi.mock("./pending-tasks-store.js", async () => {
     stageTaskDeliveryPayload: stageTaskDeliveryPayloadMock,
     listPendingTasksForThread: listPendingTasksForThreadMock,
     absorbPendingTasksIntoTask: absorbPendingTasksIntoTaskMock,
+    getPendingTask: getPendingTaskMock,
   };
 });
 
