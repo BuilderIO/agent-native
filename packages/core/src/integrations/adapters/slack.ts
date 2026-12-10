@@ -405,10 +405,11 @@ export function slackAdapter(
 
     async startRunProgress(
       incoming: IncomingMessage,
+      opts?: { title?: string },
     ): Promise<PlatformRunProgress | null> {
       const token = await resolveBotToken(incoming);
       if (!token) return null;
-      return startSlackRunProgress(token, incoming);
+      return startSlackRunProgress(token, incoming, opts?.title);
     },
 
     async resumeRunProgress(
@@ -2110,6 +2111,7 @@ function streamChunkType(chunk: Record<string, unknown>): string {
 async function startSlackRunProgress(
   token: string,
   incoming: IncomingMessage,
+  title = "I’m looking into this for you",
 ): Promise<PlatformRunProgress | null> {
   const channel = incoming.platformContext.channelId;
   const threadTs = incoming.platformContext.threadTs;
@@ -2126,7 +2128,7 @@ async function startSlackRunProgress(
       chunks: [
         {
           type: "plan_update",
-          title: "I’m looking into this for you",
+          title,
         },
         {
           type: "task_update",

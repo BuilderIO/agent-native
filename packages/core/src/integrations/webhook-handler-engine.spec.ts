@@ -46,6 +46,8 @@ const captureRunControlMock = vi.hoisted(() => vi.fn());
 const captureDirectRunnerControlMock = vi.hoisted(() => vi.fn());
 const stageTaskDeliveryPayloadMock = vi.hoisted(() => vi.fn());
 const createIntegrationCampaignMock = vi.hoisted(() => vi.fn());
+const getIntegrationCampaignForTaskMock = vi.hoisted(() => vi.fn());
+const appendUnsavedAttemptContextMock = vi.hoisted(() => vi.fn());
 const claimIntegrationCampaignMock = vi.hoisted(() => vi.fn());
 const claimIntegrationCampaignDeliveryForTaskMock = vi.hoisted(() => vi.fn());
 const scheduleNextIntegrationCampaignMock = vi.hoisted(() => vi.fn());
@@ -91,6 +93,7 @@ vi.mock("../agent/durable-background.js", () => ({
 
 vi.mock("../agent/run-loop-with-resume.js", () => ({
   appendDurableContinuationContext: appendDurableContinuationContextMock,
+  appendUnsavedAttemptContext: appendUnsavedAttemptContextMock,
   runAgentLoopDirectWithSoftTimeout: (
     opts: unknown,
     _softTimeoutMs: unknown,
@@ -116,6 +119,9 @@ vi.mock("./integration-campaigns-store.js", () => ({
   heartbeatIntegrationCampaign: heartbeatIntegrationCampaignMock,
   waitForA2AIntegrationCampaign: waitForA2AIntegrationCampaignMock,
   failIntegrationCampaign: failIntegrationCampaignMock,
+  getIntegrationCampaignForTask: getIntegrationCampaignForTaskMock,
+  retriesLostAttempt: (campaign: { errorMessage?: string | null }) =>
+    campaign.errorMessage === "lost-attempt",
 }));
 
 vi.mock("./a2a-continuations-store.js", () => ({
@@ -354,6 +360,7 @@ describe("integration webhook handler engine resolution", () => {
         '<relevant-apps><app id="qr">QR profile</app></relevant-apps>',
       status: "ok",
     });
+    getIntegrationCampaignForTaskMock.mockResolvedValue(null);
     createIntegrationCampaignMock.mockResolvedValue({
       id: "campaign-qa",
       integrationTaskId: "task-qa",
@@ -2471,6 +2478,178 @@ describe("integration webhook handler engine resolution", () => {
     expect(modelMessages.at(-1)?.role).toBe("user");
     expect(JSON.stringify(modelMessages.at(-1)?.content)).toContain(
       "hello from slack",
+    );
+    expect(appendUnsavedAttemptContextMock).toHaveBeenCalledWith(
+      expect.any(Array),
+      "run_timeout",
+      "thread-qa",
+      "integration-turn-task-reclaimed",
+    );
+  });
+
+  describe("when an earlier attempt ended without reporting back", () => {
+    const retryNotice = "My last try didn’t finish, so I’m trying again.";
+    const campaign = {
+      id: "campaign-lost",
+      integrationTaskId: "task-lost",
+      threadId: "thread-qa",
+      turnId: "integration-turn-task-lost",
+      status: "processing",
+      chunkCount: 2,
+      progressRef: JSON.stringify({
+        kind: "slack-stream",
+        streamTs: "1719000000.000099",
+      }),
+      checkpoint: null,
+    };
+
+    function processLostTask(
+      adapter: Partial<PlatformAdapter>,
+      overrides: Partial<PendingTask> = {},
+    ) {
+      return processIntegrationTask(
+        pendingTask({ id: "task-lost", ...overrides }),
+        {
+          adapter: { ...createAdapter(), ...adapter },
+          systemPrompt: "system",
+          actions: {},
+          model: "claude-sonnet-4-6",
+          apiKey: "",
+          ownerEmail: "dispatch+qa@integration.local",
+        },
+        { enabled: true, continuationInvocation: true },
+      );
+    }
+
+    it("says it is trying again in a fresh progress message", async () => {
+      getIntegrationCampaignForTaskMock.mockResolvedValueOnce(campaign);
+      claimIntegrationCampaignMock.mockResolvedValueOnce({
+        kind: "claimed",
+        campaign: { ...campaign, errorMessage: "lost-attempt" },
+      });
+      runAgentLoopMock.mockImplementationOnce(async ({ send }) => {
+        send({ type: "text", text: "Answer on the second try" });
+      });
+      const onEvent = vi.fn(async () => undefined);
+      const complete = vi.fn(async () => ({ status: "delivered" as const }));
+      const startRunProgress = vi.fn(async () => ({ onEvent, complete }));
+      const resumeRunProgress = vi.fn();
+      const sendSystemNotice = vi.fn(async () => undefined);
+
+      const result = await processLostTask({
+        startRunProgress,
+        resumeRunProgress,
+        sendSystemNotice,
+      });
+
+      expect(result).toEqual({ status: "completed" });
+      expect(startRunProgress).toHaveBeenCalledWith(expect.any(Object), {
+        title: retryNotice,
+      });
+      expect(resumeRunProgress).not.toHaveBeenCalled();
+      expect(sendSystemNotice).not.toHaveBeenCalled();
+      expect(onEvent).not.toHaveBeenCalledWith(
+        expect.objectContaining({ detail: "Continuing in the background" }),
+      );
+      expect(complete).toHaveBeenCalledOnce();
+    });
+
+    it("posts the note on its own when no progress message can start", async () => {
+      getIntegrationCampaignForTaskMock.mockResolvedValueOnce(campaign);
+      claimIntegrationCampaignMock.mockResolvedValueOnce({
+        kind: "claimed",
+        campaign: { ...campaign, errorMessage: "lost-attempt" },
+      });
+      const sendSystemNotice = vi.fn(async () => undefined);
+
+      await processLostTask({
+        startRunProgress: vi.fn(async () => null),
+        sendSystemNotice,
+      });
+
+      expect(sendSystemNotice).toHaveBeenCalledExactlyOnceWith(
+        expect.any(Object),
+        retryNotice,
+      );
+    });
+
+    it("says it stopped trying after a second one, without running again", async () => {
+      getIntegrationCampaignForTaskMock.mockResolvedValueOnce(campaign);
+      claimIntegrationCampaignMock.mockResolvedValueOnce({
+        kind: "stalled",
+        campaign,
+      });
+      claimIntegrationCampaignDeliveryForTaskMock.mockResolvedValueOnce(
+        campaign,
+      );
+      const sendResponse = vi.fn(async () => ({
+        status: "delivered" as const,
+      }));
+      const resumeRunProgress = vi.fn();
+
+      const result = await processLostTask({
+        sendResponse,
+        resumeRunProgress,
+      });
+
+      expect(result).toEqual({ status: "campaign-failed" });
+      expect(sendResponse).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({
+          text: expect.stringContaining("I couldn’t finish this request"),
+        }),
+        expect.any(Object),
+        {
+          idempotencyKey: "integration-response:task-lost",
+          placeholderRef: undefined,
+        },
+      );
+      expect(resumeRunProgress).not.toHaveBeenCalled();
+      expect(failIntegrationCampaignMock).toHaveBeenCalledWith(
+        "campaign-lost",
+        expect.objectContaining({
+          errorMessage: "Integration campaign stalled twice in a row",
+        }),
+      );
+      expect(startRunMock).not.toHaveBeenCalled();
+      expect(getThreadMappingMock).not.toHaveBeenCalled();
+    });
+
+    it("owns the attempt before setup and hands it back when setup fails", async () => {
+      getIntegrationCampaignForTaskMock.mockResolvedValueOnce(campaign);
+      claimIntegrationCampaignMock.mockResolvedValueOnce({
+        kind: "claimed",
+        campaign,
+      });
+      getThreadMappingMock.mockRejectedValueOnce(new Error("setup failed"));
+
+      await expect(processLostTask({})).rejects.toThrow("setup failed");
+
+      expect(
+        claimIntegrationCampaignMock.mock.invocationCallOrder[0],
+      ).toBeLessThan(getThreadMappingMock.mock.invocationCallOrder[0]!);
+      const { runId, leaseToken } =
+        claimIntegrationCampaignMock.mock.calls[0]![1];
+      expect(scheduleNextIntegrationCampaignMock).toHaveBeenCalledWith(
+        "campaign-lost",
+        { runId, leaseToken, nextRunAt: expect.any(Number) },
+      );
+      expect(createIntegrationCampaignMock).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      { attempts: 1, existing: null, notices: 0 },
+      { attempts: 2, existing: null, notices: 1 },
+      { attempts: 2, existing: campaign, notices: 0 },
+    ])(
+      "posts $notices notes on try $attempts when the earlier one stopped during setup",
+      async ({ attempts, existing, notices }) => {
+        getIntegrationCampaignForTaskMock.mockResolvedValueOnce(existing);
+        const sendSystemNotice = vi.fn(async () => undefined);
+
+        await processLostTask({ sendSystemNotice }, { attempts });
+
+        expect(sendSystemNotice).toHaveBeenCalledTimes(notices);
+      },
     );
   });
 

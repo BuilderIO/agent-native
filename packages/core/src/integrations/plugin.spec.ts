@@ -58,6 +58,9 @@ const failIntegrationCampaignTaskDeliveryContainmentMock = vi.hoisted(() =>
 );
 const markTaskCompletedMock = vi.hoisted(() => vi.fn());
 const markTaskFailedMock = vi.hoisted(() => vi.fn());
+const queueIntegrationFailureNoticeMock = vi.hoisted(() =>
+  vi.fn(async () => "unavailable"),
+);
 const markTaskRetryableMock = vi.hoisted(() => vi.fn());
 const markTaskDeliveryRetryableMock = vi.hoisted(() => vi.fn());
 const stageTaskDeliveryPayloadMock = vi.hoisted(() => vi.fn());
@@ -241,6 +244,11 @@ vi.mock("./integration-durable-dispatch.js", async () => {
     dispatchPendingIntegrationTask: dispatchPendingIntegrationTaskMock,
   };
 });
+
+vi.mock("./integration-failure-notice.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./integration-failure-notice.js")>()),
+  queueIntegrationFailureNotice: queueIntegrationFailureNoticeMock,
+}));
 
 vi.mock("./google-docs-poller.js", () => ({
   startGoogleDocsPoller: startGoogleDocsPollerMock,
@@ -2451,6 +2459,61 @@ describe("integrations plugin routes", () => {
         expect(markTaskRetryableMock).not.toHaveBeenCalled();
       }
       expect(markTaskCompletedMock).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([
+    { notice: "queued", retried: 0, failed: 0 },
+    { notice: "busy", retried: 1, failed: 0 },
+    { notice: "unavailable", retried: 0, failed: 1 },
+  ])(
+    "handles a last failed try when the failure notice is $notice",
+    async ({ notice, retried, failed }) => {
+      process.env.NODE_ENV = "development";
+      const task = {
+        id: "last-try-task",
+        platform: "fake",
+        externalThreadId: "thread-last-try",
+        payload: JSON.stringify({
+          incoming: {
+            platform: "fake",
+            externalThreadId: "thread-last-try",
+            text: "hello",
+            platformContext: {},
+            timestamp: 1,
+          },
+        }),
+        ownerEmail: "owner+qa@example.com",
+        orgId: null,
+        status: "processing",
+        attempts: 3,
+        errorMessage: null,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        completedAt: null,
+      };
+      claimPendingTaskMock.mockResolvedValueOnce(task);
+      processIntegrationTaskMock.mockRejectedValueOnce(
+        new Error("setup failed"),
+      );
+      queueIntegrationFailureNoticeMock.mockResolvedValueOnce(notice);
+      const nitroApp = createNitroApp();
+      await createIntegrationsPlugin({ adapters: [adapter] })(nitroApp);
+
+      const result = await dispatch(
+        nitroApp,
+        "/_agent-native/integrations/process-task",
+        "POST",
+        { taskId: task.id },
+      );
+
+      expect(result.status).toBe(500);
+      expect(queueIntegrationFailureNoticeMock).toHaveBeenCalledWith(
+        task.id,
+        "setup failed",
+      );
+      expect(markTaskRetryableMock).toHaveBeenCalledTimes(retried);
+      expect(markTaskFailedMock).toHaveBeenCalledTimes(failed);
     },
   );
 

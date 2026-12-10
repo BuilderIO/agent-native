@@ -202,11 +202,14 @@ describe("integration campaigns store", () => {
       "lease-1",
       expect.any(Number),
       expect.any(Number),
+      '{"waitingForA2A":true}',
+      "An attempt ended without reporting back",
       "campaign-1",
       '{"waitingForA2A":true}',
       3,
       expect.any(Number),
       expect.any(Number),
+      "An attempt ended without reporting back",
     ]);
   });
 

@@ -209,6 +209,7 @@ export interface PlatformAdapter {
 
   startRunProgress?(
     incoming: IncomingMessage,
+    opts?: { title?: string },
   ): Promise<PlatformRunProgress | null>;
 
   resumeRunProgress?(

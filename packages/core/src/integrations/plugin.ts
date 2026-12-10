@@ -127,6 +127,7 @@ import {
   isIntegrationDurableDispatchEnabledForTask,
   isIntegrationDurableDispatchExplicitlyDisabledForTask,
 } from "./integration-durable-dispatch.js";
+import { queueIntegrationFailureNotice } from "./integration-failure-notice.js";
 import {
   forgetIntegrationMemory,
   integrationMemoryActions,
@@ -2651,7 +2652,9 @@ export function createIntegrationsPlugin(
           if (processingResult === "campaign-failed") {
             await markTaskFailed(
               taskId,
-              "Integration campaign exhausted its continuation limit",
+              (taskPayload.kind === "response-delivery" &&
+                taskPayload.failureReason) ||
+                "Integration campaign exhausted its continuation limit",
             );
             const nextTask = await getNextPendingTaskForThread(
               task.platform,
@@ -2789,7 +2792,34 @@ export function createIntegrationsPlugin(
               );
             });
           } else if (task.attempts >= MAX_PENDING_TASK_ATTEMPTS) {
-            await markTaskFailed(taskId, errorMessage);
+            const notice = await queueIntegrationFailureNotice(
+              taskId,
+              errorMessage,
+            ).catch((noticeError) => {
+              console.error(
+                "[integrations] Failed to queue a failure notice:",
+                noticeError,
+              );
+              return "unavailable" as const;
+            });
+            if (notice === "queued") {
+              await dispatchPendingIntegrationTask({
+                taskId,
+                task: {
+                  platform: task.platform,
+                  externalThreadId: task.externalThreadId,
+                  platformContext: task.dispatchScope
+                    ? { channelId: task.dispatchScope }
+                    : undefined,
+                },
+                event,
+                baseUrl: getBaseUrl(event),
+              });
+            } else if (notice === "busy") {
+              await markTaskRetryable(taskId, errorMessage);
+            } else {
+              await markTaskFailed(taskId, errorMessage);
+            }
           } else {
             await markTaskRetryable(taskId, errorMessage);
           }

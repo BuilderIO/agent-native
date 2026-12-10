@@ -34,6 +34,7 @@ import {
 import { IncompleteAgentRunError } from "../agent/run-errors.js";
 import {
   appendDurableContinuationContext,
+  appendUnsavedAttemptContext,
   runAgentLoopDirectWithSoftTimeout,
 } from "../agent/run-loop-with-resume.js";
 import {
@@ -82,7 +83,9 @@ import {
   completeIntegrationCampaignTask,
   createIntegrationCampaign,
   failIntegrationCampaign,
+  getIntegrationCampaignForTask,
   heartbeatIntegrationCampaign,
+  retriesLostAttempt,
   scheduleNextIntegrationCampaign,
   waitForA2AIntegrationCampaign,
   type IntegrationCampaign,
@@ -91,6 +94,10 @@ import {
   dispatchPendingIntegrationTask,
   integrationDispatchScopeValue,
 } from "./integration-durable-dispatch.js";
+import {
+  INTEGRATION_RETRY_NOTICE,
+  INTEGRATION_STALLED_MESSAGE,
+} from "./integration-failure-notice.js";
 import { loadIntegrationMemoryPrompt } from "./integration-memory.js";
 import {
   insertPendingTask,
@@ -217,6 +224,7 @@ export type IntegrationResponseDeliveryTaskPayload = {
   deliveredAt?: string;
   artifacts?: A2AArtifactIdentity[];
   campaignTerminalStatus?: "completed" | "failed";
+  failureReason?: string;
   awaitingA2ACompletion?: true;
 };
 
@@ -606,18 +614,283 @@ async function recordInboundIntegrationAudit(
   }
 }
 
+type ProcessIncomingMessageOptions = {
+  taskId?: string;
+  attempts?: number;
+  placeholderRef?: string;
+  orgId?: string | null;
+  orgScope?: "personal";
+  principalType?: "user" | "service";
+  durableCampaign?: boolean;
+};
+
+type ClaimedIntegrationCampaign = {
+  row: IntegrationCampaign;
+  runId: string;
+  leaseToken: string;
+};
+
+function responseDeliveryOptions(
+  opts: { taskId?: string; placeholderRef?: string },
+  progress?: PlatformRunProgress | null,
+) {
+  const options = {
+    placeholderRef: opts.placeholderRef,
+    ...(opts.taskId
+      ? { idempotencyKey: integrationResponseIdempotencyKey(opts.taskId) }
+      : {}),
+  };
+  return progress?.responseTargetRef
+    ? {
+        ...options,
+        placeholderRef: progress.responseTargetRef,
+        strictTargetRef: true,
+      }
+    : options;
+}
+
+async function claimCampaignForRun(input: {
+  existing: IntegrationCampaign;
+  taskId: string;
+  threadId: string;
+  incoming: IncomingMessage;
+  adapter: PlatformAdapter;
+  placeholderRef?: string;
+  principalType?: "user" | "service";
+  orgScope?: "personal";
+}): Promise<ClaimedIntegrationCampaign | ProcessIntegrationTaskResult> {
+  const { existing, taskId, threadId, incoming, adapter } = input;
+  if (existing.status === "completed") {
+    return { status: "completed" };
+  }
+  if (existing.status === "failed") {
+    return { status: "campaign-failed" };
+  }
+  const runId = `integration-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const leaseToken = crypto.randomUUID();
+  const claimed = await claimIntegrationCampaign(existing.id, {
+    runId,
+    leaseToken,
+    leaseDurationMs: INTEGRATION_CAMPAIGN_LEASE_MS,
+    maxChunks: INTEGRATION_CAMPAIGN_MAX_CHUNKS,
+  });
+  if (claimed.kind === "chunk-limit" || claimed.kind === "stalled") {
+    const stalled = claimed.kind === "stalled";
+    const deliveryRunId = `integration-delivery-${crypto.randomUUID()}`;
+    const deliveryLeaseToken = crypto.randomUUID();
+    const deliveryCampaign = await claimIntegrationCampaignDeliveryForTask(
+      taskId,
+      {
+        runId: deliveryRunId,
+        leaseToken: deliveryLeaseToken,
+        leaseDurationMs: INTEGRATION_CAMPAIGN_LEASE_MS,
+      },
+    );
+    if (!deliveryCampaign) {
+      return { status: "campaign-active" };
+    }
+    const exhaustedProgressRef =
+      !stalled && deliveryCampaign.progressRef
+        ? parseIntegrationProgressRef(deliveryCampaign.progressRef)
+        : null;
+    const exhaustedProgress = exhaustedProgressRef
+      ? await adapter
+          .resumeRunProgress?.(incoming, exhaustedProgressRef)
+          .catch(() => null)
+      : null;
+    const exhaustedMessage = adapter.formatAgentResponse(
+      stalled
+        ? INTEGRATION_STALLED_MESSAGE
+        : "I couldn't safely finish this request after several continuation attempts. No completed write will be replayed.",
+    );
+    let deliveryPayload: IntegrationResponseDeliveryTaskPayload = {
+      kind: "response-delivery",
+      incoming,
+      message: exhaustedMessage,
+      principalType: input.principalType ?? "user",
+      ...(input.orgScope ? { orgScope: input.orgScope } : {}),
+      ...(exhaustedProgress?.responseTargetRef
+        ? {
+            placeholderRef: exhaustedProgress.responseTargetRef,
+            strictTargetRef: true,
+          }
+        : input.placeholderRef
+          ? { placeholderRef: input.placeholderRef }
+          : {}),
+      internalThreadId: threadId,
+      campaignTerminalStatus: "failed",
+      ...buildDeliveryHistoryMessageIds(incoming),
+    };
+    try {
+      await stageTaskDeliveryPayload(taskId, JSON.stringify(deliveryPayload));
+      let receipt: void | PlatformDeliveryReceipt;
+      if (exhaustedProgress) {
+        try {
+          receipt = await exhaustedProgress.complete(exhaustedMessage, {
+            idempotencyKey: integrationResponseIdempotencyKey(taskId),
+          });
+        } catch {
+          receipt = await adapter.sendResponse(
+            exhaustedMessage,
+            incoming,
+            responseDeliveryOptions(input, exhaustedProgress),
+          );
+        }
+      } else {
+        receipt = await adapter.sendResponse(
+          exhaustedMessage,
+          incoming,
+          responseDeliveryOptions(input),
+        );
+      }
+      if (receipt?.status !== "delivered") {
+        throw new Error(
+          `${incoming.platform} exhaustion response completed without delivery proof`,
+        );
+      }
+      deliveryPayload = {
+        ...deliveryPayload,
+        deliveryReceipt: receipt,
+        deliveredAt: new Date().toISOString(),
+      };
+      await stageTaskDeliveryPayload(taskId, JSON.stringify(deliveryPayload));
+      await recordIntegrationResponseDelivery(deliveryPayload, receipt);
+      const terminalized = await failIntegrationCampaign(deliveryCampaign.id, {
+        runId: deliveryRunId,
+        leaseToken: deliveryLeaseToken,
+        errorMessage: stalled
+          ? "Integration campaign stalled twice in a row"
+          : "Integration campaign exhausted its chunk limit",
+      });
+      if (!terminalized) {
+        return { status: "campaign-active" };
+      }
+    } catch (error) {
+      return {
+        status: "delivery-pending",
+        payload: deliveryPayload,
+        campaignLease: {
+          campaignId: deliveryCampaign.id,
+          runId: deliveryRunId,
+          leaseToken: deliveryLeaseToken,
+          campaignStatus: "failed",
+        },
+        errorMessage:
+          error instanceof Error
+            ? error.message.slice(0, 1000)
+            : "Integration exhaustion response delivery failed",
+      };
+    }
+    return { status: "campaign-failed" };
+  }
+  if (claimed.kind !== "claimed") {
+    return { status: "campaign-active" };
+  }
+  const campaign = { row: claimed.campaign, runId, leaseToken };
+  if (campaign.row.checkpoint) {
+    let waitingForA2A = false;
+    try {
+      waitingForA2A =
+        JSON.parse(campaign.row.checkpoint).waitingForA2A === true;
+    } catch {}
+    if (waitingForA2A) {
+      const a2aOutcome = await getA2AContinuationTaskOutcome(taskId);
+      if (a2aOutcome !== "terminal-delivered") {
+        if (
+          a2aOutcome === "terminal-without-delivery" &&
+          (await reconcileTerminalA2AParentIfDisabled(taskId))
+        ) {
+          return { status: "campaign-failed" };
+        }
+        if (a2aOutcome !== "active") {
+          console.warn(
+            `[integrations] Waiting campaign ${campaign.row.id} has A2A outcome ${a2aOutcome} without terminal delivery proof`,
+          );
+        }
+        const waiting = await waitForA2AIntegrationCampaign(campaign.row.id, {
+          runId: campaign.runId,
+          leaseToken: campaign.leaseToken,
+          nextRunAt: Date.now() + INTEGRATION_CAMPAIGN_A2A_CHECK_MS,
+          progressRef: campaign.row.progressRef,
+        });
+        return {
+          status: waiting ? "campaign-pending" : "campaign-active",
+        };
+      }
+      const completed = await completeIntegrationCampaignTask(campaign.row.id, {
+        integrationTaskId: taskId,
+        runId: campaign.runId,
+        leaseToken: campaign.leaseToken,
+      });
+      return { status: completed ? "completed" : "campaign-active" };
+    }
+  }
+  return campaign;
+}
+
 async function processIncomingMessage(
   incoming: IncomingMessage,
   options: WebhookHandlerOptions,
-  opts: {
-    taskId?: string;
-    attempts?: number;
-    placeholderRef?: string;
-    orgId?: string | null;
-    orgScope?: "personal";
-    principalType?: "user" | "service";
-    durableCampaign?: boolean;
-  } = {},
+  opts: ProcessIncomingMessageOptions = {},
+): Promise<ProcessIntegrationTaskResult> {
+  const existing =
+    opts.durableCampaign && opts.taskId
+      ? await getIntegrationCampaignForTask(opts.taskId)
+      : null;
+  if (!existing || !opts.taskId) {
+    return runIncomingMessage(incoming, options, opts);
+  }
+  const claimed = await claimCampaignForRun({
+    existing,
+    taskId: opts.taskId,
+    threadId: existing.threadId,
+    incoming,
+    adapter: options.adapter,
+    placeholderRef: opts.placeholderRef,
+    principalType: opts.principalType,
+    orgScope: opts.orgScope,
+  });
+  if ("status" in claimed) {
+    if (
+      claimed.status !== "campaign-active" &&
+      claimed.status !== "campaign-pending"
+    ) {
+      await reserveApplicableIntegrationBudgets({
+        incoming,
+        ownerEmail: options.ownerEmail,
+        orgId: (opts.orgId === undefined ? options.orgId : opts.orgId) ?? null,
+        reservationId: opts.taskId,
+      })
+        .then(({ reservations }) =>
+          releaseApplicableIntegrationBudgets(reservations),
+        )
+        .catch(() => {});
+    }
+    return claimed;
+  }
+  try {
+    return await runIncomingMessage(incoming, options, opts, claimed);
+  } catch (error) {
+    await releaseIntegrationCampaignClaim(claimed).catch(() => {});
+    throw error;
+  }
+}
+
+function releaseIntegrationCampaignClaim(
+  campaign: ClaimedIntegrationCampaign,
+): Promise<boolean> {
+  return scheduleNextIntegrationCampaign(campaign.row.id, {
+    runId: campaign.runId,
+    leaseToken: campaign.leaseToken,
+    nextRunAt: Date.now(),
+  });
+}
+
+async function runIncomingMessage(
+  incoming: IncomingMessage,
+  options: WebhookHandlerOptions,
+  opts: ProcessIncomingMessageOptions,
+  claimedCampaign?: ClaimedIntegrationCampaign,
 ): Promise<ProcessIntegrationTaskResult> {
   const {
     adapter,
@@ -645,20 +918,15 @@ async function processIncomingMessage(
       platform: incoming.platform,
       conversationType: incoming.conversationType,
     });
-  const deliveryOptions = {
-    placeholderRef: opts.placeholderRef,
-    ...(opts.taskId
-      ? { idempotencyKey: integrationResponseIdempotencyKey(opts.taskId) }
-      : {}),
-  };
-  const deliveryOptionsForProgress = (progress?: PlatformRunProgress | null) =>
-    progress?.responseTargetRef
-      ? {
-          ...deliveryOptions,
-          placeholderRef: progress.responseTargetRef,
-          strictTargetRef: true,
-        }
-      : deliveryOptions;
+  const deliveryOptions = responseDeliveryOptions(opts);
+
+  if (opts.durableCampaign && !claimedCampaign && opts.attempts === 2) {
+    await adapter
+      .sendSystemNotice?.(incoming, INTEGRATION_RETRY_NOTICE, {
+        dedupeKey: `integration-retry:${opts.taskId}`,
+      })
+      .catch(() => {});
+  }
 
   let mapping = await getThreadMapping(
     incoming.platform,
@@ -768,6 +1036,9 @@ async function processIncomingMessage(
     reservationId: opts.taskId ?? `integration:${incoming.externalThreadId}`,
   });
   if (!budgetReservations.allowed) {
+    if (claimedCampaign) {
+      await releaseIntegrationCampaignClaim(claimedCampaign);
+    }
     const outgoing = adapter.formatAgentResponse(
       "This channel or requester has reached its configured AI usage budget. An admin can review the budget in Messaging settings.",
     );
@@ -882,220 +1153,30 @@ async function processIncomingMessage(
     });
   }
 
-  let campaign:
-    | {
-        row: IntegrationCampaign;
-        runId: string;
-        leaseToken: string;
-      }
-    | undefined;
-  if (opts.durableCampaign && opts.taskId) {
+  let campaign = claimedCampaign;
+  if (!campaign && opts.durableCampaign && opts.taskId) {
     const created = await createIntegrationCampaign({
       integrationTaskId: opts.taskId,
       threadId,
       turnId: `integration-turn-${opts.taskId}`,
     });
-    if (created.status === "completed") {
-      await releaseApplicableIntegrationBudgets(
-        budgetReservations.reservations,
-      );
-      return { status: "completed" };
-    }
-    if (created.status === "failed") {
-      await releaseApplicableIntegrationBudgets(
-        budgetReservations.reservations,
-      );
-      return { status: "campaign-failed" };
-    }
-    const runId = `integration-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-    const leaseToken = crypto.randomUUID();
-    const claimed = await claimIntegrationCampaign(created.id, {
-      runId,
-      leaseToken,
-      leaseDurationMs: INTEGRATION_CAMPAIGN_LEASE_MS,
-      maxChunks: INTEGRATION_CAMPAIGN_MAX_CHUNKS,
+    const claimed = await claimCampaignForRun({
+      existing: created,
+      taskId: opts.taskId,
+      threadId,
+      incoming,
+      adapter,
+      placeholderRef: opts.placeholderRef,
+      principalType: opts.principalType,
+      orgScope: requestScope.orgScope,
     });
-    if (claimed.kind === "chunk-limit") {
-      const deliveryRunId = `integration-delivery-${crypto.randomUUID()}`;
-      const deliveryLeaseToken = crypto.randomUUID();
-      const deliveryCampaign = await claimIntegrationCampaignDeliveryForTask(
-        opts.taskId,
-        {
-          runId: deliveryRunId,
-          leaseToken: deliveryLeaseToken,
-          leaseDurationMs: INTEGRATION_CAMPAIGN_LEASE_MS,
-        },
-      );
-      if (!deliveryCampaign) {
-        await releaseApplicableIntegrationBudgets(
-          budgetReservations.reservations,
-        );
-        return { status: "campaign-active" };
-      }
-      const exhaustedProgressRef = deliveryCampaign.progressRef
-        ? parseIntegrationProgressRef(deliveryCampaign.progressRef)
-        : null;
-      const exhaustedProgress = exhaustedProgressRef
-        ? await adapter
-            .resumeRunProgress?.(incoming, exhaustedProgressRef)
-            .catch(() => null)
-        : null;
-      const exhaustedMessage = adapter.formatAgentResponse(
-        "I couldn't safely finish this request after several continuation attempts. No completed write will be replayed.",
-      );
-      let deliveryPayload: IntegrationResponseDeliveryTaskPayload = {
-        kind: "response-delivery",
-        incoming,
-        message: exhaustedMessage,
-        principalType: opts.principalType ?? "user",
-        ...(requestScope.orgScope ? { orgScope: requestScope.orgScope } : {}),
-        ...(exhaustedProgress?.responseTargetRef
-          ? {
-              placeholderRef: exhaustedProgress.responseTargetRef,
-              strictTargetRef: true,
-            }
-          : opts.placeholderRef
-            ? { placeholderRef: opts.placeholderRef }
-            : {}),
-        internalThreadId: threadId,
-        campaignTerminalStatus: "failed",
-        ...buildDeliveryHistoryMessageIds(incoming),
-      };
-      try {
-        await stageTaskDeliveryPayload(
-          opts.taskId,
-          JSON.stringify(deliveryPayload),
-        );
-        let receipt: void | PlatformDeliveryReceipt;
-        if (exhaustedProgress) {
-          try {
-            receipt = await exhaustedProgress.complete(exhaustedMessage, {
-              idempotencyKey: integrationResponseIdempotencyKey(opts.taskId),
-            });
-          } catch {
-            receipt = await adapter.sendResponse(
-              exhaustedMessage,
-              incoming,
-              deliveryOptionsForProgress(exhaustedProgress),
-            );
-          }
-        } else {
-          receipt = await adapter.sendResponse(
-            exhaustedMessage,
-            incoming,
-            deliveryOptions,
-          );
-        }
-        if (receipt?.status !== "delivered") {
-          throw new Error(
-            `${incoming.platform} exhaustion response completed without delivery proof`,
-          );
-        }
-        deliveryPayload = {
-          ...deliveryPayload,
-          deliveryReceipt: receipt,
-          deliveredAt: new Date().toISOString(),
-        };
-        await stageTaskDeliveryPayload(
-          opts.taskId,
-          JSON.stringify(deliveryPayload),
-        );
-        await recordIntegrationResponseDelivery(deliveryPayload, receipt);
-        const terminalized = await failIntegrationCampaign(
-          deliveryCampaign.id,
-          {
-            runId: deliveryRunId,
-            leaseToken: deliveryLeaseToken,
-            errorMessage: "Integration campaign exhausted its chunk limit",
-          },
-        );
-        if (!terminalized) {
-          await releaseApplicableIntegrationBudgets(
-            budgetReservations.reservations,
-          );
-          return { status: "campaign-active" };
-        }
-      } catch (error) {
-        await releaseApplicableIntegrationBudgets(
-          budgetReservations.reservations,
-        );
-        return {
-          status: "delivery-pending",
-          payload: deliveryPayload,
-          campaignLease: {
-            campaignId: deliveryCampaign.id,
-            runId: deliveryRunId,
-            leaseToken: deliveryLeaseToken,
-            campaignStatus: "failed",
-          },
-          errorMessage:
-            error instanceof Error
-              ? error.message.slice(0, 1000)
-              : "Integration exhaustion response delivery failed",
-        };
-      }
+    if ("status" in claimed) {
       await releaseApplicableIntegrationBudgets(
         budgetReservations.reservations,
       );
-      return { status: "campaign-failed" };
+      return claimed;
     }
-    if (claimed.kind !== "claimed") {
-      await releaseApplicableIntegrationBudgets(
-        budgetReservations.reservations,
-      );
-      return { status: "campaign-active" };
-    }
-    campaign = { row: claimed.campaign, runId, leaseToken };
-    if (campaign.row.checkpoint) {
-      let waitingForA2A = false;
-      try {
-        waitingForA2A =
-          JSON.parse(campaign.row.checkpoint).waitingForA2A === true;
-      } catch {}
-      if (waitingForA2A) {
-        const a2aOutcome = await getA2AContinuationTaskOutcome(opts.taskId);
-        if (a2aOutcome !== "terminal-delivered") {
-          if (
-            a2aOutcome === "terminal-without-delivery" &&
-            (await reconcileTerminalA2AParentIfDisabled(opts.taskId))
-          ) {
-            await releaseApplicableIntegrationBudgets(
-              budgetReservations.reservations,
-            );
-            return { status: "campaign-failed" };
-          }
-          if (a2aOutcome !== "active") {
-            console.warn(
-              `[integrations] Waiting campaign ${campaign.row.id} has A2A outcome ${a2aOutcome} without terminal delivery proof`,
-            );
-          }
-          const waiting = await waitForA2AIntegrationCampaign(campaign.row.id, {
-            runId: campaign.runId,
-            leaseToken: campaign.leaseToken,
-            nextRunAt: Date.now() + INTEGRATION_CAMPAIGN_A2A_CHECK_MS,
-            progressRef: campaign.row.progressRef,
-          });
-          await releaseApplicableIntegrationBudgets(
-            budgetReservations.reservations,
-          );
-          return {
-            status: waiting ? "campaign-pending" : "campaign-active",
-          };
-        }
-        const completed = await completeIntegrationCampaignTask(
-          campaign.row.id,
-          {
-            integrationTaskId: opts.taskId!,
-            runId: campaign.runId,
-            leaseToken: campaign.leaseToken,
-          },
-        );
-        await releaseApplicableIntegrationBudgets(
-          budgetReservations.reservations,
-        );
-        return { status: completed ? "completed" : "campaign-active" };
-      }
-    }
+    campaign = claimed;
   }
   const existingMessages: EngineMessage[] = [];
   if (thread?.threadData) {
@@ -1143,6 +1224,14 @@ async function processIncomingMessage(
         { type: "text", text: userText + buildCurrentTimeUserContext() },
       ],
     });
+    if (campaign && campaign.row.chunkCount > 1) {
+      await appendUnsavedAttemptContext(
+        messages,
+        checkpointContinuationReason(campaign.row.checkpoint),
+        threadId,
+        campaign.row.turnId,
+      );
+    }
   }
 
   let artifactSecrets: string[];
@@ -1162,15 +1251,34 @@ async function processIncomingMessage(
   const runId =
     campaign?.runId ??
     `integration-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-  const storedProgressRef = campaign?.row.progressRef
-    ? parseIntegrationProgressRef(campaign.row.progressRef)
-    : null;
+  const retryingLostAttempt = Boolean(
+    campaign && retriesLostAttempt(campaign.row),
+  );
+  const storedProgressRef =
+    campaign?.row.progressRef && !retryingLostAttempt
+      ? parseIntegrationProgressRef(campaign.row.progressRef)
+      : null;
   const progress = storedProgressRef
     ? await adapter
         .resumeRunProgress?.(incoming, storedProgressRef)
         .catch(() => null)
-    : await adapter.startRunProgress?.(incoming).catch(() => null);
-  if (campaign && campaign.row.chunkCount > 1 && progress) {
+    : await adapter
+        .startRunProgress?.(
+          incoming,
+          retryingLostAttempt ? { title: INTEGRATION_RETRY_NOTICE } : undefined,
+        )
+        .catch(() => null);
+  if (retryingLostAttempt && !progress) {
+    await adapter
+      .sendSystemNotice?.(incoming, INTEGRATION_RETRY_NOTICE)
+      .catch(() => {});
+  }
+  if (
+    campaign &&
+    campaign.row.chunkCount > 1 &&
+    !retryingLostAttempt &&
+    progress
+  ) {
     await Promise.resolve(
       progress.onEvent({
         type: "agent_call_progress",
@@ -1555,14 +1663,14 @@ async function processIncomingMessage(
                 deliveryReceipt = await adapter.sendResponse(
                   outgoing,
                   incoming,
-                  deliveryOptionsForProgress(progress),
+                  responseDeliveryOptions(opts, progress),
                 );
               }
             } else {
               deliveryReceipt = await adapter.sendResponse(
                 outgoing,
                 incoming,
-                deliveryOptionsForProgress(progress),
+                responseDeliveryOptions(opts, progress),
               );
             }
             if (deliveryReceipt?.status !== "delivered") {

@@ -147,6 +147,23 @@ export async function appendDurableContinuationContext(
   await appendContinuationAndJournal(messages, reason, threadId, turnId);
 }
 
+export async function appendUnsavedAttemptContext(
+  messages: EngineMessage[],
+  reason: AgentLoopContinuationReason,
+  threadId: string,
+  turnId: string,
+): Promise<void> {
+  const { events, persisted } = await readCurrentTurnEventsForResume(
+    threadId,
+    turnId,
+  );
+  const usedTools = events.some(
+    (event) => event.type === "tool_start" || event.type === "tool_done",
+  );
+  if (persisted && !usedTools) return;
+  await appendContinuationAndJournal(messages, reason, threadId, turnId);
+}
+
 async function completedSideEffectInCurrentTurn(
   threadId: string | undefined,
   turnId: string | undefined,
