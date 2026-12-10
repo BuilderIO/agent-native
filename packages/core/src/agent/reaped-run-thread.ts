@@ -142,7 +142,7 @@ export async function foldReapedRunIntoThread(
       thread.threadData,
     );
     // A thread with no messages has no tail for the retry check below to wait
-    // on.
+    // on, so retrying would defer forever and fail every sweep.
     if (repo.messages.length === 0) {
       console.warn(
         `[agent-chat] dropping stopped run ${runId}: thread ${run.threadId} has no messages (turn ${run.turnId})`,
