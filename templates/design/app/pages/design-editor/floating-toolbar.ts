@@ -1,6 +1,6 @@
 import type { EditorMode } from "./types";
 
-export type ToolbarGroupId = "move" | "hand" | "frame" | "text" | "comment";
+export type ToolbarGroupId = "move" | "hand" | "frame" | "text" | "pen" | "comment";
 
 export function getToolbarGroups(
   mode: EditorMode,
@@ -12,6 +12,7 @@ export function getToolbarGroups(
     "hand",
     "frame",
     "text",
+    "pen",
     ...(canComment ? (["comment"] as const) : []),
   ];
 }

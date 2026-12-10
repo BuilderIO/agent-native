@@ -1,13 +1,13 @@
 // oracle-change: Annotate and the Draw tool were removed from Design, so their assertions are gone
 // oracle-change: the Frame and Shapes groups merged into one "frame" group
-// oracle-change: Shapes, Pen and Scale left the toolbar and Hand became its own button; they keep their shortcuts
+// oracle-change: Shapes and Scale left the toolbar and Hand became its own button; Pen is its own button after Text
 import { describe, expect, it } from "vitest";
 
 import { getToolbarGroups } from "./floating-toolbar";
 
 describe("getToolbarGroups", () => {
-  it("offers Move, Hand, Frame, Text and Comment in Design, and in Annotate", () => {
-    const all = ["move", "hand", "frame", "text", "comment"];
+  it("offers Move, Hand, Frame, Text, Pen and Comment in Design, and in Annotate", () => {
+    const all = ["move", "hand", "frame", "text", "pen", "comment"];
     expect(getToolbarGroups("edit", { canComment: true })).toEqual(all);
     expect(getToolbarGroups("comment", { canComment: true })).toEqual(all);
   });
@@ -18,6 +18,7 @@ describe("getToolbarGroups", () => {
       "hand",
       "frame",
       "text",
+      "pen",
     ]);
   });
 

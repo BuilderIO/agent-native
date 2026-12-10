@@ -195,6 +195,7 @@ const handlers = () => ({
   onHand: vi.fn(),
   onFrame: vi.fn(),
   onText: vi.fn(),
+  onPen: vi.fn(),
   onCommentPin: vi.fn(),
   onCapture: vi.fn(),
   onSelectToEdit: vi.fn(),
@@ -230,6 +231,7 @@ async function mount({
               onHand={calls.onHand}
               onFrame={calls.onFrame}
               onText={calls.onText}
+              onPen={calls.onPen}
               onCommentPin={calls.onCommentPin}
               canComment
               onCommands={withCommands ? vi.fn() : undefined}
@@ -291,12 +293,19 @@ const SELECT_LABEL = "designEditor.responsiveInteract.selectToEdit";
 const CAPTURE_LABEL = "designEditor.responsiveInteract.capture";
 const UNREACHABLE = "designEditor.interactCapture.notLoaded";
 
-// oracle-change: Shapes, Pen and Scale left the toolbar, Hand became its own fixed button next to Move, and Frame lost its chevron (a plain 32px button), and Ask agent is reached through / and Quick Actions rather than a button, so the full Design toolbar is 260px and the folding order is Frame, Text, Comment.
+// oracle-change: Shapes and Scale left the toolbar, Pen is its own button after Text, Hand became its own fixed button next to Move, and Frame lost its chevron (a plain 32px button), and Ask agent is reached through / and Quick Actions rather than a button, so the full Design toolbar is 292px and the folding order is Frame, Text, Pen, Comment.
 describe("DesignBottomToolbar folding in Design", () => {
   it("shows every tool on one row when they fit", async () => {
-    await mount({ dock: 260 });
+    await mount({ dock: 292 });
 
-    expect(shownGroups()).toEqual(["move", "hand", "frame", "text", "comment"]);
+    expect(shownGroups()).toEqual([
+      "move",
+      "hand",
+      "frame",
+      "text",
+      "pen",
+      "comment",
+    ]);
     expect(
       container.querySelector("[data-design-toolbar-overflow]"),
     ).toBeNull();
@@ -305,10 +314,10 @@ describe("DesignBottomToolbar folding in Design", () => {
   });
 
   it("folds the trailing tools into More tools, keeping their order and shortcuts", async () => {
-    await mount({ dock: 240 });
+    await mount({ dock: 272 });
 
-    expect(shownGroups()).toEqual(["move", "hand", "frame"]);
-    expect(foldedEntries()).toEqual(["text", "comment"]);
+    expect(shownGroups()).toEqual(["move", "hand", "frame", "text"]);
+    expect(foldedEntries()).toEqual(["pen", "comment"]);
     expect(
       container
         .querySelector("[data-design-toolbar-overflow]")
@@ -322,27 +331,27 @@ describe("DesignBottomToolbar folding in Design", () => {
     const calls = await mount({ dock: 120 });
 
     expect(shownGroups()).toEqual(["move", "hand"]);
-    expect(foldedEntries()).toEqual(["frame", "text", "comment"]);
+    expect(foldedEntries()).toEqual(["frame", "text", "pen", "comment"]);
     await act(async () => entry("text").click());
     expect(calls.onText).toHaveBeenCalledOnce();
   });
 
   it("refolds on resize from cached widths, with hysteresis before growing back", async () => {
-    await mount({ dock: 240 });
-    expect(foldedEntries()).toEqual(["text", "comment"]);
+    await mount({ dock: 272 });
+    expect(foldedEntries()).toEqual(["pen", "comment"]);
 
-    await resizeDock(266);
-    expect(foldedEntries()).toEqual(["text", "comment"]);
-    await resizeDock(268);
+    await resizeDock(298);
+    expect(foldedEntries()).toEqual(["pen", "comment"]);
+    await resizeDock(300);
     expect(foldedEntries()).toEqual([]);
     expect(shownGroups()).toContain("comment");
 
-    await resizeDock(259);
-    expect(foldedEntries()).toEqual(["text", "comment"]);
+    await resizeDock(291);
+    expect(foldedEntries()).toEqual(["pen", "comment"]);
   });
 
   it("subtracts the wrapper's padding and border from the width the tools can use", async () => {
-    await mount({ dock: 260 });
+    await mount({ dock: 292 });
     expect(foldedEntries()).toEqual([]);
 
     const wrapper = must(toolbar().parentElement);
@@ -350,13 +359,13 @@ describe("DesignBottomToolbar folding in Design", () => {
     wrapper.style.paddingRight = "8px";
     wrapper.style.borderLeftWidth = "1px";
     wrapper.style.borderRightWidth = "1px";
-    await resizeDock(260);
+    await resizeDock(292);
 
-    expect(foldedEntries()).toEqual(["text", "comment"]);
+    expect(foldedEntries()).toEqual(["pen", "comment"]);
   });
 
   it("opens the ask bar on / with no toolbar button for it", async () => {
-    await mount({ dock: 260 });
+    await mount({ dock: 292 });
     expect(container.querySelector("[data-tool-id='ask-agent']")).toBeNull();
 
     await act(async () => {
@@ -390,6 +399,7 @@ describe("DesignBottomToolbar sections in Design", () => {
       "|",
       "frame",
       "text",
+      "pen",
       "comment",
       "|",
       "commands",

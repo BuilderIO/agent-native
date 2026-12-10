@@ -386,6 +386,7 @@ describe("DesignBottomToolbar", () => {
         onHand={vi.fn()}
         onFrame={vi.fn()}
         onText={vi.fn()}
+        onPen={vi.fn()}
         onCommentPin={vi.fn()}
         onModeChange={vi.fn()}
         showModeTabs={false}
@@ -414,7 +415,14 @@ describe("DesignBottomToolbar", () => {
   it("offers Move, Hand, Create, Text and Comment in Design, in that order, with no Agent", async () => {
     await renderToolbar();
 
-    expect(groups()).toEqual(["move", "hand", "frame", "text", "comment"]);
+    expect(groups()).toEqual([
+      "move",
+      "hand",
+      "frame",
+      "text",
+      "pen",
+      "comment",
+    ]);
     expect(container.querySelector('[aria-label*="agent" i]')).toBeNull();
   });
 
@@ -440,6 +448,7 @@ describe("DesignBottomToolbar", () => {
       "hand",
       "frame",
       "text",
+      "pen",
       "comment",
       "zoom",
       "designEditor.modes.interact",
@@ -655,7 +664,7 @@ describe("DesignBottomToolbar", () => {
     const onCommentPin = vi.fn();
     await renderToolbar({ onText, onCommentPin });
 
-    for (const group of ["move", "hand", "frame", "text", "comment"])
+    for (const group of ["move", "hand", "frame", "text", "pen", "comment"])
       expect(optionKeys(group)).toEqual([]);
     expect(mainButton("text")?.dataset.primaryShortcut).toBe("T");
     expect(mainButton("comment")?.dataset.primaryShortcut).toBe("C");
@@ -686,7 +695,7 @@ describe("DesignBottomToolbar", () => {
   it("highlights a group while any of its tools is armed, and only that group", async () => {
     await renderToolbar({ activeTool: "frame" });
     expect(pressed("frame")).toBe("true");
-    for (const group of ["move", "hand", "text", "comment"]) {
+    for (const group of ["move", "hand", "text", "pen", "comment"]) {
       expect(pressed(group), group).toBe("false");
     }
 
@@ -713,7 +722,7 @@ describe("DesignBottomToolbar", () => {
 
   it("leaves out Comment where a widget ticket cannot write it", async () => {
     await renderToolbar({ showModeTabs: true, canComment: false });
-    expect(groups()).toEqual(["move", "hand", "frame", "text"]);
+    expect(groups()).toEqual(["move", "hand", "frame", "text", "pen"]);
   });
 
   // oracle-change(templates/design/app/components/design/FileStorageStatusGates.test.tsx): deleted the Image/video dimming test; the option no longer exists.

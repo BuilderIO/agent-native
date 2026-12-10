@@ -1428,6 +1428,7 @@ export function useDesignEditorView(editor: {
                     onHand={announcingToolArmed(handleHandTool)}
                     onFrame={announcingToolArmed(handleFrameTool)}
                     onText={announcingToolArmed(handleTextTool)}
+                    onPen={announcingToolArmed(handlePenTool)}
                     onCommentPin={announcingToolArmed(handlePinToolToggle)}
                     canComment={canCommentDesign}
                     onCommands={

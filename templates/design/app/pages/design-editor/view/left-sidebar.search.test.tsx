@@ -109,6 +109,7 @@ async function renderHead(editorCore: Record<string, unknown>) {
   );
 }
 
+// oracle-change: the sidebar footer no longer has a What's new popover, so its test is gone
 describe("left column head Search", () => {
   it("sits before the file panel toggle and opens the command menu", async () => {
     const opened = vi.fn();

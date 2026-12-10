@@ -30,6 +30,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { PenToolIcon } from "@/components/design/editor/pen-tool-icon";
 import type {
   DesignToolbarOption,
   DesignToolbarOverflowEntry,
@@ -297,6 +298,7 @@ export function DesignBottomToolbar({
   onHand,
   onFrame,
   onText,
+  onPen,
   onCommentPin,
   canComment,
   onCommands,
@@ -322,6 +324,7 @@ export function DesignBottomToolbar({
   onHand: () => void;
   onFrame: () => void;
   onText: () => void;
+  onPen: () => void;
   onCommentPin: () => void;
   /** Comments need a signed-in commenter; a widget's write ticket does not cover them. */
   canComment: boolean;
@@ -454,6 +457,18 @@ export function DesignBottomToolbar({
     options: [],
   };
 
+  const penGroup: ToolbarGroup = {
+    id: "pen",
+    active: activeTool === "pen",
+    label: t("designEditor.tools.pen"),
+    groupLabel: t("designEditor.tools.pen"),
+    icon: <PenToolIcon />,
+    primaryShortcut: "P",
+    description: t("designEditor.toolHelp.pen"),
+    onClick: onPen,
+    options: [],
+  };
+
   const commentGroup: ToolbarGroup = {
     id: "comment",
     active: activeTool === "comment" && mode === "comment" && pinMode,
@@ -471,6 +486,7 @@ export function DesignBottomToolbar({
     hand: handGroup,
     frame: createGroup,
     text: textGroup,
+    pen: penGroup,
     comment: commentGroup,
   };
   const groups = getToolbarGroups(mode, { canComment })

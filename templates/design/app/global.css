@@ -215,6 +215,14 @@ html[data-design-quick-actions] .design-command-menu {
   width: max(var(--design-quick-actions-width), 24rem);
 }
 
+html[data-design-quick-actions] .design-command-menu [cmdk-list] {
+  max-height: min(
+    20rem,
+    100dvh - var(--design-quick-actions-bottom) -
+      var(--design-column-head-height) - var(--space-2) - var(--space-6)
+  );
+}
+
 /* The dialog sets the scrim's color inline, so only !important overrides it. */
 html[data-design-quick-actions] div:has(+ .design-command-menu) {
   background-color: transparent !important;
