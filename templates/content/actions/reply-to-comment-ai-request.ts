@@ -15,6 +15,7 @@ import {
   updateCommentAiRequest,
   verifyCommentAiAttempt,
 } from "../server/lib/comment-ai.js";
+import { commentAiChangeResource } from "../server/lib/document-change-resource.js";
 import { addCommentWithGuard, commentIdForIdempotency } from "./add-comment.js";
 
 const payloadSchema = z.object({
@@ -31,6 +32,7 @@ export default defineAction({
   description:
     "Post one answer in this operation's original thread. Pass the latest attemptId from get-comment-ai-context. If the Page changed while reasoning, this returns refreshRequired; read context and reason again. This operation cannot edit or resolve the Page.",
   schema: payloadSchema,
+  mcpTool: false,
   run: async (args, ctx) => {
     const request = await requireCommentAiRequest("reply");
     if (request.status === "replied") return serializeCommentAiRequest(request);
@@ -133,4 +135,5 @@ export default defineAction({
       throw typed;
     }
   },
+  changeResource: commentAiChangeResource,
 });

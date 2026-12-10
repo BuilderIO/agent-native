@@ -3,6 +3,8 @@ import path from "path";
 
 import type { Plugin, ViteDevServer } from "vite";
 
+import { scanActionDir, type ActionFileEntry } from "../server/action-files.js";
+
 const ACTION_REGISTRY_REFRESH_DELAY_MS = 300;
 
 const SKIP_FILES = new Set([
@@ -69,6 +71,22 @@ const CORE_SHARING_ACTIONS: Array<{ name: string; specifier: string }> = [
     name: "select-chatgpt-subscription-account",
     specifier:
       "@agent-native/core/agent/actions/select-chatgpt-subscription-account",
+  },
+  {
+    name: "get-t3-code-status",
+    specifier: "@agent-native/core/agent/actions/get-t3-code-status",
+  },
+  {
+    name: "disconnect-t3-code",
+    specifier: "@agent-native/core/agent/actions/disconnect-t3-code",
+  },
+  {
+    name: "check-t3-code-address",
+    specifier: "@agent-native/core/agent/actions/check-t3-code-address",
+  },
+  {
+    name: "search-t3-code-threads",
+    specifier: "@agent-native/core/agent/actions/search-t3-code-threads",
   },
   {
     name: "preview-secret-removal",
@@ -208,6 +226,16 @@ const CORE_SHARING_ACTIONS: Array<{ name: string; specifier: string }> = [
       "@agent-native/core/workspace-connections/actions/list-workspace-connection-scopes",
   },
   {
+    name: "list-google-accounts",
+    specifier:
+      "@agent-native/core/workspace-connections/actions/list-google-accounts",
+  },
+  {
+    name: "sync-google-connections",
+    specifier:
+      "@agent-native/core/workspace-connections/actions/sync-google-connections",
+  },
+  {
     name: "upsert-workspace-user-group",
     specifier:
       "@agent-native/core/workspace-connections/actions/upsert-workspace-user-group",
@@ -238,6 +266,16 @@ const CORE_SHARING_ACTIONS: Array<{ name: string; specifier: string }> = [
   {
     name: "context-restore",
     specifier: "@agent-native/core/agent/context-xray/actions/context-restore",
+  },
+  {
+    name: "context-leave-out-list",
+    specifier:
+      "@agent-native/core/agent/context-xray/actions/context-leave-out-list",
+  },
+  {
+    name: "context-leave-out-set",
+    specifier:
+      "@agent-native/core/agent/context-xray/actions/context-leave-out-set",
   },
   {
     name: "context-report",
@@ -481,46 +519,31 @@ const CORE_SHARING_ACTIONS: Array<{ name: string; specifier: string }> = [
     specifier:
       "@agent-native/core/review/suggestions/actions/decide-resource-suggestion",
   },
+  {
+    name: "reopen-resource-suggestion",
+    specifier:
+      "@agent-native/core/review/suggestions/actions/reopen-resource-suggestion",
+  },
 ];
 
-function isRuntimeSourceFile(filename: string): boolean {
-  if (!/\.(ts|js)$/.test(filename)) return false;
-  if (/\.d\.ts$/.test(filename)) return false;
-  if (/\.(test|spec)\.(ts|js)$/.test(filename)) return false;
-  return true;
-}
-
-function scanActionFiles(actionsDir: string): string[] {
-  let files: string[];
-  try {
-    files = fs.readdirSync(actionsDir);
-  } catch {
-    return [];
-  }
-  return files.filter((f) => {
-    if (!isRuntimeSourceFile(f)) return false;
-    const name = f.replace(/\.(ts|js)$/, "");
-    if (name.startsWith("_")) return false;
-    if (SKIP_FILES.has(name)) return false;
+function scanActionFiles(actionsDir: string): ActionFileEntry[] {
+  return scanActionDir(actionsDir, SKIP_FILES).filter(({ relPath }) => {
     try {
-      const content = fs.readFileSync(path.join(actionsDir, f), "utf-8");
+      const content = fs.readFileSync(path.join(actionsDir, relPath), "utf-8");
       const reexportsDefaultAction =
         /export\s*\{\s*default\s*\}\s*from\s*["'][^"']+["']/.test(content);
       const exportsActionFactory =
         /export\s+default\s+(?:(?:create|define)[A-Z][A-Za-z0-9]*Action|defineActionFactory)\s*\(/.test(
           content,
         );
-      if (
-        !content.includes("defineAction") &&
-        !reexportsDefaultAction &&
-        !exportsActionFactory
-      ) {
-        return false;
-      }
+      return (
+        content.includes("defineAction") ||
+        reexportsDefaultAction ||
+        exportsActionFactory
+      );
     } catch {
       return false;
     }
-    return true;
   });
 }
 
@@ -627,10 +650,7 @@ function findWorkspaceCoreActionsDir(projectRoot: string): string | null {
   return null;
 }
 
-function generateActionArtifacts(
-  actionsDir: string,
-  projectRoot: string,
-): void {
+function collectActionSources(actionsDir: string, projectRoot: string) {
   const outDir = path.resolve(projectRoot, ".generated");
   const relActionsDir = path.relative(outDir, actionsDir).replace(/\\/g, "/");
 
@@ -640,30 +660,39 @@ function generateActionArtifacts(
     ? scanActionFiles(workspaceActionsDir)
     : [];
 
-  const templateActionNames = new Set<string>(
-    actionFiles.map((f) => f.replace(/\.(ts|js)$/, "")),
-  );
+  const templateActionNames = new Set<string>(actionFiles.map((f) => f.name));
   const registeredActionNames = new Set(templateActionNames);
 
-  const actionSources = actionFiles.map((f) => {
-    const name = f.replace(/\.(ts|js)$/, "");
-    return {
-      name,
-      relPath: `${relActionsDir}/${name}`,
-    };
-  });
+  const actionSources = actionFiles.map(({ name, relPath }) => ({
+    name,
+    relPath: `${relActionsDir}/${relPath.replace(/\.(ts|js)$/, "")}`,
+  }));
 
   if (workspaceActionsDir) {
-    for (const f of workspaceActionFiles) {
-      const name = f.replace(/\.(ts|js)$/, "");
+    for (const { name, relPath: fileRel } of workspaceActionFiles) {
       if (registeredActionNames.has(name)) continue;
       const relPath = path
-        .relative(outDir, path.join(workspaceActionsDir, name))
+        .relative(
+          outDir,
+          path.join(workspaceActionsDir, fileRel.replace(/\.(ts|js)$/, "")),
+        )
         .replace(/\\/g, "/");
       actionSources.push({ name, relPath });
       registeredActionNames.add(name);
     }
   }
+
+  return { outDir, actionSources, registeredActionNames };
+}
+
+function generateActionArtifacts(
+  actionsDir: string,
+  projectRoot: string,
+): void {
+  const { outDir, actionSources, registeredActionNames } = collectActionSources(
+    actionsDir,
+    projectRoot,
+  );
 
   const typeEntries = actionSources.map(({ name, relPath }) => {
     return `    "${name}": ActionEntry<typeof import("${relPath}")>;`;
@@ -832,4 +861,54 @@ export function actionTypesPlugin(): Plugin {
 export function generateActionRegistryForProject(projectRoot: string): void {
   const actionsDir = path.resolve(projectRoot, "actions");
   generateActionArtifacts(actionsDir, projectRoot);
+}
+
+/**
+ * Writes `.generated/actions-registry.lazy.ts`: the same registry, except each
+ * action in `manifest` is a dynamic import plus its build-time metadata, so the
+ * server loads an action's module only when something uses it.
+ */
+export function writeLazyActionRegistryForProject(
+  projectRoot: string,
+  manifest: Record<string, unknown>,
+): string {
+  const actionsDir = path.resolve(projectRoot, "actions");
+  const { outDir, actionSources } = collectActionSources(
+    actionsDir,
+    projectRoot,
+  );
+  const imports: string[] = [];
+  const entries: string[] = [];
+  const names = new Set<string>();
+  const add = (name: string, specifier: string) => {
+    names.add(name);
+    if (name in manifest) {
+      entries.push(
+        `  ${JSON.stringify(name)}: lazyActionModule(${JSON.stringify(name)}, manifest[${JSON.stringify(name)}], () => import(${JSON.stringify(specifier)})),`,
+      );
+      return;
+    }
+    const ident = toIdent(name);
+    imports.push(`import * as ${ident} from ${JSON.stringify(specifier)};`);
+    entries.push(`  ${JSON.stringify(name)}: ${ident},`);
+  };
+  for (const { name, relPath } of actionSources) add(name, relPath);
+  for (const entry of CORE_SHARING_ACTIONS) {
+    if (!names.has(entry.name)) add(entry.name, entry.specifier);
+  }
+  const content = `// AUTO-GENERATED by @agent-native/core deploy build — do not edit manually.
+import { lazyActionModule } from "@agent-native/core/server";
+${imports.join("\n")}
+
+const manifest: Record<string, unknown> = JSON.parse(${JSON.stringify(JSON.stringify(manifest))});
+
+const modules: Record<string, unknown> = {
+${entries.join("\n")}
+};
+
+export default modules;
+`;
+  const filePath = path.join(outDir, "actions-registry.lazy.ts");
+  writeIfChanged(filePath, content);
+  return filePath;
 }

@@ -17,6 +17,62 @@ const DEST_HTML = `<!doctype html><html><body>
 </body></html>`;
 
 describe("code-layer source identity", () => {
+  it("rejects a projected position after another paragraph takes its place", () => {
+    const source = { kind: "design-file" as const, fileId: "screen-a" };
+    const html = '<main id="root"><p>Original</p></main>';
+    const changed = html.replace("<p>", "<p>Sibling</p><p>");
+    const paragraph = buildCodeLayerProjection(html, { source }).nodes.find(
+      (node) => node.tag === "p",
+    );
+    if (!paragraph) throw new Error("Original paragraph missing");
+    for (const target of [
+      { nodeId: paragraph.id },
+      { nodeId: paragraph.id, selector: paragraph.selector },
+      { nodeId: "html:oldprojection", selector: paragraph.selector },
+    ]) {
+      const edit = applyVisualEdit(
+        changed,
+        { kind: "textContent", target, value: "Edited" },
+        { source },
+      );
+      expect(edit.result.status).toBe("conflict");
+      expect(edit.content).toBe(changed);
+    }
+    const fresh = buildCodeLayerProjection(changed, { source }).nodes.find(
+      (node) => node.tag === "p" && node.textSnippet === "Original",
+    );
+    if (!fresh) throw new Error("Shifted paragraph missing");
+    const edit = applyVisualEdit(
+      changed,
+      { kind: "textContent", target: { nodeId: fresh.id }, value: "Edited" },
+      { source },
+    );
+    expect(edit.content).toBe(
+      '<main id="root"><p>Sibling</p><p>Edited</p></main>',
+    );
+  });
+
+  it("refuses a projected position after a same-shaped reorder", () => {
+    const source = { kind: "design-file" as const, fileId: "screen-a" };
+    const original = "<main><p>Original</p><p>Other</p></main>";
+    const changed = "<main><p>Other</p><p>Original</p></main>";
+    const node = buildCodeLayerProjection(original, { source }).nodes.find(
+      (node) => node.tag === "p",
+    );
+    if (!node) throw new Error("Original paragraph missing");
+    const result = applyVisualEdit(
+      changed,
+      {
+        kind: "textContent",
+        target: { nodeId: node.id, selector: node.path },
+        value: "Edited",
+      },
+      { source },
+    );
+    expect(result.result.status).toBe("conflict");
+    expect(result.content).toBe(changed);
+  });
+
   it("stamps a selected source node through its unique selector without invalidating sibling ids", () => {
     const source = { kind: "design-file" as const, fileId: "screen-a" };
     const originalProjection = buildCodeLayerProjection(SOURCE_HTML, {

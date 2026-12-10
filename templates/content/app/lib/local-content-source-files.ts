@@ -3,7 +3,7 @@ import type { Document, DocumentSourceInfo } from "@shared/api";
 import {
   CONTENT_SOURCE_ROOT,
   parseContentSourceFile,
-  serializeContentSourceDocument,
+  updateContentSourceFile,
 } from "@shared/content-source";
 
 import { getDesktopContentFiles } from "./desktop-content-files";
@@ -91,7 +91,7 @@ export type LocalSourceDocumentReadResult =
       runtime: "browser" | "desktop";
       revision?: DesktopContentFileRevision;
     }
-  | { ok: false; error: string; unavailable?: boolean };
+  | { ok: false; error: string; unavailable?: boolean; missing?: boolean };
 
 export type LinkedLocalSourceChange = DesktopContentFilesChange & {
   sourcePath: string;
@@ -102,7 +102,13 @@ export type LinkedLocalSourceWatchResult =
   | { ok: false; error: string; unavailable?: boolean };
 
 export type LinkedLocalSourceWriteOptions = {
-  expectedRevision?: string;
+  expectedRevision?: string | undefined;
+  changed?: LinkedLocalSourceChanges;
+};
+
+type LinkedLocalSourceChanges = {
+  description?: string | undefined;
+  icon?: Document["icon"] | undefined;
 };
 
 const LOCAL_FILES_DB_NAME = "content-local-files";
@@ -235,9 +241,31 @@ function resolveSourcePathForFolders<T extends { sourcePrefix?: string }>(
   return null;
 }
 
-async function resolveBrowserSourceForPath(filePath: string) {
+function resolveSourcePathForRoot<
+  T extends { id?: string; sourcePrefix?: string },
+>(
+  filePath: string,
+  rootPath: string,
+  folders: T[],
+): { folder: T; path: string } | null {
+  const folder = folders.find((candidate) => candidate.id === rootPath);
+  if (folder) return { folder, path: filePath };
+  const [prefix, ...rest] = filePath.split("/").filter(Boolean);
+  const prefixed =
+    prefix === rootPath && rest.length > 0
+      ? folders.find((candidate) => candidate.sourcePrefix === rootPath)
+      : undefined;
+  return prefixed ? { folder: prefixed, path: rest.join("/") } : null;
+}
+
+async function resolveBrowserSourceForPath(
+  filePath: string,
+  source: DocumentSourceInfo | undefined,
+) {
   const directories = await readPersistedSourceDirectories();
-  const resolved = resolveSourcePathForFolders(filePath, directories);
+  const resolved = source?.rootPath
+    ? resolveSourcePathForRoot(filePath, source.rootPath, directories)
+    : resolveSourcePathForFolders(filePath, directories);
   if (!resolved) return null;
   return {
     handle: resolved.folder.handle,
@@ -257,16 +285,17 @@ async function resolveDesktopSourceForPath(
     result.folders && result.folders.length > 0
       ? result.folders
       : [result.folder];
-  const sourceFolder = source?.rootPath
-    ? folders.find(
+  const rootPath = source?.rootPath;
+  if (rootPath) {
+    const sourceFolder =
+      folders.find((folder) => folder.id === rootPath) ??
+      folders.find(
         (folder) =>
-          folder.id === source.rootPath ||
-          folder.sourcePrefix === source.rootPath ||
-          folder.name === source.rootPath,
-      )
-    : undefined;
-  if (sourceFolder) {
-    return { api: desktopFiles, folder: sourceFolder, path: filePath };
+          folder.sourcePrefix === rootPath || folder.name === rootPath,
+      );
+    return sourceFolder
+      ? { api: desktopFiles, folder: sourceFolder, path: filePath }
+      : null;
   }
   const resolved = resolveSourcePathForFolders(filePath, folders);
   if (!resolved && folders.length > 1) {
@@ -370,14 +399,18 @@ async function writeBrowserFile(
   };
 }
 
-async function browserFileRevision(content: string) {
+async function sha256Hex(content: string) {
   const digest = await crypto.subtle.digest(
     "SHA-256",
     new TextEncoder().encode(content),
   );
-  return `sha256:${Array.from(new Uint8Array(digest), (byte) =>
+  return Array.from(new Uint8Array(digest), (byte) =>
     byte.toString(16).padStart(2, "0"),
-  ).join("")}`;
+  ).join("");
+}
+
+async function browserFileRevision(content: string) {
+  return `sha256:${await sha256Hex(content)}`;
 }
 
 async function readBrowserFile(root: LocalDirectoryHandle, filePath: string) {
@@ -404,52 +437,28 @@ async function readBrowserFile(root: LocalDirectoryHandle, filePath: string) {
   };
 }
 
-const MANAGED_SOURCE_FRONTMATTER_KEYS = new Set([
-  "id",
-  "title",
-  "description",
-  "parentId",
-  "icon",
-  "position",
-  "isFavorite",
-  "hideFromSearch",
-  "visibility",
-  "updatedAt",
-]);
-
-const SOURCE_FRONTMATTER_RE =
-  /^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n\r?\n|\r?\n|$)/;
-
-export function sourceFileContent(document: Document, existingSource?: string) {
-  const serialized = serializeContentSourceDocument({
-    id: document.id,
-    parentId: document.parentId,
+export function sourceFileContent(
+  document: Document,
+  path: string,
+  existingSource: string,
+  changed: LinkedLocalSourceChanges = {},
+) {
+  const file = parseContentSourceFile(path, existingSource);
+  const writes = (field: keyof LinkedLocalSourceChanges) =>
+    changed[field] !== undefined || file[field] === undefined;
+  return updateContentSourceFile(path, existingSource, {
     title: document.title,
     content: document.content,
-    description: document.description,
-    icon:
-      typeof document.icon === "string"
-        ? document.icon
-        : serializeIconValue(parseIconValue(document.icon)),
-    position: document.position,
-    isFavorite: document.isFavorite,
-    hideFromSearch: document.hideFromSearch,
-    visibility: document.visibility,
-    updatedAt: document.updatedAt,
+    ...(writes("description") ? { description: document.description } : {}),
+    ...(writes("icon")
+      ? {
+          icon:
+            typeof document.icon === "string"
+              ? document.icon
+              : serializeIconValue(parseIconValue(document.icon)),
+        }
+      : {}),
   });
-  const existingFrontmatter = existingSource?.match(SOURCE_FRONTMATTER_RE)?.[1];
-  if (!existingFrontmatter) return serialized;
-
-  const preservedLines = existingFrontmatter.split(/\r?\n/).filter((line) => {
-    const key = line.match(/^([A-Za-z][A-Za-z0-9_-]*):/)?.[1];
-    return !key || !MANAGED_SOURCE_FRONTMATTER_KEYS.has(key);
-  });
-  if (preservedLines.length === 0) return serialized;
-
-  return serialized.replace(
-    "\n---\n\n",
-    `\n${preservedLines.join("\n")}\n---\n\n`,
-  );
 }
 
 function documentFromSourceContent(input: {
@@ -479,8 +488,8 @@ function documentFromSourceContent(input: {
       description: parsed.description ?? input.base.description,
       icon: parsed.icon === undefined ? null : parsed.icon,
       position: parsed.position ?? input.base.position,
-      isFavorite: parsed.isFavorite ?? false,
-      hideFromSearch: parsed.hideFromSearch ?? false,
+      isFavorite: parsed.isFavorite ?? input.base.isFavorite,
+      hideFromSearch: parsed.hideFromSearch ?? input.base.hideFromSearch,
       visibility: parsed.visibility ?? input.base.visibility,
       updatedAt: input.updatedAt,
       source: input.source,
@@ -540,7 +549,12 @@ export async function writeDocumentToLinkedLocalSource(
         error: `Local file "${filePath}" was not found.`,
       };
     }
-    const content = sourceFileContent(document, existingSource);
+    const content = sourceFileContent(
+      document,
+      desktopSource.path,
+      existingSource,
+      options.changed,
+    );
     const expectedRevision =
       options.expectedRevision ?? current.revisions?.[desktopSource.path];
     if (!expectedRevision) {
@@ -574,11 +588,12 @@ export async function writeDocumentToLinkedLocalSource(
       ok: true,
       path: filePath,
       runtime: "desktop",
-      revision: result.revisions?.[desktopSource.path],
+      revision:
+        result.revisions?.[desktopSource.path] ?? (await sha256Hex(content)),
     };
   }
 
-  const browserSource = await resolveBrowserSourceForPath(filePath);
+  const browserSource = await resolveBrowserSourceForPath(filePath, source);
   if (!browserSource) {
     return {
       ok: false,
@@ -604,7 +619,12 @@ export async function writeDocumentToLinkedLocalSource(
       error: `Local file "${filePath}" has no observed revision.`,
     };
   }
-  const content = sourceFileContent(document, existingSource.content);
+  const content = sourceFileContent(
+    document,
+    browserSource.path,
+    existingSource.content,
+    options.changed,
+  );
   const result = await writeBrowserFile(
     browserSource.handle,
     browserSource.path,
@@ -721,7 +741,11 @@ export async function readDocumentFromLinkedLocalSource(
     if (!result.ok) return { ok: false, error: result.error };
     const content = result.sources?.[desktopSource.path];
     if (content === undefined) {
-      return { ok: false, error: `Local file "${filePath}" was not found.` };
+      return {
+        ok: false,
+        missing: true,
+        error: `Local file "${filePath}" was not found.`,
+      };
     }
     const updatedAt = result.folder.updatedAt ?? new Date().toISOString();
     const read = documentFromSourceContent({
@@ -740,7 +764,7 @@ export async function readDocumentFromLinkedLocalSource(
       : read;
   }
 
-  const browserSource = await resolveBrowserSourceForPath(filePath);
+  const browserSource = await resolveBrowserSourceForPath(filePath, source);
   if (!browserSource) {
     return {
       ok: false,
@@ -771,6 +795,13 @@ export async function readDocumentFromLinkedLocalSource(
     });
     return read.ok ? { ...read, revision: file.revision } : read;
   } catch (error) {
+    if (error instanceof Error && error.name === "NotFoundError") {
+      return {
+        ok: false,
+        missing: true,
+        error: `Local file "${filePath}" was not found.`,
+      };
+    }
     return {
       ok: false,
       error:

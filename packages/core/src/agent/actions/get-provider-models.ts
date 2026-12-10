@@ -8,7 +8,7 @@ import {
   PROVIDER_MODEL_SELECTION_PROVIDERS,
   ProviderModelSelectionError,
   readProviderModelSelection,
-  recommendedProviderModels,
+  recommendedProviderModelsAsync,
   resolveEffectiveProviderModelSelection,
   type ProviderModelSelectionProvider,
   type ProviderModelSelectionRow,
@@ -42,6 +42,7 @@ export default defineAction({
   }),
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: false,
   run: async (args, ctx) => {
     if (!ctx?.userEmail) fail("Not authenticated.", { statusCode: 401 });
     const selectionCtx = { userEmail: ctx.userEmail, orgId: ctx.orgId ?? null };
@@ -62,10 +63,10 @@ export default defineAction({
     try {
       const entries = await Promise.all(
         providers.map(async (provider) => {
-          const effective = await resolveEffectiveProviderModelSelection(
-            provider,
-            selectionCtx,
-          );
+          const [effective, recommended] = await Promise.all([
+            resolveEffectiveProviderModelSelection(provider, selectionCtx),
+            recommendedProviderModelsAsync(provider),
+          ]);
           const rows: Partial<
             Record<ProviderModelSelectionScope, ProviderModelSelectionRow>
           > = {};
@@ -79,7 +80,7 @@ export default defineAction({
           return {
             provider,
             label: providerLabel(provider),
-            recommendedModels: [...recommendedProviderModels(provider)],
+            recommendedModels: [...recommended],
             state: effective.state,
             ...(effective.state === "unreadable"
               ? { error: effective.error }
@@ -87,7 +88,7 @@ export default defineAction({
             models:
               effective.state === "selected"
                 ? effective.models
-                : [...recommendedProviderModels(provider)],
+                : [...recommended],
             rows,
           };
         }),

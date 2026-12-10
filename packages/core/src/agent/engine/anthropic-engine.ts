@@ -7,10 +7,12 @@ import {
 } from "../../server/credential-provider.js";
 import {
   allowsSamplingParams,
+  ANTHROPIC_THINKING_BINDING_BETA,
   anthropicManualThinkingBudget,
   claudeAdaptiveThinking,
   isUnsetReasoningEffort,
   normalizeReasoningEffortForModel,
+  supportsAnthropicThinkingBlockBinding,
   supportsClaudeAdaptiveThinking,
 } from "../../shared/reasoning-effort.js";
 import { ANTHROPIC_MODEL_CONFIG } from "../model-config.js";
@@ -177,7 +179,10 @@ class AnthropicEngine implements AgentEngine {
 
     const toolNameMap = createProviderToolNameMap(opts.tools, opts.messages);
     const tools = engineToolsToAnthropic(
-      limitProviderTools(opts.tools),
+      [
+        ...limitProviderTools(opts.tools.filter((tool) => !tool.deferLoading)),
+        ...opts.tools.filter((tool) => tool.deferLoading),
+      ],
       toolNameMap,
     );
     const messages = engineMessagesToAnthropic(opts.messages, toolNameMap);
@@ -232,6 +237,16 @@ class AnthropicEngine implements AgentEngine {
       }
     }
 
+    const bindThinking =
+      (extra.thinking as { type?: string } | undefined)?.type === "adaptive" &&
+      supportsAnthropicThinkingBlockBinding(opts.model);
+    if (bindThinking) {
+      extra.thinking = {
+        ...(extra.thinking as object),
+        block_binding: { prefix_mismatch_behavior: "drop_block" },
+      };
+    }
+
     const samplingAllowed = allowsSamplingParams({
       model: opts.model,
       thinkingEnabled: Boolean(extra.thinking),
@@ -249,11 +264,18 @@ class AnthropicEngine implements AgentEngine {
     if (volatile) systemBlocks.push({ type: "text", text: volatile });
 
     let cachedTools = tools;
-    if (cacheEnabled && tools.length > 0) {
+    const lastCacheableToolIndex = tools.reduce(
+      (last, tool, index) => (tool.defer_loading ? last : index),
+      -1,
+    );
+    const lastCacheableTool =
+      lastCacheableToolIndex < 0 ? undefined : tools.at(lastCacheableToolIndex);
+    if (cacheEnabled && lastCacheableTool !== undefined) {
       cachedTools = [...tools];
-      const last = { ...cachedTools[cachedTools.length - 1] } as any;
-      last.cache_control = stablePrefixCacheControl();
-      cachedTools[cachedTools.length - 1] = last;
+      cachedTools[lastCacheableToolIndex] = {
+        ...lastCacheableTool,
+        cache_control: stablePrefixCacheControl(),
+      } as (typeof tools)[number];
     }
 
     let cachedMessages = messages;
@@ -305,6 +327,9 @@ class AnthropicEngine implements AgentEngine {
         providerDispatched = true;
         return client.messages.stream(requestParams, {
           signal: firstEventAbort.signal,
+          ...(bindThinking
+            ? { headers: { "anthropic-beta": ANTHROPIC_THINKING_BINDING_BETA } }
+            : {}),
         });
       });
       if (!dispatch.started) return;
@@ -389,7 +414,9 @@ class AnthropicEngine implements AgentEngine {
             ? "tool_use"
             : stopReason === "max_tokens"
               ? "max_tokens"
-              : "end_turn",
+              : stopReason === "refusal"
+                ? "refusal"
+                : "end_turn",
       };
     } catch (err: any) {
       if (privateContent) {

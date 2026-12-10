@@ -312,7 +312,7 @@ function renderDataWidget(context: ToolRendererContext) {
         {modelName && (
           <p
             data-testid="data-widget-semantic-model-attribution"
-            className="px-3 pb-3 text-xs text-muted-foreground"
+            className="px-3 pb-3 text-xs text-fg-muted"
           >
             {modelName}
           </p>
@@ -340,8 +340,8 @@ function BuiltinToolRendererSkeleton({ framed = true }: { framed?: boolean }) {
       aria-label={t("agentChat.widget.loadingToolResult")}
       className={
         framed
-          ? "my-1.5 h-24 animate-pulse rounded-lg border border-border bg-muted/30"
-          : "h-24 animate-pulse bg-muted/30"
+          ? "my-1.5 h-24 animate-pulse rounded-lg border border-line bg-fill-neutral/30"
+          : "h-24 animate-pulse bg-fill-neutral/30"
       }
     />
   );

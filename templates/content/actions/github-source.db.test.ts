@@ -142,6 +142,32 @@ const github = vi.hoisted(() => {
   };
 });
 
+const webhookReceiver = vi.hoisted(() => ({
+  host: "hooks.example.com",
+  sent: 0,
+}));
+vi.mock("@agent-native/core/extensions/url-safety", async (importOriginal) => {
+  const actual =
+    await importOriginal<
+      typeof import("@agent-native/core/extensions/url-safety")
+    >();
+  const isReceiver = (url: string) =>
+    new URL(url).hostname === webhookReceiver.host;
+  return {
+    ...actual,
+    isBlockedExtensionUrlWithDns: vi.fn(async (url: string) =>
+      isReceiver(url) ? false : actual.isBlockedExtensionUrlWithDns(url),
+    ),
+    ssrfSafeFetch: vi.fn(
+      async (...args: Parameters<typeof actual.ssrfSafeFetch>) => {
+        if (!isReceiver(String(args[0]))) return actual.ssrfSafeFetch(...args);
+        webhookReceiver.sent += 1;
+        return new Response(null, { status: 200 });
+      },
+    ),
+  };
+});
+
 vi.mock("../server/lib/github-source-client.js", async (importOriginal) => {
   const original =
     await importOriginal<
@@ -456,11 +482,13 @@ let mutateDocumentBody: typeof import("./_document-edit-mutation.js").mutateDocu
 let documentRevisionToken: typeof import("./_document-edit-mutation.js").documentRevisionToken;
 let syncGitHubSource: typeof import("./_github-source.js").syncGitHubSource;
 let getDocument: typeof import("./get-document.js").default;
+let readDocumentFile: typeof import("./read-document-file.js").default;
 let runGitHubSourceSweep: typeof import("./_github-source-freshness.js").runGitHubSourceSweep;
 let refreshBeforeRead: typeof import("./_github-source-freshness.js").refreshGitHubSourceBeforeRead;
 let liveCopyPage: typeof import("../server/test-support/live-copy-page.js");
 let configureProperty: typeof import("./configure-document-property.js").default;
 let setFreezeRule: typeof import("./set-blocks-field-freeze-rule.js").default;
+let createWebhook: typeof import("./create-content-webhook.js").default;
 let spaceId: string;
 
 const as = async <T>(run: () => T | Promise<T>): Promise<Awaited<T>> =>
@@ -468,6 +496,7 @@ const as = async <T>(run: () => T | Promise<T>): Promise<Awaited<T>> =>
 
 beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${path}`;
+  process.env.SECRETS_ENCRYPTION_KEY ??= "github-source-webhooks-test-key";
   const db = await import("../server/db/index.js");
   getDb = db.getDb;
   schema = db.schema;
@@ -501,10 +530,12 @@ beforeAll(async () => {
   ({ mutateDocumentBody, documentRevisionToken } =
     await import("./_document-edit-mutation.js"));
   getDocument = (await import("./get-document.js")).default;
+  readDocumentFile = (await import("./read-document-file.js")).default;
   liveCopyPage = await import("../server/test-support/live-copy-page.js");
   configureProperty = (await import("./configure-document-property.js"))
     .default;
   setFreezeRule = (await import("./set-blocks-field-freeze-rule.js")).default;
+  createWebhook = (await import("./create-content-webhook.js")).default;
   ({ runGitHubSourceSweep, refreshGitHubSourceBeforeRead: refreshBeforeRead } =
     await import("./_github-source-freshness.js"));
   await as(() =>
@@ -3366,6 +3397,23 @@ describe("GitHub folder freshness", () => {
     expect(page.content).toContain("Answers moved to the forum.");
   });
 
+  it("brings a stale GitHub page up to date when another app reads it as a file", async () => {
+    const { database } = await linkBaseFolder();
+    const faq = (await liveRows(database.id)).find(
+      (row) => row.sourcePath === "docs/faq.md",
+    );
+    if (!faq) throw new Error("docs/faq.md has no row");
+    github.commit({ ...BASE_FILES, "docs/faq.md": EDITED_FAQ });
+    await checkedAgo(database.id, 2 * 60_000);
+    const file = await as(() =>
+      readDocumentFile.run({ operation: "read", id: faq.documentId, page: 1 }),
+    );
+    expect(file).toMatchObject({
+      format: "markdown",
+      content: expect.stringContaining("Answers moved to the forum."),
+    });
+  });
+
   it("answers a read from what Content has when GitHub fails", async () => {
     const { database } = await linkBaseFolder();
     await checkedAgo(database.id, 2 * 60_000);
@@ -3865,6 +3913,9 @@ describe("GitHub folder freshness", () => {
   });
 
   it("syncs every stale link in the background as the person who linked it", async () => {
+    await getDb()
+      .update(schema.contentDatabaseSources)
+      .set({ lastRefreshedAt: new Date().toISOString() });
     const stale = await linkBaseFolder();
     const recent = await linkBaseFolder();
     const trashed = await linkBaseFolder();
@@ -4764,5 +4815,95 @@ describe("Filling a big folder", () => {
       );
       expect(relinked).toMatchObject({ sync: { state: "synced", created: 2 } });
     }
+  });
+});
+
+describe("GitHub folder webhooks", () => {
+  async function events(webhookId: string) {
+    const deliveries = schema.contentWebhookDeliveries;
+    let rows: Array<typeof deliveries.$inferSelect> = [];
+    await vi.waitFor(
+      async () => {
+        rows = await getDb()
+          .select()
+          .from(deliveries)
+          .where(eq(deliveries.webhookId, webhookId))
+          .orderBy(deliveries.sequence);
+        for (const row of rows) {
+          expect(row.leaseToken).toBeNull();
+          expect(row.attempts).toBeGreaterThan(0);
+        }
+      },
+      { timeout: 10_000, interval: 50 },
+    );
+    return rows.map((row) => ({
+      eventType: row.eventType,
+      ...JSON.parse(row.payloadJson),
+    }));
+  }
+
+  it("a sync that changes rows sends one source.synced, and new rows send row.created after the first import", async () => {
+    github.commit(BASE_FILES);
+    const database = await newCollection();
+    const { webhook } = await as(() =>
+      createWebhook.run({
+        url: `https://${webhookReceiver.host}/sync`,
+        databaseId: database.id,
+        events: ["row.created", "source.synced"],
+      }),
+    );
+
+    await as(() =>
+      linkFolder.run({ databaseId: database.id, url: FOLDER_URL }),
+    );
+    const linked = await events(webhook.id);
+    expect(linked).toHaveLength(1);
+    expect(linked[0]).toMatchObject({
+      eventType: "source.synced",
+      documentId: database.documentId,
+      databaseId: database.id,
+      data: {
+        sourceId: await sourceId(database.id),
+        sourceType: "github",
+        trigger: "link",
+        state: "synced",
+        firstImport: true,
+        created: 3,
+        renamed: 0,
+        trashed: 0,
+        remaining: 0,
+      },
+    });
+
+    github.commit({
+      ...BASE_FILES,
+      "docs/faq.md": "# Frequently asked\n\nAnswers moved to the forum.\n",
+      "docs/changelog.md": "# Changelog\n\nFirst entry.\n",
+    });
+    await as(() => syncFolder.run({ databaseId: database.id }));
+    const synced = await events(webhook.id);
+    expect(synced.map((event) => event.eventType)).toEqual([
+      "source.synced",
+      "row.created",
+      "source.synced",
+    ]);
+    const added = (await liveRows(database.id)).find(
+      (row) => row.sourcePath === "docs/changelog.md",
+    );
+    assert(added);
+    expect(synced[1]).toMatchObject({
+      documentId: added.documentId,
+      data: { title: "Changelog", origin: "sync" },
+    });
+    expect(synced[2].data).toMatchObject({
+      trigger: "manual",
+      state: "synced",
+      firstImport: false,
+      created: 1,
+      updated: 1,
+    });
+
+    await as(() => syncFolder.run({ databaseId: database.id }));
+    expect(await events(webhook.id)).toHaveLength(3);
   });
 });

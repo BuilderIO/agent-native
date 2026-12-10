@@ -1,10 +1,18 @@
 import type { AgentActionScope } from "../agent/types.js";
+import { registerViewportModeProbe } from "../application-state/navigate-write-guard.js";
 import type { TrackingEventScope } from "../observability/tracing.js";
 import { registerBackgroundWorkerProbe } from "../provider-api/interactive-scope.js";
 import type { ContextStatus } from "../shared/context-status.js";
 import type { FirstRunBuilderCreditsV2RequestAssignment } from "../shared/first-run-builder-credits-experiment.js";
 import type { ReasoningEffort } from "../shared/reasoning-effort.js";
+import {
+  normalizeViewportMode,
+  type ViewportMode,
+} from "../shared/viewport-mode.js";
 import type { SignupAttributionContext } from "./attribution.js";
+import type { RequestMemo } from "./request-memo.js";
+
+export { normalizeViewportMode, type ViewportMode };
 
 type AsyncLocalStorageLike<T> = {
   getStore(): T | undefined;
@@ -64,9 +72,11 @@ function processEnv(name: string): string | undefined {
 
 /**
  * The tab a request from no browser tab acts on for tab-scoped app state:
- * the tab of this app the user used last, or none used recently.
+ * a tab explicitly requested by `x-agent-native-browser-tab`, the tab of this
+ * app the user used last, or none used recently.
  */
 export type BrowserTabTarget =
+  | { kind: "requested"; tabId: string }
   | { kind: "last-used"; tabId: string; usedAt: number }
   | { kind: "unavailable" };
 
@@ -83,13 +93,17 @@ export interface RequestRunContext {
   /** The browser tab the request came from. */
   browserTabId?: string;
   /**
-   * For an MCP tool call by a signed-in user, which came from no tab: the tab
-   * whose tab-scoped app state (navigation, navigate commands, selection) the
-   * call reads and writes. Unlike `browserTabId`, it doesn't make the call
-   * that tab's own, so the tab still sees the call's changes as someone
-   * else's.
+   * For an MCP or A2A call from no tab: the tab whose tab-scoped app state
+   * (navigation, navigate commands, selection) the call reads and writes.
+   * Unlike `browserTabId`, it doesn't make the call that tab's own, so the tab
+   * still sees the call's changes as someone else's.
    */
   browserTabTarget?: BrowserTabTargetSlot;
+  /**
+   * Whether a cross-app request is acting on the visible foreground viewport
+   * or running a background lookup that must not hijack foreground navigation.
+   */
+  viewportMode?: ViewportMode;
   chatScope?: {
     type: string;
     id: string;
@@ -99,6 +113,7 @@ export interface RequestRunContext {
   userApiKey?: string;
   userApiKeyEnvVar?: string;
   threadId?: string;
+  contextLeaveOut?: ReadonlySet<string>;
   runId?: string;
   systemPrompt?: string;
   engine?: import("../agent/engine/types.js").AgentEngine;
@@ -150,9 +165,32 @@ export interface RequestRunContext {
   excludedActionNames?: readonly string[];
 }
 
+export interface AnStudioOwner {
+  email: string;
+  orgId: string | null;
+}
+
+export interface AnStudioKey {
+  privateKey: string;
+  spaceId: string;
+  builderUserId: string;
+}
+
+export interface AnStudioRequestContext {
+  owner: AnStudioOwner;
+  anUserId: string;
+  /** Replaced in place when Builder refuses the key as inactive. */
+  key: AnStudioKey;
+}
+
 export interface RequestContext {
   /** Set by the action HTTP boundary after cookie-session and UI-capability proof. */
   provenUiRequest?: boolean;
+  /**
+   * Set by the action HTTP boundary when the app's own page sent the request,
+   * proven or not. For analytics labels only; it never authorizes anything.
+   */
+  appPageRequest?: boolean;
   /**
    * The id the server stamps on this request's response, so a failure captured
    * anywhere in the request names the id the person sees on screen.
@@ -174,11 +212,25 @@ export interface RequestContext {
   providerKeyOrg?: { orgId: string; userEmail: string };
   /** Provenance set only after a stored org service token is verified. */
   verifiedServiceIdentity?: { userEmail: string; orgId: string };
+  /**
+   * Set only after the receiver confirmed that the person who tagged a chat
+   * bot in a channel is a member of `orgId`. The channel's shared account
+   * (`userEmail`) then gets member-level access in that org and no more.
+   */
+  verifiedChannelMember?: {
+    userEmail: string;
+    orgId: string;
+    requesterEmail: string;
+  };
   identityAuthenticatedAtMs?: number;
   identitySessionToken?: string;
   /** Signed MCP credential issue time, used to revoke derived widget grants. */
   mcpCredentialIssuedAtMs?: number | null;
+  /** OAuth scopes of the MCP caller, preserved for forwarded Dispatch actions. */
+  mcpOAuthScopes?: string[] | null;
   authUserId?: string;
+  /** The design owner whose Studio key every Builder call in this context uses. */
+  anStudio?: AnStudioRequestContext;
   agentRunAnonymous?: boolean;
   userName?: string;
   orgId?: string;
@@ -194,6 +246,8 @@ export interface RequestContext {
   /** Ticket identity for a signed embed capability; never a user identity. */
   capabilitySessionId?: string;
   timezone?: string;
+  /** The locale the requesting UI resolved; a supported locale code only. */
+  locale?: string;
   /** Date calculation default, not a detected or persistable user preference. */
   dateTimezoneFallback?: "UTC";
   /**
@@ -203,6 +257,8 @@ export interface RequestContext {
    */
   browserSessionId?: string;
   trackingScope?: TrackingEventScope;
+  /** Shared by every context nested in one request; see `requestMemoKey`. */
+  requestMemo?: RequestMemo;
   /**
    * Browser attribution captured before a Better Auth signup crosses into its
    * async user-create hook. Analytics-only; never used for authorization.
@@ -235,6 +291,12 @@ export interface RequestContext {
   /** True only when this server received the request directly on 127.0.0.1. */
   isDirectLoopbackRequest?: boolean;
   isIntegrationCaller?: boolean;
+  /**
+   * Inbound webhook verification runs as the channel config owner, but a
+   * signing secret must come from the deployment or the owner's workspace,
+   * never from a row the owner can write for themselves alone.
+   */
+  skipUserScopeSecrets?: boolean;
   integration?: {
     taskId: string;
     attempts?: number;
@@ -493,6 +555,12 @@ export function runWithRequestContext<T>(
     context = { ...context, trackingScope: inheritedContext.trackingScope };
   }
   if (
+    context.requestMemo === undefined &&
+    inheritedContext?.requestMemo !== undefined
+  ) {
+    context = { ...context, requestMemo: inheritedContext.requestMemo };
+  }
+  if (
     context.a2aIdentityAssurance === undefined &&
     inheritedContext?.a2aIdentityAssurance !== undefined
   ) {
@@ -500,6 +568,16 @@ export function runWithRequestContext<T>(
       ...context,
       a2aIdentityAssurance: inheritedContext.a2aIdentityAssurance,
     };
+  }
+  const inheritedChannelMember = inheritedContext?.verifiedChannelMember;
+  if (
+    context.verifiedChannelMember === undefined &&
+    inheritedChannelMember &&
+    context.userEmail?.trim().toLowerCase() ===
+      inheritedChannelMember.userEmail &&
+    context.orgId === inheritedChannelMember.orgId
+  ) {
+    context = { ...context, verifiedChannelMember: inheritedChannelMember };
   }
   const contextUserEmail = context.userEmail?.trim().toLowerCase();
   if (contextUserEmail) {
@@ -722,6 +800,10 @@ export function getRequestTimezone(): string | undefined {
   return processEnv("AGENT_USER_TIMEZONE");
 }
 
+export function getRequestLocale(): string | undefined {
+  return als.getStore()?.locale;
+}
+
 export function getRequestDateTimezone(): string | undefined {
   return getRequestTimezone() ?? als.getStore()?.dateTimezoneFallback;
 }
@@ -767,3 +849,4 @@ export function ensureRequestRunContext(): RequestRunContext | undefined {
 registerBackgroundWorkerProbe(
   () => getRequestRunContext()?.isBackgroundWorker === true,
 );
+registerViewportModeProbe(() => getRequestRunContext()?.viewportMode);

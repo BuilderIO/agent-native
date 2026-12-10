@@ -411,6 +411,14 @@ function applyDefaultSsrCacheHeader(
       headers.set(name, value);
     }
   }
+  if (
+    status >= 200 &&
+    status < 400 &&
+    !headers.has("access-control-allow-origin") &&
+    (headers.get("content-type")?.toLowerCase() ?? "").includes("text/html")
+  ) {
+    headers.set("access-control-allow-origin", "*");
+  }
 }
 
 function applyDefaultSpeculationRulesHeader(
@@ -552,7 +560,10 @@ export function createH3SSRHandler(getBuild: () => unknown) {
     const isLegacyRecovery = isLegacyChunkRecoveryRequest(event.url);
     const p = stripChunkRecoveryPathSuffix(appPath);
     if (isFrameworkOrAssetPath(p)) {
-      return new Response(null, { status: 404 });
+      return new Response(null, {
+        status: 404,
+        headers: ssrCacheHeadersWithin(resolveSsrCachePolicy(), 0),
+      });
     }
     try {
       const request = requestForAnonymousSsr(

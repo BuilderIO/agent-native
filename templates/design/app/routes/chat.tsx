@@ -56,7 +56,7 @@ export default function ChatRoute() {
   }, []);
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-background">
+    <div className="flex h-full min-h-0 flex-col bg-surface-app">
       <AgentChatSurface
         composerContextProvider={DesignComposerContextProvider}
         mode="page"

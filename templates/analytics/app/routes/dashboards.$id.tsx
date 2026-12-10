@@ -32,6 +32,10 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
   };
 }
 
+export function clientLoader() {
+  return { preview: null, origin: "", basePath: "" };
+}
+
 export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
   if (!loaderData?.preview) {
     return [{ title: enUSMessages.routeTitles.dashboard }];

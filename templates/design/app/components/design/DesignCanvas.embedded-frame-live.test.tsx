@@ -8,6 +8,7 @@ import { localRuntimeUrls } from "./design-canvas/local-runtime";
 import { DesignCanvas } from "./DesignCanvas";
 
 vi.mock("./design-canvas/native-public-worker-preview", () => ({
+  mayContainNativeEffectsManifest: () => false,
   prepareNativePublicWorkerPreviewDocument: () => null,
   connectNativePublicWorkerPreview: () => () => undefined,
 }));
@@ -1157,7 +1158,7 @@ describe("DesignCanvas live embedded-frame offset", () => {
     document.documentElement.style.setProperty("--foreground", "0 0% 10%");
     document.documentElement.style.setProperty("--border", "0 0% 90%");
     document.documentElement.style.setProperty(
-      "--design-editor-accent-color",
+      "--canvas-accent",
       "hsl(205 100% 53%)",
     );
     const content =
@@ -1188,7 +1189,7 @@ describe("DesignCanvas live embedded-frame offset", () => {
       )?.[1];
 
       expect(editorThemeScript).toBeDefined();
-      expect(editorThemeScript).toContain("--design-editor-accent-color");
+      expect(editorThemeScript).toContain("--canvas-accent");
       expect(editorThemeScript).toContain(
         "window.__anEditorBridgeThemeVars = vars",
       );

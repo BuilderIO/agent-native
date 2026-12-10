@@ -6,6 +6,7 @@ import {
 } from "../agent/durable-background.js";
 import { VERIFIED_TURN_GRANT_CONTEXT_KEY } from "../agent/durable-turn-grant.js";
 import { getAppConfig } from "../app-config/index.js";
+import { parseRequestLocale } from "../localization/shared.js";
 import {
   runWithProviderInteractiveScope,
   type ProviderTurnGrant,
@@ -19,6 +20,10 @@ import {
   SYNTHETIC_TRAFFIC_HEADER,
   isSyntheticTrafficValue,
 } from "../shared/test-traffic.js";
+import {
+  normalizeViewportMode,
+  type ViewportMode,
+} from "../shared/viewport-mode.js";
 import { ForbiddenError } from "../sharing/errors.js";
 import {
   CREDENTIAL_MEMBERSHIP_UNAVAILABLE_MESSAGE,
@@ -143,6 +148,11 @@ export function readAgentRunTimezone(event: H3Event): string | undefined {
   return normalizeAgentRunTimezone(Array.isArray(raw) ? raw[0] : raw);
 }
 
+export function readAgentRunLocale(event: H3Event): string | undefined {
+  const raw = readHeaderValue(event, "x-user-locale");
+  return parseRequestLocale(Array.isArray(raw) ? raw[0] : raw);
+}
+
 function normalizeAgentRunTimezone(value: unknown): string | undefined {
   return typeof value === "string" &&
     value.trim().length > 0 &&
@@ -184,12 +194,22 @@ function readDurableBrowserSessionId(event: H3Event): string | undefined {
 
 const SAFE_BROWSER_TAB_ID_RE = /^[A-Za-z0-9_-]{1,96}$/;
 
+export const VIEWPORT_MODE_HEADER = "x-agent-native-viewport-mode";
+
 export function readBrowserTabIdHeader(event: H3Event): string | undefined {
   const raw = readHeaderValue(event, "x-agent-native-browser-tab");
   const value = Array.isArray(raw) ? raw[0] : raw;
   if (typeof value !== "string") return undefined;
   const trimmed = value.trim();
   return SAFE_BROWSER_TAB_ID_RE.test(trimmed) ? trimmed : undefined;
+}
+
+export function readViewportModeHeader(
+  event: H3Event,
+): ViewportMode | undefined {
+  const raw = readHeaderValue(event, VIEWPORT_MODE_HEADER);
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  return normalizeViewportMode(value);
 }
 
 export function readAnalyticsClientPlatformHeader(
@@ -227,6 +247,7 @@ export function seedAgentRunOwnerContext(
 export async function seedBackgroundAgentRunOwnerContext(
   event: H3Event,
   runId: string,
+  initiatorSignature?: unknown,
 ): Promise<AgentRunOwnerContext> {
   const { getTurnInitiatorByRun } = await import("../agent/run-store.js");
   const initiator = await getTurnInitiatorByRun(runId);
@@ -235,6 +256,39 @@ export async function seedBackgroundAgentRunOwnerContext(
       statusCode: 409,
       statusMessage: "Agent turn initiator is unavailable",
     });
+  }
+  const { hasConfiguredA2ASecret } = await import("../a2a/auth-policy.js");
+  if (hasConfiguredA2ASecret()) {
+    const { verifyDispatchedTurnInitiator } =
+      await import("../integrations/internal-token.js");
+    if (!verifyDispatchedTurnInitiator(runId, initiator, initiatorSignature)) {
+      throw createError({
+        statusCode: 409,
+        statusMessage: "Agent turn initiator does not match its dispatch",
+      });
+    }
+  }
+  if (!initiator.anonymous && initiator.orgId) {
+    const { isOrgMember } = await import("../org/membership.js");
+    let member: boolean;
+    try {
+      member = await isOrgMember(initiator.orgId, initiator.email, {
+        requestEvent: event,
+      });
+    } catch (error) {
+      throw createError({
+        statusCode: 503,
+        statusMessage: "Agent turn initiator membership is unavailable",
+        cause: error,
+      });
+    }
+    if (!member) {
+      throw createError({
+        statusCode: 403,
+        statusMessage:
+          "Agent turn initiator is no longer an organization member",
+      });
+    }
   }
   return seedAgentRunOwnerContext(event, {
     owner: initiator.email,
@@ -441,6 +495,7 @@ export async function resolveAgentRunRequestContext(options: {
 }): Promise<RequestContext> {
   const { orgId, orgScope } = await resolveAgentRunOrgScope(options);
   const timezone = readAgentRunTimezone(options.event);
+  const locale = readAgentRunLocale(options.event);
   const browserSessionId = options.isBackgroundWorker
     ? readDurableBrowserSessionId(options.event)
     : readBrowserSessionIdHeader(options.event);
@@ -476,6 +531,9 @@ export async function resolveAgentRunRequestContext(options: {
           (durableRequestContext as Record<string, unknown>).timezone,
         )
       : undefined;
+  const durableLocale = parseRequestLocale(
+    (durableRequestContext as { locale?: unknown } | null | undefined)?.locale,
+  );
   const run = {
     ...(options.isBackgroundWorker ? { isBackgroundWorker: true } : {}),
     ...(waitUntil ? { waitUntil } : {}),
@@ -500,6 +558,7 @@ export async function resolveAgentRunRequestContext(options: {
     userName: options.ownerContext.name,
     orgId,
     timezone: timezone ?? durableTimezone,
+    ...((locale ?? durableLocale) ? { locale: locale ?? durableLocale } : {}),
     ...(browserSessionId ? { browserSessionId } : {}),
     ...(clientPlatform ? { clientPlatform } : {}),
     ...(isSyntheticTraffic ? { isSyntheticTraffic: true } : {}),

@@ -3,11 +3,16 @@ import { z } from "zod";
 
 import {
   actionCallEmitsChange,
+  actionCallIsAutomatic,
   actionCallIsRetrySafe,
   actionChangeResource,
+  classifyActionCall,
 } from "./action-call-classification.js";
+import { LazyActionNotLoadedError } from "./action-frame.js";
 import { defineAction } from "./action.js";
 import { createAgentEngineScriptEntries } from "./server/agent-chat/script-entries.js";
+import { deployedAction } from "./server/lazy-actions.harness.js";
+import { ensureActionEntryLoaded } from "./server/lazy-actions.js";
 
 const emits = (entry: object, params: unknown, fallbackReadOnly = false) =>
   actionCallEmitsChange(entry as never, params, fallbackReadOnly);
@@ -129,6 +134,48 @@ describe("actionCallIsRetrySafe", () => {
   });
 });
 
+describe("actionCallIsAutomatic", () => {
+  const ctx = { caller: "frontend" };
+
+  it("labels only a declaration that is exactly true", () => {
+    expect(actionCallIsAutomatic({ automatic: true }, {}, ctx)).toBe(true);
+    expect(actionCallIsAutomatic({ automatic: false }, {}, ctx)).toBe(false);
+    expect(actionCallIsAutomatic({}, {}, ctx)).toBe(false);
+  });
+
+  it("asks a predicate with the arguments and the call's context", () => {
+    const automatic = vi.fn(
+      (input: { force?: boolean }, call: { caller: string }) =>
+        call.caller === "frontend" && !input.force,
+    );
+    expect(actionCallIsAutomatic({ automatic }, {}, ctx)).toBe(true);
+    expect(actionCallIsAutomatic({ automatic }, { force: true }, ctx)).toBe(
+      false,
+    );
+    expect(actionCallIsAutomatic({ automatic }, {}, { caller: "tool" })).toBe(
+      false,
+    );
+    expect(automatic).toHaveBeenCalledWith({ force: true }, ctx);
+  });
+
+  it("counts a truthy or throwing predicate's call as one someone asked for", () => {
+    expect(
+      actionCallIsAutomatic({ automatic: () => 1 as never }, {}, ctx),
+    ).toBe(false);
+    expect(
+      actionCallIsAutomatic(
+        {
+          automatic: () => {
+            throw new Error("bad input");
+          },
+        },
+        {},
+        ctx,
+      ),
+    ).toBe(false);
+  });
+});
+
 describe("actionChangeResource", () => {
   const resource = { resourceType: "document", resourceId: "doc-1" };
 
@@ -210,5 +257,47 @@ describe("actionChangeResource", () => {
     } finally {
       warn.mockRestore();
     }
+  });
+});
+
+describe("an action a deploy build has not loaded yet", () => {
+  const module = {
+    default: defineAction({
+      description: "Save a note",
+      schema: z.object({ title: z.string() }),
+      planMode: { effect: () => "read" as const },
+      retrySafe: () => true,
+      changeResource: (input: { title: string }) => ({
+        resourceType: "note",
+        resourceId: input.title,
+      }),
+      run: async () => ({ ok: true }),
+    }),
+  };
+
+  it("throws instead of answering for its predicates", async () => {
+    const entry = deployedAction("save-note", module);
+    const args = { title: "a" };
+
+    expect(() => classifyActionCall(entry, args)).toThrow(
+      LazyActionNotLoadedError,
+    );
+    expect(() => actionCallIsRetrySafe(entry, args)).toThrow(
+      LazyActionNotLoadedError,
+    );
+    expect(() => actionChangeResource(entry, args, {})).toThrow(
+      LazyActionNotLoadedError,
+    );
+
+    await ensureActionEntryLoaded(entry);
+    expect(classifyActionCall(entry, args)).toEqual({
+      readOnly: true,
+      planModeRead: true,
+    });
+    expect(actionCallIsRetrySafe(entry, args)).toBe(true);
+    expect(actionChangeResource(entry, args, {})).toEqual({
+      resourceType: "note",
+      resourceId: "a",
+    });
   });
 });

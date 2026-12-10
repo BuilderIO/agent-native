@@ -36,6 +36,15 @@ How to export designs and generate handoff documentation for developers converti
   failure instead of pretending that a downloadable image exists. The editor's
   Download PNG remains the faithful client-side path for localhost/fusion
   screens that are not stored HTML.
+
+  Size limits for the server render behind the editor's PNG export
+  (`render-export-png`): up to 100 MB total of embedded images and fonts, and
+  25 MB per file (provisional). Pixel limits are unchanged: 16,384 px per side,
+  64 megapixels per render, and 32 megapixels across embedded images. When the
+  PNG is larger than the host's request ceiling and file storage is connected,
+  the action returns a download link that expires within an hour instead of the
+  image. Without file storage, a PNG over the ceiling is still returned directly
+  if it is 20 MB or less; a larger one fails with an explicit error.
   PNG and PDF are sRGB: a color written as `oklch()` or `color(display-p3 ...)`
   that sRGB cannot show is rendered as its CSS Color 4 gamut-mapped sRGB
   fallback (lightness and hue kept, chroma reduced), not the browser's clip.
@@ -53,6 +62,15 @@ How to export designs and generate handoff documentation for developers converti
   Output dimensions are the crop size times `pixelRatio`, bounded to 4096 pixels
   per edge and 8,388,608 pixels total. Poll `get-native-local-export` with the
   exact request and tab IDs; only `completed` provides the protected PNG URL.
+
+- **A screen pinned in a Content page**: Content asks Design for a picture of
+  one screen with `capture-design-screen`, and for a design's sharing, screen
+  fingerprints and open comments with `get-design-screen-status`. Both answer
+  only another Agent-Native app's call, made as the signed-in person, and only
+  for designs that person can open; neither is yours to call. To pin a screen
+  in a page, use Content's own `capture-design-screen` with the screen's copied
+  link (`/design/<designId>?screen=<fileId>`). A screen with live native
+  effects can't be pinned; export it with the live editor's PNG path instead.
 
 - **Deploy preview**: `deploy-design-preview` triggers a preview deploy for a
   fusion-backed design branch. It requires the design's source to advertise
@@ -94,7 +112,7 @@ The exported HTML:
 - With multiple HTML screens, embeds each in its own isolated viewport, stacked
   vertically
 - Includes project CSS in each screen document
-- Appends JSX files to the first screen
+- Mounts default-exported React JSX/TSX components in the first screen. Each component can import React and its JSX runtime. Keep relative modules and other package imports in a source ZIP for the target project build. JSX-typed HTML markup is also supported.
 - Works when double-clicked in any modern browser
 
 ### ZIP Export
@@ -347,4 +365,4 @@ Before exporting or handing off, the user may want to duplicate the design for f
 pnpm action duplicate-design --id <designId> --title "Landing Page v2"
 ```
 
-This creates a deep copy with new IDs for the design and all its files. The original stays untouched.
+This creates a deep copy with new IDs for the design and all its files, including its pages: each file stays on its page. The original stays untouched.

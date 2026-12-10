@@ -65,6 +65,111 @@ export function getFocusedLineupScale(args: {
   return Math.max(args.minScale, Math.min(args.maxScale, fit));
 }
 
+const LINEUP_FIT_GUTTER = { x: 180, y: 96 };
+
+export interface LineupFitViewport {
+  width: number;
+  height: number;
+  insetLeft: number;
+  insetRight: number;
+}
+
+export function getLineupFitScale(args: {
+  bounds: { width: number; height: number };
+  viewport: LineupFitViewport;
+  scale: number;
+  minScale: number;
+}): number {
+  const { bounds, viewport, scale, minScale } = args;
+  const availableWidth = Math.max(
+    0,
+    viewport.width - viewport.insetLeft - viewport.insetRight,
+  );
+  const widthFit =
+    bounds.width > 0
+      ? Math.max(
+          minScale,
+          (availableWidth - LINEUP_FIT_GUTTER.x) / bounds.width,
+        )
+      : scale;
+  const heightFit =
+    bounds.height > 0
+      ? Math.max(
+          minScale,
+          (viewport.height - LINEUP_FIT_GUTTER.y) / bounds.height,
+        )
+      : scale;
+  return Math.min(scale, widthFit, heightFit);
+}
+
+export function getLineupFitOrigin(args: {
+  bounds: { width: number; height: number };
+  viewport: LineupFitViewport;
+  scale: number;
+  anchorOverflowTopLeft: boolean;
+}): Point {
+  const { bounds, viewport, scale } = args;
+  const availableWidth = Math.max(
+    0,
+    viewport.width - viewport.insetLeft - viewport.insetRight,
+  );
+  const centred = {
+    x: viewport.insetLeft + (availableWidth - bounds.width * scale) / 2,
+    y: (viewport.height - bounds.height * scale) / 2,
+  };
+  if (!args.anchorOverflowTopLeft) return centred;
+  return {
+    x: Math.max(centred.x, viewport.insetLeft),
+    y: Math.max(centred.y, 0),
+  };
+}
+
+export function anchorLineupPanOnContent(args: {
+  pan: Point;
+  scale: number;
+  viewport: LineupFitViewport;
+  frames: readonly { geometry: FrameGeometry }[];
+}): Point {
+  const { pan, scale, viewport, frames } = args;
+  if (!(scale > 0) || frames.length === 0) return pan;
+  const boxes = frames.map(({ geometry }) => getRotatedFrameAABB(geometry));
+  const showsAFrame = (at: Point) => {
+    const toCanvasX = (screenX: number) =>
+      (screenX - at.x) / scale - SURFACE_PADDING;
+    const toCanvasY = (screenY: number) =>
+      (screenY - at.y) / scale - SURFACE_PADDING;
+    const left = toCanvasX(viewport.insetLeft);
+    const right = toCanvasX(viewport.width - viewport.insetRight);
+    const top = toCanvasY(0);
+    const bottom = toCanvasY(viewport.height);
+    return boxes.some(
+      (box) =>
+        box.left < right &&
+        box.left + box.width > left &&
+        box.top < bottom &&
+        box.top + box.height > top,
+    );
+  };
+  if (showsAFrame(pan)) return pan;
+  const first = boxes.reduce((best, box) =>
+    box.top < best.top || (box.top === best.top && box.left < best.left)
+      ? box
+      : best,
+  );
+  const onFirstRow = {
+    x: pan.x,
+    y: LINEUP_FIT_GUTTER.y / 2 - (SURFACE_PADDING + first.top) * scale,
+  };
+  if (showsAFrame(onFirstRow)) return onFirstRow;
+  return {
+    x:
+      viewport.insetLeft +
+      LINEUP_FIT_GUTTER.x / 2 -
+      (SURFACE_PADDING + first.left) * scale,
+    y: onFirstRow.y,
+  };
+}
+
 /**
  * Margin a widget leaves around the artboard it fits: roomy in a wide pane,
  * thin in a narrow one, where a fixed margin would leave only a sliver.

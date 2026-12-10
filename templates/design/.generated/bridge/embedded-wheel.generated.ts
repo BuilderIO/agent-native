@@ -30,6 +30,9 @@ export const embeddedWheelBridgeScript: string = `"use strict";
     var wheelReadTimer = null;
     var wheelSeq = 0;
     var hostAnswersWheels = false;
+    var pendingAnimationCheck = null;
+    var awaitingParsedDocument = false;
+    var refreshFrozenAnimations = false;
     var frozenAnimationTargets = /* @__PURE__ */ new Set();
     var frozenAnimationSlots = /* @__PURE__ */ new Set();
     function managedAnimationNames(rules, names) {
@@ -54,13 +57,21 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       }
       return ":root" + (parts.length ? ">" + parts.join(">") : "");
     }
-    function animationSafetyRules() {
+    var managedNamesCache = null;
+    function managedNames() {
+      if (managedNamesCache) return managedNamesCache;
       var managed = /* @__PURE__ */ new Set();
       var styles = document.querySelectorAll("style[data-agent-native-motion]");
       for (var i = 0; i < styles.length; i++) {
         var sheet = styles[i].sheet;
         if (sheet) managedAnimationNames(sheet.cssRules, managed);
       }
+      managedNamesCache = managed;
+      return managed;
+    }
+    function animationSafetyRules() {
+      managedNamesCache = null;
+      var managed = managedNames();
       var output = "";
       var inspected = /* @__PURE__ */ new Set();
       frozenAnimationTargets.clear();
@@ -97,7 +108,7 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       }
       return output;
     }
-    function syncEditingSafetyStyle() {
+    function syncEditingSafetyStyle(discover = true) {
       var currentStyle = freezeStyle || document.querySelector(
         "style[data-agent-native-editing-safety-style]"
       );
@@ -113,16 +124,60 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       freezeStyle = currentStyle || document.createElement("style");
       freezeStyle.setAttribute("data-agent-native-editing-safety-style", "");
       var css = "html,body{transition:none!important;scroll-behavior:auto!important}body *:not([data-agent-native-edit-overlay]):not([data-agent-native-edit-overlay] *){transition:none!important;scroll-behavior:auto!important}body *:not([data-agent-native-edit-overlay]):not([data-agent-native-edit-overlay] *)::before,body *:not([data-agent-native-edit-overlay]):not([data-agent-native-edit-overlay] *)::after{transition:none!important}";
-      if (freezeStyle.sheet) freezeStyle.sheet.disabled = true;
+      var hasFrozenAnimationRules = frozenAnimationTargets.size > 0 || (freezeStyle.textContent || "").indexOf("animation-name:") !== -1;
+      var sheet = freezeStyle.sheet;
+      var disableForRead = !!(sheet && hasFrozenAnimationRules);
+      if (disableForRead && sheet) sheet.disabled = true;
       try {
-        css += animationSafetyRules();
+        if (discover) css += animationSafetyRules();
         if (freezeStyle.textContent !== css) freezeStyle.textContent = css;
         if (!freezeStyle.isConnected) document.head.appendChild(freezeStyle);
       } finally {
-        if (freezeStyle.sheet) freezeStyle.sheet.disabled = false;
+        if (disableForRead && sheet) {
+          sheet.disabled = false;
+        }
       }
     }
-    syncEditingSafetyStyle();
+    function checkAnimationsAfterLayout(refreshFrozen) {
+      if (!editingSafetyEnabled) return;
+      refreshFrozenAnimations || (refreshFrozenAnimations = refreshFrozen);
+      if (pendingAnimationCheck || awaitingParsedDocument) return;
+      if (document.readyState === "loading") {
+        awaitingParsedDocument = true;
+        document.addEventListener("readystatechange", function parsed() {
+          if (document.readyState === "loading") return;
+          document.removeEventListener("readystatechange", parsed);
+          awaitingParsedDocument = false;
+          checkAnimationsAfterLayout(false);
+        });
+        return;
+      }
+      if (typeof ResizeObserver === "undefined") {
+        refreshFrozenAnimations = false;
+        syncEditingSafetyStyle();
+        return;
+      }
+      pendingAnimationCheck = new ResizeObserver(function() {
+        pendingAnimationCheck?.disconnect();
+        pendingAnimationCheck = null;
+        var refresh = refreshFrozenAnimations;
+        refreshFrozenAnimations = false;
+        if (editingSafetyEnabled && (refresh || document.getAnimations().some(function(animation) {
+          return animation instanceof CSSAnimation;
+        })))
+          syncEditingSafetyStyle();
+      });
+      pendingAnimationCheck.observe(document.documentElement);
+    }
+    function refreshEditingSafety() {
+      if (document.readyState === "loading") {
+        syncEditingSafetyStyle(false);
+        checkAnimationsAfterLayout(true);
+      } else {
+        syncEditingSafetyStyle();
+      }
+    }
+    refreshEditingSafety();
     function inlineAnimationDeclarations(value) {
       return (value || "").split(";").filter(function(declaration) {
         return /^\\s*(?:--[\\w-]+|(?:-webkit-)?animation(?:-[\\w-]+)?)\\s*:/.test(
@@ -136,27 +191,46 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       });
     }
     new MutationObserver(function(records) {
-      var changed = records.some(function(record) {
+      if (!editingSafetyEnabled) return;
+      for (var record of records) {
         var target = record.target instanceof Element ? record.target : record.target.parentElement;
         var style = target && target.closest("style");
-        if (style) return style !== freezeStyle;
-        if (record.type === "attributes") {
-          if (!target || target.closest("[data-agent-native-edit-overlay]"))
-            return false;
-          if (record.attributeName === "style")
-            return inlineAnimationDeclarations(record.oldValue) !== inlineAnimationDeclarations(target.getAttribute("style"));
-          return target.getAnimations({ subtree: true }).length > 0 || containsFrozenAnimationTarget(target);
+        if (style) {
+          if (style !== freezeStyle) {
+            managedNamesCache = null;
+            checkAnimationsAfterLayout(true);
+          }
+          continue;
         }
-        if (target && containsFrozenAnimationTarget(target)) return true;
-        if (Array.from(record.removedNodes).some(function(node) {
-          return node instanceof Element && containsFrozenAnimationTarget(node);
-        }))
-          return true;
-        return Array.from(record.addedNodes).concat(Array.from(record.removedNodes)).some(function(node) {
-          return node instanceof Element && node !== freezeStyle && (node.matches("style") || !!node.querySelector("style") || node.getAnimations({ subtree: true }).length > 0);
-        });
-      });
-      if (changed) syncEditingSafetyStyle();
+        if (!target || target.closest("[data-agent-native-edit-overlay]"))
+          continue;
+        if (record.type === "attributes") {
+          if (record.attributeName === "style") {
+            if (inlineAnimationDeclarations(record.oldValue) !== inlineAnimationDeclarations(target.getAttribute("style"))) {
+              checkAnimationsAfterLayout(true);
+            }
+          } else {
+            checkAnimationsAfterLayout(containsFrozenAnimationTarget(target));
+          }
+          continue;
+        }
+        if (containsFrozenAnimationTarget(target)) {
+          checkAnimationsAfterLayout(true);
+          continue;
+        }
+        if (freezeStyle && Array.from(record.removedNodes).includes(freezeStyle)) {
+          checkAnimationsAfterLayout(true);
+        }
+        for (var node of [...record.addedNodes, ...record.removedNodes]) {
+          if (!(node instanceof Element) || node === freezeStyle || node.hasAttribute("data-agent-native-edit-overlay"))
+            continue;
+          var hasStyle = node.matches("style") || !!node.querySelector("style");
+          if (hasStyle) managedNamesCache = null;
+          checkAnimationsAfterLayout(
+            hasStyle || containsFrozenAnimationTarget(node)
+          );
+        }
+      }
     }).observe(document.documentElement, {
       childList: true,
       characterData: true,
@@ -165,24 +239,33 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       attributeFilter: ["class", "style"],
       attributeOldValue: true
     });
-    window.addEventListener("resize", syncEditingSafetyStyle);
+    window.addEventListener("resize", function() {
+      checkAnimationsAfterLayout(true);
+    });
     document.addEventListener(
       "animationstart",
       function(event) {
         var target = event.target;
-        if (editingSafetyEnabled && target instanceof Element && !frozenAnimationSlots.has(
+        if (!editingSafetyEnabled || !(target instanceof Element) || frozenAnimationSlots.has(
           animationTargetSelector(target) + (event.pseudoElement || "")
-        ) && getComputedStyle(target, event.pseudoElement || null).animationIterationCount.split(",").some(function(count) {
-          return count.trim() === "infinite";
+        ))
+          return;
+        var style = getComputedStyle(target, event.pseudoElement || null);
+        var iterations = style.animationIterationCount.split(",");
+        var managed = managedNames();
+        if (style.animationName.split(",").some(function(name, index) {
+          return managed.has(name.trim()) || iterations[index % iterations.length].trim() === "infinite";
         }))
-          syncEditingSafetyStyle();
+          checkAnimationsAfterLayout(true);
       },
       true
     );
     document.addEventListener(
       "load",
       function(event) {
-        if (event.target instanceof HTMLLinkElement) syncEditingSafetyStyle();
+        if (!(event.target instanceof HTMLLinkElement)) return;
+        managedNamesCache = null;
+        checkAnimationsAfterLayout(true);
       },
       true
     );
@@ -207,10 +290,34 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       if (!target || !target.closest) return;
       if (target.closest("a[href], area[href]")) stopNativeInteraction(e);
     }
+    var reportedBridgeFailures = {};
+    function reportBridgeFailure(operation, error) {
+      if (reportedBridgeFailures[operation]) return;
+      reportedBridgeFailures[operation] = true;
+      if (typeof console !== "undefined" && typeof console.warn === "function") {
+        console.warn(
+          "[design-embedded-wheel-bridge] " + operation + " failed:",
+          error
+        );
+      }
+    }
+    function isExpectedPointerCaptureError(error) {
+      if (!error || typeof error !== "object") return false;
+      var name = error.name;
+      return name === "NotFoundError" || name === "InvalidStateError";
+    }
     function postToParent(message) {
+      var parentWindow = window.parent;
+      if (!parentWindow || typeof parentWindow.postMessage !== "function") {
+        reportBridgeFailure("postMessage", "window.parent is unavailable");
+        return false;
+      }
       try {
-        window.parent.postMessage(message, "*");
-      } catch {
+        parentWindow.postMessage(message, "*");
+        return true;
+      } catch (error) {
+        reportBridgeFailure("postMessage", error);
+        return false;
       }
     }
     function sendWheel(wheel) {
@@ -221,7 +328,7 @@ export const embeddedWheelBridgeScript: string = `"use strict";
         sendNextWheel,
         hostAnswersWheels ? 1e3 : 100
       );
-      postToParent({
+      if (!postToParent({
         type: "embedded-canvas-wheel",
         deltaX: wheel.deltaX,
         deltaY: wheel.deltaY,
@@ -235,7 +342,11 @@ export const embeddedWheelBridgeScript: string = `"use strict";
         altKey: wheel.altKey,
         steps: wheel.steps,
         seq: wheelSeq
-      });
+      })) {
+        window.clearTimeout(wheelReadTimer);
+        wheelReadTimer = null;
+        wheelAwaitingHost = false;
+      }
     }
     function sendNextWheel() {
       if (wheelReadTimer !== null) {
@@ -302,14 +413,14 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       return e.button === 0 && (leftButtonEnabled || temporarySpacePanEnabled);
     }
     function postPan(phase, e) {
-      if (activeButton === null) return;
+      if (activeButton === null) return false;
       lastClientX = clamp(e.clientX, 1e5);
       lastClientY = clamp(e.clientY, 1e5);
       lastCtrlKey = !!e.ctrlKey;
       lastMetaKey = !!e.metaKey;
       lastShiftKey = !!e.shiftKey;
       lastAltKey = !!e.altKey;
-      postToParent({
+      return postToParent({
         type: "embedded-canvas-pan",
         phase,
         pointerId: Math.max(0, Math.min(2147483647, Math.trunc(e.pointerId))),
@@ -326,14 +437,21 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       });
     }
     function releasePointerCapture(pointerId) {
-      if (!captureTarget) return;
-      try {
-        if (captureTarget.hasPointerCapture(pointerId)) {
-          captureTarget.releasePointerCapture(pointerId);
-        }
-      } catch {
-      }
+      var target = captureTarget;
       captureTarget = null;
+      if (!target) return;
+      if (typeof target.hasPointerCapture !== "function" || typeof target.releasePointerCapture !== "function") {
+        return;
+      }
+      try {
+        if (target.hasPointerCapture(pointerId)) {
+          target.releasePointerCapture(pointerId);
+        }
+      } catch (error) {
+        if (!isExpectedPointerCaptureError(error)) {
+          reportBridgeFailure("releasePointerCapture", error);
+        }
+      }
     }
     function scheduleClickSuppressionReset() {
       if (clearSuppressClickTimer !== null) {
@@ -351,13 +469,27 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       activePointerId = e.pointerId;
       activeButton = e.button === 1 ? 1 : 0;
       suppressClick = true;
-      captureTarget = e.target instanceof Element ? e.target : document.documentElement;
-      try {
-        captureTarget.setPointerCapture(e.pointerId);
-      } catch {
+      var target = e.target instanceof Element ? e.target : document.documentElement;
+      if (typeof target.setPointerCapture === "function") {
+        try {
+          target.setPointerCapture(e.pointerId);
+          captureTarget = target;
+        } catch (error) {
+          captureTarget = null;
+          if (!isExpectedPointerCaptureError(error)) {
+            reportBridgeFailure("setPointerCapture", error);
+          }
+        }
+      } else {
+        captureTarget = null;
       }
       stopNativeInteraction(e);
-      postPan("start", e);
+      if (!postPan("start", e)) {
+        releasePointerCapture(e.pointerId);
+        activePointerId = null;
+        activeButton = null;
+        suppressClick = false;
+      }
     }
     function onPointerMove(e) {
       if (activePointerId !== e.pointerId || activeButton === null) return;
@@ -397,7 +529,7 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       return !spaceKeyForwardingEnabled && editingSafetyEnabled && !!document.querySelector("[data-agent-native-editor-chrome-host]");
     }
     function onKeyDown(e) {
-      if (interactionMode || e.key !== " " || e.code !== "Space" || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || isTypingTarget(e.target)) {
+      if (interactionMode || e.key !== " " || e.code !== "Space" || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || isTypingTarget(e.target) || document.querySelector("[data-agent-native-text-editing]")) {
         return;
       }
       temporarySpacePanEnabled = true;
@@ -478,8 +610,10 @@ export const embeddedWheelBridgeScript: string = `"use strict";
               });
             }
           }
-          editingSafetyEnabled = nextEditingSafetyEnabled;
-          syncEditingSafetyStyle();
+          if (nextEditingSafetyEnabled !== editingSafetyEnabled) {
+            editingSafetyEnabled = nextEditingSafetyEnabled;
+            refreshEditingSafety();
+          }
         }
       }
     }

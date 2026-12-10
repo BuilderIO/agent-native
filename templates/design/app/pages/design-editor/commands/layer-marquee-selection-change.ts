@@ -93,6 +93,11 @@ export function runLayerMarqueeSelectionChange(
   }: LayerMarqueeSelectionChangeArgs,
   selection: CanvasLayerMarqueeSelection[],
   intent: ElementSelectionIntent,
+  before?: {
+    activeFileId: string | null;
+    selectedElement: ElementInfo | null;
+    selectedLayerIds: readonly string[];
+  },
 ): void {
   if (intent.cancelled) {
     pendingOverviewScreenSelectionRef.current = null;
@@ -226,7 +231,9 @@ export function runLayerMarqueeSelectionChange(
   setSelectedLayerIdsState((current) =>
     additive
       ? dedupeStringIds([
-          ...current.filter((layerId) => !layerId.startsWith("__")),
+          ...(before?.selectedLayerIds ?? current).filter(
+            (layerId) => !layerId.startsWith("__"),
+          ),
           ...hitLayerIds,
         ])
       : hitLayerIds,
@@ -239,6 +246,9 @@ export function runLayerMarqueeSelectionChange(
   if (primary) {
     setActiveFileId(primary.screenId);
     setSelectedElement(primary.elementInfo);
+  } else if (additive && before) {
+    if (before.activeFileId) setActiveFileId(before.activeFileId);
+    setSelectedElement(before.selectedElement);
   } else if (
     hasActiveSelectionRef.current &&
     shouldClearBridgeSelectionOnEmptyMarquee({

@@ -5,7 +5,7 @@ import {
   initializeMcpAppHost,
   useMcpAppHostContext,
 } from "@agent-native/core/client/mcp-app-host";
-import { Button } from "@agent-native/toolkit/ui/button";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import { cn } from "@agent-native/toolkit/utils";
 import { IconMessageCircle } from "@tabler/icons-react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
@@ -460,7 +460,7 @@ export function ExternalAgentNudge({
     <div
       ref={nudgeRef}
       className={cn(
-        "absolute inset-0 z-30 flex items-center justify-center bg-background/80 p-4 backdrop-blur-[3px]",
+        "absolute inset-0 z-30 flex items-center justify-center bg-surface-canvas/80 p-4 backdrop-blur-[3px]",
         className,
       )}
       data-external-agent-nudge={variant}
@@ -470,18 +470,18 @@ export function ExternalAgentNudge({
       aria-describedby={descriptionId}
       tabIndex={-1}
     >
-      <div className="w-full max-w-[320px] rounded-xl border border-border/80 bg-card/95 p-4 shadow-lg">
+      <div className="w-full max-w-[320px] rounded-xl border border-line/80 bg-surface-raised/95 p-4 shadow-lg">
         <div className="flex items-start gap-3">
-          <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
+          <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-fill-neutral text-fg-muted">
             <IconMessageCircle className="size-4" aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <p id={titleId} className="text-sm font-medium text-foreground">
+            <p id={titleId} className="text-sm font-medium text-fg">
               {title}
             </p>
             <p
               id={descriptionId}
-              className="mt-1 text-xs leading-relaxed text-muted-foreground"
+              className="mt-1 text-xs leading-relaxed text-fg-muted"
             >
               {description}
             </p>
@@ -489,7 +489,8 @@ export function ExternalAgentNudge({
               type="button"
               variant="ghost"
               size="sm"
-              className="mt-3 h-7 px-2 text-xs text-muted-foreground"
+              color="gray"
+              className="mt-3"
               onClick={dismissNudge}
             >
               {dismissLabel}

@@ -20,7 +20,7 @@ vi.mock("@agent-native/core/client/uploads", async (importOriginal) => ({
   }),
 }));
 
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 
 import { EditPanel } from "./EditPanel";
 
@@ -59,7 +59,7 @@ function renderPageInspector() {
 
 function inspectorScroll(): HTMLElement {
   const scroll = container.querySelector<HTMLElement>(
-    ".design-inspector-scroll",
+    ".design-property-inspector",
   );
   if (!scroll) throw new Error("The inspector scroll region is missing");
   return scroll;
@@ -68,10 +68,10 @@ function inspectorScroll(): HTMLElement {
 function openBackgroundPicker() {
   const pageSection = Array.from(
     container.querySelectorAll<HTMLElement>("[data-design-inspector-section]"),
-  ).find(
-    (section) =>
-      section.querySelector("h3[aria-label='editPanel.sections.page']") !==
-      null,
+  ).find((section) =>
+    Array.from(section.querySelectorAll("h3")).some(
+      (heading) => heading.textContent === "editPanel.sections.page",
+    ),
   );
   const trigger = pageSection?.querySelector<HTMLButtonElement>(
     'button[aria-label="Open color picker"]',
@@ -83,10 +83,11 @@ function openBackgroundPicker() {
   );
   if (!image) throw new Error("The picker's Image tab is missing");
   act(() => image.click());
-  const field = document.querySelector<HTMLInputElement>(
-    'input[aria-label="Image URL"]',
+  // oracle-change: the picker's Image URL field was removed; the fit select is the picker's focusable control now.
+  const field = document.querySelector<HTMLElement>(
+    'button[aria-label="Fill"]',
   );
-  if (!field) throw new Error("The picker's Image URL field is missing");
+  if (!field) throw new Error("The picker's fit select is missing");
   return field;
 }
 

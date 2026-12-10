@@ -1,5 +1,92 @@
 # @agent-native/creative-context
 
+## 0.8.89
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.88
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.87
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.86
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.85
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 605687b: Requires zod ^4.6.7, which builds schemas about 2.5x faster at server startup. Provider tool schemas still send tuples open (zod 4.6 closes them with `items: false` and `maxItems`), and action input errors still name the field that failed inside a union, which zod 4.6 otherwise reports as "Invalid input". `flattenUnionIssues` is exported from `@agent-native/core/action` for apps that report zod issues themselves.
+
+## 0.8.84
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.83
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.82
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.81
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.80
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- d70dc40: Switch workspace and `agent-native typecheck` CLI typechecking to native `tsgo` when available, falling back to `tsc`.
+
+## 0.8.79
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.78
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.77
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.76
+
+### Patch Changes
+
+- cf35296: `get-creative-context` now returns `cloneAction: null` for native artifacts that are not Slides, instead of naming the removed `clone-creative-context-design` action.
+- Release all public npm packages with a patch version bump.
+
 ## 0.8.75
 
 ### Patch Changes
@@ -549,92 +636,6 @@
 ### Patch Changes
 
 - 1f8e13c: Route managed Google OAuth through the provider-aware root callback on standalone apps.
-- Release all public npm packages with a patch version bump.
-
-## 0.7.15
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.7.14
-
-### Patch Changes
-
-- 4776e61: Reduce CI lint warnings across publishable packages.
-- Release all public npm packages with a patch version bump.
-
-## 0.7.13
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.7.12
-
-### Patch Changes
-
-- db91905: Standardize Agent-Native product naming while preserving compatibility aliases for existing releases and profiles.
-- Release all public npm packages with a patch version bump.
-
-## 0.7.11
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.7.10
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.7.9
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.7.8
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.7.7
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.7.6
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.7.5
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.7.4
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.7.3
-
-### Patch Changes
-
-- baedb60: Fetch the headless browser at launch instead of embedding it in every serverless function. `@agent-native/creative-context` now depends on `@sparticuz/chromium-min` (46KB) rather than `@sparticuz/chromium` (66.4MB), and passes a version-pinned pack URL to `executablePath()`. The hosted Builder Browser path is unchanged and still preferred; this only affects the local-launch fallback, which now downloads the pack once per container. Set `AGENT_NATIVE_CHROMIUM_PACK_URL` to serve the pack from your own mirror. Measured on slides: server function 126.0MB → 59.6MB, total upload 243.8MB → 111.0MB.
-
-## 0.7.2
-
-### Patch Changes
-
 - Release all public npm packages with a patch version bump.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

@@ -16,6 +16,7 @@ const {
   hasChatThreadDeepLink,
   requestAgentSidebarOpen,
   SIDEBAR_OPEN_KEY,
+  SIDEBAR_OPEN_PREFERENCE_CHANGE_EVENT,
   SIDEBAR_STATE_CHANGE_EVENT,
   setAgentSidebarOpenPreference,
   subscribeAgentSidebarUrlChanges,
@@ -133,7 +134,10 @@ describe("getInitialAgentSidebarOpen", () => {
     expect(getInitialAgentSidebarOpen(false)).toBe(false);
   });
 
-  it("recognizes shared chat thread links", () => {
+  it("recognizes shared chat thread links, including legacy ones", () => {
+    window.history.replaceState(null, "", "/overview?agentThread=thread-1");
+    expect(hasChatThreadDeepLink()).toBe(true);
+
     window.history.replaceState(null, "", "/overview?thread=thread-1");
     expect(hasChatThreadDeepLink()).toBe(true);
 
@@ -144,14 +148,34 @@ describe("getInitialAgentSidebarOpen", () => {
     expect(hasChatThreadDeepLink()).toBe(false);
   });
 
+  it("leaves the thread params an app reserves to the app", () => {
+    vi.stubGlobal("__AGENT_NATIVE_APP_CONFIG__", {
+      appQueryParams: ["thread", "threadId"],
+    });
+    try {
+      window.history.replaceState(null, "", "/?channel=c1&thread=t1");
+      expect(hasChatThreadDeepLink()).toBe(false);
+      expect(getInitialAgentSidebarOpen(false)).toBe(false);
+
+      window.history.replaceState(null, "", "/inbox?threadId=t2");
+      expect(hasChatThreadDeepLink()).toBe(false);
+
+      window.history.replaceState(null, "", "/?thread=t1&agentThread=chat-1");
+      expect(getInitialAgentSidebarOpen(false)).toBe(true);
+    } finally {
+      vi.unstubAllGlobals();
+      stubMatchMedia(false);
+    }
+  });
+
   it("opens for a shared chat thread link even when the sidebar defaults closed", () => {
-    window.history.replaceState(null, "", "/overview?thread=thread-1");
+    window.history.replaceState(null, "", "/overview?agentThread=thread-1");
     expect(getInitialAgentSidebarOpen(false)).toBe(true);
 
     window.history.replaceState(
       null,
       "",
-      "/overview?thread=thread-1&agentSidebar=closed",
+      "/overview?agentThread=thread-1&agentSidebar=closed",
     );
     expect(getInitialAgentSidebarOpen(false)).toBe(false);
   });
@@ -281,6 +305,39 @@ describe("getInitialAgentSidebarOpen", () => {
     expect(consumeAgentSidebarUrlOpenOverride("dispatch")).toBe(true);
     expect(getInitialAgentSidebarOpen(false, "dispatch")).toBe(true);
     expect(getInitialAgentSidebarOpen(false, "content")).toBe(false);
+  });
+
+  it("announces a saved open preference to sidebars sharing its key", () => {
+    const details: unknown[] = [];
+    const listener = (event: Event) =>
+      details.push((event as CustomEvent).detail);
+    window.addEventListener(SIDEBAR_OPEN_PREFERENCE_CHANGE_EVENT, listener);
+
+    expect(SIDEBAR_OPEN_PREFERENCE_CHANGE_EVENT).toBe(
+      "agent-panel:open-preference-change",
+    );
+    expect(setAgentSidebarOpenPreference(false, "desktop-app-chat")).toBe(true);
+    expect(setAgentSidebarOpenPreference(true, "desktop-app-chat")).toBe(true);
+
+    window.removeEventListener(SIDEBAR_OPEN_PREFERENCE_CHANGE_EVENT, listener);
+    const key = getAgentSidebarOpenPreferenceKey("desktop-app-chat");
+    expect(details).toEqual([
+      { key, open: false },
+      { key, open: true },
+    ]);
+  });
+
+  it("does not announce a preference that failed to save", () => {
+    const listener = vi.fn();
+    window.addEventListener(SIDEBAR_OPEN_PREFERENCE_CHANGE_EVENT, listener);
+    vi.spyOn(window.localStorage, "setItem").mockImplementation(() => {
+      throw new Error("storage write denied");
+    });
+
+    setAgentSidebarOpenPreference(false, "desktop-app-chat");
+
+    window.removeEventListener(SIDEBAR_OPEN_PREFERENCE_CHANGE_EVENT, listener);
+    expect(listener).not.toHaveBeenCalled();
   });
 
   it("clears consumed explicit open intent when the user closes the sidebar", () => {

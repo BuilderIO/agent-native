@@ -1,4 +1,5 @@
 import {
+  DESIGN_HELD_SHORTCUTS,
   DESIGN_SHORTCUT_CATEGORIES,
   DESIGN_SHORTCUTS,
   type DesignShortcutCategory,
@@ -54,17 +55,19 @@ export function buildShortcutSections({
   const needle = normalizeQuery(query);
   return DESIGN_SHORTCUT_CATEGORIES.flatMap((category) => {
     const label = categoryLabel(category);
-    const rows: ShortcutRow[] = DESIGN_SHORTCUTS.filter(
-      (item) =>
-        item.category === category && (applePlatform || !item.appleOnly),
-    ).map(
-      (item): ShortcutRow => ({
-        id: item.id,
-        label: rowLabel(item.labelKey),
-        bindings: item.bindings,
-        ...(item.context === "screen" ? { badge: "screen" as const } : {}),
-      }),
-    );
+    const rows: ShortcutRow[] = [...DESIGN_SHORTCUTS, ...DESIGN_HELD_SHORTCUTS]
+      .filter(
+        (item) =>
+          item.category === category && (applePlatform || !item.appleOnly),
+      )
+      .map(
+        (item): ShortcutRow => ({
+          id: item.id,
+          label: rowLabel(item.labelKey),
+          bindings: item.bindings,
+          ...(item.context === "screen" ? { badge: "screen" as const } : {}),
+        }),
+      );
     const visible = needle
       ? rows.filter((row) =>
           searchText([row.label, label], row.bindings, applePlatform).includes(

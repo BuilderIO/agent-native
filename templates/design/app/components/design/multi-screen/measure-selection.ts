@@ -302,7 +302,14 @@ export function useSelectionMeasurement({
   ]);
 }
 
-export async function requestSelectionMeasurement(args: {
+export type SelectionMeasurement =
+  | { status: "measured"; info: ElementInfo }
+  | { status: "not-found" }
+  | { status: "not-ready" }
+  | { status: "timeout" }
+  | { status: "no-frame" };
+
+type MeasureArgs = {
   targetWindows: () => (Window | null | undefined)[];
   screenId: string;
   selector?: string;
@@ -310,13 +317,65 @@ export async function requestSelectionMeasurement(args: {
   timeoutMs?: number;
   retryDelayMs?: number;
   signal?: AbortSignal;
-}): Promise<ElementInfo | null> {
+  share?: boolean;
+};
+
+const inflightMeasurements = new Map<
+  string,
+  { windows: Set<Window>; request: Promise<SelectionMeasurement> }
+>();
+
+function sameWindows(a: Set<Window>, b: Set<Window>): boolean {
+  if (a.size !== b.size) return false;
+  for (const w of a) if (!b.has(w)) return false;
+  return true;
+}
+
+export function measureSelection(
+  args: MeasureArgs,
+): Promise<SelectionMeasurement> {
+  if (!args.share || args.signal) return measureWithRetry(args, () => {});
+  const key = `${args.screenId}\n${args.selector ?? ""}`;
+  const windows = new Set(
+    args.targetWindows().filter((w): w is Window => Boolean(w)),
+  );
+  const inflight = inflightMeasurements.get(key);
+  if (inflight && sameWindows(inflight.windows, windows)) {
+    return inflight.request;
+  }
+  const entry = {
+    windows,
+    request: measureWithRetry(args, () => {
+      if (inflightMeasurements.get(key) === entry) {
+        inflightMeasurements.delete(key);
+      }
+    }),
+  };
+  inflightMeasurements.set(key, entry);
+  return entry.request;
+}
+
+export async function requestSelectionMeasurement(
+  args: MeasureArgs,
+): Promise<ElementInfo | null> {
+  const result = await measureSelection(args);
+  return result.status === "measured" ? result.info : null;
+}
+
+async function measureWithRetry(
+  args: MeasureArgs,
+  firstAttemptSettled: () => void,
+): Promise<SelectionMeasurement> {
   const attempts = Math.max(1, args.attempts ?? 3);
+  let result: SelectionMeasurement = { status: "timeout" };
   for (let attempt = 0; attempt < attempts; attempt += 1) {
-    if (args.signal?.aborted) return null;
-    const measured = await measureOnce(args);
-    if (measured) return measured;
-    if (args.signal?.aborted) return null;
+    if (args.signal?.aborted) return result;
+    result = await measureOnce(args);
+    if (attempt === 0) firstAttemptSettled();
+    if (result.status === "measured" || result.status === "not-found") {
+      return result;
+    }
+    if (args.signal?.aborted) return result;
     if (attempt < attempts - 1) {
       await new Promise<void>((resolve) => {
         const finish = () => {
@@ -329,28 +388,28 @@ export async function requestSelectionMeasurement(args: {
       });
     }
   }
-  return null;
+  return result;
 }
 
-function measureOnce(args: {
-  targetWindows: () => (Window | null | undefined)[];
-  screenId: string;
-  selector?: string;
-  timeoutMs?: number;
-  signal?: AbortSignal;
-}): Promise<ElementInfo | null> {
+function measureOnce(args: MeasureArgs): Promise<SelectionMeasurement> {
   const targets = args.targetWindows().filter((w): w is Window => Boolean(w));
-  if (targets.length === 0) return Promise.resolve(null);
+  if (targets.length === 0) return Promise.resolve({ status: "no-frame" });
   const correlationId = `measure-${globalThis.crypto.randomUUID()}`;
   return new Promise((resolve) => {
-    const settle = (value: ElementInfo | null) => {
+    const uniqueTargets = new Set(targets);
+    const missing = new Set<Window>();
+    const notReady = new Set<Window>();
+    const settle = (value: SelectionMeasurement) => {
       window.clearTimeout(timer);
       window.removeEventListener("message", listener);
       args.signal?.removeEventListener("abort", abort);
       resolve(value);
     };
-    const abort = () => settle(null);
-    const timer = window.setTimeout(() => settle(null), args.timeoutMs ?? 250);
+    const abort = () => settle({ status: "timeout" });
+    const timer = window.setTimeout(
+      () => settle({ status: "timeout" }),
+      args.timeoutMs ?? 250,
+    );
     const listener = (event: MessageEvent) => {
       if (
         !event.data ||
@@ -366,7 +425,13 @@ function measureOnce(args: {
         isElementInfoPayload(payload) &&
         measurementMetadata.safeParse(payload).success
       ) {
-        settle(payload);
+        settle({ status: "measured", info: payload as ElementInfo });
+        return;
+      }
+      missing.add(event.source as Window);
+      if (event.data.ready !== true) notReady.add(event.source as Window);
+      if (missing.size === uniqueTargets.size) {
+        settle({ status: notReady.size > 0 ? "not-ready" : "not-found" });
       }
     };
     window.addEventListener("message", listener);

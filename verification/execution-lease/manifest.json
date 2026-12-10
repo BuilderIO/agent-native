@@ -78,7 +78,7 @@
     }
   ],
   "coverage": {
-    "syncCommit": "49ac6f19559096a310db77550dd53f6506258951",
+    "syncCommit": "e42f8113a95f1371982fc53aa93ff394e4438cc8",
     "code": [
       {
         "file": "packages/core/src/agent/run-store.ts",
@@ -148,7 +148,7 @@
       {
         "file": "packages/core/src/agent/run-store.ts",
         "name": "updateRunAborted",
-        "sha256": "34303f17ade3a74ef977841622fa7490e66a11690220ed17636dfeb69757e2da"
+        "sha256": "ea817a2cc27c8376b8b6d09c60d6e88d2e2952511b2f4f3c79a331ad31742080"
       },
       {
         "file": "packages/core/src/agent/run-store.ts",
@@ -163,7 +163,7 @@
       {
         "file": "packages/core/src/agent/run-store.ts",
         "name": "reapSingleStaleRun",
-        "sha256": "723c3b8e0e0b71bfa6890cf4121fe8ea4eb4a938935f92991a4d6f4c7fbecf03"
+        "sha256": "c7a314a651c9ab683aaa9031668a452640be7d2fdd1daea05651f06f4de3d6ad"
       },
       {
         "file": "packages/core/src/agent/run-store.ts",
@@ -188,12 +188,12 @@
       {
         "file": "packages/core/src/agent/run-store.ts",
         "name": "tryClaimRunSlot",
-        "sha256": "c617c9cbe5fdaf593867baf554c19295e2f6fbbf0e6840d921173c045e377137"
+        "sha256": "7b06adb7ff84531304b4e8dc40a3d10a71e374e85b4baddc59e1e6610c3d0aef"
       },
       {
         "file": "packages/core/src/agent/run-store.ts",
         "name": "attemptStaleRunRecovery",
-        "sha256": "ad73090034f9876ea38496be86a78ababc80ef43fbbd387af7111305636caa17"
+        "sha256": "f19a34d7508fe8d1c01cd74ba11483e7992e3d6f2c05a42b1c92613b81df41a9"
       },
       {
         "file": "packages/core/src/agent/run-store.ts",
@@ -223,7 +223,7 @@
       {
         "file": "packages/core/src/jobs/background-automation-runner.ts",
         "name": "confirmAutomationWork",
-        "sha256": "36cf9d9ff22400f37fb938cbfa84e358bbfa59ec7cad5c6435a8fa33cf363fef"
+        "sha256": "9d81e8cc10c3191840dd1c2f4bd5303c9d95390f897a30951be7f458e5c187aa"
       },
       {
         "file": "packages/core/src/agent/production-agent.ts",
@@ -265,7 +265,7 @@
       {
         "file": "packages/core/src/action-call-classification.ts",
         "name": "actionCallIsRetrySafe",
-        "sha256": "dd87718d0babb816d02370b9057da4fa275408e13b53ea770d8ab9ff20c130b5"
+        "sha256": "e4ce48abcad83c4d682ad0cdb44bdf755424c998e5fa91ce40c12f8632e5857b"
       },
       {
         "file": "packages/core/src/agent/production-agent.ts",
@@ -275,12 +275,12 @@
       {
         "file": "packages/core/src/action-call-classification.ts",
         "name": "classifyActionCall",
-        "sha256": "ca1e64bc3cee4634157faa96c47ba1d8782ea02a5fe4ecaad9fcbaf9124232be"
+        "sha256": "44f27773f3b8575ca676196e3aead37bd0d5cdb5d678896785e2413b6f26a101"
       },
       {
         "file": "packages/core/src/action.ts",
         "name": "actionCallIntent",
-        "sha256": "f0d484133f61dedfd2aa2f518ac29100d50bd4d76933b034d2efb2b0dd6b145e"
+        "sha256": "415c8abd8a05bc924a418c5667e7ef7cbece773abc5c39bcd9cb2c6c84840279"
       },
       {
         "file": "packages/core/src/action.ts",
@@ -290,7 +290,12 @@
       {
         "file": "packages/core/src/action-input-coercion.ts",
         "name": "coerceGatewayStringifiedArgs",
-        "sha256": "8d13ea9759b211f9caca597c2e0ac0bbdc780ec3f123d48306bcffcd9edaed80"
+        "sha256": "b9f91f0a87c7f389910bbe381b5d3e203844a39e5c1030b4f5a36add244154e6"
+      },
+      {
+        "file": "packages/actions/src/schema.ts",
+        "name": "coerceGatewayStringifiedArgs",
+        "sha256": "2ce66a8cb09dd807ca5ce54c58a0b1c5f67b909e284b62ba1cf2ab07a40107cb"
       },
       {
         "file": "packages/core/src/action.ts",

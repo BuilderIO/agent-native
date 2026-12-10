@@ -82,7 +82,9 @@ describe("canvas rect/ellipse default tokens", () => {
 
   it("frame fill is the one default that is theme-adaptive via a CSS custom property", () => {
     const frame = canvasPrimitiveVisual("frame");
-    expect(frame.background).toContain("var(--primary)");
+    expect(frame.background).toBe(
+      "color-mix(in srgb, var(--canvas-accent) 5%, transparent)",
+    );
     expect(frame.border).toContain("rgb(168 168 168)");
   });
 });

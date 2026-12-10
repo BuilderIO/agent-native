@@ -187,15 +187,20 @@ test("turning off absolute positioning clears authored inset and restores flow",
     exact: true,
   });
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
-  const widthSizing = page.getByRole("button", {
-    name: "W sizing mode — Fixed",
-    exact: true,
-  });
+  const widthSizing = page.getByRole("combobox", { name: "W size in pixels" });
+  // oracle-change: W is a token field whose list holds the sizing modes, so the list replaces the sizing mode menu
+  await expect(widthSizing).toHaveValue(/^\d+$/);
   await widthSizing.click();
+  const sizingList = page.getByRole("listbox");
+  await expect(sizingList).toBeVisible();
   await expect(
-    page.getByRole("menuitem", { name: "Fill container", exact: true }),
+    sizingList.getByRole("option", { name: "Fixed", exact: true }),
+  ).toBeVisible();
+  await expect(
+    sizingList.getByRole("option", { name: "Fill container", exact: true }),
   ).toHaveCount(0);
   await page.keyboard.press("Escape");
+  await expect(sizingList).toHaveCount(0);
 
   const before = await target.evaluate((element) => {
     const rectangle = element.getBoundingClientRect();
@@ -290,7 +295,8 @@ test("turning off absolute positioning clears authored inset and restores flow",
   );
   await widthSizing.click();
   await page
-    .getByRole("menuitem", { name: "Fill container", exact: true })
+    // oracle-change: sizing modes are rows of the W token field list, not a separate menu
+    .getByRole("option", { name: "Fill container", exact: true })
     .click();
   await expect
     .poll(() => readInsetTargetStyles(page, designId, fileId))
@@ -314,7 +320,7 @@ test("position toggle persists for a child of a Screen body", async ({
   const initial = await readDesign(page, designId);
   const beforeIds = new Set(initial.files?.map((file) => file.id));
 
-  await pickFrameMode(page, "Screen");
+  await pickFrameMode(page, "Page");
   const point = await emptyBoardPoint(page);
   await page.mouse.move(point.x, point.y);
   await page.mouse.down();
@@ -337,7 +343,13 @@ test("position toggle persists for a child of a Screen body", async ({
   );
   await shell.locator("[data-frame-title]").click();
   await page.keyboard.press("Shift+a");
-  await expect(page.locator('[data-flow-value="vertical"]')).toBeVisible();
+  // oracle-change: flow is now freeform, flex, grid or block, and direction is its own control
+  await expect(page.locator('[data-flow-value="flex"]')).toBeVisible();
+  await expect(
+    page
+      .getByRole("group", { name: "Direction" })
+      .getByRole("button", { name: "Vertical" }),
+  ).toHaveAttribute("aria-pressed", "true");
   const body = designFrame(page, screenId).locator("body");
   const bodyBox = await body.boundingBox();
   const screenCard = shell.locator("[data-screen-card]");
@@ -365,10 +377,10 @@ test("position toggle persists for a child of a Screen body", async ({
     })
     .toBe(true);
 
+  // oracle-change: Layers rows are single treeitem elements with no inner button
   await page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("treeitem", { name: /^Rectangle / })
-    .getByRole("button", { name: "Rectangle", exact: true })
+    .getByRole("treeitem", { name: "Rectangle", exact: true })
     .click();
   const positionToggle = page.getByRole("button", {
     name: "Absolute position",

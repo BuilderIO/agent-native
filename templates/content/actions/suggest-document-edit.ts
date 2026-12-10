@@ -1,6 +1,10 @@
 import { ActionContractError, embedApp } from "@agent-native/core";
 import type { ActionRunContext } from "@agent-native/core/action";
-import { defineAction } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isActionContractError,
+} from "@agent-native/core/action";
 import { getDbExec } from "@agent-native/core/db";
 import {
   ensureSuggestionTables,
@@ -12,9 +16,15 @@ import createResourceSuggestionProposal from "@agent-native/core/review/suggesti
 import getResourceSuggestionProposalByCreationKey from "@agent-native/core/review/suggestions/actions/get-resource-suggestion-proposal-by-creation-key";
 import { roleSatisfies } from "@agent-native/core/sharing";
 import { track } from "@agent-native/core/tracking";
+import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 
+import { getDb, schema } from "../server/db/index.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
+import {
+  assertInteractiveHtmlBlocks,
+  savePiecesOfCheckedEdit,
+} from "../server/lib/interactive-html-blocks.js";
 import { isLiveBodyWriterPage } from "../server/lib/live-body-writer.js";
 import {
   createWithSavedUnits,
@@ -30,6 +40,7 @@ import {
   markdownSuggestionOperation,
   markdownSuggestionOperationsForFindReplace,
   markdownSuggestionOperationSummary,
+  wellFormedText,
 } from "../shared/suggestion-diff.js";
 import {
   contentSuggestionPath,
@@ -40,6 +51,88 @@ import { assertAgentsMayCommentOnPage } from "./_document-agent-lock.js";
 import { documentRevisionToken } from "./_document-edit-mutation.js";
 
 const ANCHOR_CONTEXT_CHARS = 32;
+
+async function answeredComment(
+  documentId: string,
+  ownerEmail: string,
+  commentId: string,
+) {
+  const onPage = async (rowId: string) => {
+    const rows = await getDb()
+      .select({
+        threadId: schema.documentComments.threadId,
+        fieldId: schema.documentComments.fieldId,
+        propertyId: schema.documentComments.propertyId,
+        resolved: schema.documentComments.resolved,
+      })
+      .from(schema.documentComments)
+      .where(
+        and(
+          eq(schema.documentComments.id, rowId),
+          eq(schema.documentComments.documentId, documentId),
+          eq(schema.documentComments.ownerEmail, ownerEmail),
+        ),
+      )
+      .limit(1);
+    return rows.shift();
+  };
+  const comment = await onPage(commentId);
+  const root =
+    comment && comment.threadId !== commentId
+      ? await onPage(comment.threadId)
+      : comment;
+  if (!root) {
+    throw new ActionContractError(
+      `Comment "${commentId}" is not on this page. Pass a comment's id from list-comments.`,
+      { errorCode: "SUGGESTION_COMMENT_NOT_FOUND", statusCode: 404 },
+    );
+  }
+  if (root.fieldId || root.propertyId) {
+    throw new ActionContractError(
+      "That comment is on a Property or in another Blocks field tab, and suggest-document-edit suggests on the page body only.",
+      { errorCode: "SUGGESTION_COMMENT_NOT_ON_BODY", statusCode: 400 },
+    );
+  }
+  if (root.resolved) {
+    throw new ActionContractError(
+      "That comment's thread is resolved. Answer an open comment, or leave commentId off.",
+      { errorCode: "SUGGESTION_COMMENT_RESOLVED", statusCode: 409 },
+    );
+  }
+  return {
+    sourceCommentId: commentId,
+    sourceThreadId: root.threadId,
+    sourceUrl: `/page/${encodeURIComponent(documentId)}?comment=${encodeURIComponent(root.threadId)}`,
+  };
+}
+
+function explainedAppendRefusal(
+  error: unknown,
+  proposalId: string | undefined,
+): unknown {
+  if (
+    !proposalId ||
+    !isActionContractError(error) ||
+    error.errorCode !== "suggestion_conflict" ||
+    error.message !== "Proposal does not match this request"
+  )
+    return error;
+  return new ActionContractError(
+    `This edit can't join review ${proposalId}. A review keeps the summary it started with: pass the summary the call that started it returned, unchanged. Only whoever started the review can add to it, from the same account and as the same kind of caller (agent or person), and only on the same page's body. To start a new review instead, leave proposalId out.`,
+    {
+      errorCode: "SUGGESTION_PROPOSAL_MISMATCH",
+      statusCode: 409,
+      details: { proposalId },
+    },
+  );
+}
+
+function reviewReceiptMessage(proposalId: string, summary: string): string {
+  return `Suggested edit saved in review ${proposalId}. To add another edit to this review, call again with proposalId "${proposalId}" and summary ${JSON.stringify(summary)}, unchanged.`;
+}
+
+const SUMMARY_DESCRIPTION =
+  "One-line title for the review, shown above its edits; each edit's card names its own change. Left out, Content writes one, and the result returns it as summary. To add an edit to a review with proposalId, pass that review's summary unchanged.";
 
 const suggestDocumentEditSchema = z.object({
   id: z
@@ -63,7 +156,7 @@ const suggestDocumentEditSchema = z.object({
     .min(1)
     .optional()
     .describe(
-      "Adds this edit to an earlier edit's review: the proposalId (not the suggestionId) an earlier suggest-document-edit call on this page returned. Pass that call's summary too.",
+      "Adds this edit to an earlier edit's review: the proposalId (not the suggestionId) an earlier suggest-document-edit call on this page returned. Pass the summary that call returned too, unchanged.",
     ),
   find: z
     .string()
@@ -77,12 +170,13 @@ const suggestDocumentEditSchema = z.object({
     .describe(
       'Replacement Markdown text; omit or pass "" to suggest deleting the matched text.',
     ),
-  summary: z
+  summary: z.string().max(500).optional().describe(SUMMARY_DESCRIPTION),
+  commentId: z
     .string()
-    .max(500)
+    .min(1)
     .optional()
     .describe(
-      "One-line description of the proposed change shown to the reviewer.",
+      "The comment this edit answers: its id from list-comments, a thread's first comment or a reply. It must be open and on the page body. The suggestion's card then links to it.",
     ),
 });
 
@@ -110,7 +204,7 @@ const externalSuggestDocumentEditSchema = suggestDocumentEditSchema.extend({
     .describe(
       "Exact current text to replace. Must appear exactly once in the page; expand the surrounding text when it is ambiguous.",
     ),
-  summary: z.string().max(500).optional(),
+  summary: z.string().max(500).optional().describe(SUMMARY_DESCRIPTION),
 });
 
 export function buildMarkdownSuggestionOperation(args: {
@@ -380,7 +474,7 @@ function rejectedFind(
 
 export default defineAction({
   description:
-    "Propose a reviewable suggested edit (track changes) to a document without changing the page. First call get-document, then pass its baseRevision and a caller-generated idempotencyKey. Content builds the tracked change from find/replace against the page's current text; the page stays unchanged until a reviewer accepts the pending suggestion.",
+    "Propose a reviewable suggested edit (track changes) to a document without changing the page. First call get-document, then pass its baseRevision and a caller-generated idempotencyKey. Content builds the tracked change from find/replace against the page's current text; the page stays unchanged until a reviewer accepts the pending suggestion. When the edit answers a comment, pass its commentId so the suggestion links to it.",
   deferLoading: false,
   mcpTool: true,
   agentInputSchema: externalSuggestDocumentEditSchema,
@@ -417,11 +511,13 @@ export default defineAction({
   },
   run: async (args, ctx) => {
     const id = args.id;
-    if (!id) throw new Error("--id is required");
-    if (!args.find) throw new Error("--find is required");
+    if (!id)
+      fail("--id is required", { errorCode: "action_invalid_parameters" });
+    if (!args.find)
+      fail("--find is required", { errorCode: "action_invalid_parameters" });
     if (args.proposalId && !args.summary?.trim()) {
       throw new ActionContractError(
-        "Appending to a proposal requires the same summary returned by its first suggested edit.",
+        "Adding an edit to a review needs that review's summary, which the call that started it returned as summary. Pass it unchanged.",
         { errorCode: "SUGGESTION_PROPOSAL_SUMMARY_REQUIRED", statusCode: 400 },
       );
     }
@@ -472,9 +568,10 @@ export default defineAction({
         access.authority?.orgId ?? existing.orgId ?? ctx?.orgId ?? undefined,
     };
 
-    const effectiveSummary =
+    const effectiveSummary = wellFormedText(
       args.summary?.trim() ||
-      findReplaceSuggestionSummary(args.find, args.replace ?? "");
+        findReplaceSuggestionSummary(args.find, args.replace ?? ""),
+    );
     if (args.idempotencyKey) {
       await ensureSuggestionTables();
       const receipt = await getSuggestionByCreationKey(
@@ -510,6 +607,8 @@ export default defineAction({
           before?.changedText === args.find &&
           after?.changedText === (args.replace ?? "") &&
           (receipt.authorEmail ?? null) === callerEmail &&
+          (receipt.suggestion.metadata?.sourceCommentId ?? null) ===
+            (args.commentId ?? null) &&
           suggestionActorKindMatchesReceipt(
             receipt.actorKind ?? null,
             callerKind,
@@ -527,6 +626,7 @@ export default defineAction({
         }
         return {
           suggestionId: receipt.suggestion.id,
+          summary: receipt.suggestion.summary,
           status: receipt.suggestion.status,
           revision: receipt.suggestion.revision,
           threadId: receipt.suggestion.threadId,
@@ -545,6 +645,11 @@ export default defineAction({
           groupedReceipt.proposal.resourceId === id &&
           groupedReceipt.proposal.adapterKind === "content.document-markdown" &&
           groupedReceipt.proposal.summary === effectiveSummary &&
+          groupedReceipt.suggestions.every(
+            (suggestion) =>
+              (suggestion.metadata?.sourceCommentId ?? null) ===
+              (args.commentId ?? null),
+          ) &&
           (first?.metadata?.sourceProposalId ?? null) ===
             (args.proposalId ?? null) &&
           (!args.baseRevision || first?.baseRevision === args.baseRevision) &&
@@ -563,6 +668,11 @@ export default defineAction({
           suggestionId: first.id,
           suggestionIds: groupedReceipt.suggestions.map((item) => item.id),
           proposalId: groupedReceipt.proposal.id,
+          summary: groupedReceipt.proposal.summary,
+          message: reviewReceiptMessage(
+            groupedReceipt.proposal.id,
+            groupedReceipt.proposal.summary,
+          ),
           status: first.status,
           revision: first.revision,
           threadId: first.threadId,
@@ -573,11 +683,15 @@ export default defineAction({
 
     // After the receipts, so a retry of a suggestion that landed first replays.
     assertAgentsMayCommentOnPage(existing, ctx);
+    const source = args.commentId
+      ? await answeredComment(id, existing.ownerEmail, args.commentId)
+      : undefined;
     const edit = { find: args.find, replace: args.replace ?? "" };
     const resolved = (await isLiveBodyWriterPage(id))
       ? resolveOnStoredForm(content, edit)
       : resolveDocumentTextEdits(content, [edit]);
     if (!resolved.ok) rejectedFind(resolved.error);
+    assertInteractiveHtmlBlocks(ctx, content, resolved.content);
     const range = resolved.ranges[0]!;
 
     // Where the stored form respells text beside the agent's change, the
@@ -616,39 +730,46 @@ export default defineAction({
       idempotencyKey: creationKey,
       ctx: suggestionContext,
       create: (labels) =>
-        createResourceSuggestionProposal.run(
-          {
-            resourceType: "document",
-            resourceId: id,
-            adapterKind: "content.document-markdown",
-            baseRevision:
-              args.baseRevision ||
-              documentRevisionToken(existing.bodyRevision, content),
-            summary,
-            proposalId: args.proposalId,
-            idempotencyKey: creationKey,
-            suggestions: operations.map((operation, index) => {
-              const unit =
-                operations.length > 1
-                  ? { reviewUnit: labels[index] }
-                  : undefined;
-              return {
-                summary: markdownSuggestionOperationSummary(operation),
-                operations: [{ ...operation, ordinal: 0 }],
-                metadata:
-                  index === 0
-                    ? {
-                        sourceFind: args.find,
-                        sourceReplace: args.replace ?? "",
-                        sourceProposalId: args.proposalId ?? null,
-                        ...unit,
-                      }
-                    : unit,
-              };
-            }),
-          },
-          suggestionContext,
+        savePiecesOfCheckedEdit(() =>
+          createResourceSuggestionProposal.run(
+            {
+              resourceType: "document",
+              resourceId: id,
+              adapterKind: "content.document-markdown",
+              baseRevision:
+                args.baseRevision ||
+                documentRevisionToken(existing.bodyRevision, content),
+              summary,
+              proposalId: args.proposalId,
+              idempotencyKey: creationKey,
+              suggestions: operations.map((operation, index) => {
+                const unit =
+                  operations.length > 1
+                    ? { reviewUnit: labels[index] }
+                    : undefined;
+                return {
+                  summary: markdownSuggestionOperationSummary(operation),
+                  operations: [{ ...operation, ordinal: 0 }],
+                  metadata:
+                    index === 0
+                      ? {
+                          sourceFind: args.find,
+                          sourceReplace: args.replace ?? "",
+                          sourceProposalId: args.proposalId ?? null,
+                          ...source,
+                          ...unit,
+                        }
+                      : source || unit
+                        ? { ...source, ...unit }
+                        : undefined,
+                };
+              }),
+            },
+            suggestionContext,
+          ),
         ),
+    }).catch((error: unknown) => {
+      throw explainedAppendRefusal(error, args.proposalId);
     });
     const first = grouped.suggestions[0]!;
 
@@ -671,6 +792,11 @@ export default defineAction({
       suggestionId: first.id,
       suggestionIds: grouped.suggestions.map((item) => item.id),
       proposalId: grouped.proposal.id,
+      summary: grouped.proposal.summary,
+      message: reviewReceiptMessage(
+        grouped.proposal.id,
+        grouped.proposal.summary,
+      ),
       status: first.status,
       revision: first.revision,
       threadId: first.threadId,

@@ -11,7 +11,9 @@ function isSkillResult(skill: unknown): skill is SkillResult {
     typeof candidate.path === "string" &&
     (candidate.source === "codebase" || candidate.source === "resource") &&
     (candidate.description === undefined ||
-      typeof candidate.description === "string")
+      typeof candidate.description === "string") &&
+    (candidate.argumentHint === undefined ||
+      typeof candidate.argumentHint === "string")
   );
 }
 
@@ -37,11 +39,7 @@ function parseSkillResponse(value: unknown): {
 }
 
 export function useSkills(enabled: boolean) {
-  const {
-    resolvePath = (path) => path,
-    translate = (_key, options) =>
-      typeof options?.defaultValue === "string" ? options.defaultValue : _key,
-  } = useComposerRuntimeAdapters();
+  const { resolvePath, translate } = useComposerRuntimeAdapters();
   const [skills, setSkills] = useState<SkillResult[]>([]);
   const [hint, setHint] = useState<string | undefined>();
   const [isLoading, setIsLoading] = useState(false);

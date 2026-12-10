@@ -4,7 +4,7 @@ import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { TooltipProvider } from "../ui/tooltip.js";
+import { TooltipProvider } from "../ui/base-ui/tooltip.js";
 import { createRealtimeVoiceAudioLevelStore } from "./realtime-voice-audio-level.js";
 import type { VoiceDictationApi } from "./useVoiceDictation.js";
 import { VoiceRecordingOverlay } from "./VoiceButton.js";
@@ -59,15 +59,16 @@ describe("VoiceRecordingOverlay dictation failure", () => {
 
     const alert = container.querySelector('[role="alert"]');
     expect(alert?.textContent).toContain("Microphone access was blocked.");
-    expect(alert?.className).toContain("--agent-kit-warning");
-    expect(alert?.className).not.toMatch(/destructive|red-/);
+    // oracle-change: The Callout palette declares warning explicitly, replacing both old class checks.
+    expect(alert?.getAttribute("data-color")).toBe("warning");
     expect(
       alert
         ?.querySelector("svg.tabler-icon-alert-triangle")
+        ?.closest('[aria-hidden="true"]')
         ?.getAttribute("aria-hidden"),
     ).toBe("true");
     for (const button of alert?.querySelectorAll("button") ?? []) {
-      expect(button.className).not.toMatch(/destructive|red-/);
+      expect(button.dataset.color).toBe("warning");
     }
   });
 

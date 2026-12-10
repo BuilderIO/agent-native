@@ -27,14 +27,46 @@ function runMarqueeSelection(
   metaKey: boolean,
   html = '<main data-agent-native-node-id="card"><section data-agent-native-node-id="kid-a">Kid A</section><section data-agent-native-node-id="kid-b">Kid B</section></main>',
 ) {
-  const projection = buildCodeLayerProjection(html, {
-    source: {
-      kind: "design-file",
-      fileId: "screen-a",
-      filename: "screen-a.html",
-    },
+  const marquee = marqueeHarness([], html);
+  runLayerMarqueeSelectionChange(marquee.args, selection, {
+    source: "marquee",
+    final: true,
+    metaKey,
+    ctrlKey: false,
+    shiftKey: false,
+    additive: false,
   });
-  let selectedLayerIds: string[] = [];
+
+  const calls = vi.mocked(marquee.args.setSelectedElement).mock.calls;
+  return {
+    projection: marquee.projection,
+    selectedLayerIds: marquee.selectedLayerIds(),
+    selectedElement: calls[calls.length - 1]?.[0],
+  };
+}
+
+function marqueeHarness(
+  initialIds: string[] = [],
+  html = '<main data-agent-native-node-id="card"><section data-agent-native-node-id="kid-a">Kid A</section><section data-agent-native-node-id="kid-b">Kid B</section></main><aside data-agent-native-node-id="aside">Aside</aside>',
+) {
+  const projection = buildCodeLayerProjection(
+    html,
+    {
+      source: {
+        kind: "design-file",
+        fileId: "screen-a",
+        filename: "screen-a.html",
+      },
+    },
+  );
+  const idFor = (sourceId: string) => {
+    const node = projection.nodes.find(
+      (node) => node.dataAttributes["data-agent-native-node-id"] === sourceId,
+    );
+    if (!node) throw new Error(`Missing fixture layer ${sourceId}`);
+    return node.id;
+  };
+  let selectedLayerIds = initialIds.map(idFor);
   const setSelectedLayerIdsState = vi.fn<
     LayerMarqueeSelectionChangeArgs["setSelectedLayerIdsState"]
   >((update) => {
@@ -59,21 +91,7 @@ function runMarqueeSelection(
     viewModeRef: { current: "overview" },
   };
 
-  runLayerMarqueeSelectionChange(args, selection, {
-    source: "marquee",
-    final: true,
-    metaKey,
-    ctrlKey: false,
-    shiftKey: false,
-    additive: false,
-  });
-
-  const calls = vi.mocked(args.setSelectedElement).mock.calls;
-  return {
-    projection,
-    selectedLayerIds,
-    selectedElement: calls[calls.length - 1]?.[0],
-  };
+  return { args, idFor, projection, selectedLayerIds: () => selectedLayerIds };
 }
 
 describe("runLayerMarqueeSelectionChange", () => {
@@ -141,6 +159,34 @@ describe("runLayerMarqueeSelectionChange", () => {
       computedStyles: { width: "90px", color: "blue" },
     });
   });
+  it("keeps only the starting selection and current hits as a Shift marquee shrinks", () => {
+    const { args, idFor, selectedLayerIds } = marqueeHarness(["aside"]);
+    const startingElement = elementInfo("aside", "aside");
+    const startingSelection = {
+      activeFileId: "screen-a",
+      selectedElement: startingElement,
+      selectedLayerIds: selectedLayerIds(),
+    };
+    const select = (hitIds: string[], final = false) =>
+      runLayerMarqueeSelectionChange(
+        args,
+        hitIds.map((id) => ({
+          screenId: "screen-a",
+          info: elementInfo(id, "section"),
+        })),
+        { source: "marquee", shiftKey: true, additive: true, final },
+        startingSelection,
+      );
+
+    select(["kid-a", "kid-b"]);
+    expect(selectedLayerIds()).toEqual(["aside", "kid-a", "kid-b"].map(idFor));
+    select(["kid-a"]);
+    expect(selectedLayerIds()).toEqual(["aside", "kid-a"].map(idFor));
+    select([], true);
+    expect(selectedLayerIds()).toEqual([idFor("aside")]);
+    expect(args.setSelectedElement).toHaveBeenLastCalledWith(startingElement);
+  });
+
   it("replaces an intermediate ancestor hit during a Cmd deep marquee", () => {
     const projection = buildCodeLayerProjection(
       '<main data-agent-native-node-id="card"><section data-agent-native-node-id="kid-a">Kid A</section><section data-agent-native-node-id="kid-b">Kid B</section></main>',

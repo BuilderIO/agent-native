@@ -2,8 +2,12 @@ import { describe, expect, it } from "vitest";
 
 import { canonicalizeNfm } from "./nfm.js";
 import {
+  applyMarkdownSuggestionOperation,
   applyMarkdownSuggestionWithSiblings,
+  operationOnText,
+  rangeOnText,
   rebaseOntoAcceptedSiblings,
+  reopenMarkdownSuggestionOperation,
   type AcceptedSiblingRange,
 } from "./suggestion-apply.js";
 import { markdownSuggestionOperationsForFindReplace } from "./suggestion-diff.js";
@@ -374,3 +378,173 @@ describe("rebaseOntoAcceptedSiblings", () => {
     expect(rebased && rebased.text.slice(rebased.from, rebased.to)).toBe("can");
   });
 });
+
+describe("moving a suggestion onto a later text of the Page", () => {
+  const original =
+    "The coastal town wakes early as gulls circle overhead and boats leave at dawn.";
+  const later = original.replace("coastal", "harbour-side");
+  const at = (text: string, word: string) => ({
+    from: text.indexOf(word),
+    to: text.indexOf(word) + word.length,
+  });
+
+  it("moves a range the texts differ only away from", () => {
+    expect(rangeOnText(original, later, at(original, "early"))).toEqual(
+      at(later, "early"),
+    );
+    expect(
+      rangeOnText(original, later, { ...at(original, "The"), text: "A" }),
+    ).toEqual({ ...at(later, "The"), text: "A" });
+  });
+
+  it("leaves out a range the later text already changed", () => {
+    expect(rangeOnText(original, later, at(original, "coastal"))).toBeNull();
+    expect(
+      rangeOnText(original, later, at(original, "coastal town")),
+    ).toBeNull();
+  });
+
+  it("saves the suggestion as if from the later text", () => {
+    const { from, to } = at(original, "early");
+    const slowly = {
+      ...suggestion(original, from, to, "slowly"),
+      anchor: {
+        ...suggestion(original, from, to, "slowly").anchor,
+        siblingRanges: [at(original, "coastal"), at(original, "dawn")],
+      },
+    };
+    const moved = operationOnText(slowly, later);
+    expect(moved).toEqual({
+      kind: "replace_text",
+      before: { markdown: later, changedText: "early" },
+      after: {
+        markdown: later.replace("early", "slowly"),
+        changedText: "slowly",
+      },
+      anchor: {
+        ...at(later, "early"),
+        prefix: " ",
+        suffix: " ",
+        siblingRanges: [at(later, "dawn")],
+      },
+    });
+    expect(moved && applyMarkdownSuggestionWithSiblings(later, moved, [])).toBe(
+      later.replace("early", "slowly"),
+    );
+  });
+
+  it("can't move the suggestion the later text already holds", () => {
+    const { from, to } = at(original, "coastal");
+    const seaside = suggestion(original, from, to, "harbour-side");
+    expect(operationOnText(seaside, later)).toBeNull();
+    expect(operationOnText(seaside, original)).toBe(seaside);
+  });
+});
+
+describe("undoing an accepted suggestion", () => {
+  const notes = [
+    "# Notes",
+    "",
+    "The first paragraph sets the scene.",
+    "",
+    "A closing paragraph sits here.",
+  ].join("\n");
+
+  function undoing(operation: Operation) {
+    const reopening = reopenMarkdownSuggestionOperation(operation);
+    if (!reopening) throw new Error("expected an undo");
+    return reopening;
+  }
+
+  function acceptedOnNotes(find: string, replace: string) {
+    const operation = split({ find, replace }, notes).shift();
+    if (!operation) throw new Error("expected an edit");
+    const after = applyMarkdownSuggestionOperation(notes, operation);
+    if (after === null) throw new Error("expected the edit to place");
+    return { operation, reopening: undoing(operation), after };
+  }
+
+  it.each([
+    ["a replacement", "sets the scene", "opens"],
+    ["an insertion", "sets the scene", "sets the whole scene"],
+    ["a deletion", "The first paragraph sets", "The first sets"],
+  ])("puts back the words %s replaced", (_name, find, replace) => {
+    const { reopening, after } = acceptedOnNotes(find, replace);
+    expect(applyMarkdownSuggestionOperation(after, reopening)).toBe(notes);
+  });
+
+  it("takes back an insertion as a deletion, and a deletion as an insertion", () => {
+    const insertion = {
+      kind: "insert_text",
+      before: { markdown: "ab", changedText: "" },
+      after: { markdown: "aXb", changedText: "X" },
+      anchor: { from: 1, to: 1, prefix: "a", suffix: "b" },
+    };
+    expect(reopenMarkdownSuggestionOperation(insertion)).toMatchObject({
+      kind: "delete_text",
+      before: insertion.after,
+      after: insertion.before,
+      anchor: { from: 1, to: 2, prefix: "a", suffix: "b" },
+    });
+    const deletion = {
+      kind: "delete_text",
+      before: { markdown: "a\n\nX\nb", changedText: "\n\nX" },
+      after: { markdown: "a\nb", changedText: "" },
+      anchor: { from: 1, to: 4, prefix: "a", suffix: "\nb" },
+    };
+    expect(reopenMarkdownSuggestionOperation(deletion)?.kind).toBe(
+      "add_text_block",
+    );
+  });
+
+  it("keeps an edit made elsewhere since", () => {
+    const { reopening, after } = acceptedOnNotes("sets the scene", "opens");
+    expect(
+      applyMarkdownSuggestionOperation(
+        after.replace("A closing", "A final"),
+        reopening,
+      ),
+    ).toBe(notes.replace("A closing", "A final"));
+  });
+
+  it("can't place once its words have been edited", () => {
+    const { reopening, after } = acceptedOnNotes("sets the scene", "opens");
+    expect(
+      applyMarkdownSuggestionOperation(
+        after.replace("opens", "begins"),
+        reopening,
+      ),
+    ).toBeNull();
+  });
+
+  it("undoes each piece of an agent's edit, last first", () => {
+    let text: string | null = approved;
+    for (const [index, piece] of [...vendor.entries()].reverse()) {
+      const reopening = undoing(piece);
+      const before = markdownPayloadOf(reopening);
+      const siblings = vendor.slice(0, index).flatMap((piece) => {
+        const range = rangeOnText(page, before, accepted(piece));
+        return range ? [range] : [];
+      });
+      text =
+        text === null
+          ? null
+          : applyMarkdownSuggestionWithSiblings(text, reopening, siblings);
+    }
+    expect(text).toBe(approved.replace(edits[0].replace, edits[0].find));
+  });
+
+  it("refuses an operation whose range doesn't match its text", () => {
+    const { operation } = acceptedOnNotes("sets the scene", "opens");
+    expect(
+      reopenMarkdownSuggestionOperation({
+        ...operation,
+        anchor: { ...operation.anchor, from: operation.anchor.from + 1 },
+      }),
+    ).toBeNull();
+  });
+});
+
+function markdownPayloadOf(operation: { before?: unknown }) {
+  return (operation.before as { markdown: string }).markdown;
+}

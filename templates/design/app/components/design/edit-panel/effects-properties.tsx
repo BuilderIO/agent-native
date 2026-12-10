@@ -1,39 +1,44 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { parseCssColor, withCssColorOpacity } from "@shared/color-utils";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
 import {
-  IconBackground,
-  IconBlur,
-  IconChevronDown,
-  IconDroplet,
-  IconEye,
-  IconEyeOff,
-  IconMinus,
-  IconPlus,
-  IconSquare,
-  IconSun,
-} from "@tabler/icons-react";
+  PropertyNumber,
+  type PropertyNumberExpressions,
+} from "@agent-native/toolkit/ui/base-ui/layout-properties";
 import {
-  useEffect,
-  useRef,
-  useState,
-  type KeyboardEvent,
-  type ReactNode,
-} from "react";
-
-import { Button } from "@/components/ui/button";
+  Menu,
+  MenuItem,
+  MenuPopup,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
-import { Popover, PopoverTrigger } from "@/components/ui/popover";
+  Popover,
+  PopoverTrigger,
+} from "@agent-native/toolkit/ui/base-ui/popover";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import {
   Tooltip,
-  TooltipContent,
+  TooltipPopup,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import {
+  ChevronDownIcon,
+  Crosshair1Icon,
+  CubeIcon,
+  EyeClosedIcon,
+  EyeOpenIcon,
+  MinusIcon,
+  OpacityIcon,
+  PlusIcon,
+  SquareIcon,
+  SunIcon,
+  TransformIcon,
+  TransparencyGridIcon,
+} from "@radix-ui/react-icons";
+import type { Transform3DParts } from "@shared/canvas-math";
+import { parseCssColor, withCssColorOpacity } from "@shared/color-utils";
+import { IconBlur } from "@tabler/icons-react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 import type { RenderNestedColorPicker } from "../inspector/color-picker-nested";
 import {
@@ -63,7 +68,7 @@ import {
   SectionIconButton,
   useRowDragReorder,
 } from "./inspector-controls";
-import { InspectorGridCell, InspectorPaintRow } from "./inspector-grid";
+import { authoredStyleValue } from "./interaction-state-helpers";
 import { ColorInput, PanelSection } from "./panel-primitives";
 import {
   colorHasVisibleAlpha,
@@ -77,6 +82,12 @@ import type {
   StyleChangeMeta,
   StylesChangeHandler,
 } from "./style-change-types";
+import {
+  readTransform3D,
+  removeTransform3D,
+  writeTransform3D,
+  ZERO_TRANSFORM_3D,
+} from "./transform-3d";
 
 export interface ShadowLayer {
   id: string;
@@ -198,7 +209,7 @@ export function setBlurFilterValue(
   blur: number,
 ): string {
   const blurFn = `blur(${Math.max(0, roundToOneDecimal(blur))}px)`;
-  const existing = compactCssValue(value, "");
+  const existing = isMixedValue(value) ? "" : compactCssValue(value, "");
   return existing.includes("blur(")
     ? existing.replace(/blur\([^)]*\)/, blurFn)
     : existing && existing !== "none"
@@ -263,8 +274,9 @@ export function effectsSelectionIsMixed(styles: {
   ].some(isMixedValue);
 }
 
-function EffectPopoverRow({
+export function EffectPopoverRow({
   title,
+  popoverTitle = title,
   icon,
   visible,
   onToggleVisibility,
@@ -280,6 +292,7 @@ function EffectPopoverRow({
   children,
 }: {
   title: string;
+  popoverTitle?: string;
   icon: ReactNode;
   visible: boolean;
   onToggleVisibility: () => void;
@@ -300,63 +313,71 @@ function EffectPopoverRow({
   const [open, setOpen] = useState(false);
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <InspectorPaintRow {...rowProps} draggable={Boolean(handleProps)}>
+      <div
+        {...rowProps}
+        className="group relative grid grid-cols-[minmax(0,1fr)_var(--control-height-3)_var(--control-height-3)] items-center gap-1"
+      >
         {handleProps ? (
-          <InspectorGridCell span={1}>
+          <div className="absolute -start-4 flex h-6 items-center">
             <RowDragHandle
               label={dragHandleLabel ?? t("editPanel.labels.reorderLayer")}
               dropIndicator={dropIndicator}
               {...handleProps}
             />
-          </InspectorGridCell>
+          </div>
         ) : null}
-        <InspectorGridCell span={20}>
-          <PopoverTrigger asChild>
-            <button
-              type="button"
-              className="flex h-6 w-full min-w-0 items-center gap-1.5 rounded-md border border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 text-left !text-[11px] hover:bg-[var(--design-editor-panel-raised-bg)]"
-            >
-              <span className="flex size-4 shrink-0 items-center justify-center text-muted-foreground">
+        <div className="min-w-0">
+          <Input
+            variant="surface"
+            readOnly
+            tabIndex={-1}
+            aria-label={title}
+            value={title}
+            className="[&_.input-control]:cursor-default [&_.input-control]:select-none [&_.input-control]:caret-transparent"
+            onPointerDown={(event) => event.preventDefault()}
+            onClick={() => setOpen(true)}
+          >
+            <InputSlot>
+              <PopoverTrigger
+                render={
+                  <IconButton
+                    type="button"
+                    variant="ghost"
+                    color="gray"
+                    size="sm"
+                    aria-label={title}
+                  />
+                }
+              >
                 {icon}
-              </span>
-              <span className="min-w-0 flex-1 truncate font-medium text-foreground">
-                {title}
-              </span>
-            </button>
-          </PopoverTrigger>
-        </InspectorGridCell>
-        <InspectorGridCell span={4} className="flex justify-center">
-          <SectionIconButton
-            label={
-              visible
-                ? t("editPanel.labels.hideLayer")
-                : t("editPanel.labels.showLayer")
-            }
-            onClick={onToggleVisibility}
-          >
-            {visible ? (
-              <IconEye className="size-3.5" />
-            ) : (
-              <IconEyeOff className="size-3.5" />
-            )}
-          </SectionIconButton>
-        </InspectorGridCell>
-        <InspectorGridCell span={4} className="flex justify-center">
-          <SectionIconButton
-            label={t("editPanel.labels.removeLayer")}
-            onClick={onRemove}
-          >
-            <IconMinus className="size-3.5" />
-          </SectionIconButton>
-        </InspectorGridCell>
+              </PopoverTrigger>
+            </InputSlot>
+          </Input>
+        </div>
+        <SectionIconButton
+          label={
+            visible
+              ? t("editPanel.labels.hideLayer")
+              : t("editPanel.labels.showLayer")
+          }
+          onClick={onToggleVisibility}
+        >
+          {visible ? <EyeOpenIcon /> : <EyeClosedIcon />}
+        </SectionIconButton>
+        <SectionIconButton
+          label={t("editPanel.labels.removeLayer")}
+          onClick={onRemove}
+        >
+          <MinusIcon />
+        </SectionIconButton>
         {trailer ? (
-          <InspectorGridCell span={1} className="flex justify-center">
+          <div className="absolute inset-y-0 end-14 z-10 flex w-2 items-center justify-center">
             {trailer}
-          </InspectorGridCell>
+          </div>
         ) : null}
-      </InspectorPaintRow>
+      </div>
       <InspectorControlPopoverContent
-        title={title}
+        title={popoverTitle}
         icon={icon}
         titleAccessory={titleAccessory}
         headerActions={headerActions}
@@ -369,52 +390,61 @@ function EffectPopoverRow({
   );
 }
 
-function useNumericEffectDraft(value: number, min?: number) {
-  const [draft, setDraft] = useState(String(value));
-  useEffect(() => setDraft(String(value)), [value]);
-  // Escape closes the popover and unmounts the input without a blur, so a
-  // previewed value would stay on canvas but never reach the file.
-  const uncommittedRef = useRef<{
-    value: number;
-    onChange: (value: number, meta: StyleChangeMeta) => void;
-  } | null>(null);
-  useEffect(
+export function EffectNumber({
+  label,
+  prefix,
+  value,
+  min,
+  expressions,
+  disabled,
+  placeholder,
+  onChange,
+}: {
+  label: string;
+  prefix?: ReactNode;
+  value: number | null;
+  min?: number | undefined;
+  expressions?: PropertyNumberExpressions;
+  disabled?: boolean;
+  placeholder?: string;
+  onChange: (value: number, meta: StyleChangeMeta) => void;
+}) {
+  const pendingRef = useRef<number | null>(null);
+  const closingRef = useRef(false);
+  useLayoutEffect(
     () => () => {
-      const uncommitted = uncommittedRef.current;
-      if (uncommitted)
-        uncommitted.onChange(uncommitted.value, { phase: "commit" });
+      closingRef.current = true;
     },
     [],
   );
-
-  const parse = (raw: string) => {
-    const parsed = raw === "" ? 0 : Number(raw);
-    if (!Number.isFinite(parsed)) return null;
-    return min === undefined ? parsed : Math.max(min, parsed);
-  };
-
-  return {
-    draft,
-    preview(
-      raw: string,
-      onChange: (value: number, meta: StyleChangeMeta) => void,
-    ) {
-      setDraft(raw);
-      const next = parse(raw);
-      if (next === null) return;
-      uncommittedRef.current = { value: next, onChange };
-      onChange(next, { phase: "preview" });
-    },
-    commit(onChange: (value: number, meta: StyleChangeMeta) => void) {
-      const next = parse(draft) ?? value;
-      uncommittedRef.current = null;
-      setDraft(String(next));
-      onChange(next, { phase: "commit" });
-    },
-    blurOnEnter(event: KeyboardEvent<HTMLInputElement>) {
-      if (event.key === "Enter") event.currentTarget.blur();
-    },
-  };
+  return (
+    <PropertyNumber
+      label={label}
+      prefix={prefix}
+      value={value}
+      min={min}
+      step={1}
+      {...(expressions && { expressions })}
+      {...(disabled !== undefined && { disabled })}
+      {...(placeholder !== undefined && { placeholder })}
+      onEdit={(edit) => {
+        if (edit.phase === "preview") {
+          pendingRef.current = edit.value;
+          onChange(edit.value, { phase: "preview" });
+          return;
+        }
+        const pending = pendingRef.current;
+        pendingRef.current = null;
+        if (edit.phase === "commit") {
+          onChange(edit.value, { phase: "commit" });
+        } else if (closingRef.current && pending !== null) {
+          onChange(pending, { phase: "commit" });
+        } else if (value !== null) {
+          onChange(value, { phase: "cancel" });
+        }
+      }}
+    />
+  );
 }
 
 export function BlurControl({
@@ -426,21 +456,13 @@ export function BlurControl({
   value: number;
   onChange: (value: number, meta: StyleChangeMeta) => void;
 }) {
-  const numberDraft = useNumericEffectDraft(value, 0);
   return (
     <InspectorControlField label={label}>
-      <Input
-        type="number"
+      <EffectNumber
+        label={`${label} value`}
+        value={value}
         min={0}
-        step={1}
-        value={numberDraft.draft}
-        aria-label={`${label} value`}
-        className="h-6 border-0 bg-[var(--design-editor-control-bg)] px-2 !text-[11px] shadow-none"
-        onChange={(event) =>
-          numberDraft.preview(event.currentTarget.value, onChange)
-        }
-        onBlur={() => numberDraft.commit(onChange)}
-        onKeyDown={numberDraft.blurOnEnter}
+        onChange={onChange}
       />
     </InspectorControlField>
   );
@@ -459,32 +481,21 @@ export function ShadowNumberControl({
   min?: number;
   onChange: (value: number, meta: StyleChangeMeta) => void;
 }) {
-  const numberDraft = useNumericEffectDraft(value, min);
   return (
-    <div className="design-inspector-popover-number grid h-6 min-w-0 overflow-hidden rounded-md bg-[var(--design-editor-control-bg)]">
-      <span className="flex items-center justify-center !text-[11px] text-muted-foreground">
-        {label}
-      </span>
-      <Input
-        type="number"
-        value={numberDraft.draft}
-        min={min}
-        step={1}
-        aria-label={`${ariaLabel} value`}
-        className="h-6 min-w-0 border-0 bg-transparent px-1 !text-[11px] shadow-none focus-visible:ring-0"
-        onChange={(event) =>
-          numberDraft.preview(event.currentTarget.value, onChange)
-        }
-        onBlur={() => numberDraft.commit(onChange)}
-        onKeyDown={numberDraft.blurOnEnter}
-      />
-    </div>
+    <EffectNumber
+      label={`${ariaLabel} value`}
+      prefix={label}
+      value={value}
+      min={min}
+      onChange={onChange}
+    />
   );
 }
 
 function ShadowEffectRow({
   layer,
   index,
+  isTextShadow,
   onChange,
   onRemove,
   onToggleVisibility,
@@ -496,6 +507,7 @@ function ShadowEffectRow({
 }: {
   layer: ShadowLayer;
   index: number;
+  isTextShadow: boolean;
   onChange: (patch: Partial<ShadowLayer>, meta?: StyleChangeMeta) => void;
   onRemove: () => void;
   onToggleVisibility: () => void;
@@ -515,9 +527,7 @@ function ShadowEffectRow({
   return (
     <EffectPopoverRow
       title={title}
-      icon={
-        <IconSquare className="size-3.5 drop-shadow-[0_2px_0_var(--design-editor-control-border)]" />
-      }
+      icon={<SquareIcon />}
       visible={colorHasVisibleAlpha(layer.color)}
       onToggleVisibility={onToggleVisibility}
       dragHandleLabel={dragHandleLabel}
@@ -526,38 +536,40 @@ function ShadowEffectRow({
       handleProps={handleProps}
       onRemove={onRemove}
       titleAccessory={
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <button
-              type="button"
-              className="flex size-5 items-center justify-center rounded-md text-muted-foreground hover:bg-[var(--design-editor-control-bg)] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              aria-label={"Change shadow type" /* i18n-ignore */}
+        !isTextShadow && (
+          <Menu>
+            <MenuTrigger
+              render={
+                <IconButton
+                  type="button"
+                  variant="ghost"
+                  color="gray"
+                  size="sm"
+                  aria-label={
+                    "Change shadow type" /* i18n-copy-ignore: Existing i18n-ignore label moved unchanged. */
+                  }
+                />
+              }
             >
-              <IconChevronDown className="size-3" />
-            </button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="min-w-36">
-            <DropdownMenuItem
-              className="!text-[11px]"
-              onSelect={() => onChange({ inset: false })}
-            >
-              {t("editPanel.labels.dropShadow")}
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              className="!text-[11px]"
-              onSelect={() => onChange({ inset: true })}
-            >
-              {t("editPanel.labels.innerShadow")}
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+              <ChevronDownIcon />
+            </MenuTrigger>
+            <MenuPopup size="sm" align="start">
+              <MenuItem onClick={() => onChange({ inset: false })}>
+                {t("editPanel.labels.dropShadow")}
+              </MenuItem>
+              <MenuItem onClick={() => onChange({ inset: true })}>
+                {t("editPanel.labels.innerShadow")}
+              </MenuItem>
+            </MenuPopup>
+          </Menu>
+        )
       }
       headerActions={
         <span
-          className="flex size-6 items-center justify-center text-muted-foreground"
+          className="flex size-6 items-center justify-center text-fg-muted"
           aria-hidden
         >
-          <IconDroplet className="size-3.5" />
+          <OpacityIcon />
         </span>
       }
       trailer={
@@ -566,9 +578,9 @@ function ShadowEffectRow({
         ) : undefined
       }
     >
-      <div className="design-sidebar-control-stack">
+      <div className="flex min-w-0 flex-col gap-2">
         <InspectorControlField label={t("editPanel.labels.position")}>
-          <div className="design-sidebar-control-stack">
+          <div className="flex min-w-0 flex-col gap-2">
             <ShadowNumberControl
               label="X"
               ariaLabel="X"
@@ -586,27 +598,152 @@ function ShadowEffectRow({
       </div>
       <InspectorControlField label={t("editPanel.labels.blur")}>
         <ShadowNumberControl
-          label={<IconBlur className="size-3.5" />}
+          label={<IconBlur />}
           ariaLabel={t("editPanel.labels.blur")}
           value={layer.blur}
           min={0}
           onChange={(value, meta) => onChange({ blur: value }, meta)}
         />
       </InspectorControlField>
-      <InspectorControlField label={t("editPanel.labels.spread")}>
-        <ShadowNumberControl
-          label={<IconSun className="size-3.5" />}
-          ariaLabel={t("editPanel.labels.spread")}
-          value={layer.spread}
-          onChange={(value, meta) => onChange({ spread: value }, meta)}
-        />
-      </InspectorControlField>
+      {!isTextShadow && (
+        <InspectorControlField label={t("editPanel.labels.spread")}>
+          <ShadowNumberControl
+            label={<SunIcon />}
+            ariaLabel={t("editPanel.labels.spread")}
+            value={layer.spread}
+            onChange={(value, meta) => onChange({ spread: value }, meta)}
+          />
+        </InspectorControlField>
+      )}
       <InspectorControlField label={t("editPanel.labels.color")}>
         <ColorInput
           label={t("editPanel.labels.color")}
           value={cssColorOrFallback(layer.color, DEFAULT_DROP_SHADOW_COLOR)}
           onChange={(value, meta) => onChange({ color: value }, meta)}
           bindTokens
+        />
+      </InspectorControlField>
+    </EffectPopoverRow>
+  );
+}
+
+const ORIGIN_OPTIONS = [
+  ["0% 0%", "topLeft"],
+  ["50% 0%", "topCenter"],
+  ["100% 0%", "topRight"],
+  ["0% 50%", "middleLeft"],
+  ["50% 50%", "center"],
+  ["100% 50%", "middleRight"],
+  ["0% 100%", "bottomLeft"],
+  ["50% 100%", "bottomCenter"],
+  ["100% 100%", "bottomRight"],
+] as const;
+
+const DEGREE_EXPRESSIONS: PropertyNumberExpressions = {
+  unit: "deg",
+  displayUnit: "°",
+  precision: 1,
+};
+
+function Transform3DPreview({ parts }: { parts: Transform3DParts }) {
+  const perspective =
+    parts.perspective > 0 ? `perspective(${parts.perspective}px) ` : "";
+  return (
+    <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-lg bg-fill-neutral">
+      <div
+        className="size-14 rounded-lg border border-line bg-surface-raised"
+        style={{
+          transform: `${perspective}rotateX(${parts.rotateX}deg) rotateY(${parts.rotateY}deg) rotateZ(${parts.rotateZ}deg)`,
+        }}
+      />
+      <span className="absolute size-1.5 rounded-full bg-fill-brand" />
+    </div>
+  );
+}
+
+function Transform3DEffectRow({
+  parts,
+  disabled,
+  visible,
+  onChange,
+  onOriginChange,
+  onToggleVisibility,
+  onRemove,
+}: {
+  parts: Transform3DParts;
+  disabled: boolean;
+  visible: boolean;
+  onChange: (patch: Partial<Transform3DParts>, meta: StyleChangeMeta) => void;
+  onOriginChange: (origin: string) => void;
+  onToggleVisibility: () => void;
+  onRemove: () => void;
+}) {
+  const t = useT();
+  const title = t("editPanel.labels.transform3d");
+  const axes = [
+    ["rotateX", "X", t("editPanel.labels.rotation")],
+    ["rotateY", "Y", ""],
+    ["rotateZ", "Z", ""],
+  ] as const;
+  return (
+    <EffectPopoverRow
+      title={title}
+      icon={<CubeIcon />}
+      visible={visible}
+      onToggleVisibility={onToggleVisibility}
+      onRemove={onRemove}
+      headerActions={
+        <Menu>
+          <MenuTrigger
+            render={
+              <IconButton
+                type="button"
+                variant="ghost"
+                color="gray"
+                aria-label={t("editPanel.labels.transformOrigin")}
+                disabled={disabled}
+              />
+            }
+          >
+            <Crosshair1Icon />
+          </MenuTrigger>
+          <MenuPopup size="sm" align="end">
+            {ORIGIN_OPTIONS.map(([origin, key]) => (
+              <MenuItem key={origin} onClick={() => onOriginChange(origin)}>
+                {t(`editPanel.scale.${key}`)}
+              </MenuItem>
+            ))}
+          </MenuPopup>
+        </Menu>
+      }
+    >
+      {disabled ? (
+        <Text as="p" color="gray">
+          {t("editPanel.labels.customTransform")}
+        </Text>
+      ) : null}
+      <Transform3DPreview parts={parts} />
+      {axes.map(([key, axis, label]) => (
+        <InspectorControlField key={key} label={label}>
+          <EffectNumber
+            label={`${t("editPanel.labels.rotation")} ${axis}`}
+            prefix={axis}
+            value={parts[key]}
+            expressions={DEGREE_EXPRESSIONS}
+            onChange={(value, meta) => onChange({ [key]: value }, meta)}
+          />
+        </InspectorControlField>
+      ))}
+      <InspectorControlField label={t("editPanel.labels.depth")}>
+        <EffectNumber
+          label={t("editPanel.labels.depth")}
+          prefix={<TransformIcon />}
+          value={parts.perspective}
+          min={0}
+          expressions={{ unit: "px", precision: 0 }}
+          onChange={(value, meta) =>
+            onChange({ perspective: Math.max(0, value) }, meta)
+          }
         />
       </InspectorControlField>
     </EffectPopoverRow>
@@ -710,6 +847,73 @@ export function EffectsProperties({
     shadowLayers.length,
     reorderShadowLayers,
   );
+  const transformMixed = isMixedValue(styles.transform);
+  const transformValue = transformMixed
+    ? undefined
+    : (authoredStyleValue(element, "transform") ?? styles.transform);
+  const transformReading = readTransform3D(transformValue);
+  const transform3DStashKey = `${effectStashKey}:transform3d`;
+  const transform3DStashed = new Map(Object.entries(hiddenEffectStash)).get(
+    transform3DStashKey,
+  );
+  const [addedTransform3DKey, setAddedTransform3DKey] = useState<string | null>(
+    null,
+  );
+  const transform3DAdded =
+    (!transformMixed &&
+      (transformReading.kind === "parts"
+        ? transformReading.active
+        : transformReading.has3d)) ||
+    addedTransform3DKey === effectStashKey ||
+    transform3DStashed !== undefined;
+  const transform3DParts =
+    transformReading.kind === "parts"
+      ? transformReading.parts
+      : ZERO_TRANSFORM_3D;
+  const setTransform3D = (
+    patch: Partial<Transform3DParts>,
+    meta?: StyleChangeMeta,
+  ) => {
+    const next = writeTransform3D(transformValue, {
+      ...transform3DParts,
+      ...patch,
+    });
+    if (next !== null) onStyleChange("transform", next, meta);
+  };
+  const addTransform3D = () => setAddedTransform3DKey(effectStashKey);
+  const toggleTransform3DVisibility = () => {
+    const stashed = transform3DStashed;
+    if (stashed === undefined) {
+      setHiddenEffectStash((prev) => ({
+        ...prev,
+        [transform3DStashKey]: JSON.stringify(transform3DParts),
+      }));
+      const next = removeTransform3D(transformValue);
+      if (next !== null) onStyleChange("transform", next);
+      return;
+    }
+    setHiddenEffectStash((prev) => {
+      const next = { ...prev };
+      delete next[transform3DStashKey];
+      return next;
+    });
+    const restored = JSON.parse(stashed) as Transform3DParts;
+    const next = writeTransform3D(transformValue, {
+      ...restored,
+      rotateZ: transform3DParts.rotateZ,
+    });
+    if (next !== null) onStyleChange("transform", next);
+  };
+  const removeTransform3DEffect = () => {
+    setAddedTransform3DKey(null);
+    setHiddenEffectStash((prev) => {
+      const next = { ...prev };
+      delete next[transform3DStashKey];
+      return next;
+    });
+    const next = removeTransform3D(transformValue);
+    if (next !== null) onStyleChange("transform", next);
+  };
   const hasShaderEffect = useHasSavedGlslEffect(shaderContext);
   const hasNativeEffect = hasSelectedNativeEffects(
     shaderContext?.content,
@@ -721,6 +925,7 @@ export function EffectsProperties({
     shadowLayers.length > 0 ||
     filterHasBlur ||
     backdropFilterHasBlur ||
+    transform3DAdded ||
     hasShaderEffect ||
     hasNativeEffect ||
     shaderPickerOpen;
@@ -728,10 +933,9 @@ export function EffectsProperties({
   return (
     <PanelSection
       title={t("editPanel.sections.effects")}
-      onEmptyTitleClick={() => setAddMenuOpen(true)}
       actions={
         <>
-          <DropdownMenu
+          <Menu
             open={addMenuOpen}
             onOpenChange={(open) => {
               if (open) openShaderPickerAfterMenuCloseRef.current = false;
@@ -739,81 +943,85 @@ export function EffectsProperties({
             }}
           >
             <Tooltip>
-              <TooltipTrigger asChild>
-                <DropdownMenuTrigger asChild>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    className="size-6 cursor-pointer rounded-md text-muted-foreground hover:text-foreground"
-                    aria-label={t("editPanel.labels.addEffect")}
-                  >
-                    <IconPlus className="size-3.5" />
-                  </Button>
-                </DropdownMenuTrigger>
+              <TooltipTrigger
+                render={
+                  <MenuTrigger
+                    render={
+                      <IconButton
+                        type="button"
+                        variant="ghost"
+                        color="gray"
+                        aria-label={t("editPanel.labels.addEffect")}
+                      />
+                    }
+                  />
+                }
+              >
+                <PlusIcon />
               </TooltipTrigger>
-              <TooltipContent>{t("editPanel.labels.addEffect")}</TooltipContent>
+              <TooltipPopup>{t("editPanel.labels.addEffect")}</TooltipPopup>
             </Tooltip>
-            <DropdownMenuContent
+            <MenuPopup
+              size="sm"
               align="end"
-              className="min-w-44"
-              onCloseAutoFocus={(event) => {
-                if (!openShaderPickerAfterMenuCloseRef.current) return;
-                event.preventDefault();
+              finalFocus={() => {
+                if (!openShaderPickerAfterMenuCloseRef.current) return true;
                 openShaderPickerAfterMenuCloseRef.current = false;
                 setShaderPickerOpen(true);
+                return false;
               }}
             >
-              <DropdownMenuItem
-                className="!text-[11px]"
-                onSelect={addDropShadow}
-              >
+              <MenuItem onClick={addDropShadow}>
                 {t("editPanel.labels.dropShadow")}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                className="!text-[11px]"
-                onSelect={addLayerBlur}
-              >
+              </MenuItem>
+              <MenuItem onClick={addLayerBlur}>
                 {t("editPanel.labels.layerBlur")}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                className="!text-[11px]"
-                onSelect={addBackgroundBlur}
-              >
+              </MenuItem>
+              <MenuItem onClick={addBackgroundBlur}>
                 {"Background blur" /* i18n-ignore design effect type */}
-              </DropdownMenuItem>
+              </MenuItem>
+              <MenuItem
+                disabled={
+                  transformMixed ||
+                  transformReading.kind === "custom" ||
+                  transform3DAdded
+                }
+                onClick={addTransform3D}
+              >
+                {t("editPanel.labels.transform3d")}
+              </MenuItem>
               {shaderContext?.nodeId ? (
-                <DropdownMenuItem
-                  className="!text-[11px]"
-                  onSelect={() => {
+                <MenuItem
+                  onClick={() => {
                     openShaderPickerAfterMenuCloseRef.current = true;
                   }}
                 >
-                  {t("editPanel.labels.shaderEffectType")}
-                </DropdownMenuItem>
+                  {t("editPanel.labels.shaderEffectType")}…
+                </MenuItem>
               ) : null}
-            </DropdownMenuContent>
-          </DropdownMenu>
+            </MenuPopup>
+          </Menu>
         </>
       }
     >
       {hasEffectsContent ? (
         <>
           {effectsAreMixed ? (
-            <p className="px-1.5 py-2 !text-[11px] text-muted-foreground">
+            <Text as="p" color="gray">
               {
                 "Click + to replace mixed content" /* i18n-ignore mixed-content helper text */
               }
-            </p>
+            </Text>
           ) : (
             <>
               {shadowLayers.length ? (
-                <div className="space-y-1.5">
+                <div className="flex flex-col gap-1.5">
                   {shadowLayers.map((layer, index) => (
                     <ShadowEffectRow
                       key={layer.id}
                       layer={layer}
                       index={index}
+                      isTextShadow={shadowTargetsText}
                       dragHandleLabel={t("editPanel.labels.reorderLayer")}
                       dropIndicator={
                         shadowDrag.dragIndex != null &&
@@ -886,7 +1094,7 @@ export function EffectsProperties({
               {filterHasBlur ? (
                 <EffectPopoverRow
                   title={t("editPanel.labels.layerBlur")}
-                  icon={<IconBlur className="size-3.5" />}
+                  icon={<IconBlur />}
                   visible={blurValue > 0}
                   onToggleVisibility={() => {
                     if (blurValue > 0) {
@@ -938,7 +1146,7 @@ export function EffectsProperties({
               {backdropFilterHasBlur ? (
                 <EffectPopoverRow
                   title={"Background blur" /* i18n-ignore design effect type */}
-                  icon={<IconBackground className="size-3.5" />}
+                  icon={<TransparencyGridIcon />}
                   visible={backdropBlurValue > 0}
                   onToggleVisibility={() => {
                     if (backdropBlurValue > 0) {
@@ -986,6 +1194,19 @@ export function EffectsProperties({
                     }
                   />
                 </EffectPopoverRow>
+              ) : null}
+              {transform3DAdded ? (
+                <Transform3DEffectRow
+                  parts={transform3DParts}
+                  disabled={transformReading.kind === "custom"}
+                  visible={transform3DStashed === undefined}
+                  onChange={setTransform3D}
+                  onOriginChange={(origin) =>
+                    onStyleChange("transformOrigin", origin)
+                  }
+                  onToggleVisibility={toggleTransform3DVisibility}
+                  onRemove={removeTransform3DEffect}
+                />
               ) : null}
             </>
           )}

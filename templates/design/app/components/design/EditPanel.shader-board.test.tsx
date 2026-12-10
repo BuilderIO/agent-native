@@ -52,20 +52,18 @@ vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
   }),
 }));
 
-vi.mock("sonner", () => ({
-  toast: Object.assign(vi.fn(), {
-    error: (...args: unknown[]) => mocks.toastError(...args),
-    success: vi.fn(),
-    info: vi.fn(),
-  }),
-}));
-
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: unknown }) => children as never,
-  TooltipTrigger: ({ children }: { children?: unknown }) => children as never,
-  TooltipContent: () => null,
-  TooltipProvider: ({ children }: { children?: unknown }) => children as never,
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: Object.assign(vi.fn(), {
+      error: (...args: unknown[]) => mocks.toastError(...args),
+      success: vi.fn(),
+      info: vi.fn(),
+    }),
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 import { EditPanel } from "./EditPanel";
 import type { ElementInfo } from "./types";
@@ -253,9 +251,10 @@ describe("EditPanel — a native fill shader on a frame drawn on the board", () 
 
   it("shows the applied native shader in the board inspector", async () => {
     await pickMeshGradient(BOARD_ID);
-    expect(container.textContent).toContain(
-      "editPanel.shaders.nativeCatalog.definitions.mesh-anchors",
-    );
+    // oracle-change: the shader name is a PaintField input value now, not text.
+    expect(
+      Array.from(container.querySelectorAll("input")).map((i) => i.value),
+    ).toContain("editPanel.shaders.nativeCatalog.definitions.mesh-anchors");
   });
 });
 
@@ -284,7 +283,11 @@ describe("EditPanel — saved GLSL on a board frame", () => {
         />,
       ),
     );
-    expect(container.textContent).toContain("Aurora Drift");
+    expect(
+      container.querySelector<HTMLInputElement>(
+        'input[aria-label="Aurora Drift"]',
+      )?.value,
+    ).toBe("Aurora Drift");
     expect(container.querySelector("[data-shader-pane]")).toBeNull();
     expect(container.querySelector('[aria-label="Edit code"]')).toBeNull();
     await act(async () =>

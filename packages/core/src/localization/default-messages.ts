@@ -1,4 +1,5 @@
 import { PASSWORD_MIN_LENGTH_MESSAGE } from "../shared/password-policy.js";
+import { ACTION_ERROR_MESSAGES } from "./action-error-messages.js";
 import { environmentBadgeMessages } from "./core-messages/supplemental/en-US.js";
 import { ICON_PICKER_MESSAGES } from "./icon-picker-messages.js";
 import { CONSENT_BANNER_MESSAGES } from "./privacy-choice-messages.js";
@@ -6,6 +7,7 @@ import { SAVE_CONFLICT_MESSAGES } from "./save-conflict-messages.js";
 import { WRITE_FAILURE_MESSAGES } from "./write-failure-messages.js";
 
 const messages = {
+  actionErrors: ACTION_ERROR_MESSAGES["en-US"],
   iconPicker: ICON_PICKER_MESSAGES["en-US"],
   agentChat: {
     settingsModel: {
@@ -34,6 +36,9 @@ const messages = {
       chatgptSelectAccount: "ChatGPT account",
       chatgptTitle: "ChatGPT plan access",
       chatgptUsageLimit: "Your ChatGPT plan usage limit has been reached.",
+      t3CodeDescription:
+        "Tag Claude Code and Codex in comments. They run on your own plans, on your computer, through T3 Code.",
+      t3CodeTitle: "T3 Code",
     },
     composer: {
       chatgptManageUsage: "Manage usage",
@@ -114,6 +119,7 @@ const messages = {
         "Use Builder.io's managed storage (free) or configure your own S3-compatible object storage.",
       reconnectBuilder: "Sign in to Builder.io again",
       custom: "Use custom keys",
+      setUp: "Set up storage",
       customDescription:
         "Configure an S3-compatible bucket with a stable public URL.",
     },

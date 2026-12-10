@@ -1,3 +1,4 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   applyVisualEdit,
   buildCodeLayerProjection,
@@ -5,7 +6,6 @@ import {
 } from "@shared/code-layer";
 import { INLINE_TEXT_TAGS } from "@shared/text-layer-rule";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import type {
   ElementInfo,
@@ -132,8 +132,10 @@ export function runPasteToReplace(
     ? undefined
     : portableStyleSnapshotForPasteTarget(entries[0]!, activeFile.id);
   if (styleSnapshot === null) {
-    toast.error(t("designEditor.toasts.layerMoveFailed"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.layerMoveFailed"),
+      timeout: 4000,
     });
     return;
   }
@@ -156,8 +158,10 @@ export function runPasteToReplace(
       !livePosition ||
       (getPreparedCloneVisualOffset !== undefined && visualOffset === null)
     ) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       return;
     }
@@ -179,8 +183,10 @@ export function runPasteToReplace(
     );
     const html = prepared?.htmlFragments[0];
     if (!prepared || !html) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       return;
     }
@@ -211,8 +217,10 @@ export function runPasteToReplace(
     node.selectors.includes(targetSelector),
   );
   const failed = () =>
-    toast.error(t("designEditor.toasts.pasteReplaceFailed"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.pasteReplaceFailed"),
+      timeout: 4000,
     });
   if (!selectedNode) {
     failed();
@@ -310,13 +318,14 @@ export function runPasteToReplace(
     { source: insertedProjection.source },
   );
   if (removal.result.status !== "applied") {
-    toast.error(
-      codeLayerPatchMessage(
+    toast.add({
+      type: "error",
+      title: codeLayerPatchMessage(
         removal.result.message,
         t("designEditor.toasts.layerMoveFailed"),
         t,
       ),
-    );
+    });
     return;
   }
   const publication = applyLocalContentUpdate(removal.content, {

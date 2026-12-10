@@ -130,6 +130,13 @@ description: "defineAction() की संरचना: schema, run, और HTTP
             "जब true हो (या predicate true लौटाए), तो इस action की अपनी write के बाद का failure एक ज्ञात failure होता है जिसे model सुधारकर दोबारा आज़मा सकता है, वर्तमान टर्न के बाकी समय tool को block करने के बजाय। इसे उन actions के लिए आरक्षित रखें जो किसी भी error के बाद सुरक्षित रूप से फिर चल सकें। किसी भी write से पहले के इनकार के लिए इस विकल्प की ज़रूरत नहीं। नीचे पुनःप्रयास-सुरक्षित लेखन देखें।",
         },
         {
+          name: "automatic",
+          type: "boolean | ((input) => boolean)",
+          optional: true,
+          description:
+            'ऐसी write को चिह्नित करता है जो app बिना किसी user gesture के अपने आप करता है: load पर, mount पर, timer पर, या experiment और usage की bookkeeping के लिए। इसके action_started, action_completed और action_failed events में "write" की जगह action_kind "automatic" होता है, इसलिए product-use की गिनती इसे छोड़ देती है। predicate केवल उन calls को चिह्नित करता है जिनके लिए वह true लौटाता है। यह केवल analytics को प्रभावित करता है: किसी write को चुप कराने के लिए कभी readOnly सेट न करें।',
+        },
+        {
           name: "agentTool",
           type: "boolean",
           optional: true,
@@ -405,9 +412,9 @@ if (!email) {
 }
 ```
 
-ब्राउज़र को `{ error, errorCode, details }` मिलता है। `useActionQuery()`, `useActionMutation()` और `callAction()` सभी इसे `status`, `errorCode`, `details` और `actionMessage` लिए हुए एक `Error` के रूप में सामने लाते हैं।
+ब्राउज़र को `{ error, errorCode, details }` मिलता है। `useActionQuery()`, `useActionMutation()` और `callAction()` सभी इसे `status`, `errorCode` और `details` लिए हुए एक `Error` के रूप में सामने लाते हैं। इसका संदेश दिखाने के लिए नीचे बताए गए `actionErrorMessage()` का उपयोग करें।
 
-`error.message` में `Action <name> failed:` prefix बना रहता है, जो console के लिए ठीक है पर toast में गलत पढ़ा जाता है। `actionErrorMessage()` सिर्फ़ वही text लौटाता है जो action ने लिखा, और अगर किसी ने नहीं लिखा तो `undefined`:
+`error.message` में `Action <name> failed:` prefix बना रहता है, जो console के लिए ठीक है पर toast में गलत पढ़ा जाता है। `actionErrorMessage()` इस क्रम में message चुनता है। भरोसेमंद, typed और caller द्वारा पढ़ा जा सकने वाला 4xx इनकार (उदाहरण के लिए `fail()`) अपना message लौटाता है। वह न हो तो app की ज्ञात catalog copy लौटती है। अन्यथा आपका दिया fallback लौटता है, और fallback न देने पर `undefined`:
 
 ```tsx
 import {
@@ -421,7 +428,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-नेटवर्क टूटना, proxy का HTML error page, और सिर्फ़ एक status line कोई message नहीं लिखते। इसलिए वे `undefined` लौटाते हैं, न कि ऐसी string जो UI गलती से दिखा दे। इसे हमेशा अपनी copy के साथ इस्तेमाल करें।
+अप्रत्याशित server विफलता (`action_execution_failed`), 5xx response, नेटवर्क टूटना, validation error, proxy का HTML या JSON error, और सिर्फ़ एक status line server या proxy का text कभी action के लिखे message के रूप में सामने नहीं रखते। framework द्वारा agent के लिए लिखे गए message (`transaction_conflict`, `save_conflict`, `approval_required`, `ui_capability_required`) या request validation के लिए लिखे गए message (`invalid_action_request_body`, `mcp_widget_query_too_large`) भी action के लिखे text नहीं माने जाते। इसे हमेशा अपनी copy के साथ इस्तेमाल करें।
 
 ### हर throw क्या पैदा करता है {#failure-shapes}
 
