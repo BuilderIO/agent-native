@@ -152,6 +152,14 @@ mode forbids. Record it as a note and move on.
 | `factory-board post <n> --file <file> [--task <id>]` | Post in a problem thread, as the factory (board mode). `--task` attaches the post to one step, by the step id `read` prints |
 | `factory-board discuss "<title>" --file <file>` | Open a discussion thread in `factory/discuss` for talk that isn't one problem's (board mode) |
 
+When a factory command fails, read its error: it says what was wrong and
+prints the corrected command or an example to run. If that isn't enough, run
+`<command> --help` (for example `factory-branch batch --help`) and retry. Never
+read factory-runner source or search GitHub to work out a command's flags; that
+has burned whole run deadlines. A flag means only what its help says: `--issue`
+on `factory-branch batch` numbers the problems in one post (1, 2, ...) and is
+never a GitHub issue number.
+
 The digest channel holds one thread per issue: the report's card is its root,
 and everything later about the report or its PR goes in that thread. Never
 repost a card to show progress; run `factory-digest report` again and it edits
