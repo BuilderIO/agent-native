@@ -2645,7 +2645,7 @@ describe("local-folder Content source", () => {
     });
   });
 
-  it("deletes a source-backed local-folder workspace and its cached source data", async () => {
+  it("refuses to delete a source-backed workspace while its folder is connected", async () => {
     const deleteContentSpace = (await import("./delete-content-space.js"))
       .default;
     const connection = await connectSourcePrimaryFolder(
@@ -2661,21 +2661,21 @@ describe("local-folder Content source", () => {
       runWithRequestContext({ userEmail: OWNER }, () =>
         deleteContentSpace.run({ spaceId: connection.spaceId }),
       ),
-    ).resolves.toMatchObject({ success: true, spaceId: connection.spaceId });
-
-    const db = getDb();
-    expect(await pageRow(pageId)).toBeUndefined();
-    expect(await folderSourceState(connection)).toMatchObject({
-      source: [],
-      rows: [],
-      pageIds: [],
+    ).rejects.toMatchObject({
+      message:
+        "Disconnect the local-folder source before deleting this workspace.",
+      errorCode: "LOCAL_FOLDER_SOURCE_CONNECTED",
+      statusCode: 409,
     });
+
+    expect(await pageRow(pageId)).toBeDefined();
+    expect((await folderSourceState(connection)).pageIds).toContain(pageId);
     await expect(
-      db
+      getDb()
         .select()
         .from(schema.contentSpaces)
         .where(eq(schema.contentSpaces.id, connection.spaceId)),
-    ).resolves.toHaveLength(0);
+    ).resolves.toHaveLength(1);
   });
 
   it("deletes a stale source-backed workspace after its folder is disconnected", async () => {

@@ -33,7 +33,7 @@ async function deleteUserContentSpaceOnce(db: Db, spaceId: string) {
       );
     }
 
-    await scopedDb
+    const linkedLocalFolderSources = await scopedDb
       .select({ id: schema.contentDatabaseSources.id })
       .from(schema.contentDatabaseSources)
       .where(
@@ -50,6 +50,12 @@ async function deleteUserContentSpaceOnce(db: Db, spaceId: string) {
       )
       .orderBy(schema.contentDatabaseSources.id)
       .for("update");
+    if (linkedLocalFolderSources.length > 0) {
+      throw new ActionContractError(
+        "Disconnect the local-folder source before deleting this workspace.",
+        { errorCode: "LOCAL_FOLDER_SOURCE_CONNECTED", statusCode: 409 },
+      );
+    }
 
     const [mapping] = await scopedDb
       .select()
