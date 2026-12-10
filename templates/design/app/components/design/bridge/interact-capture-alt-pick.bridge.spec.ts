@@ -27,7 +27,7 @@ async function openRunningApp(page: Page): Promise<Frame> {
   await page.route("http://editor.test/", (route) =>
     route.fulfill({
       contentType: "text/html",
-      body: `<!doctype html><html><body><script>window.__messages = []; window.addEventListener("message", (e) => { if (e.source === document.querySelector("iframe").contentWindow) window.__messages.push(e.data); });</script><iframe style="width:800px;height:600px" src="${RUNNING_APP}/"></iframe></body></html>`,
+      body: `<!doctype html><html><body><script>window.__messages = []; window.addEventListener("message", (e) => { if (e.source !== document.querySelector("iframe").contentWindow) return; window.__messages.push(e.data); if (e.data?.type === ${JSON.stringify(INTERACT_READY)}) e.source.postMessage({ type: ${JSON.stringify(INTERACT_ALT_STATE)}, down: false }, "*"); });</script><iframe style="width:800px;height:600px" src="${RUNNING_APP}/"></iframe></body></html>`,
     }),
   );
   await page.goto("http://editor.test/");
@@ -100,7 +100,6 @@ describe("interact capture alt pick and right-click menu", () => {
     const page = await browser.newPage();
     const frame = await openRunningApp(page);
     await waitForCount(page, INTERACT_READY, 1);
-    await post(page, { type: INTERACT_ALT_STATE, down: false });
 
     await frame.locator("#card").click({ modifiers: ["Alt"] });
     await waitForCount(page, INTERACT_PICK, 1);
@@ -113,7 +112,6 @@ describe("interact capture alt pick and right-click menu", () => {
     const page = await browser.newPage();
     const frame = await openRunningApp(page);
     await waitForCount(page, INTERACT_READY, 1);
-    await post(page, { type: INTERACT_ALT_STATE, down: false });
 
     await frame.locator("#card").click();
     await frame.waitForFunction(
@@ -129,7 +127,6 @@ describe("interact capture alt pick and right-click menu", () => {
     const page = await browser.newPage();
     const frame = await openRunningApp(page);
     await waitForCount(page, INTERACT_READY, 1);
-    await post(page, { type: INTERACT_ALT_STATE, down: false });
 
     await frame.locator("#card").click({ button: "right" });
     await waitForCount(page, INTERACT_LIVE_CONTEXTMENU, 1);
@@ -142,7 +139,6 @@ describe("interact capture alt pick and right-click menu", () => {
     const page = await browser.newPage();
     const frame = await openRunningApp(page);
     await waitForCount(page, INTERACT_READY, 1);
-    await post(page, { type: INTERACT_ALT_STATE, down: false });
 
     await frame
       .locator("#card")

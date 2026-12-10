@@ -679,6 +679,9 @@ export function useInteractCapture({
         setReadyScreenIds((current) =>
           current.has(readyId) ? current : new Set(current).add(readyId),
         );
+        if (anStudioEnabled) {
+          postToInteractFrame(frame, { type: INTERACT_ALT_STATE, down: false });
+        }
         if (selectActiveRef.current) {
           postToInteractFrame(frame, { type: INTERACT_SELECT, active: true });
         }
