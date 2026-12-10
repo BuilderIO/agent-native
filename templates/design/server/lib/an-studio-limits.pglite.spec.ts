@@ -1,7 +1,11 @@
 import { createRequire } from "node:module";
 
+import {
+  registerTrackingProvider,
+  unregisterTrackingProvider,
+} from "@agent-native/core/tracking";
 import { drizzle } from "drizzle-orm/pglite";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as schema from "../db/schema.js";
 
@@ -54,10 +58,24 @@ async function setup() {
   return { pglite, db: drizzle(pglite, { schema }) as never };
 }
 
+const limitHits: unknown[] = [];
+
 describe("AN Studio limits", () => {
   beforeEach(() => {
     status.creditsBilled = null;
     status.unreadable = false;
+    limitHits.length = 0;
+    registerTrackingProvider({
+      name: "an-studio-limit-hits",
+      track(event) {
+        if (event.name === "an_studio_limit_hit")
+          limitHits.push(event.properties?.limit);
+      },
+    });
+  });
+
+  afterEach(() => {
+    unregisterTrackingProvider("an-studio-limit-hits");
   });
 
   it("counts a branch's credit growth once, even when two runs read at the same time", async () => {
@@ -93,6 +111,7 @@ describe("AN Studio limits", () => {
     await expect(
       assertWithinCreditLimits(owner, { db, now }),
     ).resolves.toBeUndefined();
+    expect(limitHits).toEqual([]);
 
     await pglite.exec("UPDATE design_credit_usage SET credits = 15");
     await expect(
@@ -101,6 +120,7 @@ describe("AN Studio limits", () => {
       errorCode: "an_studio_limit_reached",
       details: { kind: "daily", resetsAt: "2026-12-03T00:00:00.000Z" },
     });
+    expect(limitHits).toEqual(["daily"]);
     await pglite.close();
   });
 
@@ -135,6 +155,7 @@ describe("AN Studio limits", () => {
       errorCode: "an_studio_limit_reached",
       details: { kind: "apps", count: 5 },
     });
+    expect(limitHits).toEqual(["apps"]);
 
     await releaseAnStudioApp("d0", { db });
     await expect(
@@ -180,6 +201,7 @@ describe("AN Studio limits", () => {
         { db, now },
       ),
     ).rejects.toMatchObject({ details: { kind: "monthly" } });
+    expect(limitHits).toEqual(["monthly"]);
     vi.unstubAllEnvs();
     resetAppConfigForTests();
     await pglite.close();

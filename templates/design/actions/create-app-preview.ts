@@ -11,7 +11,7 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { requireAnStudio } from "../server/lib/an-studio.js";
-import { trackDesign } from "../server/lib/design-tracking.js";
+import { trackAppEvent } from "../server/lib/app-events.js";
 import { failureMessage } from "../server/lib/fusion-errors.js";
 import { withOwnerBuilderAccess } from "../server/lib/owner-access.js";
 import { PREVIEW_CREATED_VIA } from "../shared/app-preview.js";
@@ -117,7 +117,15 @@ export default defineAction({
         .delete(schema.designAppPreviews)
         .where(inArray(schema.designAppPreviews.id, retired));
     }
-    trackDesign("app_preview_shared", { ms: Date.now() - startedAt }, ctx);
+    trackAppEvent(
+      "app_preview_shared",
+      {
+        output_id: designId,
+        output_type: "design",
+        ms: Date.now() - startedAt,
+      },
+      ctx,
+    );
     return { previewId, sharePath: `/share/${designId}/${previewId}` };
   },
 });

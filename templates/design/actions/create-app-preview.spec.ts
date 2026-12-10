@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => ({
   insert: vi.fn(),
   older: vi.fn(),
   deleteRows: vi.fn(),
+  track: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/action", () => ({
@@ -40,7 +41,9 @@ vi.mock("../server/db/index.js", () => ({
   }),
 }));
 vi.mock("../server/lib/an-studio.js", () => ({ requireAnStudio: vi.fn() }));
-vi.mock("../server/lib/design-tracking.js", () => ({ trackDesign: vi.fn() }));
+vi.mock("../server/lib/design-tracking.js", () => ({
+  trackDesign: mocks.track,
+}));
 vi.mock("../server/lib/owner-access.js", () => ({
   withOwnerBuilderAccess: (_id: string, fn: () => Promise<unknown>) => fn(),
 }));
@@ -79,6 +82,7 @@ describe("create-app-preview", () => {
       "forbidden",
     );
     expect(mocks.createPreview).not.toHaveBeenCalled();
+    expect(mocks.track).not.toHaveBeenCalled();
   });
 
   it("pins the draft and retires the older preview", async () => {
@@ -97,6 +101,13 @@ describe("create-app-preview", () => {
     expect(mocks.archive).toHaveBeenCalledWith("pb1");
     expect(mocks.deleteRows).toHaveBeenCalled();
     expect(result.sharePath).toBe(`/share/d1/${result.previewId}`);
+    expect(mocks.track.mock.calls).toEqual([
+      [
+        "app_preview_shared",
+        { output_id: "d1", output_type: "design", ms: expect.any(Number) },
+        {},
+      ],
+    ]);
   });
 
   it("keeps an older preview that could not be archived", async () => {

@@ -7,6 +7,7 @@ import { and, count, eq, like, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../db/index.js";
+import { trackDesign } from "./design-tracking.js";
 
 const AN_STUDIO_LIMIT_CODE = "an_studio_limit_reached";
 
@@ -67,6 +68,7 @@ function limitReached(
   message: string,
   extra: Record<string, string | number>,
 ): never {
+  trackDesign("an_studio_limit_hit", { limit: kind });
   fail(message, {
     errorCode: AN_STUDIO_LIMIT_CODE,
     statusCode: 429,
