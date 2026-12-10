@@ -39,7 +39,12 @@ import {
   type MeetingAskChip,
 } from "../lib/meeting-ask";
 import { createHoverPeek, type HoverPeek } from "../lib/pill-hover-peek";
-import { isDirectPillClick, type ScreenPoint } from "../lib/pill-interaction";
+import {
+  isDirectPillClick,
+  isInsideRect,
+  type PageRect,
+  type ScreenPoint,
+} from "../lib/pill-interaction";
 import { writeClipboardText } from "../lib/recording-link";
 import { speakerFor, type TranscriptLine } from "../lib/transcription-engine";
 import { loadStoredServerUrl } from "../lib/url";
@@ -357,6 +362,7 @@ export function MeetingPill() {
   // class and key the hover styling off that too.
   const [hovered, setHovered] = useState(false);
   const hoverPeekRef = useRef<HoverPeek | null>(null);
+  const coveredPillRef = useRef<PageRect | null>(null);
   hoverPeekRef.current ??= createHoverPeek({
     openDelayMs: HOVER_INTENT_MS,
     closeDelayMs: HOVER_CLOSE_GRACE_MS,
@@ -364,7 +370,12 @@ export function MeetingPill() {
     settleMs: HOVER_SETTLE_MS,
     setExpanded: (next) => {
       setExpanded(next);
-      invoke("recording_pill_expand", { expanded: next }).catch(() => {});
+      coveredPillRef.current = null;
+      invoke<PageRect | null>("recording_pill_expand", { expanded: next })
+        .then((rect) => {
+          coveredPillRef.current = rect;
+        })
+        .catch(() => {});
     },
   });
   const hoverPeek = hoverPeekRef.current;
@@ -373,7 +384,7 @@ export function MeetingPill() {
   // Mic and system audio share one calm activity meter, matching Granola's
   // single indicator for the combined meeting capture.
   const stopFallbackRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const dragStartScreenPointRef = useRef<ScreenPoint | null>(null);
+  const pressRef = useRef<(ScreenPoint & { onPill: boolean }) | null>(null);
 
   useEffect(() => {
     const unlistens: Array<() => void> = [];
@@ -1087,22 +1098,24 @@ export function MeetingPill() {
 
   const handlePillMouseDown = (e: React.MouseEvent) => {
     if (e.button !== 0) return;
+    pressRef.current = null;
     const target = e.target as HTMLElement;
-    const movesPill =
-      hoverPeek.justPeeked() || target.closest(".pill-expand-btn") !== null;
-    if (!movesPill) {
+    const onPill =
+      hoverPeek.justPeeked() &&
+      isInsideRect(coveredPillRef.current, e.clientX, e.clientY);
+    if (!onPill && !target.closest(".pill-expand-btn")) {
       hoverPeek.interact();
       if (target.closest("[data-no-drag]")) return;
     }
-    dragStartScreenPointRef.current = { x: e.screenX, y: e.screenY };
+    pressRef.current = { x: e.screenX, y: e.screenY, onPill };
     invoke("recording_pill_start_drag").catch((err) => {
       console.warn("[clips-pill] startDragging failed", err);
     });
   };
 
   const takeDirectClick = (e: React.MouseEvent) => {
-    const start = dragStartScreenPointRef.current;
-    dragStartScreenPointRef.current = null;
+    const start = pressRef.current;
+    pressRef.current = null;
     return isDirectPillClick(start, { x: e.screenX, y: e.screenY });
   };
 
@@ -1115,7 +1128,10 @@ export function MeetingPill() {
     if (takeDirectClick(e) || fromKeyboard) toggleExpanded();
   };
 
-  const handlePillClick = (e: React.MouseEvent) => {
+  const handlePillClickCapture = (e: React.MouseEvent) => {
+    if (e.detail === 0 || !pressRef.current?.onPill) return;
+    e.preventDefault();
+    e.stopPropagation();
     if (takeDirectClick(e)) hoverPeek.interact();
   };
 
@@ -1150,7 +1166,7 @@ export function MeetingPill() {
           hovered ? " pill-hovered" : ""
         }`}
         onMouseDown={handlePillMouseDown}
-        onClick={handlePillClick}
+        onClickCapture={handlePillClickCapture}
       >
         <div
           className={`pill-header${

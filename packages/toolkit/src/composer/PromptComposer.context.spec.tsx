@@ -1599,9 +1599,12 @@ describe("controlled composer context", () => {
       await pressEnter();
       expect(
         container.querySelector(
-          '[data-notice="context-submission"][role="alert"]',
+          '[data-notice="provider-status-unavailable"][role="alert"]',
         )?.textContent,
       ).toContain("agentChat.setup.providerStatusUnavailable");
+      expect(
+        container.querySelectorAll("[data-agent-composer-notice]"),
+      ).toHaveLength(1);
       expect(editor.textContent).toBe("Keep this question");
       expect(editor.getAttribute("contenteditable")).toBe("true");
       expect(onSubmit).not.toHaveBeenCalled();
@@ -1610,7 +1613,7 @@ describe("controlled composer context", () => {
       expect(onSubmit.mock.calls[0]?.[0]).toBe("Keep this question");
       expect(editor.textContent).toBe("");
       expect(
-        container.querySelector('[data-notice="context-submission"]'),
+        container.querySelector("[data-agent-composer-notice]"),
       ).toBeNull();
     },
   );
@@ -2196,7 +2199,7 @@ describe("controlled composer context", () => {
         expect(sendButton.disabled).toBe(false);
         expect(sendButton.getAttribute("aria-busy")).toBeNull();
         const statuses = Array.from(
-          container.querySelectorAll('[role="status"]'),
+          container.querySelectorAll('[role="status"], [role="alert"]'),
         ).filter((status) => status.textContent?.trim());
         expect(statuses).toHaveLength(1);
         expect(statuses[0]?.textContent).toContain(

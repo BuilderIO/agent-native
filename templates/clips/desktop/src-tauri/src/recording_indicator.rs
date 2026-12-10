@@ -367,6 +367,30 @@ fn anchored_rect(
     (w, h, x, y)
 }
 
+#[derive(Debug, PartialEq, Serialize)]
+pub struct PageRect {
+    x: f64,
+    y: f64,
+    width: f64,
+    height: f64,
+}
+
+/// Where the collapsed pill sat inside the panel that now covers it, in the
+/// page's own pixels, so the page can tell a press on the pill from one on the
+/// panel that just opened under the pointer.
+fn covered_pill_rect(
+    (pill_x, pill_y, pill_w, pill_h): (i32, i32, u32, u32),
+    (_, _, panel_x, panel_y): (u32, u32, i32, i32),
+    scale: f64,
+) -> PageRect {
+    PageRect {
+        x: f64::from(pill_x - panel_x) / scale,
+        y: f64::from(pill_y - panel_y) / scale,
+        width: f64::from(pill_w) / scale,
+        height: f64::from(pill_h) / scale,
+    }
+}
+
 /// Size and move the pill, remembering where it was put so a later move event
 /// can tell this placement from a user's drag.
 fn place_pill(window: &WebviewWindow, (w, h, x, y): (u32, u32, i32, i32)) {
@@ -624,15 +648,18 @@ fn stop_pill_hover_tracking() {
 }
 
 #[tauri::command]
-pub async fn recording_pill_expand(app: AppHandle, expanded: bool) -> Result<(), String> {
+pub async fn recording_pill_expand(
+    app: AppHandle,
+    expanded: bool,
+) -> Result<Option<PageRect>, String> {
     let Some(window) = app.get_webview_window(PILL_LABEL) else {
         PILL_EXPANDED.store(expanded, Ordering::SeqCst);
-        return Ok(());
+        return Ok(None);
     };
     // A hidden pill belongs to a meeting that has ended. Its webview can still
     // react to that meeting's late events; the next show sizes it collapsed.
     if !window.is_visible().unwrap_or(false) {
-        return Ok(());
+        return Ok(None);
     }
     PILL_EXPANDED.store(expanded, Ordering::SeqCst);
     commit_user_move(&app, &window);
@@ -647,10 +674,12 @@ pub async fn recording_pill_expand(app: AppHandle, expanded: bool) -> Result<(),
         set_pill_resize_limits(&window, false);
     }
     place_pill(&window, rect);
-    if expanded {
-        set_pill_resize_limits(&window, true);
+    if !expanded {
+        return Ok(None);
     }
-    Ok(())
+    set_pill_resize_limits(&window, true);
+    let scale = window.scale_factor().unwrap_or(1.0);
+    Ok(previous.map(|pill| covered_pill_rect(pill, rect, scale)))
 }
 
 #[tauri::command]
@@ -705,7 +734,9 @@ pub async fn recording_pill_set_detached(app: AppHandle, detached: bool) -> Resu
 
 #[cfg(test)]
 mod tests {
-    use super::{meeting_position_x, moved_by_user, MeetingPillPosition};
+    use super::{
+        covered_pill_rect, meeting_position_x, moved_by_user, MeetingPillPosition, PageRect,
+    };
 
     #[test]
     fn meeting_restore_uses_current_width_after_expansion() {
@@ -726,6 +757,20 @@ mod tests {
     fn a_pill_that_settled_elsewhere_was_dragged() {
         assert!(moved_by_user((922, 958), Some((2918, 1096))));
         assert!(moved_by_user((2918, 1100), Some((2918, 1096))));
+    }
+
+    #[test]
+    fn the_covered_pill_is_measured_from_the_panels_corner_in_page_pixels() {
+        let rect = covered_pill_rect((1000, 900, 76, 120), (960, 680, 116, 340), 2.0);
+        assert_eq!(
+            rect,
+            PageRect {
+                x: 442.0,
+                y: 280.0,
+                width: 38.0,
+                height: 60.0
+            }
+        );
     }
 
     #[test]

@@ -115,7 +115,7 @@ export function createHoverPeek(options: HoverPeekOptions): HoverPeek {
       }, options.closeDelayMs);
     },
     toggle() {
-      if (state !== "closed" && !justPeeked()) {
+      if (state !== "closed") {
         collapse();
         return;
       }

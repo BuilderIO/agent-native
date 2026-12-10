@@ -142,6 +142,7 @@ const chatMocks = vi.hoisted(() => ({
   guidedQuestions: [] as any[],
   runtimeOptions: null as any,
   inBuilder: false,
+  hostChat: null as "desktop" | null,
   useRealRoot: false,
   renderRealToolCalls: false,
   realComposerController: null as AgentKitClient | null,
@@ -748,6 +749,14 @@ vi.mock("@agent-native/core/client/host", async (importOriginal) => {
   return { ...actual, isInBuilderFrame: () => chatMocks.inBuilder };
 });
 
+vi.mock("@agent-native/core/client/host-chat", async (importOriginal) => {
+  const actual =
+    await importOriginal<
+      typeof import("@agent-native/core/client/host-chat")
+    >();
+  return { ...actual, useHostChat: () => chatMocks.hostChat };
+});
+
 vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => {
   const actual =
     await importOriginal<
@@ -1263,6 +1272,7 @@ beforeEach(() => {
   chatMocks.runtimeOptions = null;
   chatMocks.transportOptions = null;
   chatMocks.inBuilder = false;
+  chatMocks.hostChat = null;
   chatMocks.useRealRoot = false;
   chatMocks.renderRealToolCalls = false;
   chatMocks.realComposerController = null;
@@ -5264,6 +5274,27 @@ describe("AgentKitAssistantChat host behavior", () => {
     await mount(baseProps());
 
     expect(chatMocks.providerGateProps).toBeNull();
+  });
+
+  it("shows a failed readiness check itself when a host runs the composer", async () => {
+    const dispatch = vi.spyOn(window, "dispatchEvent");
+    chatMocks.hostChat = "desktop";
+    chatMocks.readiness = {
+      canChat: false,
+      missing: false,
+      state: "unavailable",
+    };
+    await mount(baseProps());
+
+    expect(chatMocks.providerGateProps).toMatchObject({
+      modelListUnavailable: false,
+      providerStatus: "unavailable",
+    });
+    act(() => (chatMocks.providerGateProps?.onRetry as () => void)());
+    expect(dispatch).toHaveBeenCalledWith(
+      expect.objectContaining({ type: "agent-engine:configured-changed" }),
+    );
+    dispatch.mockRestore();
   });
 
   it("offers a model catalog retry when AI is configured", async () => {

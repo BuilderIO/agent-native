@@ -1,6 +1,24 @@
 import { describe, expect, it } from "vitest";
 
-import { isDirectPillClick } from "./pill-interaction";
+import { isDirectPillClick, isInsideRect } from "./pill-interaction";
+
+describe("isInsideRect", () => {
+  const rect = { x: 442, y: 280, width: 38, height: 60 };
+
+  it.each([
+    [442, 280, true],
+    [480, 340, true],
+    [460, 310, true],
+    [441, 310, false],
+    [460, 341, false],
+  ])("finds whether (%i, %i) is inside", (x, y, inside) => {
+    expect(isInsideRect(rect, x, y)).toBe(inside);
+  });
+
+  it("contains nothing without a rectangle", () => {
+    expect(isInsideRect(null, 460, 310)).toBe(false);
+  });
+});
 
 describe("isDirectPillClick", () => {
   it("accepts a stationary click and normal pointer jitter", () => {

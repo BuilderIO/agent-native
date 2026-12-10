@@ -103,27 +103,24 @@ describe("createHoverPeek", () => {
     expect(controller.state()).toBe("closed");
   });
 
-  it("pins instead of collapsing when the click lands just after the peek opened", () => {
+  it("counts as just peeked until the settle time passes", () => {
     const controller = createHoverPeek({
       openDelayMs: 150,
       closeDelayMs: 300,
       settleMs: 800,
       setExpanded,
     });
+    expect(controller.justPeeked()).toBe(false);
     controller.hover(true);
     vi.advanceTimersByTime(150);
     expect(controller.justPeeked()).toBe(true);
     vi.advanceTimersByTime(799);
-    controller.interact();
-    controller.toggle();
-    expect(controller.state()).toBe("pinned");
+    expect(controller.justPeeked()).toBe(true);
     vi.advanceTimersByTime(1);
     expect(controller.justPeeked()).toBe(false);
-    controller.toggle();
-    expect(controller.state()).toBe("closed");
   });
 
-  it("collapses a pin the user opened, however soon the next click comes", () => {
+  it("does not count a pill the user opened, or one that closed again, as just peeked", () => {
     const controller = createHoverPeek({
       openDelayMs: 150,
       closeDelayMs: 300,
@@ -133,7 +130,12 @@ describe("createHoverPeek", () => {
     controller.toggle();
     expect(controller.justPeeked()).toBe(false);
     controller.toggle();
-    expect(controller.state()).toBe("closed");
+    controller.hover(false);
+    controller.hover(true);
+    vi.advanceTimersByTime(150);
+    expect(controller.justPeeked()).toBe(true);
+    controller.toggle();
+    expect(controller.justPeeked()).toBe(false);
   });
 
   it("does not peek while disabled and closes a peek when disabled", () => {

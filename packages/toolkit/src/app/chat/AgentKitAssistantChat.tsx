@@ -95,6 +95,7 @@ import { identityBootstrapCallbackHref } from "@agent-native/core/client/auth/au
 import { signOut } from "@agent-native/core/client/hooks";
 import { callAction } from "@agent-native/core/client/hooks";
 import { isInBuilderFrame } from "@agent-native/core/client/host";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import { buildSignInReturnHref } from "@agent-native/core/client/sign-in-return";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
@@ -5984,6 +5985,7 @@ function AgentKitComposerSurface({
 }) {
   const t = useT();
   const readinessSource = useChatReadinessSource(props.apiUrl);
+  const composerShowsReadiness = useHostChat() === null;
   const [composerError, setComposerError] = useState<string | null>(null);
   useEffect(() => setComposerError(null), [threadId]);
   React.useLayoutEffect(() => {
@@ -6356,10 +6358,14 @@ function AgentKitComposerSurface({
             />
           ))
         : null}
-      {!setupMissing && modelListUnavailable ? (
+      {!setupMissing &&
+      (modelListUnavailable ||
+        (!composerShowsReadiness &&
+          !canChat &&
+          providerStatus !== "configured")) ? (
         <GuidedQuestionProviderGate
           providerStatus={providerStatus}
-          modelListUnavailable
+          modelListUnavailable={modelListUnavailable}
           onRetry={retryModelList}
         />
       ) : null}

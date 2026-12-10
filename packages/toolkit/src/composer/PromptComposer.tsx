@@ -1086,6 +1086,8 @@ function PromptComposerInner({
   const [setupBouncePulse, setSetupBouncePulse] = useState(0);
   const [providerCheckPending, setProviderCheckPending] = useState(false);
   const [providerSetupRequired, setProviderSetupRequired] = useState(false);
+  const [sendCheckFailed, setSendCheckFailed] = useState(false);
+  const [engineNoticeDismissed, setEngineNoticeDismissed] = useState(false);
   const ProviderSettingsLink = modelsAdapter.ProviderSettingsLink;
   const heldProviderDraftRef = useRef<ComposerDraftSnapshot | null>(null);
   const [heldProviderDraftRevision, setHeldProviderDraftRevision] = useState(0);
@@ -1147,6 +1149,7 @@ function PromptComposerInner({
       try {
         const state = await validateEngineBeforeSubmit();
         setProviderSetupRequired(state === "missing");
+        setSendCheckFailed(state !== "configured" && state !== "missing");
         if (state === "missing") {
           if (draft) {
             heldProviderDraftRef.current = draft;
@@ -1157,7 +1160,8 @@ function PromptComposerInner({
           return false;
         }
         if (state !== "configured") {
-          throw new Error(t("agentChat.setup.providerStatusUnavailable"));
+          setEngineNoticeDismissed(false);
+          return false;
         }
         heldProviderDraftRef.current = null;
         return onBeforeSubmit ? await onBeforeSubmit(draft) : true;
@@ -1170,12 +1174,13 @@ function PromptComposerInner({
       onBeforeSubmit,
       onDisabledClick,
       submissionScopeKey,
-      t,
       validateEngineBeforeSubmit,
     ],
   );
   useEffect(() => {
-    if (engineState === "configured") setProviderSetupRequired(false);
+    if (engineState !== "configured") return;
+    setProviderSetupRequired(false);
+    setSendCheckFailed(false);
   }, [engineState]);
   useEffect(() => {
     if (!heldModel) return;
@@ -1209,13 +1214,14 @@ function PromptComposerInner({
   const [optimisticAttachmentIds, setOptimisticAttachmentIds] = useState<
     readonly string[]
   >(NO_HIDDEN_ATTACHMENTS);
-  const [engineNoticeDismissed, setEngineNoticeDismissed] = useState(false);
   useEffect(() => {
     if (engineState !== "unavailable" && !composerModelListUnavailable) {
       setEngineNoticeDismissed(false);
     }
   }, [composerModelListUnavailable, engineState]);
+  const modelListNotice = composerModelListUnavailable && !sendCheckFailed;
   const retryEngineStatus = useCallback(() => {
+    setSendCheckFailed(false);
     if (typeof window !== "undefined") {
       window.dispatchEvent(new Event("agent-engine:configured-changed"));
     }
@@ -1321,12 +1327,14 @@ function PromptComposerInner({
             {t("agentChat.setup.connectToChat")}
           </ComposerNotice>
         ) : null}
-        {(composerModelListUnavailable || engineState === "unavailable") &&
-        !setupCardVisible &&
+        {(sendCheckFailed ||
+          ((composerModelListUnavailable || engineState === "unavailable") &&
+            !setupCardVisible)) &&
         !engineNoticeDismissed ? (
           <ComposerNotice
+            role={sendCheckFailed ? "alert" : undefined}
             noticeId={
-              composerModelListUnavailable
+              modelListNotice
                 ? "model-list-unavailable"
                 : "provider-status-unavailable"
             }
@@ -1344,7 +1352,7 @@ function PromptComposerInner({
             dismissLabel={t("agentChat.common.dismiss")}
           >
             {t(
-              composerModelListUnavailable
+              modelListNotice
                 ? "agentChat.setup.modelListUnavailable"
                 : "agentChat.setup.providerStatusUnavailable",
             )}
