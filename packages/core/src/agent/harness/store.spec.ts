@@ -3,7 +3,7 @@ import { afterAll, describe, expect, it, vi } from "vitest";
 import { createTestPglite } from "../../a2a/test-pglite.js";
 import { __resetStoreLedgerSnapshotForTests } from "../../db/store-registry.js";
 
-const pglite = await createTestPglite();
+const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
 
 afterAll(async () => {
   await pglite.close();

@@ -5,6 +5,7 @@ import path from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { filterInitialEngineTools } from "../agent/production-agent.js";
 import {
   deleteSharedPersonalMemory,
   removeTombstonedSharedFile,
@@ -129,9 +130,7 @@ describe("shared-memory", () => {
     ).toBeNull();
   });
 
-  it("includes save-memory and delete-memory in default initial tools", async () => {
-    const { filterInitialEngineTools } =
-      await import("../agent/production-agent.js");
+  it("includes save-memory and delete-memory in default initial tools", () => {
     const tools = [
       {
         name: "resources",

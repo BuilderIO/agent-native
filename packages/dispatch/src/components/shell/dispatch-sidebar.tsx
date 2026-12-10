@@ -1,7 +1,10 @@
 import type { ChatFirstAppLayoutPreference } from "@agent-native/core/client/agent-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import type { ChatFirstAppItem } from "@agent-native/toolkit/app/chat/chat-first/types";
-import { AgentNativeIcon } from "@agent-native/toolkit/app/shared";
+import {
+  AgentNativeIcon,
+  EnvironmentBadge,
+} from "@agent-native/toolkit/app/shared";
 import {
   IconArrowLeft,
   IconArrowRight,
@@ -225,15 +228,18 @@ export function DispatchSidebar({
             </button>
           </ShellTooltip>
         ) : null}
-        <Link to={brandHref} className="dispatch-side-brand">
-          {brandIcon ?? (
-            <AgentNativeIcon
-              aria-hidden="true"
-              className="dispatch-side-brand-mark"
-            />
-          )}
-          <span className="dispatch-side-brand-name">{brandName}</span>
-        </Link>
+        <div className="dispatch-side-brand-group">
+          <Link to={brandHref} className="dispatch-side-brand">
+            {brandIcon ?? (
+              <AgentNativeIcon
+                aria-hidden="true"
+                className="dispatch-side-brand-mark"
+              />
+            )}
+            <span className="dispatch-side-brand-name">{brandName}</span>
+          </Link>
+          <EnvironmentBadge placement="inline" appId="dispatch" />
+        </div>
         {onCollapsedChange ? (
           <ShellTooltip label={t("mvpShell.collapseSidebar")} side="bottom">
             <button

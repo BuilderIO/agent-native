@@ -1,5 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
 import {
   PropertyNumber,
   type PropertyNumberExpressions,
@@ -20,25 +21,24 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { CubeIcon, TransformIcon } from "@radix-ui/react-icons";
+import {
+  ChevronDownIcon,
+  Crosshair1Icon,
+  CubeIcon,
+  EyeClosedIcon,
+  EyeOpenIcon,
+  MinusIcon,
+  OpacityIcon,
+  PlusIcon,
+  SquareIcon,
+  SunIcon,
+  TransformIcon,
+  TransparencyGridIcon,
+} from "@radix-ui/react-icons";
 import type { Transform3DParts } from "@shared/canvas-math";
 import { parseCssColor, withCssColorOpacity } from "@shared/color-utils";
-import {
-  IconBackground,
-  IconBlur,
-  IconChevronDown,
-  IconCrosshair,
-  IconDroplet,
-  IconEye,
-  IconEyeOff,
-  IconMinus,
-  IconPlus,
-  IconSquare,
-  IconSun,
-} from "@tabler/icons-react";
+import { IconBlur } from "@tabler/icons-react";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-
-import { cn } from "@/lib/utils";
 
 import type { RenderNestedColorPicker } from "../inspector/color-picker-nested";
 import {
@@ -274,8 +274,9 @@ export function effectsSelectionIsMixed(styles: {
   ].some(isMixedValue);
 }
 
-function EffectPopoverRow({
+export function EffectPopoverRow({
   title,
+  popoverTitle = title,
   icon,
   visible,
   onToggleVisibility,
@@ -291,6 +292,7 @@ function EffectPopoverRow({
   children,
 }: {
   title: string;
+  popoverTitle?: string;
   icon: ReactNode;
   visible: boolean;
   onToggleVisibility: () => void;
@@ -313,11 +315,7 @@ function EffectPopoverRow({
     <Popover open={open} onOpenChange={setOpen}>
       <div
         {...rowProps}
-        className={cn(
-          "group relative grid grid-cols-[minmax(0,1fr)_var(--control-height-3)_var(--control-height-3)] items-center gap-1",
-          trailer &&
-            "grid-cols-[minmax(0,1fr)_var(--control-height-3)_var(--control-height-3)_var(--control-height-3)]",
-        )}
+        className="group relative grid grid-cols-[minmax(0,1fr)_var(--control-height-3)_var(--control-height-3)] items-center gap-1"
       >
         {handleProps ? (
           <div className="absolute -start-4 flex h-6 items-center">
@@ -329,19 +327,32 @@ function EffectPopoverRow({
           </div>
         ) : null}
         <div className="min-w-0">
-          <PopoverTrigger
-            render={
-              <Button
-                type="button"
-                variant="surface"
-                color="gray"
-                className="w-full min-w-0 justify-start"
-              />
-            }
+          <Input
+            variant="surface"
+            readOnly
+            tabIndex={-1}
+            aria-label={title}
+            value={title}
+            className="[&_.input-control]:cursor-default [&_.input-control]:select-none [&_.input-control]:caret-transparent"
+            onPointerDown={(event) => event.preventDefault()}
+            onClick={() => setOpen(true)}
           >
-            {icon}
-            <span className="min-w-0 flex-1 truncate">{title}</span>
-          </PopoverTrigger>
+            <InputSlot>
+              <PopoverTrigger
+                render={
+                  <IconButton
+                    type="button"
+                    variant="ghost"
+                    color="gray"
+                    size="sm"
+                    aria-label={title}
+                  />
+                }
+              >
+                {icon}
+              </PopoverTrigger>
+            </InputSlot>
+          </Input>
         </div>
         <SectionIconButton
           label={
@@ -351,18 +362,22 @@ function EffectPopoverRow({
           }
           onClick={onToggleVisibility}
         >
-          {visible ? <IconEye /> : <IconEyeOff />}
+          {visible ? <EyeOpenIcon /> : <EyeClosedIcon />}
         </SectionIconButton>
         <SectionIconButton
           label={t("editPanel.labels.removeLayer")}
           onClick={onRemove}
         >
-          <IconMinus />
+          <MinusIcon />
         </SectionIconButton>
-        {trailer ? <div className="flex justify-center">{trailer}</div> : null}
+        {trailer ? (
+          <div className="absolute inset-y-0 end-14 z-10 flex w-2 items-center justify-center">
+            {trailer}
+          </div>
+        ) : null}
       </div>
       <InspectorControlPopoverContent
-        title={title}
+        title={popoverTitle}
         icon={icon}
         titleAccessory={titleAccessory}
         headerActions={headerActions}
@@ -375,19 +390,23 @@ function EffectPopoverRow({
   );
 }
 
-function EffectNumber({
+export function EffectNumber({
   label,
   prefix,
   value,
   min,
   expressions,
+  disabled,
+  placeholder,
   onChange,
 }: {
   label: string;
   prefix?: ReactNode;
-  value: number;
+  value: number | null;
   min?: number | undefined;
   expressions?: PropertyNumberExpressions;
+  disabled?: boolean;
+  placeholder?: string;
   onChange: (value: number, meta: StyleChangeMeta) => void;
 }) {
   const pendingRef = useRef<number | null>(null);
@@ -406,6 +425,8 @@ function EffectNumber({
       min={min}
       step={1}
       {...(expressions && { expressions })}
+      {...(disabled !== undefined && { disabled })}
+      {...(placeholder !== undefined && { placeholder })}
       onEdit={(edit) => {
         if (edit.phase === "preview") {
           pendingRef.current = edit.value;
@@ -418,7 +439,7 @@ function EffectNumber({
           onChange(edit.value, { phase: "commit" });
         } else if (closingRef.current && pending !== null) {
           onChange(pending, { phase: "commit" });
-        } else {
+        } else if (value !== null) {
           onChange(value, { phase: "cancel" });
         }
       }}
@@ -506,7 +527,7 @@ function ShadowEffectRow({
   return (
     <EffectPopoverRow
       title={title}
-      icon={<IconSquare />}
+      icon={<SquareIcon />}
       visible={colorHasVisibleAlpha(layer.color)}
       onToggleVisibility={onToggleVisibility}
       dragHandleLabel={dragHandleLabel}
@@ -530,7 +551,7 @@ function ShadowEffectRow({
                 />
               }
             >
-              <IconChevronDown />
+              <ChevronDownIcon />
             </MenuTrigger>
             <MenuPopup size="sm" align="start">
               <MenuItem onClick={() => onChange({ inset: false })}>
@@ -548,7 +569,7 @@ function ShadowEffectRow({
           className="flex size-6 items-center justify-center text-fg-muted"
           aria-hidden
         >
-          <IconDroplet />
+          <OpacityIcon />
         </span>
       }
       trailer={
@@ -587,7 +608,7 @@ function ShadowEffectRow({
       {!isTextShadow && (
         <InspectorControlField label={t("editPanel.labels.spread")}>
           <ShadowNumberControl
-            label={<IconSun />}
+            label={<SunIcon />}
             ariaLabel={t("editPanel.labels.spread")}
             value={layer.spread}
             onChange={(value, meta) => onChange({ spread: value }, meta)}
@@ -684,7 +705,7 @@ function Transform3DEffectRow({
               />
             }
           >
-            <IconCrosshair />
+            <Crosshair1Icon />
           </MenuTrigger>
           <MenuPopup size="sm" align="end">
             {ORIGIN_OPTIONS.map(([origin, key]) => (
@@ -912,7 +933,6 @@ export function EffectsProperties({
   return (
     <PanelSection
       title={t("editPanel.sections.effects")}
-      onEmptyTitleClick={() => setAddMenuOpen(true)}
       actions={
         <>
           <Menu
@@ -937,7 +957,7 @@ export function EffectsProperties({
                   />
                 }
               >
-                <IconPlus />
+                <PlusIcon />
               </TooltipTrigger>
               <TooltipPopup>{t("editPanel.labels.addEffect")}</TooltipPopup>
             </Tooltip>
@@ -995,7 +1015,7 @@ export function EffectsProperties({
           ) : (
             <>
               {shadowLayers.length ? (
-                <div className="space-y-1.5">
+                <div className="flex flex-col gap-1.5">
                   {shadowLayers.map((layer, index) => (
                     <ShadowEffectRow
                       key={layer.id}
@@ -1126,7 +1146,7 @@ export function EffectsProperties({
               {backdropFilterHasBlur ? (
                 <EffectPopoverRow
                   title={"Background blur" /* i18n-ignore design effect type */}
-                  icon={<IconBackground />}
+                  icon={<TransparencyGridIcon />}
                   visible={backdropBlurValue > 0}
                   onToggleVisibility={() => {
                     if (backdropBlurValue > 0) {

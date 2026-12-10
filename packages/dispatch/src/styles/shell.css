@@ -27,12 +27,19 @@
   margin-inline-start: -8px;
 }
 
+.dispatch-side-brand-group {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  margin-inline-end: auto;
+}
+
 .dispatch-side-brand {
   display: flex;
   min-width: 0;
   align-items: center;
   gap: 7px;
-  margin-inline-end: auto;
   border-radius: 6px;
   color: inherit;
   font-weight: 550;
@@ -273,6 +280,11 @@
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* The stage label follows the name, clear of the pin at the row's end. */
+.dispatch-side-app .dispatch-side-row-title {
+  flex: 0 1 auto;
 }
 
 /* A chat waiting for its AI title: faint "New chat" with a soft shimmer. */

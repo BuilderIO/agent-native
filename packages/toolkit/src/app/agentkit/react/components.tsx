@@ -142,7 +142,9 @@ import { Link as SourceLink } from "../../../ui/base-ui/link.js";
 import { Skeleton } from "../../../ui/base-ui/skeleton.js";
 import {
   ApprovalCard,
+  approvalDescription,
   approvalOptionDecision,
+  approvalQuestion,
   approvalRequestKind,
   type ApprovalCardAction,
   type ApprovalDecision,
@@ -5367,8 +5369,10 @@ export function AgentApprovalPrompt({
     ) : undefined;
   return (
     <ApprovalCard
-      title={request.title}
-      detail={request.description}
+      title={kind === "approval" ? approvalQuestion(request) : request.title}
+      detail={
+        kind === "approval" ? approvalDescription(request) : request.description
+      }
       status={
         kind === "approval"
           ? labels.approvalPending

@@ -129,7 +129,7 @@ describe("PromptComposer with no AI connected", () => {
       "agentChat.setup.providerStatusUnavailable",
     );
     expect(
-      container.querySelector('[data-notice-id="provider-status-unavailable"]'),
+      container.querySelector('[data-notice="provider-status-unavailable"]'),
     ).toBeNull();
   });
 
@@ -266,5 +266,96 @@ describe("PromptComposer with no AI connected", () => {
 
     expect(card()).toBeNull();
     expect(editor()?.getAttribute("contenteditable")).toBe("true");
+  });
+});
+
+async function renderOwnCatalog({
+  readiness,
+  catalogError,
+}: {
+  readiness: ComposerAgentEngineState;
+  catalogError: boolean;
+}) {
+  await act(async () => {
+    root.render(
+      <ComposerRuntimeAdaptersProvider
+        adapters={{
+          models: {
+            useChatModels: () => ({
+              selectedModel: "example-model",
+              selectedEngine: "anthropic",
+              selectedEffort: "high",
+              availableModels: [],
+              isLoading: false,
+              isError: catalogError,
+              onModelChange: vi.fn(),
+              onEffortChange: vi.fn(),
+            }),
+            useAgentEngineConfigured: () => ({
+              missing: readiness === "missing",
+              state: readiness,
+            }),
+            BuilderSetupCard: SetupCard,
+          },
+        }}
+      >
+        <PromptComposer
+          autoFocus={false}
+          onSubmit={vi.fn()}
+          requireAgentEngine
+          onConnectProvider={vi.fn()}
+          includeDefaultMentionSearch={false}
+          includeDefaultSlashSkills={false}
+          voiceEnabled={false}
+        />
+      </ComposerRuntimeAdaptersProvider>,
+    );
+  });
+}
+
+const modelListNotice = () =>
+  container.querySelector<HTMLElement>(
+    '[data-notice="model-list-unavailable"]',
+  );
+const modelButton = () =>
+  container.querySelector<HTMLElement>(
+    '[data-agent-composer-slot="model-button"]',
+  );
+
+describe("PromptComposer with its own model catalog", () => {
+  it("reports an unreadable catalog with a retry instead of asking to connect", async () => {
+    await renderOwnCatalog({ readiness: "configured", catalogError: true });
+
+    expect(card()).toBeNull();
+    expect(modelListNotice()?.textContent).toContain(
+      "agentChat.setup.modelListUnavailable",
+    );
+    expect(modelButton()?.textContent).not.toContain("Connect agent");
+
+    const refresh = vi.fn();
+    window.addEventListener("agent-engine:configured-changed", refresh);
+    try {
+      await act(async () => {
+        modelListNotice()?.querySelector<HTMLButtonElement>("button")?.click();
+      });
+    } finally {
+      window.removeEventListener("agent-engine:configured-changed", refresh);
+    }
+    expect(refresh).toHaveBeenCalledTimes(1);
+  });
+
+  it("reads an empty catalog that loaded as nothing connected", async () => {
+    await renderOwnCatalog({ readiness: "configured", catalogError: false });
+
+    expect(modelListNotice()).toBeNull();
+    expect(modelButton()?.textContent).toContain("Connect agent");
+  });
+
+  it("keeps the setup card when readiness confirms nothing is connected", async () => {
+    await renderOwnCatalog({ readiness: "missing", catalogError: true });
+
+    expect(card()).not.toBeNull();
+    expect(modelListNotice()).toBeNull();
+    expect(modelButton()).toBeNull();
   });
 });

@@ -154,6 +154,52 @@ svg[data-design-icon] {
   padding: 0;
 }
 
+/* Design's chrome is flush with the window edge; the shell's rounded main
+   surface would clip its left corners. */
+.agent-layout-main-surface {
+  border-radius: 0;
+}
+
+[data-design-agent-panel] .agent-thread-switcher {
+  background: var(--fill-neutral);
+}
+
+/* guard:allow-part-class Design's chat sits on the nav surface and these parts have no surface input */
+[data-design-agent-panel]
+  .agentkit-message[data-role="user"]
+  .conversation-message-body {
+  box-shadow: inset 0 0 0 1px var(--line-default);
+}
+
+/* guard:allow-part-class Design's chat sits on the nav surface and these parts have no surface input */
+[data-design-agent-panel] .item[data-variant="outline"] {
+  border-color: var(--line-default);
+}
+
+/* guard:allow-part-class Design's chat sits on the nav surface and these parts have no surface input */
+[data-design-agent-panel] .item[data-variant="outline"]:not(:hover) {
+  background-color: var(--surface-raised);
+}
+
+/* guard:allow-part-class Design's chat sits on the nav surface and these parts have no surface input */
+[data-design-agent-panel] .tabs[data-variant="pill"] .tabs-list {
+  --_tabs-tab-padding-x: var(--space-2);
+}
+
+/* guard:allow-part-class Design's chat sits on the nav surface and these parts have no surface input */
+[data-design-agent-panel]
+  .tabs[data-variant="pill"]
+  .tabs-list
+  > .tabs-tab[data-active]::before {
+  background-color: var(--surface-raised);
+  box-shadow: inset 0 0 0 1px var(--line-subtle);
+}
+
+[data-design-agent-panel] .agentkit-chat {
+  --agentkit-chat-background: var(--surface-nav);
+  --agent-kit-user-message-surface: var(--surface-raised);
+}
+
 [data-design-agent-panel]
   [data-agent-composer-slot="area"][data-agent-composer-variant="default"] {
   padding: 0;
@@ -210,6 +256,9 @@ svg[data-design-icon] {
 @media (min-width: 64rem) {
   .agent-prompt-home-hero > h2 {
     @apply type-display;
+    font-size: var(--font-size-8);
+    line-height: var(--line-height-8);
+    letter-spacing: var(--letter-spacing-8);
   }
 }
 [data-design-home-composer] [data-agent-composer-slot="root"] {

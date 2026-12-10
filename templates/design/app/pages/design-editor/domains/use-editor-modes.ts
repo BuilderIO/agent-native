@@ -38,6 +38,7 @@ import {
 import { runEscapeHotkey } from "../commands/escape-hotkey";
 import { runModeChange } from "../commands/mode-change";
 import { runRequestDarkStyles } from "../commands/request-dark-styles";
+import { runTrackUndoableEdit } from "../commands/track-undoable-edit";
 import {
   clearEditsDiscardedLocalEdits,
   runFencedVisualEditClear,
@@ -51,11 +52,6 @@ import { getDesignDataRecord } from "../design-data-geometry-utils";
 import { hasOpenOverlay, OVERLAY_STATE_ATTRIBUTES } from "../dom-guards";
 import { OVERVIEW_ZOOM_THRESHOLD } from "../editor-constants";
 import {
-  INTERACT_ZOOM_FIT,
-  resolveInteractZoom,
-  type InteractZoomChoice,
-} from "../interact-zoom";
-import {
   getAllScreenFrameEntries,
   getScreenFrameOriginCanvas,
   shouldPopToOverviewOnZoomChange,
@@ -67,7 +63,6 @@ import {
 import { cancelPrototypeNavigationTransition } from "../prototype-navigation-transition";
 import {
   computeInteractZoomToFit,
-  findInteractDevicePreset,
   resolveInteractPreviewSize,
 } from "../responsive-interact";
 import { hasSelectableCodeLayerParent } from "../selection-state";
@@ -174,6 +169,8 @@ export function useEditorModes({
     fileHistoryMutationPendingRef,
     pendingHistoryDirectionsRef,
     replayPendingHistoryRef,
+    historyOrderRef,
+    undoManagerRef,
   } = editorHistory;
   const {
     setRuntimeLayerSnapshotRequest,
@@ -210,7 +207,6 @@ export function useEditorModes({
     setCameraCommand,
     cameraCommandNonceRef,
     screenZoomByIdRef,
-    interactDeviceName,
     setInteractDeviceName,
     interactDeviceSize,
     setInteractDeviceSize,
@@ -242,18 +238,12 @@ export function useEditorModes({
     () =>
       resolveInteractPreviewSize({
         format: interactFormat,
-        category: findInteractDevicePreset(interactDeviceName)?.category,
         device: interactDeviceSize,
         available: interactAvailableSize,
       }),
-    [
-      interactAvailableSize,
-      interactDeviceName,
-      interactDeviceSize,
-      interactFormat,
-    ],
+    [interactAvailableSize, interactDeviceSize, interactFormat],
   );
-  const interactFitZoom = interactAvailableSize
+  const interactZoom = interactAvailableSize
     ? computeInteractZoomToFit({
         availableWidth: interactAvailableSize.width,
         availableHeight: interactAvailableSize.height,
@@ -261,9 +251,6 @@ export function useEditorModes({
         deviceHeight: interactPreviewSize.height,
       })
     : 100;
-  const [interactZoomChoice, setInteractZoomChoice] =
-    useState<InteractZoomChoice>(INTERACT_ZOOM_FIT);
-  const interactZoom = resolveInteractZoom(interactZoomChoice, interactFitZoom);
   const [keyboardShortcutsOpen, setKeyboardShortcutsOpen] = useState(false);
   const [nudgeAmountOpen, setNudgeAmountOpen] = useState(false);
   const keyboardShortcutsReturnFocusRef = useRef<HTMLElement | null>(null);
@@ -314,6 +301,14 @@ export function useEditorModes({
   const handleRedo = useCallback(
     () => dispatchHistory("redo"),
     [dispatchHistory],
+  );
+  const trackUndoableEdit = useCallback(
+    (edit: () => void) =>
+      runTrackUndoableEdit(
+        { historyOrderRef, undoManagerRef, undo: handleUndo },
+        edit,
+      ),
+    [handleUndo],
   );
 
   const runEditorViewTransition = useCallback((update: () => void) => {
@@ -796,6 +791,24 @@ export function useEditorModes({
     (screenId: string) => focusOverviewScreen(screenId),
     [focusOverviewScreen],
   );
+  const pendingShowOnCanvasRef = useRef<string | null>(null);
+  const showScreenOnCanvas = useCallback(
+    (screenId: string) => {
+      if (files.some((file) => file.id === screenId)) {
+        pendingShowOnCanvasRef.current = null;
+        focusOverviewScreen(screenId);
+      } else {
+        pendingShowOnCanvasRef.current = screenId;
+      }
+    },
+    [files, focusOverviewScreen],
+  );
+  useEffect(() => {
+    const pending = pendingShowOnCanvasRef.current;
+    if (!pending || !files.some((file) => file.id === pending)) return;
+    pendingShowOnCanvasRef.current = null;
+    focusOverviewScreen(pending);
+  }, [files, focusOverviewScreen]);
   useEffect(() => {
     if (!responsiveInteractActive) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -805,10 +818,6 @@ export function useEditorModes({
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [responsiveInteractActive, handleExitResponsiveInteract]);
-  // The zoom chosen in Interact lasts until Interact is left, then Fit again.
-  useEffect(() => {
-    if (!responsiveInteractActive) setInteractZoomChoice(INTERACT_ZOOM_FIT);
-  }, [responsiveInteractActive]);
   useEffect(() => {
     if (!responsiveInteractActive) return;
     const container = canvasContainerRef.current;
@@ -1517,8 +1526,6 @@ export function useEditorModes({
   return {
     interactPreviewSize,
     interactZoom,
-    interactZoomChoice,
-    handleInteractZoomChange: setInteractZoomChoice,
     keyboardShortcutsOpen,
     nudgeAmountOpen,
     projectMenuTriggerRef,
@@ -1526,6 +1533,7 @@ export function useEditorModes({
     overviewCommentPinRequest,
     handleUndo,
     handleRedo,
+    trackUndoableEdit,
     responsiveInteractActive,
     interactLocationEnabled,
     interactRoutePathFor,
@@ -1537,6 +1545,7 @@ export function useEditorModes({
     suppressOverviewPopForExplicitZoomRef,
     handleModeChange,
     handleOverviewFrameAction,
+    showScreenOnCanvas,
     handleViewModeToggle,
     handleSidebarScreenSelect,
     handleReviewNodeRewrite,

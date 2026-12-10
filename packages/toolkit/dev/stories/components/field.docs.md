@@ -10,11 +10,15 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/field";
 import { Input } from "@agent-native/toolkit/ui/base-ui/input";
 
-<Field name="email">
-  <FieldLabel>Billing email</FieldLabel>
-  <Input type="email" required />
-  <FieldError match="valueMissing">Enter a billing email.</FieldError>
-</Field>;
+export function Example() {
+  return (
+    <Field name="email">
+      <FieldLabel>Billing email</FieldLabel>
+      <Input type="email" required />
+      <FieldError match="valueMissing">Enter a billing email.</FieldError>
+    </Field>
+  );
+}
 ```
 
 [Base UI behavior and API](https://base-ui.com/react/components/field)

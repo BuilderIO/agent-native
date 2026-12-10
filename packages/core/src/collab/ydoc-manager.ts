@@ -1056,10 +1056,24 @@ function isEmptyXmlSeedTarget(fragment: Y.XmlFragment): boolean {
   return true;
 }
 
+function holdsAnyWrite(doc: Y.Doc): boolean {
+  return (
+    doc.store.clients.size > 0 ||
+    doc.store.pendingStructs !== null ||
+    doc.store.pendingDs !== null
+  );
+}
+
+/**
+ * Writes `seedUpdate` into a document whose default fragment is empty, once.
+ * With `onlyIfUnwritten`, it also refuses a document holding any write, even
+ * one cleared since or one still waiting on an earlier write.
+ */
 export async function seedXmlFragmentIfEmpty(
   docId: string,
   seedUpdate: Uint8Array,
   requestSource?: string,
+  options: { onlyIfUnwritten?: boolean } = {},
 ): Promise<{ seeded: boolean; state: Uint8Array }> {
   // Once a live copy exists, decode only after the lock's refusal check, so
   // a covered document never integrates a seed on this thread.
@@ -1078,6 +1092,7 @@ export async function seedXmlFragmentIfEmpty(
           const fragment = committed.getXmlFragment("default");
           if (
             adoptedRevisionOf(committed) !== null ||
+            (options.onlyIfUnwritten === true && holdsAnyWrite(committed)) ||
             !isEmptyXmlSeedTarget(fragment)
           ) {
             return { seeded: false, state: Y.encodeStateAsUpdate(committed) };

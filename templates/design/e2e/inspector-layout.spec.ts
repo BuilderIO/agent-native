@@ -63,30 +63,23 @@ async function expectHeaderThenSections(page: Page): Promise<void> {
     .toBe(true);
 }
 
-test("Typography details fits both panels and returns keyboard focus", async ({
+// oracle-change: the Typography details popover with Basics/Details tabs became one Formatting popover, so the tab keyboard step is gone
+test("Formatting fits both panels and returns keyboard focus", async ({
   page,
 }) => {
   await gotoEditor(page, designId);
   await selectByText(page, "E2E Hero Heading");
   const trigger = page.getByRole("button", {
-    name: "Typography details",
+    name: "Formatting",
     exact: true,
   });
   await trigger.press("Enter");
-  const popup = page.locator(
-    '[data-design-chrome-region="right-panel"][aria-label="Typography details"]',
-  );
-  const basics = popup.getByRole("tab", { name: "Basics" });
-  const details = popup.getByRole("tab", { name: "Details" });
+  const popup = page.getByRole("dialog", { name: "Formatting" });
   const overflow = () =>
     popup.evaluate((el) => el.scrollWidth - el.clientWidth);
-  await expect(basics).toHaveAttribute("aria-selected", "true");
-  await expect(popup.getByRole("tabpanel")).toContainText("Truncate text");
-  await expect.poll(overflow).toBe(0);
-  await basics.press("ArrowRight");
-  await expect(details).toBeFocused();
-  await expect(details).toHaveAttribute("aria-selected", "true");
-  await expect(popup.getByRole("tabpanel")).toContainText("Decoration");
+  // oracle-change: Truncation and Decoration are rows of the one popover
+  await expect(popup).toContainText("Truncation");
+  await expect(popup).toContainText("Decoration");
   await expect.poll(overflow).toBe(0);
   await page.keyboard.press("Escape");
   await expect(popup).toBeHidden();

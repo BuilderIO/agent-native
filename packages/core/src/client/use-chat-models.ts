@@ -43,6 +43,12 @@ export interface UseChatModelsResult {
   selectedEngine: string;
   selectedEffort: ReasoningEffort;
   isLoading: boolean;
+  /**
+   * The catalog could not be read, retries included. An empty
+   * `availableModels` then means unreadable, not that nothing is connected.
+   */
+  isError: boolean;
+  /** Same condition as `isError`. */
   catalogUnavailable: boolean;
   selectionReady: boolean;
   unavailableSelection: PersistedModelSelection | null;
@@ -303,7 +309,7 @@ export function useChatModels({
     [],
   );
   const [isLoading, setIsLoading] = useState(enabled);
-  const [catalogUnavailable, setCatalogUnavailable] = useState(false);
+  const [isError, setIsError] = useState(false);
   const [unavailableSelection, setUnavailableSelection] =
     useState<PersistedModelSelection | null>(null);
   const unavailableSelectionRef = useRef<{
@@ -423,12 +429,14 @@ export function useChatModels({
       retryTimerRef.current = null;
     }
     setIsLoading(true);
-    setCatalogUnavailable(false);
+    setIsError(false);
 
     const isCurrentRefresh = () =>
       mountedRef.current && refreshGenerationRef.current === refreshGeneration;
-    const finish = () => {
-      if (isCurrentRefresh()) setIsLoading(false);
+    const finish = (failed = false) => {
+      if (!isCurrentRefresh()) return;
+      setIsLoading(false);
+      setIsError(failed);
     };
 
     function scheduleRetry(attempt: number): boolean {
@@ -453,11 +461,9 @@ export function useChatModels({
                 "[agent-chat] engine list unavailable; model picker is showing an unvalidated default",
               );
             }
-            setCatalogUnavailable(true);
-            finish();
+            finish(true);
             return;
           }
-          setCatalogUnavailable(false);
           const {
             groups,
             defaultModel: nextDefaultModel,
@@ -623,8 +629,7 @@ export function useChatModels({
         .catch((error: unknown) => {
           if (!isCurrentRefresh()) return;
           console.error("[agent-chat] model catalog processing failed", error);
-          setCatalogUnavailable(true);
-          finish();
+          finish(true);
         });
     }
 
@@ -651,7 +656,7 @@ export function useChatModels({
         retryTimerRef.current = null;
       }
       setIsLoading(false);
-      setCatalogUnavailable(false);
+      setIsError(false);
       return;
     }
     refreshEngines();
@@ -682,7 +687,8 @@ export function useChatModels({
     selectedEngine,
     selectedEffort,
     isLoading,
-    catalogUnavailable,
+    isError,
+    catalogUnavailable: isError,
     selectionReady:
       !isLoading &&
       unavailableSelection === null &&

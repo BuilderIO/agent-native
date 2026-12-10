@@ -44,29 +44,12 @@ describe("PanelSection", () => {
     expect(container.querySelector("[aria-expanded]")).toBeNull();
   });
 
-  it("seats the title in the same heading cell empty and populated", async () => {
-    const empty = await mount(
-      <PanelSection title="Stroke" onEmptyTitleClick={() => {}}>
-        {null}
-      </PanelSection>,
+  // oracle-change: empty section titles are no longer add buttons, so there is no button cell to compare
+  // oracle-change(templates/design/app/components/design/edit-panel/typography-properties.font-upload.test.tsx): font upload was removed from the Typography section
+  it("keeps empty section headings static", async () => {
+    const container = await mount(
+      <PanelSection title="Stroke">{null}</PanelSection>,
     );
-    const populated = await mount(
-      <PanelSection title="Stroke" onEmptyTitleClick={() => {}}>
-        <div>row</div>
-      </PanelSection>,
-    );
-    const emptyHeading = empty.querySelector(
-      ".inspector-section-header > h3",
-    ) as HTMLElement;
-    const populatedHeading = populated.querySelector(
-      ".inspector-section-header > h3",
-    ) as HTMLElement;
-    expect(emptyHeading.parentElement?.firstElementChild).toBe(emptyHeading);
-    expect(populatedHeading.parentElement?.firstElementChild).toBe(
-      populatedHeading,
-    );
-    expect(emptyHeading.querySelector(":scope > .button")).not.toBeNull();
-    expect(populatedHeading.querySelector("button")).toBeNull();
-    expect(populatedHeading.textContent).toBe(emptyHeading.textContent);
+    expect(container.querySelector("h3 button")).toBeNull();
   });
 });

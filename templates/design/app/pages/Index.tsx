@@ -63,18 +63,18 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
+import {
+  ArrowRightIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  Cross2Icon,
+  TrashIcon,
+} from "@radix-ui/react-icons";
 import type { DesignBrief } from "@shared/design-briefs";
 import { designTemplateRetryKey } from "@shared/design-template-retry";
 import { FULL_APP_BUILDING_LAB } from "@shared/labs";
 import { derivePromptTitle } from "@shared/prompt-title";
-import {
-  IconArrowRight,
-  IconChecks,
-  IconChevronLeft,
-  IconChevronRight,
-  IconTrash,
-  IconX,
-} from "@tabler/icons-react";
+import { IconChecks } from "@tabler/icons-react";
 import { useMutationState, useQueryClient } from "@tanstack/react-query";
 import { nanoid } from "nanoid";
 import {
@@ -122,7 +122,13 @@ import {
 } from "@/home-suggestions";
 import { useDesignArchive } from "@/hooks/use-design-archive";
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
-import { anStudioLimitNotice } from "@/lib/an-studio-limit";
+import {
+  anStudioLimitNotice,
+  DELETE_OLD_APP_CONTEXT,
+  isAnStudioAppLimit,
+} from "@/lib/an-studio-limit";
+import { pickForToday } from "@/lib/daily-pick";
+import { openDesignPath } from "@/lib/design-editor-route";
 import {
   parseDesignFilter,
   readStoredDesignFilter,
@@ -372,14 +378,9 @@ export default function Index() {
     compact: "true",
     includePreview: "false",
   });
-  const [returningPromptTitle] = useState(() => {
-    const utcDay = Math.floor(Date.now() / 86_400_000);
-    return (
-      RETURNING_DESIGN_PROMPT_TITLES[
-        utcDay % RETURNING_DESIGN_PROMPT_TITLES.length
-      ] ?? RETURNING_DESIGN_PROMPT_TITLES[0]
-    );
-  });
+  const [returningPromptTitle] = useState(() =>
+    pickForToday(RETURNING_DESIGN_PROMPT_TITLES),
+  );
   const homePromptTitle =
     ownedDesignsSummary.isSuccess && ownedDesignsSummary.data.totalCount === 0
       ? "home.designTodayPromptTitle"
@@ -1042,7 +1043,7 @@ export default function Index() {
             })
             .catch(() => {});
           reportPromptSubmitted(result.id);
-          void navigate(`/design/${result.id}`);
+          openDesignPath(navigate, `/design/${result.id}`);
           return;
         } catch (error) {
           setNewDesignHandoffPending(false);
@@ -1111,8 +1112,10 @@ export default function Index() {
               sendToDesignAgentChat({
                 message: prompt,
                 context:
-                  `Design ${id} could not start its app. Tell the user exactly ` +
-                  `this and nothing else: "${limitNotice}" Do not retry, and do not offer an upgrade.`,
+                  `Design ${id} could not start its app. ` +
+                  (isAnStudioAppLimit(error)
+                    ? `Tell the user: "${limitNotice}" ${DELETE_OLD_APP_CONTEXT} Only then retry create-builder-app.`
+                    : `Tell the user exactly this and nothing else: "${limitNotice}" Do not retry, and do not offer an upgrade.`),
                 submit: true,
               });
               return;
@@ -1175,7 +1178,7 @@ export default function Index() {
       homeSuggestionPromptTextRef.current = null;
       trace("persist", "new-design-handoff", { id });
       setNewDesignHandoffPending(true);
-      void navigate(`/design/${id}`);
+      openDesignPath(navigate, `/design/${id}`);
     },
     [
       createDesign,
@@ -1200,7 +1203,7 @@ export default function Index() {
     try {
       const { id, ready } = createDesign(t("home.untitledDesign"), "blank");
       await ready;
-      void navigate(`/design/${id}`);
+      openDesignPath(navigate, `/design/${id}`);
     } catch (error) {
       skipToEditorPendingRef.current = false;
       setNewDesignHandoffPending(false);
@@ -1264,7 +1267,7 @@ export default function Index() {
             queryKey: ["action", "list-designs"],
           });
           if (data?.id) {
-            void navigate(`/design/${data.id}`);
+            openDesignPath(navigate, `/design/${data.id}`);
           } else {
             setNewDesignHandoffPending(false);
           }
@@ -1500,7 +1503,7 @@ export default function Index() {
                   render={<Link to="/templates" />}
                 >
                   {t("home.browseAllTemplates")}
-                  <IconArrowRight />
+                  <ArrowRightIcon />
                 </ButtonLink>
               }
               recentActions={
@@ -1591,7 +1594,7 @@ export default function Index() {
                                   />
                                 }
                               >
-                                <IconX />
+                                <Cross2Icon />
                               </TooltipTrigger>
                               <TooltipPopup>
                                 {t("home.clearSelection")}
@@ -1603,7 +1606,7 @@ export default function Index() {
                               size="sm"
                               onClick={() => setBulkDeleteOpen(true)}
                             >
-                              <IconTrash />
+                              <TrashIcon />
                               {t("home.delete")}
                             </Button>
                           </div>
@@ -1614,7 +1617,9 @@ export default function Index() {
                         items={designs}
                         selectedIds={selectedDesignIds}
                         onSelectedIdsChange={setSelectedDesignIds}
-                        onOpen={(id) => void navigate(`/design/${id}`)}
+                        onOpen={(id) =>
+                          openDesignPath(navigate, `/design/${id}`)
+                        }
                         onIntent={warmDesignOpen}
                         presence={designPresence.data?.presence}
                         actions={{
@@ -1652,7 +1657,7 @@ export default function Index() {
                               disabled={page <= 1 || isFetching}
                               color="gray"
                             >
-                              <IconChevronLeft />
+                              <ChevronLeftIcon />
                               {t("home.paginationPrevious")}
                             </Button>
                             <Text
@@ -1671,7 +1676,7 @@ export default function Index() {
                               color="gray"
                             >
                               {t("home.paginationNext")}
-                              <IconChevronRight />
+                              <ChevronRightIcon />
                             </Button>
                           </div>
                         </nav>

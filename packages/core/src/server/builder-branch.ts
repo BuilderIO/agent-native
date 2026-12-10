@@ -15,6 +15,10 @@ import { z } from "zod";
 
 import { isActionContractError } from "../action.js";
 import {
+  anStudioRequestHeaders,
+  fetchWithAnStudioKey,
+} from "./an-studio-account.js";
+import {
   resolveBuilderRequestAuthorization,
   type BuilderRequestAuthorization,
 } from "./builder-api-auth.js";
@@ -333,10 +337,11 @@ async function sendRequest(args: {
   timeoutMs: number;
 }): Promise<Response> {
   const response = await viaTransport(args.operation, () =>
-    fetch(args.url, {
+    fetchWithAnStudioKey(args.url, {
       method: args.method,
       headers: {
         Authorization: args.authorization.authorization,
+        ...anStudioRequestHeaders(),
         ...(args.body ? { "Content-Type": "application/json" } : {}),
       },
       ...(args.body ? { body: JSON.stringify(args.body) } : {}),

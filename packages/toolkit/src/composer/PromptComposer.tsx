@@ -25,6 +25,7 @@ import {
   useState,
   type CSSProperties,
   type Ref,
+  type MouseEvent as ReactMouseEvent,
   type ReactElement,
   type ReactNode,
 } from "react";
@@ -1050,8 +1051,21 @@ function PromptComposerInner({
     showModelSelector &&
     (modelListLoading ?? (availableModels ? false : models.isLoading));
   const composerModelListUnavailable =
-    modelListUnavailable ??
-    (availableModels ? false : models.catalogUnavailable);
+    showModelSelector &&
+    (modelListUnavailable ??
+      (availableModels
+        ? false
+        : models.catalogUnavailable === true || models.isError === true));
+  // Only a catalog this composer read itself and that answered without error
+  // proves "nothing connected"; a host-supplied empty list proves nothing.
+  const ownCatalogConfirmedEmpty =
+    showModelSelector &&
+    !availableModels &&
+    !composerModelListLoading &&
+    !composerModelListUnavailable &&
+    models.isError === false &&
+    models.catalogUnavailable !== true &&
+    models.availableModels.length === 0;
   const handleModelChange = showModelSelector
     ? (onModelChange ?? models.onModelChange)
     : undefined;
@@ -1111,13 +1125,32 @@ function PromptComposerInner({
   const composerDisabled = Boolean(
     disabled || (missingApiKey && setupCardVisible),
   );
-  const handleDisabledComposerClick = useCallback(() => {
-    if (setupCardVisible) {
-      setSetupBouncePulse((pulse) => pulse + 1);
-      onSetupCardClick?.();
-    }
-    if (composerDisabled) onDisabledClick?.();
-  }, [composerDisabled, setupCardVisible, onDisabledClick, onSetupCardClick]);
+  const handleDisabledComposerClick = useCallback(
+    (event: ReactMouseEvent) => {
+      // Retrying the model list is not a click on the gated prompt.
+      if (
+        composerModelListUnavailable &&
+        event.target instanceof Element &&
+        event.target.closest(
+          '[data-notice="model-list-unavailable"], [data-agent-composer-slot="model-button"], [role="menu"]',
+        )
+      ) {
+        return;
+      }
+      if (setupCardVisible) {
+        setSetupBouncePulse((pulse) => pulse + 1);
+        onSetupCardClick?.();
+      }
+      if (composerDisabled) onDisabledClick?.();
+    },
+    [
+      composerDisabled,
+      composerModelListUnavailable,
+      setupCardVisible,
+      onDisabledClick,
+      onSetupCardClick,
+    ],
+  );
   const validateEngineBeforeSubmit = useCallback(async () => {
     if (!engineStatusChecksEnabled) return "configured" as const;
     try {
@@ -1211,13 +1244,17 @@ function PromptComposerInner({
   >(NO_HIDDEN_ATTACHMENTS);
   const [engineNoticeDismissed, setEngineNoticeDismissed] = useState(false);
   useEffect(() => {
-    if (engineState !== "unavailable") setEngineNoticeDismissed(false);
-  }, [engineState]);
+    if (engineState !== "unavailable" && !composerModelListUnavailable) {
+      setEngineNoticeDismissed(false);
+    }
+  }, [composerModelListUnavailable, engineState]);
   const retryEngineStatus = useCallback(() => {
     if (typeof window !== "undefined") {
       window.dispatchEvent(new Event("agent-engine:configured-changed"));
     }
   }, []);
+  const retryModelList =
+    onRetryModelList ?? (availableModels ? undefined : models.refreshEngines);
   const focusComposer = useCallback(() => localRef.current?.focus(), []);
   const firstRunOwnsSurface = useFirstRunOnboardingGateOwnsSurface();
   useEffect(() => {
@@ -1325,17 +1362,26 @@ function PromptComposerInner({
             {t("agentChat.setup.connectToChat")}
           </ComposerNotice>
         ) : null}
-        {engineState === "unavailable" &&
-        !setupCardVisible &&
+        {((composerModelListUnavailable &&
+          !(setupCardVisible && (missingApiKey || retryModelList))) ||
+          (engineState === "unavailable" && !setupCardVisible)) &&
         !engineNoticeDismissed ? (
           <ComposerNotice
-            noticeId="provider-status-unavailable"
+            noticeId={
+              composerModelListUnavailable
+                ? "model-list-unavailable"
+                : "provider-status-unavailable"
+            }
             actions={
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
-                onClick={retryEngineStatus}
+                onClick={
+                  composerModelListUnavailable
+                    ? (retryModelList ?? retryEngineStatus)
+                    : retryEngineStatus
+                }
               >
                 {t("agentChat.common.retry")}
               </Button>
@@ -1343,7 +1389,11 @@ function PromptComposerInner({
             onDismiss={() => setEngineNoticeDismissed(true)}
             dismissLabel={t("agentChat.common.dismiss")}
           >
-            {t("agentChat.setup.providerStatusUnavailable")}
+            {t(
+              composerModelListUnavailable
+                ? "agentChat.setup.modelListUnavailable"
+                : "agentChat.setup.providerStatusUnavailable",
+            )}
           </ComposerNotice>
         ) : null}
         <PromptAttachmentStrip
@@ -1451,10 +1501,7 @@ function PromptComposerInner({
           showAutoModelOption={showAutoModelOption}
           modelListLoading={composerModelListLoading}
           modelListUnavailable={composerModelListUnavailable}
-          onRetryModelList={
-            onRetryModelList ??
-            (availableModels ? undefined : models.refreshEngines)
-          }
+          onRetryModelList={retryModelList}
           modelSelectorChevron={modelSelectorChevron}
           onModelChange={handleModelChange}
           onEffortChange={handleEffortChange}
@@ -1462,7 +1509,14 @@ function PromptComposerInner({
           onModelSelectorOpenChange={onModelSelectorOpenChange}
           providerConnectStatusEnabled={resolvedModelStatusChecksEnabled}
           modelTriggerNamesSelectionOnly={modelTriggerNamesSelectionOnly}
-          modelTriggerLabel={modelTriggerLabel}
+          modelTriggerLabel={
+            modelTriggerLabel ??
+            (ownCatalogConfirmedEmpty && !modelTriggerNamesSelectionOnly
+              ? t("agentChat.composer.connectAgent", {
+                  defaultValue: "Connect agent",
+                })
+              : undefined)
+          }
           onConnectProvider={onConnectProvider}
           onConnectLocalRuntime={onConnectLocalRuntime}
           imageModelMenu={imageModelMenu}

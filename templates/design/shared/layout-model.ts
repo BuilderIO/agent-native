@@ -915,7 +915,11 @@ function writeEnable(
     arrangement.direction === "horizontal" ? "row" : "column";
   frame.gap = `${arrangement.gap}px`;
   if (width !== null && height !== null) {
-    const { top, right, bottom, left } = arrangement.padding;
+    const { hugs, padding } = arrangement;
+    const left = hugs.horizontal ? padding.left : 0;
+    const right = hugs.horizontal ? padding.right : 0;
+    const top = hugs.vertical ? padding.top : 0;
+    const bottom = hugs.vertical ? padding.bottom : 0;
     if (top > 0 || right > 0 || bottom > 0 || left > 0) {
       frame.padding = `${top}px ${right}px ${bottom}px ${left}px`;
       // A content-box size excludes padding: a Fixed axis gives the padding

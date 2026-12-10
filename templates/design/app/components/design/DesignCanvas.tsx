@@ -21,6 +21,7 @@ import { type ReviewThread } from "@agent-native/toolkit/app/review";
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import { Card } from "@agent-native/toolkit/ui/base-ui/card";
 import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
+import { ReloadIcon } from "@radix-ui/react-icons";
 import { isLoopbackPreviewAllowed } from "@shared/builder-preview-url";
 import { restoreCanvasImageUrlsInMessage } from "@shared/canvas-image-url";
 import {
@@ -68,7 +69,7 @@ import {
   injectCanvasContextRecorder,
   isVisualLayerKind,
 } from "@shared/visual-layers";
-import { IconPlugConnectedX, IconRefresh } from "@tabler/icons-react";
+import { IconPlugConnectedX } from "@tabler/icons-react";
 import { useTheme } from "next-themes";
 import {
   useCallback,
@@ -1455,6 +1456,14 @@ function readIframeScrollOffset(iframe: HTMLIFrameElement | null | undefined): {
 const INSPECTOR_POPUP_SELECTOR =
   '[role="menu"], [role="listbox"], [role="dialog"], [data-slot="popover-content"]';
 
+function enterPicksFromOpenList(input: HTMLInputElement): boolean {
+  if (input.getAttribute("role") !== "combobox") return false;
+  if (input.getAttribute("aria-expanded") !== "true") return false;
+  const activeId = input.getAttribute("aria-activedescendant");
+  const active = activeId ? input.ownerDocument.getElementById(activeId) : null;
+  return active?.getAttribute("data-property-token-option") !== "use";
+}
+
 type VisualEditSharedSnapshot = {
   designId: string;
   fileId: string;
@@ -2290,8 +2299,9 @@ export function DesignCanvas({
         target.readOnly ||
         !isInspectorTarget(target) ||
         target.closest(
-          '[role="menu"], [role="listbox"], [role="combobox"][aria-expanded="true"], [role="dialog"], [data-slot="popover-content"]',
-        )
+          '[role="menu"], [role="listbox"], [role="dialog"], [data-slot="popover-content"]',
+        ) ||
+        enterPicksFromOpenList(target)
       ) {
         return;
       }
@@ -8419,7 +8429,7 @@ export function DesignCanvas({
               onClick={handleManualLiveEditSameInstanceRetry}
               color="gray"
             >
-              <IconRefresh className="size-3.5" />
+              <ReloadIcon className="size-3.5" />
               {"Retry" /* i18n-ignore local dev bridge retry button */}
             </Button>
           </Card>
@@ -8491,7 +8501,7 @@ export function DesignCanvas({
                   disabled={localhostPreviewRetryPending}
                   color="gray"
                 >
-                  <IconRefresh className="size-3.5" />
+                  <ReloadIcon className="size-3.5" />
                   {t("designCanvas.localBridge.previewCredentialsRetry")}
                 </Button>
               ) : null}
@@ -8519,7 +8529,7 @@ export function DesignCanvas({
                 onClick={handleConnectLocalNetworkAccess}
                 color="gray"
               >
-                <IconRefresh className="size-3.5" />
+                <ReloadIcon className="size-3.5" />
                 {"Retry" /* i18n-ignore local dev bridge retry button */}
               </Button>
             </Card>
@@ -8549,7 +8559,7 @@ export function DesignCanvas({
                 disabled={connectingLocalNetworkAccess}
                 color="gray"
               >
-                <IconRefresh className="size-3.5" />
+                <ReloadIcon className="size-3.5" />
                 {
                   connectingLocalNetworkAccess
                     ? "Connecting…"
@@ -8591,7 +8601,7 @@ export function DesignCanvas({
                 onClick={handleManualSnapshotRetry}
                 color="gray"
               >
-                <IconRefresh className="size-3.5" />
+                <ReloadIcon className="size-3.5" />
                 {"Retry" /* i18n-ignore local dev bridge retry button */}
               </Button>
             </Card>

@@ -192,6 +192,10 @@ import {
   type JevPromptContextCandidate,
 } from "../server/agent-chat/prompt-resources.js";
 import {
+  applySkillArguments,
+  skillInvocationArguments,
+} from "../server/agent-chat/skill-arguments.js";
+import {
   isRuntimeVisibleScope,
   parseSkillFrontmatter,
   sortResourceSkills,
@@ -510,8 +514,10 @@ import {
   updateRunStatusIfRunning,
   updateRunTerminalStateIfRunning,
   setRunError,
+  setRunModel,
   setRunTerminalReason,
   claimBackgroundRun,
+  publishPreparedBackgroundRun,
   readBackgroundRunClaim,
   recordRunDiagnostic,
   countRunsForTurn,
@@ -526,6 +532,11 @@ import {
   claimSetupResume,
   setupResumeRefusedRunId,
 } from "./setup-resume-claim.js";
+import {
+  mergeSkillRunSettings,
+  resolveSkillModelForEngine,
+  withoutSkillDisallowedActions,
+} from "./skill-run-settings.js";
 import { getStrictToolInputValidator } from "./strict-tool-input.js";
 import { normalizeSubmissionDeadlineMetadata } from "./submission-deadline.js";
 import {
@@ -587,6 +598,7 @@ import {
   AgentChatRequest,
   AgentChatEvent,
   AgentFileMutationProof,
+  type AgentChatRunModelEvent,
   AgentChatReference,
   AgentChatStructuredContentPart,
   AgentChatStructuredMessage,
@@ -4519,9 +4531,26 @@ function extractConnectedAgentProgressDetail(task: Task): string | undefined {
     : text;
 }
 
+async function resolveAppliedSkillContents(
+  references: AgentChatReference[],
+): Promise<Map<AgentChatReference, string | null>> {
+  const skillRefs = references.filter((r) => r.type === "skill");
+  return new Map(
+    await Promise.all(
+      skillRefs.map(
+        async (ref) => [ref, await resolveSkillReferenceContent(ref)] as const,
+      ),
+    ),
+  );
+}
+
 async function enrichMessage(
   message: string,
   references: AgentChatReference[],
+  options: {
+    skillContents?: Map<AgentChatReference, string | null>;
+    skillArguments?: string;
+  } = {},
 ): Promise<string> {
   if (references.length === 0) return message;
 
@@ -4546,7 +4575,19 @@ async function enrichMessage(
   if (skillRefs.length > 0) {
     const skillLines = await Promise.all(
       skillRefs.map(async (r) => {
-        const content = await resolveSkillReferenceContent(r);
+        const resolved = options.skillContents?.has(r)
+          ? options.skillContents.get(r)
+          : await resolveSkillReferenceContent(r);
+        const content = resolved
+          ? applySkillArguments(
+              resolved,
+              skillInvocationArguments(
+                options.skillArguments ?? message,
+                r.name,
+              ),
+              parseSkillFrontmatter(resolved).arguments,
+            )
+          : resolved;
         if (content?.trim()) {
           return `- ${r.name} (${r.path})\n\n<applied-skill name="${escapeReferenceAttribute(r.name)}" path="${escapeReferenceAttribute(r.path)}" source="${escapeReferenceAttribute(r.source)}">\n${capInlineSkillReferenceContent(content)}\n</applied-skill>`;
         }
@@ -16795,8 +16836,22 @@ export function createProductionAgentHandler(
     }
     workerStep("engine_done");
 
+    const appliedSkillContents =
+      await resolveAppliedSkillContents(requestReferences);
+    const skillRunSettings = mergeSkillRunSettings(
+      [...appliedSkillContents.values()].map((content) =>
+        content ? parseSkillFrontmatter(content) : {},
+      ),
+    );
+    const skillModel = resolveSkillModelForEngine(
+      engine,
+      skillRunSettings.model,
+    );
+    const skillEffort = skillRunSettings.effort;
+    const turnRequestModel = skillModel ?? requestModel;
+
     workerStep("model_start");
-    const requestModelIsExplicit = isConcreteModelSelection(requestModel);
+    const requestModelIsExplicit = isConcreteModelSelection(turnRequestModel);
     const configuredModelIsExplicit = isConcreteModelSelection(configuredModel);
     const storedModel =
       !requestModelIsExplicit && !configuredModelIsExplicit
@@ -16805,7 +16860,7 @@ export function createProductionAgentHandler(
     const modelSelection = await applyUncheckedDefaultModelReplacement(
       engine,
       resolveAgentModelSelection({
-        requestModel,
+        requestModel: turnRequestModel,
         configuredModel,
         storedModel,
         defaultModel: engine.defaultModel,
@@ -16879,7 +16934,7 @@ export function createProductionAgentHandler(
     // block this one. Durable chat workers re-enter here and must resolve the
     // same arm from the same request, so no background-worker check goes here.
     const hostedModelExperiment =
-      modelSelectionSource !== "experiment"
+      modelSelectionSource !== "experiment" && !skillModel && !skillEffort
         ? resolveHostedModelExperiment({
             enabled: isHostedModelExperimentEnabled({
               setting: getAppConfig().observability.hostedModelExperiment,
@@ -16910,7 +16965,8 @@ export function createProductionAgentHandler(
 
     const reasoningEffort = resolveAgentRequestReasoningEffort({
       model: effectiveModel,
-      requestEffort: hostedModelExperiment?.effort ?? requestEffort,
+      requestEffort:
+        skillEffort ?? hostedModelExperiment?.effort ?? requestEffort,
       configuredEffort: options.reasoningEffort,
     });
     const modelSupportsVision = isAgentModelVisionCapable(
@@ -17156,7 +17212,10 @@ export function createProductionAgentHandler(
       "\n\n",
     );
     const enrichedMessageThunk = () =>
-      enrichMessage(integrationMessage, requestReferences);
+      enrichMessage(integrationMessage, requestReferences, {
+        skillContents: appliedSkillContents,
+        skillArguments: requestMessage,
+      });
     const loopSettingsThunk = () =>
       readAgentLoopSettings({
         userEmail: ownerEmail ?? getRequestUserEmail() ?? null,
@@ -17668,7 +17727,7 @@ export function createProductionAgentHandler(
       requestMode === "plan"
         ? createPlanModeActionRegistry(surfacedRequestActions)
         : surfacedRequestActions;
-    const requestActions = await filterActionsForAgentDiscovery(
+    const discoverableActions = await filterActionsForAgentDiscovery(
       surfacedActionRegistry,
       {
         caller: "tool",
@@ -17676,6 +17735,10 @@ export function createProductionAgentHandler(
         orgId: getRequestOrgId() ?? null,
         appId: options.appId,
       },
+    );
+    const requestActions = withoutSkillDisallowedActions(
+      discoverableActions,
+      skillRunSettings.disallowedTools,
     );
     const availableRequestTools = getEngineTools(requestActions);
     const initialRequestTools = shouldFilterInitialRequestTools
@@ -17893,6 +17956,7 @@ export function createProductionAgentHandler(
               threadId,
               refusedRunId: setupResumeOfRunId,
               turnId: effectiveTurnId,
+              allowSameTurnReentry: false,
             })
           : undefined;
       prepCleanup.setupResumeClaim = setupResumeClaim;
@@ -17928,7 +17992,7 @@ export function createProductionAgentHandler(
             Boolean(requestTurnId.trim()) &&
             !approvedToolCallsForExecution,
           dispatchMode: dispatchToBackground
-            ? "background"
+            ? "background-preparing"
             : foregroundSelfChainEligible
               ? "foreground-self-chain"
               : "foreground",
@@ -18313,16 +18377,50 @@ export function createProductionAgentHandler(
           return { earlyResponse: stream };
         }
       } catch (error) {
+        const { QueuedSubmissionAdmissionError } =
+          await import("../chat-threads/store.js");
+        const admissionError =
+          error instanceof QueuedSubmissionAdmissionError &&
+          (error.code === "queued_message_id_conflict" ||
+            error.code === "queued_message_id_terminal")
+            ? error
+            : null;
         if (runRowState.foregroundInserted) {
-          const terminalized = await updateRunStatusIfRunning(runId, "errored");
-          if (terminalized) {
-            await setRunTerminalReason(runId, "run_preparation_failed");
-            await setRunError(
+          if (admissionError) {
+            await updateRunTerminalStateIfRunning(runId, {
+              status: "errored",
+              terminalReason: `error:${admissionError.code}`,
+              errorCode: admissionError.code,
+              errorDetail: admissionError.message,
+            });
+          } else {
+            const terminalized = await updateRunStatusIfRunning(
               runId,
-              "run_preparation_failed",
-              error instanceof Error ? error.message : String(error),
+              "errored",
             );
+            if (terminalized) {
+              await setRunTerminalReason(runId, "run_preparation_failed");
+              await setRunError(
+                runId,
+                "run_preparation_failed",
+                error instanceof Error ? error.message : String(error),
+              );
+            }
           }
+        }
+        await setupResumeClaim?.release();
+        if (admissionError) {
+          setResponseStatus(event, 409);
+          return {
+            earlyResponse: {
+              error:
+                admissionError.code === "queued_message_id_conflict"
+                  ? "This message ID was already used for a different submission"
+                  : "This message ID is no longer available for submission",
+              code: admissionError.code,
+              retryable: false,
+            },
+          };
         }
         throw error;
       }
@@ -18362,6 +18460,17 @@ export function createProductionAgentHandler(
       ) {
         await markRunAborted(runId, "user");
         return { earlyResponse: { ok: true, stopped: true } };
+      }
+
+      if (runRowState.foregroundInserted) {
+        prepCleanup.dispatchMayOwnRun = true;
+        if (!(await publishPreparedBackgroundRun(runId))) {
+          prepCleanup.dispatchMayOwnRun = false;
+          if (await isTurnAborted(effectiveThreadId, effectiveTurnId)) {
+            return { earlyResponse: { ok: true, stopped: true } };
+          }
+          throw new Error("Prepared background run no longer holds its slot");
+        }
       }
 
       let dispatched = false;
@@ -18915,6 +19024,16 @@ export function createProductionAgentHandler(
           send({ type: "auto_continue", reason: "run_timeout" });
           return;
         }
+
+        await setRunModel(runId, effectiveModel);
+        await rawSend({
+          type: "rich_event",
+          event: {
+            namespace: "agent-native",
+            name: "run-model",
+            data: { effectiveModel },
+          } satisfies AgentChatRunModelEvent,
+        });
 
         send({
           type: "activity",
@@ -19742,13 +19861,15 @@ export function createProductionAgentHandler(
           );
         }
       }
-      try {
-        await prepCleanup.setupResumeClaim?.release();
-      } catch (releaseErr) {
-        console.warn(
-          "[agent-chat] failed to release setup resume claim:",
-          releaseErr,
-        );
+      if (!prepCleanup.runStarted && !prepCleanup.dispatchMayOwnRun) {
+        try {
+          await prepCleanup.setupResumeClaim?.release();
+        } catch (releaseErr) {
+          console.warn(
+            "[agent-chat] failed to release setup resume claim:",
+            releaseErr,
+          );
+        }
       }
       throw error;
     }

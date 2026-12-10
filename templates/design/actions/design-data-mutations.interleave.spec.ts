@@ -226,11 +226,13 @@ describe("design data mutation interleaving", () => {
     ]);
 
     const data = readData();
-    expect(data.tweakSelections).toMatchObject({
-      density: "compact",
-      "--shadow-glow": "0 0 12px #38bdf8",
-    });
-    expect(data.tweakSelectionsRevision).toBe(2);
+    expect(data.tweakSelections).toEqual({ density: "compact" });
+    expect(
+      (data.tokens as { items: Record<string, { value: string }> }).items[
+        "--shadow-glow"
+      ].value,
+    ).toBe("0 0 12px #38bdf8");
+    expect(data.tweakSelectionsRevision).toBe(1);
     expect(data.preservedSiblingKey).toEqual({ keep: true });
   });
 
@@ -251,11 +253,13 @@ describe("design data mutation interleaving", () => {
     ]);
 
     const data = readData();
-    expect(data.tweakSelections).toMatchObject({
-      "--color-brand-a": "#112233",
-      "--radius-card-b": "18px",
-    });
-    expect(data.tokenImports).toEqual([
+    const tokens = data.tokens as {
+      items: Record<string, { value: string }>;
+      imports: unknown[];
+    };
+    expect(tokens.items["--color-brand-a"].value).toBe("#112233");
+    expect(tokens.items["--radius-card-b"].value).toBe("18px");
+    expect(tokens.imports).toEqual([
       expect.objectContaining({ tokenCount: 1 }),
       expect.objectContaining({ tokenCount: 1 }),
     ]);
@@ -286,7 +290,8 @@ describe("design data mutation interleaving", () => {
       }),
     ]);
 
-    const imports = readData().tokenImports as Array<{ id: string }>;
+    const imports = (readData().tokens as { imports: Array<{ id: string }> })
+      .imports;
     expect(imports).toHaveLength(10);
     expect(imports.some((entry) => entry.id === "old-0")).toBe(false);
     expect(imports.some((entry) => entry.id === "old-1")).toBe(true);

@@ -51,6 +51,19 @@ resolved config is public browser configuration, so set the corresponding
 values in the deployment environment or secret store, never in the config file
 or a committed `.env` file.
 
+## App scope for consumers
+
+Set `AGENT_NATIVE_TEST_APPS` in the environment of the shared inventory test
+command to a comma-separated list of directory names under the workspace's
+`templates/`, for example `AGENT_NATIVE_TEST_APPS=chat,forms`. Leave it unset
+to use the full inventory. Empty entries and unknown template names fail the run.
+
+The scope applies before the tests load template code. Each suite checks the
+selected apps that provide the surface it tests, such as actions or an MCP
+catalog. Named tests report a skip reason when their app is outside the scope.
+Any narrower catalog or audit selection still applies within the consumer scope.
+Run the full inventory to detect stale baseline entries shared across apps.
+
 ## How variables are loaded
 
 Template development loads the template `.env`, then its `.env.local` override,
@@ -309,6 +322,8 @@ production deployment:
 | `CI_PR_TITLE`                 | Pull request title passed to the change-scope classifier so a `test:` title cannot hide runtime source changes.                                                                                                            |
 | `CI_WORKSPACE_FILTERS`        | JSON-encoded pnpm workspace selectors emitted by the change-scope classifier.                                                                                                                                              |
 | `CI_MIN_PACKAGE_SHARDS`       | Optional JSON object mapping shardable non-Core test packages to a minimum number of distinct lanes, such as `{"@agent-native/toolkit":2}`. Unset or `{}` uses default planning.                                           |
+| `CI_TEST_TIMINGS`             | Optional path to a `{file: seconds}` JSON of per-test-file timings written by the nightly full run. Missing or unreadable timings log a warning and the planner balances lanes by file count.                              |
+| `CORE_FILES`                  | JSON array of the Core test files one CI lane runs, set by the planner matrix.                                                                                                                                             |
 | `CORE_SHARD`                  | Vitest shard selector for the Core fast-test job.                                                                                                                                                                          |
 | `CORE_TEST_FILES`             | JSON list of changed Core test files selected for a targeted fast-test shard.                                                                                                                                              |
 | `CORE_TEST_MODE`              | Selects the full or changed-file mode for a Core fast-test shard.                                                                                                                                                          |
@@ -741,7 +756,6 @@ only in code.
 | `onboarding.builderSignupHostedHosts`                | —                                                                                                                        | array   | `[]`                                         | Exact hostnames where automatic Builder setup at signup is on, such as an app's hosted production and beta hosts.                                                                                                                                                                                                                                      |
 | `onboarding.builderSignupAutomaticPercent`           | —                                                                                                                        | number  | `50`                                         |                                                                                                                                                                                                                                                                                                                                                        |
 | `onboarding.builderSignupExperimentOverride`         | `BUILDER_SIGNUP_EXPERIMENT`                                                                                              | boolean | —                                            | Enable the pre-signup automatic Builder account experiment for this app.                                                                                                                                                                                                                                                                               |
-| `onboarding.anStudioBuilderAccount`                  | `AN_STUDIO_BUILDER_ACCOUNT`                                                                                              | string  | —                                            | Email of the AN account whose Builder OAuth grant is the AN Studio service account. AN Studio Fusion calls are off without it.                                                                                                                                                                                                                         |
 | `onboarding.firstRunCreditsExperiment`               | —                                                                                                                        | enum    | `"v1"`                                       |                                                                                                                                                                                                                                                                                                                                                        |
 | `onboarding.firstRunCreditsExperimentOverride`       | `FIRST_RUN_CREDITS_EXPERIMENT`                                                                                           | literal | —                                            | Roll back the first-run credits experiment to v1 for this deployment.                                                                                                                                                                                                                                                                                  |
 | `onboarding.sharedCompletion.enabled`                | `ONBOARDING_SHARED_COMPLETION`                                                                                           | boolean | `false`                                      | Share first-run onboarding completion across sibling apps on the configured parent cookie domain.                                                                                                                                                                                                                                                      |

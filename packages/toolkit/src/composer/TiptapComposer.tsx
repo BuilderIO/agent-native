@@ -1477,6 +1477,7 @@ export interface TiptapComposerProps {
   }>;
   /** Whether the model list is still being resolved. */
   modelListLoading?: boolean;
+  /** The model list could not be read, so an empty one proves nothing. */
   modelListUnavailable?: boolean;
   onRetryModelList?: () => void;
   /**
@@ -2520,6 +2521,8 @@ function ModelSelector({
   // An empty list mid-load says nothing about connection; judging it now
   // flashes "Connect agent" at a connected user.
   const awaitingModelList = modelListLoading && engines.length === 0;
+  const modelListUnreadable =
+    modelListUnavailable && providerGroups.length === 0;
   const noModelCatalog =
     !agentOnly &&
     !(model === "auto" && autoRow) &&
@@ -2588,7 +2591,8 @@ function ModelSelector({
   // choices beside it reads as a second, competing one.
   const hideForSetupCard =
     setupCardVisible &&
-    selectedModelNeedsConnection &&
+    (selectedModelNeedsConnection ||
+      (modelListUnreadable && !onRetryModelList)) &&
     !hasAgentSection &&
     !terminalModeControl;
 

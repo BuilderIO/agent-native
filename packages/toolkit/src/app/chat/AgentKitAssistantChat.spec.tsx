@@ -1780,6 +1780,78 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(chatMocks.rootProps.slots.widget).toBe(AgentKitActionWidget);
   });
 
+  it("shows the action question without an expandable tool row while approval is pending", async () => {
+    const input = { event: { attendees: [{ email: "alex@example.com" }] } };
+    const tool: AgentToolCall = {
+      id: "calendar-tool",
+      name: "update-calendar-event",
+      input,
+      status: "completed",
+      runId: "run-1",
+      messageId: "assistant-1",
+      metadata: { chatUI: { renderer: "calendar.event" } },
+    };
+    const request = {
+      id: "approval-1",
+      title: "Update this calendar event?",
+      kind: "approval",
+      metadata: {
+        toolCallId: tool.id,
+        toolName: tool.name,
+        actionQuestion: true,
+        input,
+      },
+    };
+    chatMocks.useRealChat = true;
+    chatMocks.useRealRoot = true;
+    chatMocks.renderRealToolCalls = true;
+    chatMocks.thread.messages = [
+      {
+        id: "assistant-1",
+        role: "assistant",
+        status: "complete",
+        parts: [{ type: "text", text: "Waiting for approval." }],
+      },
+    ];
+    chatMocks.thread.tools = { [tool.id]: tool };
+    chatMocks.thread.runs = {
+      "run-1": { id: "run-1", status: "awaiting_approval", lastSequence: 2 },
+    };
+    chatMocks.thread.approvals = { [request.id]: request };
+    chatMocks.thread.approvalRunIds = { [request.id]: "run-1" };
+    chatMocks.thread.events = [
+      {
+        id: "calendar-tool-updated",
+        threadId: chatMocks.threadId,
+        runId: "run-1",
+        sequence: 1,
+        occurredAt: "2026-09-28T00:00:00.000Z",
+        type: "tool.updated",
+        toolCall: tool,
+      },
+      {
+        id: "calendar-approval-requested",
+        threadId: chatMocks.threadId,
+        runId: "run-1",
+        sequence: 2,
+        occurredAt: "2026-09-28T00:00:01.000Z",
+        type: "approval.requested",
+        request,
+      },
+    ];
+    await useRealComposer();
+    await mount(baseProps({ isNewThread: false }));
+
+    expect(chatMocks.approvalCardProps.question).toBe(
+      "Update this calendar event?",
+    );
+    expect(
+      container.querySelector("[data-agent-tool-call-id=calendar-tool]"),
+    ).toBeNull();
+    expect(container.querySelector("pre, code")).toBeNull();
+    expect(container.textContent).not.toContain("alex@example.com");
+  });
+
   it("shows failed tools through the shared fallback without an app renderer", async () => {
     const at = "2026-09-28T00:00:00.000Z";
     const failedTool: AgentToolCall = {
@@ -5606,6 +5678,15 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(
       composer.querySelector('[data-testid="composer-context-banner-slot"]'),
     ).not.toBeNull();
+  });
+
+  it("hands the host's header row to the composer only when one is passed", async () => {
+    const header = <div data-testid="host-composer-header">3 changes</div>;
+    await mount(baseProps({ composerHeaderSlot: header }));
+    expect(chatMocks.composerProps.headerSlot).toBe(header);
+
+    await mount(baseProps());
+    expect(chatMocks.composerProps.headerSlot).toBeUndefined();
   });
 
   it("puts the beginning revert before messages inside the scrollable transcript", async () => {
@@ -10318,6 +10399,32 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(acted.metadata.requestMode).toBe("act");
   });
 
+  it("sends a /skill reference with the run so the server applies the skill", async () => {
+    await mount(baseProps());
+    const skill: Reference = {
+      type: "skill",
+      path: "skills/release-notes/SKILL.md",
+      name: "release-notes",
+      source: "resource",
+    };
+
+    await act(async () => {
+      await chatMocks.composerProps.onSubmit(
+        "/release-notes 1.2",
+        [],
+        [skill],
+        { intent: "immediate" },
+      );
+    });
+
+    expect(chatMocks.control.sendMessage).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        references: [skill],
+        metadata: expect.objectContaining({ references: [skill] }),
+      }),
+    );
+  });
+
   it("forwards inline actions through the shared action surface", async () => {
     await mount(baseProps());
     const invokeAction = chatMocks.transportOptions.operations.invokeAction;
@@ -11158,6 +11265,7 @@ describe("AgentKitAssistantChat host behavior", () => {
       references: [reference],
       custom: { agentNativeRecoveryAction: "retry" },
     });
+    expect(request).not.toHaveProperty("references");
     expect(request.options).toMatchObject({
       model: "model-original",
       mode: "plan",

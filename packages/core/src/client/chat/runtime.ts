@@ -4863,6 +4863,7 @@ function mapAgentNativeEvent(
         approvalToolCallId ??= part.toolCallId;
         part.approval = {
           approvalKey,
+          ...(ev.label ? { label: ev.label } : {}),
           ...(ev.askId ? { askId: ev.askId } : {}),
           ...(ev.allowPersistentApproval === false
             ? { allowPersistentApproval: false }

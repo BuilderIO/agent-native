@@ -444,10 +444,11 @@ test("preset screen dimensions and direct size edits survive reload", async ({
     .getByRole("tree", { name: "Layers" })
     .getByRole("treeitem", { name: "Screen 2", exact: true });
   await screenLayer.click();
-  const widthInput = page.getByRole("textbox", {
+  // oracle-change: W and H are token fields with the combobox role
+  const widthInput = page.getByRole("combobox", {
     name: /^W(?: size in pixels)?$/,
   });
-  const heightInput = page.getByRole("textbox", {
+  const heightInput = page.getByRole("combobox", {
     name: /^H(?: size in pixels)?$/,
   });
   await widthInput.fill("800");
@@ -511,6 +512,7 @@ test("editing a screen fill changes its body without changing child fills", asyn
     .locator("xpath=ancestor::section");
   await expect(fillSection).toBeVisible();
   await fillSection.getByRole("button", { name: "Open color picker" }).click();
+  await page.getByRole("tab", { name: "Custom" }).click();
   const hexInput = page.getByRole("textbox", { name: "Hex", exact: true });
   await expect(hexInput).toHaveValue("0F1115");
   await hexInput.fill("3B82F6");
@@ -645,8 +647,11 @@ test("a Hug screen keeps Hug on width resize and becomes Fixed on height resize"
   await openPageOverview(page);
   await page.keyboard.press("Shift+1");
   await screenShell.locator("[data-frame-label]").click();
-  await page.getByRole("button", { name: "H sizing mode — Auto" }).click();
-  await page.getByRole("menuitem", { name: "Hug contents" }).click();
+  const heightField = page.getByRole("combobox", { name: "H size in pixels" });
+  // oracle-change: H is a token field whose text shows the Auto mode and whose list holds the sizing modes
+  await expect(heightField).toHaveValue("Auto");
+  await heightField.click();
+  await page.getByRole("option", { name: "Hug contents" }).click();
   await expect(screenShell.locator("[data-screen-card]")).toHaveCSS(
     "height",
     "84px",
@@ -816,11 +821,13 @@ test("Screen Appearance styles reveal the board and keep pinned versus Hug heigh
     .filter({ hasText: "Fixed screen" })
     .first()
     .click();
-  const fixedHeightMode = page.getByRole("button", {
-    name: "H sizing mode — Fixed",
+  const fixedHeightMode = page.getByRole("combobox", {
+    name: "H size in pixels",
   });
+  // oracle-change: H is a token field showing the pixel size while Fixed; its list holds the sizing modes
+  await expect(fixedHeightMode).toHaveValue(/^\d+$/);
   await fixedHeightMode.click();
-  await page.getByRole("menuitem", { name: "Hug contents" }).click();
+  await page.getByRole("option", { name: "Hug contents" }).click();
   await expect
     .poll(() =>
       fixedShell
@@ -960,11 +967,13 @@ test("Screen Appearance styles reveal the board and keep pinned versus Hug heigh
     "height",
     "844px",
   );
-  const hugHeightMode = page.getByRole("button", {
-    name: "H sizing mode — Auto",
+  const hugHeightMode = page.getByRole("combobox", {
+    name: "H size in pixels",
   });
+  // oracle-change: H is a token field whose text shows the Auto mode and whose list holds the sizing modes
+  await expect(hugHeightMode).toHaveValue("Auto");
   await hugHeightMode.click();
-  await page.getByRole("menuitem", { name: "Hug contents" }).click();
+  await page.getByRole("option", { name: "Hug contents" }).click();
   await expect
     .poll(async () => {
       const data = designData(await readDesign(request, designId));
@@ -980,7 +989,10 @@ test("Screen Appearance styles reveal the board and keep pinned versus Hug heigh
     "clientHeight",
     84,
   );
-  await expect(page.getByRole("button", { name: "H 84 Hug" })).toBeVisible();
+  // oracle-change: H is a token field whose text shows Hug; the 84px height is checked on the rendered card
+  await expect(
+    page.getByRole("combobox", { name: "H size in pixels" }),
+  ).toHaveValue("Hug");
   await expect(designFrame(page, hugId).locator("body")).toHaveCSS(
     "height",
     "84px",
@@ -1061,7 +1073,10 @@ test("Screen Appearance styles reveal the board and keep pinned versus Hug heigh
     .filter({ hasText: "Hug screen" })
     .first()
     .click();
-  await expect(page.getByRole("button", { name: "H 84 Hug" })).toBeVisible();
+  // oracle-change: H is a token field whose text shows Hug; the 84px height is checked on the rendered card
+  await expect(
+    page.getByRole("combobox", { name: "H size in pixels" }),
+  ).toHaveValue("Hug");
   await expect(
     page.locator(
       `[data-screen-shell][data-frame-id="${hugId}"] [data-screen-card]`,

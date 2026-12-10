@@ -38,6 +38,7 @@ import {
   isTransientCommittedNavigationResponse,
   isTransientStartupPollResponse,
 } from "./qa-standalone-chat-dev-smoke-readiness";
+import { nonBlackBlurLayers } from "./qa-standalone-chat-dev-smoke-shadow";
 
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -2361,14 +2362,13 @@ async function assertViewportContract(
     ["model-button", "plus-button", "send-button", "voice-button"],
     `${label}: every composer control must remain reachable (${JSON.stringify({ controls: metrics.controlGeometry, layout: metrics.layoutGeometry })})`,
   );
+  const nonBlackShadows = nonBlackBlurLayers(metrics.composerShadow);
+  assert.equal(
+    nonBlackShadows.length,
+    0,
+    `${label}: composer elevation must use black blur (${nonBlackShadows.join(", ")})`,
+  );
   if (options.dark) {
-    const lightChannel =
-      /rgba?\(\s*(?:1[6-9]\d|2\d\d)\s*,\s*(?:1[6-9]\d|2\d\d)\s*,\s*(?:1[6-9]\d|2\d\d)/u;
-    assert.doesNotMatch(
-      metrics.composerShadow,
-      lightChannel,
-      `${label}: dark elevation must not use a light shadow`,
-    );
     assert.equal(
       metrics.composerBorderHasLightRim,
       false,

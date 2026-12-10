@@ -81,7 +81,7 @@ export function DesignSystemSection({
   return (
     <section className="shrink-0 px-3 py-2" data-testid="design-system-section">
       <div>
-        <div className="space-y-2">
+        <div className="flex flex-col gap-2">
           {variant ? (
             <InspectorGrid className="items-center">
               <Text as="span" textStyle="caption" color="gray" truncate>

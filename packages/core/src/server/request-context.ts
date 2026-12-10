@@ -164,6 +164,24 @@ export interface RequestRunContext {
   excludedActionNames?: readonly string[];
 }
 
+export interface AnStudioOwner {
+  email: string;
+  orgId: string | null;
+}
+
+export interface AnStudioKey {
+  privateKey: string;
+  spaceId: string;
+  builderUserId: string;
+}
+
+export interface AnStudioRequestContext {
+  owner: AnStudioOwner;
+  anUserId: string;
+  /** Replaced in place when Builder refuses the key as inactive. */
+  key: AnStudioKey;
+}
+
 export interface RequestContext {
   /** Set by the action HTTP boundary after cookie-session and UI-capability proof. */
   provenUiRequest?: boolean;
@@ -193,13 +211,25 @@ export interface RequestContext {
   providerKeyOrg?: { orgId: string; userEmail: string };
   /** Provenance set only after a stored org service token is verified. */
   verifiedServiceIdentity?: { userEmail: string; orgId: string };
+  /**
+   * Set only after the receiver confirmed that the person who tagged a chat
+   * bot in a channel is a member of `orgId`. The channel's shared account
+   * (`userEmail`) then gets member-level access in that org and no more.
+   */
+  verifiedChannelMember?: {
+    userEmail: string;
+    orgId: string;
+    requesterEmail: string;
+  };
   identityAuthenticatedAtMs?: number;
   identitySessionToken?: string;
   /** Signed MCP credential issue time, used to revoke derived widget grants. */
   mcpCredentialIssuedAtMs?: number | null;
+  /** OAuth scopes of the MCP caller, preserved for forwarded Dispatch actions. */
+  mcpOAuthScopes?: string[] | null;
   authUserId?: string;
-  /** The AN user a service-account Fusion call is made for; sent as `x-agent-native-user-id`. */
-  anStudioUserId?: string;
+  /** The design owner whose Studio key every Builder call in this context uses. */
+  anStudio?: AnStudioRequestContext;
   agentRunAnonymous?: boolean;
   userName?: string;
   orgId?: string;
@@ -527,6 +557,16 @@ export function runWithRequestContext<T>(
       ...context,
       a2aIdentityAssurance: inheritedContext.a2aIdentityAssurance,
     };
+  }
+  const inheritedChannelMember = inheritedContext?.verifiedChannelMember;
+  if (
+    context.verifiedChannelMember === undefined &&
+    inheritedChannelMember &&
+    context.userEmail?.trim().toLowerCase() ===
+      inheritedChannelMember.userEmail &&
+    context.orgId === inheritedChannelMember.orgId
+  ) {
+    context = { ...context, verifiedChannelMember: inheritedChannelMember };
   }
   const contextUserEmail = context.userEmail?.trim().toLowerCase();
   if (contextUserEmail) {

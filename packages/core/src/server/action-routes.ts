@@ -844,7 +844,6 @@ function mountActionRoutesInternal(
       handler: defineEventHandler(async (event) => {
         const requestAuthenticationStartedAtMs = Date.now();
         setHttpRequestTelemetryActionName(event, name, routeTemplate);
-        await ensureActionEntryLoaded(entry);
         const reqMethod = getMethod(event);
         const effectiveMethod =
           reqMethod === "HEAD" && method === "GET" ? "GET" : reqMethod;
@@ -1453,6 +1452,7 @@ function mountActionRoutesInternal(
         const verifiedServiceIdentity =
           getVerifiedServiceIdentityFromEvent(event);
 
+        await ensureActionEntryLoaded(entry);
         const requestId = getHttpRequestTelemetryId(event);
         return runWithRequestContext(
           {

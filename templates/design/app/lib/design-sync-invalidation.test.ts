@@ -40,7 +40,7 @@ const DEPENDS_ON_CONTENT = [
 ];
 const UNRELATED = [
   "describe-models",
-  "get-design-access-status",
+  "get-resource-access-status",
   "get-lab-states",
   "get-feature-flags",
   "get-agentkit-capabilities",

@@ -70,7 +70,7 @@ vi.mock("./auth.js", () => ({
 
 beforeEach(async () => {
   process.env.AGENT_NATIVE_SYNC_EVENTS_DISABLE = "1";
-  pgliteRef.value = await createTestPglite();
+  pgliteRef.value = await createTestPglite({ reuseEmptyBootstrap: true });
   await pgliteRef.value.exec(`
     CREATE TABLE settings (
       key TEXT PRIMARY KEY,

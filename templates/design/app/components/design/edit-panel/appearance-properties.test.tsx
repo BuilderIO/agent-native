@@ -269,10 +269,11 @@ describe("Appearance corner radius on boxless text", () => {
       (button) => button.getAttribute("aria-label") === "Independent corners",
     );
 
-  it("hides the radius field and corner toggle for layers without a box", async () => {
+  // oracle-change: a layer without a box keeps the radius field in the grid, disabled, as the design shows
+  it("disables the radius field and corner toggle for layers without a box", async () => {
     await render(true);
-    expect(radiusInput()).toBeNull();
-    expect(cornersToggle()).toBeUndefined();
+    expect(radiusInput()?.disabled).toBe(true);
+    expect(cornersToggle()?.disabled).toBe(true);
   });
 
   it("keeps the radius editable for layers with a box", async () => {

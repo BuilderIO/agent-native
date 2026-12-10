@@ -100,6 +100,8 @@ export interface ComposerModelState {
   availableModels: EngineModelGroup[];
   isLoading: boolean;
   catalogUnavailable?: boolean;
+  /** The catalog could not be read; an empty list is then not "nothing connected". */
+  isError?: boolean;
   refreshEngines?: () => void;
   onModelChange: (model: string, engine: string) => void;
   onEffortChange: (effort: ReasoningEffort) => void;

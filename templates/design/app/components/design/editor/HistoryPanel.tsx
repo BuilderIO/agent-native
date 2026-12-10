@@ -21,13 +21,13 @@ import { Separator } from "@agent-native/toolkit/ui/base-ui/separator";
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
-import { isBoardFile } from "@shared/board-file";
 import {
-  IconAlertTriangle,
-  IconArrowLeft,
-  IconHistory,
-  IconRestore,
-} from "@tabler/icons-react";
+  ArrowLeftIcon,
+  CounterClockwiseClockIcon,
+  ExclamationTriangleIcon,
+  ResetIcon,
+} from "@radix-ui/react-icons";
+import { isBoardFile } from "@shared/board-file";
 import { useState } from "react";
 
 import { DesignThumbnail } from "@/components/design/DesignThumbnail";
@@ -92,7 +92,7 @@ function LoadError({
   const t = useT();
   return (
     <div className="col-span-full flex flex-col items-center gap-3 p-6 text-center">
-      <IconAlertTriangle className="text-fg-subtle" />
+      <ExclamationTriangleIcon className="text-fg-subtle" />
       <p className="type-label">{message}</p>
       <Button variant="outline" onClick={onRetry} color="gray">
         {t("designEditor.tryAgain")}
@@ -188,12 +188,12 @@ export function HistoryPanel({
                 color="gray"
                 onClick={() => setSelectedVersionId(null)}
               >
-                <IconArrowLeft />
+                <ArrowLeftIcon />
                 <span>{"History" /* i18n-ignore */}</span>
               </Button>
             ) : (
               <>
-                <IconHistory className="text-fg-brand" />
+                <CounterClockwiseClockIcon className="text-fg-brand" />
                 <span>{"History" /* i18n-ignore */}</span>
               </>
             )}
@@ -280,7 +280,7 @@ export function HistoryPanel({
                     !selectedVersion
                   }
                 >
-                  {restoreVersion.isPending ? <Spinner /> : <IconRestore />}
+                  {restoreVersion.isPending ? <Spinner /> : <ResetIcon />}
                   {"Restore this version" /* i18n-ignore */}
                 </Button>
               </div>
@@ -330,7 +330,7 @@ export function HistoryPanel({
               </div>
             ) : (
               <div className="flex flex-col items-center gap-3 p-6 text-center">
-                <IconHistory className="text-fg-subtle" />
+                <CounterClockwiseClockIcon className="text-fg-subtle" />
                 <p className="type-label">
                   {"No saved versions yet" /* i18n-ignore */}
                 </p>

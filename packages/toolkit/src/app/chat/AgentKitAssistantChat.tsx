@@ -161,7 +161,10 @@ import {
   ComposerNoticeScope,
 } from "../../composer/composer-notice.js";
 import { mergeHiddenComposerContextItems } from "../../composer/context-items.js";
-import { approvalRequestKind } from "../agentkit/react/approval-card.js";
+import {
+  approvalQuestion,
+  approvalRequestKind,
+} from "../agentkit/react/approval-card.js";
 import { stripAgentMessageContext } from "../agentkit/react/components.js";
 import { Spinner, toast } from "../agentkit/react/controls.js";
 import {
@@ -3625,6 +3628,12 @@ const AgentKitAssistantChatBody = forwardRef<
             ? { agentNativeRetryAttachmentsUnavailable: true }
             : {}),
         };
+        const submittedReferences = [
+          ...references,
+          ...(options.references ?? []),
+          ...(options.recoveryReferences ?? []),
+        ];
+        const runReferences = submissionReferences(submittedReferences);
         const metadata = {
           ...(composerOptions.guidedQuestionAnswers?.length
             ? { guidedQuestionAnswers: composerOptions.guidedQuestionAnswers }
@@ -3659,16 +3668,8 @@ const AgentKitAssistantChatBody = forwardRef<
             ? { agentNativeInternalContinuation: true }
             : {}),
           ...(contextScope ? { chatScope: contextScope } : {}),
-          ...(references.length ||
-          options.references?.length ||
-          options.recoveryReferences?.length
-            ? {
-                references: [
-                  ...references,
-                  ...(options.references ?? []),
-                  ...(options.recoveryReferences ?? []),
-                ],
-              }
+          ...(submittedReferences.length
+            ? { references: submittedReferences }
             : {}),
           ...(model ? { model } : {}),
           ...(engine ? { engine } : {}),
@@ -3687,6 +3688,7 @@ const AgentKitAssistantChatBody = forwardRef<
           text: message,
           attachments: fileParts,
           ...(requestAttachments.length ? { requestAttachments } : {}),
+          ...(runReferences.length ? { references: runReferences } : {}),
           queuedWhileRunActive:
             composerOptions.queuedWhileRunActive ||
             composerOptions.intent === "queued",
@@ -6819,9 +6821,22 @@ function AgentKitMessageSupplement(props: AgentKitRenderProps<AgentMessage>) {
   );
 }
 
-function AgentKitTool({ value, active }: AgentKitRenderProps<AgentToolCall>) {
+function AgentKitTool({
+  value,
+  active,
+  threadId,
+}: AgentKitRenderProps<AgentToolCall>) {
   const surface = useAgentKitSurface();
+  const pendingApproval = useAgentThreadSelector(
+    (thread) =>
+      Object.values(thread.approvals).some(
+        (request) => request.metadata?.toolCallId === value.id,
+      ),
+    Object.is,
+    threadId,
+  );
   const metadata = value.metadata ?? {};
+  if (pendingApproval || metadata.approvalPause === true) return null;
   const label = surface.props.resolveToolStepLabel?.(value);
   if (
     label &&
@@ -6955,8 +6970,8 @@ function AgentKitApproval({
   };
   return (
     <AgentApprovalCard
-      toolName={metadata?.actionQuestion === true ? "" : toolName}
-      question={value.title}
+      toolName={toolName}
+      question={approvalQuestion(value, t)}
       approveLabel={t("agentChat.approval.approve")}
       denyLabel={t("agentChat.approval.deny")}
       moreOptionsLabel={t("agentChat.approval.moreOptions")}
@@ -8037,6 +8052,47 @@ function asRecord(value: unknown): Record<string, unknown> | undefined {
   return value && typeof value === "object" && !Array.isArray(value)
     ? (value as Record<string, unknown>)
     : undefined;
+}
+
+const SUBMISSION_REFERENCE_TYPES: ReadonlySet<unknown> = new Set<
+  Reference["type"]
+>(["file", "skill", "mention", "agent", "custom-agent"]);
+
+function submissionReferences(values: readonly unknown[]): Reference[] {
+  return values.flatMap((value): Reference[] => {
+    const reference = asRecord(value);
+    if (
+      !reference ||
+      !SUBMISSION_REFERENCE_TYPES.has(reference.type) ||
+      typeof reference.path !== "string" ||
+      typeof reference.name !== "string" ||
+      typeof reference.source !== "string"
+    ) {
+      return [];
+    }
+    const metadata = asRecord(reference.metadata);
+    return [
+      {
+        type: reference.type as Reference["type"],
+        path: reference.path,
+        name: reference.name,
+        source: reference.source,
+        ...(typeof reference.refType === "string"
+          ? { refType: reference.refType }
+          : {}),
+        ...(typeof reference.refId === "string"
+          ? { refId: reference.refId }
+          : {}),
+        ...(typeof reference.slotKey === "string"
+          ? { slotKey: reference.slotKey }
+          : {}),
+        ...(typeof reference.slotLabel === "string"
+          ? { slotLabel: reference.slotLabel }
+          : {}),
+        ...(metadata ? { metadata } : {}),
+      },
+    ];
+  });
 }
 
 function isInlineDataUrl(value: unknown): value is string {

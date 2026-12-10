@@ -17,6 +17,7 @@ import {
 import guide from "./design-file-panel.docs.md?raw";
 import { prototypePages } from "./editor-workspace-fixture.js";
 import { WorkspaceLayersPanel } from "./editor-workspace-layers.js";
+import { interactionHint } from "./interaction-hint.js";
 
 import "./editor-workspace.css";
 
@@ -129,6 +130,9 @@ export const Framed: StoryObj<typeof Demo> = {
   },
 };
 export const NavigateAndEdit: StoryObj<typeof Demo> = {
+  decorators: [
+    interactionHint("Select a layer, then press F2 to edit its name."),
+  ],
   play: async ({ canvas, userEvent }) => {
     const left = canvas.getByRole("complementary", { name: "File" });
     const host = within(left);
@@ -206,6 +210,11 @@ export const NavigateAndEdit: StoryObj<typeof Demo> = {
 };
 
 export const FindNestedLayer: StoryObj<typeof Demo> = {
+  decorators: [
+    interactionHint(
+      "Search Layers for a name inside Logo to reveal the nested artwork.",
+    ),
+  ],
   play: async ({ canvas, userEvent }) => {
     const layerName = "E\u0301tude";
     await userEvent.click(canvas.getByRole("treeitem", { name: "Mark" }));
@@ -247,6 +256,11 @@ export const FindNestedLayer: StoryObj<typeof Demo> = {
 };
 
 export const FilterByType: StoryObj<typeof Demo> = {
+  decorators: [
+    interactionHint(
+      "Open the filter next to Layers to isolate a single layer type.",
+    ),
+  ],
   play: async ({ canvas, canvasElement, userEvent }) => {
     const filter = canvas.getByRole("button", { name: "Filter layers" });
     await userEvent.click(filter);
@@ -311,7 +325,15 @@ export const NestedLibraryViews: StoryObj<typeof Demo> = {
                     <TabsTab value="components">Components</TabsTab>
                     <TabsTab value="tokens">Tokens</TabsTab>
                   </TabsList>
-                  <TabsPanel value="components">Buttons and inputs</TabsPanel>
+                  <TabsPanel value="components" className="grid gap-3 p-2">
+                    <span className="type-label">Buttons and inputs</span>
+                    <div className="flex gap-2">
+                      <Button>Apply</Button>
+                      <Button variant="surface" color="gray">
+                        Cancel
+                      </Button>
+                    </div>
+                  </TabsPanel>
                   <TabsPanel value="tokens">Color and typography</TabsPanel>
                 </Tabs>
               ),
@@ -339,6 +361,11 @@ export const NestedLibraryViews: StoryObj<typeof Demo> = {
 };
 
 export const RenamePage: StoryObj<typeof Demo> = {
+  decorators: [
+    interactionHint(
+      "Double-click a page name to rename it. Press Escape to cancel.",
+    ),
+  ],
   render: function RenamePageExample() {
     const [pages, setPages] = React.useState([
       { id: "home", label: "Home" },
@@ -423,6 +450,11 @@ export const NarrowPageList: StoryObj<typeof Demo> = {
 };
 
 export const ResizeWhileRenaming: StoryObj<typeof Demo> = {
+  decorators: [
+    interactionHint(
+      "Press F2 to rename a layer, then resize the Pages section with the divider.",
+    ),
+  ],
   play: async ({ canvas, userEvent }) => {
     const tree = canvas.getByRole("tree", { name: "Layers" });
     const viewport = tree.parentElement;

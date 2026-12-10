@@ -40,8 +40,8 @@ import { Slider } from "@agent-native/toolkit/ui/base-ui/slider";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import { TextArea } from "@agent-native/toolkit/ui/base-ui/text-area";
 import { VisuallyHidden } from "@agent-native/toolkit/ui/base-ui/visually-hidden";
+import { CheckIcon, Cross2Icon, UploadIcon } from "@radix-ui/react-icons";
 import type { QuestionFlowQuestion } from "@shared/api";
-import { IconCheck, IconUpload, IconX } from "@tabler/icons-react";
 import {
   useCallback,
   useEffect,
@@ -555,7 +555,7 @@ function FileDropZone({
         }}
         className={`flex flex-col items-center justify-center gap-2${dragOver ? " bg-fill-brand-subtle" : ""}`}
       >
-        <IconUpload className="text-fg-muted" />
+        <UploadIcon className="text-fg-muted" />
         <Text as="p" textStyle="caption" color="gray">
           {t("questionFlow.dragFiles")}{" "}
           <Button
@@ -583,7 +583,7 @@ function FileDropZone({
       {files.map((file, index) => (
         <Item key={`${file.name}:${index}`} variant="soft">
           <ItemMedia>
-            <IconCheck />
+            <CheckIcon />
           </ItemMedia>
           <ItemContent>
             <ItemTitle className="truncate">{file.name}</ItemTitle>
@@ -597,7 +597,7 @@ function FileDropZone({
               onClick={() => removeFile(index)}
               aria-label={t("questionFlow.removeFile", { name: file.name })}
             >
-              <IconX />
+              <Cross2Icon />
             </IconButton>
           </ItemActions>
         </Item>

@@ -578,6 +578,13 @@ describe("handleMcpConnect", () => {
         '<details id="staticTokenMint" class="connections static-token-mint">',
       );
       expect(body).toContain('class="flow-terminal"');
+      const flowMark = body.match(
+        /<svg class="flow-mark"[^>]*>[\s\S]*?<\/svg>/,
+      )?.[0];
+      expect(flowMark?.match(/fill="currentColor"/g)).toEqual([
+        'fill="currentColor"',
+        'fill="currentColor"',
+      ]);
       expect(body).not.toContain("&lt;/&gt;");
       expect(body).not.toContain("connectionsEl.open = true");
       // The page never embeds a token.

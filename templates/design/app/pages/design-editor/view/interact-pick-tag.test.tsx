@@ -32,6 +32,7 @@ async function render(anchorTop: number) {
             { layerId: "mark", label: "Mark", chainIndex: 0 },
           ],
           activeLayerId: "mark",
+          selector: "#x",
           anchor: { left: 100, top: anchorTop, width: 40, height: 20 },
         }}
         onSelectStep={onSelectStep}

@@ -58,6 +58,7 @@ async function openMenu(
           copiesOf: () => null,
           setJustThisOne: () => true,
           anchorFileOf: () => null,
+          anchorOf: () => null,
           designSystemMarks: () => undefined,
           setVariant: () => false,
           dismissAll: () => true,

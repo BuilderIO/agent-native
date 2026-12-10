@@ -9,7 +9,6 @@ Set `leadingColumn="media"` on `Sidebar` so the brand logo, the account Avatar a
 The shell owns collapse and drawer state. A `SidebarToggle` can sit in the footer on desktop and in the page header on mobile. Compare Expanded and Collapsed to check that the same destinations and commands remain identifiable in both presentations.
 
 ```tsx
-import type { ReactNode } from "react";
 import {
   Sidebar,
   SidebarHeader,
@@ -17,6 +16,7 @@ import {
   SidebarContent,
   SidebarFooter,
 } from "@agent-native/toolkit/ui/base-ui/sidebar";
+import type { ReactNode } from "react";
 
 export function WorkspaceSidebar({
   brand,

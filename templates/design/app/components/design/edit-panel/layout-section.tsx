@@ -1,5 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import { InspectorGrid } from "@agent-native/toolkit/ui/base-ui/inspector";
 import {
   Menu,
@@ -18,28 +18,27 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import {
-  IconAngle,
+  AlignBottomIcon,
+  AlignCenterHorizontallyIcon,
+  AlignCenterVerticallyIcon,
+  AlignLeftIcon,
+  AlignRightIcon,
+  AlignTopIcon,
+  AngleIcon,
+  SpaceEvenlyHorizontallyIcon,
+  SquareIcon,
+} from "@radix-ui/react-icons";
+import {
+  IconArrowAutofitHeight,
+  IconArrowAutofitWidth,
   IconArrowsMinimize,
   IconFlipHorizontal,
   IconFlipVertical,
-  IconLayoutAlignBottom,
-  IconLayoutAlignCenter,
-  IconLayoutAlignLeft,
-  IconLayoutAlignMiddle,
-  IconLayoutAlignRight,
-  IconLayoutAlignTop,
-  IconLayoutDistributeHorizontal,
   IconLayoutGridAdd,
   IconRotateClockwise,
   IconScanPosition,
 } from "@tabler/icons-react";
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { useCallback, type ReactNode } from "react";
 
 import { formatShortcutLabel } from "@/components/design/keyboard-shortcuts";
 import { useApplePlatform } from "@/hooks/use-shortcut-label";
@@ -54,6 +53,7 @@ import type { ElementInfo } from "../types";
 import {
   commitElementSizingForAxes,
   isParentFlex,
+  isTextElement,
   isParentGrid,
 } from "./element-classification";
 import {
@@ -135,7 +135,7 @@ function DistributeMenu({
               />
             }
           >
-            <IconLayoutDistributeHorizontal />
+            <SpaceEvenlyHorizontallyIcon />
           </MenuTrigger>
           <MenuPopup size="sm" side="bottom" align="end" sideOffset={4}>
             <MenuItem
@@ -219,6 +219,116 @@ function ActionSegmentedControl({
   );
 }
 
+type TextResizeMode = "auto-width" | "auto-height" | "fixed";
+
+const isAutoSize = (
+  authored: string | undefined,
+  computed: string | undefined,
+) =>
+  authored !== undefined
+    ? !authored ||
+      authored === "auto" ||
+      authored === "max-content" ||
+      authored === "fit-content"
+    : !computed ||
+      computed === "auto" ||
+      computed === "max-content" ||
+      computed === "fit-content";
+
+function textResizeState(element: ElementInfo) {
+  const styles = element.computedStyles;
+  const hasInline = Boolean(element.inlineStyles);
+  const widthAuto = isAutoSize(
+    hasInline ? (authoredStyleValue(element, "width") ?? "") : undefined,
+    styles.width,
+  );
+  const heightAuto = isAutoSize(
+    hasInline ? (authoredStyleValue(element, "height") ?? "") : undefined,
+    styles.height,
+  );
+  const whiteSpace = hasInline
+    ? authoredStyleValue(element, "whiteSpace")
+    : styles.whiteSpace;
+  const mode: TextResizeMode =
+    widthAuto && (whiteSpace === "pre-wrap" || whiteSpace === "nowrap")
+      ? "auto-width"
+      : !heightAuto && !widthAuto
+        ? "fixed"
+        : "auto-height";
+  return { mode, widthAuto, heightAuto };
+}
+
+function TextResizeControls({
+  element,
+  onStyleChange,
+  onStylesChange,
+}: {
+  element: ElementInfo;
+  onStyleChange: StyleChangeHandler;
+  onStylesChange?: StylesChangeHandler | undefined;
+}) {
+  const t = useT();
+  const styles = element.computedStyles;
+  const { mode, widthAuto, heightAuto } = textResizeState(element);
+  const px = (property: "width" | "height", isAuto: boolean) => {
+    const authored = styles[property];
+    if (authored && !isAuto) return authored;
+    const size = element.boundingRect[property];
+    return `${Math.max(1, Number.isFinite(size) ? Math.round(size) : 0)}px`;
+  };
+  const select = (next: TextResizeMode) =>
+    commitStylePatch(
+      {
+        width: next === "auto-width" ? "max-content" : px("width", widthAuto),
+        height: next === "fixed" ? px("height", heightAuto) : "auto",
+        whiteSpace: next === "auto-width" ? "pre-wrap" : "normal",
+      },
+      onStyleChange,
+      onStylesChange,
+    );
+  const items: { value: TextResizeMode; label: string; icon: ReactNode }[] = [
+    {
+      value: "auto-width",
+      label: t("editPanel.textResize.autoWidth"),
+      icon: <IconArrowAutofitWidth />,
+    },
+    {
+      value: "auto-height",
+      label: t("editPanel.textResize.autoHeight"),
+      icon: <IconArrowAutofitHeight />,
+    },
+    {
+      value: "fixed",
+      label: t("editPanel.textResize.fixed"),
+      icon: <SquareIcon />,
+    },
+  ];
+  return (
+    <SegmentedControl
+      value={mode}
+      className="w-full"
+      aria-label={t("editPanel.textResize.label")}
+      onValueChange={(next) => next && select(next as TextResizeMode)}
+    >
+      {items.map((item) => (
+        <Tooltip key={item.value}>
+          <TooltipTrigger
+            render={
+              <SegmentedControlItem
+                value={item.value}
+                aria-label={item.label}
+              />
+            }
+          >
+            {item.icon}
+          </TooltipTrigger>
+          <TooltipPopup>{item.label}</TooltipPopup>
+        </Tooltip>
+      ))}
+    </SegmentedControl>
+  );
+}
+
 export interface LayoutSectionProps {
   element: ElementInfo;
   selectionCount: number;
@@ -266,23 +376,7 @@ export function LayoutSection({
   const alignmentDisabled = alignSelectionDisabled || !onAlignSelection;
   const distributeBlocked = alignmentDisabled || !onDistributeSelection;
   const facts = layoutSelectionFacts(element, selectionCount, selectedElements);
-  const [autoLayoutOpen, setAutoLayoutOpen] = useState(facts.hasAutoLayout);
-  const autoLayoutRef = useRef<HTMLDivElement>(null);
-  const focusAutoLayoutRef = useRef(false);
-  useEffect(() => {
-    if (!facts.hasAutoLayout) return;
-    setAutoLayoutOpen(true);
-    if (!focusAutoLayoutRef.current) return;
-    focusAutoLayoutRef.current = false;
-    autoLayoutRef.current
-      ?.querySelector<HTMLElement>(
-        "button:not(:disabled), input:not(:disabled)",
-      )
-      ?.focus({ preventScroll: true });
-  }, [facts.hasAutoLayout]);
   const availability = layoutAvailability(facts, {
-    canAddAutoLayout: onAddAutoLayout !== undefined,
-    autoLayoutOpen,
     canDistribute: !distributeBlocked,
     tidyUpApplies: tidyUpAvailable && onTidyUp !== undefined,
   });
@@ -332,42 +426,73 @@ export function LayoutSection({
       ? t("editPanel.labels.distributeNeedsThree")
       : alignSelectionDisabledReason;
 
+  const layoutActions = (
+    <>
+      {flexChild || gridChild ? (
+        <LayoutAdvancedPopover
+          element={element}
+          onStyleChange={onStyleChange}
+          flexChild={flexChild}
+          gridChild={gridChild}
+        />
+      ) : null}
+      {availability.header.resizeToFit ? (
+        <SectionIconButton
+          label={t("editPanel.labels.resizeToFit")}
+          onClick={() =>
+            commitElementSizingForAxes(
+              element,
+              { horizontal: "hug", vertical: "hug" },
+              onStyleChange,
+              onStylesChange,
+              onApplyLayoutFlow,
+            )
+          }
+        >
+          <IconArrowsMinimize />
+        </SectionIconButton>
+      ) : null}
+    </>
+  );
+  const sizeRows = (
+    <>
+      {isTextElement(element) ? (
+        <TextResizeControls
+          element={element}
+          onStyleChange={onStyleChange}
+          onStylesChange={onStylesChange}
+        />
+      ) : null}
+      <LayoutSizeRows
+        element={element}
+        disabledAxes={
+          isTextElement(element)
+            ? {
+                horizontal: textResizeState(element).mode === "auto-width",
+                vertical: textResizeState(element).mode !== "fixed",
+              }
+            : undefined
+        }
+        onStyleChange={onStyleChange}
+        onStylesChange={onStylesChange}
+        onApplyLayoutFlow={onApplyLayoutFlow}
+        breakpointOverrideContext={breakpointOverrideContext}
+      />
+    </>
+  );
+
   return (
     <>
       <PanelSection
-        title={t("editPanel.sections.layout")}
+        title={t("editPanel.sections.positionLayout")}
         actions={
           <>
-            {flexChild || gridChild ? (
-              <LayoutAdvancedPopover
-                element={element}
-                onStyleChange={onStyleChange}
-                flexChild={flexChild}
-                gridChild={gridChild}
-              />
-            ) : null}
             {availability.header.tidyUp ? (
               <SectionIconButton
                 label={t("designEditor.keyboardShortcuts.commands.tidy")}
                 onClick={onTidyUp}
               >
                 <IconLayoutGridAdd />
-              </SectionIconButton>
-            ) : null}
-            {availability.header.resizeToFit ? (
-              <SectionIconButton
-                label={t("editPanel.labels.resizeToFit")}
-                onClick={() =>
-                  commitElementSizingForAxes(
-                    element,
-                    { horizontal: "hug", vertical: "hug" },
-                    onStyleChange,
-                    onStylesChange,
-                    onApplyLayoutFlow,
-                  )
-                }
-              >
-                <IconArrowsMinimize />
               </SectionIconButton>
             ) : null}
             {availability.header.distribute !== "hidden" ? (
@@ -407,7 +532,7 @@ export function LayoutSection({
                 label: t("editPanel.positionAligns.left"),
                 shortcut: shortcut("alt+a"),
                 disabled: alignmentDisabled,
-                icon: <IconLayoutAlignLeft />,
+                icon: <AlignLeftIcon />,
                 onSelect: () => alignHorizontal("left"),
               },
               {
@@ -415,7 +540,7 @@ export function LayoutSection({
                 label: t("editPanel.positionAligns.centerHorizontal"),
                 shortcut: shortcut("alt+h"),
                 disabled: alignmentDisabled,
-                icon: <IconLayoutAlignCenter />,
+                icon: <AlignCenterHorizontallyIcon />,
                 onSelect: () => alignHorizontal("center"),
               },
               {
@@ -423,7 +548,7 @@ export function LayoutSection({
                 label: t("editPanel.positionAligns.right"),
                 shortcut: shortcut("alt+d"),
                 disabled: alignmentDisabled,
-                icon: <IconLayoutAlignRight />,
+                icon: <AlignRightIcon />,
                 onSelect: () => alignHorizontal("right"),
               },
             ]}
@@ -436,7 +561,7 @@ export function LayoutSection({
                 label: t("editPanel.positionAligns.top"),
                 shortcut: shortcut("alt+w"),
                 disabled: alignmentDisabled,
-                icon: <IconLayoutAlignTop />,
+                icon: <AlignTopIcon />,
                 onSelect: () => alignVertical("top"),
               },
               {
@@ -444,7 +569,7 @@ export function LayoutSection({
                 label: t("editPanel.positionAligns.centerVertical"),
                 shortcut: shortcut("alt+v"),
                 disabled: alignmentDisabled,
-                icon: <IconLayoutAlignMiddle />,
+                icon: <AlignCenterVerticallyIcon />,
                 onSelect: () => alignVertical("middle"),
               },
               {
@@ -452,7 +577,7 @@ export function LayoutSection({
                 label: t("editPanel.positionAligns.bottom"),
                 shortcut: shortcut("alt+s"),
                 disabled: alignmentDisabled,
-                icon: <IconLayoutAlignBottom />,
+                icon: <AlignBottomIcon />,
                 onSelect: () => alignVertical("bottom"),
               },
             ]}
@@ -558,7 +683,7 @@ export function LayoutSection({
               ariaLabel={t("editPanel.labels.rotation")}
               tooltipLabel={t("editPanel.labels.rotation")}
               hideIcon={false}
-              icon={IconAngle}
+              icon={AngleIcon}
               value={
                 displayedRotation === undefined
                   ? MIXED_VALUE
@@ -598,51 +723,32 @@ export function LayoutSection({
           </div>
         </InspectorGrid>
 
-        {availability.rows.size ? (
-          <LayoutSizeRows
-            element={element}
-            onStyleChange={onStyleChange}
-            onStylesChange={onStylesChange}
-            onApplyLayoutFlow={onApplyLayoutFlow}
-            breakpointOverrideContext={breakpointOverrideContext}
-          />
-        ) : null}
-
         {availability.rows.constraints ? (
           <ConstraintsWidget
             value={constraintsValue}
             onChange={handleConstraintsChange}
           />
         ) : null}
-
-        {availability.rows.addAutoLayout ? (
-          <Button
-            type="button"
-            variant="surface"
-            color="gray"
-            highContrast
-            className="w-full min-w-0"
-            onClick={() => {
-              focusAutoLayoutRef.current = true;
-              onAddAutoLayout?.();
-            }}
-          >
-            {t("canvasMenu.addAutoLayout")}
-          </Button>
-        ) : null}
       </PanelSection>
-      {availability.rows.autoLayoutSection ? (
-        <div ref={autoLayoutRef} className="contents">
-          <LayoutContextProperties
-            element={element}
-            onStyleChange={onStyleChange}
-            onStylesChange={onStylesChange}
-            onDisableAutoLayout={onDisableAutoLayout}
-            onApplyLayoutFlow={onApplyLayoutFlow}
-            onAutoLayoutRemoved={() => setAutoLayoutOpen(false)}
-          />
-        </div>
-      ) : null}
+      {availability.rows.flow ? (
+        <LayoutContextProperties
+          element={element}
+          onStyleChange={onStyleChange}
+          onStylesChange={onStylesChange}
+          onDisableAutoLayout={onDisableAutoLayout}
+          onAddAutoLayout={onAddAutoLayout}
+          onApplyLayoutFlow={onApplyLayoutFlow}
+          actions={layoutActions}
+          sizeRows={sizeRows}
+        />
+      ) : (
+        <PanelSection
+          title={t("editPanel.sections.layout")}
+          actions={layoutActions}
+        >
+          {sizeRows}
+        </PanelSection>
+      )}
     </>
   );
 }

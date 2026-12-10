@@ -54,10 +54,10 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import {
-  IconAlertCircle,
-  IconArrowUpRight,
-  IconChevronDown,
-} from "@tabler/icons-react";
+  ArrowTopRightIcon,
+  ChevronDownIcon,
+  ExclamationTriangleIcon,
+} from "@radix-ui/react-icons";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 
@@ -194,7 +194,7 @@ function BuilderCreditMeter({ showAtLimitOnly }: { showAtLimitOnly: boolean }) {
           </>
         ) : (
           <>
-            <IconAlertCircle aria-hidden="true" />
+            <ExclamationTriangleIcon aria-hidden="true" />
             {title}
           </>
         )}
@@ -238,7 +238,7 @@ function BuilderCreditMeter({ showAtLimitOnly }: { showAtLimitOnly: boolean }) {
               rel="noopener noreferrer"
             >
               {t("agentChat.billing.builderCreditUpgrade")}
-              <IconArrowUpRight aria-hidden="true" />
+              <ArrowTopRightIcon aria-hidden="true" />
             </Link>
           ) : null}
         </Stack>
@@ -346,7 +346,7 @@ export function DesignAccountMenu({
           {demoModeEnabled ? (
             <Badge color="accent">{t("agentChat.accountMenu.demoMode")}</Badge>
           ) : null}
-          <IconChevronDown aria-hidden="true" />
+          <ChevronDownIcon aria-hidden="true" />
         </>
       }
     >
