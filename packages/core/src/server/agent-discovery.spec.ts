@@ -33,9 +33,6 @@ import { resolveAppRuntimeUrl } from "./app-url.js";
 import { resetBuiltinAgentsConfigForTests } from "./builtin-agents.js";
 import { runWithRequestContext } from "./request-context.js";
 
-const resourceListMock = vi.hoisted(() => vi.fn());
-const resourceListAccessibleMock = vi.hoisted(() => vi.fn());
-const resourceGetMock = vi.hoisted(() => vi.fn());
 const resourceListContentByOwnersAndPrefixesMock = vi.hoisted(() => vi.fn());
 const getSettingMock = vi.hoisted(() => vi.fn());
 const DISCOVERY_ENV_KEYS = [
@@ -69,11 +66,8 @@ let previousEnv: Record<
 >;
 
 vi.mock("../resources/store.js", () => ({
-  resourceGet: resourceGetMock,
   resourceListContentByOwnersAndPrefixes:
     resourceListContentByOwnersAndPrefixesMock,
-  resourceList: resourceListMock,
-  resourceListAccessible: resourceListAccessibleMock,
   SHARED_OWNER: "__shared__",
   sharedResourceOwner: (orgId?: string | null) =>
     orgId ? `__organization__:${orgId}` : "__shared__",
@@ -83,6 +77,27 @@ vi.mock("../settings/index.js", () => ({
   getSetting: getSettingMock,
   putSetting: vi.fn(),
 }));
+
+/** Serves manifests the way the store does: only the asked-for owners and prefixes. */
+function storeManifests(
+  rows: Array<{ id?: string; owner?: string; path: string; content: string }>,
+): void {
+  resourceListContentByOwnersAndPrefixesMock.mockImplementation(
+    async (owners: readonly string[], prefixes: readonly string[]) =>
+      rows
+        .map((row, index) => ({
+          id: row.id ?? `resource-${index}`,
+          owner: row.owner ?? "__shared__",
+          path: row.path,
+          content: row.content,
+        }))
+        .filter(
+          (row) =>
+            owners.includes(row.owner) &&
+            prefixes.some((prefix) => row.path.startsWith(prefix)),
+        ),
+  );
+}
 
 let isolatedCwd: string;
 let defaultCwdSpy: ReturnType<typeof vi.spyOn> | undefined;
@@ -123,9 +138,6 @@ describe("agent discovery", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    resourceListMock.mockResolvedValue([]);
-    resourceListAccessibleMock.mockResolvedValue([]);
-    resourceGetMock.mockResolvedValue(null);
     resourceListContentByOwnersAndPrefixesMock.mockResolvedValue([]);
     getSettingMock.mockResolvedValue(null);
     previousEnv = Object.fromEntries(
@@ -398,7 +410,9 @@ describe("agent discovery", () => {
   });
 
   it("preserves remote resource read failures for callers that need complete discovery", async () => {
-    resourceListMock.mockRejectedValueOnce(new Error("resource store offline"));
+    resourceListContentByOwnersAndPrefixesMock.mockRejectedValueOnce(
+      new Error("resource store offline"),
+    );
 
     await expect(
       discoverAgents("dispatch", { requireReadableAgentSources: true }),
@@ -409,7 +423,9 @@ describe("agent discovery", () => {
   });
 
   it("keeps remote resources best-effort when using a workspace manifest snapshot", async () => {
-    resourceListMock.mockRejectedValueOnce(new Error("resource store offline"));
+    resourceListContentByOwnersAndPrefixesMock.mockRejectedValueOnce(
+      new Error("resource store offline"),
+    );
     process.env.AGENT_NATIVE_WORKSPACE_APPS_JSON = "{invalid";
     await expect(
       discoverAgents("sender", {
@@ -429,22 +445,10 @@ describe("agent discovery", () => {
     );
   });
 
-  it("preserves individual resource read failures for callers that need complete discovery", async () => {
-    resourceListMock.mockResolvedValueOnce([
-      { id: "remote-1", path: "remote-agents/custom.json" },
-    ]);
-    resourceGetMock.mockRejectedValueOnce(new Error("resource unavailable"));
-
-    await expect(
-      discoverAgents("dispatch", { requireReadableAgentSources: true }),
-    ).rejects.toThrow("Unable to read connected agent resources");
-  });
-
   it("skips and reports malformed remote manifests during strict discovery", async () => {
-    resourceListMock.mockResolvedValueOnce([
-      { id: "remote-1", path: "remote-agents/custom.json" },
+    storeManifests([
+      { path: "remote-agents/custom.json", content: "{not-json" },
     ]);
-    resourceGetMock.mockResolvedValueOnce({ content: "{not-json" });
     const consoleWarn = vi.spyOn(console, "warn").mockImplementation(() => {});
 
     try {
@@ -465,10 +469,9 @@ describe("agent discovery", () => {
       path.join(os.tmpdir(), "agent-discovery-workspace-"),
     );
     const cwdSpy = vi.spyOn(process, "cwd").mockReturnValue(workspaceRoot);
-    resourceListMock.mockResolvedValue([
-      { id: "design-resource", path: "remote-agents/design.json" },
-    ]);
-    resourceGetMock.mockRejectedValue(new Error("resource unavailable"));
+    resourceListContentByOwnersAndPrefixesMock.mockRejectedValue(
+      new Error("resource unavailable"),
+    );
     process.env.APP_URL = "https://workspace.example.test";
     process.env.AGENT_NATIVE_WORKSPACE_APPS_JSON = JSON.stringify({
       apps: [{ id: "briefs", name: "Briefs", path: "/briefs" }],
@@ -592,25 +595,13 @@ describe("agent discovery", () => {
       description: "AI video creator",
       url: "https://videos.agent-native.com",
     });
-    resourceListMock.mockResolvedValue([
-      { id: "videos-resource", path: "remote-agents/videos.json" },
-    ]);
-    resourceGetMock.mockResolvedValue({ content: manifest });
+    storeManifests([{ path: "remote-agents/videos.json", content: manifest }]);
 
     await expect(discoverAgents("analytics")).resolves.toEqual(
       expect.arrayContaining([
         expect.objectContaining({ id: "clips", url: clipsUrl }),
       ]),
     );
-
-    resourceListContentByOwnersAndPrefixesMock.mockResolvedValue([
-      {
-        id: "videos-resource",
-        owner: "__shared__",
-        path: "remote-agents/videos.json",
-        content: manifest,
-      },
-    ]);
     await expect(
       discoverOrgDirectoryAgents("analytics"),
     ).resolves.toMatchObject({
@@ -734,17 +725,8 @@ describe("agent discovery", () => {
           name: "Design",
           url: template.prodUrl,
         });
-        resourceListMock.mockResolvedValue([
-          { id: "design-resource", path: "remote-agents/design.json" },
-        ]);
-        resourceGetMock.mockResolvedValue({ content: manifest });
-        resourceListContentByOwnersAndPrefixesMock.mockResolvedValue([
-          {
-            id: "design-resource",
-            owner: "__shared__",
-            path: "remote-agents/design.json",
-            content: manifest,
-          },
+        storeManifests([
+          { path: "remote-agents/design.json", content: manifest },
         ]);
         const expected =
           runtime === "framework"
@@ -774,31 +756,13 @@ describe("agent discovery", () => {
       urls: { design: "https://beta.design.agent-native.com" },
     });
     resetBuiltinAgentsConfigForTests();
-    resourceListMock.mockResolvedValue([
-      { id: "design-resource", path: "remote-agents/design.json" },
-    ]);
     const designProductionUrl = TEMPLATES.find(
       (template) => template.name === "design",
     )?.prodUrl;
     if (!designProductionUrl)
       throw new Error("Design template must have a URL");
-    resourceGetMock.mockResolvedValue({
-      content: JSON.stringify({
-        id: "design",
-        name: "Design",
-        url: designProductionUrl,
-      }),
-    });
-
-    const seededDesign = (await discoverAgents("analytics")).find(
-      (agent) => agent.id === "design",
-    );
-    expect(seededDesign?.url).toBe("https://beta.design.agent-native.com");
-
-    resourceListContentByOwnersAndPrefixesMock.mockResolvedValue([
+    storeManifests([
       {
-        id: "design-resource",
-        owner: "__shared__",
         path: "remote-agents/design.json",
         content: JSON.stringify({
           id: "design",
@@ -807,6 +771,12 @@ describe("agent discovery", () => {
         }),
       },
     ]);
+
+    const seededDesign = (await discoverAgents("analytics")).find(
+      (agent) => agent.id === "design",
+    );
+    expect(seededDesign?.url).toBe("https://beta.design.agent-native.com");
+
     const directoryResult = await discoverOrgDirectoryAgents("analytics");
     expect(directoryResult.status).toBe("available");
     if (directoryResult.status === "available") {
@@ -815,13 +785,16 @@ describe("agent discovery", () => {
       ).toBe("https://beta.design.agent-native.com");
     }
 
-    resourceGetMock.mockResolvedValue({
-      content: JSON.stringify({
-        id: "design",
-        name: "Connected Design",
-        url: "https://connected-design.example.test",
-      }),
-    });
+    storeManifests([
+      {
+        path: "remote-agents/design.json",
+        content: JSON.stringify({
+          id: "design",
+          name: "Connected Design",
+          url: "https://connected-design.example.test",
+        }),
+      },
+    ]);
     const remoteDesign = (await discoverAgents("analytics")).find(
       (agent) => agent.id === "design",
     );
@@ -872,37 +845,17 @@ describe("agent discovery", () => {
   });
 
   it("ignores stale hidden first-party remote-agent resources", async () => {
-    resourceListMock.mockResolvedValue([
-      { id: "dispatch-resource", path: "remote-agents/dispatch.json" },
-      { id: "issues-resource", path: "remote-agents/issues.json" },
-      { id: "recruiting-resource", path: "remote-agents/recruiting.json" },
-      { id: "custom-resource", path: "remote-agents/custom-qa.json" },
-    ]);
-    resourceGetMock.mockImplementation(async (id: string) => {
-      const contentById: Record<string, string> = {
-        "dispatch-resource": JSON.stringify({
-          id: "dispatch",
-          name: "Dispatch",
-          url: "https://dispatch.agent-native.com",
-        }),
-        "issues-resource": JSON.stringify({
-          id: "issues",
-          name: "Issues",
-          url: "https://issues.agent-native.com",
-        }),
-        "recruiting-resource": JSON.stringify({
-          id: "recruiting",
-          name: "Recruiting",
-          url: "https://recruiting.agent-native.com",
-        }),
-        "custom-resource": JSON.stringify({
-          id: "custom-qa",
-          name: "Custom QA",
-          url: "https://custom.example.com",
-        }),
-      };
-      return { id, content: contentById[id] ?? "{}" };
-    });
+    storeManifests(
+      [
+        ["dispatch", "Dispatch", "https://dispatch.agent-native.com"],
+        ["issues", "Issues", "https://issues.agent-native.com"],
+        ["recruiting", "Recruiting", "https://recruiting.agent-native.com"],
+        ["custom-qa", "Custom QA", "https://custom.example.com"],
+      ].map(([id, name, url]) => ({
+        path: `remote-agents/${id}.json`,
+        content: JSON.stringify({ id, name, url }),
+      })),
+    );
 
     const ids = (await discoverAgents("dispatch")).map((agent) => agent.id);
 
@@ -914,24 +867,15 @@ describe("agent discovery", () => {
 
   it("ignores stale loopback custom agents on public runtimes", async () => {
     process.env.APP_URL = "https://design.agent-native.com";
-    resourceListMock.mockResolvedValue([
-      { id: "codex-resource", path: "remote-agents/codex.json" },
-      {
-        id: "codex-mapped-resource",
-        path: "remote-agents/codex-mapped.json",
-      },
-    ]);
-    resourceGetMock.mockImplementation(async (id: string) => ({
-      id,
-      content: JSON.stringify({
-        id: "codex",
-        name: "Codex",
-        url:
-          id === "codex-mapped-resource"
-            ? "http://[::ffff:127.0.0.1]:8789"
-            : "http://127.0.0.1:8789",
-      }),
-    }));
+    storeManifests(
+      [
+        ["codex", "http://127.0.0.1:8789"],
+        ["codex-mapped", "http://[::ffff:127.0.0.1]:8789"],
+      ].map(([file, url]) => ({
+        path: `remote-agents/${file}.json`,
+        content: JSON.stringify({ id: "codex", name: "Codex", url }),
+      })),
+    );
 
     const agents = await discoverAgents("design");
 
@@ -939,29 +883,18 @@ describe("agent discovery", () => {
   });
 
   it("discovers legacy agents/*.json remote-agent resources", async () => {
-    resourceListMock.mockImplementation(
-      async (_owner: string, prefix: string) => {
-        if (prefix === "agents/") {
-          return [{ id: "legacy-resource", path: "agents/external-qa.json" }];
-        }
-        return [];
+    storeManifests([
+      {
+        path: "agents/external-qa.json",
+        content: JSON.stringify({
+          name: "External QA",
+          url: "https://qa.example.com",
+        }),
       },
-    );
-    resourceGetMock.mockResolvedValue({
-      id: "legacy-resource",
-      content: JSON.stringify({
-        name: "External QA",
-        url: "https://qa.example.com",
-      }),
-    });
+    ]);
 
     const agents = await discoverAgents("dispatch");
 
-    expect(resourceListMock).toHaveBeenCalledWith(
-      "__shared__",
-      "remote-agents/",
-    );
-    expect(resourceListMock).toHaveBeenCalledWith("__shared__", "agents/");
     expect(agents.find((agent) => agent.id === "external-qa")).toMatchObject({
       id: "external-qa",
       name: "External QA",
@@ -970,50 +903,41 @@ describe("agent discovery", () => {
   });
 
   it("discovers organization-owned agents with legacy shared fallback", async () => {
-    const manifests = new Map([
-      [
-        "legacy-resource",
-        JSON.stringify({
+    storeManifests([
+      {
+        path: "remote-agents/legacy.json",
+        content: JSON.stringify({
           id: "shared-qa",
           name: "Legacy QA",
           url: "https://legacy.example.com",
         }),
-      ],
-      [
-        "organization-resource",
-        JSON.stringify({
+      },
+      {
+        owner: "__organization__:org-123",
+        path: "remote-agents/organization.json",
+        content: JSON.stringify({
           id: "org-qa",
           name: "Organization QA",
           url: "https://org.example.com",
         }),
-      ],
-    ]);
-    resourceListMock.mockImplementation(
-      async (owner: string, prefix: string) => {
-        if (prefix !== "remote-agents/") return [];
-        if (owner === "__shared__") {
-          return [{ id: "legacy-resource", path: "remote-agents/legacy.json" }];
-        }
-        return [
-          {
-            id: "organization-resource",
-            path: "remote-agents/organization.json",
-          },
-        ];
       },
-    );
-    resourceGetMock.mockImplementation(async (id: string) => ({
-      id,
-      content: manifests.get(id) ?? "{}",
-    }));
+      {
+        owner: "__organization__:org-other",
+        path: "remote-agents/other.json",
+        content: JSON.stringify({
+          id: "other-org-qa",
+          name: "Other Organization QA",
+          url: "https://other-org.example.com",
+        }),
+      },
+    ]);
 
     const agents = await runWithRequestContext({ orgId: "org-123" }, () =>
       discoverAgents("dispatch"),
     );
 
-    expect(resourceListMock).toHaveBeenCalledWith(
-      "__organization__:org-123",
-      "remote-agents/",
+    expect(agents).not.toContainEqual(
+      expect.objectContaining({ id: "other-org-qa" }),
     );
     expect(agents).toEqual(
       expect.arrayContaining([
@@ -1030,19 +954,17 @@ describe("agent discovery", () => {
   });
 
   it("discovers personal agents only for the authenticated user", async () => {
-    resourceListMock.mockImplementation(async (owner: string, prefix: string) =>
-      prefix === "remote-agents/" && owner === "alice@example.test"
-        ? [{ id: "personal-resource", path: "remote-agents/personal.json" }]
-        : [],
-    );
-    resourceGetMock.mockResolvedValue({
-      id: "personal-resource",
-      content: JSON.stringify({
-        id: "personal-agent",
-        name: "Personal Agent",
-        url: "https://personal.example.com",
-      }),
-    });
+    storeManifests([
+      {
+        owner: "alice@example.test",
+        path: "remote-agents/personal.json",
+        content: JSON.stringify({
+          id: "personal-agent",
+          name: "Personal Agent",
+          url: "https://personal.example.com",
+        }),
+      },
+    ]);
 
     const aliceAgents = await runWithRequestContext(
       { userEmail: "alice@example.test", orgId: "org-123" },
@@ -1061,14 +983,6 @@ describe("agent discovery", () => {
       () => discoverAgents("dispatch"),
     );
 
-    expect(resourceListMock).toHaveBeenCalledWith(
-      "alice@example.test",
-      "remote-agents/",
-    );
-    expect(resourceListMock).toHaveBeenCalledWith(
-      "bob@example.test",
-      "remote-agents/",
-    );
     expect(aliceAgents).toContainEqual(
       expect.objectContaining({
         id: "personal-agent",
@@ -1098,34 +1012,27 @@ describe("agent discovery", () => {
   it("skips and reports malformed personal agents without making the directory unavailable", async () => {
     process.env.AGENT_NATIVE_ORG_DIRECTORY_URL =
       "https://dispatch.example.test/dispatch";
-    resourceListMock.mockImplementation(
-      async (owner: string, prefix: string) => {
-        if (owner !== "alice@example.test") return [];
-        if (prefix === "agents/") {
-          return [
-            { id: "personal-invalid-one", path: "agents/invalid-one.json" },
-            { id: "personal-invalid-two", path: "agents/invalid-two.json" },
-          ];
-        }
-        if (prefix === "remote-agents/") {
-          return [
-            { id: "personal-valid", path: "remote-agents/personal.json" },
-          ];
-        }
-        return [];
+    storeManifests([
+      {
+        owner: "alice@example.test",
+        path: "agents/invalid-one.json",
+        content: JSON.stringify({}),
       },
-    );
-    resourceGetMock.mockImplementation(async (id: string) => ({
-      id,
-      content:
-        id === "personal-valid"
-          ? JSON.stringify({
-              id: "personal-agent",
-              name: "Personal Agent",
-              url: "https://personal.example.test",
-            })
-          : JSON.stringify({}),
-    }));
+      {
+        owner: "alice@example.test",
+        path: "agents/invalid-two.json",
+        content: JSON.stringify({}),
+      },
+      {
+        owner: "alice@example.test",
+        path: "remote-agents/personal.json",
+        content: JSON.stringify({
+          id: "personal-agent",
+          name: "Personal Agent",
+          url: "https://personal.example.test",
+        }),
+      },
+    ]);
     const directory = await import("../mcp/org-directory.js");
     const fetchSpy = vi
       .spyOn(directory, "fetchOrgAppsResult")
@@ -1167,27 +1074,18 @@ describe("agent discovery", () => {
   });
 
   it("keeps shared and organization agents ahead of personal agents", async () => {
-    resourceListMock.mockImplementation(async (owner: string, prefix: string) =>
-      prefix === "remote-agents/"
-        ? [{ id: `${owner}-resource`, path: "remote-agents/same-agent.json" }]
-        : [],
+    // Listed in the reverse of precedence order, as a database may return them.
+    storeManifests(
+      [
+        ["__organization__:org-123", "https://org.example.com"],
+        ["__shared__", "https://shared.example.com"],
+        ["alice@example.test", "https://personal.example.com"],
+      ].map(([owner, url]) => ({
+        owner,
+        path: "remote-agents/same-agent.json",
+        content: JSON.stringify({ id: "same-agent", name: owner, url }),
+      })),
     );
-    resourceGetMock.mockImplementation(async (id: string) => {
-      const owner = id.slice(0, id.indexOf("-resource"));
-      return {
-        id,
-        content: JSON.stringify({
-          id: "same-agent",
-          name: owner,
-          url:
-            owner === "__organization__:org-123"
-              ? "https://org.example.com"
-              : owner === "__shared__"
-                ? "https://shared.example.com"
-                : "https://personal.example.com",
-        }),
-      };
-    });
 
     const agents = await runWithRequestContext(
       { userEmail: "alice@example.test", orgId: "org-123" },
@@ -1200,29 +1098,35 @@ describe("agent discovery", () => {
     });
   });
 
-  it("prefers the organization manifest and reads each scoped resource once", async () => {
-    resourceListMock.mockImplementation(
-      async (owner: string, prefix: string) => {
-        if (prefix !== "remote-agents/") return [];
-        return [
-          {
-            id: owner === "__shared__" ? "shared-resource" : "org-resource",
-            path: "remote-agents/same-agent.json",
-          },
-        ];
+  it("prefers the organization manifest and reads every manifest in one query", async () => {
+    storeManifests([
+      {
+        owner: "__organization__:org-123",
+        path: "agents/same-agent.json",
+        content: JSON.stringify({
+          id: "same-agent",
+          name: "Organization Legacy Agent",
+          url: "https://org-legacy.example.com",
+        }),
       },
-    );
-    resourceGetMock.mockImplementation(async (id: string) => ({
-      id,
-      content: JSON.stringify({
-        id: "same-agent",
-        name: id === "org-resource" ? "Organization Agent" : "Legacy Agent",
-        url:
-          id === "org-resource"
-            ? "https://org.example.com"
-            : "https://legacy.example.com",
-      }),
-    }));
+      {
+        owner: "__organization__:org-123",
+        path: "remote-agents/same-agent.json",
+        content: JSON.stringify({
+          id: "same-agent",
+          name: "Organization Agent",
+          url: "https://org.example.com",
+        }),
+      },
+      {
+        path: "remote-agents/same-agent.json",
+        content: JSON.stringify({
+          id: "same-agent",
+          name: "Legacy Agent",
+          url: "https://legacy.example.com",
+        }),
+      },
+    ]);
 
     const agents = await runWithRequestContext({ orgId: "org-123" }, () =>
       discoverAgents("dispatch"),
@@ -1233,22 +1137,21 @@ describe("agent discovery", () => {
       name: "Organization Agent",
       url: "https://org.example.com",
     });
-    expect(resourceGetMock).toHaveBeenCalledTimes(2);
+    expect(resourceListContentByOwnersAndPrefixesMock).toHaveBeenCalledTimes(1);
   });
 
   it("keeps local built-in URLs ahead of seeded production resources", async () => {
     process.env.NODE_ENV = "production";
-    resourceListMock.mockResolvedValue([
-      { id: "clips-resource", path: "remote-agents/clips.json" },
+    storeManifests([
+      {
+        path: "remote-agents/clips.json",
+        content: JSON.stringify({
+          id: "clips",
+          name: "Clips",
+          url: "https://clips.agent-native.com",
+        }),
+      },
     ]);
-    resourceGetMock.mockResolvedValue({
-      id: "clips-resource",
-      content: JSON.stringify({
-        id: "clips",
-        name: "Clips",
-        url: "https://clips.agent-native.com",
-      }),
-    });
 
     const clips = (
       await discoverAgents("dispatch", { preferLocalUrls: true })
@@ -1922,7 +1825,6 @@ describe("agent discovery", () => {
       expect.any(Array),
       { orgId: "org-123" },
     );
-    expect(resourceGetMock).not.toHaveBeenCalled();
   });
 
   it("preserves shared, organization, and workspace precedence in strict discovery", async () => {
@@ -2265,26 +2167,18 @@ describe("agent discovery", () => {
     });
 
     it("refuses to guess when two agents differ only by a trailing s", async () => {
-      resourceListMock.mockResolvedValue([
-        { id: "r-report", path: "remote-agents/report.json" },
-        { id: "r-reports", path: "remote-agents/reports.json" },
-      ]);
-      resourceGetMock.mockImplementation(async (id: string) =>
-        id === "r-report"
-          ? {
-              content: JSON.stringify({
-                id: "report",
-                name: "Report",
-                url: "https://report.example.com",
-              }),
-            }
-          : {
-              content: JSON.stringify({
-                id: "reports",
-                name: "Reports",
-                url: "https://reports.example.com",
-              }),
-            },
+      storeManifests(
+        [
+          ["report", "Report"],
+          ["reports", "Reports"],
+        ].map(([id, name]) => ({
+          path: `remote-agents/${id}.json`,
+          content: JSON.stringify({
+            id,
+            name,
+            url: `https://${id}.example.com`,
+          }),
+        })),
       );
 
       await expect(findAgent("report")).resolves.toMatchObject({
