@@ -251,6 +251,7 @@ export default function Index() {
   const composerRef = useRef<TiptapComposerHandle>(null);
   const focusComposer = useCallback(() => composerRef.current?.focus(), []);
   const submissionErrorRef = useRef(false);
+  const unsavedDesignIdsRef = useRef(new Set<string>());
   const anStudioFlag = useAnStudioFlag();
   const anStudioEnabled = anStudioFlag.value;
   const fullAppBuildingEnabled =
@@ -642,7 +643,11 @@ export default function Index() {
   }, [deletingDesignIds, designsData?.designs]);
   const mostRecentDesignId = designs[0]?.id;
   useEffect(() => {
-    if (!mostRecentDesignId) return;
+    if (
+      !mostRecentDesignId ||
+      unsavedDesignIdsRef.current.has(mostRecentDesignId)
+    )
+      return;
     const connection = (
       navigator as Navigator & { connection?: { saveData?: boolean } }
     ).connection;
@@ -907,6 +912,7 @@ export default function Index() {
         },
       );
 
+      unsavedDesignIdsRef.current.add(id);
       const ready = createMutation
         .mutateAsync({
           id,
@@ -927,6 +933,8 @@ export default function Index() {
           });
           throw error;
         });
+      const settled = () => void unsavedDesignIdsRef.current.delete(id);
+      void ready.then(settled, settled);
       void ready.catch(() => {});
       return { id, title: finalTitle, ready };
     },
