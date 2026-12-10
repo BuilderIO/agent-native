@@ -12,13 +12,14 @@ import {
   type SegmentedControlProps,
 } from "../../../src/ui/base-ui/segmented-control.js";
 import { propControls } from "../prop-controls.js";
+import guide from "./segmented-control.docs.md?raw";
 
 const controls = propControls(segmentedControlProps);
 
 const meta = {
   title: "Components/Segmented Control",
   component: SegmentedControl,
-  parameters: { layout: "padded" },
+  parameters: { layout: "padded", docs: { description: { component: guide } } },
   args: { ...controls.args, disabled: false },
   argTypes: controls.argTypes,
 } satisfies Meta<typeof SegmentedControl>;
@@ -47,7 +48,10 @@ export const Sizes: Story = {
   render: (args) => (
     <div className="flex flex-col items-start gap-4">
       {segmentedControlProps.size.values.map((size) => (
-        <Example key={size} {...args} size={size} />
+        <div key={size} className="flex items-center gap-3">
+          <Example {...args} size={size} />
+          <span className="text-xs text-fg-muted">{size}</span>
+        </div>
       ))}
     </div>
   ),
@@ -92,6 +96,39 @@ export const States: Story = {
         <SegmentedControlItem value="spring">Spring</SegmentedControlItem>
       </SegmentedControl>
       <Example {...args} disabled />
+    </div>
+  ),
+};
+
+/** `allowReselect` reports a press on the active item; `clearable` clears the selection on one; a `null` value selects none. */
+export const ReselectAndClear: Story = {
+  render: (args) => (
+    <div className="grid max-w-80 grid-cols-[auto_1fr] items-center gap-3 text-xs">
+      <SegmentedControl
+        {...args}
+        aria-label="Reselect"
+        defaultValue="curve"
+        allowReselect
+      >
+        <SegmentedControlItem value="curve">Curve</SegmentedControlItem>
+        <SegmentedControlItem value="spring">Spring</SegmentedControlItem>
+      </SegmentedControl>
+      <span className="text-fg-muted">Reselect</span>
+      <SegmentedControl
+        {...args}
+        aria-label="Clearable"
+        defaultValue="curve"
+        clearable
+      >
+        <SegmentedControlItem value="curve">Curve</SegmentedControlItem>
+        <SegmentedControlItem value="spring">Spring</SegmentedControlItem>
+      </SegmentedControl>
+      <span className="text-fg-muted">Clear on second press</span>
+      <SegmentedControl {...args} aria-label="None selected" value={null}>
+        <SegmentedControlItem value="curve">Curve</SegmentedControlItem>
+        <SegmentedControlItem value="spring">Spring</SegmentedControlItem>
+      </SegmentedControl>
+      <span className="text-fg-muted">No selection</span>
     </div>
   ),
 };

@@ -32,12 +32,14 @@ import {
   installHttpResponseTelemetryHooks,
   recordFrameworkReadyWait,
 } from "./http-response-telemetry.js";
+import { installNetlifyActivityMarkHook } from "./netlify-activity-mark.js";
 import { PublicServerError } from "./public-server-error.js";
 import {
   getRequestContext,
   markRequestBoundaryInstalled,
   runWithRequestContext,
 } from "./request-context.js";
+import { createRequestMemo } from "./request-memo.js";
 
 const BOOTSTRAPPED = new WeakSet<object>();
 const IN_BOOTSTRAP = new WeakSet<object>();
@@ -203,6 +205,7 @@ export function getH3App(nitroApp: any): H3AppShim {
   installHttpResponseTelemetryHooks(nitroApp);
   installDevConnectionCloseHook(nitroApp);
   installDevDatabaseCloseHook(nitroApp);
+  installNetlifyActivityMarkHook(nitroApp);
 
   const cached = nitroApp[APP_SHIM_KEY] as H3AppShim | undefined;
   if (cached) return cached;
@@ -337,10 +340,12 @@ function registerRequestContextBoundary(nitroApp: any): void {
             ? {}
             : { isSyntheticTraffic: syntheticTraffic }),
           trackingScope,
+          requestMemo: createRequestMemo(),
         }
       : {
           isSyntheticTraffic: syntheticTraffic,
           trackingScope,
+          requestMemo: createRequestMemo(),
         };
     return runWithRequestDbPoolScope(hasCloudflareRuntime(), event.req, () =>
       runWithRequestContext(requestContext, () => next()),

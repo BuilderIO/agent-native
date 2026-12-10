@@ -91,6 +91,12 @@ vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestUserEmail: () => undefined,
 }));
 
+// oracle-change: the page list is read through its own helper, which these schema-mocked specs do not model
+vi.mock("../server/lib/design-pages.js", () => ({
+  ensureDesignPages: async () => [],
+  readDesignPages: async () => [],
+}));
+
 vi.mock("drizzle-orm", () => ({
   and: mocks.and,
   asc: mocks.asc,

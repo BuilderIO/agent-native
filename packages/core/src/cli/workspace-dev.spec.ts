@@ -19,6 +19,7 @@ vi.mock("node:child_process", async (importOriginal) => ({
   spawnSync: spawnSyncMock,
 }));
 
+import { workspaceAppAddressProblem } from "../shared/workspace-links.js";
 import {
   DEFAULT_PROXY_READY_TIMEOUT_MS,
   initialWorkspaceAppIds,
@@ -200,6 +201,26 @@ describe("workspace dev startup", () => {
         openBrowser: false,
       }),
     ).rejects.toThrow(/loopback/i);
+  });
+
+  it("sends each app's own address in the workspace app list", async () => {
+    tmpDir = makeWorkspace(["dispatch", "notes-app"]);
+    handle = await runWorkspaceDev({
+      root: tmpDir,
+      env: testEnv(),
+      spawnProcess: fakeSpawn().spawnProcess,
+      openBrowser: false,
+    });
+    const { url } = await handle.ready;
+    const apps = (await (
+      await fetch(`${url}/_workspace/apps`)
+    ).json()) as Array<{ id: string; path: string; url: string }>;
+    expect(apps.map((app) => app.url)).toEqual(
+      apps.map((app) => `${url}${app.path}`),
+    );
+    for (const app of apps) {
+      expect(workspaceAppAddressProblem(app)).toBeNull();
+    }
   });
 
   it("uses manifest display names in workspace app responses", async () => {
@@ -1003,6 +1024,166 @@ describe("workspace dev startup", () => {
     }
   });
 
+  it("shares one readiness probe among concurrent non-HTML requests to a cold app", async () => {
+    tmpDir = makeWorkspace(["dispatch"]);
+    const fake = fakeSpawn();
+    handle = await runWorkspaceDev({
+      root: tmpDir,
+      env: { ...testEnv(), WORKSPACE_PROXY_READY_TIMEOUT_MS: "5000" },
+      spawnProcess: fake.spawnProcess,
+      openBrowser: false,
+    });
+    const { url } = await handle.ready;
+    const app = handle.apps.find((candidate) => candidate.id === "dispatch");
+    if (!app) throw new Error("dispatch app missing");
+
+    const requests = Array.from({ length: 10 }, () =>
+      fetch(`${url}/dispatch/api/ping`),
+    );
+    await until(() => app.readinessProbe !== undefined);
+
+    let probes = 0;
+    const upstream = http.createServer((req, res) => {
+      if (req.url === "/dispatch") probes += 1;
+      res.writeHead(200, { "content-type": "text/plain" });
+      res.end("pong");
+    });
+    await new Promise<void>((resolve) => {
+      upstream.listen(app.port, "127.0.0.1", resolve);
+    });
+    try {
+      const answers = await Promise.all(requests);
+      expect(answers.map((r) => r.status)).toEqual(Array(10).fill(200));
+      expect(probes).toBe(1);
+    } finally {
+      await new Promise<void>((resolve) => upstream.close(() => resolve()));
+    }
+  });
+
+  it("stops waiting for a cold app when its client disconnects", async () => {
+    tmpDir = makeWorkspace(["dispatch"]);
+    const fake = fakeSpawn();
+    handle = await runWorkspaceDev({
+      root: tmpDir,
+      env: { ...testEnv(), WORKSPACE_PROXY_READY_TIMEOUT_MS: "5000" },
+      spawnProcess: fake.spawnProcess,
+      openBrowser: false,
+    });
+    const { url } = await handle.ready;
+    const app = handle.apps.find((candidate) => candidate.id === "dispatch");
+    if (!app) throw new Error("dispatch app missing");
+
+    const abandoned = new AbortController();
+    const gone = fetch(`${url}/dispatch/api/abandoned`, {
+      signal: abandoned.signal,
+    }).catch(() => undefined);
+    await until(() => app.readinessProbe !== undefined);
+    abandoned.abort();
+    await gone;
+    // fixed-sleep-ok: the gateway sees the disconnect only after the socket closes, with no event to await
+    await new Promise((resolve) => setTimeout(resolve, 100));
+
+    const paths: string[] = [];
+    const upstream = http.createServer((req, res) => {
+      paths.push(req.url ?? "");
+      res.writeHead(200, { "content-type": "text/plain" });
+      res.end("ok");
+    });
+    await new Promise<void>((resolve) => {
+      upstream.listen(app.port, "127.0.0.1", resolve);
+    });
+    try {
+      await until(() => app.ready === true);
+      const kept = await fetch(`${url}/dispatch/api/kept`);
+      expect(kept.status).toBe(200);
+      expect(paths).toContain("/dispatch/api/kept");
+      expect(paths).not.toContain("/dispatch/api/abandoned");
+    } finally {
+      await new Promise<void>((resolve) => upstream.close(() => resolve()));
+    }
+  });
+
+  it("never lets a probe armed during a restart kill the restarted app early", async () => {
+    tmpDir = makeWorkspace(["dispatch"]);
+    const fake = fakeSpawn();
+    handle = await runWorkspaceDev({
+      root: tmpDir,
+      env: { ...testEnv(), WORKSPACE_PROXY_READY_TIMEOUT_MS: "1500" },
+      spawnProcess: fake.spawnProcess,
+      openBrowser: false,
+    });
+    const { url } = await handle.ready;
+    const app = handle.apps.find((candidate) => candidate.id === "dispatch");
+    if (!app) throw new Error("dispatch app missing");
+    const hanging = http.createServer(() => {});
+    await new Promise<void>((resolve) => {
+      hanging.listen(app.port, "127.0.0.1", resolve);
+    });
+    try {
+      await fetch(`${url}/dispatch`, { headers: { accept: "text/html" } });
+      await until(() => fake.calls()[0]?.child.killed === true);
+
+      const waiter = fetch(`${url}/dispatch/api/ping`).catch(() => undefined);
+      await until(() => fake.calls().length === 2);
+      const restarted = fake.calls()[1].child;
+      // fixed-sleep-ok: the restarted app must survive past the earlier probe's deadline
+      await new Promise((resolve) => setTimeout(resolve, 1_100));
+      expect(restarted.killed).toBe(false);
+      await waiter;
+    } finally {
+      hanging.closeAllConnections();
+      await new Promise<void>((resolve) => hanging.close(() => resolve()));
+    }
+  });
+
+  it("gives each readiness probe attempt WORKSPACE_PROXY_PROBE_TIMEOUT_MS, not one second", async () => {
+    for (const [probeTimeout, status] of [
+      [undefined, 200],
+      ["300", 502],
+    ] as const) {
+      tmpDir = makeWorkspace(["dispatch"]);
+      const fake = fakeSpawn();
+      handle = await runWorkspaceDev({
+        root: tmpDir,
+        env: {
+          ...testEnv(),
+          WORKSPACE_PROXY_READY_TIMEOUT_MS: "2500",
+          ...(probeTimeout
+            ? { WORKSPACE_PROXY_PROBE_TIMEOUT_MS: probeTimeout }
+            : {}),
+        },
+        spawnProcess: fake.spawnProcess,
+        openBrowser: false,
+      });
+      const { url } = await handle.ready;
+      const app = handle.apps.find((candidate) => candidate.id === "dispatch");
+      if (!app) throw new Error("dispatch app missing");
+      const upstream = http.createServer((req, res) => {
+        setTimeout(
+          () => {
+            res.writeHead(200, { "content-type": "text/plain" });
+            res.end("ok");
+          },
+          req.url === "/dispatch" ? 1_200 : 0,
+        );
+      });
+      await new Promise<void>((resolve) => {
+        upstream.listen(app.port, "127.0.0.1", resolve);
+      });
+      try {
+        const answer = await fetch(`${url}/dispatch/api/ping`);
+        expect(answer.status).toBe(status);
+      } finally {
+        upstream.closeAllConnections();
+        await new Promise<void>((resolve) => upstream.close(() => resolve()));
+        handle.shutdown();
+        handle = undefined;
+        fs.rmSync(tmpDir, { recursive: true, force: true });
+        tmpDir = undefined;
+      }
+    }
+  });
+
   it("runs a workspace install before starting a newly generated app without installed bins", async () => {
     tmpDir = makeWorkspace(["dispatch"]);
     const fake = fakeSpawn();
@@ -1579,6 +1760,10 @@ function createViteBin(appDir: string): void {
   fs.writeFileSync(path.join(binDir, "vite"), "");
 }
 
+async function until(predicate: () => boolean): Promise<void> {
+  while (!predicate()) await new Promise((resolve) => setImmediate(resolve));
+}
+
 async function waitUntil(
   predicate: () => boolean,
   timeoutMs = 1_000,
@@ -1705,11 +1890,23 @@ describe("pnpmSpawnTarget", () => {
     expect(shell).toBe(true);
   });
 
-  it("refuses Windows args containing percent signs or quotes", () => {
-    expect(() => pnpmSpawnTarget(["C:\\%TEMP%\\x"], "win32")).toThrow(
+  it("refuses Windows args containing quotes", () => {
+    expect(() => pnpmSpawnTarget(['C:\\x"y'], "win32")).toThrow(
       /path contains/,
     );
     expect(() => pnpmSpawnTarget(['a"b'], "win32")).toThrow(/path contains/);
+  });
+
+  it("passes a Windows arg with percent signs through an environment variable", () => {
+    const dir = "C:\\Users\\%USERNAME%\\x";
+    const [command, args, shell, shimEnv] = pnpmSpawnTarget(
+      ["--dir", dir],
+      "win32",
+    );
+    expect(command).toBe('pnpm --dir "%AGENT_NATIVE_SHIM_ARG_1%"');
+    expect(args).toEqual([]);
+    expect(shell).toBe(true);
+    expect(shimEnv).toEqual({ AGENT_NATIVE_SHIM_ARG_1: dir });
   });
 
   it("doubles trailing backslashes so they cannot escape the closing quote", () => {

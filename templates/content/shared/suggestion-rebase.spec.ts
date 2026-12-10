@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { canonicalizeNfm } from "./nfm";
 import {
+  placeInCanonicalForm,
   resolveMarkdownSuggestionRange,
   resolveOutsideChange,
 } from "./suggestion-rebase";
@@ -381,6 +382,110 @@ describe("resolveMarkdownSuggestionRange", () => {
         change(saved, from, from, "Inserted text."),
       ),
     ).toBeNull();
+  });
+
+  describe("a removed line break inside a code block", () => {
+    const saved =
+      'Intro.\n\n```js\nconst name = "team";\nconst greeting = "hi";\n```\n\nOutro.';
+    const canonical = canonicalizeNfm(saved);
+    const lineBreak = (text: string) => text.indexOf('"team";\n') + 7;
+
+    it("maps through paragraph canonicalization on both sides of the block", () => {
+      const from = lineBreak(saved);
+      expect(
+        resolveMarkdownSuggestionRange(
+          canonical,
+          change(saved, from, from + 1, ""),
+        ),
+      ).toEqual({ from: lineBreak(canonical), to: lineBreak(canonical) + 1 });
+    });
+
+    it.each([
+      ["before", saved.indexOf("\n\n```") + 1],
+      ["after", saved.indexOf("```\n\n") + 3],
+    ])(
+      "does not guess a line break in the collapsed blank line %s it",
+      (_label, from) => {
+        expect(
+          resolveMarkdownSuggestionRange(
+            canonical,
+            change(saved, from, from + 1, ""),
+          ),
+        ).toBeNull();
+      },
+    );
+  });
+
+  describe("placing a whitespace-only target in the canonical form", () => {
+    it("places a line break inside a code block's text", () => {
+      const saved = "Intro.\n\n```js\nx;\ny;\n```\n\nOutro.";
+      const canonical = canonicalizeNfm(saved);
+      const from = saved.indexOf(";\ny") + 1;
+      const expected = canonical.indexOf(";\ny") + 1;
+      expect(
+        placeInCanonicalForm(saved, canonical, { from, to: from + 1 }, ""),
+      ).toEqual({ from: expected, to: expected + 1 });
+      expect(
+        placeInCanonicalForm(saved, canonical, { from, to: from + 1 }),
+      ).toBeNull();
+    });
+
+    it.each([
+      [
+        "after a callout's opening tag, before a blank line",
+        'Intro.\n<callout icon="i">\n\t\n\tBody text\n\t- Child\n</callout>\nOutro.',
+        ">\n",
+      ],
+      [
+        "after a callout's opening tag",
+        'Intro.\n\n<callout icon="i">\n\tLine in callout\n\t- A list item\n</callout>\n\nOutro.',
+        ">\n",
+      ],
+      [
+        "before a closing code fence",
+        "Intro.\n\n```js\nx\n```\n\nOutro.",
+        "x\n",
+      ],
+    ])("does not place a line break in markup %s", (_label, saved, before) => {
+      const from = saved.indexOf(before) + 1;
+      expect(
+        placeInCanonicalForm(
+          saved,
+          canonicalizeNfm(saved),
+          { from, to: from + 1 },
+          "",
+        ),
+      ).toBeNull();
+    });
+
+    it.each([
+      [
+        "joins code lines into a closing fence",
+        "Intro.\n\n```js\n`\n``\nkeep me\n```\n\nOutro.",
+        "`\n``",
+      ],
+      [
+        "turns a paragraph's text into a line break",
+        "abc < br> def\n\nTail.",
+        "< br",
+      ],
+      [
+        "turns a table cell's text into a line break",
+        "Intro.\n\n|a|b|\n|---|---|\n|< br>|y|\n\nOutro.",
+        "< br",
+      ],
+    ])(
+      "does not place a removal that reads differently once canonical: it %s",
+      (_label, saved, before) => {
+        const from = saved.indexOf(before) + 1;
+        expect(
+          resolveMarkdownSuggestionRange(
+            canonicalizeNfm(saved),
+            change(saved, from, from + 1, ""),
+          ),
+        ).toBeNull();
+      },
+    );
   });
 
   it.each([

@@ -35,11 +35,13 @@ import { and, eq, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { markdownWithWikiLinks } from "../server/lib/agent-wiki-links.js";
 import {
   assertAnalyticsTablesFitAudience,
   sharesAudience,
   widerAudience,
 } from "../server/lib/analytics-chart-sharing.js";
+import { connectWikiLinksTo } from "../server/lib/connect-wiki-links.js";
 import {
   documentCreationAttribution,
   requireDocumentRequestActor,
@@ -48,11 +50,14 @@ import {
   parseDocumentFavorite,
   parseDocumentHideFromSearch,
 } from "../server/lib/documents.js";
+import { assertInteractiveHtmlBlocks } from "../server/lib/interactive-html-blocks.js";
 import {
   syncPrivateBodyReferences,
   syncPrivateIconReference,
   verifyPrivateIconAssignment,
 } from "../server/lib/private-icon-references.js";
+import { givenPageNames } from "../server/lib/wiki-link-targets.js";
+import { isLocalSourceDirectoryId } from "../shared/local-source-directory.js";
 import { ensureDocumentFilesMembership } from "./_content-files.js";
 import { observeRecoveryDocumentCreate } from "./_content-save-outcomes.js";
 import { resolveContentSpaceAccess } from "./_content-space-access.js";
@@ -61,7 +66,10 @@ import {
   documentContentHash,
   documentRevisionToken,
 } from "./_document-edit-mutation.js";
-import { NFM_CONTAINER_SYNTAX } from "./_nfm-syntax.js";
+import {
+  NFM_CONTAINER_SYNTAX,
+  NFM_INTERACTIVE_HTML_SYNTAX,
+} from "./_nfm-syntax.js";
 import {
   documentsPositionScope,
   nextAppendPosition,
@@ -421,6 +429,9 @@ export default defineAction({
   schema: z.object({
     id: z
       .string()
+      .refine((id) => !isLocalSourceDirectoryId(id), {
+        message: "That ID is reserved for linked folder rows.",
+      })
       .optional()
       .describe(
         "Optional pre-generated document ID for optimistic UI. When replaying a create result with creativeContextProjectionStatus pending, use its returned id and the same arguments.",
@@ -442,7 +453,21 @@ export default defineAction({
       .describe(
         "Initial Markdown body; omit to create an empty document. Plain Markdown, no admonition/callout " +
           'shorthand like "> [!TIP]" — use a <callout icon="💡"> block. ' +
-          NFM_CONTAINER_SYNTAX,
+          `${NFM_CONTAINER_SYNTAX} ${NFM_INTERACTIVE_HTML_SYNTAX}`,
+      ),
+    wikiLinks: z
+      .boolean()
+      .optional()
+      .default(false)
+      .describe(
+        "Write [[Page name]], [[Page name|label]] and [[Page name#Heading]] in content as links, the way Markdown import does: to the page in the same workspace whose title, imported file name or alias is that name, or else as a greyed link that connects by itself once a page with that name arrives. Links in code stay as written. Use it for Markdown from a wiki-linked notes app such as Obsidian; leave it off otherwise.",
+      ),
+    names: z
+      .array(z.string().trim().min(1).max(500))
+      .max(50)
+      .optional()
+      .describe(
+        "Other names this page answers to in [[wiki links]], such as the file name it came from (without .md) or its aliases. Its title counts too. Greyed links to these names elsewhere in the workspace connect to it.",
       ),
     preserveLeadingTitleHeading: z
       .boolean()
@@ -512,6 +537,7 @@ export default defineAction({
         content = content.slice(h1Match[0].length).trimStart();
       }
     }
+    assertInteractiveHtmlBlocks(ctx, null, content);
 
     let parentId = args.parentId || null;
     const icon = args.icon
@@ -541,6 +567,8 @@ export default defineAction({
       contextPackId: args.contextPackId ?? null,
       contextModeOverride: args.contextModeOverride ?? null,
       reuseLabels: args.reuseLabels ?? [],
+      ...(args.wikiLinks ? { wikiLinks: true } : {}),
+      ...(args.names?.length ? { names: args.names } : {}),
     });
     const hasCreativeContextInput = Boolean(
       args.contextPackId ||
@@ -752,6 +780,11 @@ export default defineAction({
       visibility = orgId ? "org" : "private";
     }
 
+    if (args.wikiLinks && content) {
+      content =
+        (await markdownWithWikiLinks(db, spaceId, [content]))[0] ?? content;
+    }
+
     // A new page takes its place's sharing, so a table copied from an
     // Analytics dashboard (in a duplicate, say) can't reach more people than
     // the dashboard, nor than the parent's shares reach.
@@ -858,6 +891,13 @@ export default defineAction({
               orgId,
             },
           );
+          const names = givenPageNames(id, args.names ?? []);
+          if (names.length) {
+            await tx
+              .insert(schema.pageNames)
+              .values(names)
+              .onConflictDoNothing();
+          }
 
           if (inheritedShares.length > 0) {
             await tx.insert(schema.documentShares).values(
@@ -918,6 +958,11 @@ export default defineAction({
         },
         ctx,
       );
+      await connectWikiLinksTo({
+        ctx,
+        spaceId: doc.spaceId,
+        documentIds: [doc.id],
+      });
     }
 
     let creativeContextProjectionStatus: "pending" | undefined;

@@ -51,6 +51,7 @@ const execute = vi.fn(async ({ sql }: { sql: string; args?: unknown[] }) => {
 });
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => ({ execute }),
 }));
 
@@ -164,7 +165,7 @@ describe("checkChatHealthAndAlert", () => {
       expect(out.status).toBe("alerted");
       const { body } = notifyWithDelivery.mock.calls[0][0] as { body: string };
       expect(body).toContain(
-        "- https://mail.agent-native.com/?thread=thr_9 (run run-9, credential_rejected / errored)",
+        "- https://mail.agent-native.com/?agentThread=thr_9 (run run-9, credential_rejected / errored)",
       );
       expect(body).toContain("- thread unknown (run run-8)");
       expect(body).not.toContain("thr_x");

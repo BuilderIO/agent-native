@@ -1,19 +1,18 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconChevronDown } from "@tabler/icons-react";
-import { Fragment, useCallback, useRef } from "react";
-
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { InspectorSelectPopup } from "@agent-native/toolkit/ui/base-ui/inspector";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Select,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@agent-native/toolkit/ui/base-ui/select";
 import {
   Tooltip,
-  TooltipContent,
+  TooltipPopup,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import { Fragment, useCallback, useRef } from "react";
 
 import type { InteractionState } from "../../../../shared/interaction-states";
 
@@ -80,7 +79,10 @@ export function InteractionStatePanel({
   const openedAtRef = useRef(0);
   const ignoreNextImplicitCloseRef = useRef(false);
   const handleOpenChange = useCallback(
-    (nextOpen: boolean) => {
+    (nextOpen: boolean, details?: { reason?: string }) => {
+      if (details?.reason === "escape-key") {
+        ignoreNextImplicitCloseRef.current = false;
+      }
       if (nextOpen) {
         openedAtRef.current = performance.now();
         ignoreNextImplicitCloseRef.current = true;
@@ -96,99 +98,68 @@ export function InteractionStatePanel({
     },
     [onOpenChange],
   );
-  const closeMenu = useCallback(() => {
-    ignoreNextImplicitCloseRef.current = false;
-    onOpenChange?.(false);
-  }, [onOpenChange]);
   const orderedAvailableStates = DEFAULT_AVAILABLE_STATES.filter((state) =>
     availableStates.includes(state),
   );
+  const options: ActiveInteractionState[] = [null, ...orderedAvailableStates];
 
-  const selectionDot = (selected: boolean, hasOverride = false) => {
-    if (!selected && !hasOverride) return null;
-    return (
+  const overrideDot = (hasOverride: boolean) =>
+    hasOverride ? (
       <span
-        className={cn(
-          "size-1.5 shrink-0 rounded-full",
-          selected
-            ? "bg-muted-foreground"
-            : "bg-[var(--design-editor-accent-color)]",
-        )}
-        aria-label={
-          hasOverride
-            ? t("editPanel.interactionStates.hasOverrideIndicator")
-            : undefined
-        }
-        aria-hidden={hasOverride ? undefined : "true"}
+        className="size-1.5 shrink-0 rounded-full bg-fill-brand"
+        aria-label={t("editPanel.interactionStates.hasOverrideIndicator")}
       />
-    );
-  };
+    ) : null;
 
   return (
-    <div className="px-2 py-1.5">
-      <DropdownMenu open={open} onOpenChange={handleOpenChange}>
-        <DropdownMenuTrigger asChild>
-          <button
-            type="button"
-            className="design-sidebar-section-title flex h-7 w-full cursor-pointer items-center gap-1.5 rounded-md bg-[var(--design-editor-control-bg)] px-2 text-left text-foreground outline-none transition-colors hover:bg-[var(--design-editor-panel-raised-bg)] focus-visible:ring-1 focus-visible:ring-ring"
-            aria-label={t("editPanel.interactionStates.selectorLabel")}
-            aria-description={
-              isNonDefault
-                ? t("editPanel.interactionStates.editingStateTooltip", {
-                    state: stateLabel(t, activeState),
-                  })
-                : t("editPanel.interactionStates.selectorTooltip")
-            }
-            data-interaction-state={activeState ?? "default"}
-          >
-            <span className="min-w-0 flex-1 truncate">
-              {stateLabel(t, activeState)}
-            </span>
-            <IconChevronDown className="size-3.5 shrink-0 opacity-70" />
-          </button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent
-          align="start"
-          className="w-48"
-          aria-label={t("editPanel.interactionStates.selectorLabel")}
-          onEscapeKeyDown={closeMenu}
+    <div className="ps-4 pe-2 py-2">
+      <Select
+        open={open}
+        onOpenChange={handleOpenChange}
+        value={activeState ?? "default"}
+        items={options.map((state) => ({
+          value: state ?? "default",
+          label: stateLabel(t, state),
+        }))}
+        aria-label={t("editPanel.interactionStates.selectorLabel")}
+        onValueChange={(next) => {
+          if (next === null) return;
+          onActiveStateChange(
+            next === "default" ? null : (next as InteractionState),
+          );
+          onOpenChange?.(false);
+        }}
+      >
+        <SelectTrigger
+          aria-description={
+            isNonDefault
+              ? t("editPanel.interactionStates.editingStateTooltip", {
+                  state: stateLabel(t, activeState),
+                })
+              : t("editPanel.interactionStates.selectorTooltip")
+          }
+          data-interaction-state={activeState ?? "default"}
         >
-          <DropdownMenuItem
-            onSelect={() => {
-              onActiveStateChange(null);
-              closeMenu();
-            }}
-            className={cn("px-3", activeState === null && "font-semibold")}
-            role="menuitemradio"
-            aria-checked={activeState === null}
-            data-interaction-state-option="default"
-          >
-            <span className="flex-1">{stateLabel(t, null)}</span>
-            {selectionDot(activeState === null)}
-          </DropdownMenuItem>
-          {orderedAvailableStates.map((state) => {
-            const hasOverride = statesWithOverrides?.has(state) ?? false;
-            const selected = activeState === state;
+          <SelectValue />
+        </SelectTrigger>
+        <InspectorSelectPopup>
+          {options.map((state) => {
+            const hasOverride =
+              state !== null && (statesWithOverrides?.has(state) ?? false);
             return (
-              <DropdownMenuItem
-                key={state}
-                onSelect={() => {
-                  onActiveStateChange(state);
-                  closeMenu();
-                }}
-                className={cn("px-3", selected && "font-semibold")}
-                role="menuitemradio"
-                aria-checked={selected}
-                data-interaction-state-option={state}
+              <SelectItem
+                key={state ?? "default"}
+                value={state ?? "default"}
+                data-interaction-state-option={state ?? "default"}
                 data-has-override={hasOverride || undefined}
               >
-                <span className="flex-1">{stateLabel(t, state)}</span>
-                {selectionDot(selected, hasOverride)}
-              </DropdownMenuItem>
+                {stateLabel(t, state)}
+                {overrideDot(hasOverride)}
+              </SelectItem>
             );
           })}
-        </DropdownMenuContent>
-      </DropdownMenu>
+        </InspectorSelectPopup>
+      </Select>
     </div>
   );
 }
@@ -205,31 +176,38 @@ export function InteractionStateOverrideIndicator({
   return (
     <Fragment>
       <Tooltip>
-        <TooltipTrigger asChild>
-          <span
-            className="ml-1 inline-block size-1.5 shrink-0 rounded-full bg-[var(--design-editor-accent-color)]"
-            aria-hidden="true"
-          />
-        </TooltipTrigger>
-        <TooltipContent>
+        <TooltipTrigger
+          render={
+            <span
+              className="ml-1 inline-block size-1.5 shrink-0 rounded-full bg-fill-brand"
+              aria-hidden="true"
+            />
+          }
+        />
+        <TooltipPopup>
           {t("editPanel.interactionStates.hasOverrideIndicator")}
-        </TooltipContent>
+        </TooltipPopup>
       </Tooltip>
       {onReset ? (
         <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              onClick={onReset}
-              className="ml-0.5 cursor-pointer text-[10px] font-medium text-muted-foreground hover:text-foreground"
-              aria-label={t("editPanel.interactionStates.resetOverride")}
-            >
-              {t("editPanel.interactionStates.reset")}
-            </button>
+          <TooltipTrigger
+            render={
+              <Button
+                type="button"
+                variant="ghost"
+                color="gray"
+                size="sm"
+                onClick={onReset}
+                className="ml-0.5"
+                aria-label={t("editPanel.interactionStates.resetOverride")}
+              />
+            }
+          >
+            {t("editPanel.interactionStates.reset")}
           </TooltipTrigger>
-          <TooltipContent>
+          <TooltipPopup>
             {t("editPanel.interactionStates.resetOverrideTooltip")}
-          </TooltipContent>
+          </TooltipPopup>
         </Tooltip>
       ) : null}
     </Fragment>

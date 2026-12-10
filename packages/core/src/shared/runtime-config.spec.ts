@@ -96,6 +96,25 @@ describe("runtime configuration diagnostics", () => {
     expect(report.prompt).toContain("openssl rand -hex 32");
   });
 
+  it("leaves secret strength out when the caller opts out", () => {
+    const report = getRuntimeConfigReport(
+      {
+        NODE_ENV: "production",
+        BETTER_AUTH_SECRET: "short",
+        AGENT_NATIVE_WORKSPACE: "1",
+        A2A_SECRET: "also-short",
+        DATABASE_URL: "postgres://db.example/app",
+      },
+      { requiredEnv: ["NOTION_API_KEY"] },
+      { phase: "runtime", includeSecretStrength: false },
+    );
+
+    expect(report.issues.map((issue) => issue.code)).toEqual([
+      "missing-required-env",
+    ]);
+    expect(report.prompt).not.toContain("too short");
+  });
+
   it("uses the workspace A2A secret as the auth fallback", () => {
     const report = getRuntimeConfigReport(
       {

@@ -5,6 +5,7 @@ import {
   DOCKED_RIGHT_INSPECTOR_CLASSNAME,
   FLOATING_RIGHT_INSPECTOR_CLASSNAME,
   hasMinimalInspectorSelection,
+  isCommentsPanelShown,
   isRightInspectorVisible,
   rightInspectorCanvasInset,
   rightInspectorPanelClassName,
@@ -51,44 +52,20 @@ describe("isRightInspectorVisible", () => {
     responsiveInteractActive: false,
     minimalUi: false,
     minimalInspectorHasSelection: false,
-    topBarVisible: true,
-    mode: "edit" as const,
-    canEdit: true,
   };
 
-  it("shows in Design for someone who can edit", () => {
+  it("shows in Design", () => {
     expect(isRightInspectorVisible(docked)).toBe(true);
   });
 
+  // oracle-change: with no top bar the right column head carries Comments and Share, so mode and edit access no longer decide whether the column shows
   it("is hidden in Interact", () => {
     expect(
       isRightInspectorVisible({
         ...docked,
-        mode: "interact",
         responsiveInteractActive: true,
       }),
     ).toBe(false);
-    expect(isRightInspectorVisible({ ...docked, mode: "interact" })).toBe(
-      false,
-    );
-  });
-
-  it("is hidden in Annotate rather than left as an empty column", () => {
-    expect(isRightInspectorVisible({ ...docked, mode: "comment" })).toBe(false);
-  });
-
-  it("is hidden for someone who cannot edit: Code and Comments tabs no longer give them one", () => {
-    expect(isRightInspectorVisible({ ...docked, canEdit: false })).toBe(false);
-  });
-
-  it("keeps the rail outside Design where the top bar is absent, because it carries the share controls", () => {
-    const withoutTopBar = { ...docked, topBarVisible: false };
-    expect(isRightInspectorVisible({ ...withoutTopBar, mode: "comment" })).toBe(
-      true,
-    );
-    expect(isRightInspectorVisible({ ...withoutTopBar, canEdit: false })).toBe(
-      true,
-    );
   });
 
   it("stays hidden when the host owns the chrome, on a phone, and with the UI hidden", () => {
@@ -127,6 +104,55 @@ describe("isRightInspectorVisible", () => {
         minimalInspectorHasSelection: true,
       }),
     ).toBe(true);
+  });
+});
+
+describe("isCommentsPanelShown", () => {
+  const shell = {
+    hostOwnsChrome: false,
+    isMobileViewport: false,
+    uiHidden: false,
+    initialGenerationChromeLimited: false,
+    minimalUi: false,
+    commentsPanelOpen: true,
+    commentsAvailable: true,
+  };
+
+  // oracle-change: Comments is a popover from the header button, so open comments no longer force the right column up in Interact or minimal UI.
+  it("does not keep the right column up in Interact or minimal UI with nothing selected", () => {
+    expect(isCommentsPanelShown(shell)).toBe(true);
+    expect(isCommentsPanelShown({ ...shell, minimalUi: true })).toBe(true);
+    expect(
+      isRightInspectorVisible({
+        ...shell,
+        responsiveInteractActive: true,
+        minimalInspectorHasSelection: false,
+      }),
+    ).toBe(false);
+    expect(
+      isRightInspectorVisible({
+        ...shell,
+        minimalUi: true,
+        responsiveInteractActive: false,
+        minimalInspectorHasSelection: false,
+      }),
+    ).toBe(false);
+  });
+
+  it("is false where the right column cannot render", () => {
+    expect(isCommentsPanelShown({ ...shell, commentsPanelOpen: false })).toBe(
+      false,
+    );
+    expect(isCommentsPanelShown({ ...shell, commentsAvailable: false })).toBe(
+      false,
+    );
+    expect(isCommentsPanelShown({ ...shell, hostOwnsChrome: true })).toBe(
+      false,
+    );
+    expect(isCommentsPanelShown({ ...shell, uiHidden: true })).toBe(false);
+    expect(isCommentsPanelShown({ ...shell, isMobileViewport: true })).toBe(
+      false,
+    );
   });
 });
 
@@ -187,7 +213,7 @@ describe("rightInspectorPanelClassName", () => {
     );
     expect(rightInspectorPanelClassName(true)).toContain("top-3 right-3");
     expect(rightInspectorPanelClassName(true)).toContain("rounded-2xl");
-    expect(rightInspectorPanelClassName(true)).toContain("shadow-xl");
+    expect(rightInspectorPanelClassName(true)).toContain("shadow-elevation-3");
     expect(rightInspectorPanelClassName(true)).not.toContain("inset-y-0");
   });
 

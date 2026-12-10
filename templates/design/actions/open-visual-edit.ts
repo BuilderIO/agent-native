@@ -3,6 +3,7 @@ import path from "node:path";
 
 import { defineAction, embedApp, fail } from "@agent-native/core";
 import {
+  assertAgentNavigationAllowed,
   readAppState,
   writeAppState,
 } from "@agent-native/core/application-state";
@@ -379,8 +380,16 @@ export default defineAction({
   description:
     "Open or refresh a running localhost app in Design overview mode without requiring a Design account login. Registers the local bridge, reuses the saved visual-edit project for the same localhost connection when available, places URL-backed screens, stores the active context, and navigates to the canvas. Set newDesign to true to start a separate project.",
   requiresAuth: false,
+  allowsAgentNavigation: true,
   capabilityScopes: ["visual-edit-bootstrap"],
   schema: z.object({
+    pageId: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        "Page (list-design-pages) of the existing design that receives the frames. Omit for the first page.",
+      ),
     designId: z
       .string()
       .optional()
@@ -553,6 +562,13 @@ export default defineAction({
         "Signed-out visual-edit bootstrap is available only from the same-origin Design page.",
         { errorCode: "signed_out_visual_edit_browser_required" },
       );
+    }
+    if (
+      args.navigate &&
+      args.target !== "desktop" &&
+      args.target !== "system-browser"
+    ) {
+      assertAgentNavigationAllowed({ view: "editor" }, { ctx });
     }
     const runForPrincipal = async () => {
       const routeManifest = args.routeManifest
@@ -731,6 +747,7 @@ export default defineAction({
         ? await addLocalhostScreensAction.run(
             {
               designId,
+              ...(args.pageId ? { pageId: args.pageId } : {}),
               connectionId: connection.id,
               routes:
                 viewports && requestedRoutes
@@ -784,6 +801,7 @@ export default defineAction({
           view: "editor",
           designId,
           editorView: "overview",
+          ...(args.pageId ? { pageId: args.pageId } : {}),
           path: urlPath,
         });
       }

@@ -17,6 +17,7 @@ import {
 import {
   assertReviewableResourceAccess,
   canCommentOnReviewableResource,
+  getReviewableResource,
 } from "../registry.js";
 import {
   getLiveReviewAuthorsByThread,
@@ -60,6 +61,7 @@ export default defineAction({
   requiresAuth: false,
   readOnly: true,
   parallelSafe: true,
+  mcpTool: "search",
   run: async (args, ctx) => {
     const actionCtx = ctx as ReviewResourceContext | undefined;
     const access = await assertReviewableResourceAccess(
@@ -117,6 +119,9 @@ export default defineAction({
         comments,
         actionCtx?.userEmail ?? null,
         reviewReactionActor(actionCtx),
+        getReviewableResource(args.resourceType)?.unreadFromOthers
+          ? { unreadFromOthers: true }
+          : {},
       )),
       canReact:
         Boolean(actionCtx?.userEmail) &&

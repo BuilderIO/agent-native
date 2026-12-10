@@ -26,6 +26,7 @@ export {
   ReviewCommentLinkConflictError,
   ReviewCommentResourceConflictError,
   ReviewCommentRevisionConflictError,
+  ReviewCommentSubmissionConflictError,
   ReviewCursorError,
 } from "./errors.js";
 export {
@@ -39,7 +40,10 @@ export {
 export { extractReviewMentions, normalizeReviewMentions } from "./mentions.js";
 export {
   notifyReviewComment,
+  REVIEW_COMMENT_NOTIFICATION_MODES,
   REVIEW_NOTIFICATION_PREFS_KEY,
+  parseReviewCommentNotificationMode,
+  type ReviewCommentNotificationMode,
   type ReviewNotificationResult,
 } from "./notifications.js";
 export {
@@ -66,18 +70,24 @@ export {
   getReviewThreadRoot,
   linkReviewComment,
   listReviewCommentLinks,
+  listReviewCommentReactors,
+  listReviewThreadParticipantEmails,
   queryReviewCommentPage,
   queryReviewComments,
+  reviewCommentIdForClientOperation,
   routeReviewThread,
   sendReviewThreadToAgent,
+  setReviewCommentReaction,
 } from "./store.js";
 export {
   compareMirroredReviewComments,
   deleteMirroredReviewComments,
+  deleteOrphanedMirroredReplies,
   linkMirroredReviewReplies,
   listMirroredResourceIds,
   lockMirroredReviewThreads,
   mirrorReviewComments,
+  moveMirroredReviewAnchors,
   type ReviewCommentCopy,
   type ReviewMirrorComparison,
   type ReviewMirrorDifference,

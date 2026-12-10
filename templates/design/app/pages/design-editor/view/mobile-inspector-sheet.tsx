@@ -1,14 +1,14 @@
-import { IconAdjustmentsHorizontal } from "@tabler/icons-react";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Drawer,
+  DrawerPopup,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@agent-native/toolkit/ui/base-ui/drawer";
+import { MixerHorizontalIcon } from "@radix-ui/react-icons";
+import type { ReactNode } from "react";
 
 import { EditPanel } from "@/components/design/EditPanel";
-import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetTrigger,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
 
 import type { EditorContentAndComponents } from "../domains/use-editor-content-and-components";
 import type { EditorCore } from "../domains/use-editor-core";
@@ -36,43 +36,74 @@ export function renderMobileInspectorSheet({
   >;
 }) {
   const { hostOwnsChrome, mode, t } = editorCore;
-  const { minimalUi } = editorHistory;
+  const { isMobileViewport, minimalUi } = editorHistory;
   const { initialGenerationChromeLimited } = editorLiveEditsAndPresence;
   const { uiHidden } = editorContentAndComponents;
 
   return (
     <>
-      {!hostOwnsChrome &&
+      {isMobileViewport &&
+      !hostOwnsChrome &&
       !minimalUi &&
       !uiHidden &&
       !initialGenerationChromeLimited &&
       mode === "edit" &&
       !editPanelProps.readOnly ? (
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button
-              type="button"
-              variant="secondary"
-              size="icon"
-              className="fixed right-3 top-14 z-[75] rounded-full shadow-lg md:hidden"
-              aria-label={t("editPanel.properties")}
-            >
-              <IconAdjustmentsHorizontal className="size-4" />
-            </Button>
-          </SheetTrigger>
-          <SheetContent
-            side="right"
+        <Drawer side="right">
+          <DrawerTrigger
+            render={
+              <IconButton
+                type="button"
+                variant="soft"
+                color="gray"
+                radius="full"
+                className="fixed right-3 top-14 z-[75] md:hidden"
+                aria-label={t("editPanel.properties")}
+              />
+            }
+          >
+            <MixerHorizontalIcon />
+          </DrawerTrigger>
+          <DrawerPopup
+            aria-describedby={undefined}
             className="w-[min(92vw,360px)] overflow-hidden p-0 md:hidden"
           >
-            <SheetHeader className="sr-only">
-              <SheetTitle>{t("editPanel.properties")}</SheetTitle>
-            </SheetHeader>
-            <div className="h-full min-h-0 pt-8 [&>.design-sidebar]:!w-full">
+            <DrawerTitle className="sr-only">
+              {t("editPanel.properties")}
+            </DrawerTitle>
+            <div className="h-full min-h-0 pt-8">
               <EditPanel {...editPanelProps} width={320} />
             </div>
-          </SheetContent>
-        </Sheet>
+          </DrawerPopup>
+        </Drawer>
       ) : null}
     </>
+  );
+}
+
+export function MobileCommentsSheet({
+  open,
+  onClose,
+  title,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <Drawer
+      side="right"
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) onClose();
+      }}
+    >
+      <DrawerPopup className="w-[min(92vw,360px)] overflow-hidden p-0 md:hidden">
+        <DrawerTitle className="sr-only">{title}</DrawerTitle>
+        <div className="flex h-full min-h-0 flex-col pt-8">{children}</div>
+      </DrawerPopup>
+    </Drawer>
   );
 }

@@ -1,6 +1,7 @@
 import { defineAction } from "@agent-native/core/action";
 import { deleteCollabState } from "@agent-native/core/collab";
 import { getDbExec } from "@agent-native/core/db";
+import { ensureReviewTables } from "@agent-native/core/review";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import {
   ForbiddenError,
@@ -18,6 +19,8 @@ import {
   resolvePlanOwnerEmailForWrite,
 } from "../server/lib/local-identity.js";
 import { deletePrivatePlanAssetBytes } from "../server/lib/plan-assets.js";
+import { deleteMirroredPlanComments } from "../server/lib/plan-comment-mirror.js";
+import { countPlanComments } from "../server/lib/plan-comments.js";
 import { nowIso, writeEvent } from "../server/plans.js";
 
 const hardDeleteModeSchema = z.enum(["soft", "restore", "hard"]);
@@ -108,10 +111,7 @@ async function countPlanRows(
     assets,
     plans,
   ] = await Promise.all([
-    db
-      .select({ id: schema.planComments.id })
-      .from(schema.planComments)
-      .where(eq(schema.planComments.planId, planId)),
+    countPlanComments([planId]),
     db
       .select({ id: schema.planEditionStories.id })
       .from(schema.planEditionStories)
@@ -151,7 +151,7 @@ async function countPlanRows(
       ),
   ]);
   return {
-    comments: comments.length,
+    comments: comments.get(planId)?.comments ?? 0,
     editionStories: editionStories.length,
     sections: sections.length,
     events: events.length,
@@ -163,8 +163,28 @@ async function countPlanRows(
   };
 }
 
-async function hardDeletePlanRows(planId: string, ownerEmail: string) {
-  const db = getDb();
+type PlanWriter = Pick<ReturnType<typeof getDb>, "select" | "delete">;
+
+async function deletePlanRows(
+  db: PlanWriter,
+  planId: string,
+  ownerEmail: string,
+) {
+  const ownPlan = and(
+    eq(schema.plans.id, planId),
+    eq(schema.plans.ownerEmail, ownerEmail),
+  );
+  const owned = await db
+    .select({ id: schema.plans.id })
+    .from(schema.plans)
+    .where(ownPlan)
+    .for("update");
+  if (owned.length === 0) {
+    throw new ForbiddenError(
+      `Plan ${planId} changed owner before it could be deleted. Nothing was deleted.`,
+    );
+  }
+  await deleteMirroredPlanComments(planId, "all", ownerEmail);
   await db
     .delete(schema.planComments)
     .where(eq(schema.planComments.planId, planId));
@@ -195,11 +215,15 @@ async function hardDeletePlanRows(planId: string, ownerEmail: string) {
   await db
     .delete(schema.planAssets)
     .where(eq(schema.planAssets.planId, planId));
-  await db
-    .delete(schema.plans)
-    .where(
-      and(eq(schema.plans.id, planId), eq(schema.plans.ownerEmail, ownerEmail)),
-    );
+  await db.delete(schema.plans).where(ownPlan);
+  return assets;
+}
+
+async function hardDeletePlanRows(planId: string, ownerEmail: string) {
+  await ensureReviewTables();
+  const assets = await getDb().transaction((tx) =>
+    deletePlanRows(tx, planId, ownerEmail),
+  );
   await deletePlanCollabState(planId);
   // Last, so a failure above leaves no plan pointing at missing images.
   await deletePrivatePlanAssetBytes(assets);

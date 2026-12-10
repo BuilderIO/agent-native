@@ -1,7 +1,10 @@
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import * as React from "react";
 
-import { cn } from "../../utils.js";
+import { scopePortal } from "./overlay-scope.js";
+import { partClassName } from "./part-class.js";
+
+const TooltipPortal = scopePortal(BaseTooltip.Portal);
 
 export function normalizeTooltipText(text: string): string {
   const decoded = text.replace(/\\u([0-9a-fA-F]{4})/g, (_match, hex) =>
@@ -65,6 +68,7 @@ const TooltipTrigger = React.forwardRef<
       onFocus?.(event);
       const focused = event.target;
       if (
+        event.defaultPrevented ||
         !event.currentTarget.contains(focused) ||
         !focused.matches(":focus-visible")
       ) {
@@ -98,6 +102,8 @@ export interface TooltipPopupProps
   container?: BaseTooltip.Portal.Props["container"];
   /** Keeps the popup mounted while closed. */
   keepMounted?: BaseTooltip.Portal.Props["keepMounted"];
+  /** Hides the popup when its trigger is clipped. */
+  hideWhenDetached?: boolean;
 }
 
 /**
@@ -110,6 +116,7 @@ const TooltipPopup = React.forwardRef<HTMLDivElement, TooltipPopupProps>(
     {
       container,
       keepMounted,
+      hideWhenDetached = true,
       side = "top",
       align,
       sideOffset = 6,
@@ -128,9 +135,10 @@ const TooltipPopup = React.forwardRef<HTMLDivElement, TooltipPopupProps>(
     },
     ref,
   ) => (
-    <BaseTooltip.Portal container={container} keepMounted={keepMounted}>
+    <TooltipPortal container={container} keepMounted={keepMounted}>
       <BaseTooltip.Positioner
         className="tooltip-positioner"
+        data-hide-when-detached={hideWhenDetached ? "" : undefined}
         side={side}
         align={align}
         sideOffset={sideOffset}
@@ -146,8 +154,9 @@ const TooltipPopup = React.forwardRef<HTMLDivElement, TooltipPopupProps>(
       >
         <BaseTooltip.Popup
           ref={ref}
+          role="tooltip"
           data-agent-native-tooltip="true"
-          className={cn("tooltip-popup", className)}
+          className={partClassName("tooltip-popup", className)}
           {...props}
         >
           {typeof children === "string"
@@ -155,7 +164,7 @@ const TooltipPopup = React.forwardRef<HTMLDivElement, TooltipPopupProps>(
             : children}
         </BaseTooltip.Popup>
       </BaseTooltip.Positioner>
-    </BaseTooltip.Portal>
+    </TooltipPortal>
   ),
 );
 TooltipPopup.displayName = "TooltipPopup";

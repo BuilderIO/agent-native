@@ -13,9 +13,10 @@ import {
   appStateList,
   appStateDeleteByPrefix,
   type AppStateCompareAndSetOperation,
+  type AppStateCompareAndSetOptions,
 } from "./store.js";
 
-async function resolveSessionId(): Promise<string> {
+export async function resolveSessionId(): Promise<string> {
   try {
     const { getRequestUserEmail } =
       await import("../server/request-context.js");
@@ -69,11 +70,13 @@ export async function compareAndSetAppState(
   key: string,
   expectedValue: Record<string, unknown> | null,
   nextValue: Record<string, unknown> | null,
+  options?: Pick<AppStateCompareAndSetOptions, "lease">,
 ): Promise<boolean> {
   const sessionId = await resolveSessionId();
   const { key: scopedKey } = await requestScopedAppStateKey(key);
   return appStateCompareAndSet(sessionId, scopedKey, expectedValue, nextValue, {
     requestSource: "agent",
+    ...(options?.lease ? { lease: options.lease } : {}),
   });
 }
 

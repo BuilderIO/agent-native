@@ -163,7 +163,7 @@ beforeAll(async () => {
   vi.stubEnv("NODE_ENV", "test");
   vi.stubEnv("AGENT_MODE", "production");
   vi.stubEnv("DATABASE_URL", "pglite:memory://");
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await ensureRunTables();
   const h3App = createApp();
   createAgentChatPlugin({

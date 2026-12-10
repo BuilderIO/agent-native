@@ -139,6 +139,7 @@ export const FRAMEWORK_HTTP_ROUTES = [
   `${P}/avatar/*`,
   `${P}/creative-context/*`,
   `${P}/file-upload/*`,
+  `${P}/staged-uploads/*`,
   `${P}/automations/*`,
   `${P}/jobs/*`,
   `${P}/observability/*`,

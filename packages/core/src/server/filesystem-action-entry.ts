@@ -1,7 +1,10 @@
 import { isMcpReadOnlyTool } from "../action-call-classification.js";
+import { LAZY_ACTION_ENTRY } from "../action-frame.js";
 import {
   ACTION_EXECUTION_KEY,
   isActionDefinitionError,
+  isMcpScriptApprovalContract,
+  isMcpScriptWriteContract,
   namedActionDefinitionError,
   validateSearchHints,
 } from "../action.js";
@@ -11,12 +14,11 @@ import { carryFrameworkMcpTool } from "../mcp/framework-tools.js";
 // Without the key an app wrapper around `run` cannot be recognized as the same
 // action, and every validation failure reads as an unknown write.
 export function carryExecutionKey(from: object, to: object): void {
-  const executionKey = (from as Record<symbol, unknown>)[ACTION_EXECUTION_KEY];
-  if (executionKey !== null && typeof executionKey === "object") {
-    Object.defineProperty(to, ACTION_EXECUTION_KEY, {
-      value: executionKey,
-      enumerable: true,
-    });
+  for (const symbol of [ACTION_EXECUTION_KEY, LAZY_ACTION_ENTRY]) {
+    const value = (from as Record<symbol, unknown>)[symbol];
+    if (value !== null && typeof value === "object") {
+      Object.defineProperty(to, symbol, { value, enumerable: true });
+    }
   }
 }
 
@@ -74,6 +76,13 @@ export function preserveActionFlags(
     out.schema = entry.schema;
   }
   if (
+    entry.outputSchema &&
+    typeof entry.outputSchema === "object" &&
+    "~standard" in entry.outputSchema
+  ) {
+    out.outputSchema = entry.outputSchema as Flag<"outputSchema">;
+  }
+  if (
     entry.agentInputSchema &&
     typeof entry.agentInputSchema === "object" &&
     "~standard" in entry.agentInputSchema
@@ -91,6 +100,16 @@ export function preserveActionFlags(
     out.mcpAnnotations = entry.mcpAnnotations;
   }
   if (entry.mcpScript === "read") out.mcpScript = "read";
+  if (
+    entry.mcpScript === "write" &&
+    isMcpScriptWriteContract(entry.mcpScriptWrite)
+  ) {
+    out.mcpScript = "write";
+    out.mcpScriptWrite = entry.mcpScriptWrite;
+    if (isMcpScriptApprovalContract(entry.mcpScriptApproval)) {
+      out.mcpScriptApproval = entry.mcpScriptApproval;
+    }
+  }
   const outputContract = entry.mcpOutputContract;
   if (
     outputContract &&
@@ -209,6 +228,15 @@ export function preserveActionFlags(
   }
   if (typeof entry.approvalLabel === "function") {
     out.approvalLabel = entry.approvalLabel as Flag<"approvalLabel">;
+  }
+  if (typeof entry.mcpNeedsApproval === "function") {
+    out.mcpNeedsApproval = entry.mcpNeedsApproval as Flag<"mcpNeedsApproval">;
+  }
+  if (typeof entry.approvalNotice === "function") {
+    out.approvalNotice = entry.approvalNotice as Flag<"approvalNotice">;
+  }
+  if (entry.approvalProof === "review-page") {
+    out.approvalProof = entry.approvalProof;
   }
   if (typeof entry.allowPersistentApproval === "boolean") {
     out.allowPersistentApproval = entry.allowPersistentApproval;

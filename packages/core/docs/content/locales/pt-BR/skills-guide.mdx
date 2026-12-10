@@ -11,7 +11,7 @@ Skills são arquivos Markdown que dão ao agente conhecimento profundo sobre pad
 
 Skills fica em `.agents/skills/<name>/SKILL.md` e contém orientações detalhadas para o agente. Cada habilidade se concentra em uma preocupação: como armazenar dados, como sincronizar o estado, como delegar trabalho ao chat do agente.
 
-O frontmatter `name` e `description` de cada habilidade é sempre injetado no bloco skills do prompt do sistema para que o agente saiba quais skills existem. O corpo completo da habilidade é carregado sob demanda quando o agente decide que uma habilidade é relevante para a tarefa (também é exibida por meio de `docs-search`). É por isso que manter as descrições curtas e específicas do gatilho é importante: a descrição é a única coisa que o agente lê antes de decidir se carrega o restante.
+O frontmatter `name` e `description` de cada habilidade é injetado no bloco skills do prompt do sistema para que o agente saiba quais skills existem. A exceção são as habilidades que definem [`disable-model-invocation: true`](#claude-code-settings). O corpo completo da habilidade é carregado sob demanda quando o agente decide que uma habilidade é relevante para a tarefa (também é exibida por meio de `docs-search`). É por isso que manter as descrições curtas e específicas do gatilho é importante: a descrição é a única coisa que o agente lê antes de decidir se carrega o restante.
 
 <Diagram id="doc-block-1jleybj" title={"Divulgação progressiva"} summary={"Apenas o nome + a descrição de cada habilidade estão sempre no contexto. O corpo inteiro carrega sob demanda quando a tarefa é adequada."}>
 
@@ -207,6 +207,41 @@ scope: dev
 ```
 
 Quando `scope` está ausente (ou definido com um valor não reconhecido), o padrão é `both`, portanto, cada habilidade existente continua carregando em tempo de execução — este campo é totalmente compatível com versões anteriores. Uma habilidade `scope: dev` é invisível para o agente de tempo de execução em qualquer lugar: ela é excluída do bloco skills injetado no prompt do sistema e dos resultados `docs-search`.
+
+### Configurações do Claude Code {#claude-code-settings}
+
+Habilidades escritas para o Claude Code funcionam do mesmo jeito aqui. Estes campos do frontmatter significam o mesmo que nas [habilidades do Claude Code](https://code.claude.com/docs/en/skills):
+
+```markdown
+---
+name: fix-issue
+description: Fix a GitHub issue end to end.
+when_to_use: When someone pastes an issue link or number and asks for a fix.
+argument-hint: "[issue-number] [branch]"
+arguments: issue branch
+disable-model-invocation: true
+model: opus
+effort: high
+disallowed-tools: send-email, delete-*
+---
+
+Fix issue $issue on branch $branch. Everything typed after the command: $ARGUMENTS
+```
+
+| Campo                      | O que faz                                                                                                                                                                                                                                                         |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `disable-model-invocation` | `true` tira a habilidade da lista de habilidades do agente, então o agente nunca a escolhe sozinho; `/name` ainda a executa. As configurações mostram isso como a chave **Usar automaticamente**.                                                                 |
+| `when_to_use`              | Adicionado depois de `description` na lista de habilidades do agente.                                                                                                                                                                                             |
+| `argument-hint`            | Exibido ao lado da habilidade no menu `/`.                                                                                                                                                                                                                        |
+| `arguments`                | Nomes para os argumentos digitados depois de `/name`, como uma string separada por espaços ou uma lista YAML, para que `$issue` receba o primeiro.                                                                                                                |
+| `model`                    | O modelo do turno em que a habilidade roda com `/name`: um id de modelo, ou uma família como `opus`, `sonnet` ou `haiku` para o mais recente que o mecanismo do app oferece. Um modelo que o mecanismo não oferece é ignorado. `inherit` mantém o modelo do chat. |
+| `effort`                   | O esforço de raciocínio desse turno: `low`, `medium`, `high`, `xhigh` ou `max`, quando o modelo suporta.                                                                                                                                                          |
+| `disallowed-tools`         | Ações retiradas do agente nesse turno, por nome ou com padrões `*`, como uma string separada por espaços ou vírgulas ou uma lista YAML. Uma regra que limita a entrada de uma ferramenta, como `Bash(rm *)`, não se aplica aqui.                                  |
+| `allowed-tools`            | Lido e mantido, mas ainda sem efeito: uma habilidade adicionada de outro lugar não deve pular os pedidos de aprovação até que a pessoa que a adiciona confirme a lista.                                                                                           |
+
+Os argumentos digitados preenchem o texto da habilidade antes que o agente o leia. `$ARGUMENTS` é tudo o que foi digitado; `$ARGUMENTS[0]` ou `$0` é o primeiro argumento, separado por espaços, com aspas agrupando palavras. Um marcador numerado sem argumento fica como está, e um marcador com nome fica vazio. `\$` gera um cifrão literal antes de um número ou de um nome declarado. Quando uma habilidade não tem marcadores, o texto digitado ainda chega ao agente como a mensagem.
+
+Booleanos aceitam `true`/`false`, `yes`/`no`, `on`/`off` ou `1`/`0`. Outros campos do Claude Code, como `context`, `agent`, `hooks` e `paths`, ficam intactos no arquivo e ainda não são usados.
 
 ### Expondo uma habilidade somente de desenvolvimento ao seu agente de codificação {#dev-only-skills}
 

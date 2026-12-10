@@ -28,7 +28,7 @@ export type DesignLeftPanel =
   | "agent"
   | "assets"
   | "tools"
-  | "tokens"
+  | "library"
   | "threads";
 
 const designSecondaryLeftPanelsSetting =
@@ -48,7 +48,7 @@ export function isDesignLeftPanelEnabled(
     value !== "agent" &&
     value !== "assets" &&
     value !== "tools" &&
-    value !== "tokens" &&
+    value !== "library" &&
     value !== "threads"
   ) {
     return false;
@@ -67,6 +67,7 @@ export interface DesignFileMetadata {
   filename: string;
   fileType: string;
   contentBytes?: number | null;
+  pageId?: string | null;
   createdAt: string | null;
   updatedAt: string;
 }
@@ -94,5 +95,6 @@ export interface DesignData {
   data?: string | null;
   accessRole?: DesignAccessRole;
   canPersistSource?: boolean;
+  pages?: { id: string; name: string; position: number }[];
   files: DesignFile[];
 }

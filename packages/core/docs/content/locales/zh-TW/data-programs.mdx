@@ -8,7 +8,7 @@ search: "data program emit rows schema providerFetch dashboard panel program sou
 
 **資料程式（data program）**是一個具名、儲存、由 agent 撰寫的 JS 腳本，用來擷取、連接、篩選或彙整資料——透過 `providerFetch` / `providerFetchAll` / `providerSearchAll` 存取 provider API，透過 `appAction` 存取 app 資料，或存取以 Resources 為基礎的 workspace 檔案——並且恰好呼叫一次 `emit(rows, schema)` 來提交結果。結果會快取在 SQL 中，任何圖表/表格元件都能渲染它，依你選擇的策略更新，而不是每次頁面瀏覽都重新擷取。
 
-只要 [`run-code`](/docs/actions-overview) 可用，它就會自動可用——不需要依 app 掛載或設定任何東西。如果你的 app 已啟用 run-code，`save-data-program`、`preview-data-program`、`run-data-program`、`list-data-programs`、`get-data-program` 與 `delete-data-program` 就已經是已註冊的 actions。
+只要 [`run-code`](/docs/actions-agent-tools#production-code-execution) 可用，它就會自動可用——不需要依 app 掛載或設定任何東西。如果你的 app 已啟用 run-code，`save-data-program`、`preview-data-program`、`run-data-program`、`list-data-programs`、`get-data-program` 與 `delete-data-program` 就已經是已註冊的 actions。
 
 <Diagram id="doc-block-dp-overview" title={"從臨時查詢到即時面板"} summary={"一段 run-code 腳本一旦呼叫 emit()，就會變成一個儲存的程式；任何 dashboard 面板都能綁定到它，之後由快取／更新策略接手。"}>
 
@@ -173,6 +173,8 @@ await appAction("save-data-program", {
 
 截斷永遠是明確的（結果中的 `truncated: true`）——絕不會靜默捨棄。
 
+在正式環境和背景執行中，沙箱最多保留一次執行約 4.5 MiB 的列印輸出，包括 `emit()` 那一行和你的日誌。超出此長度的結果無法截斷，因此會以 `result_too_large` 失敗：請減少提交的資料列或減少日誌。
+
 ## Params 與 dashboard 面板綁定 {#params-and-panel-binding}
 
 程式可宣告一個選用的 `paramsSchema`（描述所接受 params 的 JSON Schema）以及 `defaultParams`。dashboard 採用 `"program"` 面板來源的方式，是在面板的查詢欄位中放入一個小型 JSON 描述符，而非查詢字串：
@@ -187,16 +189,17 @@ await appAction("save-data-program", {
 
 每個 `(programId, paramsHash)` 組合在 `data_program_runs` 中都有自己的執行歷史，而 `paramsHash` 除了 params 之外還納入了**檢視者**（原因見安全章節）。每次讀取時會發生：
 
-| 情況                                                                            | 行為                                                                                                                                 |
-| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| 新鮮快取（比 `refreshTtlMs` 更新，或 `refreshMode: "manual"` 且先前有成功紀錄） | 立即回傳快取的資料列，`cacheHit: true`                                                                                               |
-| 快取比 TTL 更舊                                                                 | 同步重新執行——面板檢視觸發的讀取預算為 25 秒，agent／手動呼叫為 120 秒——並在成功時取代快取                                           |
-| `refreshMode: "manual"`                                                         | 永不自動更新；只有明確的 `forceRefresh: true`（或 UI 上的手動更新 action）才會重新執行                                               |
-| 尚無快取                                                                        | 像一般的首次擷取一樣同步執行                                                                                                         |
-| `background: true` 的程式，無新鮮快取                                           | 立即以 `stale: true` 提供最近一次成功結果，並將一次持久的背景執行加入佇列（10 分鐘預算）；之後的呼叫會在執行完成後完成結果的最終確認 |
-| 背景程式仍在執行，且先前無成功紀錄                                              | `background_pending` 失敗——應顯示明確的「仍在計算中」狀態，絕不回傳空白結果                                                          |
-| 執行失敗（逾時、沙箱錯誤、`emit()` 形狀不合法）                                 | 結構化的 `{ code, message }` 失敗；若存在先前的成功結果，會作為 `lastGoodRun` 附加，以便面板可提供過時資料，而非顯示空白             |
-| 程式已被封存（透過 `delete-data-program` 軟刪除）                               | 明確的 `archived` 失敗——絕不是靜默的空白面板                                                                                         |
+| 情況                                                                                            | 行為                                                                                                                                 |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| 新鮮快取（比 `refreshTtlMs` 更新，或 `refreshMode: "manual"` 且先前有成功紀錄）                 | 立即回傳快取的資料列，`cacheHit: true`                                                                                               |
+| 快取比 TTL 更舊                                                                                 | 同步重新執行——面板檢視觸發的讀取預算為 25 秒，agent／手動呼叫為 120 秒——並在成功時取代快取                                           |
+| `refreshMode: "manual"`                                                                         | 永不自動更新；只有明確的 `forceRefresh: true`（或 UI 上的手動更新 action）才會重新執行                                               |
+| 尚無快取                                                                                        | 像一般的首次擷取一樣同步執行                                                                                                         |
+| `background: true` 的程式，無新鮮快取                                                           | 立即以 `stale: true` 提供最近一次成功結果，並將一次持久的背景執行加入佇列（10 分鐘預算）；之後的呼叫會在執行完成後完成結果的最終確認 |
+| `background: true` 的程式，快取新鮮，但較新的一次執行仍在佇列中或執行中（例如強制重新整理之後） | 以 `stale: true` 傳回快取的列，讓面板知道較新的列即將到來並再次讀取                                                                  |
+| 背景程式仍在執行，且先前無成功紀錄                                                              | `background_pending` 失敗——應顯示明確的「仍在計算中」狀態，絕不回傳空白結果                                                          |
+| 執行失敗（逾時、沙箱錯誤、`emit()` 形狀不合法）                                                 | 結構化的 `{ code, message }` 失敗；若存在先前的成功結果，會作為 `lastGoodRun` 附加，以便面板可提供過時資料，而非顯示空白             |
+| 程式已被封存（透過 `delete-data-program` 軟刪除）                                               | 明確的 `archived` 失敗——絕不是靜默的空白面板                                                                                         |
 
 只對那些經常超出前景逾時的程式使用 `background: true`——例如大型多 provider 連接、深度分頁。其餘情況都應保持前景執行：更容易推理，也能更快提供新鮮資料。
 
@@ -219,6 +222,18 @@ await appAction("save-data-program", {
 當僅限組織的執行無法共享時，檢視者自己的執行會在同一時間限制的剩餘時間內立即接著進行，而且該程式在 24 小時內或再次儲存之前不會被重試。如果那次被拒絕的執行用了超過一半的時間限制，則在再次儲存之前不會被重試。如果僅限組織的執行失敗，則會在 `refreshTtlMs` 之後重試。背景程式目前仍依檢視者保留快取。
 
 請把金鑰放在設定中：寫在程式碼裡的金鑰無論如何都會隨每位檢視者自己的執行送出，因此共享不會改變誰能看到它傳回的資料。
+
+### 依排程讓共享執行保持最新 {#scheduled-refresh}
+
+以 `scheduledRefresh: true` 儲存程式後，伺服器會每隔 `refreshTtlMs` 用其 `defaultParams` 重新執行它，讓組織的共享執行在任何人開啟面板之前就已備妥。執行它的是框架的定期清掃，也就是驅動自動化的那個每分鐘一次的伺服器作業，因此既不需要開著瀏覽器，也不需要呼叫模型。
+
+- **它就是組織共享的執行，只是提前產生。** 排程執行遵循上面所有規則：只用組織憑證，只做讀取，不用任何屬於個人的東西，而且只有當檢視者自己的執行會讀取相同的憑證時，才會把它提供給該檢視者。無法共享的排程執行會被儲存為拒絕，並在一天後重試。由於沒有人在等待結果，它之後絕不會接著進行一次使用某人個人金鑰的執行。
+- **它以程式擁有者的身分執行，每次都會核驗。** 每次執行前，都會像自動化核驗其擁有者那樣核驗擁有者。如果擁有者已離開組織或不再存在，則不執行任何內容，並以 `schedule_owner_invalid` 將這次執行記錄為失敗，並在 `refreshTtlMs` 之後才再次核驗；如果核驗本身失敗，則以 `schedule_owner_unverified` 將這次執行記錄為失敗，並在五分鐘後再次核驗擁有者。
+- **它會稍早重新整理。** 執行會在變舊前三分鐘到期，這涵蓋了清掃的間隔和一次執行 120 秒的上限，因此檢視者會繼續讀取共享執行，而不是自己執行程式。重新整理失敗後會在五分鐘後重試，而且只有在清掃至少還剩 25 秒（即面板自身執行的時間限制）時才會開始執行。排程執行只能使用清掃 90 秒中剩下的時間，因此逾時的執行會記錄為 `schedule_timed_out`，並在 `refreshTtlMs` 之後重試；這不會阻止檢視者的共享執行。
+- **它只涵蓋一組參數。** 當面板描述符的 `params` 與程式的 `defaultParams` 相同（或兩者皆為空）時，面板會讀取排程執行。使用其他參數的面板保留其平常的快取。
+- **它需要組織、`refreshMode: "ttl"`、至少 15 分鐘的 `refreshTtlMs` 和前景程式。** 缺少這些時儲存 `scheduledRefresh: true` 會失敗；背景程式目前還不共享執行。之後儲存時省略 `scheduledRefresh` 會保留該設定，傳入 `false` 會將其關閉，封存程式則會停止它。
+
+`get-data-program` 會傳回 `scheduledRefresh` 和一份 `orgSharedRun` 摘要（狀態、錯誤和完成時間，不含列本身，也不含列數），方便查看排程是否跟得上。
 
 ## 安全模型 {#security}
 
@@ -338,6 +353,6 @@ emit(rows, [
 ## 相關文件 {#related}
 
 - [擴充功能](/docs/extensions) ——資料程式與之共享安全姿態與共用模型的沙箱化 mini-app 基礎元件，但擁有自己的 UI。
-- [Actions](/docs/actions-overview) ——資料程式所建構於其上的 `run-code` 慣例與沙箱全域物件（`providerFetch`、`appAction` 等）。
+- [`run-code`](/docs/actions-agent-tools#production-code-execution) ——資料程式所建構於其上的 `run-code` 慣例與沙箱全域物件（`providerFetch`、`appAction` 等）。
 - [共用與隱私](/docs/sharing) ——資料程式所使用的、僅限組織內部、絕不公開的共用模型。
 - [安全性](/docs/security) ——框架的憑證處理與存取範圍限定不變量。

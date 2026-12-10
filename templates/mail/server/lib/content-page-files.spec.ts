@@ -1,9 +1,17 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { resetAppConfigForTests } from "@agent-native/core/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const auth = vi.hoisted(() => ({
   userEmail: "owner@example.com" as string | undefined,
 }));
+const discovery = vi.hoisted(() => ({
+  contentUrl: "https://content.agent-native.com",
+}));
 const invokeAgentAction = vi.hoisted(() => vi.fn());
+
+vi.mock("@agent-native/core/server/agent-discovery", () => ({
+  getBuiltinAgents: () => [{ id: "content", url: discovery.contentUrl }],
+}));
 
 vi.mock("@agent-native/core/a2a", () => ({
   invokeAgentAction,
@@ -36,7 +44,54 @@ function completed(output: unknown) {
 describe("Content page files", () => {
   beforeEach(() => {
     auth.userEmail = "owner@example.com";
+    discovery.contentUrl = "https://content.agent-native.com";
     invokeAgentAction.mockReset();
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    resetAppConfigForTests();
+  });
+
+  it("asks beta Content when Mail is served from beta", async () => {
+    vi.stubEnv("APP_URL", "https://beta.mail.agent-native.com");
+    resetAppConfigForTests();
+    invokeAgentAction.mockResolvedValue(completed(pageFile));
+    const { readContentPageFile } = await import("./content-page-files.js");
+
+    await readContentPageFile({ id: "plan-page" });
+
+    expect(invokeAgentAction).toHaveBeenCalledWith(
+      expect.objectContaining({
+        target: "https://beta.content.agent-native.com",
+        userEmail: "owner@example.com",
+        orgDomain: "example.com",
+        orgSecret: "org-secret",
+      }),
+    );
+  });
+
+  it("asks for Content by name on production, locally and on other hosts", async () => {
+    invokeAgentAction.mockResolvedValue(completed(pageFile));
+    const { readContentPageFile } = await import("./content-page-files.js");
+
+    for (const lane of [
+      {
+        mail: "https://mail.agent-native.com",
+        content: "https://content.agent-native.com",
+      },
+      { mail: "http://localhost:8085", content: "http://localhost:8083" },
+      {
+        mail: "https://mail.example.com",
+        content: "https://content.agent-native.com",
+      },
+    ]) {
+      vi.stubEnv("APP_URL", lane.mail);
+      resetAppConfigForTests();
+      discovery.contentUrl = lane.content;
+      await readContentPageFile({ id: "plan-page" });
+      expect(invokeAgentAction.mock.lastCall?.[0].target).toBe("content");
+    }
   });
 
   it("lists pages through Content's read-document-file as the signed-in person", async () => {
@@ -89,6 +144,97 @@ describe("Content page files", () => {
     });
   });
 
+  it("reads a page as a PDF and decodes its bytes", async () => {
+    const pdf = Buffer.from("%PDF-1.3\n%\xff\xfe\n", "latin1");
+    invokeAgentAction.mockResolvedValue(
+      completed({
+        ...pageFile,
+        format: "pdf",
+        filename: "Q3 plan.pdf",
+        encoding: "base64",
+        content: pdf.toString("base64"),
+        size: pdf.byteLength,
+      }),
+    );
+    const { readContentPageFile } = await import("./content-page-files.js");
+
+    const file = await readContentPageFile({ id: "plan-page", format: "pdf" });
+
+    expect(file.format).toBe("pdf");
+    expect(file.data.equals(pdf)).toBe(true);
+    expect(invokeAgentAction.mock.calls[0]?.[0].input).toMatchObject({
+      format: "pdf",
+    });
+  });
+
+  it("asks Content for serif type only for a serif PDF", async () => {
+    const pdf = Buffer.from("%PDF-1.3\n", "latin1");
+    invokeAgentAction.mockResolvedValue(
+      completed({
+        ...pageFile,
+        format: "pdf",
+        filename: "Q3 plan.pdf",
+        encoding: "base64",
+        content: pdf.toString("base64"),
+        size: pdf.byteLength,
+      }),
+    );
+    const { readContentPageFile } = await import("./content-page-files.js");
+
+    await readContentPageFile({
+      id: "plan-page",
+      format: "pdf",
+      font: "serif",
+    });
+    await readContentPageFile({ id: "plan-page", format: "pdf", font: "sans" });
+
+    expect(invokeAgentAction.mock.calls[0]?.[0].input).toMatchObject({
+      format: "pdf",
+      font: "serif",
+    });
+    expect(invokeAgentAction.mock.calls[1]?.[0].input).not.toHaveProperty(
+      "font",
+    );
+  });
+
+  it("refuses a PDF that isn't base64, isn't a PDF, or is cut short", async () => {
+    const { readContentPageFile } = await import("./content-page-files.js");
+    const pdf = Buffer.from("%PDF-1.3\n", "latin1");
+    const pdfFile = {
+      ...pageFile,
+      format: "pdf",
+      filename: "Q3 plan.pdf",
+      encoding: "base64",
+      content: pdf.toString("base64"),
+      size: pdf.byteLength,
+    };
+
+    invokeAgentAction.mockResolvedValue(
+      completed({ ...pdfFile, encoding: "utf8" }),
+    );
+    await expect(
+      readContentPageFile({ id: "plan-page", format: "pdf" }),
+    ).rejects.toMatchObject({ errorCode: "content_invalid_response" });
+
+    for (const content of [
+      Buffer.from("not a pdf!").toString("base64"),
+      "%%%%",
+      pdfFile.content.slice(0, -4),
+    ]) {
+      invokeAgentAction.mockResolvedValue(completed({ ...pdfFile, content }));
+      await expect(
+        readContentPageFile({ id: "plan-page", format: "pdf" }),
+      ).rejects.toMatchObject({ errorCode: "content_file_incomplete" });
+    }
+
+    invokeAgentAction.mockResolvedValue(
+      completed({ ...pdfFile, content: "JVBERi1=", size: 5 }),
+    );
+    await expect(
+      readContentPageFile({ id: "plan-page", format: "pdf" }),
+    ).rejects.toMatchObject({ errorCode: "content_file_incomplete" });
+  });
+
   it("refuses a file for another page or in another format", async () => {
     const { readContentPageFile } = await import("./content-page-files.js");
 
@@ -102,6 +248,13 @@ describe("Content page files", () => {
     invokeAgentAction.mockResolvedValue(completed(pageFile));
     await expect(
       readContentPageFile({ id: "plan-page", format: "csv" }),
+    ).rejects.toMatchObject({ errorCode: "content_invalid_response" });
+
+    invokeAgentAction.mockResolvedValue(
+      completed({ ...pageFile, format: "csv" }),
+    );
+    await expect(
+      readContentPageFile({ id: "plan-page" }),
     ).rejects.toMatchObject({ errorCode: "content_invalid_response" });
 
     invokeAgentAction.mockResolvedValue(
@@ -171,6 +324,38 @@ describe("Content page files", () => {
       errorCode: "collection_export_limit_exceeded",
       message: expect.stringContaining("too many rows"),
     });
+
+    invokeAgentAction.mockResolvedValue({
+      target: { url: "https://content.example.com" },
+      result: {
+        status: "failed",
+        output:
+          "Error running read-document-file: This page has text a PDF can't show yet. (errorCode: document_file_pdf_text_unsupported)",
+      },
+    });
+    await expect(
+      readContentPageFile({ id: "plan-page", format: "pdf" }),
+    ).rejects.toMatchObject({
+      statusCode: 422,
+      errorCode: "document_file_pdf_text_unsupported",
+      message: expect.stringContaining("Attach it as Markdown"),
+    });
+
+    invokeAgentAction.mockResolvedValue({
+      target: { url: "https://content.example.com" },
+      result: {
+        status: "failed",
+        output:
+          "Error running read-document-file: This page can't be attached as a PDF because it has over 200 pages. Attach it as Markdown instead. (errorCode: document_file_pdf_too_long)",
+      },
+    });
+    await expect(
+      readContentPageFile({ id: "plan-page", format: "pdf" }),
+    ).rejects.toMatchObject({
+      statusCode: 413,
+      errorCode: "document_file_pdf_too_long",
+      message: expect.stringContaining("too long or too wide"),
+    });
   });
 
   it("names an unknown refusal and an unreachable Content plainly", async () => {
@@ -185,6 +370,50 @@ describe("Content page files", () => {
     ).rejects.toMatchObject({
       statusCode: 409,
       errorCode: "content_page_unavailable",
+    });
+
+    invokeAgentAction.mockResolvedValue({
+      target: { url: "https://content.example.com" },
+      result: {
+        status: "failed",
+        output:
+          "Error running read-document-file: Invalid action parameters — format: Invalid enum value. Expected 'markdown' | 'csv', received 'pdf'.",
+      },
+    });
+    await expect(
+      readContentPageFile({ id: "plan-page", format: "pdf" }),
+    ).rejects.toMatchObject({
+      statusCode: 409,
+      errorCode: "content_page_pdf_unavailable",
+      message: expect.stringContaining("Attach it as Markdown"),
+    });
+
+    invokeAgentAction.mockResolvedValue({
+      target: { url: "https://content.example.com" },
+      result: {
+        status: "failed",
+        output:
+          "Error running read-document-file: Content couldn't make a PDF of this page. Attach it as Markdown instead. (errorCode: document_file_pdf_failed)",
+      },
+    });
+    await expect(
+      readContentPageFile({ id: "plan-page", format: "pdf" }),
+    ).rejects.toMatchObject({
+      statusCode: 409,
+      errorCode: "content_page_pdf_unavailable",
+      message: expect.stringContaining("Attach it as Markdown"),
+    });
+
+    invokeAgentAction.mockResolvedValue({
+      target: { url: "https://content.example.com" },
+      result: { status: "failed", output: "Error running it: boom" },
+    });
+    await expect(
+      readContentPageFile({ id: "plan-page", format: "pdf" }),
+    ).rejects.toMatchObject({
+      statusCode: 409,
+      errorCode: "content_page_unavailable",
+      message: expect.stringContaining("Check your access"),
     });
 
     invokeAgentAction.mockRejectedValue(new Error("connect ECONNREFUSED"));
@@ -223,6 +452,9 @@ describe("Content page files", () => {
         format: "csv",
       }),
     ).toBe("Tracker.csv");
+    expect(
+      attachmentNameForFile({ filename: "Poems.pdf", format: "pdf" }),
+    ).toBe("Poems.pdf");
     expect(attachmentNameForFile({ ...file, filename: "a/b\r\nc.exe" })).toBe(
       "a b c.exe.md",
     );

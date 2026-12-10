@@ -20,6 +20,7 @@ export const SETTINGS_PAGE_IDS = {
   integrations: "integrations",
   apiKeys: "api-keys",
   model: "model",
+  approvals: "approvals",
   instructions: "instructions",
   personalization: "personalization",
   memory: "memory",
@@ -138,6 +139,7 @@ const TAB_REDIRECTS: Readonly<Record<string, SettingsRedirect>> = {
   agent: { page: "model" },
   "agent:overview": { page: "model" },
   providers: { page: "model" },
+  "agent:approvals": { page: "approvals" },
   "agent:personalization": { page: "personalization" },
   "agent:resources": { page: "files" },
   "agent:resources:files": { page: "files" },
@@ -288,6 +290,7 @@ export function legacySettingsTabIdsForPage(
     case "api-keys":
       return ["keys", "secrets"];
     case "model":
+    case "approvals":
       return ["agent"];
     case "personalization":
       return ["agent:personalization"];

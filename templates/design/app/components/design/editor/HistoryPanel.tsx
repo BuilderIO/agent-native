@@ -1,31 +1,43 @@
+import { useFormatters, useT } from "@agent-native/core/client/i18n";
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
-  IconArrowLeft,
-  IconHistory,
-  IconLoader2,
-  IconRestore,
-} from "@tabler/icons-react";
-import { useQueryClient } from "@tanstack/react-query";
+  Drawer,
+  DrawerDescription,
+  DrawerHeader,
+  DrawerPopup,
+  DrawerTitle,
+} from "@agent-native/toolkit/ui/base-ui/drawer";
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from "@agent-native/toolkit/ui/base-ui/item";
+import { ScrollArea } from "@agent-native/toolkit/ui/base-ui/scroll-area";
+import { Separator } from "@agent-native/toolkit/ui/base-ui/separator";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import {
+  ArrowLeftIcon,
+  CounterClockwiseClockIcon,
+  ExclamationTriangleIcon,
+  ResetIcon,
+} from "@radix-ui/react-icons";
+import { isBoardFile } from "@shared/board-file";
 import { useState } from "react";
-import { toast } from "sonner";
 
 import { DesignThumbnail } from "@/components/design/DesignThumbnail";
-import { Button } from "@/components/ui/button";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Separator } from "@/components/ui/separator";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   useDesignVersion,
   useDesignVersions,
   useRestoreDesignVersion,
   type DesignVersionListEntry,
 } from "@/hooks/use-design-versions";
+import { flushDesignEditorSaves } from "@/lib/design-chat-history";
 
 interface HistoryPanelProps {
   designId: string;
@@ -35,31 +47,58 @@ interface HistoryPanelProps {
   onRestored?: () => void;
 }
 
-function formatRelativeTime(dateStr: string | null): string {
-  if (!dateStr) return "Unknown time"; /* i18n-ignore */
+type Translate = ReturnType<typeof useT>;
+type Formatters = ReturnType<typeof useFormatters>;
+
+function formatRelativeTime(
+  dateStr: string | null,
+  t: Translate,
+  formatters: Formatters,
+): string {
+  if (!dateStr) return t("historyPanel.unknownTime");
   const then = new Date(dateStr).getTime();
-  if (!Number.isFinite(then)) return "Unknown time"; /* i18n-ignore */
+  if (!Number.isFinite(then)) return t("historyPanel.unknownTime");
   const diffMs = Date.now() - then;
   const diffMin = Math.floor(diffMs / 60_000);
   const diffHr = Math.floor(diffMs / 3_600_000);
   const diffDay = Math.floor(diffMs / 86_400_000);
-  if (diffMin < 1) return "Just now"; /* i18n-ignore */
-  if (diffMin < 60) return `${diffMin}m ago`; /* i18n-ignore */
-  if (diffHr < 24) return `${diffHr}h ago`; /* i18n-ignore */
-  if (diffDay < 7) return `${diffDay}d ago`; /* i18n-ignore */
-  return new Date(dateStr).toLocaleDateString();
+  const options: Intl.RelativeTimeFormatOptions = { numeric: "auto" };
+  if (diffMin < 1) return formatters.formatRelativeTime(0, "second", options);
+  if (diffMin < 60)
+    return formatters.formatRelativeTime(-diffMin, "minute", options);
+  if (diffHr < 24)
+    return formatters.formatRelativeTime(-diffHr, "hour", options);
+  if (diffDay < 7)
+    return formatters.formatRelativeTime(-diffDay, "day", options);
+  return formatters.formatDate(dateStr);
 }
 
-function versionTitle(version: DesignVersionListEntry): string {
+function versionTitle(
+  version: Pick<DesignVersionListEntry, "label" | "source">,
+  t: Translate,
+): string {
   if (version.label?.trim()) return version.label.trim();
-  if (version.source === "chat") return "After chat edit"; /* i18n-ignore */
-  return "Saved version"; /* i18n-ignore */
+  if (version.source === "chat") return t("historyPanel.afterChatEdit");
+  return t("historyPanel.savedVersion");
 }
 
-function fileCountLabel(count: number): string {
-  return count === 1
-    ? "1 screen" /* i18n-ignore */
-    : `${count} screens`; /* i18n-ignore */
+function LoadError({
+  message,
+  onRetry,
+}: {
+  message: string;
+  onRetry: () => void;
+}) {
+  const t = useT();
+  return (
+    <div className="col-span-full flex flex-col items-center gap-3 p-6 text-center">
+      <ExclamationTriangleIcon className="text-fg-subtle" />
+      <p className="type-label">{message}</p>
+      <Button variant="outline" onClick={onRetry} color="gray">
+        {t("designEditor.tryAgain")}
+      </Button>
+    </div>
+  );
 }
 
 export function HistoryPanel({
@@ -69,7 +108,8 @@ export function HistoryPanel({
   canRestore = true,
   onRestored,
 }: HistoryPanelProps) {
-  const queryClient = useQueryClient();
+  const t = useT();
+  const formatters = useFormatters();
   const [selectedVersionId, setSelectedVersionId] = useState<string | null>(
     null,
   );
@@ -83,17 +123,21 @@ export function HistoryPanel({
   const versions = versionsQuery.data?.versions ?? [];
   const selectedVersion =
     versionQuery.data?.id === selectedVersionId ? versionQuery.data : undefined;
+  const versionDetailFailed =
+    !!selectedVersionId && versionQuery.isError && !versionQuery.isFetching;
   const versionDetailPending =
     !!selectedVersionId &&
+    !versionDetailFailed &&
     (versionQuery.isLoading ||
       versionQuery.isFetching ||
       selectedVersion?.id !== selectedVersionId);
   const previewFiles =
     selectedVersion?.files.filter(
       (file) =>
-        file.fileType === "html" ||
-        file.filename.endsWith(".html") ||
-        file.filename.endsWith(".htm"),
+        !isBoardFile(file.filename) &&
+        (file.fileType === "html" ||
+          file.filename.endsWith(".html") ||
+          file.filename.endsWith(".htm")),
     ) ?? [];
 
   const handleClose = (nextOpen: boolean) => {
@@ -102,24 +146,30 @@ export function HistoryPanel({
   };
 
   const handleRestore = async () => {
-    if (!selectedVersionId || versionDetailPending) return;
+    if (
+      !selectedVersionId ||
+      versionDetailPending ||
+      !selectedVersion ||
+      restoreVersion.isPending
+    )
+      return;
     try {
+      await flushDesignEditorSaves();
       await restoreVersion.mutateAsync({
         designId,
         versionId: selectedVersionId,
       });
-      await queryClient.invalidateQueries({
-        queryKey: ["action", "get-design", { id: designId }],
+      toast.add({
+        type: "success",
+        title: t("historyPanel.versionRestored"),
       });
-      await queryClient.invalidateQueries({
-        queryKey: ["action", "list-design-versions"],
-      });
-      toast.success("Version restored" /* i18n-ignore */);
       onRestored?.();
       handleClose(false);
     } catch (error) {
-      const fallbackDescription = "Please try again." /* i18n-ignore */;
-      toast.error("Couldn't restore version" /* i18n-ignore */, {
+      const fallbackDescription = t("historyPanel.tryAgain");
+      toast.add({
+        type: "error",
+        title: t("historyPanel.restoreFailed"),
         description:
           error instanceof Error ? error.message : fallbackDescription,
       });
@@ -127,57 +177,58 @@ export function HistoryPanel({
   };
 
   return (
-    <Sheet open={open} onOpenChange={handleClose}>
-      <SheetContent side="right" className="w-[92vw] max-w-[640px] p-0">
-        <SheetHeader className="px-4 pt-4 pb-0">
-          <SheetTitle className="flex items-center gap-2 text-sm font-medium">
+    <Drawer side="right" open={open} onOpenChange={handleClose}>
+      <DrawerPopup>
+        <DrawerHeader>
+          <DrawerTitle className="flex items-center gap-2">
             {selectedVersionId ? (
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                color="gray"
                 onClick={() => setSelectedVersionId(null)}
-                className="inline-flex min-w-0 items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
               >
-                <IconArrowLeft size={15} />
+                <ArrowLeftIcon />
                 <span>{"History" /* i18n-ignore */}</span>
-              </button>
+              </Button>
             ) : (
               <>
-                <IconHistory
-                  size={16}
-                  className="text-[var(--design-editor-accent-color)]"
-                />
+                <CounterClockwiseClockIcon className="text-fg-brand" />
                 <span>{"History" /* i18n-ignore */}</span>
               </>
             )}
-          </SheetTitle>
-          <SheetDescription className="sr-only">
+          </DrawerTitle>
+          <DrawerDescription className="sr-only">
             {"Browse and restore saved design versions" /* i18n-ignore */}
-          </SheetDescription>
-        </SheetHeader>
+          </DrawerDescription>
+        </DrawerHeader>
 
-        <Separator className="mt-3" />
+        <Separator />
 
         {selectedVersionId ? (
-          <div className="flex h-[calc(100%_-_60px)] flex-col">
-            <div className="border-b border-border px-4 py-3">
+          <div className="flex min-h-0 flex-1 flex-col">
+            <div
+              className="border-b border-line-subtle p-4"
+              hidden={versionDetailFailed}
+            >
               {versionDetailPending ? (
-                <div className="space-y-2">
-                  <Skeleton className="h-4 w-2/3" />
-                  <Skeleton className="h-3 w-1/3" />
+                <div className="flex flex-col gap-2">
+                  <Skeleton className="w-2/3" />
+                  <Skeleton className="w-1/3" />
                 </div>
               ) : (
                 <>
-                  <p className="truncate text-sm font-medium">
+                  <p className="type-label truncate">
                     {
                       selectedVersion
-                        ? versionTitle(selectedVersion)
+                        ? versionTitle(selectedVersion, t)
                         : "Snapshot unavailable" /* i18n-ignore */
                     }
                   </p>
-                  <p className="mt-0.5 text-[11px] text-muted-foreground">
+                  <p className="type-caption text-fg-muted">
                     {
                       selectedVersion
-                        ? `${new Date(selectedVersion.createdAt ?? "").toLocaleString()} · ${fileCountLabel(selectedVersion.fileCount)}`
+                        ? `${new Date(selectedVersion.createdAt ?? "").toLocaleString()} · ${t("historyPanel.screenCount", { count: previewFiles.length })}`
                         : "Snapshot unavailable" /* i18n-ignore */
                     }
                   </p>
@@ -189,27 +240,29 @@ export function HistoryPanel({
               <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2">
                 {versionDetailPending ? (
                   Array.from({ length: 4 }).map((_, index) => (
-                    <Skeleton
-                      key={index}
-                      className="aspect-video w-full rounded-lg"
-                    />
+                    <Skeleton key={index} className="aspect-video w-full" />
                   ))
+                ) : versionDetailFailed ? (
+                  <LoadError
+                    message={t("designEditor.versionHistory.loadVersionError")}
+                    onRetry={() => void versionQuery.refetch()}
+                  />
                 ) : previewFiles.length ? (
                   previewFiles.map((file) => (
                     <div key={file.id ?? file.filename} className="min-w-0">
-                      <div className="overflow-hidden rounded-lg border border-border">
+                      <div className="overflow-hidden rounded-card border border-line">
                         <DesignThumbnail
                           html={file.content}
                           designId={designId}
                         />
                       </div>
-                      <p className="mt-1.5 truncate text-[11px] text-muted-foreground">
+                      <p className="type-caption truncate text-fg-muted">
                         {file.filename}
                       </p>
                     </div>
                   ))
                 ) : (
-                  <div className="col-span-full py-12 text-center text-xs text-muted-foreground">
+                  <div className="type-caption col-span-full py-12 text-center text-fg-muted">
                     {"No screen previews in this snapshot" /* i18n-ignore */}
                   </div>
                 )}
@@ -217,74 +270,76 @@ export function HistoryPanel({
             </ScrollArea>
 
             {canRestore ? (
-              <div className="border-t border-border p-3">
+              <div className="border-t border-line-subtle p-3">
                 <Button
-                  size="sm"
                   className="w-full"
                   onClick={() => void handleRestore()}
-                  disabled={restoreVersion.isPending || versionDetailPending}
+                  disabled={
+                    restoreVersion.isPending ||
+                    versionDetailPending ||
+                    !selectedVersion
+                  }
                 >
-                  {restoreVersion.isPending ? (
-                    <IconLoader2 size={15} className="mr-1.5 animate-spin" />
-                  ) : (
-                    <IconRestore size={15} className="mr-1.5" />
-                  )}
+                  {restoreVersion.isPending ? <Spinner /> : <ResetIcon />}
                   {"Restore this version" /* i18n-ignore */}
                 </Button>
               </div>
             ) : null}
           </div>
         ) : (
-          <ScrollArea className="h-[calc(100%_-_60px)]">
+          <ScrollArea className="min-h-0 flex-1">
             {versionsQuery.isLoading ? (
-              <div className="space-y-2 p-3">
+              <div className="flex flex-col gap-2 p-3">
                 {Array.from({ length: 5 }).map((_, index) => (
-                  <Skeleton key={index} className="h-16 w-full rounded-md" />
+                  <div key={index} className="h-16">
+                    <Skeleton className="h-full w-full" />
+                  </div>
                 ))}
               </div>
+            ) : versionsQuery.isError && !versions.length ? (
+              <LoadError
+                message={t("designEditor.versionHistory.loadListError")}
+                onRetry={() => void versionsQuery.refetch()}
+              />
             ) : versions.length ? (
               <div className="p-2">
                 {versions.map((version) => (
-                  <button
+                  <Item
                     key={version.id}
-                    type="button"
+                    render={<button type="button" />}
                     onClick={() => setSelectedVersionId(version.id)}
-                    className="w-full rounded-md px-3 py-2.5 text-left transition-colors hover:bg-accent"
                   >
-                    <div className="flex min-w-0 items-start gap-3">
-                      <div className="mt-1 h-2 w-2 flex-shrink-0 rounded-full bg-[var(--design-editor-accent-color)]" />
-                      <div className="min-w-0 flex-1">
-                        <div className="flex min-w-0 items-center gap-2">
-                          <p className="truncate text-sm font-medium">
-                            {versionTitle(version)}
-                          </p>
-                          <span className="flex-shrink-0 text-[10px] text-muted-foreground">
-                            {fileCountLabel(version.fileCount)}
-                          </span>
-                        </div>
-                        <p className="mt-0.5 text-[11px] text-muted-foreground">
-                          {formatRelativeTime(version.createdAt)}
-                        </p>
-                      </div>
-                    </div>
-                  </button>
+                    <ItemMedia>
+                      <Badge dot color="accent" aria-hidden="true" />
+                    </ItemMedia>
+                    <ItemContent>
+                      <ItemTitle>{versionTitle(version, t)}</ItemTitle>
+                      <ItemDescription>
+                        {formatRelativeTime(version.createdAt, t, formatters)}
+                      </ItemDescription>
+                    </ItemContent>
+                    <ItemActions>
+                      <span className="type-caption text-fg-muted">
+                        {t("historyPanel.screenCount", {
+                          count: version.screenCount,
+                        })}
+                      </span>
+                    </ItemActions>
+                  </Item>
                 ))}
               </div>
             ) : (
-              <div className="px-6 py-14 text-center">
-                <IconHistory
-                  size={24}
-                  className="mx-auto mb-3 text-muted-foreground/60"
-                />
-                <p className="text-sm font-medium">
+              <div className="flex flex-col items-center gap-3 p-6 text-center">
+                <CounterClockwiseClockIcon className="text-fg-subtle" />
+                <p className="type-label">
                   {"No saved versions yet" /* i18n-ignore */}
                 </p>
               </div>
             )}
           </ScrollArea>
         )}
-      </SheetContent>
-    </Sheet>
+      </DrawerPopup>
+    </Drawer>
   );
 }
 

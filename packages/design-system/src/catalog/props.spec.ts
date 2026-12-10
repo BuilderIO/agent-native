@@ -14,6 +14,7 @@ import {
   propAttribute,
   propAttributes,
   RADII,
+  BAR_SIZES,
   CONTROL_SIZES,
   sizeProp,
   TEXT_SIZES,
@@ -44,6 +45,23 @@ describe("propAttributes", () => {
     });
   });
 
+  it("reads only enumerable, own styling props", () => {
+    const props = Object.create({ size: "sm" });
+    Object.defineProperties(props, {
+      highContrast: { value: true },
+      children: {
+        enumerable: true,
+        get() {
+          throw new Error("Unrelated prop was read");
+        },
+      },
+    });
+    expect(propAttributes(defs, props)).toEqual({
+      "data-size": "md",
+      "data-variant": "solid",
+    });
+  });
+
   it("throws on a value the definition doesn't allow", () => {
     expect(() => propAttributes(defs, { variant: "outline" })).toThrow(
       'variant="outline" is not one of solid, soft',
@@ -61,7 +79,8 @@ describe("the catalog's props", () => {
     variant: VARIANTS,
     color: COLORS,
     radius: RADII,
-    size: [...TEXT_SIZES, ...CONTROL_SIZES],
+    // oracle-change(item-row-size): item and item-group add the popover row size xs
+    size: [...TEXT_SIZES, ...CONTROL_SIZES, ...BAR_SIZES, "xs"],
   };
   const defsOf = (part: (typeof PARTS)[number]) => [
     ...(part.props ? [["", part.props] as const] : []),

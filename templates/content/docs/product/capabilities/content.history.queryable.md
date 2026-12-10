@@ -6,7 +6,7 @@ name: "History"
 user_promise: "History is a full-height, access-scoped surface for inspecting and recovering meaningful change."
 primary_user_job: "Find what changed, compare it in context, and recover safely without reconstructing the story from notifications."
 kind: "primitive"
-state: "approved_shape"
+state: "in_progress"
 publicness: "public"
 availability: "universal"
 dependencies: ["content.event.committed"]
@@ -24,9 +24,13 @@ proof_requirements:
     "Typed body and property diff plus recovery routes",
     "UI/Action parity, denial, concurrency, and export evidence",
   ]
-evidence: []
+evidence:
+  [
+    "../../../actions/document-history.db.test.ts",
+    "../../../actions/undo-document-change.db.test.ts",
+  ]
 superseded_by: null
-last_reviewed: "2026-09-14"
+last_reviewed: "2026-12-01"
 ---
 
 # History
@@ -65,17 +69,19 @@ Given a person can read a Revision but lacks authority to edit a narrower Versio
 
 ## Current evidence
 
-Current document versions, restore actions, and editor history UI demonstrate snapshot-oriented substrate. They do not prove access-scoped Event/Revision queryability, typed diffs, or complete recovery semantics; this remains `approved_shape`.
+Current document versions, restore actions, and editor history UI demonstrate snapshot-oriented substrate. They do not prove access-scoped Event/Revision queryability, typed diffs, or complete recovery semantics.
 
 Page history groups title/body recovery checkpoints by an explicit human editor session, agent run, or operation. Human sessions end on navigation, reload, restore, or five minutes of inactivity; separate tabs have separate identities. Grouping organizes the list without turning each autosave into a top-level entry. Metadata pagination and selected-checkpoint reads keep older recovery states reachable without loading every body. Restore prepares against the current document revision and preserves the displaced title/body in the same transaction as replacement.
 
-This Page recovery surface is narrower than the capability above: it does not supply cross-object Event queries, typed diffs, selective field recovery, or named Page Versions. Independent acceptance of those contracts remains required before changing the capability state.
+This Page recovery surface is narrower than the capability above: it does not supply cross-object Event queries, typed diffs, selective field recovery, or named Page Versions. Independent acceptance of those contracts remains required before this Capability is verified.
 
 Page recovery replays serialized title/body content, including references. Inline collections omitted by the restored body follow ordinary save removal semantics; restoring an older reference does not recover a separately deleted collection object or its data.
 
 Linked local files keep their file as the source of truth. Their checkpoints remain readable, but this SQL restore action rejects replacement until a revision-guarded source write and history reconciliation protocol is available; changing only the SQL mirror must never be reported as restoring the file.
 
 Trash now adds a narrower recovery browser with an authorized, read-only Page-body preview and persisted purge receipts/outcomes. The preview is currently body-focused: it does not expose full typed Properties, comments, or checkpoint History. Purge operation records are deletion evidence, not the access-scoped cross-object Event/Revision query model required by this capability.
+
+Page History is now readable by agents: shared Actions list a Page's History entries and checkpoints, read one checkpoint, and return what one entry changed, and every agent edit's receipt names the History entry it made. One entry can be undone against the Page as it is now, block by block: blocks no one has touched since go back, blocks a later edit changed stay and are reported, and the undo is its own History entry with an idempotency key. People can view and undo an agent's changes from the History panel. Database tests cover entry reads, access, undo with later edits kept, and replayed undo requests. This is a per-Page slice, not cross-object queries or typed Property diffs, so this Capability is `in_progress`.
 
 ## Proof plan
 

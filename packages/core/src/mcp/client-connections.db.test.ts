@@ -8,6 +8,7 @@ let failRead = false;
 vi.mock("./connect-store.js", () => ({ ensureConnectTables: async () => {} }));
 vi.mock("./oauth-store.js", () => ({ ensureOAuthTables: async () => {} }));
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => ({
     execute: async (input: Parameters<DbExec["execute"]>[0]) => {
       if (failRead) throw new Error("database unavailable");
@@ -29,7 +30,7 @@ const now = 1_800_000_000_000;
 beforeEach(async () => {
   vi.spyOn(Date, "now").mockReturnValue(now);
   failRead = false;
-  db = await createTestPglite();
+  db = await createTestPglite({ reuseEmptyBootstrap: true });
   await db.exec(`CREATE TABLE mcp_oauth_clients(client_id TEXT PRIMARY KEY,client_name TEXT);
  CREATE TABLE mcp_oauth_refresh_tokens(client_id TEXT,owner_email TEXT,issued_for_email TEXT,org_id TEXT,resource TEXT,expires_at BIGINT,revoked_at BIGINT,last_used_at BIGINT);
  CREATE TABLE mcp_connect_tokens(id TEXT,client_name TEXT,owner_email TEXT,org_id TEXT,resource TEXT,kind TEXT,created_at BIGINT,expires_at BIGINT,revoked_at BIGINT,last_used_at BIGINT);`);

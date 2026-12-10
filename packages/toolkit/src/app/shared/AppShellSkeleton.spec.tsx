@@ -42,6 +42,31 @@ function firstPaintFixture(): AppShellFirstPaintHome {
   };
 }
 
+describe("AppShellSkeleton first-paint home frame", () => {
+  it("paints the app's own frame and composer fallback instead of the default sidebar and header", () => {
+    const markup = renderToStaticMarkup(
+      <MemoryRouter>
+        <AppShellSkeleton
+          layout="prompt-library"
+          firstPaintHome={{
+            ...firstPaintFixture(),
+            frame: (main) => <div data-own-frame>{main}</div>,
+            composerFallback: <i data-own-composer-fallback />,
+          }}
+        />
+      </MemoryRouter>,
+    );
+    document.body.innerHTML = markup;
+    const home = document.querySelector("[data-agent-native-first-paint-home]");
+    expect(
+      home?.querySelector("[data-own-frame] .agent-prompt-home"),
+    ).not.toBeNull();
+    expect(home?.querySelector("[data-own-composer-fallback]")).not.toBeNull();
+    expect(home?.querySelector("header")).toBeNull();
+    document.body.innerHTML = "";
+  });
+});
+
 describe("AppShellSkeleton first-paint home before first run", () => {
   afterEach(() => {
     document.documentElement.removeAttribute(FIRST_RUN_PENDING_ATTRIBUTE);

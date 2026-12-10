@@ -8,7 +8,7 @@ order: 13
 roadmap_status: "partially_implemented"
 summary: "Use typed defaults, formulas, validation, and rendering so ordinary data stays consistent."
 example_workflow: "An operations lead creates a request Collection whose defaults fill the creator and timestamp, formulas calculate cost, validation rejects an impossible quantity, and a guarded budget change explains its consequences before committing."
-works_today: "Content has a broad typed Property system, formulas and computed fields, editable values, form-required fields, audit fields, and several useful validation donors."
+works_today: "Content has a broad typed Property system: fifteen editable types including relations, files, and Blocks, plus formulas, rollups, IDs, and created and edited audit fields, with form-required fields and several validation donors. Unsafe Property type changes and stale Property writes are refused, unused select options can be removed, and ⌘Z undoes Property changes."
 remains: "Defaults, formulas, validation, conditional rendering, guarded changes, typed errors, and time semantics need one expression language and one coherent configuration surface across every Property type."
 required_capabilities:
   [
@@ -27,7 +27,7 @@ enhancing_capabilities:
 increments: []
 feature_proof: null
 publicness: "public"
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Feature 13: Data that keeps itself right

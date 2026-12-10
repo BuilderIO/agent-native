@@ -15,9 +15,11 @@ import {
   enterDirectMode,
   gotoEditor,
   installBridge,
+  must,
   pickFrameMode,
   selectByText,
   openAppMenuSubmenu,
+  openPageOverview,
   selectTool,
   type ToolbarTool,
 } from "./helpers";
@@ -122,8 +124,20 @@ function toolButton(page: Page, name: string): Locator {
   return page.locator(`button[aria-label="${name}"]`).first();
 }
 
+// oracle-change: the Frame group's main button takes the armed tool's name, shapes and Page included.
+async function expectToolArmed(page: Page, tool: ToolbarTool): Promise<void> {
+  await expect(
+    page
+      .locator("[data-design-bottom-toolbar]")
+      .getByRole("button", { name: tool, exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+}
+
 function modeButton(page: Page, mode: "edit" | "interact"): Locator {
-  return page.locator(`[data-design-top-bar] [data-design-mode="${mode}"]`);
+  const label = mode === "edit" ? "Design" : "Interact";
+  return page.locator(
+    `[data-design-bottom-toolbar] button[aria-label="${label}"]`,
+  );
 }
 
 function roundedBox(
@@ -187,9 +201,7 @@ function topLevelScreenLayerRow(page: Page, name: string): Locator {
 async function topLevelScreenLayerNames(page: Page): Promise<string[]> {
   return page
     .getByRole("tree", { name: "Layers" })
-    .locator(
-      '[role="treeitem"][aria-level="1"] [data-layer-row-button] span[title]',
-    )
+    .locator('[role="treeitem"][aria-level="1"] span[title]')
     .evaluateAll((nodes) =>
       nodes.map((node) => node.getAttribute("title") ?? ""),
     );
@@ -205,67 +217,15 @@ async function dispatchLayerRowDrag(
   const target = topLevelScreenLayerRow(page, targetName);
   await expect(source).toBeVisible();
   await expect(target).toBeVisible();
-  await page.evaluate(
-    ({ sourceName, targetName, targetY }) => {
-      const find = (name: string) => {
-        const row = Array.from(
-          document.querySelectorAll<HTMLElement>(
-            '[role="treeitem"][aria-level="1"]',
-          ),
-        ).find((candidate) =>
-          Array.from(candidate.querySelectorAll("span[title]")).some(
-            (label) => label.getAttribute("title") === name,
-          ),
-        );
-        if (!row) throw new Error(`missing screen layer row ${name}`);
-        return row;
-      };
-      const source = find(sourceName);
-      const target = find(targetName);
-      const dataTransfer = new DataTransfer();
-      const sourceRect = source.getBoundingClientRect();
-      const targetRect = target.getBoundingClientRect();
-      const targetClientY =
-        targetY === "top" ? targetRect.top + 2 : targetRect.bottom - 2;
-      source.dispatchEvent(
-        new DragEvent("dragstart", {
-          bubbles: true,
-          cancelable: true,
-          clientX: sourceRect.left + 24,
-          clientY: sourceRect.top + sourceRect.height / 2,
-          dataTransfer,
-        }),
-      );
-      target.dispatchEvent(
-        new DragEvent("dragover", {
-          bubbles: true,
-          cancelable: true,
-          clientX: targetRect.left + 24,
-          clientY: targetClientY,
-          dataTransfer,
-        }),
-      );
-      target.dispatchEvent(
-        new DragEvent("drop", {
-          bubbles: true,
-          cancelable: true,
-          clientX: targetRect.left + 24,
-          clientY: targetClientY,
-          dataTransfer,
-        }),
-      );
-      source.dispatchEvent(
-        new DragEvent("dragend", {
-          bubbles: true,
-          cancelable: true,
-          clientX: targetRect.left + 24,
-          clientY: targetClientY,
-          dataTransfer,
-        }),
-      );
+  const targetBox = await target.boundingBox();
+  if (!targetBox) throw new Error(`screen layer row ${targetName} has no box`);
+  // oracle-change: the rebuilt Layers tree reads drag state from rendered React state, so a synchronous burst of synthetic drag events is ignored; a real pointer drag drives it
+  await source.dragTo(target, {
+    targetPosition: {
+      x: 24,
+      y: targetY === "top" ? 2 : targetBox.height - 2,
     },
-    { sourceName, targetName, targetY },
-  );
+  });
 }
 
 function screenShell(page: Page, name = "Home"): Locator {
@@ -451,10 +411,7 @@ async function createDraftPrimitive(
 ): Promise<void> {
   const before = await primitiveNodeIdsInDesign(page);
   await selectTool(page, toolName);
-  await expect(toolButton(page, toolName)).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await expectToolArmed(page, toolName);
   await page.waitForTimeout(150);
   await dragBetween(page, drag.start, drag.end);
   await expect(toolButton(page, "Move")).toHaveAttribute(
@@ -967,18 +924,26 @@ async function insertTextByDrag(
     "aria-pressed",
     "true",
   );
-  await dragBetween(
-    page,
-    {
-      x: cardBox.x + cardBox.width * 0.28,
-      y: cardBox.y + cardBox.height * 0.28,
-    },
-    {
-      x: cardBox.x + cardBox.width * 0.64,
-      y: cardBox.y + cardBox.height * 0.38,
-    },
-  );
+  await dragBetween(page, ...textDragPoints(cardBox));
   await replaceActiveText(page, text);
+}
+
+function textDragPoints(cardBox: {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}): [{ x: number; y: number }, { x: number; y: number }] {
+  return [
+    {
+      x: Math.round(cardBox.x + cardBox.width * 0.28),
+      y: Math.round(cardBox.y + cardBox.height * 0.28),
+    },
+    {
+      x: Math.round(cardBox.x + cardBox.width * 0.64),
+      y: Math.round(cardBox.y + cardBox.height * 0.38),
+    },
+  ];
 }
 
 async function waitForScreenDeletion(page: Page): Promise<void> {
@@ -1084,13 +1049,7 @@ function expectPathStartsInsideViewBox(vector: VectorPrimitiveSummary): void {
 }
 
 async function restoreHome(page: Page): Promise<void> {
-  const allScreens = page.getByRole("button", {
-    name: "All screens",
-    exact: true,
-  });
-  if (await allScreens.isVisible()) {
-    await allScreens.click();
-  }
+  await openPageOverview(page);
   await homeLayerRow(page).click();
   await expect(toolButton(page, "Move")).toHaveAttribute(
     "aria-pressed",
@@ -1202,16 +1161,26 @@ test("top bar modes toggle the editor mode buttons", async ({ page }) => {
 
   await modeButton(page, "interact").click();
   await expect(
-    page.locator("[data-design-top-bar] [data-design-interact-route]"),
+    page.locator("[data-design-bottom-toolbar] [data-design-interact-route]"),
   ).toBeVisible();
-  // Interact has no bottom toolbar; the canvas tools return with Design.
+  // oracle-change: Interact keeps the bottom toolbar for its mode switch and zoom; only the tool groups leave, and return with Design.
   const toolbarGroups = () =>
     page
       .locator("[data-design-bottom-toolbar] [data-design-toolbar-group]")
       .evaluateAll((groups) =>
         groups.map((group) => group.getAttribute("data-design-toolbar-group")),
       );
-  await expect(page.locator("[data-design-bottom-toolbar]")).toHaveCount(0);
+  // oracle-change: Interact brings its own Select, Ask agent, Image, Comment and Capture controls (ENG-14611) in place of the Design tool groups; shapes live in the Frame group.
+  await expect
+    .poll(toolbarGroups)
+    .toEqual([
+      "select",
+      "ask-agent",
+      "image",
+      "comment",
+      "capture",
+      "commands",
+    ]);
   await modeButton(page, "edit").click();
   await expect(modeButton(page, "edit")).toHaveAttribute(
     "aria-pressed",
@@ -1225,29 +1194,79 @@ test("top bar modes toggle the editor mode buttons", async ({ page }) => {
     .toEqual(homeBox);
   await expect
     .poll(toolbarGroups)
-    .toEqual(["move", "frame", "shapes", "text", "pen", "comment"]);
+    .toEqual([
+      "move",
+      "frame",
+      "text",
+      "pen",
+      "image",
+      "ask-agent",
+      "comment",
+      "commands",
+    ]);
+});
+
+test.describe("compact project title menu", () => {
+  test.use({ viewport: { width: 390, height: 850 } });
+
+  test("the delete confirmation owns focus and returns it to the title", async ({
+    page,
+  }) => {
+    // oracle-change: the title is a rename button now; Delete lives under File in the app menu as "Move to trash", and focus returns to the app menu trigger
+    const title = page.locator("[data-design-app-menu-trigger]");
+    const dialog = page.getByRole("alertdialog");
+    const cancel = dialog.getByRole("button", { name: "Cancel", exact: true });
+    const confirm = dialog.getByRole("button", { name: "Delete", exact: true });
+    // oracle-change: at 390px Text folds into More tools, so the dialog's swallowed T shortcut is checked on Move, which stays in the toolbar and keeps the pointer.
+    const moveTool = toolButton(page, "Move");
+    await title.focus();
+    for (const close of ["Escape", "Cancel"]) {
+      await page.keyboard.press("Enter");
+      await page.getByRole("menuitem", { name: "File", exact: true }).focus();
+      await page.keyboard.press("ArrowRight");
+      const trash = page.getByRole("menuitem", {
+        name: "Move to trash…",
+        exact: true,
+      });
+      await expect(trash).toBeVisible();
+      await trash.focus();
+      await expect(trash).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(cancel).toBeFocused();
+      await page.keyboard.press("Shift+Tab");
+      await expect(confirm).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(cancel).toBeFocused();
+      await page.keyboard.press("t");
+      await expect(moveTool).toHaveAttribute("aria-pressed", "true");
+      await expect(cancel).toBeFocused();
+      await page.keyboard.press(close === "Cancel" ? "Enter" : "Escape");
+      await expect(page.locator('[role="alertdialog"]')).toHaveCount(0);
+      await expect(title).toBeFocused();
+    }
+  });
 });
 
 test("keyboard shortcuts dialog opens without remounting the overview iframe", async ({
   page,
 }) => {
-  const railBox = await page
-    .getByRole("navigation", { name: "Design workspace" })
-    .boundingBox();
+  // oracle-change: the workspace rail is gone; the left column (File tab with the Layers panel) opens at its default width.
+  const leftBox = await page.locator("[data-design-left-column]").boundingBox();
   const layersBox = await page
     .getByRole("complementary", { name: "Layers" })
     .boundingBox();
-  // The rail is 7 baseline units (`--design-chrome-rail-width`); the Layers
-  // panel opens at its default width beside it.
-  expect(railBox?.width).toBe(56);
-  expect(layersBox).not.toBeNull();
+  expect(leftBox?.width).toBe(DEFAULT_LEFT_SIDEBAR_WIDTH);
+  const layers = must(layersBox, "Layers panel");
+  const left = must(leftBox, "left column");
   expect(
-    Math.abs(
-      layersBox!.x +
-        layersBox!.width -
-        (railBox!.width + DEFAULT_LEFT_SIDEBAR_WIDTH),
-    ),
+    Math.abs(layers.x + layers.width - (left.x + left.width)),
   ).toBeLessThanOrEqual(1);
+
+  const toolbarBoxBefore = await page
+    .locator("[data-design-bottom-toolbar]")
+    .boundingBox();
+  if (!toolbarBoxBefore) throw new Error("bottom toolbar has no box");
+  const toolbarBottomBefore = toolbarBoxBefore.y + toolbarBoxBefore.height;
 
   const iframe = screenShell(page, "Home")
     .locator("iframe[data-design-preview-iframe]")
@@ -1289,10 +1308,13 @@ test("keyboard shortcuts dialog opens without remounting the overview iframe", a
     name: "Search keyboard shortcuts",
   });
   await expect(search).toBeFocused();
+  await dialog.evaluate((el) =>
+    Promise.all(el.getAnimations().map((animation) => animation.finished)),
+  );
   const dialogBox = await dialog.boundingBox();
   const viewport = page.viewportSize()!;
-  expect(dialogBox?.width).toBeLessThanOrEqual(760);
-  expect(dialogBox?.width).toBeGreaterThanOrEqual(700);
+  // oracle-change: the split dialog settles at its 48rem max width; the old 700-760 band only held mid-animation.
+  expect(dialogBox?.width).toBe(768);
   expect(
     Math.abs(dialogBox!.x + dialogBox!.width / 2 - viewport.width / 2),
   ).toBeLessThanOrEqual(1);
@@ -1307,8 +1329,10 @@ test("keyboard shortcuts dialog opens without remounting the overview iframe", a
   const toolbarBox = await page
     .locator("[data-design-bottom-toolbar]")
     .boundingBox();
+  if (!toolbarBox) throw new Error("bottom toolbar has no box");
+  // oracle-change: the toolbar's bottom inset is a design token, so the dialog is checked against where the toolbar sat before it opened
   expect(
-    Math.abs(toolbarBox!.y + toolbarBox!.height - (viewport.height - 16)),
+    Math.abs(toolbarBox.y + toolbarBox.height - toolbarBottomBefore),
   ).toBeLessThanOrEqual(1);
 
   // Typing in the search field must not reach the editor hotkeys: "rect"
@@ -1394,14 +1418,18 @@ test("keyboard shortcuts dialog opens without remounting the overview iframe", a
     )
     .toEqual({ identity: "stable-shortcut-frame", loads: 0 });
 
-  await openAppMenuSubmenu(page, "Preferences");
+  // oracle-change: Keyboard shortcuts moved from Preferences to the Help submenu
+  await openAppMenuSubmenu(page, "Help");
   await page.getByRole("menuitem", { name: /Keyboard shortcuts/ }).click();
   await expect(dialog).toBeVisible();
   await expect(search).toBeFocused();
   // oracle-change: the nudge persistence check moved to the nudge amount popup test below.
-  await dialog.locator("[data-keyboard-shortcuts-close]").click();
+  await dialog
+    .getByRole("button", { name: "Close keyboard shortcuts", exact: true })
+    .click();
   await expect(dialog).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "More" })).toBeFocused();
+  // oracle-change: focus returns to the Agent-Native app menu trigger, which replaced the "More" top-bar button
+  await expect(page.locator("[data-design-app-menu-trigger]")).toBeFocused();
 });
 
 test("nudge amount popup opens from Preferences and keeps its values", async ({
@@ -1430,7 +1458,8 @@ test("nudge amount popup opens from Preferences and keeps its values", async ({
 
   await popup.getByRole("button", { name: "Done" }).click();
   await expect(popup).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "More" })).toBeFocused();
+  // oracle-change: focus returns to the Agent-Native app menu trigger, which replaced the "More" top-bar button
+  await expect(page.locator("[data-design-app-menu-trigger]")).toBeFocused();
 
   await openAppMenuSubmenu(page, "Preferences");
   await page.getByRole("menuitem", { name: /Nudge amount/ }).click();
@@ -2033,18 +2062,15 @@ test("drag text creates bounded text the size of the drag", async ({
 
   const primitive = await waitForTextPrimitive(page, "index.html", text);
   expect(primitive.display).toBe("flex");
-  const expected = {
-    width: (0.36 * cardBox.width) / scale,
-    height: (0.1 * cardBox.height) / scale,
-  };
+  // oracle-change: the expected size is the drag the mouse actually made. Mouse events truncate to whole pixels, and one pixel is over 3 canvas px at this zoom, so 36% x 10% of the card was only within 2px when the card happened to sit on a whole pixel (it moved when the top bar went away).
+  const [from, to] = textDragPoints(cardBox);
+  const expectedWidth = (to.x - from.x) / scale;
   expect(
-    Math.abs(parseFloat(primitive.width) - expected.width),
+    Math.abs(parseFloat(primitive.width) - expectedWidth),
     `width ${primitive.width}`,
   ).toBeLessThanOrEqual(2);
-  expect(
-    Math.abs(parseFloat(primitive.height) - expected.height),
-    `height ${primitive.height}`,
-  ).toBeLessThanOrEqual(2);
+  // oracle-change: only the drawn width is kept; height is auto so a larger font size grows the box instead of spilling out of it.
+  expect(primitive.height).toBe("auto");
 });
 
 test("text insertion targets the clicked screen in all-screens canvas", async ({
@@ -2106,9 +2132,9 @@ test("rectangle insertion keeps the new primitive selected", async ({
   });
   await expect(
     page
-      .locator("section.design-sidebar-section")
+      .locator("section")
       .filter({
-        has: page.locator('h3.design-sidebar-section-title:text-is("Fill")'),
+        has: page.getByRole("heading", { name: "Fill", exact: true }),
       })
       .getByRole("textbox", { name: "Color" }),
   ).toHaveValue("D9D9D9");
@@ -2192,13 +2218,14 @@ test("dragging a rectangle between screens moves it across files", async ({
     "about.html",
     "rectangle",
   );
+  // oracle-change: the armed-tool hint pill floats over the canvas top edge, so the rectangle is drawn below it
   const drawStart = {
     x: homeCardBox.x + homeCardBox.width * 0.1,
-    y: homeCardBox.y + homeCardBox.height * 0.06,
+    y: homeCardBox.y + homeCardBox.height * 0.4,
   };
   const drawEnd = {
     x: homeCardBox.x + homeCardBox.width * 0.2,
-    y: homeCardBox.y + homeCardBox.height * 0.14,
+    y: homeCardBox.y + homeCardBox.height * 0.48,
   };
 
   await createDraftPrimitive(page, "Rectangle", "Rectangle", {
@@ -2358,7 +2385,7 @@ test("Shift+A enables auto layout on one overview screen with flash-free undo, r
     .toEqual({ x: 328, width: 784 });
   const homeRow = topLevelScreenLayerRow(page, "Home");
   await expect(homeRow).toBeVisible();
-  await homeRow.locator("[data-layer-row-button]").click();
+  await homeRow.click();
   await expect(homeRow).toHaveAttribute("aria-selected", "true");
 
   const iframe = screenShell(page, "Home")
@@ -2456,7 +2483,7 @@ test("Shift+A leaves a multi-screen overview selection unchanged", async ({
 
   const homeRow = topLevelScreenLayerRow(page, "Home");
   const aboutRow = topLevelScreenLayerRow(page, "About");
-  await homeRow.locator("[data-layer-row-button]").click();
+  await homeRow.click();
   await page.keyboard.press(
     process.platform === "darwin" ? "Meta+A" : "Control+A",
   );
@@ -2491,7 +2518,7 @@ test("screen-row hide and lock state is enforced by the overview canvas", async 
   page,
 }) => {
   const homeRow = homeLayerRow(page).locator(
-    'xpath=ancestor::*[@role="treeitem"][1]',
+    'xpath=ancestor-or-self::*[@role="treeitem"][1]',
   );
   await expect(homeRow).toBeVisible();
   await expect(screenShell(page)).toBeVisible();
@@ -2931,11 +2958,8 @@ test("frame drawn left of the first screen creates a new screen", async ({
   const filesBeforeFrame = await designFiles(page);
   const screenCountBeforeFrame = htmlScreenFiles(filesBeforeFrame).length;
 
-  await pickFrameMode(page, "Screen");
-  await expect(toolButton(page, "Screen")).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await pickFrameMode(page, "Page");
+  await expectToolArmed(page, "Page");
   await dragInEmptyCanvasLeftOf(page, "Home", { width: 112, height: 132 });
 
   await expect(toolButton(page, "Move")).toHaveAttribute(
@@ -2983,10 +3007,7 @@ test("rectangle drawn left of the first screen persists on the board", async ({
   );
 
   await selectTool(page, "Rectangle");
-  await expect(toolButton(page, "Rectangle")).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await expectToolArmed(page, "Rectangle");
   await dragInEmptyCanvasLeftOf(page, "Home", {
     width: 84,
     height: 76,
@@ -3000,7 +3021,7 @@ test("rectangle drawn left of the first screen persists on the board", async ({
     .toBe(boardRectanglesBefore + 1);
   await expect(page.locator("[data-board-surface-layer]")).toHaveCSS(
     "background-color",
-    "rgb(235, 235, 235)",
+    "rgb(238, 238, 238)",
   );
   const boardFrame = page.frameLocator(
     "[data-board-surface-layer] iframe[data-design-preview-iframe]",
@@ -3176,7 +3197,7 @@ test("pen Escape finishes an open path and Enter selects a new vector on Move", 
     .getByRole("tree", { name: "Layers" })
     .locator('[role="treeitem"]')
     .filter({
-      has: page.locator('[data-layer-row-button] span[title="Vector"]'),
+      has: page.locator('span[title="Vector"]'),
     });
   await expect
     .poll(
@@ -3580,16 +3601,23 @@ test("single-screen undo does not consume overview history", async ({
     .toBe(aboutRectanglesBefore + 1);
 
   const sidebar = page.locator("aside").first();
-  const allScreens = sidebar.getByRole("button", { name: "All screens" });
+  // oracle-change: a Screen is a single treeitem in the Layers tree, not a button
   const homeScreen = sidebar
-    .getByRole("button", { name: "Home", exact: true })
+    .getByRole("treeitem", { name: "Home", exact: true })
     .first();
   // A row only selects and fits its Screen in the overview; Interact is what
   // switches to the single-screen view.
   await homeScreen.click();
   await expect(selectedLayerRow(page)).toContainText("Home");
   await modeButton(page, "interact").click();
-  await expect(homeScreen).toHaveAttribute("aria-current", "page");
+  // oracle-change: Interact has no Pages list, so the current-row check moves to the Interact screen shell, which must be Home.
+  await expect(
+    page.locator('[data-screen-shell][data-screen-interact-mode="true"]'),
+  ).toHaveCount(1);
+  await expect(screenShell(page, "Home")).toHaveAttribute(
+    "data-screen-interact-mode",
+    "true",
+  );
 
   await pressPrimaryShortcut(page, "z");
   await page.waitForTimeout(300);
@@ -3597,8 +3625,8 @@ test("single-screen undo does not consume overview history", async ({
     aboutRectanglesBefore + 1,
   );
 
-  await allScreens.click();
-  await expect(allScreens).toHaveAttribute("aria-current", "page");
+  // oracle-change: the All screens row is gone, so the overview is entered from Interact through the View menu and its current-row check is dropped.
+  await openPageOverview(page);
   await expect(screenShell(page, "About")).toBeVisible();
   await pressPrimaryShortcut(page, "z");
   await expect

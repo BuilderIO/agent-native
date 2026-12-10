@@ -6,7 +6,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { richEditorValue } from "./comment-composer-test-utils";
-import { CommentComposer } from "./CommentComposer";
+import { TestCommentComposer } from "./CommentComposer.fixture";
 
 const uploads = vi.hoisted(() => ({
   finish: [] as Array<(image: CommentImage) => void>,
@@ -46,7 +46,7 @@ describe("CommentComposer images", () => {
     const [value, setValue] = useState("Here's what I see");
     const [images, setImages] = useState(initialImages);
     return (
-      <CommentComposer
+      <TestCommentComposer
         value={value}
         onChange={setValue}
         onSubmit={submit}

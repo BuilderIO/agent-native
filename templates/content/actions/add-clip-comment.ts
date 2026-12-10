@@ -74,6 +74,7 @@ export default defineAction({
       ONE_TARGET,
     ),
   outputSchema: answerSchema,
+  mcpTool: "search",
   run: async (
     {
       documentId,

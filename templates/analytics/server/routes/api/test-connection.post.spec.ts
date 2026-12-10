@@ -86,6 +86,53 @@ describe("test-connection", () => {
     });
   });
 
+  it("tests the X source's TwitterAPI.io key against the account endpoint, which returns no posts", async () => {
+    mocks.body = { source: "twitter" };
+    mocks.resolveCredential.mockResolvedValue("twitterapi-example-key");
+    vi.mocked(fetch).mockResolvedValueOnce(
+      new Response(JSON.stringify({ recharge_credits: 90_000 }), {
+        status: 200,
+      }),
+    );
+
+    await expect(handler({} as never)).resolves.toEqual({
+      ok: true,
+      credits: 90_000,
+    });
+    expect(mocks.resolveCredential).toHaveBeenCalledWith(
+      "TWITTER_BEARER_TOKEN",
+      mocks.ctx,
+    );
+    const [url, init] = vi.mocked(fetch).mock.calls[0] ?? [];
+    expect(String(url)).toBe("https://api.twitterapi.io/oapi/my/info");
+    expect(new Headers(init?.headers).get("x-api-key")).toBe(
+      "twitterapi-example-key",
+    );
+
+    vi.mocked(fetch).mockResolvedValueOnce(
+      new Response(JSON.stringify({}), { status: 200 }),
+    );
+    await expect(handler({} as never)).resolves.toEqual({
+      ok: false,
+      error: expect.stringContaining("without a number of recharge_credits"),
+    });
+
+    vi.mocked(fetch).mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          error: "Unauthorized",
+          message: "API key is invalid",
+        }),
+        { status: 401 },
+      ),
+    );
+    await expect(handler({} as never)).resolves.toEqual({
+      ok: false,
+      error: expect.stringContaining("TwitterAPI.io refused the saved API key"),
+    });
+    expect(mocks.setResponseStatus).toHaveBeenCalledWith({}, 401);
+  });
+
   it("does not call Clay without a scoped credential", async () => {
     mocks.resolveAnalyticsProviderCredential.mockResolvedValue(null);
 

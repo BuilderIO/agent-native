@@ -21,7 +21,7 @@ import {
   type AppSkillManifestSkill,
   resolvePluginVersion,
 } from "../packages/core/src/cli/app-skill.js";
-import { AN_COMMAND_MD } from "../packages/core/src/cli/skills-content/an-skill.js";
+import { AN_COMMANDS } from "../packages/core/src/cli/skills-content/an-skill.js";
 import { BUILT_IN_APP_SKILLS } from "../packages/core/src/cli/skills.js";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
@@ -207,10 +207,12 @@ async function expectedFiles(): Promise<GeneratedFile[]> {
       }
     }
     if (app.appSkillId === "agent-native") {
-      files.push({
-        rel: join(".agents", "plugins", name, "commands", "an.md"),
-        content: AN_COMMAND_MD,
-      });
+      for (const [command, content] of Object.entries(AN_COMMANDS)) {
+        files.push({
+          rel: join(".agents", "plugins", name, "commands", `${command}.md`),
+          content,
+        });
+      }
     }
 
     const mcpServers = {

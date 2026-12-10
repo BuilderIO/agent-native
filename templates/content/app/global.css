@@ -87,6 +87,21 @@
   --warning: #fffbeb;
   --warning-border: #fcd34d;
   --warning-foreground: #92400e;
+
+  /* A check's dot where a part of the page doesn't pass. */
+  --page-check-miss: #d97706;
+
+  --code-token-keyword: 280 70% 48%;
+  --code-token-string: 120 40% 31%;
+  --code-token-number: 30 80% 32%;
+  --code-token-type: 190 70% 29%;
+  --code-token-title: 210 70% 40%;
+  --code-token-tag: 350 65% 44%;
+  --code-token-attr: 40 70% 29%;
+  --code-token-variable: 0 60% 45%;
+  --code-token-regexp: 0 65% 44%;
+  --code-token-symbol: 280 50% 47%;
+  --code-token-deletion: 0 60% 45%;
 }
 
 @theme {
@@ -186,6 +201,20 @@
   --warning: #451a034d;
   --warning-border: #92400e;
   --warning-foreground: #fde68a;
+
+  --page-check-miss: #f59e0b;
+
+  --code-token-keyword: 280 70% 70%;
+  --code-token-string: 120 40% 58%;
+  --code-token-number: 30 80% 60%;
+  --code-token-type: 190 70% 55%;
+  --code-token-title: 210 70% 65%;
+  --code-token-tag: 350 65% 68%;
+  --code-token-attr: 40 70% 60%;
+  --code-token-variable: 0 60% 68%;
+  --code-token-regexp: 0 65% 68%;
+  --code-token-symbol: 280 50% 70%;
+  --code-token-deletion: 0 60% 68%;
 }
 
 @layer base {
@@ -401,6 +430,81 @@
   min-height: max(320px, 50vh);
 }
 
+/* Checks: a dot beside each part of the page that doesn't pass. Its shape
+   says which answer it is, so color is never the only sign. */
+.page-check-marks {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.page-check-mark {
+  position: absolute;
+  top: var(--page-check-top);
+  inset-inline-start: var(--page-check-inset);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  color: hsl(var(--muted-foreground));
+  pointer-events: auto;
+}
+
+.page-check-mark:hover,
+.page-check-mark[data-state="open"] {
+  background: hsl(var(--muted));
+}
+
+.page-check-mark:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 1px;
+}
+
+.page-check-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+}
+
+.page-check-dot[data-shape="filled"] {
+  background: var(--page-check-miss);
+}
+
+.page-check-dot[data-shape="hollow"] {
+  border: 1.5px solid hsl(var(--muted-foreground));
+}
+
+.page-check-dot[data-shape="ring"] {
+  border: 1.5px dashed hsl(var(--muted-foreground));
+}
+
+.page-check-mark-count {
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: coarse) {
+  .page-check-mark {
+    min-width: 32px;
+    height: 32px;
+  }
+}
+
+@media print {
+  .page-check-marks {
+    display: none;
+  }
+}
+
 /* TipTap injects these for `.ProseMirror` only once an editor exists. The
    static body that stands in for the editor needs them to wrap and space text
    exactly as the editor that replaces it. */
@@ -425,6 +529,30 @@
 .content-reference-preview .visual-editor-wrapper,
 .content-reference-preview .visual-editor-wrapper .content-editor {
   min-height: 0;
+}
+
+@property --content-table-reach {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@container page (min-width: 48rem) {
+  [data-content-page-body]:not([data-full-width]):not([data-review-margin]) {
+    --content-table-reach: calc((100cqw - 48rem) / 2 + 3rem);
+  }
+}
+
+[data-content-page-body]
+  .content-editor
+  > *
+  > .plan-block-node:is(
+    [data-block-type="inline-database"],
+    [data-block-type="linked-collection"]
+  )
+  [data-content-table-surface] {
+  max-width: none;
+  margin-inline-end: calc(-1 * var(--content-table-reach));
 }
 
 /* A new page's starting points float over its empty body, so the whole body
@@ -648,6 +776,13 @@
   margin: 0.2em 0;
 }
 .content-editor li p {
+  margin: 0;
+}
+.content-editor li > ul:not(.content-task-list),
+.content-editor li > ol,
+.content-editor li > .content-task-list,
+.content-editor .content-task-list li > div > ul,
+.content-editor .content-task-list li > div > ol {
   margin: 0;
 }
 
@@ -874,6 +1009,12 @@
   background: hsl(var(--muted));
   border-radius: 6px;
   margin: 0.6em 0;
+  padding: 0;
+}
+.content-editor .content-code-block code {
+  display: block;
+  overflow-x: auto;
+  padding: 0.9em 1.1em;
   /* Room for the block's bar, which shows on hover or with the cursor in it. */
   padding-top: 2.5em;
 }
@@ -889,6 +1030,38 @@
   border: none;
   font-size: inherit;
   color: inherit;
+}
+@property --content-code-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes content-code-fade {
+  0%,
+  90% {
+    --content-code-fade: 2em;
+  }
+  100% {
+    --content-code-fade: 0px;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .content-editor .content-code-block code {
+    mask-image: linear-gradient(
+      to left,
+      transparent,
+      #000 var(--content-code-fade)
+    );
+    animation: content-code-fade linear both;
+    animation-timeline: scroll(self inline);
+  }
+  .content-editor .content-code-block code:dir(rtl) {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--content-code-fade)
+    );
+  }
 }
 
 /* A Mermaid code block drawn as its diagram; the source opens above it. */
@@ -944,6 +1117,99 @@
   height: auto;
 }
 
+/* An interactive HTML block: a dialog so it can cover the window without its
+   frame moving in the page, which would load it again. */
+.content-editor .content-interactive-html {
+  position: relative;
+  inset: auto;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0.6em 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+  border-radius: 6px;
+  background: hsl(var(--background));
+  color: inherit;
+}
+.content-editor .content-interactive-html__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding-block: 4px;
+  padding-inline: 12px 6px;
+}
+.content-editor .content-interactive-html__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: hsl(var(--muted-foreground));
+}
+.content-editor .content-interactive-html pre {
+  max-height: 480px;
+  overflow: auto;
+  border-top: 1px solid hsl(var(--border) / 0.5);
+  background: hsl(var(--muted));
+}
+.content-editor .content-interactive-html__body {
+  border-top: 1px solid hsl(var(--border) / 0.5);
+}
+.content-editor .content-interactive-html__frame {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+.content-editor .content-interactive-html__waiting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 160px;
+  padding: 16px;
+  font-size: 0.875rem;
+  text-align: center;
+  color: hsl(var(--muted-foreground));
+}
+.content-editor .content-interactive-html__waiting p {
+  margin: 0;
+}
+.content-editor .content-interactive-html--full {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+  border: 0;
+  border-radius: 0;
+}
+.content-editor
+  .content-interactive-html--full
+  .content-interactive-html__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.content-editor
+  .content-interactive-html--full
+  .content-interactive-html__body
+  > * {
+  flex: 1;
+  min-height: 0;
+}
+
 .content-editor .hljs-comment,
 .content-editor .hljs-quote {
   color: hsl(var(--muted-foreground));
@@ -951,53 +1217,53 @@
 }
 .content-editor .hljs-keyword,
 .content-editor .hljs-selector-tag {
-  color: hsl(280 70% 65%);
+  color: hsl(var(--code-token-keyword));
 }
 .content-editor .hljs-string,
 .content-editor .hljs-addition {
-  color: hsl(120 40% 58%);
+  color: hsl(var(--code-token-string));
 }
 .content-editor .hljs-number,
 .content-editor .hljs-literal {
-  color: hsl(30 80% 60%);
+  color: hsl(var(--code-token-number));
 }
 .content-editor .hljs-built_in,
 .content-editor .hljs-type {
-  color: hsl(190 70% 55%);
+  color: hsl(var(--code-token-type));
 }
 .content-editor .hljs-title,
 .content-editor .hljs-title\\.class_,
 .content-editor .hljs-section {
-  color: hsl(210 70% 65%);
+  color: hsl(var(--code-token-title));
 }
 .content-editor .hljs-name,
 .content-editor .hljs-selector-id,
 .content-editor .hljs-selector-class {
-  color: hsl(350 65% 60%);
+  color: hsl(var(--code-token-tag));
 }
 .content-editor .hljs-attr,
 .content-editor .hljs-attribute {
-  color: hsl(40 70% 60%);
+  color: hsl(var(--code-token-attr));
 }
 .content-editor .hljs-variable,
 .content-editor .hljs-template-variable {
-  color: hsl(0 60% 65%);
+  color: hsl(var(--code-token-variable));
 }
 .content-editor .hljs-regexp {
-  color: hsl(0 65% 60%);
+  color: hsl(var(--code-token-regexp));
 }
 .content-editor .hljs-symbol,
 .content-editor .hljs-bullet {
-  color: hsl(280 50% 55%);
+  color: hsl(var(--code-token-symbol));
 }
 .content-editor .hljs-meta {
   color: hsl(var(--muted-foreground));
 }
 .content-editor .hljs-deletion {
-  color: hsl(0 60% 55%);
+  color: hsl(var(--code-token-deletion));
 }
 .content-editor .hljs-function {
-  color: hsl(210 70% 65%);
+  color: hsl(var(--code-token-title));
 }
 .content-editor .hljs-params {
   color: hsl(var(--foreground));
@@ -1007,12 +1273,9 @@
   font-family: "JetBrains Mono Variable", "JetBrains Mono", monospace;
   font-size: 0.85em;
   background: hsl(var(--muted));
-  color: hsl(0 70% 55%);
+  color: inherit;
   padding: 0.1em 0.35em;
   border-radius: 3px;
-}
-.dark .content-editor code {
-  color: hsl(0 60% 65%);
 }
 
 .content-link {
@@ -1025,6 +1288,16 @@
 }
 .content-link:hover {
   text-decoration-color: hsl(var(--foreground));
+}
+
+.content-link[href^="/wiki/"] {
+  color: hsl(var(--muted-foreground));
+  text-decoration: underline dashed;
+  text-decoration-color: hsl(var(--muted-foreground));
+  cursor: default;
+}
+.content-link[href^="/wiki/"]:hover {
+  text-decoration-color: hsl(var(--muted-foreground));
 }
 
 .content-link.link-broken {
@@ -2294,10 +2567,83 @@ audio.media-block__content {
   transform: translateY(-1px);
 }
 
-.media-block__alt-generate:disabled {
+.media-block__alt-generate:disabled,
+.media-block__alt-generate[aria-disabled="true"] {
   cursor: wait;
   opacity: 0.58;
   transform: none;
+}
+
+/* A quiet alt text run's progress and outcome, on the image itself. */
+.media-block__alt-status {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: calc(100% - 64px);
+  min-height: 2rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 9px;
+  background: hsl(var(--background) / 0.96);
+  color: hsl(var(--foreground));
+  padding: 0.2rem 0.25rem 0.2rem 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.25;
+  box-shadow:
+    0 8px 22px hsl(0 0% 0% / 0.12),
+    0 1px 3px hsl(0 0% 0% / 0.12);
+}
+
+.media-block__alt-status[data-phase="running"] {
+  padding-right: 0.6rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.media-block__alt-status-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.media-block__alt-status-action,
+.media-block__alt-status-dismiss {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: hsl(var(--foreground));
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.media-block__alt-status-action {
+  padding: 0.2rem 0.4rem;
+  font-weight: 600;
+}
+
+.media-block__alt-status-dismiss {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.media-block__alt-status-action:hover,
+.media-block__alt-status-action:focus-visible,
+.media-block__alt-status-dismiss:hover,
+.media-block__alt-status-dismiss:focus-visible {
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+  outline: none;
 }
 
 .media-block__toolbar-btn {
@@ -2545,13 +2891,20 @@ audio.media-block__content {
   background: transparent;
 }
 
-.media-lightbox__zoom-value {
+.media-lightbox__zoom-value,
+.media-lightbox__position {
   min-width: 3.2rem;
   color: hsl(0 0% 88%);
   font-size: 0.8rem;
   font-weight: 500;
   text-align: center;
   line-height: 2rem;
+}
+
+.media-lightbox__position {
+  padding: 0 0.375rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .media-lightbox__separator {
@@ -2733,6 +3086,84 @@ audio.media-block__content {
   outline-offset: 0;
 }
 
+.content-editor
+  .ProseMirror-selectednode:has(
+    > .plan-block-node[data-block-type="form-question"]
+  ) {
+  outline: none;
+}
+
+.content-editor
+  .plan-block-node[data-block-type="form-question"][data-plan-block-selected]
+  .form-question {
+  background-color: hsl(var(--muted) / 0.5);
+}
+
+.form-canvas-page
+  .content-editor[contenteditable="true"]
+  > p:first-child:has(> br.ProseMirror-trailingBreak:only-child)::before {
+  content: var(--form-canvas-welcome);
+  float: left;
+  height: 0;
+  color: hsl(var(--muted-foreground));
+  pointer-events: none;
+}
+
+.form-canvas--fill .content-editor .ProseMirror-selectednode {
+  outline: none;
+}
+
+.content-editor [data-content-form-inline] .content-form-inline-title {
+  margin: 0;
+  font-size: 1.25em;
+  line-height: 1.4;
+}
+
+.content-editor [data-content-form-inline] .content-form-inline-label {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  letter-spacing: normal;
+}
+
+.form-canvas--fill .content-editor p.is-empty,
+.form-canvas--fill
+  .content-editor
+  p:has(> br.ProseMirror-trailingBreak:only-child) {
+  display: none;
+}
+
+.form-canvas--fill .visual-editor-wrapper,
+.form-canvas--fill .visual-editor-wrapper .content-editor {
+  min-height: 0;
+}
+
+/* The block an open block menu acts on: the editor's selection fill laid
+   over the whole block, in place of a selected block's outline or ring. */
+.content-block-menu-tint {
+  position: absolute;
+  border-radius: 6px;
+  background: hsl(210 100% 52% / 0.08);
+  pointer-events: none;
+}
+
+.visual-editor-wrapper:has(> .content-block-menu-tint)
+  .content-editor
+  .ProseMirror-selectednode {
+  outline: none;
+}
+
+.visual-editor-wrapper:has(> .content-block-menu-tint) .media-block--selected {
+  box-shadow: none;
+}
+
+.content-editor .content-linked-block {
+  border-radius: 4px;
+  background-color: hsl(var(--primary) / 0.08);
+  box-shadow: 0 0 0 2px hsl(var(--primary) / 0.35);
+}
+
 .visual-editor-wrapper--dragging {
   position: relative;
 }
@@ -2850,6 +3281,7 @@ audio.media-block__content {
   [data-document-print-root] .media-block__overlay,
   [data-document-print-root] .media-block__resize-handle,
   [data-document-print-root] .media-block__alt-badge,
+  [data-document-print-root] .media-block__alt-status,
   [data-document-print-root] .ProseMirror-selectednode::selection {
     display: none !important;
   }
@@ -2905,6 +3337,9 @@ audio.media-block__content {
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   transition: background-color 160ms var(--ease-out-strong);
+}
+.content-editor .comment-highlight.comment-highlight--overlap {
+  --comment-highlight-fill: hsl(45 93% 47% / 0.22);
 }
 .content-editor .comment-highlight:hover,
 .content-editor .comment-highlight.comment-highlight--hovered {
@@ -2976,7 +3411,10 @@ button.discussion-subject-quote:hover {
 .database-cell-comment-card {
   z-index: 290;
   width: 20rem;
-  max-width: calc(100vw - 1.5rem);
+  max-width: min(
+    calc(100vw - 1.5rem),
+    var(--radix-popover-content-available-width, 100vw)
+  );
   outline: none;
   --comment-popover-max-height: min(
     32rem,
@@ -2984,11 +3422,22 @@ button.discussion-subject-quote:hover {
   );
   max-height: calc(var(--radix-popover-content-available-height) - 0.5rem);
 }
+.database-cell-comment-card:focus-visible {
+  border-radius: 0.75rem;
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
 /* Threads taller than the room scroll rather than run off the screen. Only
    then, since scrolling clips the cards' shadows. */
 .database-cell-comment-card[data-overflowing] {
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+.database-cell-comment-card[data-overflowing] [data-comment-thread-body] {
+  overscroll-behavior-y: auto;
+}
+.comment-margin {
+  overflow-anchor: none;
 }
 .database-cell-comment-card [data-comments-sidebar] {
   padding-bottom: 0;
@@ -3068,11 +3517,11 @@ button.discussion-subject-quote:hover {
   color: hsl(var(--suggestion));
 }
 
-/* New words after the struck words they replace start a little apart, so the
-   two runs don't read as one word. */
+/* New words after the struck words they replace start clearly apart, wider
+   than a word space, so the two runs read as two things, not one phrase. */
 .content-editor
   .suggestion-inline-widget.suggestion-insert--spaced[data-suggestion-widget] {
-  margin-inline-start: 0.3em;
+  margin-inline-start: 0.55em;
 }
 
 /* A whole suggested line is drawn as the block it adds or removes, marked by
@@ -3088,6 +3537,14 @@ button.discussion-subject-quote:hover {
 .content-editor
   .suggestion-block-widget.suggestion-highlight--active[data-suggestion-widget] {
   box-shadow: inset 3px 0 hsl(var(--suggestion));
+}
+/* Its new text isn't underlined like active inserted words; removed lines
+   stay struck through. */
+.content-editor
+  .suggestion-block-widget.suggestion-highlight--active[data-suggestion-widget]:not(
+    .suggestion-delete-widget
+  ) {
+  text-decoration: none;
 }
 .content-editor .suggestion-block-widget[data-suggestion-widget] > * {
   color: inherit;
@@ -3108,6 +3565,13 @@ button.discussion-subject-quote:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
+}
+.content-editor
+  .suggestion-insert.suggestion-inline-widget.suggestion-highlight--active[data-suggestion-widget],
+.content-editor
+  .suggestion-add-block.suggestion-inline-widget.suggestion-highlight--active[data-suggestion-widget] {
+  background: hsl(var(--suggestion) / 0.16);
+  box-shadow: inset 0 -2px hsl(var(--suggestion));
 }
 
 .content-editor .suggestion-delete.suggestion-highlight--active,
@@ -3267,44 +3731,6 @@ button.discussion-subject-quote:hover {
   .comment-stack-front-leave {
     animation: comment-stack-front-fade-out 120ms linear forwards;
   }
-}
-
-.slash-command-menu {
-  background: hsl(var(--popover));
-  border: 1px solid hsl(var(--border));
-  border-radius: 8px;
-  box-shadow:
-    0 10px 28px rgb(0 0 0 / 0.12),
-    0 2px 8px rgb(0 0 0 / 0.08),
-    0 0 0 1px rgb(0 0 0 / 0.04);
-  min-width: 300px;
-  max-height: 380px;
-  overflow-y: auto;
-}
-.slash-command-menu button {
-  color: hsl(var(--foreground));
-}
-.slash-command-menu button:hover,
-.slash-command-menu button.active {
-  background: hsl(var(--accent));
-}
-.slash-command-menu .text-gray-400 {
-  color: hsl(var(--muted-foreground));
-}
-.slash-command-menu .text-gray-900 {
-  color: hsl(var(--foreground));
-}
-.slash-command-menu .text-gray-500 {
-  color: hsl(var(--muted-foreground));
-}
-.slash-command-menu .border-gray-200 {
-  border-color: hsl(var(--border));
-}
-.slash-command-menu .bg-white {
-  background: hsl(var(--popover));
-}
-.slash-command-menu .bg-gray-100 {
-  background: hsl(var(--accent));
 }
 
 /* A collaborator's selection: a tint in their colour, as strong as a local

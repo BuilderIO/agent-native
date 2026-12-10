@@ -8,7 +8,7 @@ order: 11
 roadmap_status: "partially_implemented"
 summary: "Search and save Queries across Personal and organization contexts without widening anyone's access."
 example_workflow: "A person searches their current Workspace, deliberately expands to all accessible contexts, saves a Query spanning Personal and two organizations, and shares it with someone who sees only their own authorized intersection."
-works_today: "Content has Personal and organization spaces, Workspace membership, scoped access checks, and the beginnings of cross-space navigation and search."
+works_today: "Content has Personal, organization, and user-created spaces, Workspace membership, and scoped access checks. The sidebar selects one space at a time without changing the active organization, pages and collections move between spaces, and Search can cover every space a person can read."
 remains: "Active working context must separate cleanly from retrieval scope, while global Home, cross-context Queries, counts, aggregates, and viewer-specific evaluation need complete implementation."
 required_capabilities:
   [
@@ -20,7 +20,7 @@ enhancing_capabilities: ["content.home.global", "content.organization.teams"]
 increments: []
 feature_proof: null
 publicness: "public"
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Feature 11: Work across every workspace

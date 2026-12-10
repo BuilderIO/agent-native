@@ -35,7 +35,7 @@ module.exports = () => ({
       if (process.env.FAIL_QUERY === "pressure") throw new Error("pressure failed");
       return [{ connections: 8, idle_in_txn: 0, oldest_idle_txn_s: 0, max_same_query: 1 }];
     }
-    if (query.includes("FROM a2a_tasks")) return [{ tasks: 0, failed: 0, unfinished: 0, input_required: 0 }];
+    if (query.includes("FROM a2a_tasks")) return [{ tasks: 0, failed: 0, open: 0, input_required: 0 }];
     if (query.includes("percentile_cont")) return [{ turns: 1, ok: 1, bad: 0, user_stopped: 0, stalled: 0, stale_running: 0, p50_wait_s: 0, p90_wait_s: 0, max_wait_s: 0 }];
     return [];
   },
@@ -217,7 +217,7 @@ moduleApi.syncBuiltinESMExports();
         tasks: waitingReport.apps[0].a2a.tasks,
         ok: waitingReport.apps[0].a2a.ok,
         failed: waitingReport.apps[0].a2a.failed,
-        unfinished: waitingReport.apps[0].a2a.unfinished,
+        open: waitingReport.apps[0].a2a.open,
         input_required: waitingReport.apps[0].a2a.input_required,
         scored: waitingReport.apps[0].a2a.scored,
         failRate: waitingReport.apps[0].a2a.failRate,
@@ -226,7 +226,7 @@ moduleApi.syncBuiltinESMExports();
         tasks: 8,
         ok: 7,
         failed: 0,
-        unfinished: 0,
+        open: 1,
         input_required: 1,
         scored: 7,
         failRate: 0,
@@ -236,10 +236,10 @@ moduleApi.syncBuiltinESMExports();
     assert.equal(waiting.status, 0, waiting.stderr);
     assert.deepEqual(waitingReport.unreachable, []);
     assert.equal(waitingText.status, 0, waitingText.stderr);
-    assert.match(waitingText.stdout, /waiting\s+other\s+fail%/);
+    assert.match(waitingText.stdout, /waiting\s+open\s+fail%/);
     assert.match(
       waitingText.stdout,
-      /chat-health-test-fixture\s+8\s+7\s+0\s+1\s+0\s+0%/,
+      /chat-health-test-fixture\s+8\s+7\s+0\s+1\s+1\s+0%/,
     );
     assert.match(waitingText.stdout, /0\/7 A2A tasks/);
     assert.match(waitingText.stdout, /0\.0%/);
@@ -259,7 +259,7 @@ moduleApi.syncBuiltinESMExports();
     const mixedA2a = JSON.parse(mixed.stdout).apps[0].a2a;
     assert.equal(mixedA2a.input_required, 20);
     assert.equal(mixedA2a.failed, 1);
-    assert.equal(mixedA2a.unfinished, 0);
+    assert.equal(mixedA2a.open, 20);
     assert.equal(mixedA2a.scored, 8);
     assert.equal(mixedA2a.failRate, 1 / 8);
     assert.deepEqual(mixedA2a.reasons, [
@@ -271,13 +271,13 @@ moduleApi.syncBuiltinESMExports();
     assert.match(mixedText.stdout, /12\.5%/);
 
     const statuses = run("a2a-statuses", "--json", "--strict");
-    assert.equal(statuses.status, 1, statuses.stderr);
+    assert.equal(statuses.status, 0, statuses.stderr);
     const statusesA2a = JSON.parse(statuses.stdout).apps[0].a2a;
-    assert.equal(statusesA2a.tasks, 12);
-    assert.equal(statusesA2a.unfinished, 5);
+    assert.equal(statusesA2a.tasks, 11);
+    assert.equal(statusesA2a.open, 4);
     assert.equal(statusesA2a.input_required, 0);
-    assert.equal(statusesA2a.scored, 12);
-    assert.equal(statusesA2a.failRate, 5 / 12);
+    assert.equal(statusesA2a.scored, 11);
+    assert.equal(statusesA2a.failRate, 0);
 
     const result = run("", "--json");
     assert.equal(result.status, 0, result.stderr);

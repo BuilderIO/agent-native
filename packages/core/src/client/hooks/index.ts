@@ -105,6 +105,7 @@ export {
   type UsePollLoopHandle,
 } from "../use-poll-loop.js";
 export { useAfterPaint, scheduleAfterPaint } from "../use-after-paint.js";
+export { useDelayedLoading } from "../use-delayed-loading.js";
 export {
   LocalModelStore,
   type CollectionSnapshot,

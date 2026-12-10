@@ -99,6 +99,8 @@ export interface ComposerModelState {
   selectedEffort: ReasoningEffort;
   availableModels: EngineModelGroup[];
   isLoading: boolean;
+  /** The catalog could not be read; an empty list is then not "nothing connected". */
+  isError?: boolean;
   onModelChange: (model: string, engine: string) => void;
   onEffortChange: (effort: ReasoningEffort) => void;
 }
@@ -240,6 +242,12 @@ export interface ComposerRuntimeAdapters {
   };
   agentChat?: {
     sendToAgentChat?: (input: ComposerAgentChatMessage) => void;
+    /**
+     * True when prompts go to a chat that surrounds the app, which owns the
+     * model and its connection, so the composer neither picks a model nor
+     * asks for one to be connected.
+     */
+    useHostChat?: () => boolean;
     setContextItem?: (input: ComposerAgentChatContextSetOptions) => void;
     requestThreadOpen?: (input: ComposerAgentChatOpenThreadRequest) => void;
     formatContextItems?: (
