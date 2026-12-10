@@ -133,19 +133,18 @@ const FONT_WEIGHT_NAMES = [
 ] as const;
 const FONT_FAMILY_NAMES = ["sans", "heading", "mono", "wordmark"] as const;
 
-type TextStyleGroup = (typeof textStylesFile)["text-style"];
-
-/** A text style's name, from the keys of `text-styles.tokens.json`. */
-export type TextStyleName = keyof TextStyleGroup;
-
-function isTextStyleName(name: string): name is TextStyleName {
+function isTextStyleName(
+  name: string,
+): name is keyof (typeof textStylesFile)["text-style"] {
   return Object.hasOwn(textStylesFile["text-style"], name);
 }
 
 /** Each text style's name, in the order the file lists them. */
-export const TEXT_STYLE_NAMES: readonly TextStyleName[] = Object.keys(
-  textStylesFile["text-style"],
-).filter(isTextStyleName);
+export const TEXT_STYLE_NAMES = Object.freeze(
+  Object.keys(textStylesFile["text-style"]).filter(isTextStyleName),
+);
+
+export type TextStyleName = (typeof TEXT_STYLE_NAMES)[number];
 
 export type FontWeightName = (typeof FONT_WEIGHT_NAMES)[number];
 export type FontFamilyName = (typeof FONT_FAMILY_NAMES)[number];

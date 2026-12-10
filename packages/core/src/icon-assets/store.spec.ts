@@ -27,7 +27,7 @@ const handle: PrivateBlobHandle = {
 };
 
 beforeEach(async () => {
-  postgres = await createTestPglite();
+  postgres = await createTestPglite({ reuseEmptyBootstrap: true });
   db = drizzle(postgres.db);
   const migration = ORG_MIGRATIONS.find((entry) => entry.version === 1034);
   if (!migration) throw new Error("Missing private icon migration");
@@ -82,6 +82,25 @@ describe("private icon assets", () => {
     expect(
       await listIconAssets({ ownerEmail: "alice@example.com", orgId: "org-1" }),
     ).toEqual([asset]);
+  });
+
+  it("reports missing private storage as an unavailable service", async () => {
+    const { putIconAsset, IconAssetStorageUnavailableError } =
+      await import("./store.js");
+    putBlob.mockResolvedValueOnce(null);
+
+    await expect(
+      putIconAsset({
+        data: png,
+        mimeType: "image/png",
+        ownerEmail: "owner@example.test",
+        orgId: "org-1",
+      }),
+    ).rejects.toMatchObject({
+      name: "IconAssetStorageUnavailableError",
+      statusCode: 503,
+    });
+    expect(readBlob).not.toHaveBeenCalled();
   });
 
   it("requires owner and organization on direct reads, and organization on trusted reads", async () => {

@@ -15,6 +15,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { useWorkingCopyEditor } from "@/lib/working-copies";
 
 interface LinkHoverPreviewProps {
   editor: Editor;
@@ -45,6 +46,7 @@ export function LinkHoverPreview({
   editable = true,
 }: LinkHoverPreviewProps) {
   const t = useT();
+  const workingCopyEditor = useWorkingCopyEditor();
   const [hoveredLink, setHoveredLink] = useState<HoveredLink | null>(null);
   const [editing, setEditing] = useState(false);
   const [editUrl, setEditUrl] = useState("");
@@ -57,8 +59,13 @@ export function LinkHoverPreview({
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      const found = target.closest<HTMLAnchorElement>("a.content-link");
+      const target =
+        e.target instanceof Element
+          ? e.target
+          : e.target instanceof Node
+            ? e.target.parentElement
+            : null;
+      const found = target?.closest<HTMLAnchorElement>("a.content-link");
       const link = found && editor.view.dom.contains(found) ? found : null;
       pointerLink.current = link;
       if (editing) return;
@@ -198,6 +205,9 @@ export function LinkHoverPreview({
   if (!hoveredLink) return null;
 
   const pending = pendingWikiTarget(hoveredLink.url);
+  const rawHref = hoveredLink.link.getAttribute("href") ?? "";
+  const stayLocal =
+    workingCopyEditor && !/^[a-z][a-z0-9+.-]*:/i.test(rawHref.trim());
   const domain = (() => {
     try {
       return new URL(hoveredLink.url).hostname;
@@ -280,6 +290,13 @@ export function LinkHoverPreview({
             {pending ? (
               <span className="flex-1 text-xs text-muted-foreground truncate">
                 {t("backlinks.noPageYet", { name: pending.name })}
+              </span>
+            ) : stayLocal ? (
+              <span
+                className="flex-1 text-xs text-muted-foreground truncate"
+                data-working-copy-local-link
+              >
+                {rawHref}
               </span>
             ) : (
               <>

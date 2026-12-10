@@ -12,7 +12,12 @@ import { designMetadataQueryKey } from "../design-query-key";
 import { prepareAcceptedSourceContent } from "../source-publication";
 import { runLayerRename } from "./layer-rename";
 
-vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 it("renames a loaded screen while preserving loaded edits and ignoring unloaded bodies", () => {
   const files = [

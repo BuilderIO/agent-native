@@ -1,4 +1,7 @@
-import { defineAction } from "@agent-native/core/action";
+import {
+  ActionInputValidationError,
+  defineAction,
+} from "@agent-native/core/action";
 import {
   getAppProductionUrl,
   getRequestContext,
@@ -9,15 +12,13 @@ import { z } from "zod";
 import { getServerAppBasePath } from "../server/lib/public-agent-context.js";
 import { startRecordingUpload } from "../server/lib/recording-upload-start.js";
 
-const MAX_UPLOAD_SIZE = formatUploadBytes(MAX_UPLOAD_BYTES, "down");
-
 export default defineAction({
   mcpAnnotations: {
     readOnlyHint: false,
     destructiveHint: false,
     openWorldHint: true,
   },
-  description: `Upload a local video file to Clips. Creates the recording at the visibility you choose and returns a short-lived upload URL bound to that one recording, plus the steps to POST the file in chunks. The last chunk finalizes the clip; Clips then transcribes it and, when no title is given, titles it. Returns the share link. Files can be up to ${MAX_UPLOAD_SIZE} with connected video storage, but Clips' free hosted storage takes clips up to its own limit (250 MB by default). A larger file is refused before the recording is created, with the limit that applies.`,
+  description: `Upload a local video file to Clips. Creates the recording at the visibility you choose and returns a short-lived upload URL bound to that one recording, plus the steps to POST the file in chunks. The last chunk finalizes the clip; Clips then transcribes it and, when no title is given, titles it. Returns the share link. Connected video storage and Clips' free hosted storage each have a size limit (hosted is 250 MB by default). A larger file is refused before the recording is created, with the limit that applies.`,
   mcpApp: { compactCatalog: true },
   schema: z.object({
     title: z
@@ -43,9 +44,8 @@ export default defineAction({
       .number()
       .int()
       .positive()
-      .max(MAX_UPLOAD_BYTES)
       .describe(
-        `The file's size in bytes: up to ${MAX_UPLOAD_SIZE} with connected video storage, or up to the hosted limit (250 MB by default) on Clips' free hosted storage.`,
+        "The file's size in bytes, within the connected video storage limit or the hosted limit (250 MB by default) on Clips' free hosted storage.",
       ),
     durationMs: z
       .number()
@@ -69,6 +69,12 @@ export default defineAction({
       .describe("Video height in pixels."),
   }),
   run: async (args, actionContext) => {
+    if (args.sizeBytes > MAX_UPLOAD_BYTES) {
+      throw new ActionInputValidationError(
+        `Files can be up to ${formatUploadBytes(MAX_UPLOAD_BYTES, "down")} with connected video storage.`,
+        ["sizeBytes"],
+      );
+    }
     const upload = await startRecordingUpload(
       {
         title: args.title,

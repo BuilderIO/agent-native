@@ -1,5 +1,10 @@
 import { H3Event } from "h3";
-import { beforeEach, afterEach, expect, it, vi } from "vitest";
+import { beforeAll, beforeEach, afterEach, expect, it, vi } from "vitest";
+
+beforeAll(async () => {
+  await import("./auth.js");
+  vi.resetModules();
+}, 120_000);
 
 const state = vi.hoisted(() => ({
   member: true,

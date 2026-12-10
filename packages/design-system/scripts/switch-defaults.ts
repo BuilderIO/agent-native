@@ -23,8 +23,14 @@ export function renderSwitchDefaults(css: string, group: unknown) {
         css.lastIndexOf("{", offset),
       );
       const contextual =
-        name === "--switch-radius" && selector.includes(".switch[data-radius]");
-      const fallback = contextual ? "var(--shape-control)" : input.fallback;
+        name === "--switch-radius" && selector.includes(".switch[data-radius]")
+          ? "var(--shape-control)"
+          : name === "--switch-thumb-color" &&
+              selector.includes("[data-checked]") &&
+              input.fallback === "var(--surface-raised)"
+            ? "var(--accent-contrast)"
+            : undefined;
+      const fallback = contextual ?? input.fallback;
       if (!contextual) used.add(name);
       return "var(" + space + name + comma + fallback + end + ")";
     },

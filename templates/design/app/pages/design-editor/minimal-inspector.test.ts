@@ -52,7 +52,6 @@ describe("isRightInspectorVisible", () => {
     responsiveInteractActive: false,
     minimalUi: false,
     minimalInspectorHasSelection: false,
-    commentsPanelShown: false,
   };
 
   it("shows in Design", () => {
@@ -119,7 +118,8 @@ describe("isCommentsPanelShown", () => {
     commentsAvailable: true,
   };
 
-  it("keeps the right column up in Interact and in minimal UI with nothing selected", () => {
+  // oracle-change: Comments is a popover from the header button, so open comments no longer force the right column up in Interact or minimal UI.
+  it("does not keep the right column up in Interact or minimal UI with nothing selected", () => {
     expect(isCommentsPanelShown(shell)).toBe(true);
     expect(isCommentsPanelShown({ ...shell, minimalUi: true })).toBe(true);
     expect(
@@ -127,18 +127,16 @@ describe("isCommentsPanelShown", () => {
         ...shell,
         responsiveInteractActive: true,
         minimalInspectorHasSelection: false,
-        commentsPanelShown: isCommentsPanelShown(shell),
       }),
-    ).toBe(true);
+    ).toBe(false);
     expect(
       isRightInspectorVisible({
         ...shell,
         minimalUi: true,
         responsiveInteractActive: false,
         minimalInspectorHasSelection: false,
-        commentsPanelShown: isCommentsPanelShown({ ...shell, minimalUi: true }),
       }),
-    ).toBe(true);
+    ).toBe(false);
   });
 
   it("is false where the right column cannot render", () => {
@@ -215,7 +213,7 @@ describe("rightInspectorPanelClassName", () => {
     );
     expect(rightInspectorPanelClassName(true)).toContain("top-3 right-3");
     expect(rightInspectorPanelClassName(true)).toContain("rounded-2xl");
-    expect(rightInspectorPanelClassName(true)).toContain("shadow-xl");
+    expect(rightInspectorPanelClassName(true)).toContain("shadow-elevation-3");
     expect(rightInspectorPanelClassName(true)).not.toContain("inset-y-0");
   });
 

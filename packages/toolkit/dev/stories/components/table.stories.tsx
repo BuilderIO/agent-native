@@ -197,12 +197,21 @@ export const InCard: Story = {
     <Card>
       <div className="flex flex-col gap-3">
         <span className="text-sm font-medium">Recent runs</span>
-        <Inset side="x">
+        <Inset side="x" className="[&_tbody_tr:last-child>*]:shadow-none">
           <Table>
             <RunRows />
           </Table>
         </Inset>
       </div>
     </Card>
+  ),
+};
+
+/** `dividers="none"` drops the hairlines; a hovered or selected row is a rounded tint. */
+export const WithoutDividers: Story = {
+  render: () => (
+    <Table dividers="none">
+      <RunRows />
+    </Table>
   ),
 };

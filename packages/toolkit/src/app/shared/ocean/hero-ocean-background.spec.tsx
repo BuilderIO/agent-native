@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { hexToLinearRgb } from "./brand-colors.js";
 import { HeroOceanBackground } from "./hero-ocean-background.js";
+import "./renderer.js";
 
 const FIRST_FRAME_TIMEOUT_MS = 6000;
 

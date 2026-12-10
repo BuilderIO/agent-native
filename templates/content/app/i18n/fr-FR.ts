@@ -2,6 +2,38 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "Sous-éléments",
+  subItemsParentColumnName: "Parent",
+  addSubItem: "Ajouter un sous-élément",
+  newSubItemTitle: "Titre du nouveau sous-élément",
+  openSubItemsOf: "Afficher les sous-éléments de {{title}}",
+  closeSubItemsOf: "Masquer les sous-éléments de {{title}}",
+  subItemsContextRow: "Affiché car un sous-élément correspond",
+  failedToAddSubItem: "Impossible d’ajouter le sous-élément",
+  subItemAddedAtTopLevel: "La ligne a été ajoutée, mais pas comme sous-élément",
+  subItemLoop:
+    "Une ligne ne peut pas être imbriquée sous elle-même ni sous l’un de ses propres sous-éléments.",
+  subItemOneParent: "Une ligne ne peut avoir qu’un seul parent.",
+  failedToTurnOnSubItems: "Impossible d’activer les sous-éléments",
+  searchForAParent: "Rechercher un parent",
+  removeParent: "Retirer le parent",
+  dependencies: "Dépendances",
+  dependenciesBlockedByColumnName: "Bloqué par",
+  dependenciesBlockingColumnName: "Bloque",
+  dependencyLoop:
+    "Une ligne ne peut pas être bloquée par elle-même, ni par une ligne qu’elle bloque déjà directement ou par l’intermédiaire d’autres lignes.",
+  dependencyRowNotEditable:
+    "Vous ne pouvez pas modifier l’une de ces lignes, donc son « Bloqué par » ne peut pas changer.",
+  dependencyChanged:
+    "Ces lignes ont changé pendant l’enregistrement. Réessayez.",
+  failedToTurnOnDependencies: "Impossible d’activer les dépendances",
+  turnOffDependenciesQuestion: "Désactiver les dépendances ?",
+  turnOffDependenciesDescription:
+    "Les colonnes « Bloqué par » et « Bloque » seront supprimées, avec tous leurs liens. Cette action est irréversible.",
+  turnOff: "Désactiver",
+  failedToTurnOffDependencies: "Impossible de désactiver les dépendances",
+  searchForABlocker: "Rechercher une ligne qui les bloque",
+  clearBlockedBy: "Vider « Bloqué par »",
   fitToWidth: "Ajuster à la largeur",
   githubLinkTitle: "Lier un dossier GitHub",
   githubNewCollectionTitle: "Nouvelle collection à partir d’un dossier GitHub",
@@ -760,6 +792,14 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "Copies de travail locales",
+  workingCopyAdded: "Ajoutée {{time}}",
+  workingCopyUnavailable: "Copie de travail plus disponible",
+  workingCopyMediaUnavailable:
+    "Impossible d’ajouter des images ou des médias à une page de copie de travail.",
+  workingCopyLocalMediaHidden:
+    "Les médias locaux ne s’affichent pas dans une copie de travail.",
+  workingCopyBlockHidden: "Ce bloc ne s’affiche pas dans une copie de travail.",
   interruptedPicker:
     "Le sélecteur de dossiers ne s’est pas terminé la dernière fois. Il a donc été désactivé dans ce profil de navigateur. Utilisez Agent-Native Desktop, Chrome, Edge ou un autre navigateur Chromium.",
   unsupportedElectron:
@@ -1412,6 +1452,8 @@ const editor = {
       "Tous les membres de votre organisation disposant du lien peuvent consulter",
     pin: "Épingler",
     unpin: "Désépingler",
+    fullWidth: "Pleine largeur",
+    fullWidthUpdateFailed: "Impossible de modifier la largeur de la page.",
     printDialogOpened: "Boîte de dialogue Imprimer ouverte",
     printDialogOpenedDescription:
       "Choisissez Enregistrer au format PDF pour terminer l'exportation.",
@@ -1624,6 +1666,17 @@ const comments = {
   suggestionRemoveText: "Supprimer «\u00a0{{text}}\u00a0»",
   suggestionAddParagraph: "Ajouter le paragraphe «\u00a0{{text}}\u00a0»",
   suggestionRemoveParagraph: "Supprimer le paragraphe «\u00a0{{text}}\u00a0»",
+  suggestionFormat: "Mettre en forme «\u00a0{{text}}\u00a0»\u00a0: {{formats}}",
+  suggestionRemoveFormat:
+    "Supprimer la mise en forme de «\u00a0{{text}}\u00a0»\u00a0: {{formats}}",
+  suggestionAddLineBreak:
+    "Ajouter un saut de ligne après «\u00a0{{text}}\u00a0»",
+  suggestionRemoveLineBreak:
+    "Supprimer le saut de ligne après «\u00a0{{text}}\u00a0»",
+  suggestionAddParagraphBreak:
+    "Ajouter un saut de paragraphe après «\u00a0{{text}}\u00a0»",
+  suggestionRemoveParagraphBreak:
+    "Supprimer le saut de paragraphe après «\u00a0{{text}}\u00a0»",
   suggestionDetails: "Détails de la suggestion",
   proposalEditCount_one: "{{count}} modification",
   proposalEditCount_many: "{{count}} modifications",
@@ -1683,6 +1736,7 @@ const reference = {
 const sidebarPinned = {
   recent: "Récents",
   customizeSidebar: "Personnaliser la barre latérale",
+  sections: "Sections de la barre latérale",
   noRecentVisits: "Aucune visite récente",
   noPinnedItems: "Aucun élément épinglé",
   showMore: "Afficher plus",
@@ -1735,6 +1789,12 @@ const exactEnglish = {
     suggestionRejectFailed: "Impossible de refuser la suggestion",
     proposalAcceptFailed: "Impossible d’accepter les suggestions",
     proposalRejectFailed: "Impossible de refuser les suggestions",
+    suggestionUndoAcceptFailed:
+      "Impossible d'annuler l'acceptation de cette suggestion",
+    suggestionUndoAcceptEdited:
+      "Son texte a été modifié après son acceptation, elle reste donc acceptée. Rétablissez le texte vous-même.",
+    suggestionUndoAcceptDecidedAgain:
+      "Elle a été rouverte ou acceptée de nouveau depuis, elle reste donc telle quelle.",
     suggestionDecisionReverted:
       "Elle est de nouveau en attente. Tout ce que vous avez saisi depuis est conservé.",
     proposalDecisionReverted:
@@ -1872,6 +1932,27 @@ const history = {
   historyGroupGitHub: "Synchronisé depuis GitHub",
   historyGroupOperation: "Opération",
   historyGroupRestore: "Restauration",
+  historyGroupNamed: "Version nommée",
+  historyAllChanges: "Toutes les modifications",
+  historyCompareIdentical: "Cette version correspond à la page actuelle.",
+  historyCompareLabel: "Modifications entre cette version et la page actuelle",
+  historyCompareLoadError: "Impossible de comparer avec la page actuelle.",
+  historyCompareTitle: "Titre",
+  historyCompareWithCurrent: "Comparer avec l’actuelle",
+  historyNameCurrentVersion: "Nommer la version actuelle",
+  historyNameVersion: "Nommer cette version",
+  historyNamedVersions: "Versions nommées",
+  historyPreview: "Aperçu",
+  historyRemoveVersionName: "Retirer le nom",
+  historyRenameVersion: "Renommer",
+  historySaveVersionName: "Enregistrer le nom",
+  historyVersionNameFailed: "Impossible de nommer cette version.",
+  historyVersionNameLabel: "Nom de la version",
+  historyVersionNameRemoved: "Nom retiré.",
+  historyVersionNameTaken:
+    "Une autre version de cette page s’appelle déjà « {{name}} ».",
+  historyVersionNamed: "Enregistrée sous « {{name}} ».",
+  historyViewMode: "Afficher",
   historyGroupUndo: "Annulation",
   historyGroupAgentUndo: "Annulation par l’agent",
   historyViewChanges: "Voir les modifications",
@@ -2090,6 +2171,15 @@ const overrides = {
     labCreativeContext: "Contexte créatif",
     labCreativeContextDescription:
       "Connectez et réutilisez un contexte de référence gouverné dans Content.",
+    labRules: "Règles",
+    labRulesDescription:
+      "Remplit automatiquement une colonne de la collection quand une ligne est ajoutée ou qu'une autre colonne change.",
+    labSubItems: "Sous-éléments",
+    labSubItemsDescription:
+      "Imbrique les lignes d’une collection sous une ligne parente dans les vues Tableau et Liste, et affiche les sous-éléments de chaque ligne sur sa page.",
+    labDependencies: "Dépendances",
+    labDependenciesDescription:
+      "Ajoute à une collection les colonnes « Bloqué par » et « Bloque », pour qu’une ligne puisse indiquer les lignes qu’elle attend.",
     labSlashAdvancedCode: "Blocs de code avancés",
     labSlashAdvancedCodeDescription:
       "Ajoutez des blocs de code et d’onglets de code au menu slash.",
@@ -2264,6 +2354,7 @@ const overrides = {
     t3NewThread: "Nouveau fil",
     t3PickedThread: "Fil choisi",
     t3LastAnsweredHere: "A répondu en dernier sur cette page",
+    t3AnsweringThisDiscussion: "Répond dans cette discussion",
     t3OtherThreads: "Fils récents",
     t3NoThreads: "Aucun fil ne correspond.",
     t3ThreadsLoadFailed: "Impossible de joindre T3 Code pour lister les fils.",

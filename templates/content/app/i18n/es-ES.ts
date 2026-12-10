@@ -2,6 +2,38 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "Subelementos",
+  subItemsParentColumnName: "Elemento principal",
+  addSubItem: "Añadir subelemento",
+  newSubItemTitle: "Título del nuevo subelemento",
+  openSubItemsOf: "Mostrar subelementos de {{title}}",
+  closeSubItemsOf: "Ocultar subelementos de {{title}}",
+  subItemsContextRow: "Se muestra porque coincide un subelemento",
+  failedToAddSubItem: "No se pudo añadir el subelemento",
+  subItemAddedAtTopLevel: "Se añadió la fila, pero no como subelemento",
+  subItemLoop:
+    "Una fila no puede anidarse en sí misma ni en uno de sus propios subelementos.",
+  subItemOneParent: "Una fila solo puede tener un elemento principal.",
+  failedToTurnOnSubItems: "No se pudieron activar los subelementos",
+  searchForAParent: "Buscar un elemento principal",
+  removeParent: "Quitar elemento principal",
+  dependencies: "Dependencias",
+  dependenciesBlockedByColumnName: "Bloqueado por",
+  dependenciesBlockingColumnName: "Bloquea a",
+  dependencyLoop:
+    "Una fila no puede estar bloqueada por sí misma ni por una fila a la que ya bloquea, directamente o a través de otras filas.",
+  dependencyRowNotEditable:
+    "No puedes editar una de esas filas, así que su «Bloqueado por» no puede cambiar.",
+  dependencyChanged:
+    "Esas filas cambiaron mientras se guardaba. Vuelve a intentarlo.",
+  failedToTurnOnDependencies: "No se pudieron activar las dependencias",
+  turnOffDependenciesQuestion: "¿Desactivar las dependencias?",
+  turnOffDependenciesDescription:
+    "Se eliminarán las columnas «Bloqueado por» y «Bloquea a» y todos sus vínculos. No se puede deshacer.",
+  turnOff: "Desactivar",
+  failedToTurnOffDependencies: "No se pudieron desactivar las dependencias",
+  searchForABlocker: "Buscar una fila que bloquee estas",
+  clearBlockedBy: "Vaciar «Bloqueado por»",
   githubLinkTitle: "Vincular una carpeta de GitHub",
   githubNewCollectionTitle: "Nueva colección desde una carpeta de GitHub",
   githubLinkDescription:
@@ -752,6 +784,14 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "Copias de trabajo locales",
+  workingCopyAdded: "Añadida {{time}}",
+  workingCopyUnavailable: "La copia de trabajo ya no está disponible",
+  workingCopyMediaUnavailable:
+    "No se pueden añadir imágenes ni archivos multimedia a una página de una copia de trabajo.",
+  workingCopyLocalMediaHidden:
+    "Los archivos multimedia locales no se muestran en una copia de trabajo.",
+  workingCopyBlockHidden: "Este bloque no se muestra en una copia de trabajo.",
   interruptedPicker:
     "El selector de carpetas no terminó la última vez, por lo que se ha desactivado en este perfil del navegador. Usa Agent-Native Desktop, Chrome, Edge u otro navegador Chromium.",
   unsupportedElectron:
@@ -1399,6 +1439,8 @@ const editor = {
       "Cualquier persona de su organización que tenga el enlace puede ver",
     pin: "Fijar",
     unpin: "Desfijar",
+    fullWidth: "Ancho completo",
+    fullWidthUpdateFailed: "No se pudo cambiar el ancho de la página.",
     printDialogOpened: "Se abrió el cuadro de diálogo Imprimir",
     printDialogOpenedDescription:
       "Elija Guardar como PDF para finalizar la exportación.",
@@ -1860,6 +1902,14 @@ const comments = {
   suggestionRemoveText: "Eliminar «{{text}}»",
   suggestionAddParagraph: "Añadir párrafo «{{text}}»",
   suggestionRemoveParagraph: "Eliminar párrafo «{{text}}»",
+  suggestionFormat: "Dar formato a «{{text}}»: {{formats}}",
+  suggestionRemoveFormat: "Quitar formato de «{{text}}»: {{formats}}",
+  suggestionAddLineBreak: "Añadir un salto de línea después de «{{text}}»",
+  suggestionRemoveLineBreak: "Quitar el salto de línea después de «{{text}}»",
+  suggestionAddParagraphBreak:
+    "Añadir un salto de párrafo después de «{{text}}»",
+  suggestionRemoveParagraphBreak:
+    "Quitar el salto de párrafo después de «{{text}}»",
   suggestionDetails: "Detalles de la sugerencia",
   proposalEditCount_one: "{{count}} cambio",
   proposalEditCount_many: "{{count}} cambios",
@@ -1919,6 +1969,7 @@ const reference = {
 const sidebarPinned = {
   recent: "Recientes",
   customizeSidebar: "Personalizar barra lateral",
+  sections: "Secciones de la barra lateral",
   noRecentVisits: "No hay visitas recientes",
   noPinnedItems: "No hay elementos fijados",
   showMore: "Mostrar más",
@@ -1971,6 +2022,12 @@ const exactEnglish = {
     suggestionRejectFailed: "No se pudo rechazar la sugerencia",
     proposalAcceptFailed: "No se pudieron aceptar las sugerencias",
     proposalRejectFailed: "No se pudieron rechazar las sugerencias",
+    suggestionUndoAcceptFailed:
+      "No se pudo deshacer la aceptación de la sugerencia",
+    suggestionUndoAcceptEdited:
+      "Su texto se editó después de aceptarla, así que sigue aceptada. Vuelve a cambiar el texto tú mismo.",
+    suggestionUndoAcceptDecidedAgain:
+      "Se volvió a abrir o a aceptar desde entonces, así que se queda como está.",
     suggestionDecisionReverted:
       "Vuelve a estar pendiente. Se conserva todo lo que escribiste después.",
     proposalDecisionReverted:
@@ -2106,6 +2163,27 @@ const history = {
   historyGroupGitHub: "Sincronizado desde GitHub",
   historyGroupOperation: "Operación",
   historyGroupRestore: "Restauración",
+  historyGroupNamed: "Versión con nombre",
+  historyAllChanges: "Todos los cambios",
+  historyCompareIdentical: "Esta versión coincide con la página actual.",
+  historyCompareLabel: "Cambios de esta versión a la página actual",
+  historyCompareLoadError: "No se pudo comparar con la página actual.",
+  historyCompareTitle: "Título",
+  historyCompareWithCurrent: "Comparar con la actual",
+  historyNameCurrentVersion: "Poner nombre a la versión actual",
+  historyNameVersion: "Poner nombre a esta versión",
+  historyNamedVersions: "Versiones con nombre",
+  historyPreview: "Vista previa",
+  historyRemoveVersionName: "Quitar nombre",
+  historyRenameVersion: "Cambiar nombre",
+  historySaveVersionName: "Guardar nombre",
+  historyVersionNameFailed: "No se pudo poner nombre a esta versión.",
+  historyVersionNameLabel: "Nombre de la versión",
+  historyVersionNameRemoved: "Nombre quitado.",
+  historyVersionNameTaken:
+    "Otra versión de esta página ya se llama «{{name}}».",
+  historyVersionNamed: "Guardada como «{{name}}».",
+  historyViewMode: "Mostrar",
   historyGroupUndo: "Deshacer",
   historyGroupAgentUndo: "Deshecho por el agente",
   historyViewChanges: "Ver cambios",
@@ -2320,6 +2398,15 @@ const overrides = {
     labCreativeContext: "Contexto creativo",
     labCreativeContextDescription:
       "Conecta y reutiliza contexto de referencia regulado en Content.",
+    labRules: "Reglas",
+    labRulesDescription:
+      "Rellena una columna de la colección automáticamente cuando se añade una fila o cambia otra columna.",
+    labSubItems: "Subelementos",
+    labSubItemsDescription:
+      "Anida las filas de una colección bajo una fila principal en las vistas de tabla y lista, y muestra los subelementos de cada fila en su página.",
+    labDependencies: "Dependencias",
+    labDependenciesDescription:
+      "Añade a una colección las columnas «Bloqueado por» y «Bloquea a», para que una fila pueda indicar qué filas espera.",
     labSlashAdvancedCode: "Bloques de código avanzados",
     labSlashAdvancedCodeDescription:
       "Añade bloques de código y pestañas de código al menú de comandos.",
@@ -2493,6 +2580,7 @@ const overrides = {
     t3NewThread: "Hilo nuevo",
     t3PickedThread: "Hilo elegido",
     t3LastAnsweredHere: "Respondió por última vez en esta página",
+    t3AnsweringThisDiscussion: "Responde en esta conversación",
     t3OtherThreads: "Hilos recientes",
     t3NoThreads: "Ningún hilo coincide.",
     t3ThreadsLoadFailed: "No se pudo conectar con T3 Code para ver los hilos.",

@@ -1,3 +1,4 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { getFrameGroupBounds } from "@shared/canvas-math";
 import type {
   CodeLayerNode,
@@ -12,7 +13,6 @@ import {
 } from "@shared/layout-model";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import { trace } from "@/components/design/design-trace";
 import type { ElementInfo } from "@/components/design/types";
@@ -148,8 +148,10 @@ export function runAddAutoLayout({
   if (!canEditDesign) return;
   const refuseUnmeasurable = (nodeId: string, reason: string) => {
     trace("structure", "add-auto-layout-refused", { nodeId, reason });
-    toast.error(t("designEditor.toasts.layoutUnmeasurable"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.layoutUnmeasurable"),
+      timeout: 4000,
     });
   };
 
@@ -163,7 +165,9 @@ export function runAddAutoLayout({
   ) {
     if (overviewSelectedScreenIds.length === 0) return;
     if (overviewSelectedScreenIds.length !== 1 || selectedElement !== null) {
-      toast(t("designEditor.toasts.autoLayoutScreensUnsupported"));
+      toast.add({
+        title: t("designEditor.toasts.autoLayoutScreensUnsupported"),
+      });
       return;
     }
     const screenId = overviewSelectedScreenIds[0]!;
@@ -185,7 +189,10 @@ export function runAddAutoLayout({
     if (isRunningAppSourceType(screenSourceType)) {
       const snapshot = runtimeLayerSnapshotsById[screenId];
       if (!snapshot) {
-        toast.error(t("designEditor.toasts.reactSourceAnchorsLoading"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.reactSourceAnchorsLoading"),
+        });
         return;
       }
       const runtimeSubjectIds = getRuntimeScreenAutoLayoutSubjectIds(
@@ -194,7 +201,10 @@ export function runAddAutoLayout({
         }),
       );
       if (runtimeSubjectIds.length === 0) {
-        toast.error(t("designEditor.toasts.reactSourceAnchorsLoading"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.reactSourceAnchorsLoading"),
+        });
         return;
       }
       sendRuntimeLayerSemanticHandoff("auto-layout", runtimeSubjectIds, {
@@ -219,17 +229,20 @@ export function runAddAutoLayout({
         source: { kind: "design-file", fileId: screenId },
       });
       if (result.status === "unsupported") {
-        toast(t("designEditor.toasts.autoLayoutScreensUnsupported"));
+        toast.add({
+          title: t("designEditor.toasts.autoLayoutScreensUnsupported"),
+        });
         return;
       }
       if (result.status === "failed") {
-        toast.error(
-          codeLayerPatchMessage(
+        toast.add({
+          type: "error",
+          title: codeLayerPatchMessage(
             result.message,
             t("designEditor.toasts.layerMoveFailed"),
           ),
-          { duration: 4000 },
-        );
+          timeout: 4000,
+        });
         return;
       }
       if (result.status === "applied") {
@@ -240,7 +253,7 @@ export function runAddAutoLayout({
       return;
     }
 
-    toast(t("designEditor.toasts.autoLayoutScreensUnsupported"));
+    toast.add({ title: t("designEditor.toasts.autoLayoutScreensUnsupported") });
     return;
   }
 
@@ -304,13 +317,14 @@ export function runAddAutoLayout({
       { source },
     );
     if (patch.result.status !== "applied") {
-      toast.error(
-        codeLayerPatchMessage(
+      toast.add({
+        type: "error",
+        title: codeLayerPatchMessage(
           patch.result.message,
           t("designEditor.toasts.layerMoveFailed"),
         ),
-        { duration: 4000 },
-      );
+        timeout: 4000,
+      });
       return;
     }
     let nextContent = patch.content;
@@ -436,13 +450,14 @@ export function runAddAutoLayout({
       { source },
     );
     if (wrapped.result.status !== "applied") {
-      toast.error(
-        codeLayerPatchMessage(
+      toast.add({
+        type: "error",
+        title: codeLayerPatchMessage(
           wrapped.result.message,
           t("designEditor.toasts.layerMoveFailed"),
         ),
-        { duration: 4000 },
-      );
+        timeout: 4000,
+      });
       return;
     }
     let nextContent = wrapped.content;
@@ -548,13 +563,14 @@ export function runAddAutoLayout({
       { source },
     );
     if (moved.result.status !== "applied") {
-      toast.error(
-        codeLayerPatchMessage(
+      toast.add({
+        type: "error",
+        title: codeLayerPatchMessage(
           moved.result.message,
           t("designEditor.toasts.layerMoveFailed"),
         ),
-        { duration: 4000 },
-      );
+        timeout: 4000,
+      });
       return;
     }
     nextContent = moved.content;
@@ -580,13 +596,14 @@ export function runAddAutoLayout({
     { source },
   );
   if (patch.result.status !== "applied") {
-    toast.error(
-      codeLayerPatchMessage(
+    toast.add({
+      type: "error",
+      title: codeLayerPatchMessage(
         patch.result.message,
         t("designEditor.toasts.layerMoveFailed"),
       ),
-      { duration: 4000 },
-    );
+      timeout: 4000,
+    });
     return;
   }
   applyLocalContentUpdate(patch.content, { forcePreviewFullDocument: true });

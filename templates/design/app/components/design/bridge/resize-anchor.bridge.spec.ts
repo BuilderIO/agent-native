@@ -86,6 +86,74 @@ describe("resize keeps the opposite corner still", () => {
   });
 });
 
+it.each([
+  ["flex", "nw", 1, "resize"],
+  ["flex", "nw", 1, "scale"],
+  ["grid", "w", 2, "resize"],
+  ["flex", "n", 2, "resize"],
+] as const)(
+  "anchors a centered %s item through a %s drag at %sx in %s mode",
+  async (display, handle, scale, mode) => {
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage();
+      await page.setContent(
+        `<body style="margin:0"><div style="display:${display};align-items:center;justify-content:center;width:400px;height:200px;transform-origin:0 0;transform:scale(${scale})">
+        <button id="layer" data-agent-native-node-id="layer" style="width:95px;height:30px;border-radius:99px">REGISTER</button>
+      </div></body>`,
+      );
+      await page.addScriptTag({ content: hydratedBridge() });
+      await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
+      const before = await corners(page);
+      const centerX = (before.left + before.right) / 2;
+      const centerY = (before.top + before.bottom) / 2;
+      await page.mouse.click(centerX, centerY);
+      if (mode === "scale") {
+        await page.evaluate(
+          () =>
+            new Promise<void>((resolve) => {
+              window.addEventListener("message", function delivered(event) {
+                if (event.data?.type !== "scale-tool-mode") return;
+                window.removeEventListener("message", delivered);
+                resolve();
+              });
+              window.postMessage(
+                { type: "scale-tool-mode", enabled: true },
+                "*",
+              );
+            }),
+        );
+      }
+      const west = handle.includes("w");
+      const north = handle.includes("n");
+      const x = west ? before.left - 2 : (before.left + centerX) / 2;
+      const y = north ? before.top - 2 : (before.top + centerY) / 2;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      for (const distance of [8, 32, 16]) {
+        const dx = west ? -distance : 0;
+        const dy =
+          mode === "scale"
+            ? -Math.round((distance * 30) / 95)
+            : north
+              ? -distance
+              : 0;
+        await page.mouse.move(x + dx, mode === "scale" ? y : y + dy);
+        expect(await corners(page)).toEqual({
+          ...before,
+          left: before.left + dx,
+          top: before.top + dy,
+        });
+      }
+      const preview = await corners(page);
+      await page.mouse.up();
+      expect(await corners(page)).toEqual(preview);
+    } finally {
+      await browser.close();
+    }
+  },
+);
+
 it("a multi-selection resize keeps a centred layer in the group", async () => {
   const browser = await chromium.launch({ headless: true });
   try {

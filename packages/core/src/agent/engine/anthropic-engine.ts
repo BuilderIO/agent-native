@@ -179,7 +179,10 @@ class AnthropicEngine implements AgentEngine {
 
     const toolNameMap = createProviderToolNameMap(opts.tools, opts.messages);
     const tools = engineToolsToAnthropic(
-      limitProviderTools(opts.tools),
+      [
+        ...limitProviderTools(opts.tools.filter((tool) => !tool.deferLoading)),
+        ...opts.tools.filter((tool) => tool.deferLoading),
+      ],
       toolNameMap,
     );
     const messages = engineMessagesToAnthropic(opts.messages, toolNameMap);
@@ -261,11 +264,18 @@ class AnthropicEngine implements AgentEngine {
     if (volatile) systemBlocks.push({ type: "text", text: volatile });
 
     let cachedTools = tools;
-    if (cacheEnabled && tools.length > 0) {
+    const lastCacheableToolIndex = tools.reduce(
+      (last, tool, index) => (tool.defer_loading ? last : index),
+      -1,
+    );
+    const lastCacheableTool =
+      lastCacheableToolIndex < 0 ? undefined : tools.at(lastCacheableToolIndex);
+    if (cacheEnabled && lastCacheableTool !== undefined) {
       cachedTools = [...tools];
-      const last = { ...cachedTools[cachedTools.length - 1] } as any;
-      last.cache_control = stablePrefixCacheControl();
-      cachedTools[cachedTools.length - 1] = last;
+      cachedTools[lastCacheableToolIndex] = {
+        ...lastCacheableTool,
+        cache_control: stablePrefixCacheControl(),
+      } as (typeof tools)[number];
     }
 
     let cachedMessages = messages;

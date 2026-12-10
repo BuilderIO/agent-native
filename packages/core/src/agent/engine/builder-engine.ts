@@ -1,5 +1,14 @@
 import { isTransientDatabaseError } from "../../db/client.js";
 import {
+  AnStudioAccountError,
+  fetchWithAnStudioKey,
+  getAnStudioKey,
+} from "../../server/an-studio-account.js";
+import {
+  AN_USER_ID_HEADER,
+  type AnStudioChatIdentity,
+} from "../../server/an-studio-service-account.js";
+import {
   BUILDER_OAUTH_SCOPE,
   markBuilderOAuthReconnectRequired,
   resolveBuilderOAuthRequestAccessState,
@@ -12,14 +21,16 @@ import {
   isPersonalRunBuilderLookup,
   resolveBuilderGatewayCredentialsDetailed,
   resolvePersonalRunBuilderOrgId,
-  getBuilderGatewayBaseUrl,
   recordBuilderGatewayAuthFailure,
   type BuilderGatewayLane,
 } from "../../server/credential-provider.js";
 import {
+  getRequestContext,
   getRequestOrgId,
   getRequestRunContext,
   getRequestUserEmail,
+  runWithRequestContext,
+  type AnStudioRequestContext,
 } from "../../server/request-context.js";
 import { builderSubscriptionUpgradeUrl } from "../../shared/builder-link-tracking.js";
 import {
@@ -31,6 +42,10 @@ import {
   clearBuilderCreditLimitNotice,
   sendBuilderCreditLimitNotice,
 } from "../../usage/builder-credit-notice.js";
+import {
+  getBuilderGatewayBaseUrl,
+  getCachedBuilderSupportedModels,
+} from "../builder-gateway-models.js";
 import { isInBackgroundFunctionRuntime } from "../durable-background.js";
 import { BUILDER_MODEL_CONFIG } from "../model-config.js";
 import { getBuilderGatewayRequestHeaders } from "./builder-gateway-headers.js";
@@ -99,8 +114,6 @@ export const BUILDER_CAPABILITIES: EngineCapabilities = {
   computerUse: false,
   parallelToolCalls: true,
 };
-
-export const BUILDER_SUPPORTED_MODELS = BUILDER_MODEL_CONFIG.supportedModels;
 
 const BUILDER_RECONNECT_MESSAGE =
   "Builder authentication failed. Sign in to Builder.io again in Settings (free tier available).";
@@ -205,12 +218,16 @@ class BuilderEngine implements AgentEngine {
   readonly name = "builder";
   readonly label = "Builder.io Gateway";
   readonly defaultModel = BUILDER_DEFAULT_MODEL;
-  readonly supportedModels = BUILDER_SUPPORTED_MODELS;
+  get supportedModels(): readonly string[] {
+    return getCachedBuilderSupportedModels();
+  }
+  readonly keepsUnlistedModels = BUILDER_MODEL_CONFIG.keepsUnlistedModels;
   readonly capabilities = BUILDER_CAPABILITIES;
   readonly supportsPrivateContent = true;
 
   constructor(
     private readonly configuredCredentials?: BuilderEngineCredentials,
+    private readonly anStudio?: AnStudioChatIdentity,
   ) {}
 
   async *stream(opts: EngineStreamOptions): AsyncIterable<EngineEvent> {
@@ -239,10 +256,36 @@ class BuilderEngine implements AgentEngine {
     const creds =
       this.configuredCredentials ??
       (await resolveBuilderGatewayCredentialsDetailed());
-    const ownerEmail = getRequestUserEmail();
+    let studio: AnStudioRequestContext | null = null;
+    if (this.anStudio) {
+      const owner = { email: this.anStudio.email, orgId: this.anStudio.orgId };
+      try {
+        studio = { owner, ...(await getAnStudioKey(owner)) };
+      } catch (error) {
+        if (
+          !(error instanceof AnStudioAccountError) ||
+          error.code !== "account_exists"
+        ) {
+          if (privateContent) {
+            yield builderPrivateStop(500);
+            return;
+          }
+          if (!(error instanceof AnStudioAccountError)) throw error;
+          yield gatewayErrorStop(
+            {
+              error: error.message,
+              errorCode: LLM_MISSING_CREDENTIALS_ERROR_CODE,
+            },
+            false,
+          );
+          return;
+        }
+      }
+    }
+    const ownerEmail = this.anStudio?.email ?? getRequestUserEmail();
     // A personal automation run with no connection of its own uses its org's.
     const orgId =
-      getRequestOrgId() ??
+      (this.anStudio ? this.anStudio.orgId : getRequestOrgId()) ??
       (isPersonalRunBuilderLookup()
         ? await resolvePersonalRunBuilderOrgId()
         : undefined) ??
@@ -254,7 +297,7 @@ class BuilderEngine implements AgentEngine {
         >["access"]
       | null = null;
     let hasStoredOAuth = false;
-    if (ownerEmail) {
+    if (ownerEmail && !studio) {
       let accessState: Awaited<
         ReturnType<typeof resolveBuilderOAuthRequestAccessState>
       >;
@@ -333,14 +376,17 @@ class BuilderEngine implements AgentEngine {
         return;
       }
     }
-    const authHeader = oauthAccess
-      ? `Bearer ${oauthAccess.accessToken}`
-      : !hasStoredOAuth && creds.privateKey
-        ? `Bearer ${creds.privateKey}`
-        : null;
-    const spaceId = creds.publicKey;
-    const builderUserId = oauthAccess ? undefined : creds.userId;
-    const creditsLane = oauthAccess ? false : isBuilderCreditsLane(creds);
+    const authHeader = studio
+      ? `Bearer ${studio.key.privateKey}`
+      : oauthAccess
+        ? `Bearer ${oauthAccess.accessToken}`
+        : !hasStoredOAuth && creds.privateKey
+          ? `Bearer ${creds.privateKey}`
+          : null;
+    const spaceId = studio ? studio.key.spaceId : creds.publicKey;
+    const builderUserId = studio || oauthAccess ? undefined : creds.userId;
+    const creditsLane =
+      oauthAccess || studio ? false : isBuilderCreditsLane(creds);
     if (!authHeader || (!oauthAccess && !spaceId)) {
       if (privateContent) {
         yield builderPrivateStop();
@@ -398,6 +444,10 @@ class BuilderEngine implements AgentEngine {
           ? mapReasoningEffort(thinkingBudget)
           : undefined),
     );
+    const requestReasoningEffort =
+      tools.length > 0 && /^gpt-6-luna$/i.test(model)
+        ? undefined
+        : reasoningEffort;
     const maxOutputTokens = resolveMaxOutputTokensForEngine(
       this.name,
       opts.maxOutputTokens,
@@ -468,7 +518,9 @@ class BuilderEngine implements AgentEngine {
       ...(samplingAllowed && typeof opts.temperature === "number"
         ? { temperature: opts.temperature }
         : {}),
-      ...(reasoningEffort ? { reasoning_effort: reasoningEffort } : {}),
+      ...(requestReasoningEffort
+        ? { reasoning_effort: requestReasoningEffort }
+        : {}),
     };
 
     const payload = JSON.stringify(body);
@@ -509,19 +561,27 @@ class BuilderEngine implements AgentEngine {
       opts.abortSignal,
       gatewayTimeoutMs,
     );
-    const requestGateway = (authorization: string) =>
-      fetch(gatewayUrl.toString(), {
+    const requestGateway = (authorization: string) => {
+      const init: RequestInit = {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: authorization,
           ...(spaceId && !oauthAccess ? { "x-builder-api-key": spaceId } : {}),
           ...getBuilderGatewayRequestHeaders(),
+          ...(studio ? { [AN_USER_ID_HEADER]: studio.anUserId } : {}),
           ...(builderUserId ? { "x-builder-user-id": builderUserId } : {}),
         },
         body: payload,
         signal: gatewayAbort.signal,
-      });
+      };
+      return studio
+        ? (runWithRequestContext(
+            { ...getRequestContext(), anStudio: studio },
+            () => fetchWithAnStudioKey(gatewayUrl.toString(), init),
+          ) as Promise<Response>)
+        : fetch(gatewayUrl.toString(), init);
+    };
     const startGatewayRequest = (authorization: string) =>
       startModelDispatch(opts, () => {
         try {
@@ -692,7 +752,7 @@ class BuilderEngine implements AgentEngine {
           creditsLane,
           requestShape,
           privateContent,
-          recordLegacyCredentialFailure: !oauthAccess,
+          recordLegacyCredentialFailure: !oauthAccess && !studio,
           oauthScope: oauthAccess?.scope,
         });
         return;
@@ -767,7 +827,7 @@ class BuilderEngine implements AgentEngine {
         requestStartedAt: tStart,
         requestShape,
         privateContent,
-        recordLegacyCredentialFailure: !oauthAccess,
+        recordLegacyCredentialFailure: !oauthAccess && !studio,
         oauthScope: oauthAccess?.scope,
       });
     } finally {
@@ -1744,7 +1804,10 @@ export function createBuilderEngine(
     config.credentials && typeof config.credentials === "object"
       ? (config.credentials as BuilderEngineCredentials)
       : undefined;
-  return new BuilderEngine(configuredCredentials);
+  return new BuilderEngine(
+    configuredCredentials,
+    config.anStudio as AnStudioChatIdentity | undefined,
+  );
 }
 
 function resolveMaxBuilderGatewayTimeoutMs(): number {

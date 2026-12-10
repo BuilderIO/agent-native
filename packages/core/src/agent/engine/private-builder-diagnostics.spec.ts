@@ -78,6 +78,11 @@ vi.mock("../../usage/builder-credit-notice.js", () => ({
 
 // Partial mock: the credential write sink stays REAL so the test observes the
 // sanitized row that persists. Only the Builder credential seams are replaced.
+vi.mock("../builder-gateway-models.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../builder-gateway-models.js")>()),
+  getBuilderGatewayBaseUrl: () => builderCredState.baseUrl(),
+}));
+
 vi.mock("../../server/credential-provider.js", async (loadActual) => {
   const actual =
     (await loadActual()) as typeof import("../../server/credential-provider.js");
@@ -88,7 +93,6 @@ vi.mock("../../server/credential-provider.js", async (loadActual) => {
     clearBuilderGatewayAuthFailure: (...args: unknown[]) =>
       builderCredState.clearCalls(...args),
     isBuilderGatewayDeployConfigured: () => builderCredState.isConfigured(),
-    getBuilderGatewayBaseUrl: () => builderCredState.baseUrl(),
     recordBuilderGatewayAuthFailure: async (details?: {
       status?: number;
       code?: string;

@@ -35,6 +35,7 @@ describe("effect CSS persistence", () => {
     expect(readBlurFilter("blur(.5px)")).toBe(0.5);
     expect(setBlurFilterValue("blur(4px)", 2.56)).toBe("blur(2.6px)");
     expect(setBlurFilterValue("blur(4px)", -2)).toBe("blur(0px)");
+    expect(setBlurFilterValue("Mixed", 4)).toBe("blur(4px)");
   });
 
   it("round-trips fractional and negative shadow geometry", () => {

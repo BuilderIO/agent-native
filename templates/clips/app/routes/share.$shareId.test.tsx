@@ -1,4 +1,6 @@
 // @vitest-environment happy-dom
+// oracle-change(templates/clips/actions/request-recording-access.test.ts): Clips' own request action is gone; requests go through the framework's request-resource-access, covered by Core's tests and the shared-screen tests below.
+// oracle-change(templates/clips/actions/approve-recording-access-request.test.ts): Clips' own approval action is gone; approval goes through the framework's approval page and action, covered by Core's and Toolkit's tests.
 // oracle-change(templates/clips/app/lib/missing-share-retry.test.ts): The share page no longer polls the share API after a missing-record 404; these rendering tests of the unavailable state replace the deleted polling-helper tests.
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -9,8 +11,20 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   loaderData: {} as Record<string, unknown>,
-  sessionStatus: "unauthenticated" as "unauthenticated" | "loading",
+  sessionStatus: "unauthenticated" as
+    | "unauthenticated"
+    | "loading"
+    | "authenticated",
+  session: null as null | { email: string },
   recordingRows: [] as Record<string, unknown>[],
+  gateStatus: undefined as
+    | undefined
+    | { state: string; role?: string; canRequest?: boolean },
+  gateTargets: [] as string[],
+  onAccessGranted: undefined as undefined | (() => void),
+  gateRefetch: vi.fn(),
+  restoreRecording: vi.fn(),
+  resetRestore: vi.fn(),
 }));
 
 vi.mock("react-router", async (importOriginal) => ({
@@ -21,13 +35,42 @@ vi.mock("react-router", async (importOriginal) => ({
 vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/client/hooks")>()),
   useSession: () => ({
-    session: null,
+    session: mocks.session,
     isLoading: mocks.sessionStatus === "loading",
     status: mocks.sessionStatus,
     error: null,
     retry: () => {},
   }),
-  useActionMutation: () => ({ isPending: false, mutate: vi.fn() }),
+  useActionMutation: () => ({
+    isPending: false,
+    isSuccess: false,
+    mutate: vi.fn(),
+    mutateAsync: mocks.restoreRecording,
+    reset: mocks.resetRestore,
+  }),
+}));
+
+vi.mock("@agent-native/core/client/sharing", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/core/client/sharing")
+  >()),
+  useResourceAccessGate: (options: {
+    resourceType: string;
+    resourceId: string;
+    onAccessGranted?: () => void;
+  }) => {
+    mocks.gateTargets.push(`${options.resourceType}:${options.resourceId}`);
+    mocks.onAccessGranted = options.onAccessGranted;
+    return {
+      status: mocks.gateStatus,
+      isLoading: !mocks.gateStatus,
+      isError: false,
+      refetch: mocks.gateRefetch,
+      requestAccess: vi.fn(),
+      isRequesting: false,
+      requestError: null,
+    };
+  },
 }));
 
 vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
@@ -57,7 +100,6 @@ vi.mock("../../server/db", () => ({
 
 vi.mock("@agent-native/core/server", () => ({
   getRequestUserEmail: () => null,
-  signScopedAgentAccessToken: () => "access-request-token",
   verifyScopedAgentAccessToken: () => ({ ok: false }),
 }));
 
@@ -105,6 +147,13 @@ describe("share page when the public recording read answers Not found", () => {
   beforeEach(() => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     mocks.sessionStatus = "unauthenticated";
+    mocks.session = null;
+    mocks.gateStatus = undefined;
+    mocks.gateTargets = [];
+    mocks.onAccessGranted = undefined;
+    mocks.gateRefetch.mockReset();
+    mocks.restoreRecording.mockReset();
+    mocks.resetRestore.mockReset();
     fetchMock = vi.fn(
       async () =>
         new Response(JSON.stringify({ error: "Not found" }), {
@@ -140,6 +189,17 @@ describe("share page when the public recording read answers Not found", () => {
     });
   }
 
+  function signIn() {
+    mocks.sessionStatus = "authenticated";
+    mocks.session = { email: "viewer@example.com" };
+  }
+
+  function buttonNamed(name: string) {
+    return Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === name,
+    );
+  }
+
   function publicRecordingReads() {
     return fetchMock.mock.calls.filter(([url]) =>
       String(url).includes("/api/public-recording"),
@@ -149,6 +209,10 @@ describe("share page when the public recording read answers Not found", () => {
   function pageState() {
     return {
       heading: container.querySelector("h1")?.textContent ?? null,
+      accessState:
+        container
+          .querySelector("[data-access-state]")
+          ?.getAttribute("data-access-state") ?? null,
       loadingPlaceholder: container.querySelector(".skeleton-shimmer") !== null,
       publicRecordingReads: publicRecordingReads(),
     };
@@ -158,29 +222,37 @@ describe("share page when the public recording read answers Not found", () => {
     await act(() => new Promise((resolve) => setTimeout(resolve, ms)));
   }
 
+  // oracle-change: an unreadable link shows the framework's shared access screen instead of Clips' own unavailable and private-clip screens.
   it.each([
     ["a trashed clip", { recording: trashedPublicClip }],
     ["a missing clip", {}],
-  ])("shows Clip unavailable at once for %s", async (_label, overrides) => {
-    mocks.loaderData = loaderData(overrides);
-    render();
+  ])(
+    "shows the missing-clip screen at once for %s",
+    async (_label, overrides) => {
+      mocks.gateStatus = { state: "missing" };
+      mocks.loaderData = loaderData(overrides);
+      render();
 
-    expect(pageState()).toMatchObject({
-      heading: null,
-      loadingPlaceholder: true,
-    });
+      expect(pageState()).toMatchObject({
+        heading: null,
+        loadingPlaceholder: true,
+      });
 
-    await vi.waitFor(() => expect(publicRecordingReads()).toBe(1));
-    await settle(400);
+      await vi.waitFor(() => expect(publicRecordingReads()).toBe(1));
+      await settle(400);
 
-    expect(pageState()).toEqual({
-      heading: "sharePage.clipUnavailable",
-      loadingPlaceholder: false,
-      publicRecordingReads: 1,
-    });
-  });
+      expect(pageState()).toEqual({
+        heading: "sharePage.clipMissing",
+        accessState: "missing",
+        loadingPlaceholder: false,
+        publicRecordingReads: 1,
+      });
+      expect(mocks.gateTargets).toContain(`recording:${SHARE_ID}`);
+    },
+  );
 
-  it("keeps the request-access screen for a private clip", async () => {
+  it("asks a signed-out visitor to sign in to request access to a private clip", async () => {
+    mocks.gateStatus = { state: "signed-out" };
     mocks.loaderData = loaderData({ accessDeniedStatus: 401 });
     render();
 
@@ -188,10 +260,115 @@ describe("share page when the public recording read answers Not found", () => {
     await settle(400);
 
     expect(pageState()).toEqual({
-      heading: "sharePage.privateClip",
+      heading: "agentChat.accessGate.signedOutTitle",
+      accessState: "signed-out",
       loadingPlaceholder: false,
       publicRecordingReads: 1,
     });
+    expect(container.textContent).toContain(
+      "agentChat.accessGate.signedOutRequestDescription",
+    );
+    expect(container.querySelector("input")).toBeNull();
+  });
+
+  it("offers Request access to a signed-in viewer without access", async () => {
+    signIn();
+    mocks.gateStatus = { state: "denied", canRequest: true };
+    mocks.loaderData = loaderData({ accessDeniedStatus: 403 });
+    render();
+
+    await vi.waitFor(() => expect(publicRecordingReads()).toBe(1));
+    await settle(400);
+
+    expect(pageState()).toMatchObject({
+      heading: "sharePage.clipNoAccess",
+      accessState: "denied",
+      loadingPlaceholder: false,
+    });
+    expect(
+      Array.from(container.querySelectorAll("button")).map(
+        (button) => button.textContent,
+      ),
+    ).toContain("agentChat.accessGate.requestAccess");
+    expect(container.textContent).toContain("agentChat.accessGate.signedInAs");
+  });
+
+  it("reads the clip again once access arrives, then says it's unavailable if it still can't load", async () => {
+    signIn();
+    mocks.gateStatus = { state: "denied", canRequest: true };
+    mocks.loaderData = loaderData({ accessDeniedStatus: 403 });
+    render();
+
+    await vi.waitFor(() => expect(publicRecordingReads()).toBe(1));
+    await settle(400);
+
+    mocks.gateStatus = { state: "allowed", role: "viewer" };
+    act(() => mocks.onAccessGranted?.());
+
+    await vi.waitFor(() => expect(publicRecordingReads()).toBe(2));
+    await settle(400);
+
+    expect(pageState()).toMatchObject({
+      heading: "sharePage.clipUnavailable",
+      accessState: null,
+      publicRecordingReads: 2,
+    });
+  });
+
+  it("offers Restore on a trashed clip to an editor who could open it", async () => {
+    signIn();
+    mocks.gateStatus = { state: "trashed", role: "editor" };
+    mocks.loaderData = loaderData({});
+    render();
+
+    await vi.waitFor(() => expect(publicRecordingReads()).toBe(1));
+    await settle(400);
+
+    expect(pageState()).toMatchObject({
+      heading: "sharePage.clipInTrash",
+      accessState: "trashed",
+    });
+    expect(
+      Array.from(container.querySelectorAll("button")).map(
+        (button) => button.textContent,
+      ),
+    ).toContain("trashRoute.restore");
+  });
+
+  it("restores the clip, checks access again, then clears the restore", async () => {
+    signIn();
+    mocks.gateStatus = { state: "trashed", role: "editor" };
+    mocks.restoreRecording.mockResolvedValue({ status: "restored" });
+    mocks.loaderData = loaderData({});
+    render();
+
+    await vi.waitFor(() => expect(publicRecordingReads()).toBe(1));
+    await settle(400);
+
+    await act(async () => {
+      buttonNamed("trashRoute.restore")?.click();
+    });
+
+    expect(mocks.restoreRecording).toHaveBeenCalledWith({ id: SHARE_ID });
+    expect(mocks.gateRefetch).toHaveBeenCalledTimes(1);
+    expect(mocks.resetRestore).toHaveBeenCalledTimes(1);
+  });
+
+  it("tells a viewer who can't restore a trashed clip to ask the owner", async () => {
+    signIn();
+    mocks.gateStatus = { state: "trashed", role: "viewer" };
+    mocks.loaderData = loaderData({});
+    render();
+
+    await vi.waitFor(() => expect(publicRecordingReads()).toBe(1));
+    await settle(400);
+
+    expect(pageState()).toMatchObject({
+      heading: "sharePage.clipInTrash",
+      accessState: "trashed",
+    });
+    expect(container.textContent).toContain("sharePage.clipInTrashAskOwner");
+    expect(container.textContent).not.toContain("trashRoute.restore");
   });
 
   it("waits for the session before treating Not found as final", async () => {
@@ -272,7 +449,7 @@ describe("share page server data for a clip in Trash", () => {
     );
   });
 
-  it("keeps the request-access page data for a private clip", async () => {
+  it("keeps the no-access page data for a private clip", async () => {
     const { pageData } = await loadShare(
       recordingRow({ visibility: "private" }),
     );

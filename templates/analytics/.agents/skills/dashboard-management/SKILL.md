@@ -218,51 +218,71 @@ reports `not_configured` without channels or a key, and costs about one
 quota unit per 25 videos of the key's free 10,000 a day. A run whose channels
 have more than 10,000 videos in all fails rather than storing part of them.
 
-The `x` step reads posts through the official X API v2 with the app-only
-Bearer token saved as `TWITTER_BEARER_TOKEN` under Data Sources → X / Twitter.
+The `x` step reads posts through TwitterAPI.io (`api.twitterapi.io`), a
+third-party X data service, with the TwitterAPI.io API key saved as
+`TWITTER_BEARER_TOKEN` under Data Sources → X / Twitter; the key name predates
+the switch from X's own API and stays so saved keys keep working.
 Set it with `configure-content-collection --x --xAccounts --xLinks --xTerms`:
 each account is `{ handle, allPosts }`, listed once in any case, and a post
-counts when its account has `allPosts`, when a link's expanded or unwound
-address is under one of `xLinks` (a host, or a host and path such as
-`builder.io/blog`), or when its text names one of `xTerms` as a whole word (a
-term with anything besides letters and spaces in any case, others only in
-their own case, with U+2010 and U+2011 read as hyphens; a term that is a valid
-X handle, such as `@builderio`, also matches a link to exactly that account's
-profile or one of its posts, so quotes of its posts count). Reposts and
-replies are never read. Every post read is stored as an `x` item with
-`relevance` `counted` or `not_counted` and `metadata.countedBy`; each account
-is an `x` item with `relevance` `account` whose metadata holds where its
-timeline reading stands and, in `coveredRunId`, the newest successful run that
-covered it, written only as that run succeeds. The X panels read only the
-accounts the newest successful `x` run covered, so a failed or stopped run
-never changes what they show. Only counted posts get `x_views`, `x_likes`,
-`x_reposts`, `x_replies`, `x_quotes`, `x_bookmarks` and `x_age_hours`
-snapshots, when first seen and once more in the 30 hours after each of 1, 3, 7
-and 30 days old. Each
-page is saved as it is read, so a run that stops keeps what it read and the
-next run reads on. X bills each post ($0.005) and account ($0.010) it returns,
-so before each request a run reserves the request's most in its `cost_usd`,
-then lowers it to the posts X returned, or to nothing when X refused the
-request (401, 402, 429 or a 403 X explains) without data; any other answer
-keeps its reservation, since it doesn't show what X billed. Runs stop as
+counts when its account has `allPosts`, when a link's expanded address is
+under one of `xLinks` (a host, or a host and path such as
+`builder.io/blog`), or when its text, with link addresses taken out, names one
+of `xTerms` as a whole word (a term with anything besides letters and spaces
+in any case, others only in their own case, with U+2010 and U+2011 read as
+hyphens; a term that is a valid X handle, such as `@builderio`, also matches a
+link to exactly that account's profile or one of its posts, and a quoted post
+counts as a link to it, so quotes of its posts count). Reposts and replies are
+read and paid for but never stored. Every post kept is stored as an `x` item
+with `relevance` `counted` or `not_counted` and `metadata.countedBy`; each
+account is an `x` item with `relevance` `account` whose metadata holds its
+newest-read mark (`sinceId`, `sinceAt`, or the `startTime` of an unfinished
+first read) and, in `coveredRunId`, the newest successful run that covered
+it, written only as that run succeeds. A run covers an account it finished
+reading (back to the mark or the read's start, to the end of its timeline, or
+to the 40-page limit), and an account an earlier run covered even when it
+stopped partway, so a run at the month's end that reads nothing doesn't empty
+the panels; an account never finished stays uncovered. The X panels read only
+the accounts the newest successful `x` run covered, so a failed or stopped run
+never changes what they show. Only counted posts get `x_views`, `x_likes`, `x_reposts`,
+`x_replies`, `x_quotes`, `x_bookmarks` and `x_age_hours` snapshots (from
+TwitterAPI.io's `viewCount`, `likeCount`, `retweetCount`, `replyCount`,
+`quoteCount` and `bookmarkCount`), when first seen and once more in the 30
+hours after each of 1, 3, 7 and 30 days old.
+
+TwitterAPI.io has no `since_id`, so each run reads an account's timeline
+from the newest page (20 posts) and follows `next_cursor` until a page's oldest
+post, leaving out the pinned post, is at or before the mark, keeping only
+posts newer than it and skipping posts already stored. The mark moves to the
+newest post seen only when the read reached it; a run that stops partway keeps
+the old mark, so the next run reads again from the newest. A run reads at most
+40 pages of an account; past that it moves the mark anyway and its detail says
+which posts went unread. Re-reads look posts up 50 at a time; a post
+TwitterAPI.io doesn't return is held back and tried again while its window is
+open, since TwitterAPI.io doesn't say whether it was deleted or made private.
+Each page is saved as it is read.
+
+TwitterAPI.io bills $0.15 per 1,000 posts ($0.00015 a post) and up to $0.00018
+an account lookup, at least one post's worth a request, so an empty page still
+costs one post. Before each request a run reserves the request's most in its
+`cost_usd` (21 posts for a timeline page, pinned post included), then lowers it
+to what the answer returned (for a re-read, every post it asked for, returned
+or not), or to nothing when TwitterAPI.io refused the
+request (401, 402, 403 or 429); any other failure, including an answer that
+reports a problem, keeps its reservation, since it doesn't show what was
+billed. A 402 means TwitterAPI.io is out of credits
+and stops the run as `cost_limited` (`x_spending_limit_reached`). Runs stop as
 `cost_limited` (`x_monthly_cap`) before the `x` runs' spend this UTC calendar
 month would pass $25, skipping 30-day re-reads first when the month-end
-projection would pass it. That cap covers only this collection; the app's
-spending limit in the X console covers everything else using the token. A run
-sends nothing in the last 2 minutes of a UTC month, and each request gives up
-after 60 seconds, so its reads are billed in the month that reserved them;
-the Sources table counts the month in UTC whatever the database's time zone.
-A post without all six `public_metrics` counts fails the run as
-`x_fields_missing`. The first run reads back 30 days. A run reads at most 8
-pages of an account, and X serves only an account's 800 newest posts without
-replies; the run's detail says when either may have left posts unread, or
-when X said an account had older posts left and then returned none. A page
-that comes back with errors or posts withheld is kept but never moves the
-account's newest-read mark, so the next run reads it again. It
-stays off until turned on and reports `not_configured` without accounts, a
-counting rule or a token. A changed rule applies only to posts read after the
-change, and a run whose settings change midway keeps the pages it saved before
-and stops as `content_config_changed`.
+projection would pass it. That cap covers only this collection; anything else
+using the same key spends the same TwitterAPI.io credits. A run sends nothing
+in the last 2 minutes of a UTC month, and each request gives up after 60
+seconds, so its reads are billed in the month that reserved them; the Sources
+table counts the month in UTC whatever the database's time zone. A post
+without all six counts fails the run as `x_fields_missing`. The first run
+reads back 30 days, and a retried first read never reads back further. It stays off until turned on and reports `not_configured`
+without accounts, a counting rule or a key. A changed rule applies only to
+posts read after the change, and a run whose settings change midway keeps the
+pages it saved before and stops as `content_config_changed`.
 
 The catalog's "Content" dashboard (`content-view`) is the reference for these
 tables: start from its panels before writing new content SQL. Its Missing

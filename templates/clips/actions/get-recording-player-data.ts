@@ -1,4 +1,4 @@
-import { defineAction, embedApp } from "@agent-native/core";
+import { defineAction } from "@agent-native/core";
 import { readAppState } from "@agent-native/core/application-state";
 import { buildDeepLink, signShortLivedToken } from "@agent-native/core/server";
 import { resolveAccess, ForbiddenError } from "@agent-native/core/sharing";
@@ -147,17 +147,9 @@ export default defineAction({
     recordingId: z.string().describe("Recording ID"),
     transcriptOffset: z.coerce.number().int().min(0).optional(),
   }),
-  mcpApp: {
-    compactCatalog: true,
-    resource: embedApp({
-      title: "Clip player",
-      description: "Open this recording in the real Clips player.",
-      iframeTitle: "Agent-Native Clips",
-      openLabel: "Open clip",
-      height: 680,
-    }),
-  },
+  mcpApp: { compactCatalog: true },
   http: { method: "GET" },
+  mcpScript: "read",
   run: async (args, ctx) => {
     const access = await resolveAccess("recording", args.recordingId);
     if (!access) {

@@ -2,6 +2,36 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "العناصر الفرعية",
+  subItemsParentColumnName: "العنصر الأصل",
+  addSubItem: "إضافة عنصر فرعي",
+  newSubItemTitle: "عنوان العنصر الفرعي الجديد",
+  openSubItemsOf: "إظهار العناصر الفرعية لـ {{title}}",
+  closeSubItemsOf: "إخفاء العناصر الفرعية لـ {{title}}",
+  subItemsContextRow: "معروض لأن أحد عناصره الفرعية مطابق",
+  failedToAddSubItem: "تعذرت إضافة العنصر الفرعي",
+  subItemAddedAtTopLevel: "أُضيف الصف، لكن ليس كعنصر فرعي",
+  subItemLoop: "لا يمكن وضع صف تحت نفسه أو تحت أحد عناصره الفرعية.",
+  subItemOneParent: "يمكن أن يكون للصف عنصر أصل واحد فقط.",
+  failedToTurnOnSubItems: "تعذر تشغيل العناصر الفرعية",
+  searchForAParent: "البحث عن عنصر أصل",
+  removeParent: "إزالة العنصر الأصل",
+  dependencies: "التبعيات",
+  dependenciesBlockedByColumnName: "محجوب بواسطة",
+  dependenciesBlockingColumnName: "يحجب",
+  dependencyLoop:
+    "لا يمكن أن يُحجب صف بنفسه، أو بصف يحجبه بالفعل مباشرةً أو عبر صفوف أخرى.",
+  dependencyRowNotEditable:
+    "لا يمكنك تعديل أحد هذه الصفوف، لذا لا يمكن تغيير «محجوب بواسطة» فيه.",
+  dependencyChanged: "تغيّرت هذه الصفوف أثناء الحفظ. حاول مرة أخرى.",
+  failedToTurnOnDependencies: "تعذر تشغيل التبعيات",
+  turnOffDependenciesQuestion: "هل تريد إيقاف التبعيات؟",
+  turnOffDependenciesDescription:
+    "سيؤدي هذا إلى حذف عمودي «محجوب بواسطة» و«يحجب» وكل الروابط فيهما. لا يمكن التراجع عن ذلك.",
+  turnOff: "إيقاف",
+  failedToTurnOffDependencies: "تعذر إيقاف التبعيات",
+  searchForABlocker: "البحث عن صف يحجب هذه الصفوف",
+  clearBlockedBy: "مسح «محجوب بواسطة»",
   fitToWidth: "ملاءمة العرض",
   githubLinkTitle: "ربط مجلد GitHub",
   githubNewCollectionTitle: "مجموعة جديدة من مجلد GitHub",
@@ -713,6 +743,13 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "نسخ العمل المحلية",
+  workingCopyAdded: "أُضيفت {{time}}",
+  workingCopyUnavailable: "لم تعد نسخة العمل متاحة",
+  workingCopyMediaUnavailable:
+    "لا يمكن إضافة الصور والوسائط إلى صفحة نسخة العمل.",
+  workingCopyLocalMediaHidden: "لا تُعرض الوسائط المحلية في نسخة العمل.",
+  workingCopyBlockHidden: "لا تُعرض هذه الكتلة في نسخة العمل.",
   interruptedPicker:
     "لم يكتمل منتقي المجلدات في المرة السابقة، لذلك تم تعطيله في ملف تعريف المتصفح هذا. استخدم Agent-Native Desktop أو Chrome أو Edge أو متصفح Chromium آخر.",
   unsupportedElectron:
@@ -1334,6 +1371,8 @@ const editor = {
     orgLinkCanView: "يمكن لأي شخص في مؤسستك لديه الرابط العرض",
     pin: "تثبيت",
     unpin: "إلغاء التثبيت",
+    fullWidth: "عرض كامل",
+    fullWidthUpdateFailed: "تعذّر تغيير عرض الصفحة.",
     printDialogOpened: "تم فتح مربع حوار الطباعة",
     printDialogOpenedDescription: "اختر حفظ بتنسيق PDF لإنهاء عملية التصدير.",
     pulledFromNotion: "منقول من فكرة.",
@@ -1551,6 +1590,12 @@ const comments = {
   suggestionRemoveText: "إزالة «{{text}}»",
   suggestionAddParagraph: "إضافة فقرة «{{text}}»",
   suggestionRemoveParagraph: "إزالة فقرة «{{text}}»",
+  suggestionFormat: "تنسيق «{{text}}»: {{formats}}",
+  suggestionRemoveFormat: "إزالة التنسيق من «{{text}}»: {{formats}}",
+  suggestionAddLineBreak: "إضافة فاصل أسطر بعد «{{text}}»",
+  suggestionRemoveLineBreak: "إزالة فاصل الأسطر بعد «{{text}}»",
+  suggestionAddParagraphBreak: "إضافة فاصل فقرة بعد «{{text}}»",
+  suggestionRemoveParagraphBreak: "إزالة فاصل الفقرة بعد «{{text}}»",
   suggestionDetails: "تفاصيل الاقتراح",
   proposalEditCount_zero: "{{count}} تعديلات",
   proposalEditCount_one: "{{count}} تعديل",
@@ -1613,6 +1658,7 @@ const reference = {
 const sidebarPinned = {
   recent: "الأخيرة",
   customizeSidebar: "تخصيص الشريط الجانبي",
+  sections: "أقسام الشريط الجانبي",
   noRecentVisits: "لا توجد زيارات حديثة",
   noPinnedItems: "لا توجد عناصر مثبتة",
   showMore: "عرض المزيد",
@@ -1665,6 +1711,11 @@ const exactEnglish = {
     suggestionRejectFailed: "تعذر رفض الاقتراح",
     proposalAcceptFailed: "تعذر قبول الاقتراحات",
     proposalRejectFailed: "تعذر رفض الاقتراحات",
+    suggestionUndoAcceptFailed: "تعذر التراجع عن قبول هذا الاقتراح",
+    suggestionUndoAcceptEdited:
+      "تم تعديل نصه بعد قبوله، لذا لا يزال مقبولاً. أعد النص بنفسك.",
+    suggestionUndoAcceptDecidedAgain:
+      "أُعيد فتحه أو قبوله مرة أخرى منذ ذلك الحين، لذا بقي كما هو.",
     suggestionDecisionReverted:
       "عاد الاقتراح معلّقًا. يُحتفظ بكل ما كتبته بعد ذلك.",
     proposalDecisionReverted:
@@ -1796,6 +1847,26 @@ const history = {
   historyGroupGitHub: "تمت المزامنة من GitHub",
   historyGroupOperation: "عملية",
   historyGroupRestore: "استعادة",
+  historyGroupNamed: "إصدار مُسمّى",
+  historyAllChanges: "كل التغييرات",
+  historyCompareIdentical: "هذا الإصدار مطابق للصفحة الحالية.",
+  historyCompareLabel: "التغييرات من هذا الإصدار إلى الصفحة الحالية",
+  historyCompareLoadError: "تعذّرت المقارنة بالصفحة الحالية.",
+  historyCompareTitle: "العنوان",
+  historyCompareWithCurrent: "قارن بالحالي",
+  historyNameCurrentVersion: "سمِّ الإصدار الحالي",
+  historyNameVersion: "سمِّ هذا الإصدار",
+  historyNamedVersions: "الإصدارات المُسمّاة",
+  historyPreview: "معاينة",
+  historyRemoveVersionName: "إزالة الاسم",
+  historyRenameVersion: "إعادة التسمية",
+  historySaveVersionName: "حفظ الاسم",
+  historyVersionNameFailed: "تعذّرت تسمية هذا الإصدار.",
+  historyVersionNameLabel: "اسم الإصدار",
+  historyVersionNameRemoved: "تمت إزالة الاسم.",
+  historyVersionNameTaken: "توجد نسخة أخرى من هذه الصفحة باسم «{{name}}».",
+  historyVersionNamed: "حُفظ باسم «{{name}}».",
+  historyViewMode: "عرض",
   historyGroupUndo: "تراجع",
   historyGroupAgentUndo: "تراجع الوكيل",
   historyViewChanges: "عرض التغييرات",
@@ -1999,6 +2070,15 @@ const overrides = {
     labCreativeContext: "السياق الإبداعي",
     labCreativeContextDescription:
       "ربط سياق المرجع الخاضع للإدارة وإعادة استخدامه في Content.",
+    labRules: "القواعد",
+    labRulesDescription:
+      "اضبط عمودًا في المجموعة تلقائيًا عند إضافة صف أو تغيّر عمود آخر.",
+    labSubItems: "العناصر الفرعية",
+    labSubItemsDescription:
+      "يضع صفوف المجموعة تحت صف أصل في طريقتي عرض الجدول والقائمة، ويعرض العناصر الفرعية لكل صف في صفحته.",
+    labDependencies: "التبعيات",
+    labDependenciesDescription:
+      "يضيف إلى المجموعة عمودي «محجوب بواسطة» و«يحجب»، ليتمكن كل صف من تحديد الصفوف التي ينتظرها.",
     labSlashAdvancedCode: "كتل التعليمات البرمجية المتقدمة",
     labSlashAdvancedCodeDescription:
       "أضف كتل التعليمات البرمجية وعلامات تبويبها إلى قائمة الشرطة المائلة.",
@@ -2168,6 +2248,7 @@ const overrides = {
     t3NewThread: "محادثة جديدة",
     t3PickedThread: "المحادثة المختارة",
     t3LastAnsweredHere: "آخر من أجاب في هذه الصفحة",
+    t3AnsweringThisDiscussion: "يجيب في هذه المناقشة",
     t3OtherThreads: "المحادثات الأخيرة",
     t3NoThreads: "لا توجد محادثات مطابقة.",
     t3ThreadsLoadFailed: "تعذّر الوصول إلى T3 Code لعرض المحادثات.",

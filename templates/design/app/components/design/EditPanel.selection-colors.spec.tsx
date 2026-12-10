@@ -1,12 +1,13 @@
 // @vitest-environment happy-dom
 
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { parseCssColor, rgbaToHex } from "@shared/color-utils";
 import { act, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { useDesignHotkeys } from "@/hooks/useDesignHotkeys";
+import { must } from "@/lib/design-tool-paste/test-support";
 
 import type { SelectionColorValue } from "./edit-panel/document-colors";
 import { SelectionColorsProperties } from "./EditPanel";
@@ -109,7 +110,11 @@ it("opens a selection color from one click and keeps the picker open while editi
   );
   expect(onCommit).toHaveBeenCalledWith("#dadada", "#dedcf9");
   expect(document.querySelector('input[aria-label="Hex"]')).toBe(input);
-  expect(container.textContent).toContain("DEDCF9");
+  expect(
+    Array.from(
+      container.querySelectorAll<HTMLInputElement>('input[aria-label="Color"]'),
+    ).map((field) => field.value),
+  ).toContain("DEDCF9");
 });
 
 it("closes the picker and restores the live swatch after a refused commit", async () => {
@@ -169,6 +174,18 @@ it("closes the picker and restores the live swatch after a refused commit", asyn
   ).not.toBeNull();
 });
 
+function mockSliderBounds(control: HTMLElement, width: number) {
+  Object.defineProperty(control, "getBoundingClientRect", {
+    configurable: true,
+    value: () => new DOMRect(0, 0, width, 16),
+  });
+  const thumb = must(control.querySelector<HTMLElement>(".color-slider-thumb"));
+  Object.defineProperty(thumb, "getBoundingClientRect", {
+    configurable: true,
+    value: () => new DOMRect(0, 0, 16, 16),
+  });
+}
+
 it("ignores the color picker's late commit after a refused preview", async () => {
   const onColorChange = vi.fn(
     (_from: string, _to: string, _meta?: { phase?: string }) => false,
@@ -195,8 +212,8 @@ it("ignores the color picker's late commit after a refused preview", async () =>
       .querySelector<HTMLButtonElement>('button[aria-label="#dadada"]')!
       .click(),
   );
-  const opacity = document.querySelector<HTMLDivElement>(
-    '[role="slider"][aria-label="Opacity"]',
+  const opacity = document.querySelector<HTMLInputElement>(
+    'input[type="range"][aria-label="Opacity"]',
   );
   expect(opacity).not.toBeNull();
   await act(() =>
@@ -264,38 +281,28 @@ it("keeps the active picker mounted when its preview collides with another swatc
       )!
       .click(),
   );
-  const slider = document.querySelector<HTMLDivElement>(
-    '[role="slider"][aria-label="Opacity"]',
+  const slider = document.querySelector<HTMLInputElement>(
+    'input[type="range"][aria-label="Opacity"]',
   );
   expect(slider).not.toBeNull();
-  Object.defineProperty(slider!, "getBoundingClientRect", {
-    configurable: true,
-    value: () =>
-      ({
-        x: 0,
-        y: 0,
-        left: 0,
-        top: 0,
-        right: 100,
-        bottom: 14,
-        width: 100,
-        height: 14,
-        toJSON: () => ({}),
-      }) as DOMRect,
-  });
+  const control = must(slider).closest<HTMLElement>(".color-slider-control");
+  if (!control) throw new Error("missing slider control");
+  mockSliderBounds(control, 100);
   const pointer = (type: string) =>
     new PointerEvent(type, {
       bubbles: true,
       cancelable: true,
       pointerId: 7,
       pointerType: "mouse",
+      button: 0,
+      buttons: type === "pointerup" ? 0 : 1,
       clientX: 100,
     });
 
-  await act(() => slider!.dispatchEvent(pointer("pointerdown")));
+  await act(() => control.dispatchEvent(pointer("pointerdown")));
   expect(slider!.getAttribute("aria-valuenow")).toBe("100");
   expect(document.querySelector('input[aria-label="Hex"]')).not.toBeNull();
-  await act(() => slider!.dispatchEvent(pointer("pointerup")));
+  await act(() => document.dispatchEvent(pointer("pointerup")));
 
   expect(document.querySelector('input[aria-label="Hex"]')).not.toBeNull();
   expect(
@@ -417,24 +424,13 @@ it("cancels an active opacity drag without closing or late-committing it", async
       )!
       .click(),
   );
-  const slider = document.querySelector<HTMLDivElement>(
-    '[role="slider"][aria-label="Opacity"]',
-  )!;
-  Object.defineProperty(slider, "getBoundingClientRect", {
-    configurable: true,
-    value: () =>
-      ({
-        x: 0,
-        y: 0,
-        left: 0,
-        top: 0,
-        right: 116,
-        bottom: 16,
-        width: 116,
-        height: 16,
-        toJSON: () => ({}),
-      }) as DOMRect,
-  });
+  const slider = must(
+    document.querySelector<HTMLInputElement>(
+      'input[type="range"][aria-label="Opacity"]',
+    ),
+  );
+  const control = must(slider.closest<HTMLElement>(".color-slider-control"));
+  mockSliderBounds(control, 116);
   // The knob travels 8px inside each end of the track, so x = value + 8.
   const pointer = (type: string, value: number) =>
     new PointerEvent(type, {
@@ -442,17 +438,19 @@ it("cancels an active opacity drag without closing or late-committing it", async
       cancelable: true,
       pointerId: 11,
       pointerType: "mouse",
+      button: 0,
+      buttons: type === "pointerup" ? 0 : 1,
       clientX: value + 8,
     });
 
-  await act(() => slider.dispatchEvent(pointer("pointerdown", 50)));
-  await act(() => slider.dispatchEvent(pointer("pointermove", 70)));
+  await act(() => control.dispatchEvent(pointer("pointerdown", 50)));
+  await act(() => document.dispatchEvent(pointer("pointermove", 60)));
+  await act(() => document.dispatchEvent(pointer("pointermove", 70)));
   expect(slider.getAttribute("aria-valuenow")).toBe("70");
   await act(() =>
     slider.dispatchEvent(
       new KeyboardEvent("keydown", {
-        key: "z",
-        metaKey: true,
+        key: "Escape",
         bubbles: true,
         cancelable: true,
       }),
@@ -466,7 +464,8 @@ it("cancels an active opacity drag without closing or late-committing it", async
     { phase: "cancel" },
   );
 
-  await act(() => slider.dispatchEvent(pointer("pointerup", 70)));
+  await act(() => document.dispatchEvent(pointer("pointermove", 90)));
+  await act(() => document.dispatchEvent(pointer("pointerup", 90)));
   expect(slider.getAttribute("aria-valuenow")).toBe("50");
   expect(
     onColorChange.mock.calls.some(([, , meta]) => meta?.phase === "commit"),

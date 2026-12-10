@@ -507,7 +507,7 @@ export interface SuggestionDecisionRecord {
   suggestionId: string;
   idempotencyKey: string;
   reviewer: string | null;
-  decision: SuggestionDecision | "withdrawn" | "superseded";
+  decision: SuggestionDecision | "withdrawn" | "superseded" | "reopened";
   observedBase: string;
   outcome: string;
   detail: string | null;
@@ -538,7 +538,7 @@ export async function recordDecision(
         suggestionId: String(row.suggestion_id),
         idempotencyKey: String(row.idempotency_key),
         reviewer: row.reviewer as string | null,
-        decision: row.decision as SuggestionDecision,
+        decision: row.decision as SuggestionDecisionRecord["decision"],
         observedBase: String(row.observed_base),
         outcome: String(row.outcome),
         detail: row.detail as string | null,
@@ -584,12 +584,24 @@ export async function getDecision(
     suggestionId: String(row.suggestion_id),
     idempotencyKey: String(row.idempotency_key),
     reviewer: row.reviewer as string | null,
-    decision: row.decision as SuggestionDecision,
+    decision: row.decision as SuggestionDecisionRecord["decision"],
     observedBase: String(row.observed_base),
     outcome: String(row.outcome),
     detail: row.detail as string | null,
     createdAt: String(row.created_at),
   };
+}
+/** Makes an accepted suggestion pending again, as its next revision, if unchanged. */
+export async function reopenAcceptedSuggestion(
+  client: DbExec,
+  suggestionId: string,
+  observedRevision: number,
+): Promise<boolean> {
+  const result = await client.execute({
+    sql: "UPDATE agent_review_suggestions SET status = 'pending', revision = revision + 1, updated_at = ? WHERE id = ? AND status = 'accepted' AND revision = ?",
+    args: [new Date().toISOString(), suggestionId, observedRevision],
+  });
+  return result.rowsAffected === 1;
 }
 export async function updateSuggestionStatus(
   client: DbExec,

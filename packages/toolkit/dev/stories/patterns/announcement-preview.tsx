@@ -1,4 +1,9 @@
-import { IconArrowUpRight, IconCheck } from "@tabler/icons-react";
+import {
+  IconArrowUpRight,
+  IconCheck,
+  IconPlayerPlayFilled,
+  IconZoomIn,
+} from "@tabler/icons-react";
 import { useCallback, useRef, useState } from "react";
 
 import { Button, ButtonLink } from "../../../src/ui/base-ui/button.js";
@@ -93,7 +98,21 @@ export function AnnouncementPreview({
     <div ref={portal} className="max-w-80">
       <Dialog open={open} onOpenChange={changeOpen}>
         <ImageCard>
-          {hasMedia && <ImageCardMedia>{artwork}</ImageCardMedia>}
+          {hasMedia && (
+            <ImageCardMedia className="relative">
+              {artwork}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute right-2 bottom-2 grid size-8 place-items-center rounded-full bg-surface-canvas text-fg shadow-sm"
+              >
+                {media === "video" ? (
+                  <IconPlayerPlayFilled size={16} />
+                ) : (
+                  <IconZoomIn size={16} />
+                )}
+              </span>
+            </ImageCardMedia>
+          )}
           <ImageCardBody>
             <Heading as="h2" textStyle="title-small">
               <ImageCardTarget render={<DialogTrigger />}>

@@ -36,6 +36,15 @@ How to export designs and generate handoff documentation for developers converti
   failure instead of pretending that a downloadable image exists. The editor's
   Download PNG remains the faithful client-side path for localhost/fusion
   screens that are not stored HTML.
+
+  Size limits for the server render behind the editor's PNG export
+  (`render-export-png`): up to 100 MB total of embedded images and fonts, and
+  25 MB per file (provisional). Pixel limits are unchanged: 16,384 px per side,
+  64 megapixels per render, and 32 megapixels across embedded images. When the
+  PNG is larger than the host's request ceiling and file storage is connected,
+  the action returns a download link that expires within an hour instead of the
+  image. Without file storage, a PNG over the ceiling is still returned directly
+  if it is 20 MB or less; a larger one fails with an explicit error.
   PNG and PDF are sRGB: a color written as `oklch()` or `color(display-p3 ...)`
   that sRGB cannot show is rendered as its CSS Color 4 gamut-mapped sRGB
   fallback (lightness and hue kept, chroma reduced), not the browser's clip.
@@ -356,4 +365,4 @@ Before exporting or handing off, the user may want to duplicate the design for f
 pnpm action duplicate-design --id <designId> --title "Landing Page v2"
 ```
 
-This creates a deep copy with new IDs for the design and all its files. The original stays untouched.
+This creates a deep copy with new IDs for the design and all its files, including its pages: each file stays on its page. The original stays untouched.

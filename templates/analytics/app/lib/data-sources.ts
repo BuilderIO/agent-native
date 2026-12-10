@@ -849,33 +849,33 @@ export const dataSources: DataSource[] = [
     id: "twitter",
     name: "X / Twitter",
     description:
-      "Views, likes, reposts and replies for chosen accounts' posts, through the official X API",
+      "Views, likes, reposts and replies for chosen accounts' posts, through TwitterAPI.io",
     category: "communication",
     icon: IconBrandX,
     envKeys: ["TWITTER_BEARER_TOKEN"],
-    docsUrl: "https://docs.x.com/x-api/posts/timelines/integrate",
+    docsUrl: "https://docs.twitterapi.io/",
     walkthroughSteps: [
       {
-        title: "Create an app in the X Developer Console",
+        title: "Get a TwitterAPI.io API key",
         description:
-          "Sign in to the X Developer Console with the account that will pay for reads, create an app, and copy its Bearer Token under Keys and Tokens. Collection reads public posts with the app's own token, so no account has to sign in.",
-        url: "https://docs.x.com/fundamentals/developer-portal",
-        linkText: "Developer Console guide",
+          "Collection reads public X posts through TwitterAPI.io, a third-party X data service, not X's own API. Sign in to the TwitterAPI.io dashboard, add credits, and copy your API key. No X account has to sign in.",
+        url: "https://twitterapi.io/dashboard",
+        linkText: "TwitterAPI.io dashboard",
       },
       {
-        title: "Set a $25 spending limit",
+        title: "Know what it costs",
         description:
-          "X bills every post and account a request returns: $0.005 a post and $0.010 an account. The Content dashboard stops its own reads before $25 in each UTC calendar month, but that cap covers only this workspace's Content collection. In the console, set the app's spending limit too: it caps everything else that uses this app, such as other workspaces with the same token and the agent's own X API calls.",
-        url: "https://docs.x.com/x-api/getting-started/pricing",
-        linkText: "X API pricing",
+          "TwitterAPI.io charges $0.15 per 1,000 posts it returns, with at least one post's worth on every request. The Content dashboard stops its own reads before $25 in each UTC calendar month, but that cap covers only this workspace's Content collection; anything else using the same key spends from the same TwitterAPI.io credits.",
+        url: "https://twitterapi.io/pricing",
+        linkText: "TwitterAPI.io pricing",
       },
       {
-        title: "Enter your Bearer Token",
+        title: "Enter your API key",
         description:
-          "Paste the Bearer Token. Testing the connection asks X for the app's usage, which returns no posts. Then ask the agent to turn on X collection for the Content dashboard and name the accounts to follow. It takes an organization owner or admin.",
+          "Paste the TwitterAPI.io API key. Testing the connection asks TwitterAPI.io for your account's remaining credits, which returns no posts. Then ask the agent to turn on X collection for the Content dashboard and name the accounts to follow. It takes an organization owner or admin.",
         inputKey: "TWITTER_BEARER_TOKEN",
-        inputLabel: "Bearer Token",
-        inputPlaceholder: "AAAA...",
+        inputLabel: "TwitterAPI.io API key",
+        inputPlaceholder: "Enter API key",
         inputType: "password",
       },
     ],

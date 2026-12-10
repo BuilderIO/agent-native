@@ -1,5 +1,172 @@
 # @agent-native/skills
 
+## 0.4.24
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [a364b69]
+- Updated dependencies [8381a40]
+- Updated dependencies
+- Updated dependencies [b306e46]
+- Updated dependencies [f07263f]
+- Updated dependencies [a364b69]
+  - @agent-native/core@0.240.2
+
+## 0.4.23
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [3c74129]
+- Updated dependencies [26dabb9]
+- Updated dependencies [3c67906]
+- Updated dependencies [b70c9f1]
+- Updated dependencies [4ff11c6]
+- Updated dependencies [828f040]
+- Updated dependencies [34a6dc7]
+- Updated dependencies [baf3edf]
+- Updated dependencies [f6cf18c]
+- Updated dependencies
+- Updated dependencies [53e1566]
+- Updated dependencies [52cc010]
+- Updated dependencies [60a1384]
+- Updated dependencies [c7dc7fc]
+- Updated dependencies [93187b8]
+- Updated dependencies [ba0c098]
+- Updated dependencies [266dc83]
+- Updated dependencies [266dc83]
+  - @agent-native/core@0.240.1
+
+## 0.4.22
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [49d6f5f]
+- Updated dependencies [32df8de]
+- Updated dependencies [95e8e27]
+- Updated dependencies [66c08f3]
+- Updated dependencies [339a394]
+- Updated dependencies [01221ae]
+- Updated dependencies
+- Updated dependencies [cbf9c0f]
+- Updated dependencies [9db99da]
+  - @agent-native/core@0.240.0
+
+## 0.4.21
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [2a3b0ac]
+- Updated dependencies [07f8a63]
+- Updated dependencies [415eb9b]
+- Updated dependencies [1acc077]
+- Updated dependencies [4dd6229]
+- Updated dependencies
+- Updated dependencies [6bd3faa]
+- Updated dependencies [d5fe041]
+- Updated dependencies [cd0d30d]
+- Updated dependencies [21a0abf]
+  - @agent-native/core@0.239.0
+
+## 0.4.20
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [30e742c]
+- Updated dependencies [325cb85]
+- Updated dependencies [eccbdcd]
+- Updated dependencies [eccbdcd]
+- Updated dependencies [8c49562]
+- Updated dependencies [015a56d]
+- Updated dependencies [98823be]
+- Updated dependencies [10d67c2]
+- Updated dependencies [f753496]
+- Updated dependencies [21437af]
+- Updated dependencies [d30a932]
+- Updated dependencies [d3fcb88]
+- Updated dependencies [aedd9d6]
+- Updated dependencies [eccbdcd]
+- Updated dependencies [00769e3]
+- Updated dependencies [300ad8c]
+- Updated dependencies [8af2e00]
+- Updated dependencies [d097ade]
+- Updated dependencies [a1b174e]
+- Updated dependencies [2031cbc]
+- Updated dependencies [97fc66d]
+- Updated dependencies [36f3c53]
+- Updated dependencies [688da8e]
+- Updated dependencies [1682692]
+- Updated dependencies [20de625]
+- Updated dependencies [91210e2]
+- Updated dependencies [51dfa57]
+- Updated dependencies [2f92d73]
+- Updated dependencies [667d870]
+- Updated dependencies [2a6115e]
+- Updated dependencies [9e998e5]
+- Updated dependencies [e3b2378]
+- Updated dependencies [69684d7]
+- Updated dependencies [a657409]
+- Updated dependencies [6c862d4]
+- Updated dependencies [156aafa]
+- Updated dependencies [3b409d4]
+- Updated dependencies [85badcb]
+- Updated dependencies [35b211e]
+- Updated dependencies [8f23bdc]
+- Updated dependencies [36f3c53]
+- Updated dependencies [e3462f8]
+- Updated dependencies [c85553a]
+- Updated dependencies [57f0414]
+- Updated dependencies [8a8ed63]
+- Updated dependencies [605687b]
+- Updated dependencies
+- Updated dependencies [92d46f0]
+- Updated dependencies [5f5cc73]
+- Updated dependencies [21437af]
+- Updated dependencies [864c2f0]
+- Updated dependencies [7030ba8]
+- Updated dependencies [6acd1d8]
+- Updated dependencies [22fbd60]
+- Updated dependencies [36f3c53]
+- Updated dependencies [5bb9d2d]
+- Updated dependencies [9d557c2]
+- Updated dependencies [05fe9f3]
+- Updated dependencies [36f3c53]
+- Updated dependencies [791f295]
+- Updated dependencies [017d137]
+- Updated dependencies [953719d]
+- Updated dependencies [fdaa4e8]
+- Updated dependencies [6ca6d76]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [605687b]
+- Updated dependencies [833a4f9]
+- Updated dependencies [efac2b4]
+- Updated dependencies [48133d4]
+- Updated dependencies [0685a1f]
+- Updated dependencies [0fe6442]
+- Updated dependencies [9e48499]
+- Updated dependencies [5912421]
+- Updated dependencies [a367a63]
+- Updated dependencies [1ae12c3]
+- Updated dependencies [f62e6bf]
+- Updated dependencies [605687b]
+  - @agent-native/core@0.238.0
+
+## 0.4.19
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [533f6ed]
+- Updated dependencies [c003319]
+- Updated dependencies
+- Updated dependencies [2452408]
+  - @agent-native/core@0.237.2
+
 ## 0.4.18
 
 ### Patch Changes
@@ -3127,111 +3294,5 @@
 - Updated dependencies [5b7a8ea]
 - Updated dependencies [48b09d5]
   - @agent-native/core@1.0.0
-
-## 0.2.715
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [6621544]
-- Updated dependencies
-  - @agent-native/core@0.176.1
-
-## 0.2.714
-
-### Patch Changes
-
-- 4776e61: Reduce CI lint warnings across publishable packages.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [3d10cb0]
-- Updated dependencies [2ee0e37]
-- Updated dependencies [e37c195]
-- Updated dependencies [a29c7ef]
-- Updated dependencies [55b7b6f]
-- Updated dependencies [5203369]
-- Updated dependencies [ca7360e]
-- Updated dependencies [f445b44]
-- Updated dependencies [04b27f9]
-- Updated dependencies [46e4ada]
-- Updated dependencies [841c741]
-- Updated dependencies [841c741]
-- Updated dependencies [841c741]
-- Updated dependencies [841c741]
-- Updated dependencies [841c741]
-- Updated dependencies [841c741]
-- Updated dependencies [7379c91]
-- Updated dependencies [0705e7f]
-- Updated dependencies [9f31e60]
-- Updated dependencies [5f9ca21]
-- Updated dependencies [0d69102]
-- Updated dependencies [7abab10]
-- Updated dependencies [6e59cdd]
-- Updated dependencies [313909c]
-- Updated dependencies [56f7bab]
-- Updated dependencies [f445b44]
-- Updated dependencies
-- Updated dependencies [b8bc6bf]
-- Updated dependencies [5c66e51]
-- Updated dependencies [292a1ac]
-- Updated dependencies [387de2d]
-- Updated dependencies [4776e61]
-- Updated dependencies [d2b314b]
-- Updated dependencies [a3d0e47]
-- Updated dependencies [2dc4b25]
-- Updated dependencies [d5ddd8c]
-- Updated dependencies [4f7f661]
-- Updated dependencies [510eb32]
-- Updated dependencies [7d89861]
-- Updated dependencies [0a0956d]
-- Updated dependencies [709f807]
-- Updated dependencies [e714047]
-  - @agent-native/core@0.176.0
-
-## 0.2.713
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [330eedf]
-- Updated dependencies [c4f89b2]
-- Updated dependencies [37d360e]
-- Updated dependencies [3b19335]
-- Updated dependencies
-- Updated dependencies [24348cb]
-- Updated dependencies [bda7ef3]
-  - @agent-native/core@0.175.5
-
-## 0.2.712
-
-### Patch Changes
-
-- db91905: Standardize Agent-Native product naming while preserving compatibility aliases for existing releases and profiles.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [20be465]
-- Updated dependencies [9426034]
-- Updated dependencies
-- Updated dependencies [db91905]
-- Updated dependencies [5ef18e1]
-- Updated dependencies [557e694]
-- Updated dependencies [318819b]
-  - @agent-native/core@0.175.4
-
-## 0.2.711
-
-### Patch Changes
-
-- Updated dependencies [c30393d]
-  - @agent-native/core@0.175.3
-
-## 0.2.710
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [96d0181]
-- Updated dependencies [462f53c]
-- Updated dependencies
-- Updated dependencies [84ab540]
-  - @agent-native/core@0.175.2
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

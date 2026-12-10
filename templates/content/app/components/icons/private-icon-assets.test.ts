@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   contentImageIconUrl,
   uploadPrivateIconFile,
+  workingCopyImageIconUrl,
 } from "./private-icon-assets";
 
 afterEach(() => {
@@ -54,5 +55,24 @@ describe("private icon client", () => {
         assetId: "../other-user",
       }),
     ).toBeUndefined();
+  });
+
+  it("asks Content for no private icon in a working copy, but still draws a linked image", () => {
+    expect(
+      workingCopyImageIconUrl({
+        version: 1,
+        kind: "image",
+        authority: "private-icon",
+        assetId: "asset_123",
+      }),
+    ).toBeUndefined();
+    expect(
+      workingCopyImageIconUrl({
+        version: 1,
+        kind: "image",
+        authority: "url",
+        assetId: "https://cdn.example.com/logo.png",
+      }),
+    ).toBe("https://cdn.example.com/logo.png");
   });
 });

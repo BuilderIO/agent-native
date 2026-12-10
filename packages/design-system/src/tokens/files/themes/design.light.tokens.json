@@ -158,13 +158,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.45, 0.45, 0.45],
+        "components": [0.42, 0.42, 0.42],
         "alpha": 1,
-        "hex": "#737373"
+        "hex": "#6b6b6b"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "0 0% 45%"
+          "hsl": "0 0% 42%"
         }
       }
     },
@@ -284,13 +284,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.45, 0.45, 0.45],
+        "components": [0.42, 0.42, 0.42],
         "alpha": 1,
-        "hex": "#737373"
+        "hex": "#6b6b6b"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "0 0% 45%"
+          "hsl": "0 0% 42%"
         }
       }
     },

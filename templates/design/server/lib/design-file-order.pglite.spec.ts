@@ -218,6 +218,7 @@ describe("designFileOrder against PGlite", () => {
           filename TEXT NOT NULL,
           content TEXT NOT NULL,
           file_type TEXT NOT NULL DEFAULT 'html',
+          page_id TEXT,
           created_at TEXT
         );
         CREATE TABLE design_screen_restore_claims (
@@ -237,23 +238,27 @@ describe("designFileOrder against PGlite", () => {
       `);
       const db = drizzle(pglite, { schema });
 
+      // oracle-change: the editor-order read now also returns each file's pageId
       expect(await readDesignFilesInEditorOrder(db, "d")).toEqual([
         {
           id: "one",
           filename: "one.html",
           fileType: "html",
+          pageId: null,
           content: "first edited",
         },
         {
           id: "two",
           filename: "two.html",
           fileType: "html",
+          pageId: null,
           content: "second",
         },
         {
           id: "three",
           filename: "three.html",
           fileType: "html",
+          pageId: null,
           content: "third",
         },
       ]);

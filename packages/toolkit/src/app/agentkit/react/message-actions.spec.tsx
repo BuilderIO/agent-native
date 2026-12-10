@@ -406,22 +406,13 @@ describe("assistant reply toolbar", () => {
       vi.useFakeTimers();
       try {
         await act(async () => {
-          button.dispatchEvent(
-            new PointerEvent("pointermove", {
-              bubbles: true,
-              pointerType: "mouse",
-            }),
-          );
+          button.dispatchEvent(new MouseEvent("mouseenter"));
+          button.dispatchEvent(new MouseEvent("mousemove", { bubbles: true }));
           vi.advanceTimersByTime(1000);
         });
         const name = document.querySelector('[role="tooltip"]')?.textContent;
         await act(async () => {
-          button.dispatchEvent(
-            new PointerEvent("pointerleave", {
-              bubbles: true,
-              pointerType: "mouse",
-            }),
-          );
+          button.dispatchEvent(new MouseEvent("mouseleave"));
           vi.advanceTimersByTime(1000);
         });
         return name;
@@ -485,12 +476,8 @@ describe("assistant reply toolbar", () => {
     vi.useFakeTimers();
     try {
       await act(async () => {
-        good.dispatchEvent(
-          new PointerEvent("pointermove", {
-            bubbles: true,
-            pointerType: "mouse",
-          }),
-        );
+        good.dispatchEvent(new MouseEvent("mouseenter"));
+        good.dispatchEvent(new MouseEvent("mousemove", { bubbles: true }));
         vi.advanceTimersByTime(1000);
       });
     } finally {
@@ -504,16 +491,12 @@ describe("assistant reply toolbar", () => {
   it("shows More as pressed while its actions are open, past its hover fill", async () => {
     const { toolbar } = await renderChat();
     const more = toggle(toolbar("assistant-latest"));
-    const classes = () => more.className.split(/\s+/);
-
-    // The open fill is the toolkit's full accent, the hover fill a lighter one.
-    expect(classes()).toEqual(
-      expect.arrayContaining(["aria-expanded:bg-accent", "hover:bg-accent/60"]),
-    );
-    expect(classes()).not.toContain("hover:bg-accent");
+    expect(more.classList.contains("icon-button")).toBe(true);
+    expect(more.dataset.variant).toBe("ghost");
     expect(more.getAttribute("aria-expanded")).toBe("false");
     await press(more);
     expect(more.getAttribute("aria-expanded")).toBe("true");
+    expect(more.dataset.variant).toBe("soft");
   });
 
   it("swaps the primary set for the secondary set in place and reverts on toggle, Esc, outside press and blur", async () => {

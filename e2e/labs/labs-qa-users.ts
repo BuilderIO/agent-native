@@ -95,11 +95,22 @@ async function sessionEmail(jar: Jar): Promise<string | undefined> {
   return (JSON.parse(r.text) as { email?: string }).email?.toLowerCase();
 }
 
-async function signIn(jar: Jar, email: string, password: string) {
+async function signInOnce(jar: Jar, email: string, password: string) {
   const r = await call(jar, "POST", ba("/sign-in/email"), { email, password });
   if (r.status >= 500) fail("sign-in", r);
   const ok = r.status === 200 && (await sessionEmail(jar)) === email;
   return { ok, r };
+}
+
+async function signIn(jar: Jar, email: string, password: string) {
+  try {
+    return await signInOnce(jar, email, password);
+  } catch (err) {
+    if (!(err instanceof TypeError) || err.message !== "fetch failed") {
+      throw err;
+    }
+    return signInOnce(jar, email, password);
+  }
 }
 
 function unescapeHtml(value: string): string {
@@ -231,6 +242,22 @@ export async function ensureUser(slot: string): Promise<Jar> {
   if (!attempt.ok) fail("sign-in after verification", attempt.r);
   log(`USER ${user}: created and verified`);
   return jar;
+}
+
+export async function requireUser(slot: string): Promise<Jar> {
+  const user = `qa-fleet-${slot}`;
+  const { email, password } = qaIdentity(slot);
+  const jar: Jar = new Map();
+  const attempt = await signIn(jar, email, password);
+  if (!attempt.ok) fail(`read-only runs never create ${user}`, attempt.r);
+  return jar;
+}
+
+export async function prepareUser(
+  slot: string,
+  { readOnly }: { readOnly: boolean },
+): Promise<Jar> {
+  return readOnly ? requireUser(slot) : ensureUser(slot);
 }
 
 async function freshReceipt(): Promise<Receipt> {

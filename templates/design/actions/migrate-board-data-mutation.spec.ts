@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { BOARD_FILENAME } from "../shared/board-file.js";
+import { hasCanonicalCodeLayerNodeIds } from "../shared/code-layer.js";
 
 const state = vi.hoisted(() => {
   const selectChain = {
@@ -115,6 +116,15 @@ beforeEach(() => {
 });
 
 describe("migrate-board-objects designs.data mutation", () => {
+  it("seeds the first empty board with the same stable node IDs in storage and collaboration", async () => {
+    state.data = {};
+    await action.run({ designId: "design-1" });
+
+    const { id, content } = state.insertChain.values.mock.calls[0][0];
+    expect(hasCanonicalCodeLayerNodeIds(content)).toBe(true);
+    expect(state.seedFromText).toHaveBeenCalledWith(id, content);
+  });
+
   it("reserves, writes, and finalizes without dropping concurrent sibling data", async () => {
     const result = await action.run({ designId: "design-1" });
 

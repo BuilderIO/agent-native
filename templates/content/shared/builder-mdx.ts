@@ -12,6 +12,7 @@ import {
   type BuilderSourceComponentMapping,
   unknownBuilderSourceComponentMappingFor,
 } from "./builder-source-component-registry";
+import { docToNfm, nfmToDoc } from "./nfm";
 import {
   parseRegistryBlockData,
   serializeRegistryBlockToMdx,
@@ -92,6 +93,7 @@ type MdxNode = {
   type: string;
   name?: string;
   value?: string;
+  lang?: string | null;
   depth?: number;
   ordered?: boolean | null;
   children?: MdxNode[];
@@ -398,11 +400,14 @@ function stripBuilderTrackingPixels(value: unknown): unknown {
   );
 }
 
-function canonicalBuilderBodyHashValue(value: unknown): unknown {
+function canonicalBuilderBodyHashValue(
+  value: unknown,
+  keepEditorDefaults = false,
+): unknown {
   if (isBuilderTrackingPixelBlock(value)) return undefined;
   if (Array.isArray(value)) {
     return value
-      .map((item) => canonicalBuilderBodyHashValue(item))
+      .map((item) => canonicalBuilderBodyHashValue(item, keepEditorDefaults))
       .filter((item) => item !== undefined);
   }
   if (!isRecord(value)) return value;
@@ -416,14 +421,30 @@ function canonicalBuilderBodyHashValue(value: unknown): unknown {
     if (isReference && key === "value") continue;
     if (isBuilderElement && key === "id") continue;
     if (isSymbolContent && key === "rev") continue;
-    const next = canonicalBuilderBodyHashValue(child);
+    const next = canonicalBuilderBodyHashValue(
+      isBuilderElement && key === "component" && !keepEditorDefaults
+        ? withoutBuilderEditorComponentDefaults(child)
+        : child,
+      keepEditorDefaults,
+    );
     if (next !== undefined) canonical[key] = next;
   }
   return canonical;
 }
 
+function withoutBuilderEditorComponentDefaults(component: unknown): unknown {
+  if (!isRecord(component) || component.isRSC !== null) return component;
+  return Object.fromEntries(
+    Object.entries(component).filter(([key]) => key !== "isRSC"),
+  );
+}
+
 export function builderBlocksHash(blocks: unknown[]) {
   return stableHash(canonicalBuilderBodyHashValue(blocks));
+}
+
+export function builderBlocksHashWithEditorDefaults(blocks: unknown[]) {
+  return stableHash(canonicalBuilderBodyHashValue(blocks, true));
 }
 
 export function builderSourceHash(entry: BuilderContentEntry) {
@@ -571,6 +592,22 @@ async function countReadableSourceComponentMarkers(markdown: string) {
   ).length;
 }
 
+async function readableSourceComponentMarkerKeys(markdown: string) {
+  const keys = new Set<string>();
+  for (const unit of await readableSemanticNodes(markdown)) {
+    if (!/^<SourceComponent\b/.test(unit.markdown.trim())) continue;
+    const parsed = await parseRegistryBlockData(unit.markdown);
+    if (parsed?.type !== "source-component") continue;
+    const { rawHash } = parsed.data as SourceComponentData;
+    if (parsed.base.id && rawHash) keys.add(`${parsed.base.id}\n${rawHash}`);
+  }
+  return keys;
+}
+
+function sourceComponentMarkerKeyForBlock(block: unknown) {
+  return `${sourceComponentMarkerIdForBlock(block)}\n${stableHash(block)}`;
+}
+
 function sourceComponentMarkerIdForBlock(block: unknown) {
   return `source-component-builder-${safePathPart(
     builderBlockStableId(block, stableHash(block).slice(0, 12)),
@@ -640,7 +677,10 @@ async function readableLayoutFingerprint(markdown: string) {
   return fingerprint;
 }
 
-async function expectedReadableLayoutFingerprint(blocks: unknown[]) {
+async function expectedReadableLayoutFingerprint(
+  blocks: unknown[],
+  scope: MaterialTableScope,
+) {
   const fingerprint: string[] = [];
   for (const block of blocks) {
     if (!isRecord(block)) continue;
@@ -679,6 +719,11 @@ async function expectedReadableLayoutFingerprint(blocks: unknown[]) {
       );
       continue;
     }
+    const materialTable = await readableMaterialTableHtml(block, scope);
+    if (materialTable) {
+      fingerprint.push(...(await readableLayoutFingerprint(materialTable)));
+      continue;
+    }
     if (name === "Tabbed Content") {
       const tabs = Array.isArray(options.tabs) ? options.tabs : [];
       for (const tab of tabs) {
@@ -691,7 +736,7 @@ async function expectedReadableLayoutFingerprint(blocks: unknown[]) {
             ...(await readableLayoutFingerprint(`### ${label}`)),
           );
           fingerprint.push(
-            ...(await expectedReadableLayoutFingerprint(content)),
+            ...(await expectedReadableLayoutFingerprint(content, scope)),
           );
         }
       }
@@ -699,7 +744,12 @@ async function expectedReadableLayoutFingerprint(blocks: unknown[]) {
     }
     const children = childBlocks(block);
     if (shouldReadThroughBuilderChildren(name) && children.length) {
-      fingerprint.push(...(await expectedReadableLayoutFingerprint(children)));
+      fingerprint.push(
+        ...(await expectedReadableLayoutFingerprint(children, {
+          ...scope,
+          insideReadThrough: true,
+        })),
+      );
       continue;
     }
     fingerprint.push(`source:${sourceComponentMarkerIdForBlock(block)}`);
@@ -1127,6 +1177,7 @@ interface BlocksToMdxContext {
   files: Record<string, string>;
   warnings: string[];
   emitReferencedEntry: (entry: BuilderContentEntry) => Promise<string>;
+  insideReadThrough?: boolean;
 }
 
 async function builderBlocksToMdxBody(
@@ -1338,10 +1389,7 @@ async function builderBlockToReadableMdx(
   }
 
   if (name === "Code Block" || name === "Blog Code Block") {
-    const language =
-      typeof options.language === "string" ? options.language.trim() : "";
-    const code = textValue(options.code).trimEnd();
-    return code ? `\`\`\`${language}\n${code}\n\`\`\`` : "";
+    return readableCodeBlockMarkdown(options);
   }
 
   if (name === "Image") {
@@ -1351,6 +1399,12 @@ async function builderBlockToReadableMdx(
   if (name === "Video") {
     return builderVideoMdx(options);
   }
+
+  const materialTable = await readableMaterialTableHtml(block, {
+    locked: new Set(),
+    insideReadThrough: ctx.insideReadThrough ?? false,
+  });
+  if (materialTable) return materialTable;
 
   if (name === "Tabbed Content") {
     const tabs = Array.isArray(options.tabs) ? options.tabs : [];
@@ -1373,7 +1427,10 @@ async function builderBlockToReadableMdx(
 
   const children = childBlocks(block);
   if (shouldReadThroughBuilderChildren(name) && children.length) {
-    const childBody = await builderBlocksToReadableMdxBody(children, ctx);
+    const childBody = await builderBlocksToReadableMdxBody(children, {
+      ...ctx,
+      insideReadThrough: true,
+    });
     if (childBody) return childBody;
   }
 
@@ -1419,9 +1476,10 @@ async function readableSemanticUnits(markdown: string) {
 class ReadableSemanticParseError extends Error {}
 
 async function readableSemanticNodes(markdown: string) {
-  const normalized = markdown.replace(/\r\n?/g, "\n");
+  let normalized = markdown.replace(/\r\n?/g, "\n");
   let root: MdxNode;
   try {
+    normalized = await contentLineBreaksAsMdx(normalized);
     root = await parseMdxRoot(normalized);
   } catch (error) {
     throw new ReadableSemanticParseError(
@@ -1450,13 +1508,33 @@ function readableSemanticNodeKind(node: MdxNode) {
 
 function fencedCodeFromMarkdown(markdown: string) {
   const trimmed = markdown.trim();
-  const match = trimmed.match(/^```[^\n]*\n([\s\S]*?)\n```$/);
-  if (match) return match[1];
-  return trimmed;
+  const match = trimmed.match(
+    /^(?<fence>(?<mark>[`~])\k<mark>{2,})[^\n]*\n(?:(?<code>[\s\S]*?)\n)?[ \t]*\k<fence>\k<mark>*$/,
+  );
+  if (!match) return trimmed;
+  return match.groups?.code ?? "";
+}
+
+function codeFence(code: string, language: string) {
+  const mark = language.includes("`") ? "~" : "`";
+  const longestRun = Math.max(
+    0,
+    ...(code.match(mark === "`" ? /`+/g : /~+/g) ?? []).map(
+      (run) => run.length,
+    ),
+  );
+  return mark.repeat(Math.max(3, longestRun + 1));
 }
 
 interface ReadableEditableSegment {
-  kind: "text" | "table" | "code" | "image" | "video" | "tab-label";
+  kind:
+    | "text"
+    | "table"
+    | "material-table"
+    | "code"
+    | "image"
+    | "video"
+    | "tab-label";
   block: Record<string, unknown>;
   baseline: string;
 }
@@ -1465,11 +1543,13 @@ function readableCodeBlockMarkdown(options: Record<string, unknown>) {
   const language =
     typeof options.language === "string" ? options.language.trim() : "";
   const code = textValue(options.code).trimEnd();
-  return code ? `\`\`\`${language}\n${code}\n\`\`\`` : "";
+  const fence = codeFence(code, language);
+  return code ? `${fence}${language}\n${code}\n${fence}` : "";
 }
 
-function collectReadableEditableSegments(
+async function collectReadableEditableSegments(
   blocks: unknown[],
+  scope: MaterialTableScope,
   segments: ReadableEditableSegment[] = [],
 ) {
   for (const block of blocks) {
@@ -1500,6 +1580,11 @@ function collectReadableEditableSegments(
       if (baseline) segments.push({ kind: "video", block, baseline });
       continue;
     }
+    const materialTable = await readableMaterialTableHtml(block, scope);
+    if (materialTable) {
+      segments.push({ kind: "material-table", block, baseline: materialTable });
+      continue;
+    }
     if (name === "Tabbed Content") {
       const tabs = Array.isArray(options.tabs) ? options.tabs : [];
       for (let index = 0; index < tabs.length; index += 1) {
@@ -1518,12 +1603,16 @@ function collectReadableEditableSegments(
           block: tabRecord,
           baseline: `### ${label}`,
         });
-        collectReadableEditableSegments(content, segments);
+        await collectReadableEditableSegments(content, scope, segments);
       }
       continue;
     }
     if (shouldReadThroughBuilderChildren(name)) {
-      collectReadableEditableSegments(childBlocks(block), segments);
+      await collectReadableEditableSegments(
+        childBlocks(block),
+        { ...scope, insideReadThrough: true },
+        segments,
+      );
     }
   }
   return segments;
@@ -1559,9 +1648,10 @@ function builderBlockHasReadableOutput(block: unknown): boolean {
     : true;
 }
 
-function countExpectedReadableSourceComponentMarkers(
+async function countExpectedReadableSourceComponentMarkers(
   blocks: unknown[],
-): number {
+  scope: MaterialTableScope,
+): Promise<number> {
   let count = 0;
   for (const block of blocks) {
     if (!isRecord(block)) continue;
@@ -1571,7 +1661,8 @@ function countExpectedReadableSourceComponentMarkers(
       name === "Code Block" ||
       name === "Blog Code Block" ||
       name === "Image" ||
-      name === "Video"
+      name === "Video" ||
+      (await readableMaterialTableHtml(block, scope))
     ) {
       continue;
     }
@@ -1581,7 +1672,10 @@ function countExpectedReadableSourceComponentMarkers(
       for (const tab of tabs) {
         const content =
           isRecord(tab) && Array.isArray(tab.content) ? tab.content : [];
-        count += countExpectedReadableSourceComponentMarkers(content);
+        count += await countExpectedReadableSourceComponentMarkers(
+          content,
+          scope,
+        );
       }
       continue;
     }
@@ -1591,7 +1685,10 @@ function countExpectedReadableSourceComponentMarkers(
       children.length &&
       children.some(builderBlockHasReadableOutput)
     ) {
-      count += countExpectedReadableSourceComponentMarkers(children);
+      count += await countExpectedReadableSourceComponentMarkers(children, {
+        ...scope,
+        insideReadThrough: true,
+      });
       continue;
     }
     count += 1;
@@ -1608,9 +1705,19 @@ async function mergeReadableBodyToBuilderBlocks(args: {
     args.losslessContent,
     args.sidecars,
   );
-  const segments = collectReadableEditableSegments(baselineBlocks);
+  const sourceMarkerWarnings = await validateReadableSourceComponentMarkers(
+    args.localContent,
+    args.sidecars,
+  );
+  const scope: MaterialTableScope = {
+    locked: sourceMarkerWarnings.length
+      ? new Set<string>()
+      : await readableSourceComponentMarkerKeys(args.localContent),
+    insideReadThrough: false,
+  };
+  const segments = await collectReadableEditableSegments(baselineBlocks, scope);
   const expectedSourceMarkerCount =
-    countExpectedReadableSourceComponentMarkers(baselineBlocks);
+    await countExpectedReadableSourceComponentMarkers(baselineBlocks, scope);
   const currentSourceMarkerCount = await countReadableSourceComponentMarkers(
     args.localContent,
   );
@@ -1622,10 +1729,6 @@ async function mergeReadableBodyToBuilderBlocks(args: {
       ],
     };
   }
-  const sourceMarkerWarnings = await validateReadableSourceComponentMarkers(
-    args.localContent,
-    args.sidecars,
-  );
   if (sourceMarkerWarnings.length) {
     return {
       blocks: null,
@@ -1633,7 +1736,7 @@ async function mergeReadableBodyToBuilderBlocks(args: {
     };
   }
   const [expectedLayout, currentLayout] = await Promise.all([
-    expectedReadableLayoutFingerprint(baselineBlocks),
+    expectedReadableLayoutFingerprint(baselineBlocks, scope),
     readableLayoutFingerprint(args.localContent),
   ]);
   if (expectedLayout.join("\n") !== currentLayout.join("\n")) {
@@ -1688,7 +1791,8 @@ async function mergeReadableBodyToBuilderBlocks(args: {
 
   let offset = 0;
   for (let index = 0; index < segments.length; index += 1) {
-    const segment = segments[index];
+    const segment = itemAt(segments, index);
+    if (!segment) continue;
     const count = baselineUnitCounts[index];
     const nextMarkdown = currentUnits
       .slice(offset, offset + count)
@@ -1707,8 +1811,15 @@ async function mergeReadableBodyToBuilderBlocks(args: {
       }
       segment.block.label = match[1].trim();
     } else if (segment.kind === "text") {
-      const options = ensureComponentOptions(segment.block, "Text");
-      options.text = markdownToBuilderTextHtml(nextMarkdown);
+      const nextHtml = markdownToBuilderTextHtml(nextMarkdown);
+      if (
+        normalizeMarkdownForCompare(nextMarkdown) !==
+          normalizeMarkdownForCompare(segment.baseline) &&
+        nextHtml !== markdownToBuilderTextHtml(segment.baseline)
+      ) {
+        const options = ensureComponentOptions(segment.block, "Text");
+        options.text = nextHtml;
+      }
     } else if (segment.kind === "table") {
       const table = await validatedNativeTableHtml(nextMarkdown);
       if (!table) {
@@ -1719,8 +1830,18 @@ async function mergeReadableBodyToBuilderBlocks(args: {
           ],
         };
       }
+      if (table === (await contentLineBreaksAsMdx(segment.baseline))) continue;
       const options = ensureComponentOptions(segment.block, "Text");
       options.text = table;
+    } else if (segment.kind === "material-table") {
+      const next = await materialTableFromReadableTable(nextMarkdown);
+      if (!next.ok) return { blocks: null, warnings: [next.warning] };
+      const current = materialTableContent(segment.block);
+      if (current && sameMaterialTableContent(next.content, current)) continue;
+      const rebuilt = materialTableOptions(segment.block, next.content);
+      const options = ensureComponentOptions(segment.block, "Material Table");
+      Object.keys(options).forEach((key) => delete options[key]);
+      Object.assign(options, rebuilt);
     } else if (segment.kind === "image") {
       const options = ensureComponentOptions(segment.block, "Image");
       const image = parseMarkdownImage(nextMarkdown);
@@ -1750,7 +1871,10 @@ async function mergeReadableBodyToBuilderBlocks(args: {
       const options = ensureComponentOptions(segment.block, "Video");
       Object.keys(options).forEach((key) => delete options[key]);
       Object.assign(options, componentOptions(converted));
-    } else {
+    } else if (
+      fencedCodeFromMarkdown(nextMarkdown) !==
+      fencedCodeFromMarkdown(segment.baseline)
+    ) {
       const options = ensureComponentOptions(
         segment.block,
         componentName(segment.block) ?? "Code Block",
@@ -1990,6 +2114,75 @@ export function normalizeBuilderMetadata(
     published:
       typeof builder.published === "string" ? builder.published : undefined,
   };
+}
+
+const HTML_LINE_BREAK_TAG = /<br(?=[\s/>])([^<>]*)>(?!\s*<\/br\s*>)/gi;
+
+function collectMdxLineBreakOffsets(node: MdxNode, offsets: Set<number>) {
+  const start = node.position?.start?.offset;
+  if (
+    (node.type === "mdxJsxTextElement" || node.type === "mdxJsxFlowElement") &&
+    node.name === "br" &&
+    typeof start === "number"
+  ) {
+    offsets.add(start);
+  }
+  for (const child of node.children ?? []) {
+    collectMdxLineBreakOffsets(child, offsets);
+  }
+  return offsets;
+}
+
+async function contentLineBreaksAsMdx(markdown: string) {
+  const tags: Array<{
+    start: number;
+    end: number;
+    selfClosing: string;
+    rewrittenStart: number;
+  }> = [];
+  let shift = 0;
+  HTML_LINE_BREAK_TAG.lastIndex = 0;
+  for (
+    let match = HTML_LINE_BREAK_TAG.exec(markdown);
+    match;
+    match = HTML_LINE_BREAK_TAG.exec(markdown)
+  ) {
+    const tag = match[0];
+    const attributes = tag.slice(3, -1).trimEnd();
+    if (attributes.endsWith("/")) continue;
+    const selfClosing = `<br${attributes}/>`;
+    tags.push({
+      start: match.index,
+      end: match.index + tag.length,
+      selfClosing,
+      rewrittenStart: match.index + shift,
+    });
+    shift += selfClosing.length - tag.length;
+  }
+  if (!tags.length) return markdown;
+  const rewrite = (keep: (tag: (typeof tags)[number]) => boolean) => {
+    let result = "";
+    let cursor = 0;
+    for (const tag of tags) {
+      result += markdown.slice(cursor, tag.start);
+      result += keep(tag)
+        ? tag.selfClosing
+        : markdown.slice(tag.start, tag.end);
+      cursor = tag.end;
+    }
+    return result + markdown.slice(cursor);
+  };
+  const everyTag = rewrite(() => true);
+  let offsets: Set<number>;
+  try {
+    offsets = collectMdxLineBreakOffsets(
+      await parseMdxRoot(everyTag),
+      new Set(),
+    );
+  } catch {
+    return markdown;
+  }
+  return rewrite((tag) => offsets.has(tag.rewrittenStart));
 }
 
 async function parseMdxRoot(body: string): Promise<MdxNode> {
@@ -2293,7 +2486,7 @@ function possibleNativeTableHtml(value: string) {
 async function validatedNativeTableHtml(value: string) {
   const candidate = possibleNativeTableHtml(value);
   if (!candidate) return null;
-  const root = await parseMdxRoot(candidate);
+  const root = await parseMdxRoot(await contentLineBreaksAsMdx(candidate));
   const children = root.children ?? [];
   if (children.length !== 1 || children[0]?.name !== "table") return null;
   assertSafeBuilderTableNode(children[0]);
@@ -2315,6 +2508,582 @@ function freshTableBlock(node: MdxNode, raw: string): unknown {
         display: "flex",
         flexDirection: "column",
         position: "relative",
+      },
+    },
+  };
+}
+
+const CONTENT_TABLE_ATTRIBUTES: Partial<Record<string, ReadonlySet<string>>> = {
+  table: new Set(["header-row", "header-column", "fit-page-width"]),
+  colgroup: new Set<string>(),
+  col: new Set(["color", "width"]),
+  tr: new Set(["color"]),
+  td: new Set(["color", "align"]),
+  th: new Set(["color", "align"]),
+};
+
+function jsxAttributeValue(node: MdxNode, name: string) {
+  const attribute = node.attributes?.find(
+    (candidate) =>
+      candidate.type === "mdxJsxAttribute" && candidate.name === name,
+  );
+  return typeof attribute?.value === "string" ? attribute.value : null;
+}
+
+function hasContentTableHeaderRow(node: MdxNode) {
+  return jsxAttributeValue(node, "header-row") === "true";
+}
+
+function hasContentTableAttributes(node: MdxNode): boolean {
+  if (
+    (node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement") &&
+    (node.attributes ?? []).some(
+      (attribute) =>
+        attribute.type === "mdxJsxAttribute" &&
+        !!attribute.name &&
+        CONTENT_TABLE_ATTRIBUTES[node.name?.toLowerCase() ?? ""]?.has(
+          attribute.name,
+        ),
+    )
+  ) {
+    return true;
+  }
+  return (node.children ?? []).some(hasContentTableAttributes);
+}
+
+function assertSafeContentTableNode(node: MdxNode) {
+  if (
+    node.type === "mdxFlowExpression" ||
+    node.type === "mdxTextExpression" ||
+    node.type === "mdxjsEsm"
+  ) {
+    throw new Error("Unsupported dynamic syntax inside Builder table.");
+  }
+  if (node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement") {
+    const tag = node.name?.toLowerCase() ?? "";
+    const allowed = CONTENT_TABLE_ATTRIBUTES[tag];
+    if (!allowed) {
+      if (tag !== "br") {
+        throw new Error(
+          `Unsupported Builder table component: <${node.name || "unknown"}>.`,
+        );
+      }
+    }
+    for (const attribute of node.attributes ?? []) {
+      if (
+        attribute.type !== "mdxJsxAttribute" ||
+        !attribute.name ||
+        (attribute.value !== null && typeof attribute.value !== "string")
+      ) {
+        throw new Error("Builder table attributes must be literal values.");
+      }
+      if (!allowed?.has(attribute.name)) {
+        throw new Error(
+          `Unsupported Builder table attribute: ${tag}.${attribute.name}.`,
+        );
+      }
+    }
+    if (tag === "td" || tag === "th") return;
+  }
+  for (const child of node.children ?? []) {
+    assertSafeContentTableNode(child);
+  }
+}
+
+function contentTableRows(table: MdxNode): MdxNode[][] {
+  const rows: MdxNode[][] = [];
+  const collectCells = (node: MdxNode, cells: MdxNode[]) => {
+    for (const child of node.children ?? []) {
+      const tag = child.name?.toLowerCase();
+      if (tag === "td" || tag === "th") cells.push(child);
+      else collectCells(child, cells);
+    }
+  };
+  const visit = (node: MdxNode) => {
+    for (const child of node.children ?? []) {
+      if (child.name?.toLowerCase() === "tr") {
+        const cells: MdxNode[] = [];
+        collectCells(child, cells);
+        rows.push(cells);
+      } else if (child.name?.toLowerCase() !== "colgroup") {
+        visit(child);
+      }
+    }
+  };
+  visit(table);
+  return rows;
+}
+
+function itemAt<T>(items: readonly T[], index: number): T | undefined {
+  return index >= 0 && index < items.length ? items[index] : undefined;
+}
+
+function contentTableCellMarkdown(body: string, cell: MdxNode | undefined) {
+  if (!cell) return "";
+  const raw = nodeSlice(body, cell);
+  const openEnd = findMdxOpeningTagEnd(raw);
+  if (openEnd === -1 || raw[openEnd - 1] === "/") return "";
+  return raw
+    .slice(openEnd + 1)
+    .replace(/<\/t[dh]>$/i, "")
+    .trim();
+}
+
+function contentTableCellHtml(markdown: string) {
+  return inlineMarkdownToHtml(markdown.trim(), { breaks: true });
+}
+
+function htmlToPlainText(html: string) {
+  return decodeHtmlEntities(
+    html.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, ""),
+  )
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function freshMaterialTableBlock(
+  body: string,
+  node: MdxNode,
+  raw: string,
+): unknown {
+  assertSafeContentTableNode(node);
+  const [headerCells = [], ...bodyRows] = contentTableRows(node);
+  if (!headerCells.length) {
+    throw new Error("Builder table needs at least one header cell.");
+  }
+  const tableId = stableHash(
+    `${raw}\n@source:${node.position?.start?.offset ?? 0}`,
+  ).slice(0, 16);
+  const columnCount = Math.max(
+    headerCells.length,
+    ...bodyRows.map((cells) => cells.length),
+  );
+  const cellBlock = (html: string, rowIndex: number, columnIndex: number) => ({
+    "@type": "@builder.io/sdk:Element",
+    "@version": 2,
+    id: `builder-mdx-cell-${stableHash(`${tableId}:${rowIndex}:${columnIndex}`).slice(0, 16)}`,
+    component: {
+      name: "Text",
+      options: { text: `<p>${html}</p>` },
+    },
+  });
+  return {
+    "@type": "@builder.io/sdk:Element",
+    "@version": 2,
+    id: `builder-mdx-table-${tableId}`,
+    component: {
+      name: "Material Table",
+      options: {
+        headColumns: Array.from({ length: columnCount }, (_, index) => ({
+          label: htmlToPlainText(
+            contentTableCellHtml(
+              contentTableCellMarkdown(body, itemAt(headerCells, index)),
+            ),
+          ),
+        })),
+        bodyRows: bodyRows.map((cells, rowIndex) => ({
+          columns: Array.from({ length: columnCount }, (_, columnIndex) => ({
+            content: [
+              cellBlock(
+                contentTableCellHtml(
+                  contentTableCellMarkdown(body, itemAt(cells, columnIndex)),
+                ),
+                rowIndex,
+                columnIndex,
+              ),
+            ],
+          })),
+        })),
+        density: "comfortable",
+      },
+    },
+    responsiveStyles: {
+      large: {
+        marginTop: "20px",
+      },
+    },
+  };
+}
+
+interface MaterialTableContent {
+  labels: string[];
+  rows: string[][];
+}
+
+interface MaterialTableScope {
+  locked: ReadonlySet<string>;
+  insideReadThrough: boolean;
+}
+
+function isBuilderElementV2(value: Record<string, unknown>) {
+  return (
+    value["@type"] === "@builder.io/sdk:Element" &&
+    value["@version"] === 2 &&
+    typeof value.id === "string" &&
+    value.id !== ""
+  );
+}
+
+const MATERIAL_TABLE_CELL_MARKS: Partial<
+  Record<string, { open: string; close: string }>
+> = {
+  strong: { open: "**", close: "**" },
+  em: { open: "*", close: "*" },
+  s: { open: "~~", close: "~~" },
+  u: { open: '<span underline="true">', close: "</span>" },
+};
+
+const MATERIAL_TABLE_TEXT_ENTITY = /&(?:#\d+|#x[\da-f]+|[a-z][a-z\d]*);/i;
+
+function hasOnlyKeys(record: Record<string, unknown>, keys: readonly string[]) {
+  return Object.keys(record).every((key) => keys.includes(key));
+}
+
+function materialTableCellText(column: unknown) {
+  if (!isRecord(column) || !hasOnlyKeys(column, ["content"])) return null;
+  const content = Array.isArray(column.content) ? column.content : [];
+  const cell: unknown = content.length === 1 ? content[0] : undefined;
+  if (
+    !isRecord(cell) ||
+    !hasOnlyKeys(cell, ["@type", "@version", "id", "component"]) ||
+    !isBuilderElementV2(cell)
+  ) {
+    return null;
+  }
+  const component = isRecord(cell.component) ? cell.component : null;
+  if (
+    component?.name !== "Text" ||
+    !hasOnlyKeys(component, ["name", "options", "isRSC"]) ||
+    (component.isRSC ?? null) !== null
+  ) {
+    return null;
+  }
+  const options = isRecord(component.options) ? component.options : null;
+  return options &&
+    hasOnlyKeys(options, ["text"]) &&
+    typeof options.text === "string"
+    ? options.text
+    : null;
+}
+
+function materialTableContent(block: unknown): MaterialTableContent | null {
+  if (
+    !isRecord(block) ||
+    !isBuilderElementV2(block) ||
+    componentName(block) !== "Material Table" ||
+    childBlocks(block).length
+  ) {
+    return null;
+  }
+  const options = componentOptions(block);
+  if (
+    !hasOnlyKeys(options, ["headColumns", "bodyRows", "density"]) ||
+    options.density !== "comfortable" ||
+    !Array.isArray(options.headColumns) ||
+    !Array.isArray(options.bodyRows)
+  ) {
+    return null;
+  }
+  const labels: string[] = [];
+  for (const column of options.headColumns) {
+    if (
+      !isRecord(column) ||
+      !hasOnlyKeys(column, ["label"]) ||
+      typeof column.label !== "string"
+    ) {
+      return null;
+    }
+    labels.push(column.label);
+  }
+  if (!labels.length) return null;
+  const rows: string[][] = [];
+  for (const row of options.bodyRows) {
+    const columns =
+      isRecord(row) &&
+      hasOnlyKeys(row, ["columns"]) &&
+      Array.isArray(row.columns)
+        ? row.columns
+        : null;
+    if (!columns || columns.length !== labels.length) return null;
+    const cells: string[] = [];
+    for (const column of columns) {
+      const text = materialTableCellText(column);
+      if (text === null) return null;
+      cells.push(text);
+    }
+    rows.push(cells);
+  }
+  return { labels, rows };
+}
+
+function sameMaterialTableContent(
+  left: MaterialTableContent,
+  right: MaterialTableContent,
+) {
+  return stableStringify(left) === stableStringify(right);
+}
+
+function materialTableTextMarkdown(text: string) {
+  if (/[\r\n]/.test(text) || MATERIAL_TABLE_TEXT_ENTITY.test(text)) {
+    return null;
+  }
+  return text.replace(/[\\*~`$[\]<>{}|^_]/g, "\\$&");
+}
+
+function materialTableCodeMarkdown(code: string) {
+  if (/[\r\n]/.test(code)) return null;
+  const longestRun = Math.max(
+    0,
+    ...(code.match(/`+/g) ?? []).map((run) => run.length),
+  );
+  const fence = "`".repeat(longestRun + 1);
+  const padded = /^[` ]|[` ]$/.test(code) ? ` ${code} ` : code;
+  return `${fence}${padded}${fence}`;
+}
+
+function materialTableCellMarkdown(html: string) {
+  const inner = /^<p>([^\n]*)<\/p>$/.exec(html)?.[1];
+  if (inner === undefined) return null;
+  const tags = /<(\/?)([a-z]+)((?:\s+[a-z-]+="[^"<>]*")*)\s*>/gi;
+  const open: Array<{ tag: string; close: string }> = [];
+  let markdown = "";
+  let cursor = 0;
+  for (let match = tags.exec(inner); match; match = tags.exec(inner)) {
+    const text = materialTableTextMarkdown(
+      decodeHtmlEntities(inner.slice(cursor, match.index)),
+    );
+    if (text === null) return null;
+    markdown += text;
+    cursor = tags.lastIndex;
+    const name = itemAt(match, 2);
+    const rawAttributes = itemAt(match, 3);
+    if (name === undefined || rawAttributes === undefined) return null;
+    const tag = name.toLowerCase();
+    const attributes = rawAttributes.trim();
+    if (match[1]) {
+      const opened = open.pop();
+      if (!opened || opened.tag !== tag || attributes) return null;
+      markdown += opened.close;
+      continue;
+    }
+    if (tag === "br" && !attributes) {
+      markdown += "<br>";
+      continue;
+    }
+    if (tag === "code" && !attributes) {
+      const end = inner.indexOf("</code>", cursor);
+      const code =
+        end === -1
+          ? null
+          : materialTableCodeMarkdown(
+              decodeHtmlEntities(inner.slice(cursor, end)),
+            );
+      if (code === null) return null;
+      markdown += code;
+      cursor = end + "</code>".length;
+      tags.lastIndex = cursor;
+      continue;
+    }
+    const href = /^href="([^"]*)"$/.exec(attributes)?.[1];
+    if (tag === "a" && href !== undefined) {
+      const url = decodeHtmlEntities(href);
+      if (!/^[^\s()<>[\]\\`]+$/.test(url)) return null;
+      markdown += "[";
+      open.push({ tag, close: `](${url})` });
+      continue;
+    }
+    const mark = MATERIAL_TABLE_CELL_MARKS[tag];
+    if (!mark || attributes) return null;
+    markdown += mark.open;
+    open.push({ tag, close: mark.close });
+  }
+  const rest = materialTableTextMarkdown(
+    decodeHtmlEntities(inner.slice(cursor)),
+  );
+  return rest === null || open.length ? null : markdown + rest;
+}
+
+function readableMaterialTableRows(content: MaterialTableContent) {
+  const rows: string[][] = [];
+  for (const [rowIndex, cells] of [content.labels, ...content.rows].entries()) {
+    const row: string[] = [];
+    for (const cell of cells) {
+      const markdown =
+        rowIndex === 0
+          ? materialTableTextMarkdown(cell)
+          : materialTableCellMarkdown(cell);
+      if (markdown === null) return null;
+      row.push(markdown);
+    }
+    rows.push(row);
+  }
+  return rows;
+}
+
+const UNSUPPORTED_MATERIAL_TABLE_WARNING =
+  "Readable Builder table changed into unsupported markup; keep it as a Content table with a header row before pushing.";
+
+type MaterialTableWrite =
+  | { ok: true; content: MaterialTableContent }
+  | { ok: false; warning: string };
+
+async function materialTableFromReadableTable(
+  markdown: string,
+): Promise<MaterialTableWrite> {
+  try {
+    const body = await contentLineBreaksAsMdx(markdown.trim());
+    const root = await parseMdxRoot(body);
+    const children = root.children ?? [];
+    const node = children.length === 1 ? children[0] : undefined;
+    const content =
+      node?.name === "table" && hasContentTableHeaderRow(node)
+        ? materialTableContent(
+            freshMaterialTableBlock(body, node, nodeSlice(body, node)),
+          )
+        : null;
+    return content
+      ? { ok: true, content }
+      : { ok: false, warning: UNSUPPORTED_MATERIAL_TABLE_WARNING };
+  } catch (error) {
+    return {
+      ok: false,
+      warning:
+        error instanceof Error
+          ? `${UNSUPPORTED_MATERIAL_TABLE_WARNING} ${error.message}`
+          : UNSUPPORTED_MATERIAL_TABLE_WARNING,
+    };
+  }
+}
+
+async function writesMaterialTable(
+  markdown: string,
+  content: MaterialTableContent,
+) {
+  const written = await materialTableFromReadableTable(markdown);
+  return written.ok && sameMaterialTableContent(written.content, content);
+}
+
+async function readableMaterialTableHtml(
+  block: unknown,
+  scope: MaterialTableScope,
+) {
+  const content = materialTableContent(block);
+  if (
+    !content ||
+    scope.insideReadThrough ||
+    scope.locked.has(sourceComponentMarkerKeyForBlock(block))
+  ) {
+    return null;
+  }
+  const rows = readableMaterialTableRows(content);
+  if (!rows) return null;
+  const table = docToNfm(
+    nfmToDoc(
+      [
+        '<table header-row="true">',
+        ...rows.flatMap((cells) => [
+          "<tr>",
+          ...cells.map((cell) => `<td>${cell}</td>`),
+          "</tr>",
+        ]),
+        "</table>",
+      ].join("\n"),
+    ),
+  );
+  return docToNfm(nfmToDoc(table)) === table &&
+    (await writesMaterialTable(table, content))
+    ? table
+    : null;
+}
+
+function materialTableCellId(
+  block: Record<string, unknown>,
+  rowIndex: number,
+  columnIndex: number,
+) {
+  const rows: unknown = componentOptions(block).bodyRows;
+  const row: unknown = Array.isArray(rows) ? itemAt(rows, rowIndex) : undefined;
+  const column: unknown =
+    isRecord(row) && Array.isArray(row.columns)
+      ? itemAt(row.columns, columnIndex)
+      : undefined;
+  const cell: unknown =
+    isRecord(column) && Array.isArray(column.content)
+      ? itemAt(column.content, 0)
+      : undefined;
+  if (isRecord(cell) && typeof cell.id === "string") return cell.id;
+  const blockId = typeof block.id === "string" ? block.id : "";
+  return `builder-mdx-cell-${stableHash(`${blockId}:${rowIndex}:${columnIndex}`).slice(0, 16)}`;
+}
+
+function materialTableOptions(
+  block: Record<string, unknown>,
+  content: MaterialTableContent,
+) {
+  return {
+    headColumns: content.labels.map((label) => ({ label })),
+    bodyRows: content.rows.map((cells, rowIndex) => ({
+      columns: cells.map((text, columnIndex) => ({
+        content: [
+          {
+            "@type": "@builder.io/sdk:Element",
+            "@version": 2,
+            id: materialTableCellId(block, rowIndex, columnIndex),
+            component: { name: "Text", options: { text } },
+          },
+        ],
+      })),
+    })),
+    density: "comfortable",
+  };
+}
+
+const BUILDER_CODE_BLOCK_LANGUAGE_ALIASES: Record<string, string> = {
+  "": "plain",
+  text: "plain",
+  txt: "plain",
+  plaintext: "plain",
+  js: "javascript",
+  ts: "typescript",
+  sh: "bash",
+  shell: "bash",
+  zsh: "bash",
+  console: "bash",
+  yml: "yaml",
+  md: "markdown",
+  ps1: "powershell",
+  pwsh: "powershell",
+};
+
+function builderCodeBlockLanguage(lang: string | null | undefined) {
+  const info = (lang ?? "").trim().toLowerCase();
+  const language = info.startsWith("{") ? "" : info;
+  return BUILDER_CODE_BLOCK_LANGUAGE_ALIASES[language] ?? language;
+}
+
+function freshCodeBlock(node: MdxNode, raw: string): unknown {
+  return {
+    "@type": "@builder.io/sdk:Element",
+    "@version": 2,
+    id: `builder-mdx-code-${stableHash(`${raw}\n@source:${node.position?.start?.offset ?? 0}`).slice(0, 16)}`,
+    component: {
+      name: "Code Block",
+      options: {
+        code: node.value ?? "",
+        language: builderCodeBlockLanguage(node.lang),
+        dark: true,
+      },
+    },
+    responsiveStyles: {
+      large: {
+        marginTop: "20px",
+        paddingLeft: "20px",
+        borderRadius: "4px",
+        paddingRight: "20px",
+        // guard:allow-raw-color — Builder's blog styles its code blocks with these values
+        backgroundColor: "rgba(40,44,52,1)",
+        // guard:allow-raw-color — Builder's blog styles its code blocks with these values
+        boxShadow: "0 2px 6px 0 rgba(0,0,0,0.27)",
       },
     },
   };
@@ -2819,9 +3588,10 @@ async function blockFromMdxComponent(
 }
 
 export async function builderMdxBodyToBuilderBlocks(
-  body: string,
+  source: string,
   sidecars: Record<string, string>,
 ) {
+  const body = await contentLineBreaksAsMdx(source);
   const root = await parseMdxRoot(body);
   const blocks: unknown[] = [];
   for (const [childIndex, child] of (root.children ?? []).entries()) {
@@ -2839,6 +3609,15 @@ export async function builderMdxBodyToBuilderBlocks(
         continue;
       }
       if (child.name === "table") {
+        if (hasContentTableHeaderRow(child)) {
+          blocks.push(freshMaterialTableBlock(body, child, raw));
+          continue;
+        }
+        if (hasContentTableAttributes(child)) {
+          throw new Error(
+            "Builder tables need a header row. Turn on the table's header row in Content before saving.",
+          );
+        }
         blocks.push(freshTableBlock(child, raw));
         continue;
       }
@@ -2864,6 +3643,10 @@ export async function builderMdxBodyToBuilderBlocks(
       throw new Error(
         "Unsupported Builder MDX component: <empty-block>. Only an attribute-free, self-closing Content editor sentinel can be omitted.",
       );
+    }
+    if (child.type === "code") {
+      blocks.push(freshCodeBlock(child, raw));
+      continue;
     }
     const splitBlocks = nodeBlocksWithStandaloneImages(body, child);
     if (splitBlocks) {
@@ -2903,14 +3686,20 @@ export async function builderMdxToBuilderBlocks(args: {
   };
 }
 
+const HTML_ENTITY_TEXT: Record<string, string> = {
+  nbsp: " ",
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  "#39": "'",
+};
+
 function decodeHtmlEntities(value: string) {
-  return value
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'");
+  return value.replace(
+    /&(nbsp|amp|lt|gt|quot|#39);/g,
+    (entity, name: string) => HTML_ENTITY_TEXT[name] ?? entity,
+  );
 }
 
 function stripHtml(value: string) {
@@ -3089,37 +3878,150 @@ function escapeHtml(value: string) {
 }
 
 const INLINE_LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
+const INLINE_HELD_PLACEHOLDER = /\uE000(\d+)\uE001|\uE002(\d+)\uE003/g;
+const INLINE_HELD_MARKER = /[\uE000-\uE003]/;
+const ESCAPABLE_MARKDOWN_CHARACTER =
+  /^(?:&(?:amp|lt|gt|quot);|[!#$%'()*+,\-./:;=?@[\\\]^_`{|}~])/;
+const CONTENT_INLINE_SPAN =
+  /&lt;span((?:\s+(?:color|bg_color|underline)=&quot;[^&]*&quot;)*)\s*&gt;([\s\S]*?)&lt;\/span&gt;/g;
 
-function inlineMarkdownToHtml(value: string) {
-  return escapeHtml(value)
-    .replace(
-      INLINE_LINK,
-      (_match, label: string, destination: string) =>
-        `[${label}](${destination.replace(/[*_`]/g, (mark) => `&#${mark.charCodeAt(0)};`)})`,
+interface HeldInlineCode {
+  html: string;
+  source: string;
+}
+
+function backtickRunLength(value: string, start: number) {
+  let end = start;
+  while (value.charAt(end) === "`") end += 1;
+  return end - start;
+}
+
+function closingBacktickRun(value: string, from: number, length: number) {
+  for (let index = from; index < value.length; ) {
+    const run = backtickRunLength(value, index);
+    if (run === length) return index;
+    index += Math.max(run, 1);
+  }
+  return -1;
+}
+
+function codeSpanText(value: string) {
+  return value.length > 2 &&
+    value.startsWith(" ") &&
+    value.endsWith(" ") &&
+    value.trim()
+    ? value.slice(1, -1)
+    : value;
+}
+
+function holdInlineCodeAndEscapes(value: string) {
+  const code: HeldInlineCode[] = [];
+  const escapes: string[] = [];
+  let text = "";
+  for (let index = 0; index < value.length; ) {
+    const escaped =
+      value.charAt(index) === "\\"
+        ? ESCAPABLE_MARKDOWN_CHARACTER.exec(value.slice(index + 1))?.[0]
+        : undefined;
+    const character = value.charAt(index);
+    if (INLINE_HELD_MARKER.test(character)) {
+      escapes.push(character);
+      text += `\uE002${escapes.length - 1}\uE003`;
+      index += 1;
+      continue;
+    }
+    if (escaped) {
+      escapes.push(escaped);
+      text += `\uE002${escapes.length - 1}\uE003`;
+      index += escaped.length + 1;
+      continue;
+    }
+    const run = backtickRunLength(value, index);
+    if (run) {
+      const close = closingBacktickRun(value, index + run, run);
+      if (close === -1) {
+        text += value.slice(index, index + run);
+        index += run;
+      } else {
+        code.push({
+          html: `<code>${codeSpanText(value.slice(index + run, close))}</code>`,
+          source: value.slice(index, close + run),
+        });
+        text += `\uE000${code.length - 1}\uE001`;
+        index = close + run;
+      }
+      continue;
+    }
+    text += value.charAt(index);
+    index += 1;
+  }
+  return { text, code, escapes };
+}
+
+function restoreHeldInline(
+  value: string,
+  held: { code: readonly HeldInlineCode[]; escapes: readonly string[] },
+  codePart: keyof HeldInlineCode,
+) {
+  return value.replace(
+    INLINE_HELD_PLACEHOLDER,
+    (_match, codeIndex: string | undefined, escapeIndex: string | undefined) =>
+      codeIndex === undefined
+        ? (itemAt(held.escapes, Number(escapeIndex)) ?? "")
+        : (itemAt(held.code, Number(codeIndex))?.[codePart] ?? ""),
+  );
+}
+
+function inlineMarkdownToHtml(
+  value: string,
+  options: { breaks?: boolean } = {},
+) {
+  const held = holdInlineCodeAndEscapes(escapeHtml(value));
+  const linked = held.text.replace(
+    INLINE_LINK,
+    (_match, label: string, destination: string) =>
+      `[${label}](${destination.replace(/[*_]/g, (mark) => `&#${mark.charCodeAt(0)};`)})`,
+  );
+  const html = (
+    options.breaks ? linked.replace(/\s*&lt;br\s*\/&gt;\s*/gi, "<br>") : linked
+  )
+    .replace(CONTENT_INLINE_SPAN, (_match, attributes: string, inner: string) =>
+      /\bunderline=&quot;true&quot;/.test(attributes)
+        ? `<u>${inner}</u>`
+        : inner,
     )
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/_([^_]+)_/g, "<em>$1</em>")
-    .replace(/`([^`]+)`/g, "<code>$1</code>")
-    .replace(INLINE_LINK, (_match, label, destination) => {
-      const href = destination
-        .trim()
-        .replace(/&#(42|95|96);/g, (_entity: string, code: string) =>
-          String.fromCharCode(Number(code)),
-        );
+    .replace(/\*([^*\s](?:[^*]*[^*\s])?)\*/g, "<em>$1</em>")
+    .replace(
+      /(^|[^\p{L}\p{N}_])_([^_\s](?:[^_]*[^_\s])?)_(?![\p{L}\p{N}_])/gu,
+      "$1<em>$2</em>",
+    )
+    .replace(/~~([^~\s](?:[^~]*[^~\s])?)~~/g, "<s>$1</s>")
+    .replace(INLINE_LINK, (_match, label: string, destination: string) => {
+      const href = restoreHeldInline(
+        destination.trim(),
+        held,
+        "source",
+      ).replace(/&#(42|95);/g, (_entity: string, code: string) =>
+        String.fromCharCode(Number(code)),
+      );
       const hasScheme = /^[a-z][a-z\d+.-]*:/i.test(href);
       const hasSafeScheme = /^(?:https?:\/\/|mailto:|tel:)/i.test(href);
-      const isNetworkPath = /^(?:\/\/|\\\\)/.test(href);
+      const isNetworkPath = /^[\\/][\\/]/.test(href);
       const hasControlCharacter = /[\u0000-\u001f\u007f]/.test(href);
+      const hasPlaceholder = /[\uE000-\uE003]/.test(href);
       if (
         !href ||
         isNetworkPath ||
         hasControlCharacter ||
+        hasPlaceholder ||
         (hasScheme && !hasSafeScheme)
       ) {
         return label;
       }
       return `<a href="${href}">${label}</a>`;
     });
+  return restoreHeldInline(html, held, "html");
 }
 
 type MarkdownListNode = {
@@ -3128,20 +4030,26 @@ type MarkdownListNode = {
   children: MarkdownListNode[];
 };
 
+function builderTextInlineHtml(value: string | undefined) {
+  return inlineMarkdownToHtml(value ?? "", { breaks: true });
+}
+
 function renderMarkdownListNodes(nodes: MarkdownListNode[]): string {
   const html: string[] = [];
-  for (let index = 0; index < nodes.length; ) {
-    const type = nodes[index].type;
-    const items: string[] = [];
-    while (index < nodes.length && nodes[index].type === type) {
-      const node = nodes[index];
-      items.push(
-        `<li>${inlineMarkdownToHtml(node.value)}${renderMarkdownListNodes(node.children)}</li>`,
-      );
-      index += 1;
+  let list: { type: MarkdownListNode["type"]; items: string[] } | undefined;
+  const closeList = () => {
+    if (list) html.push(`<${list.type}>${list.items.join("")}</${list.type}>`);
+  };
+  for (const node of nodes) {
+    if (list?.type !== node.type) {
+      closeList();
+      list = { type: node.type, items: [] };
     }
-    html.push(`<${type}>${items.join("")}</${type}>`);
+    list.items.push(
+      `<li>${builderTextInlineHtml(node.value)}${renderMarkdownListNodes(node.children)}</li>`,
+    );
   }
+  closeList();
   return html.join("");
 }
 
@@ -3187,14 +4095,14 @@ export function markdownToBuilderTextHtml(markdown: string) {
     if (heading) {
       flushList();
       const level = heading[1].length;
-      html.push(`<h${level}>${inlineMarkdownToHtml(heading[2])}</h${level}>`);
+      html.push(`<h${level}>${builderTextInlineHtml(heading[2])}</h${level}>`);
       continue;
     }
     const quote = trimmed.match(/^>\s?(.*)$/);
     if (quote) {
       flushList();
       html.push(
-        `<blockquote><p>${inlineMarkdownToHtml(quote[1])}</p></blockquote>`,
+        `<blockquote><p>${builderTextInlineHtml(quote[1])}</p></blockquote>`,
       );
       continue;
     }
@@ -3209,7 +4117,7 @@ export function markdownToBuilderTextHtml(markdown: string) {
       continue;
     }
     flushList();
-    html.push(`<p>${inlineMarkdownToHtml(trimmed)}</p>`);
+    html.push(`<p>${builderTextInlineHtml(trimmed)}</p>`);
   }
   flushList();
   return html.join("\n");

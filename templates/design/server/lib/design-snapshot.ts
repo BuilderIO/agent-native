@@ -1,6 +1,11 @@
 import { eq } from "drizzle-orm";
 
 import type { TweakDefinition } from "../../shared/api.js";
+import {
+  readTokenStore,
+  tokenCssVars,
+  withoutTokenKeys,
+} from "../../shared/design-token-store.js";
 import { shouldUseLiveFileContent } from "../../shared/html-content.js";
 import {
   resolveTweaksToCssVars,
@@ -122,7 +127,10 @@ export async function buildDesignSnapshot(
     !Array.isArray(rawSelections)
       ? (rawSelections as TweakSelections)
       : {};
-  const resolvedCssVars = resolveTweaksToCssVars(tweaks, appliedTweaks);
+  const resolvedCssVars = {
+    ...resolveTweaksToCssVars(tweaks, withoutTokenKeys(appliedTweaks)),
+    ...tokenCssVars(readTokenStore(data)),
+  };
 
   return {
     designId,

@@ -25,6 +25,11 @@ import {
 import { ensureDocumentsFilesMembership } from "./_content-files.js";
 import { assertNotWorkspaceCatalogDocuments } from "./_content-space-catalog-guards.js";
 import {
+  contentChangeActor,
+  enqueueRowCreatedWebhooks,
+  sendQueuedContentWebhooks,
+} from "./_content-webhooks.js";
+import {
   databaseRowBatchSchema,
   resolveDatabaseRowsForBatch,
 } from "./_database-row-batch.js";
@@ -39,6 +44,7 @@ export default defineAction({
   description:
     "Duplicate multiple page rows in a content collection in one atomic batch. Use this for two or more selected/named rows instead of looping duplicate-database-item.",
   schema: databaseRowBatchSchema,
+  mcpTool: "search",
   run: async (args, ctx) => {
     const db = getDb();
     const { database, rows } = await resolveDatabaseRowsForBatch(args);
@@ -81,6 +87,7 @@ export default defineAction({
       duplicatedDocumentId: nanoid(),
     }));
 
+    let rowCreatedEvents = 0;
     await db.transaction(async (tx) => {
       await lockContentDatabaseMutation(
         tx as unknown as ReturnType<typeof getDb>,
@@ -228,6 +235,7 @@ export default defineAction({
           position: duplicate.position,
           isFavorite: 0,
           hideFromSearch: duplicate.row.document.hideFromSearch,
+          fullWidth: duplicate.row.document.fullWidth,
           visibility: duplicate.row.document.visibility,
           ...documentCreationAttribution(currentUserEmail),
           createdAt: now,
@@ -313,7 +321,18 @@ export default defineAction({
         lockedDuplicates.map((duplicate) => duplicate.duplicatedDocumentId),
         now,
       );
+      rowCreatedEvents = await enqueueRowCreatedWebhooks(
+        tx as unknown as ReturnType<typeof getDb>,
+        lockedDuplicates.map((duplicate) => ({
+          database,
+          itemId: duplicate.duplicatedItemId,
+          documentId: duplicate.duplicatedDocumentId,
+        })),
+        contentRecordOrigin(ctx, "duplicate"),
+        { actor: contentChangeActor(ctx) },
+      );
     });
+    sendQueuedContentWebhooks(rowCreatedEvents);
     await announceContentRecordsCreated(
       duplicates.map((duplicate) => ({
         database,

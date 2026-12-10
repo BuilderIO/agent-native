@@ -1,4 +1,4 @@
-import { toast } from "sonner";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 
 import type { ElementInfo } from "@/components/design/types";
 import type { ClipboardContentMutationPublication } from "@/lib/clipboard-content-lineage";
@@ -122,14 +122,15 @@ export async function runPasteOverSelection({
   const entries = getCanvasClipboardEntries();
   if (entries.length === 0) {
     if (refreshStatus === "unreadable" || refreshStatus === "untrusted") {
-      toast.error(
-        t(
+      toast.add({
+        type: "error",
+        title: t(
           refreshStatus === "unreadable"
             ? "designEditor.toasts.pasteClipboardUnreadable"
             : "designEditor.toasts.pasteClipboardUntrusted",
         ),
-        { duration: 4000 },
-      );
+        timeout: 4000,
+      });
     }
     return;
   }
@@ -138,8 +139,10 @@ export async function runPasteOverSelection({
     portableStyleSnapshotForPasteTarget(entry, activeFile.id),
   );
   if (styleSnapshots.some((snapshot) => snapshot === null)) {
-    toast.error(t("designEditor.toasts.layerMoveFailed"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.layerMoveFailed"),
+      timeout: 4000,
     });
     return;
   }
@@ -165,8 +168,10 @@ export async function runPasteOverSelection({
     },
   );
   if (!result) {
-    toast.error(t("designEditor.toasts.primitiveInsertFailed"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.primitiveInsertFailed"),
+      timeout: 4000,
     });
     return;
   }

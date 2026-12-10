@@ -1,5 +1,5 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { RefObject } from "react";
-import { toast } from "sonner";
 
 import { isDesignHotkeyEditableTarget } from "@/hooks/useDesignHotkeys";
 import { readDesignClipboardPasteData } from "@/lib/design-clipboard";
@@ -81,8 +81,10 @@ function pasteDesignClipboardData(
   const read = readDesignClipboardPasteData(clipboardData);
   if (read.status === "absent") return false;
   if (read.status === "untrusted") {
-    toast.error(args.t("designEditor.toasts.pasteClipboardUntrusted"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: args.t("designEditor.toasts.pasteClipboardUntrusted"),
+      timeout: 4000,
     });
     return true;
   }
@@ -129,11 +131,17 @@ export async function runDesignToolPaste(
   >,
 ): Promise<void> {
   if (!args.canEditDesign) {
-    toast.info(args.t("designEditor.import.pasteNeedsEditAccess"));
+    toast.add({
+      color: "info",
+      title: args.t("designEditor.import.pasteNeedsEditAccess"),
+    });
     return;
   }
   if (args.designToolPasteBusyRef.current) {
-    toast.info(args.t("designEditor.import.figUploadProcessing"));
+    toast.add({
+      color: "info",
+      title: args.t("designEditor.import.figUploadProcessing"),
+    });
     return;
   }
   args.designToolPasteBusyRef.current = true;
@@ -148,24 +156,28 @@ async function readAndImportDesignToolPaste(
   source: DesignToolSource,
   args: Pick<EditorPasteArgs, "importDesignToolPaste" | "t">,
 ): Promise<void> {
-  let progressId: string | number | undefined;
+  let progressId: string | undefined;
   const timer = setTimeout(() => {
-    progressId = toast.loading(
-      args.t("designEditor.import.figUploadProcessing"),
-    );
+    progressId = toast.add({
+      type: "loading",
+      title: args.t("designEditor.import.figUploadProcessing"),
+      timeout: 0,
+    });
   }, PROGRESS_TOAST_DELAY_MS);
   let read;
   try {
     read = await readDesignToolSource(source);
   } finally {
     clearTimeout(timer);
-    if (progressId !== undefined) toast.dismiss(progressId);
+    if (progressId !== undefined) toast.close(progressId);
   }
   if (read.status === "ok") {
     await args.importDesignToolPaste(read);
   } else if (read.status === "invalid") {
     console.error(`[design-paste] ${read.tool} copy unreadable:`, read.reason);
-    toast.error(designToolPasteFailureTitle(read.tool, args.t), {
+    toast.add({
+      type: "error",
+      title: designToolPasteFailureTitle(read.tool, args.t),
       description: args.t("designEditor.import.pasteUnreadable"),
     });
   }
@@ -268,7 +280,7 @@ export function runEditorPaste(
     return;
   }
   if (rejectedSvgMarkup) {
-    toast.error(t("common.genericError"));
+    toast.add({ type: "error", title: t("common.genericError") });
     return;
   }
   if (canEditDesign && hasCanvasClipboard && matchesInMemoryClipboard) {
@@ -277,7 +289,9 @@ export function runEditorPaste(
     return;
   }
   if (isAttemptedFigmaPaste(event.clipboardData)) {
-    toast.error(t("designEditor.import.errors.figmaPasteFailed"), {
+    toast.add({
+      type: "error",
+      title: t("designEditor.import.errors.figmaPasteFailed"),
       description: t("designEditor.import.figmaPasteUnreadable"),
     });
     return;
