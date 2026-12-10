@@ -73,6 +73,19 @@ const APP_VISUALS_BY_ID: Record<
   tasks: { icon: IconListCheck, colorRgb: "99 102 241" },
 };
 
+const APP_VISUAL_IDS_BY_NAME: Record<string, string> = {
+  chat: "chat",
+  docs: "content",
+  documents: "content",
+};
+
+function standardVisualsFor(id: string, name: string) {
+  return (
+    APP_VISUALS_BY_ID[id.trim().toLowerCase()] ??
+    APP_VISUALS_BY_ID[APP_VISUAL_IDS_BY_NAME[name.trim().toLowerCase()] ?? ""]
+  );
+}
+
 export function appIconComponent(
   id: string,
   name: string,
@@ -83,7 +96,7 @@ export function appIconComponent(
     return ICONS_BY_KEY[normalizedIconKey];
   }
 
-  const standardVisuals = APP_VISUALS_BY_ID[id.trim().toLowerCase()];
+  const standardVisuals = standardVisualsFor(id, name);
   if (standardVisuals) return standardVisuals.icon;
 
   const haystack = `${id} ${name}`.toLowerCase();
@@ -123,7 +136,7 @@ export function appMarkColorStyle(
   if (customColor) {
     return { "--dispatch-app-mark-color": customColor } as CSSProperties;
   }
-  const standardColorRgb = APP_VISUALS_BY_ID[id.trim().toLowerCase()]?.colorRgb;
+  const standardColorRgb = standardVisualsFor(id, name)?.colorRgb;
   if (standardColorRgb) {
     return {
       "--dispatch-app-mark-rgb": standardColorRgb,
@@ -155,7 +168,7 @@ export function AppIcon({
 }) {
   const Icon = appIconComponent(id, name, icon);
   const customColor = safeHexColor(color);
-  const standardColorRgb = APP_VISUALS_BY_ID[id.trim().toLowerCase()]?.colorRgb;
+  const standardColorRgb = standardVisualsFor(id, name)?.colorRgb;
   const style = customColor
     ? ({
         "--dispatch-app-icon-color": customColor,
