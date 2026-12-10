@@ -436,12 +436,6 @@ beforeEach(async () => {
   });
 });
 
-async function completeFirstRun() {
-  await act(async () => {
-    window.dispatchEvent(new Event("agent-native:first-run-completed"));
-  });
-}
-
 afterEach(async () => {
   await act(async () => {
     root.unmount();

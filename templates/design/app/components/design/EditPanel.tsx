@@ -51,7 +51,6 @@ import {
   CodeIcon,
   Component1Icon,
   ExternalLinkIcon,
-  MobileIcon,
   PlusIcon,
   TargetIcon,
 } from "@radix-ui/react-icons";

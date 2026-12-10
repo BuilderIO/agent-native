@@ -284,14 +284,6 @@ const toolButton = (label: string) =>
   must(
     container.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`),
   );
-const tooltipTexts = () =>
-  Array.from(
-    container.querySelectorAll("[data-tooltip]"),
-    (tooltip) => tooltip.textContent,
-  );
-const SELECT_LABEL = "designEditor.responsiveInteract.selectToEdit";
-const CAPTURE_LABEL = "designEditor.responsiveInteract.capture";
-const UNREACHABLE = "designEditor.interactCapture.notLoaded";
 
 // oracle-change: Shapes and Scale left the toolbar, Pen is its own button after Text, Hand became its own fixed button next to Move, and Frame lost its chevron (a plain 32px button), and Ask agent is reached through / and Quick Actions rather than a button, so the full Design toolbar is 292px and the folding order is Frame, Text, Pen, Comment.
 describe("DesignBottomToolbar folding in Design", () => {

@@ -7,7 +7,6 @@ import {
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import { mcpIntegrationLogo } from "@agent-native/core/client/resources/mcp-integration-logos";
 import {
-  composerSourceListSchema,
   composerSourceReferenceSchema,
   type ComposerSourceRequest,
 } from "@agent-native/core/shared";
@@ -24,7 +23,7 @@ import {
 } from "@agent-native/toolkit/app/chat/composer/index";
 import { COMPOSER_CONTEXT_MAX_BYTES } from "@agent-native/toolkit/composer";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
-import { ColorWheelIcon, FileTextIcon, GlobeIcon } from "@radix-ui/react-icons";
+import { ColorWheelIcon, GlobeIcon } from "@radix-ui/react-icons";
 import {
   DESIGN_BRIEF_LIMIT,
   designBriefSchema,

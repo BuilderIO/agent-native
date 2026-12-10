@@ -341,7 +341,6 @@ export function useDesignEditorView(editor: {
     handleVectorEditExit,
     handleVectorCornerRadiusChange,
     handleMoveTool,
-    handleShapeTool,
     scaleToolControls,
   } = editorToolsAndVectors;
   const {

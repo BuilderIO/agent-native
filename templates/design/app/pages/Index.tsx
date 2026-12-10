@@ -13,16 +13,7 @@ import { warmRoute } from "@agent-native/core/client/route-warmup";
 import { scheduleAfterPaint } from "@agent-native/core/client/use-after-paint";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import {
-  AgentSuggestionBar,
-  agentSuggestionPrompt,
-} from "@agent-native/toolkit/agentkit";
-import {
   PromptHome,
-  createHomeSuggestionRandom,
-  normalizeHomeSuggestionRole,
-  pickHomeSuggestions,
-  useHomeSuggestionRole,
-  useHomeSuggestionSeed,
   useFirstPaintPromptDraft,
   useSetPageTitle,
   writeHomeSuggestionRole,
@@ -119,10 +110,6 @@ import { homeGreetingName } from "@/components/home/home-greeting";
 import { HomeHero } from "@/components/home/HomeHero";
 import { QueryErrorState } from "@/components/QueryErrorState";
 import { DesignTemplateLibrary } from "@/components/templates/DesignTemplateLibrary";
-import {
-  DESIGN_HOME_SUGGESTION_POOLS,
-  trackDesignHomeSuggestionClick,
-} from "@/home-suggestions";
 import { useDesignArchive } from "@/hooks/use-design-archive";
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
 import {
@@ -514,12 +501,8 @@ export default function Index() {
     firstPaintPromptDraft.status === "present"
       ? firstPaintPromptDraft.draft
       : null;
-  const [homePromptInitialText, setHomePromptInitialText] = useState(
-    () => firstPaintPrompt?.text,
-  );
-  const [homePromptInitialTextKey, setHomePromptInitialTextKey] = useState(
-    () => firstPaintPrompt?.revision,
-  );
+  const [homePromptInitialText] = useState(() => firstPaintPrompt?.text);
+  const [homePromptInitialTextKey] = useState(() => firstPaintPrompt?.revision);
   const homeSuggestionPromptSourceRef = useRef(
     firstPaintPrompt?.source === "home_suggestion",
   );
@@ -544,8 +527,6 @@ export default function Index() {
     },
     [detectFigmaLink],
   );
-  const homeSuggestionSeed = useHomeSuggestionSeed();
-  const shellSuggestionRole = useHomeSuggestionRole();
   const firstRunOwnsSurface = useFirstRunOnboardingGateOwnsSurface();
   const homeSuggestionsProfile = useActionQuery<{
     onboardingRole?: string | null;
@@ -570,10 +551,6 @@ export default function Index() {
         handleFirstRunCompleted,
       );
   }, [homeSuggestionsProfile.refetch]);
-  const homeSuggestionRole =
-    homeSuggestionsProfile.data !== undefined
-      ? normalizeHomeSuggestionRole(homeSuggestionsProfile.data.onboardingRole)
-      : (shellSuggestionRole ?? "general");
   useEffect(() => {
     if (homeSuggestionsProfile.data === undefined) return;
     writeHomeSuggestionRole(
@@ -624,21 +601,6 @@ export default function Index() {
     quickActionsEnabled,
     t,
   ]);
-  const selectedHomeSuggestionKeys = useMemo(
-    () =>
-      pickHomeSuggestions(
-        DESIGN_HOME_SUGGESTION_POOLS,
-        homeSuggestionRole,
-        createHomeSuggestionRandom(homeSuggestionSeed),
-      ),
-    [homeSuggestionsIdentityScope, homeSuggestionRole, homeSuggestionSeed],
-  );
-  const homeSuggestions = selectedHomeSuggestionKeys.map(
-    ({ id, label, prompt }) => {
-      return { id, label: t(label), prompt: t(prompt ?? label) };
-    },
-  );
-
   const designs = useMemo(() => {
     const items = designsData?.designs ?? [];
     if (deletingDesignIds.length === 0) return items;

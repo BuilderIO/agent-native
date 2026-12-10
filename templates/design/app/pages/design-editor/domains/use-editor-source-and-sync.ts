@@ -387,7 +387,6 @@ export function useEditorSourceAndSync({
   const {
     commitOverviewScreenStylesRef,
     handleSelectedScreenStyleChange,
-    canvasBackground,
     selectionColorPreviewHistoryRef,
     selectionColorPickerSessionRef,
     selectionColorScopeIdentity,
