@@ -2450,7 +2450,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
       var el = pinElement(pin, selector);
       if (!el) return;
       el.scrollIntoView({ block: "center", inline: "nearest" });
-      pickElement(el);
+      pickElement(el, "select");
     }
     function schedulePinRects() {
       if (pinRectsFrame) return;
