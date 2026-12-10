@@ -17,13 +17,18 @@ import {
   UnusableSchemaError,
   usableInputSchema,
 } from "../json-schema/unusable-schema.js";
-import { loadActionsFromStaticRegistry } from "./action-discovery.js";
+import {
+  deployShapedActionModule,
+  loadActionsFromStaticRegistry,
+} from "./action-discovery.js";
 import { deployedAction } from "./lazy-actions.harness.js";
 import {
   ensureActionEntryLoaded,
+  isLazyActionModule,
   LazyActionNotLoadedError,
   lazyActionModule,
   loadAllLazyActions,
+  preloadedActionModuleSource,
   serializeLazyActionManifest,
 } from "./lazy-actions.js";
 
@@ -493,5 +498,80 @@ describe("lazy action entries", () => {
     } finally {
       await ensureActionEntryLoaded(unloaded);
     }
+  });
+});
+
+describe("deploy-shaped registry entries", () => {
+  it("serves an imported action as a lazy entry whose loader hands back that module", async () => {
+    const { module, run } = makeModule();
+    const shaped = deployShapedActionModule("save-note", module);
+
+    expect(isLazyActionModule(shaped)).toBe(true);
+    expect(preloadedActionModuleSource(shaped)).toBe(module);
+    const entry = loadActionsFromStaticRegistry({ "save-note": shaped })[
+      "save-note"
+    ] as ActionEntry;
+    expect(entry.tool.description).toBe("Save a note");
+    expect(() => entry.schema?.["~standard"]).toThrow(
+      /Action "save-note" is not loaded yet/,
+    );
+
+    await ensureActionEntryLoaded(entry);
+    await entry.run({ title: "x" }, {} as never);
+    expect(run).toHaveBeenCalledWith({ title: "x" }, expect.anything());
+  });
+
+  it("builds the entry from metadata that went through JSON", () => {
+    const { module } = makeModule();
+    const eager = loadActionsFromStaticRegistry({ "save-note": module })[
+      "save-note"
+    ] as ActionEntry;
+    const entry = loadActionsFromStaticRegistry({
+      "save-note": deployShapedActionModule("save-note", module),
+    })["save-note"] as ActionEntry;
+
+    expect(entry.tool).toEqual(
+      JSON.parse(JSON.stringify(serializeLazyActionManifest(eager))).tool,
+    );
+    expect(entry.tool).not.toBe(eager.tool);
+  });
+
+  it("keeps the plain module when the metadata cannot be serialized", () => {
+    const dated = {
+      default: defineAction({
+        description: "Dated note",
+        schema: z.object({}),
+        http: { since: new Date(0) } as never,
+        run: async () => "ok",
+      }),
+    };
+    expect(deployShapedActionModule("dated-note", dated)).toBe(dated);
+  });
+
+  it("keeps a module that is not an action unchanged", () => {
+    const notAnAction = { helper: () => 1 };
+    expect(deployShapedActionModule("helper", notAnAction)).toBe(notAnAction);
+  });
+
+  it("returns values that are not preloaded entries unchanged", () => {
+    const plain = { default: {} };
+    const deferred = lazyActionModule("later", {}, async () => plain);
+    expect(preloadedActionModuleSource(plain)).toBe(plain);
+    expect(preloadedActionModuleSource(deferred)).toBe(deferred);
+    expect(preloadedActionModuleSource(undefined)).toBeUndefined();
+  });
+
+  it("keeps pending actions where every copy of core can load them", async () => {
+    const { module } = makeModule();
+    loadActionsFromStaticRegistry({
+      "save-note": deployShapedActionModule("save-note", module),
+    });
+    const pending = (globalThis as Record<symbol, Set<unknown> | undefined>)[
+      Symbol.for("@agent-native/core.unloaded-lazy-actions")
+    ];
+    expect(pending?.size).toBeGreaterThan(0);
+
+    await loadAllLazyActions();
+    expect(pending?.size).toBe(0);
   });
 });

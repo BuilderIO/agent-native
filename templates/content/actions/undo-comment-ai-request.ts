@@ -10,6 +10,10 @@ import {
   serializeCommentAiRequest,
 } from "../server/lib/comment-ai.js";
 import { commentAiChangeResource } from "../server/lib/document-change-resource.js";
+import {
+  mirrorDocumentComments,
+  prepareDocumentCommentMirror,
+} from "../server/lib/document-comment-mirror.js";
 import { resolveDocumentTextEdits } from "../shared/document-text-edits.js";
 import {
   documentRevisionToken,
@@ -100,8 +104,9 @@ export default defineAction({
     }
 
     const now = new Date().toISOString();
+    await prepareDocumentCommentMirror();
     await getDb().transaction(async (tx) => {
-      await tx
+      const reopened = await tx
         .update(schema.documentComments)
         .set({ resolved: 0, updatedAt: now })
         .where(
@@ -110,7 +115,8 @@ export default defineAction({
             eq(schema.documentComments.threadId, request.threadId),
             eq(schema.documentComments.ownerEmail, request.ownerEmail),
           ),
-        );
+        )
+        .returning({ id: schema.documentComments.id });
       await tx
         .update(schema.commentAiRequests)
         .set({
@@ -118,6 +124,11 @@ export default defineAction({
           updatedAt: now,
         })
         .where(eq(schema.commentAiRequests.id, request.id));
+      await mirrorDocumentComments(
+        tx,
+        request.documentId,
+        reopened.map(({ id }) => id),
+      );
     });
     await writeAppState("refresh-signal", { ts: Date.now() });
 

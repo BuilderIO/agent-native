@@ -935,6 +935,9 @@ export function connectionPoolRegressionSuite(postgresUrl: string) {
         ),
       );
       expect(applied.status).toBe("resolved");
+      const { commentCopyDifferences } =
+        await import("../server/lib/document-comment-mirror.test-fixture.js");
+      expect(await commentCopyDifferences(documentId)).toEqual([]);
       expect(await storedDocument()).toMatchObject({
         content: "Alpha changed. Beta two.",
         bodyRevision: 1,
@@ -943,6 +946,7 @@ export function connectionPoolRegressionSuite(postgresUrl: string) {
         undoRequest.run({ requestId }, { caller: "mcp", userEmail: WRITER }),
       );
       expect(undone.result?.undone).toBe(true);
+      expect(await commentCopyDifferences(documentId)).toEqual([]);
       expect(await storedDocument()).toMatchObject({
         content: BODY,
         bodyRevision: 2,

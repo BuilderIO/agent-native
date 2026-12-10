@@ -52,6 +52,11 @@ function receipt() {
   };
 }
 
+vi.mock("../server/lib/document-comment-mirror.js", () => ({
+  prepareDocumentCommentMirror: vi.fn(),
+  mirrorDocumentComments: vi.fn(),
+  deleteMirroredDocumentComments: vi.fn(),
+}));
 vi.mock("../server/lib/comment-ai.js", () => ({
   CommentAiOperationError: class CommentAiOperationError extends Error {
     constructor(
@@ -225,7 +230,7 @@ vi.mock("../server/db/index.js", () => {
     }),
     update: (table: unknown) => ({
       set: (patch: Record<string, unknown>) => ({
-        where: async () => {
+        where: () => {
           if (table === schema.documentComments && patch.resolved === 1) {
             state.resolvedRows = true;
           }
@@ -235,6 +240,9 @@ vi.mock("../server/db/index.js", () => {
               state.request.result = JSON.parse(patch.resultJson);
             }
           }
+          return Object.assign(Promise.resolve(), {
+            returning: async () => state.source.comments,
+          });
         },
       }),
     }),
