@@ -709,9 +709,9 @@ describe("createHttpAgentChatRuntime", () => {
         async () =>
           new Response(
             JSON.stringify({
-              statusCode: 403,
-              statusMessage: "Connect an AI provider before chatting.",
-              data: { code: "AGENT_CHAT_AI_SETUP_REQUIRED" },
+              error: "Connect an AI provider before chatting.",
+              code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+              state: "missing",
             }),
             { status: 403, headers: { "Content-Type": "application/json" } },
           ),
@@ -724,6 +724,7 @@ describe("createHttpAgentChatRuntime", () => {
       }),
     ).rejects.toMatchObject({
       code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+      state: "missing",
       status: 403,
     });
   });

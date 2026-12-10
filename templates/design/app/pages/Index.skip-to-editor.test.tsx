@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import { AgentChatAiSetupRequiredError } from "@agent-native/core/client/agent-chat";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
@@ -52,7 +53,17 @@ const mocks = vi.hoisted(() => ({
   submitWithText: vi.fn(),
   submitDraft: vi.fn(async () => true),
   getDraftSnapshot: vi.fn(),
-  agentEngine: { state: "configured", missing: false, canChat: true },
+  agentEngine: {
+    state: "configured",
+    missing: false,
+    setupHint: false,
+    canChat: true,
+  } as {
+    state: string;
+    missing: boolean;
+    setupHint?: boolean;
+    canChat: boolean;
+  },
   requireAgentEngineConfiguredForDispatch: vi.fn(async () => {}),
   starterPrompt: "Un panel de análisis con cuatro indicadores clave.",
   trackDesignRelay: vi.fn(),
@@ -90,19 +101,28 @@ vi.mock(
     BuilderSetupCard: ({
       bouncePulse = 0,
       onConnected,
+      onRetry,
+      statusUnavailable = false,
     }: {
       bouncePulse?: number;
       onConnected?: () => void;
+      onRetry?: () => void;
+      statusUnavailable?: boolean;
     }) => (
       <div
         data-setup-card
         data-testid="ai-setup-card"
         data-bounce-pulse={bouncePulse}
       >
-        Connect AI
+        {statusUnavailable ? "Status unavailable" : "Connect AI"}
         <button type="button" onClick={onConnected}>
           Use Builder.io
         </button>
+        {onRetry ? (
+          <button type="button" onClick={onRetry}>
+            Retry
+          </button>
+        ) : null}
         <a href="/settings/keys">Custom keys</a>
       </div>
     ),
@@ -502,7 +522,12 @@ describe("Index skip to editor", () => {
   });
 
   it("keeps home suggestions enabled before and after connection", async () => {
-    mocks.agentEngine = { state: "missing", missing: true, canChat: false };
+    mocks.agentEngine = {
+      state: "missing",
+      missing: true,
+      setupHint: true,
+      canChat: false,
+    };
     await act(async () => root.render(<Index />));
 
     let bar = container.querySelector<HTMLElement>(
@@ -537,7 +562,12 @@ describe("Index skip to editor", () => {
   });
 
   it("keeps the suggestion row beside a selected template", async () => {
-    mocks.agentEngine = { state: "missing", missing: true, canChat: false };
+    mocks.agentEngine = {
+      state: "missing",
+      missing: true,
+      setupHint: true,
+      canChat: false,
+    };
     await act(async () => root.render(<Index />));
     await act(async () =>
       mocks.promptProps?.onTemplateChange("saved-template"),
@@ -569,7 +599,12 @@ describe("Index skip to editor", () => {
   });
 
   it("persists one empty shell before navigating without starting generation", async () => {
-    mocks.agentEngine = { state: "missing", missing: true, canChat: false };
+    mocks.agentEngine = {
+      state: "missing",
+      missing: true,
+      setupHint: true,
+      canChat: false,
+    };
     await act(async () => root.render(<Index />));
     expect(container.textContent).toContain("Connect AI");
     expect(mocks.promptProps).toMatchObject({ requireAgentEngine: true });
@@ -626,9 +661,14 @@ describe("Index skip to editor", () => {
   });
 
   it("keeps template adaptation in the home composer until AI is connected", async () => {
-    mocks.agentEngine = { state: "missing", missing: true, canChat: false };
+    mocks.agentEngine = {
+      state: "missing",
+      missing: true,
+      setupHint: true,
+      canChat: false,
+    };
     mocks.requireAgentEngineConfiguredForDispatch.mockRejectedValue(
-      new Error("AI setup required"),
+      new AgentChatAiSetupRequiredError("missing"),
     );
     await act(async () => root.render(<Index />));
     await act(async () => {
@@ -648,6 +688,120 @@ describe("Index skip to editor", () => {
     ).toHaveBeenCalledOnce();
     expect(mocks.createFromTemplate).not.toHaveBeenCalled();
     expect(mocks.writePendingGeneration).not.toHaveBeenCalled();
+    expect(mocks.navigate).not.toHaveBeenCalled();
+  });
+
+  it("bounces the setup card from the thrown missing state when the hook had not resolved", async () => {
+    mocks.agentEngine = {
+      state: "unknown",
+      missing: false,
+      setupHint: false,
+      canChat: false,
+    };
+    mocks.requireAgentEngineConfiguredForDispatch.mockRejectedValue(
+      new AgentChatAiSetupRequiredError("missing"),
+    );
+    await act(async () => root.render(<Index />));
+    await act(async () => {
+      mocks.promptProps?.onTemplateChange("saved-template");
+    });
+    await act(async () => {
+      await mocks.promptProps?.onSkip();
+    });
+
+    mocks.agentEngine = {
+      state: "missing",
+      missing: true,
+      setupHint: true,
+      canChat: false,
+    };
+    await act(async () => root.render(<Index />));
+
+    expect(mocks.toastError).not.toHaveBeenCalled();
+    expect(
+      container
+        .querySelector("[data-testid='ai-setup-card']")
+        ?.getAttribute("data-bounce-pulse"),
+    ).toBe("1");
+    expect(mocks.createFromTemplate).not.toHaveBeenCalled();
+  });
+
+  it("bounces the visible card instead of toasting when unavailable follows a missing answer", async () => {
+    mocks.agentEngine = {
+      state: "unavailable",
+      missing: false,
+      setupHint: true,
+      canChat: false,
+    };
+    mocks.requireAgentEngineConfiguredForDispatch.mockRejectedValue(
+      new AgentChatAiSetupRequiredError("unavailable"),
+    );
+    await act(async () => root.render(<Index />));
+    await act(async () => {
+      mocks.promptProps?.onTemplateChange("saved-template");
+    });
+    await act(async () => {
+      await mocks.promptProps?.onSkip();
+    });
+
+    expect(mocks.toastError).not.toHaveBeenCalled();
+    expect(
+      container
+        .querySelector("[data-testid='ai-setup-card']")
+        ?.getAttribute("data-bounce-pulse"),
+    ).toBe("1");
+  });
+
+  it("reports unexpected dispatch errors when skipping with a template", async () => {
+    const error = new Error("boom");
+    mocks.requireAgentEngineConfiguredForDispatch.mockRejectedValue(error);
+    await act(async () => root.render(<Index />));
+    await act(async () => {
+      mocks.promptProps?.onTemplateChange("saved-template");
+    });
+    let shouldClose: boolean | void = undefined;
+    await act(async () => {
+      shouldClose = await mocks.promptProps?.onSkip();
+    });
+
+    expect(shouldClose).toBe(false);
+    expect(mocks.reportWriteFailure).toHaveBeenCalledExactlyOnceWith(error, {
+      label: "Failed to create design",
+    });
+    expect(mocks.createFromTemplate).not.toHaveBeenCalled();
+    expect(mocks.navigate).not.toHaveBeenCalled();
+  });
+
+  it("reports unavailable readiness when skipping with a template and no setup card", async () => {
+    mocks.agentEngine = {
+      state: "unavailable",
+      missing: false,
+      setupHint: false,
+      canChat: false,
+    };
+    mocks.requireAgentEngineConfiguredForDispatch.mockRejectedValue(
+      new AgentChatAiSetupRequiredError("unavailable"),
+    );
+    await act(async () => root.render(<Index />));
+    await act(async () => {
+      mocks.promptProps?.onTemplateChange("saved-template");
+    });
+
+    let shouldClose: boolean | void = undefined;
+    await act(async () => {
+      shouldClose = await mocks.promptProps?.onSkip();
+    });
+
+    expect(shouldClose).toBe(false);
+    expect(mocks.toastError).toHaveBeenCalledWith(
+      "agentChat.setup.providerStatusUnavailable",
+    );
+    expect(container.querySelector("[data-testid='ai-setup-card']")).toBeNull();
+    expect(mocks.promptProps).toMatchObject({
+      requireAgentEngine: true,
+      hideProviderStatusNotice: false,
+    });
+    expect(mocks.createFromTemplate).not.toHaveBeenCalled();
     expect(mocks.navigate).not.toHaveBeenCalled();
   });
 
@@ -671,7 +825,12 @@ describe("Index skip to editor", () => {
   });
 
   it("gates chat while offering provider setup and keeps the card attached to the home composer", async () => {
-    mocks.agentEngine = { state: "missing", missing: true, canChat: false };
+    mocks.agentEngine = {
+      state: "missing",
+      missing: true,
+      setupHint: true,
+      canChat: false,
+    };
     await act(async () => root.render(<Index />));
     expect(container.textContent).toContain("Connect AI");
     expect(container.textContent).toContain("Custom keys");
@@ -687,6 +846,7 @@ describe("Index skip to editor", () => {
       ),
     ).toBe(true);
     expect(mocks.promptProps?.disabled).not.toBe(true);
+    expect(mocks.promptProps?.hideProviderStatusNotice).toBe(false);
     expect(mocks.promptProps).toMatchObject({
       requireAgentEngine: true,
       showMissingApiKeySetup: false,
@@ -776,6 +936,43 @@ describe("Index skip to editor", () => {
     ).toBe(false);
   });
 
+  it("keeps the connect card labelled unavailable, with Connect and Retry, when status is unreadable after a missing answer", async () => {
+    mocks.agentEngine = {
+      state: "unavailable",
+      missing: false,
+      setupHint: true,
+      canChat: false,
+    };
+    await act(async () => root.render(<Index />));
+    const card = container.querySelector("[data-testid='ai-setup-card']");
+    expect(card?.textContent).toContain("Status unavailable");
+    expect(card?.textContent).not.toContain("Connect AI");
+    expect(mocks.promptProps?.hideProviderStatusNotice).toBe(true);
+
+    const checked = vi.fn();
+    window.addEventListener("agent-engine:configured-changed", checked);
+    const clickButton = async (label: string) =>
+      act(async () =>
+        [...container.querySelectorAll("button")]
+          .find((button) => button.textContent === label)
+          ?.click(),
+      );
+    await clickButton("Use Builder.io");
+    await clickButton("Retry");
+    window.removeEventListener("agent-engine:configured-changed", checked);
+    expect(checked).toHaveBeenCalledTimes(2);
+
+    mocks.agentEngine = {
+      state: "unavailable",
+      missing: false,
+      setupHint: false,
+      canChat: false,
+    };
+    await act(async () => root.render(<Index />));
+    expect(container.querySelector("[data-testid='ai-setup-card']")).toBeNull();
+    expect(mocks.promptProps?.hideProviderStatusNotice).toBe(false);
+  });
+
   it("renders three suggestions while the profile role is still loading", async () => {
     await act(async () => root.render(null));
     mocks.suggestionProfileFetching = true;
@@ -832,7 +1029,12 @@ describe("Index skip to editor", () => {
   });
 
   it("keeps suggestions available before AI setup and after connection", async () => {
-    mocks.agentEngine = { state: "missing", missing: true, canChat: false };
+    mocks.agentEngine = {
+      state: "missing",
+      missing: true,
+      setupHint: true,
+      canChat: false,
+    };
     await act(async () => root.render(<Index />));
 
     let bar = container.querySelector<HTMLElement>(
@@ -860,7 +1062,12 @@ describe("Index skip to editor", () => {
   });
 
   it("prefills and tracks a suggestion before AI setup", async () => {
-    mocks.agentEngine = { state: "missing", missing: true, canChat: false };
+    mocks.agentEngine = {
+      state: "missing",
+      missing: true,
+      setupHint: true,
+      canChat: false,
+    };
     await act(async () => root.render(<Index />));
     await completeFirstRun();
     const suggestion = container.querySelector<HTMLButtonElement>(

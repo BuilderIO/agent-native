@@ -213,6 +213,7 @@ export interface ComposerRuntimeAdapters {
     useChatModels?: (options: { enabled: boolean }) => ComposerModelState;
     useAgentEngineConfigured?: (enabled: boolean) => {
       missing: boolean;
+      setupHint?: boolean;
       state: ComposerAgentEngineState;
     };
     fetchAgentEngineConfiguredState?: (
@@ -332,6 +333,7 @@ const fallbackModels = {
   }),
   useAgentEngineConfigured: () => ({
     missing: false,
+    setupHint: false,
     state: "unknown" as const,
   }),
   fetchAgentEngineConfiguredState: async () => "unavailable" as const,
