@@ -456,6 +456,21 @@ describe("feedback-fix-proof", () => {
     assert.match(r.stdout, /NO PROOF: https:\/\/app.slack.com\/a/);
   });
 
+  it("fails a footer link after valid report evidence under Reports", () => {
+    const r = gate(
+      [
+        "## Reports",
+        "- https://app.slack.com/a",
+        "  visual: https://example.com/before.png https://example.com/after.png",
+        "",
+        "Generated with [Claude Code](https://claude.ai/code)",
+      ].join("\n"),
+    );
+    assert.equal(r.status, 1);
+    assert.match(r.stdout, /NO PROOF: https:\/\/claude\.ai\/code/);
+    assert.doesNotMatch(r.stdout, /NO PROOF: https:\/\/app.slack.com\/a/);
+  });
+
   it("labels visual-only evidence as requiring human validation", () => {
     const r = gate(
       [
