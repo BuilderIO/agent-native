@@ -338,6 +338,7 @@
     "./file-upload/actions/manage-file-storage": "./dist/file-upload/actions/manage-file-storage.js",
     "./integrations/actions/list-messaging-channels": "./dist/integrations/actions/list-messaging-channels.js",
     "./integrations/actions/manage-messaging-channel": "./dist/integrations/actions/manage-messaging-channel.js",
+    "./cache": "./dist/cache/index.js",
     "./private-blob": "./dist/private-blob/index.js",
     "./icon-assets": "./dist/icon-assets/index.js",
     "./private-media": "./dist/private-media/index.js",
