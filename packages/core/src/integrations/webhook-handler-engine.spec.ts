@@ -4121,4 +4121,110 @@ describe("integration webhook handler engine resolution", () => {
     );
     expect(userTurn.content[0].text).toBe("[file] example-photo (image/jpeg)");
   });
+  it("saves a new Slack thread's first turn to history with the message's own files only, not files the hydration found in the channel", async () => {
+    const { processIntegrationTask } = await import("./webhook-handler.js");
+    const { slackAdapter } = await import("./adapters/slack.js");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        const { pathname } = new URL(url);
+        if (pathname.endsWith("/conversations.history")) {
+          return new Response(
+            JSON.stringify({
+              ok: true,
+              messages: [
+                {
+                  user: "U777",
+                  text: "here is last quarter's report",
+                  ts: "100.000",
+                  files: [
+                    {
+                      id: "F-history",
+                      name: "q3-report.pdf",
+                      mimetype: "application/pdf",
+                    },
+                  ],
+                },
+              ],
+            }),
+          );
+        }
+        if (pathname.endsWith("/pins.list")) {
+          return new Response(
+            JSON.stringify({
+              ok: true,
+              items: [
+                {
+                  message: {
+                    user: "U888",
+                    text: "pinned roadmap",
+                    ts: "90.000",
+                    files: [
+                      {
+                        id: "F-pinned",
+                        name: "roadmap.png",
+                        mimetype: "image/png",
+                      },
+                    ],
+                  },
+                },
+              ],
+            }),
+          );
+        }
+        if (pathname.endsWith("/conversations.info")) {
+          return new Response(
+            JSON.stringify({ ok: true, channel: { name: "launch-room" } }),
+          );
+        }
+        return new Response(JSON.stringify({ ok: false }));
+      }),
+    );
+    const slack = slackAdapter({ resolveBotToken: async () => "bot-token" });
+    const adapter = {
+      ...createAdapter(),
+      hydrateIncomingMessage: slack.hydrateIncomingMessage,
+    };
+    const incoming = {
+      platform: "fake",
+      externalThreadId: "T123:C123:111.222",
+      text: "can you summarize the report?",
+      senderId: "U123",
+      timestamp: 1_700_000_000_000,
+      platformContext: { channelId: "C123", threadTs: "111.222" },
+    };
+
+    try {
+      await processIntegrationTask(
+        pendingTask({ payload: JSON.stringify({ incoming }) }),
+        {
+          adapter,
+          systemPrompt: "system",
+          actions: {},
+          model: "claude-sonnet-4-6",
+          apiKey: "",
+          ownerEmail: "dispatch+qa@integration.local",
+        },
+      );
+    } finally {
+      vi.unstubAllGlobals();
+    }
+
+    const agentText =
+      runAgentLoopMock.mock.calls[0]?.[0]?.messages?.at(-1)?.content?.[0]?.text;
+    expect(agentText).toContain("[file] q3-report.pdf (application/pdf)");
+    expect(agentText).toContain("[file] roadmap.png (image/png)");
+
+    const persisted = JSON.parse(updateThreadDataMock.mock.calls.at(-1)?.[1]);
+    const userTurn = persisted.messages.find(
+      (message: { role: string }) => message.role === "user",
+    );
+    expect(userTurn.content[0].text).toBe("can you summarize the report?");
+
+    const stagedPayload = JSON.parse(
+      stageTaskDeliveryPayloadMock.mock.calls.at(-1)?.[1],
+    );
+    expect(stagedPayload.incoming.files).toHaveLength(2);
+    expect(stagedPayload.userHistoryText).toBe("can you summarize the report?");
+  });
 });

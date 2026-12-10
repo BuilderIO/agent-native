@@ -215,6 +215,12 @@ export type IntegrationResponseDeliveryTaskPayload = {
   assistantMessageId?: string;
   deliveryReceipt?: PlatformDeliveryReceipt;
   deliveredAt?: string;
+  /**
+   * The user's turn as saved to thread history: the message text and the
+   * files sent with it, taken before context hydration adds files from the
+   * rest of the conversation.
+   */
+  userHistoryText?: string;
   artifacts?: A2AArtifactIdentity[];
   campaignTerminalStatus?: "completed" | "failed";
   awaitingA2ACompletion?: true;
@@ -708,6 +714,7 @@ async function processIncomingMessage(
     }
   }
 
+  const userHistoryText = historyUserText(incoming);
   if (!mapping && adapter.hydrateIncomingMessage) {
     try {
       incoming = await adapter.hydrateIncomingMessage(incoming);
@@ -780,6 +787,7 @@ async function processIncomingMessage(
     let deliveryPayload: IntegrationResponseDeliveryTaskPayload = {
       kind: "response-delivery",
       incoming,
+      userHistoryText,
       message: outgoing,
       principalType: opts.principalType ?? "user",
       ...(requestScope.orgScope ? { orgScope: requestScope.orgScope } : {}),
@@ -952,6 +960,7 @@ async function processIncomingMessage(
       let deliveryPayload: IntegrationResponseDeliveryTaskPayload = {
         kind: "response-delivery",
         incoming,
+        userHistoryText,
         message: exhaustedMessage,
         principalType: opts.principalType ?? "user",
         ...(requestScope.orgScope ? { orgScope: requestScope.orgScope } : {}),
@@ -1492,6 +1501,7 @@ async function processIncomingMessage(
             stagedDeliveryPayload = {
               kind: "response-delivery",
               incoming,
+              userHistoryText,
               message: outgoing,
               principalType: opts.principalType ?? "user",
               ...(requestScope.orgScope
@@ -1628,7 +1638,7 @@ async function processIncomingMessage(
             (campaign ? buildDeliveryHistoryMessageIds(incoming) : undefined);
           threadCheckpoint = await persistThreadData(
             threadId,
-            historyUserText(incoming),
+            userHistoryText,
             completedRun,
             thread,
             deliveredResponse,
@@ -1747,7 +1757,7 @@ async function processIncomingMessage(
             if (!stagedDeliveryPayload?.deliveryReceipt) {
               threadCheckpoint = await persistThreadData(
                 threadId,
-                historyUserText(incoming),
+                userHistoryText,
                 completedRun,
                 thread,
                 undefined,
@@ -1785,6 +1795,7 @@ async function processIncomingMessage(
                 ...(stagedDeliveryPayload ?? {
                   kind: "response-delivery",
                   incoming,
+                  userHistoryText,
                   message: outgoingForDelivery,
                   principalType: opts.principalType ?? "user",
                   ...(requestScope.orgScope
@@ -2366,7 +2377,12 @@ export async function recordIntegrationResponseDelivery(
     repo.messages.push({
       id: userMessageId,
       role: "user",
-      content: [{ type: "text", text: historyUserText(payload.incoming) }],
+      content: [
+        {
+          type: "text",
+          text: payload.userHistoryText ?? payload.incoming.text,
+        },
+      ],
       createdAt,
     });
   }
