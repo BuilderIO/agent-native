@@ -515,6 +515,18 @@ describe("IntegrationsPage", () => {
         expect(tile?.textContent).toContain(
           "Reconnect failed: Reconnect service unavailable",
         );
+
+        const mutationCalls = mutateAsync.mock.calls.length;
+        const inlineReconnect = Array.from(
+          tile?.querySelectorAll("button") ?? [],
+        ).find((button) => button.textContent === "Reconnect");
+        expect(inlineReconnect).toBeDefined();
+        await act(async () => inlineReconnect!.click());
+        expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenCalledTimes(1);
+        expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenLastCalledWith(
+          expect.objectContaining({ id: "shared-docs", scope: "org" }),
+        );
+        expect(mutateAsync).toHaveBeenCalledTimes(mutationCalls);
       }
     },
   );
