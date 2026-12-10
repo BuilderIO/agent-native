@@ -191,7 +191,7 @@ export const bearerToken = (headers: Headers) =>
   headers.get("authorization")?.match(/^Bearer (.+)$/i)?.[1] ?? null;
 ```
 
-The `apiKeys` table needs a unique `keyHash` column and a `userId`; revoke a key by deleting its row. Then check the key in `actions/context.ts`, before the cookie:
+`db` stands for your app's own data store: anything that can find a row by `keyHash` works. The `apiKeys` table needs a unique `keyHash` column and a `userId`; revoke a key by deleting its row. Then check the key in `actions/context.ts`, before the cookie. If that file already exists (your coding agent may have written it with your first action), add the key branch to its `createContext` rather than replacing the file, and keep its exports, so the actions that import from it still build:
 
 ```ts
 // actions/context.ts
@@ -201,6 +201,7 @@ import {
 } from "@agent-native/actions";
 import { bearerToken, verifyApiKey } from "../lib/api-keys";
 import { getUserFromCookie } from "../lib/session"; // yours: the user a Cookie header signs in, or null
+import { getUserById } from "../lib/users"; // yours: the user with this id, or null
 
 export async function createContext({
   caller,
@@ -213,36 +214,28 @@ export async function createContext({
       process.env.NODE_ENV !== "production"
         ? process.env.DEV_USER_ID
         : undefined;
-    return {
-      caller,
-      user: devUserId ? { id: devUserId } : null,
-      authMethod: devUserId ? ("dev" as const) : null,
-    };
+    const user = devUserId ? await getUserById(devUserId) : null;
+    return { caller, user, authMethod: user ? ("dev" as const) : null };
   }
   // Claude Code and the CLI's --token send a key. A wrong key is signed out.
   const key = bearerToken(headers);
   if (key) {
     const owner = await verifyApiKey(key);
-    return {
-      caller,
-      user: owner ? { id: owner.userId } : null,
-      authMethod: owner ? ("api-key" as const) : null,
-    };
+    const user = owner ? await getUserById(owner.userId) : null;
+    return { caller, user, authMethod: user ? ("api-key" as const) : null };
   }
   // Browsers, Server Components and form actions send your session cookie.
   const user = await getUserFromCookie(headers.get("cookie"));
-  return {
-    caller,
-    user: user ? { id: user.id } : null,
-    authMethod: user ? ("session" as const) : null,
-  };
+  return { caller, user, authMethod: user ? ("session" as const) : null };
 }
 
 export type AppContext = Awaited<ReturnType<typeof createContext>>;
 export const defineAppAction = createActionBuilder<AppContext>();
 ```
 
-Read the cookie from `headers`, not `request`: Server Components and form actions call with headers and no request. If your session helper only works inside Next.js (`cookies()` from `next/headers`), add a variant that takes the `Cookie` header, since the CLI loads this file with plain Node. `ctx.authMethod` tells a person's session from an agent's key, which [Approving actions](#approvals) needs.
+Read the cookie from `headers`, not `request`: Server Components and form actions call with headers and no request. If your session helper only works inside Next.js (`cookies()` from `next/headers`), add a variant that takes the `Cookie` header, since the CLI loads this file with plain Node. Every branch returns the same user object your pages use, role included, so an `authorize` check like `ctx.user?.role === "admin"` works the same for a browser, a key and the dev user. `ctx.authMethod` tells a person's session from an agent's key, which [Approving actions](#approvals) needs.
+
+If the type check then fails on `.generated/actions.ts` with `Type 'DefaultActionContext' is missing the following properties` or `Property 'user' is missing`, an action is still on plain `defineAction`, usually the `actions/hello.ts` that `init` wrote. Move it to `defineAppAction` or delete it, as [the quickstart's step 4](/docs/actions-package-quickstart#add-auth) says.
 
 MCP clients send a key, never a browser cookie, so the route's `authenticate` checks only the key:
 
@@ -275,7 +268,7 @@ if (!userId)
 createApiKey(userId).then((key) => process.stdout.write(`${key}\n`));
 ```
 
-`export MY_APP_API_KEY=$(npx tsx scripts/create-api-key.ts usr_123)` keeps the key off your screen (add `--env-file=.env.local` after `tsx` if `lib/db` reads it). Then connect Claude Code with `--header "Authorization: Bearer $MY_APP_API_KEY"` and call the CLI with `--remote … --token "$MY_APP_API_KEY"`.
+Add `tsx` to your dev dependencies first (`pnpm add -D tsx`). Without it, `npx tsx` stops to ask whether to install it, and inside `$(…)` that question is hidden: the terminal looks stuck, and answering it puts the question's text into your key. With `tsx` installed, `export MY_APP_API_KEY=$(npx tsx scripts/create-api-key.ts usr_123)` keeps the key off your screen (add `--env-file=.env.local` after `tsx` if `lib/db` reads it). Then connect Claude Code with `--header "Authorization: Bearer $MY_APP_API_KEY"` and call the CLI with `--remote … --token "$MY_APP_API_KEY"`.
 
 ## 2. Authorization, Approvals & Structured Errors {#errors}
 
@@ -321,7 +314,7 @@ export default defineAppAction({
 
 An action with `needsApproval` runs only once its call is approved. Every other call gets a 403 with `errorCode: "approval_required"`. Who can approve depends on whether your registry has a `verifyApproval` function:
 
-- **Without one**, only the local CLI (`--approved`, or answering `y` at its prompt) and your own server code (`actions.call(name, input, { approved: true })`) can approve. Every HTTP, UI, form-action and MCP call is refused, including a button in your own app.
+- **Without one**, only the local CLI (`--approved`, or answering `y` at its prompt) and your own server code (`actions.call(name, input, { approved: true })`) can approve. Every HTTP, UI, form-action and MCP call is refused, including a button in your own app. On a dev machine, that means anyone who can run your CLI can approve, a coding agent with a shell included: with `DEV_USER_ID` set, `pnpm action <name> --approved` runs the action as the dev user. The skill tells agents to add `--approved` only after you say yes to that exact call, but nothing enforces it.
 - **With one**, `verifyApproval({ actionName, input, ctx, caller, approvalToken })` decides every approval, and its answer is final for all callers. The UI sends `approvalToken` in an `X-Action-Approval` header: pass it to `useActionMutation(name, { approvalToken })`, to `callAction(name, input, { approvalToken })`, or to `runFormAction(actions, name, formData, { approvalToken })`.
 
 What a token proves is up to your verifier. A fixed value only says the request came from your UI code. Pair it with `caller === "http"` and a browser session, as below (using `ctx.authMethod` from the Better Auth context above), so an agent's API key can't send the same header. For a stronger check, have the server issue a signed token for one action and input after the person confirms, and verify that signature.
