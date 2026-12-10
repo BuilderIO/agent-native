@@ -193,9 +193,16 @@ describe("action lifecycle tracking", () => {
       "Something went wrong.",
     );
 
+    const emptyCode = wrapRunWithActionTracking(async () => {
+      throw Object.assign(new Error("failed"), { errorCode: "" });
+    }, false);
+    await expect(emptyCode({}, context)).rejects.toThrow("failed");
+
     const failed = events.filter((event) => event.name === "action_failed");
-    expect(failed).toHaveLength(1);
-    expect(failed[0]?.properties).not.toHaveProperty("failure_code");
+    expect(failed).toHaveLength(2);
+    expect(
+      failed.every((event) => !("failure_code" in (event.properties ?? {}))),
+    ).toBe(true);
   });
 
   it("records an error code that is not a plain identifier as other", async () => {

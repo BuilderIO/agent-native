@@ -68,7 +68,8 @@ function failureCode(error: unknown): string | undefined {
     error && typeof error === "object"
       ? (error as { errorCode?: unknown }).errorCode
       : undefined;
-  if (typeof code !== "string" || code === "action_failed") return undefined;
+  if (typeof code !== "string" || !code || code === "action_failed")
+    return undefined;
   return FAILURE_CODE_PATTERN.test(code) ? code : "other";
 }
 

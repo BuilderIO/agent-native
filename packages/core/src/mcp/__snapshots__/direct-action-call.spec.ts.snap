@@ -2754,6 +2754,7 @@ exports[`direct tools/call wire output > full catalog, OAuth user: contract-fail
           "action_source": "mcp",
           "app_name": "mail",
           "duration_ms": "<duration>",
+          "failure_code": "stale_revision",
           "failure_type": "http_error",
           "operation_id": "<operation #1>",
           "outcome": "http_error",
