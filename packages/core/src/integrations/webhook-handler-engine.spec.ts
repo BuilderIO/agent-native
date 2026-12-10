@@ -1602,6 +1602,54 @@ describe("integration webhook handler engine resolution", () => {
     });
   });
 
+  it("records the user turn of a delivered retry from its saved history text", async () => {
+    const { recordIntegrationResponseDelivery } =
+      await import("./webhook-handler.js");
+    const payload = {
+      kind: "response-delivery" as const,
+      incoming: {
+        platform: "slack",
+        externalThreadId: "slack-thread",
+        text: "can you summarize the report?",
+        files: [{ id: "F-history", name: "q3-report.pdf" }],
+        platformContext: {},
+        timestamp: 1001,
+      },
+      message: { text: "Here is the summary", platformContext: {} },
+      internalThreadId: "thread-qa",
+      deliveredAt: "2026-07-17T15:00:00.000Z",
+    };
+    const userTurn = () =>
+      JSON.parse(updateThreadDataMock.mock.calls.at(-1)?.[1]).messages.find(
+        (message: { role: string }) => message.role === "user",
+      ).content[0].text;
+
+    getThreadMock.mockResolvedValueOnce({
+      title: "Slack thread",
+      preview: "",
+      threadData: JSON.stringify({ messages: [] }),
+    });
+    await recordIntegrationResponseDelivery(
+      {
+        ...payload,
+        userHistoryText: "can you summarize the report?\n[file] own.png",
+      },
+      { status: "delivered", messageRefs: ["slack-reply-1"] },
+    );
+    expect(userTurn()).toBe("can you summarize the report?\n[file] own.png");
+
+    getThreadMock.mockResolvedValueOnce({
+      title: "Slack thread",
+      preview: "",
+      threadData: JSON.stringify({ messages: [] }),
+    });
+    await recordIntegrationResponseDelivery(payload, {
+      status: "delivered",
+      messageRefs: ["slack-reply-1"],
+    });
+    expect(userTurn()).toBe("can you summarize the report?");
+  });
+
   it("reconstructs delivered conversation context after a pre-send crash", async () => {
     const { recordIntegrationResponseDelivery } =
       await import("./webhook-handler.js");
