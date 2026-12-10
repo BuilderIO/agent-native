@@ -6,17 +6,19 @@ export function matchesQaUrlExpectation(
   url: URL,
   app: string,
   expectation: string | RegExp,
+  expectedOrigin?: string,
 ): boolean {
-  return qaUrlMatchesPattern(url, app, expectation);
+  return qaUrlMatchesPattern(url, app, expectation, expectedOrigin);
 }
 
 export function waitForQaUrl(
   page: Pick<Page, "waitForURL">,
   app: string,
   expectation: string,
+  expectedOrigin?: string,
 ): Promise<void> {
   return page.waitForURL(
-    (url) => matchesQaUrlExpectation(url, app, expectation),
+    (url) => matchesQaUrlExpectation(url, app, expectation, expectedOrigin),
     {
       timeout: 20_000,
     },

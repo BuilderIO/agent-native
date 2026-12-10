@@ -2,9 +2,12 @@ export function qaUrlMatchesPattern(
   url: URL,
   app: string,
   pattern: string | RegExp,
+  expectedOrigin?: string,
 ): boolean {
   if (typeof pattern === "string" && !pattern.startsWith("^"))
     return url.href.includes(pattern);
+
+  if (expectedOrigin && url.origin !== expectedOrigin) return false;
 
   const appPath = `/${app}`;
   const path =

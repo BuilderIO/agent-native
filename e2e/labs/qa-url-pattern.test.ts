@@ -55,6 +55,15 @@ void test("matches anchored route patterns and preserves literal expectations", 
     ),
     false,
   );
+  assert.equal(
+    qaUrlMatchesPattern(
+      new URL("https://other.example.com/mail-2/home?split=other"),
+      app,
+      String.raw`^/home\?split=other$`,
+      "https://labs.agent-native.com",
+    ),
+    false,
+  );
   assert.equal(qaUrlMatchesPattern(url, app, "/home?split=other"), true);
   assert.equal(
     qaUrlMatchesPattern(
