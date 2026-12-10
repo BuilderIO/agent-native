@@ -171,7 +171,12 @@ export function createToolSearchEntry(
         context,
       );
       if (context?.caller === "mcp") return response;
-      const { ranking: _ranking, ...agentResponse } = response;
+      const {
+        ranking: _ranking,
+        status: _status,
+        recommendations: _recommendations,
+        ...agentResponse
+      } = response;
       return agentResponse;
     },
   });
