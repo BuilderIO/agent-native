@@ -23,3 +23,11 @@ export interface CacheDriver {
   delete(namespace: string, key: string): MaybePromise<void>;
   clear(namespace: string): MaybePromise<void>;
 }
+
+/** A driver that answers every call synchronously, such as the memory driver. */
+export interface SyncCacheDriver extends CacheDriver {
+  get(namespace: string, key: string): unknown;
+  set(namespace: string, key: string, value: unknown, ttlMs: number): void;
+  delete(namespace: string, key: string): void;
+  clear(namespace: string): void;
+}

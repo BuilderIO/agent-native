@@ -1,4 +1,4 @@
-import type { CacheDriver } from "./types.js";
+import type { SyncCacheDriver } from "./types.js";
 
 /**
  * In-process driver. Every method is synchronous. Keys are often
@@ -7,7 +7,7 @@ import type { CacheDriver } from "./types.js";
  */
 export function createMemoryCacheDriver(options: {
   maxEntries: number;
-}): CacheDriver {
+}): SyncCacheDriver {
   const { maxEntries } = options;
   if (!(maxEntries > 0)) {
     throw new Error(

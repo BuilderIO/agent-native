@@ -1,15 +1,12 @@
-// oracle-change(packages/core/src/shared/ttl-cache.spec.ts): createTtlCache was replaced by defineCache; its expiry, eviction, and stored-falsy cases moved here
+// oracle-change(packages/core/src/shared/ttl-cache.spec.ts): createTtlCache was replaced by defineCache; its expiry and stored-falsy cases moved here, eviction to memory-driver.spec.ts
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   defineAppConfig,
   resetAppConfigForTests,
 } from "../app-config/index.js";
-import {
-  createMemoryCacheDriver,
-  defineCache,
-  type CacheDriver,
-} from "./index.js";
+import { createMemoryCacheDriver, defineCache } from "./index.js";
+import type { CacheDriver } from "./types.js";
 
 const captureError = vi.hoisted(() => vi.fn());
 vi.mock("../server/capture-error.js", () => ({ captureError }));
@@ -52,22 +49,6 @@ describe("defineCache", () => {
 
     vi.advanceTimersByTime(1);
     expect(await cache.get("k")).toBeUndefined();
-  });
-
-  it("evicts the oldest-written entry once maxEntries is exceeded", async () => {
-    const cache = defineCache<number>({
-      name: "t",
-      ttlMs: 60_000,
-      maxEntries: 2,
-    });
-    await cache.set("a", 1);
-    await cache.set("b", 2);
-    await cache.set("a", 3);
-    await cache.set("c", 4);
-
-    expect(await cache.get("a")).toBe(3);
-    expect(await cache.get("b")).toBeUndefined();
-    expect(await cache.get("c")).toBe(4);
   });
 
   it("shares one in-flight load when asked, and serves later calls from the cache", async () => {
