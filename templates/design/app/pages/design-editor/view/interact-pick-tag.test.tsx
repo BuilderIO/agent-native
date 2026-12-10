@@ -26,6 +26,7 @@ async function render(anchorTop: number) {
       <InteractPickTag
         pick={{
           fileId: "home",
+          route: null,
           steps: [
             { layerId: "nav", label: "Nav", chainIndex: 2 },
             { layerId: "logo", label: "Logo", chainIndex: 1 },

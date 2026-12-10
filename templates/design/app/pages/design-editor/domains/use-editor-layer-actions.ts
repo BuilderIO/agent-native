@@ -1,4 +1,5 @@
 import { agentNativePath } from "@agent-native/core/client/api-path";
+import { selectAgentSelectable } from "@agent-native/toolkit/app/agent-select";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { type CodeLayerNode, type CodeLayerTreeNode } from "@shared/code-layer";
 import type { InteractionState } from "@shared/interaction-states";
@@ -49,6 +50,7 @@ import { runLayerSelectionChange } from "../commands/layer-selection-change";
 import { runSendRuntimeLayerStateSemanticHandoff } from "../commands/send-runtime-layer-state-semantic-handoff";
 import { runToggleLayerHidden } from "../commands/toggle-layer-hidden";
 import { runToggleLayerLocked } from "../commands/toggle-layer-locked";
+import { liveElementSelectable } from "../design-agent-select";
 import {
   cloneCanvasFrameGeometry,
   getCanvasFrameGeometry,
@@ -1728,14 +1730,37 @@ export function useEditorLayerActions({
     startSelect: interactCapture.startSelecting,
   });
 
+  const interactPick = interactCapture.pick;
   const interactPickAnchor = usePickedSourceAnchor({
-    enabled: editorModes.interactLocationEnabled && mode === "interact",
-    screenId: interactCapture.pick?.fileId ?? null,
-    pickRect: interactCapture.pick?.anchor ?? null,
+    enabled: editorModes.interactLocationEnabled,
+    screenId: interactPick?.fileId ?? null,
+    pickRect: interactPick?.anchor ?? null,
   });
   const interactPickSource = interactPickAnchor
     ? `${interactPickAnchor.file.split("/").pop() ?? interactPickAnchor.file}:${interactPickAnchor.line}`
     : null;
+  useEffect(() => {
+    if (
+      !editorModes.interactLocationEnabled ||
+      !interactPick ||
+      interactPickAnchor === undefined
+    ) {
+      return;
+    }
+    const label =
+      interactPick.steps.find(
+        (step) => step.layerId === interactPick.activeLayerId,
+      )?.label ?? interactPick.selector;
+    selectAgentSelectable(
+      liveElementSelectable({
+        screenId: interactPick.fileId,
+        route: interactPick.route,
+        label,
+        layerId: interactPick.activeLayerId,
+        sourceAnchor: interactPickAnchor,
+      }),
+    );
+  }, [interactPick, interactPickAnchor]);
 
   return {
     interactCapture,

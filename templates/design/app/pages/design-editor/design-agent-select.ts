@@ -4,6 +4,7 @@ import {
   useAgentSelectableSource,
   type AgentSelectable,
 } from "@agent-native/toolkit/app/agent-select";
+import type { SourceAnchor } from "@shared/app-frames";
 import { restoreCanvasImageUrls } from "@shared/canvas-image-url";
 import { useEffect, useMemo, useRef } from "react";
 
@@ -169,6 +170,38 @@ export function designElementSelectable(
         .join("\n");
     },
     getElement: () => findDesignLayer(frame, screen.id, nodeId),
+  };
+}
+
+export function liveElementSelectable({
+  screenId,
+  route,
+  label,
+  layerId,
+  sourceAnchor,
+}: {
+  screenId: string;
+  route: string | null;
+  label: string;
+  layerId: string;
+  sourceAnchor: SourceAnchor | null;
+}): AgentSelectable {
+  const title = excerpt(label, TITLE_LIMIT);
+  return {
+    kind: "element",
+    id: `${screenId}/${layerId}`,
+    title,
+    getContext: () =>
+      [
+        `Selected live app element: ${title}`,
+        `fileId: ${screenId}`,
+        `targetNodeId: ${layerId}`,
+        `Route: ${route ?? "unknown"}`,
+        sourceAnchor
+          ? `Code location: ${sourceAnchor.file}:${sourceAnchor.line}`
+          : "Code location: unavailable",
+      ].join("\n"),
+    getElement: () => designScreenElement(screenId),
   };
 }
 

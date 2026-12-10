@@ -67,6 +67,7 @@ const PICK: InteractPick = {
   activeLayerId: "title",
   selector: "#title",
   anchor: { left: 0, top: 0, width: 10, height: 10 },
+  route: null,
 };
 
 async function mount(options: { runningApp?: boolean } = {}) {

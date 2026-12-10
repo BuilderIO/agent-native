@@ -66,6 +66,7 @@ export interface InteractPick {
   activeLayerId: string;
   selector: string;
   anchor: InteractRect;
+  route: string | null;
 }
 
 export interface InteractCaptureControls {
@@ -242,6 +243,7 @@ export function useInteractCapture({
   const purposeRef = useRef<"select" | "part">("select");
   const pickFrameRef = useRef<HTMLIFrameElement | null>(null);
   const pickChainRef = useRef<InteractPickStep[]>([]);
+  const routeByScreenRef = useRef(new Map<string, string>());
   const selectActiveRef = useRef(selectActive);
   selectActiveRef.current = selectActive;
   const [readyScreenIds, setReadyScreenIds] = useState<ReadonlySet<string>>(
@@ -620,6 +622,7 @@ export function useInteractCapture({
           selector:
             itemAt(chain, picked.chainIndex)?.selector ?? pickedStep.selector,
           anchor: frameRectToWindow(frame, pickedStep.rect),
+          route: routeByScreenRef.current.get(fileId) ?? null,
         });
         latestRef.current.selectLayer(picked.layerId);
       });
@@ -676,6 +679,9 @@ export function useInteractCapture({
       if (!frame) return;
       if (data.type === INTERACT_READY) {
         const readyId = screenIdForInteractFrame(frame);
+        if (typeof data.route === "string") {
+          routeByScreenRef.current.set(readyId, data.route);
+        }
         setReadyScreenIds((current) =>
           current.has(readyId) ? current : new Set(current).add(readyId),
         );
