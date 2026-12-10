@@ -63,18 +63,18 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
+import {
+  ArrowRightIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  Cross2Icon,
+  TrashIcon,
+} from "@radix-ui/react-icons";
 import type { DesignBrief } from "@shared/design-briefs";
 import { designTemplateRetryKey } from "@shared/design-template-retry";
 import { FULL_APP_BUILDING_LAB } from "@shared/labs";
 import { derivePromptTitle } from "@shared/prompt-title";
-import {
-  IconArrowRight,
-  IconChecks,
-  IconChevronLeft,
-  IconChevronRight,
-  IconTrash,
-  IconX,
-} from "@tabler/icons-react";
+import { IconChecks } from "@tabler/icons-react";
 import { useMutationState, useQueryClient } from "@tanstack/react-query";
 import { nanoid } from "nanoid";
 import {
@@ -127,6 +127,7 @@ import {
   DELETE_OLD_APP_CONTEXT,
   isAnStudioAppLimit,
 } from "@/lib/an-studio-limit";
+import { pickForToday } from "@/lib/daily-pick";
 import { openDesignPath } from "@/lib/design-editor-route";
 import {
   parseDesignFilter,
@@ -377,14 +378,9 @@ export default function Index() {
     compact: "true",
     includePreview: "false",
   });
-  const [returningPromptTitle] = useState(() => {
-    const utcDay = Math.floor(Date.now() / 86_400_000);
-    return (
-      RETURNING_DESIGN_PROMPT_TITLES[
-        utcDay % RETURNING_DESIGN_PROMPT_TITLES.length
-      ] ?? RETURNING_DESIGN_PROMPT_TITLES[0]
-    );
-  });
+  const [returningPromptTitle] = useState(() =>
+    pickForToday(RETURNING_DESIGN_PROMPT_TITLES),
+  );
   const homePromptTitle =
     ownedDesignsSummary.isSuccess && ownedDesignsSummary.data.totalCount === 0
       ? "home.designTodayPromptTitle"
@@ -1507,7 +1503,7 @@ export default function Index() {
                   render={<Link to="/templates" />}
                 >
                   {t("home.browseAllTemplates")}
-                  <IconArrowRight />
+                  <ArrowRightIcon />
                 </ButtonLink>
               }
               recentActions={
@@ -1598,7 +1594,7 @@ export default function Index() {
                                   />
                                 }
                               >
-                                <IconX />
+                                <Cross2Icon />
                               </TooltipTrigger>
                               <TooltipPopup>
                                 {t("home.clearSelection")}
@@ -1610,7 +1606,7 @@ export default function Index() {
                               size="sm"
                               onClick={() => setBulkDeleteOpen(true)}
                             >
-                              <IconTrash />
+                              <TrashIcon />
                               {t("home.delete")}
                             </Button>
                           </div>
@@ -1661,7 +1657,7 @@ export default function Index() {
                               disabled={page <= 1 || isFetching}
                               color="gray"
                             >
-                              <IconChevronLeft />
+                              <ChevronLeftIcon />
                               {t("home.paginationPrevious")}
                             </Button>
                             <Text
@@ -1680,7 +1676,7 @@ export default function Index() {
                               color="gray"
                             >
                               {t("home.paginationNext")}
-                              <IconChevronRight />
+                              <ChevronRightIcon />
                             </Button>
                           </div>
                         </nav>

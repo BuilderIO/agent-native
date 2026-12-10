@@ -6230,6 +6230,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       "outlineStyle",
       "outlineWidth",
       "overflow",
+      "overflowWrap",
       "overflowX",
       "overflowY",
       "padding",
@@ -6880,7 +6881,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       textTransform: true,
       textWrap: true,
       whiteSpace: true,
-      wordBreak: true
+      wordBreak: true,
+      overflowWrap: true
     };
     function portableBorderSidePaints(cs, side) {
       var style = cs.getPropertyValue("border-" + side + "-style");
@@ -7495,6 +7497,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         textDecorationLine: cs.textDecorationLine,
         textWrap: cs.getPropertyValue("text-wrap"),
         wordBreak: cs.wordBreak,
+        overflowWrap: cs.overflowWrap,
         display: cs.display,
         overflow: cs.overflow,
         flexDirection: cs.flexDirection,

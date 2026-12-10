@@ -4,7 +4,7 @@ import {
   type PropsOf,
 } from "@agent-native/design-system";
 import { Menu as BaseMenu } from "@base-ui/react/menu";
-import { IconCheck, IconChevronRight, IconCircle } from "@tabler/icons-react";
+import { CheckIcon, ChevronRightIcon, CircleIcon } from "@radix-ui/react-icons";
 import * as React from "react";
 import { createPortal } from "react-dom";
 
@@ -389,7 +389,7 @@ const MenuCheckboxItem = React.forwardRef<
   >
     <span className="menu-item-leading">
       <BaseMenu.CheckboxItemIndicator>
-        <IconCheck />
+        <CheckIcon />
       </BaseMenu.CheckboxItemIndicator>
     </span>
     {children}
@@ -419,7 +419,7 @@ const MenuRadioItem = React.forwardRef<HTMLDivElement, MenuRadioItemProps>(
     >
       <span className="menu-item-leading">
         <BaseMenu.RadioItemIndicator>
-          {indicator === "check" ? <IconCheck /> : <IconCircle />}
+          {indicator === "check" ? <CheckIcon /> : <CircleIcon />}
         </BaseMenu.RadioItemIndicator>
       </span>
       {children}
@@ -512,7 +512,7 @@ const MenuSubmenuTrigger = React.forwardRef<
     {
       className,
       leading,
-      trailing = <IconChevronRight data-direction-aware="" />,
+      trailing = <ChevronRightIcon data-direction-aware="" />,
       children,
       ...props
     },

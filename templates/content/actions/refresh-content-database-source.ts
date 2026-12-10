@@ -113,6 +113,12 @@ export default defineAction({
       .describe(
         "Internal Builder continuation mode. Read the next page from the persisted continuation offset.",
       ),
+    builderContinuationRetry: z
+      .boolean()
+      .optional()
+      .describe(
+        "Internal Builder continuation mode. Someone clicked Retry, so the continued read's webhook events say it was started by hand.",
+      ),
     expectedBuilderContinuationOffset: z
       .number()
       .int()
@@ -157,6 +163,7 @@ export default defineAction({
       const result = await syncGitHubSource({
         sourceId: source.id,
         budgetMs: args.fullRefresh === true ? 25_000 : 6_000,
+        trigger: "manual",
         throwConnectionErrors: true,
         throwUnexpectedErrors: true,
       }).catch((error: unknown) => {
@@ -192,6 +199,7 @@ export default defineAction({
       const result = await syncGitHubPullRequests({
         sourceId: source.id,
         budgetMs: args.fullRefresh === true ? 25_000 : 10_000,
+        trigger: "manual",
         throwConnectionErrors: true,
         throwUnexpectedErrors: true,
       }).catch((error: unknown) => {
@@ -230,6 +238,11 @@ export default defineAction({
           now,
           runFullRefresh: args.fullRefresh === true,
           finishPagination: args.finishBuilderPagination === true,
+          trigger:
+            args.finishBuilderPagination === true &&
+            args.builderContinuationRetry !== true
+              ? "background"
+              : "manual",
           refreshClaimId: claimedSource.claimId,
         }).catch(async (error: unknown) => {
           await releaseBuilderCmsSourceRefreshClaim({

@@ -115,6 +115,7 @@ import {
   signupAttributionContextFromCookieHeader,
   signupAttributionContextFromHeaders,
 } from "./attribution.js";
+import { verificationEmailFailureLogFields } from "./auth-email-logging.js";
 import {
   requestConsentCategoryStateFromHeaders,
   type ConsentCategoryState,
@@ -2267,6 +2268,12 @@ async function createBetterAuthInstance(
   const emailReadiness = getDeploymentEmailReadiness();
   const { requireEmailVerification, disableSignUp } =
     resolveEmailPasswordAuthPolicy(emailReadiness);
+  console.info("[auth] email/password sign-up policy", {
+    emailProvider: emailReadiness.provider,
+    emailReadiness: emailReadiness.status,
+    requireEmailVerification,
+    disableSignUp,
+  });
 
   const shouldMirrorGoogleAccountTokens =
     (config?.googleScopes?.length ?? 0) > 0;
@@ -2435,16 +2442,24 @@ async function createBetterAuthInstance(
         : CORE_VERIFY_SIGNUP_EMAIL_ID,
       { email: user.email, verifyUrl: deliveredVerifyUrl },
     );
-    await sendEmail({
-      to: user.email,
-      ...renderedEmail,
-      disableClickTracking: true,
-      templateId: emailChange
-        ? CORE_CHANGE_EMAIL_VERIFICATION_EMAIL_ID
-        : CORE_VERIFY_SIGNUP_EMAIL_ID,
-      authCritical: true,
-      timeoutMs: VERIFICATION_EMAIL_TIMEOUT_MS,
-    });
+    try {
+      await sendEmail({
+        to: user.email,
+        ...renderedEmail,
+        disableClickTracking: true,
+        templateId: emailChange
+          ? CORE_CHANGE_EMAIL_VERIFICATION_EMAIL_ID
+          : CORE_VERIFY_SIGNUP_EMAIL_ID,
+        authCritical: true,
+        timeoutMs: VERIFICATION_EMAIL_TIMEOUT_MS,
+      });
+    } catch (error) {
+      console.error(
+        "[auth] verification email send failed",
+        verificationEmailFailureLogFields(error, emailReadiness, user.email),
+      );
+      throw error;
+    }
   };
 
   const auth = betterAuth({

@@ -14,7 +14,6 @@ import {
   resolveLetterSpacingFieldValue,
   parseTextDecorationLineTokens,
   resolveLineHeightFieldValue,
-  resolveFixedResizeDimension,
   resolveFontFamilyFieldValue,
   resolveFontFamilySelectValue,
   splitFontFamilyList,
@@ -160,34 +159,7 @@ describe("isKnownFontWeight", () => {
   });
 });
 
-describe("resolveFixedResizeDimension", () => {
-  it("preserves an existing authored (non-auto) size verbatim", () => {
-    expect(resolveFixedResizeDimension("240px", false, 999)).toBe("240px");
-  });
-
-  it("falls back to the current rendered bounding size when auto", () => {
-    expect(resolveFixedResizeDimension(undefined, true, 340)).toBe("340px");
-    expect(resolveFixedResizeDimension("max-content", true, 128.4)).toBe(
-      "128px",
-    );
-  });
-
-  it("rounds a fractional bounding size to the nearest whole pixel", () => {
-    expect(resolveFixedResizeDimension(undefined, true, 199.6)).toBe("200px");
-  });
-
-  it("never emits a zero or negative fallback size", () => {
-    expect(resolveFixedResizeDimension(undefined, true, 0)).toBe("1px");
-    expect(resolveFixedResizeDimension(undefined, true, -5)).toBe("1px");
-  });
-
-  it("treats a non-finite bounding size as zero rather than NaN", () => {
-    expect(resolveFixedResizeDimension(undefined, true, Number.NaN)).toBe(
-      "1px",
-    );
-  });
-});
-
+// oracle-change: resolveFixedResizeDimension was removed with the Text box row; Layout owns text sizing
 describe("line-height field values", () => {
   it("preserves authored px and percent values across the computed px fallback", () => {
     expect(resolveLineHeightFieldValue("30%", "24px", "16px")).toEqual({

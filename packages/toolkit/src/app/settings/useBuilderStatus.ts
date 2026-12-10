@@ -97,6 +97,10 @@ export interface BuilderStatus {
   isEnterprise?: boolean;
   isFreeAccount?: boolean;
   connectError?: { message: string; at: number; code?: string };
+  /** This connect attempt linked an existing Builder account to AN Studio. */
+  anStudioLinked?: boolean;
+  /** An existing Builder credential doesn't finish a connect until the AN Studio link lands. */
+  anStudioLinkPending?: boolean;
   authError?: { message: string; at: number };
 }
 
@@ -843,12 +847,20 @@ export interface BuilderConnectTarget {
  * is "configured" before their personal connect has even begun.
  */
 export function isBuilderConnectComplete(
-  s: Pick<BuilderStatus, "configured" | "envManaged" | "grants"> & {
+  s: Pick<
+    BuilderStatus,
+    | "configured"
+    | "envManaged"
+    | "grants"
+    | "anStudioLinked"
+    | "anStudioLinkPending"
+  > & {
     credentialSource?: BuilderStatus["credentialSource"] | null;
   },
   target: BuilderConnectTarget | null,
 ): boolean {
-  if (!target) return hasBuilderOAuthCredential(s);
+  if (s.anStudioLinked) return true;
+  if (!target) return !s.anStudioLinkPending && hasBuilderOAuthCredential(s);
   const grant = s.grants?.[target.scope];
   if (!grant || grant.needsReconnect) return false;
   return !target.hadGrant || grant.connectedAt !== target.connectedAtAtStart;

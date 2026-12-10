@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { runAgentLoop } from "../production-agent.js";
 import * as runStore from "../run-store.js";
 import {
   JOURNALED_TOOL_REPLAY_PREFIX,
@@ -1020,7 +1021,6 @@ it("finishes a resumed private turn without repeating its write", async () => {
         omitFromPersistedHistory: true,
       },
     ]);
-  const { runAgentLoop } = await import("../production-agent.js");
   const { z } = await import("zod");
   const run = vi.fn(async () => "saved");
   const events: import("../types.js").AgentChatEvent[] = [];

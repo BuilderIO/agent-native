@@ -1,8 +1,8 @@
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { ExclamationTriangleIcon } from "@radix-ui/react-icons";
 import { NATIVE_EFFECT_BUILTIN_VERSIONS } from "@shared/native-effect-presets";
 import { hashEffectDefinition } from "@shared/native-effect-trust";
 import type { EffectDefinition, EffectInstance } from "@shared/native-effects";
-import { IconAlertTriangle } from "@tabler/icons-react";
 import {
   createContext,
   useContext,
@@ -171,7 +171,7 @@ export function NativeShaderCatalogPreview({
     return <img {...marks} src={preview.url} alt="" />;
   if (preview?.status === "error")
     return (
-      <IconAlertTriangle
+      <ExclamationTriangleIcon
         {...marks}
         data-native-shader-preview-error={preview.code}
       />

@@ -19,6 +19,7 @@ export function LeftPanelHeader({
   return (
     <PageHeader
       data-design-chrome-region="left-header"
+      className="bg-surface-nav"
       {...(density ? { density } : {})}
     >
       {title ? (

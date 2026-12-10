@@ -5,7 +5,8 @@ import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import { Card } from "@agent-native/toolkit/ui/base-ui/card";
 import { Inline, Stack } from "@agent-native/toolkit/ui/base-ui/layout";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
-import { IconUserPlus, IconX } from "@tabler/icons-react";
+import { Cross2Icon } from "@radix-ui/react-icons";
+import { IconUserPlus } from "@tabler/icons-react";
 import { useNavigate } from "react-router";
 
 import { useNavPreferences } from "@/hooks/use-nav-preferences";
@@ -44,7 +45,7 @@ export function InviteMembersCard() {
               aria-label={t("navigation.dismissInviteCard")}
               onClick={() => dismissInviteCard(orgId)}
             >
-              <IconX aria-hidden="true" />
+              <Cross2Icon aria-hidden="true" />
             </IconButton>
           </Inline>
           <Text as="p" size="1" color="gray">

@@ -142,17 +142,11 @@ async function laidOutSize(app: App, nodeId: string) {
 
 async function draw(app: App, tool: "Rectangle" | "Frame", box: Box) {
   await selectTool(app.page, tool);
-  // oracle-change: shapes are armed from the Frame menu, so a drawn shape highlights the Frame options chevron instead of a button of its own
+  // oracle-change: an armed shape takes over the Frame group's main button again.
   const toolbar = app.page.locator("[data-design-bottom-toolbar]");
-  if (tool === "Frame") {
-    await expect(
-      toolbar.getByRole("button", { name: "Frame", exact: true }),
-    ).toHaveAttribute("aria-pressed", "true");
-  } else {
-    await expect(
-      toolbar.getByRole("button", { name: "Frame options", exact: true }),
-    ).toHaveAttribute("data-pressed", "");
-  }
+  await expect(
+    toolbar.getByRole("button", { name: tool, exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   const start = await app.pagePoint(box.left, box.top);
   const end = await app.pagePoint(box.left + box.width, box.top + box.height);
   await app.page.mouse.move(start.x, start.y);
@@ -398,28 +392,17 @@ test.describe("auto layout", () => {
     await clickAt(app, 270, 380);
     await expect.poll(() => app.selectedLayers()).toEqual(["Intro"]);
     const before = await app.savedNodes(id);
-    const childHeights = await Promise.all(
-      ["abs-title", "abs-sub", "abs-body"].map(
-        async (child) => (await app.designRect(child)).height,
-      ),
-    );
-
     await app.page.keyboard.press("Shift+A");
     await app.settled();
 
     const after = await app.savedNodes(id);
-    // Padding and gap come from where the children sat: flush top-left and
-    // overlapping, with the frame's fixed height left below the tallest one.
-    // The content-box height gives that padding back, so the frame keeps 200px.
-    const paddingBottom = Math.round(200 - Math.max(...childHeights));
+    // oracle-change: the room below the tallest child is free space, not padding, so the frame keeps its 200px height with no padding written.
     expect(styleOf(after.get("abs-intro"))).toEqual({
       ...styleOf(before.get("abs-intro")),
       display: "flex",
       "flex-direction": "row",
       "align-items": "flex-start",
       gap: "0px",
-      padding: `0px 0px ${paddingBottom}px 0px`,
-      height: `${200 - paddingBottom}px`,
     });
     expect((await app.designRect("abs-intro")).height).toBe(200);
     await expect(app.node("abs-intro")).toHaveCSS("align-items", "flex-start");

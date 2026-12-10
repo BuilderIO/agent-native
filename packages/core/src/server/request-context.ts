@@ -211,6 +211,16 @@ export interface RequestContext {
   providerKeyOrg?: { orgId: string; userEmail: string };
   /** Provenance set only after a stored org service token is verified. */
   verifiedServiceIdentity?: { userEmail: string; orgId: string };
+  /**
+   * Set only after the receiver confirmed that the person who tagged a chat
+   * bot in a channel is a member of `orgId`. The channel's shared account
+   * (`userEmail`) then gets member-level access in that org and no more.
+   */
+  verifiedChannelMember?: {
+    userEmail: string;
+    orgId: string;
+    requesterEmail: string;
+  };
   identityAuthenticatedAtMs?: number;
   identitySessionToken?: string;
   /** Signed MCP credential issue time, used to revoke derived widget grants. */
@@ -547,6 +557,16 @@ export function runWithRequestContext<T>(
       ...context,
       a2aIdentityAssurance: inheritedContext.a2aIdentityAssurance,
     };
+  }
+  const inheritedChannelMember = inheritedContext?.verifiedChannelMember;
+  if (
+    context.verifiedChannelMember === undefined &&
+    inheritedChannelMember &&
+    context.userEmail?.trim().toLowerCase() ===
+      inheritedChannelMember.userEmail &&
+    context.orgId === inheritedChannelMember.orgId
+  ) {
+    context = { ...context, verifiedChannelMember: inheritedChannelMember };
   }
   const contextUserEmail = context.userEmail?.trim().toLowerCase();
   if (contextUserEmail) {

@@ -64,6 +64,7 @@ import {
   type MentionMember,
 } from "@/hooks/use-mention-members";
 import {
+  discussionThread,
   lastAnsweredThread,
   useT3AgentRequestsContext,
   type T3Agent,
@@ -146,6 +147,7 @@ interface CommentComposerProps {
   onAiDraftChange?: (draft: CommentAiDraft | null) => void;
   aiModelStorageKey?: string;
   t3Agents?: boolean;
+  t3Discussion?: string;
   /**
    * The AI can reply or suggest changes but not apply them, as in a Blocks
    * field tab, whose changes are always suggested.
@@ -387,6 +389,7 @@ export const CommentComposer = forwardRef<
     aiModelStorageKey,
     aiSuggestOnly,
     t3Agents: t3AgentsEnabled = true,
+    t3Discussion,
     onEscape,
     confirmEscape = false,
     onBlur,
@@ -630,7 +633,9 @@ export const CommentComposer = forwardRef<
       };
     });
     const t3Items = t3Agents.map((agent) => {
-      const last = lastAnsweredThread(t3Requests, agent.kind);
+      const last =
+        discussionThread(t3Requests, agent.kind, t3Discussion) ??
+        lastAnsweredThread(t3Requests, agent.kind);
       const mention = t3Mention(agent, last?.threadId);
       return {
         ...t3Reference(mention),
@@ -736,6 +741,7 @@ export const CommentComposer = forwardRef<
     connectedModels,
     members,
     t3Agents,
+    t3Discussion,
     t3Requests,
     models.availableModels,
     models.configuredModels,
@@ -1177,6 +1183,7 @@ export const CommentComposer = forwardRef<
         <div className="mt-1 flex min-w-0" data-t3-thread-choice>
           <T3ThreadPicker
             mention={taggedT3Agent}
+            discussionId={t3Discussion}
             threadTitle={
               taggedT3Agent.thread
                 ? (t3ThreadTitles[taggedT3Agent.thread] ?? null)

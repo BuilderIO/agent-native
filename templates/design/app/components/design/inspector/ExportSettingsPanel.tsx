@@ -22,7 +22,7 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconAdjustmentsHorizontal, IconMinus } from "@tabler/icons-react";
+import { MinusIcon, MixerHorizontalIcon } from "@radix-ui/react-icons";
 import {
   useCallback,
   useEffect,
@@ -401,7 +401,7 @@ function ExportRow({
                 />
               }
             >
-              <IconAdjustmentsHorizontal />
+              <MixerHorizontalIcon />
             </TooltipTrigger>
             <TooltipPopup>{settingsLabel}</TooltipPopup>
           </Tooltip>
@@ -463,7 +463,7 @@ function ExportRow({
             aria-label={removeLabel}
             onClick={() => onRemoveRow(row.id)}
           >
-            <IconMinus />
+            <MinusIcon />
           </IconButton>
         </TooltipTrigger>
         <TooltipPopup>{removeLabel}</TooltipPopup>

@@ -83,6 +83,7 @@ const arSA = {
   header: {
     docs: "الوثائق",
     templates: "التطبيقات",
+    download: "تنزيل",
     skills: "المهارات",
     searchAria: "ابحث في الوثائق",
     searchPlaceholder: "ابحث في الوثائق...",
@@ -619,12 +620,38 @@ const arSA = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: {
+        name: "البريد",
+        description: "اقرأ رسائل البريد ونظّمها وردّ عليها.",
+      },
+      calendar: {
+        name: "التقويم",
+        description: "خطّط لأسبوعك وجدول اجتماعاتك.",
+      },
+      content: {
+        name: "المستندات",
+        description: "اكتب المستندات المشتركة ونظّمها.",
+      },
+      "team-chat": {
+        name: "محادثة الفريق",
+        description: "تواصل مع فريقك في القنوات وسلاسل المحادثات.",
+      },
+      design: {
+        name: "التصميم",
+        description: "حوّل فكرتك إلى نموذج أولي تفاعلي.",
+      },
+      clips: {
+        name: "المقاطع",
+        description: "سجّل شاشتك وشارك الشرح المصوّر.",
+      },
+    },
     title: "تطبيقات الوكيل الأصلية مفتوحة المصدر التي تمتلكها",
     eyebrow: "ابدأ من app جاهز ودع الوكيل يطوره.",
     body: "يمكنك تخصيص كل شيء.",
     firstPartyTitle: "من إنشاء Agent-Native",
     downloadDesktopApp: "تنزيل تطبيق سطح المكتب",
-    viewLegacyApps: "عرض التطبيقات القديمة",
+    legacyApps: "التطبيقات القديمة",
     community: "تريد تطبيقا فارغا؟ ابدأ من الصفر مع دليل إطار العمل.",
     createYourOwn: "ابدأ من الصفر",
     communityTitle: "تطبيقات المجتمع",

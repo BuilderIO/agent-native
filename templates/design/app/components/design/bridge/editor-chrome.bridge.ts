@@ -3673,6 +3673,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "outlineStyle",
     "outlineWidth",
     "overflow",
+    "overflowWrap",
     "overflowX",
     "overflowY",
     "padding",
@@ -4566,6 +4567,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     textWrap: true,
     whiteSpace: true,
     wordBreak: true,
+    overflowWrap: true,
   };
 
   function portableBorderSidePaints(
@@ -5413,6 +5415,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       textDecorationLine: cs.textDecorationLine,
       textWrap: cs.getPropertyValue("text-wrap"),
       wordBreak: cs.wordBreak,
+      overflowWrap: cs.overflowWrap,
       display: cs.display,
       overflow: cs.overflow,
       flexDirection: cs.flexDirection,

@@ -2291,6 +2291,7 @@ const overrides = {
     t3NewThread: "新しいスレッド",
     t3PickedThread: "選択したスレッド",
     t3LastAnsweredHere: "このページで最後に回答したスレッド",
+    t3AnsweringThisDiscussion: "このディスカッションに回答中のスレッド",
     t3OtherThreads: "最近のスレッド",
     t3NoThreads: "一致するスレッドはありません。",
     t3ThreadsLoadFailed:

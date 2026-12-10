@@ -140,6 +140,7 @@ import {
   IconTable,
   IconTimeline,
   IconTrash,
+  IconWebhook,
   IconX,
 } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -430,6 +431,7 @@ import {
   DATABASE_VIEW_TABS_ROW_CLASS_NAME,
   DatabaseViewSkeleton,
 } from "./DatabaseViewSkeleton";
+import { DatabaseWebhooksPanel } from "./DatabaseWebhooksPanel";
 import {
   databaseDependencyColumns,
   dependencyErrorMessage,
@@ -1887,7 +1889,10 @@ function DatabaseTable({
     (isDatabaseInitialLoading || isClientQueryExpansionPending);
   const isDatabaseViewLoading =
     isDatabaseViewRowsPending ||
-    (!database.itemsFailed && database.isFetching && Boolean(tableQuery));
+    (!database.itemsFailed &&
+      !database.itemsSettled &&
+      database.isFetching &&
+      Boolean(tableQuery));
   const searchFindsNothing =
     searchQuery.trim().length > 0 &&
     activeFilters.length > 0 &&
@@ -2118,6 +2123,7 @@ function DatabaseTable({
       expectedBuilderContinuationOffset?: number,
       onSuccess?: () => void,
       fullRefresh = false,
+      retry = false,
     ) => {
       if (!acquireDatabaseSourceOperation(refreshSourceInFlightRef, sourceId)) {
         return false;
@@ -2129,6 +2135,7 @@ function DatabaseTable({
           expectedBuilderContinuationOffset,
           fullRefresh: fullRefresh || undefined,
           finishBuilderPagination: fullRefresh || undefined,
+          builderContinuationRetry: retry || undefined,
         },
         {
           onError,
@@ -4472,6 +4479,7 @@ function DatabaseTable({
                 () => handleBuilderContinuationError(continuationKey),
                 builderSource.metadata.lastReadNextOffset,
                 () => handleBuilderContinuationSuccess(continuationKey),
+                true,
                 true,
               );
             }}
@@ -8226,7 +8234,8 @@ type DatabaseSettingsPanel =
   | "source"
   | "layout"
   | "property_visibility"
-  | "group";
+  | "group"
+  | "webhooks";
 
 type PendingSourceCandidate = {
   sourceType: "mock-local" | "builder-cms" | "local-table" | "notion-database";
@@ -8400,6 +8409,7 @@ function DatabaseSettingsPanelSheet({
   onHideEmptyGroupsChange: (hideEmptyGroups: boolean) => void;
   onGroupsCollapsedChange: (groupIds: string[], collapsed: boolean) => void;
 }) {
+  const t = useT();
   const queryClient = useQueryClient();
   const [sourceNavStack, setSourceNavStack] = useState<SourceNavStep[]>([]);
   const sourceNavTop = sourceNavStack[sourceNavStack.length - 1];
@@ -8452,7 +8462,9 @@ function DatabaseSettingsPanelSheet({
           text:
             panel === "main"
               ? "Collection settings"
-              : databaseSettingsPanelTitle(panel),
+              : panel === "webhooks"
+                ? t("databaseWebhooks.title")
+                : databaseSettingsPanelTitle(panel),
         };
 
   const handleBack = () => {
@@ -8525,6 +8537,7 @@ function DatabaseSettingsPanelSheet({
             <DatabaseSettingsMainPanel
               activeView={activeView}
               source={source}
+              showWebhooks={canManage && !isFilesDatabase}
               sourceCount={sources.length || (source ? 1 : 0)}
               propertyCount={properties.length}
               hiddenCount={hiddenCount}
@@ -8602,7 +8615,12 @@ function DatabaseSettingsPanelSheet({
               onHideEmptyGroupsChange={onHideEmptyGroupsChange}
               onGroupsCollapsedChange={onGroupsCollapsedChange}
             />
-          ) : null}
+          ) : (
+            <DatabaseWebhooksPanel
+              databaseId={databaseId}
+              canManage={canManage}
+            />
+          )}
         </div>
       </SheetContent>
     </Sheet>
@@ -8626,6 +8644,7 @@ type DatabaseSubItemsSetting = {
 function DatabaseSettingsMainPanel({
   activeView,
   source,
+  showWebhooks,
   sourceCount,
   propertyCount,
   hiddenCount,
@@ -8635,6 +8654,7 @@ function DatabaseSettingsMainPanel({
 }: {
   activeView: ContentDatabaseView;
   source: ContentDatabaseSource | null;
+  showWebhooks: boolean;
   sourceCount: number;
   propertyCount: number;
   hiddenCount: number;
@@ -8642,6 +8662,7 @@ function DatabaseSettingsMainPanel({
   dependencies: DatabaseSubItemsSetting | null;
   onPanelChange: (panel: DatabaseSettingsPanel) => void;
 }) {
+  const t = useT();
   const groupLabel = activeView.groupByPropertyId ? "On" : "";
   const sourceBadgeCount = databaseSourceChangeSetsAreComplete(source)
     ? builderReviewableChangeSets(source).length
@@ -8686,6 +8707,13 @@ function DatabaseSettingsMainPanel({
           value={groupLabel}
           onClick={() => onPanelChange("group")}
         />
+        {showWebhooks ? (
+          <DatabaseSettingsRow
+            icon={<IconWebhook className="size-4" />}
+            label={t("databaseWebhooks.title")}
+            onClick={() => onPanelChange("webhooks")}
+          />
+        ) : null}
         {subItems ? (
           <DatabaseSettingsSwitch
             label={dbText("subItems")}

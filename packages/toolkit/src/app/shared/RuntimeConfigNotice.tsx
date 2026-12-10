@@ -1,6 +1,7 @@
 import { agentNativePath } from "@agent-native/core/client/api-path";
 import { agentNativeApiDisabledReason } from "@agent-native/core/client/api-surface";
 import { useT } from "@agent-native/core/client/i18n";
+import { useSession } from "@agent-native/core/client/use-session";
 import type { AgentNativeConfig } from "@agent-native/core/config";
 import {
   parseRuntimeConfigReport,
@@ -37,12 +38,7 @@ function configurationUrl(config: AgentNativeConfig): string {
 }
 
 export function RuntimeConfigNotice() {
-  const t = useT();
   const [report, setReport] = useState<RuntimeConfigReport | null>(null);
-  const [expanded, setExpanded] = useState(false);
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
-    "idle",
-  );
   const config = useMemo(injectedAppConfig, []);
 
   useEffect(() => {
@@ -82,19 +78,37 @@ export function RuntimeConfigNotice() {
   }, [config]);
 
   if (!report) return null;
+  if (import.meta.env.DEV) return <RuntimeConfigPanel report={report} />;
+  return <SignedInRuntimeConfigNotice report={report} />;
+}
 
-  const currentReport = report;
-  const isError = currentReport.status === "error";
+function SignedInRuntimeConfigNotice({
+  report,
+}: {
+  report: RuntimeConfigReport;
+}) {
+  const { status } = useSession();
+  if (status !== "authenticated") return null;
+  return <RuntimeConfigPanel report={report} />;
+}
+
+function RuntimeConfigPanel({ report }: { report: RuntimeConfigReport }) {
+  const t = useT();
+  const [expanded, setExpanded] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
+    "idle",
+  );
+  const isError = report.status === "error";
   const Icon = isError ? IconAlertCircle : IconAlertTriangle;
   const issueCount = t("runtimeConfig.issue", {
-    count: currentReport.issues.length,
+    count: report.issues.length,
   });
   const tone = isError
     ? "border-destructive/40 bg-destructive/10 text-destructive"
     : "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300";
 
   async function copyPrompt() {
-    const copied = await writeClipboardText(currentReport.prompt);
+    const copied = await writeClipboardText(report.prompt);
     setCopyState(copied ? "copied" : "failed");
     window.setTimeout(() => setCopyState("idle"), 2500);
   }
@@ -146,7 +160,7 @@ export function RuntimeConfigNotice() {
       {expanded ? (
         <div className="space-y-2 border-t border-current/15 px-3 py-3 text-xs">
           <ul className="space-y-2">
-            {currentReport.issues.map((issue) => (
+            {report.issues.map((issue) => (
               <li key={issue.code + ":" + issue.envKeys.join(",")}>
                 <p className="font-medium">{issue.title}</p>
                 <p className="mt-0.5 opacity-85">{issue.message}</p>

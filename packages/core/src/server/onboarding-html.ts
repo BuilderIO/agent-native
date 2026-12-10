@@ -2272,13 +2272,13 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   .auth-marketing-learn-more { font-size: 0.8rem; }
   .auth-marketing-home .auth-marketing-layout {
     min-height: 100vh;
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
   }
   .auth-marketing-home .split { width: 100%; max-width: none; margin: 0; }
   .auth-marketing-home .marketing-panel {
-    order: 1;
-    flex: 1 1 50%;
+    grid-area: 1 / 1;
     max-width: none;
     min-width: 0;
     min-height: 100vh;
@@ -2306,8 +2306,8 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   }
   .auth-marketing-visual .marketing-copy { margin-top: auto; }
   .auth-marketing-home .form-panel {
-    order: 2;
-    flex: 1 1 50%;
+    grid-area: 1 / 2;
+    justify-self: stretch;
     width: auto;
     max-width: none;
     min-width: 0;
@@ -2569,6 +2569,7 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
       display: none;
     }
     .auth-marketing-home .auth-marketing-layout {
+      display: flex;
       flex-direction: column;
     }
     .auth-marketing-home .auth-marketing-visual {

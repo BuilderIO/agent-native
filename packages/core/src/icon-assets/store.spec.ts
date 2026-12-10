@@ -27,7 +27,7 @@ const handle: PrivateBlobHandle = {
 };
 
 beforeEach(async () => {
-  postgres = await createTestPglite();
+  postgres = await createTestPglite({ reuseEmptyBootstrap: true });
   db = drizzle(postgres.db);
   const migration = ORG_MIGRATIONS.find((entry) => entry.version === 1034);
   if (!migration) throw new Error("Missing private icon migration");

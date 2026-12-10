@@ -13,8 +13,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@agent-native/toolkit/ui/base-ui/select";
-import { ColumnsIcon, GridIcon, RowsIcon } from "@radix-ui/react-icons";
-import { IconChevronDown, IconPlus } from "@tabler/icons-react";
+import {
+  ChevronDownIcon,
+  ColumnsIcon,
+  GridIcon,
+  PlusIcon,
+  RowsIcon,
+} from "@radix-ui/react-icons";
 
 import { InspectorControlField } from "../inspector/InspectorControlPopover";
 import type { ElementInfo } from "../types";
@@ -84,7 +89,7 @@ export function LayoutGuideProperties({
           label={t("editPanel.labels.addLayoutGuide")}
           onClick={() => write([...guides, DEFAULT_LAYOUT_GUIDE])}
         >
-          <IconPlus />
+          <PlusIcon />
         </SectionIconButton>
       }
     >
@@ -171,7 +176,7 @@ function LayoutGuideRow({
               />
             }
           >
-            <IconChevronDown />
+            <ChevronDownIcon />
           </MenuTrigger>
           <MenuPopup size="sm" align="start">
             {(Object.keys(KIND_LABEL_KEYS) as LayoutGuideKind[]).map((kind) => (
