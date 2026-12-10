@@ -144,6 +144,35 @@ function rawReference(value: unknown) {
   };
 }
 
+async function readBuilderReferenceNames(args: {
+  model: string;
+  ids: ReadonlySet<string>;
+  expectedSourceSpace: string | null;
+  expectedSourceConnectionId: string | null;
+  readEntries: typeof readBuilderCmsContentEntries;
+}) {
+  const names = new Map<string, string>();
+  const read = await args
+    .readEntries({
+      model: args.model,
+      expectedSourceSpace: args.expectedSourceSpace,
+      expectedSourceConnectionId: args.expectedSourceConnectionId,
+      requireBoundOAuth: true,
+      fieldPaths: ["data.name"],
+      limit: 10_000,
+      maxPages: 100,
+    })
+    .catch(() => null);
+  if (read?.state !== "live") return names;
+  for (const entry of read.entries) {
+    const title = entry.title?.trim();
+    if (args.ids.has(entry.id) && title && title !== entry.id) {
+      names.set(entry.id, title);
+    }
+  }
+  return names;
+}
+
 type ReferenceSnapshot = {
   bySourceRowId: Map<string, { id: string; model: string; label: string }>;
   options: DocumentPropertyOptions;
@@ -222,6 +251,20 @@ export async function readBuilderReferenceSnapshot(args: {
       `Builder reference field ${args.field.label ?? args.field.name} points to more than one model. No fields were added.`,
     );
   }
+  const model = models.values().next().value!;
+  const names = await readBuilderReferenceNames({
+    model,
+    ids: new Set(choiceById.keys()),
+    expectedSourceSpace: args.expectedSourceSpace,
+    expectedSourceConnectionId: args.expectedSourceConnectionId,
+    readEntries: args.readEntries ?? readBuilderCmsContentEntries,
+  });
+  for (const choices of [choiceById, bySourceRowId]) {
+    for (const choice of choices.values()) {
+      const name = names.get(choice.id);
+      if (name) choice.label = name;
+    }
+  }
 
   const labelCounts = new Map<string, number>();
   for (const choice of choiceById.values()) {
@@ -230,7 +273,7 @@ export async function readBuilderReferenceSnapshot(args: {
   }
   return {
     bySourceRowId,
-    model: models.values().next().value!,
+    model,
     options: {
       options: Array.from(choiceById.values())
         .sort((a, b) => a.label.localeCompare(b.label))
