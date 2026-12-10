@@ -4,6 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { AppIcon, appIconComponent } from "./app-icon";
+import { AppMark } from "./app-mark";
 
 describe("AppIcon", () => {
   let container: HTMLDivElement;
@@ -73,5 +74,29 @@ describe("AppIcon", () => {
     const icon = container.firstElementChild as HTMLElement;
     expect(icon.className).toContain("bg-transparent");
     expect(icon.style.cssText).not.toContain("background-color");
+  });
+
+  it("gives AppMark custom-id Chat and Docs apps their standard glyphs and colors", () => {
+    act(() => {
+      root.render(
+        <>
+          <AppMark id="workspace-chat-1" name="Chat" />
+          <AppMark id="workspace-docs-1" name="Docs" />
+        </>,
+      );
+    });
+
+    const [chat, docs] = Array.from(
+      container.querySelectorAll<HTMLElement>(".dispatch-app-mark"),
+    );
+    expect(chat.querySelector("svg")?.outerHTML).not.toBe(
+      docs.querySelector("svg")?.outerHTML,
+    );
+    expect(chat.style.getPropertyValue("--dispatch-app-mark-rgb")).toBe(
+      "24 24 27",
+    );
+    expect(docs.style.getPropertyValue("--dispatch-app-mark-rgb")).toBe(
+      "16 185 129",
+    );
   });
 });
